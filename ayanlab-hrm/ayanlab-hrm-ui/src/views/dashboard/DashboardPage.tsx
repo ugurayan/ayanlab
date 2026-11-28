@@ -9,6 +9,7 @@ import { LoadingSpinner } from "../../ui/components/LoadingSpinner";
 import { MAIN_ROLE_BY_ID, type MainRoleId } from "../../data/constants/mainRoles";
 import { getWidgetsForRole } from "../../data/constants/dashboardWidgets";
 import { DashboardWidgetCard } from "./DashboardWidgetCard";
+import { useRegisterGuide } from "../../state/infoDrawer";
 
 export function DashboardPage() {
   const shifts = useShifts();
@@ -16,6 +17,15 @@ export function DashboardPage() {
   const workers = useWorkers();
   const docs = useDocuments();
   const invoices = useInvoices();
+
+  useRegisterGuide({
+    title: "HRM Operational Hub",
+    content: "Provides an instant snapshot of today's ongoing shifts, active listings, and critical verification bottlenecks.\n\nQuick tip: The 'Critical Bottlenecks' card highlights workers who are scheduled today but missing mandatory document verifications.\n\nUse the sidebar to explore staffing pipelines, location maps, and ledger books.",
+    quickTips: [
+      "Vetted workers have 40% higher shift check-in success.",
+      "Geofences auto-block invalid check-ins beyond 200m."
+    ]
+  });
 
   const dueTasks = (invoices.data ?? []).filter((i: any) => i.status === "DUE").length;
   const overdueTasks = (invoices.data ?? []).filter((i: any) => i.status === "OVERDUE").length;

@@ -38,3 +38,5 @@ logs/
 
 # PostgreSQL
 *.sql
+
+README.local.md

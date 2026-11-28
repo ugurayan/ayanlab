@@ -22,6 +22,7 @@ import {
 } from "./columnConfig";
 import { WorkerDetail } from "./WorkerDetail";
 import { P } from "../../security/permissions";
+import { useRegisterGuide } from "../../state/infoDrawer";
 
 export function WorkersPage() {
   return (
@@ -35,6 +36,17 @@ function WorkersInner() {
   const q = useWorkers();
   const copy = useTranslations(TEXTS);
   const navigate = useNavigate();
+
+  useRegisterGuide({
+    title: "Staff and Applicant Roster",
+    content: "Manage full employee profiles, skills, ratings, and regulatory compliance settings here.\n\nVerification rules: Every candidate must have verified identification, background checks, and certifications on file before being allocated to active shifts.",
+    quickTips: [
+      "SUBSCRIBED: Fully vetted and cleared to pick up shifts.",
+      "PENDING: Missing crucial documentation; restricted from matching.",
+      "BLOCKED: Temporarily suspended due to policy violations."
+    ]
+  });
+
   const [columnConfig, setColumnConfig] = useState<WorkerColumnConfig>(() => loadWorkerColumnConfig());
   const [columnsPanelOpen, setColumnsPanelOpen] = useState(false);
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);

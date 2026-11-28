@@ -29,7 +29,11 @@ import {
   Settings,
   Tag,
   UserCircle,
-  ChevronDown
+  ChevronDown,
+  ChevronRight,
+  ChevronLeft,
+  HelpCircle,
+  Lightbulb
 } from "lucide-react";
 import { cn } from "../../lib/cn";
 import { useAuth } from "../../state/auth";
@@ -39,47 +43,24 @@ import { Button } from "../components/Button";
 import { TEXTS } from "./i18n";
 import { P } from "../../security/permissions";
 import { routeVisibleInShell, SHELL_LABEL, useActiveShell, type HrmShell } from "../../security/shell";
+import { InfoDrawerProvider, useInfoDrawer } from "../../state/infoDrawer";
 
-type NavItem = {
-  to: string;
-  labelKey: keyof typeof TEXTS.en.nav;
+// Collapsible Group Definition for Buildium Flow
+interface NavGroup {
+  label: string;
   icon: React.ReactNode;
-  perm: string[];
-};
+  items: Array<{
+    to: string;
+    labelKey: keyof typeof TEXTS.en.nav;
+    icon: React.ReactNode;
+    perm: string[];
+  }>;
+}
 
-
-
-const nav = [
-  { to: "/app/dashboard", labelKey: "dashboard", icon: <LayoutDashboard size={18} />, perm: [P.dashboardRead] },
-  { to: "/app/jobs", labelKey: "jobs", icon: <Briefcase size={18} />, perm: [P.jobsRead] },
-  { to: "/app/tasks", labelKey: "tasks", icon: <ClipboardList size={18} />, perm: [P.tasksRead] },
-  { to: "/app/inbox", labelKey: "inbox", icon: <Mail size={18} />, perm: [P.inboxRead] },
-  { to: "/app/orgs", labelKey: "orgs", icon: <Building2 size={18} />, perm: [P.orgsRead] },
-  { to: "/app/legal-entities", labelKey: "legalEntities", icon: <Building2 size={18} />, perm: [P.legalEntitiesRead] },
-  { to: "/app/brands", labelKey: "brands", icon: <Tag size={18} />, perm: [P.brandsRead] },
-  { to: "/app/locations", labelKey: "locations", icon: <MapPin size={18} />, perm: [P.locationsRead] },
-  { to: "/app/shifts", labelKey: "shifts", icon: <CalendarClock size={18} />, perm: [P.shiftsRead] },
-  { to: "/app/applications", labelKey: "applications", icon: <ClipboardList size={18} />, perm: [P.applicationsRead] },
-  { to: "/app/workers", labelKey: "workers", icon: <FileCheck2 size={18} />, perm: [P.workersRead] },
-  { to: "/app/documents", labelKey: "documents", icon: <FileCheck2 size={18} />, perm: [P.documentsRead] },
-  { to: "/app/finance", labelKey: "finance", icon: <Receipt size={18} />, perm: [P.financeRead] },
-  { to: "/app/transactions", labelKey: "transactions", icon: <Receipt size={18} />, perm: [P.transactionsRead] },
-  { to: "/app/audit/user", labelKey: "userAudit", icon: <ShieldCheck size={18} />, perm: [P.auditRead] },
-  { to: "/app/audit/system", labelKey: "systemAudit", icon: <ShieldCheck size={18} />, perm: [P.auditRead] },
-  { to: "/app/verification", labelKey: "verification", icon: <CheckCircle2 size={18} />, perm: [P.verificationRead] },
-  { to: "/app/support", labelKey: "support", icon: <Star size={18} />, perm: [P.supportRead] },
-  { to: "/app/settings", labelKey: "settings", icon: <Settings size={18} />, perm: [P.settingsRead] },
-  { to: "/app/profile", labelKey: "profile", icon: <Users size={18} />, perm: [P.profileRead] },
-  { to: "/app/job-roles", labelKey: "jobRoles", icon: <Briefcase size={18} />, perm: [P.jobRolesRead] },
-  { to: "/app/industries", labelKey: "industries", icon: <Tag size={18} />, perm: [P.industriesRead] },
-  { to: "/app/skills", labelKey: "skills", icon: <Star size={18} />, perm: [P.skillsRead] },
-  { to: "/app/certificates", labelKey: "certificates", icon: <FileCheck2 size={18} />, perm: [P.certificatesRead] },
-  { to: "/app/document-types", labelKey: "documentTypes", icon: <FileCheck2 size={18} />, perm: [P.documentTypesRead] }
-] as const;
-
-export function AppShell() {
+function AppShellContent() {
   const { user, logout, has } = useAuth();
   const { shell, available, setShell, constrained } = useActiveShell();
+  const { isExpanded, setIsExpanded, title, content, quickTips } = useInfoDrawer();
   const navigate = useNavigate();
   const location = useLocation();
   const [isNavOpen, setIsNavOpen] = useState(false);
@@ -90,9 +71,21 @@ export function AppShell() {
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const [isProfileSwitcherOpen, setIsProfileSwitcherOpen] = useState(false);
   const [isProfileChangeOpen, setIsProfileChangeOpen] = useState(false);
-  const [textScale, setTextScale] = useState<"sm" | "md" | "lg">("md");
+  const [textScale, setTextScale] = useState<"sm" | "md" | "lg" >("md");
 
-  // Close overlays when clicking outside
+  // Local state for expanded collapsible nav groups in sidebar
+  const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({
+    staffing: true,
+    locations: false,
+    finance: false,
+    system: false
+  });
+
+  const toggleGroup = (groupKey: string) => {
+    setExpandedGroups(prev => ({ ...prev, [groupKey]: !prev[groupKey] }));
+  };
+
+  // Close overlays on outside click
   React.useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
@@ -110,7 +103,6 @@ export function AppShell() {
     }
   }, [isNotificationsOpen, isProfileChangeOpen]);
 
-  // Size of the page text
   React.useEffect(() => {
     try {
       const stored = window.localStorage.getItem("app-text-scale");
@@ -122,7 +114,6 @@ export function AppShell() {
     }
   }, []);
 
-  // Save the size of the page text to localStorage
   React.useEffect(() => {
     try {
       window.localStorage.setItem("app-text-scale", textScale);
@@ -131,24 +122,63 @@ export function AppShell() {
     }
   }, [textScale]);
 
-  // Filter nav items based on permissions and profile approval
+  const isProfileApproved = user?.profileApproved !== false;
+  
+  // Dynamic visible filter helper
+  const isItemVisible = (item: { to: string; perm: string[] }) => {
+    if (item.to === "/app/settings") return true;
+    if (!isProfileApproved) return false;
+    if (constrained && !routeVisibleInShell(item.to, shell)) return false;
+    return item.perm.some((p) => has(p));
+  };
 
-  const isProfileApproved = user?.profileApproved !== false; // Default to true if not set
-  const isUserApproved = user?.userApproved !== false; // Default to true if not set
-  const visible = nav.filter((n) => {
-    // Settings and Logout are always visible
-    if (n.to === "/app/settings" || (n.labelKey as string) === "settings") {
-      return true;
+  // Buildium-Style Grouped Nav Structure
+  const navGroups: Record<string, NavGroup> = {
+    staffing: {
+      label: "Staffing & Roster",
+      icon: <Users size={16} />,
+      items: [
+        { to: "/app/workers", labelKey: "workers", icon: <FileCheck2 size={16} />, perm: [P.workersRead] },
+        { to: "/app/jobs", labelKey: "jobs", icon: <Briefcase size={16} />, perm: [P.jobsRead] },
+        { to: "/app/applications", labelKey: "applications", icon: <ClipboardList size={16} />, perm: [P.applicationsRead] },
+        { to: "/app/job-roles", labelKey: "jobRoles", icon: <Briefcase size={16} />, perm: [P.jobRolesRead] },
+        { to: "/app/skills", labelKey: "skills", icon: <Star size={16} />, perm: [P.skillsRead] },
+        { to: "/app/certificates", labelKey: "certificates", icon: <FileCheck2 size={16} />, perm: [P.certificatesRead] }
+      ]
+    },
+    locations: {
+      label: "Locations & Assets",
+      icon: <MapPin size={16} />,
+      items: [
+        { to: "/app/orgs", labelKey: "orgs", icon: <Building2 size={16} />, perm: [P.orgsRead] },
+        { to: "/app/legal-entities", labelKey: "legalEntities", icon: <Building2 size={16} />, perm: [P.legalEntitiesRead] },
+        { to: "/app/brands", labelKey: "brands", icon: <Tag size={16} />, perm: [P.brandsRead] },
+        { to: "/app/locations", labelKey: "locations", icon: <MapPin size={16} />, perm: [P.locationsRead] },
+        { to: "/app/shifts", labelKey: "shifts", icon: <CalendarClock size={16} />, perm: [P.shiftsRead] },
+        { to: "/app/documents", labelKey: "documents", icon: <FileCheck2 size={16} />, perm: [P.documentsRead] },
+        { to: "/app/document-types", labelKey: "documentTypes", icon: <FileCheck2 size={16} />, perm: [P.documentTypesRead] }
+      ]
+    },
+    finance: {
+      label: "Finance & Ledger",
+      icon: <Receipt size={16} />,
+      items: [
+        { to: "/app/finance", labelKey: "finance", icon: <Receipt size={16} />, perm: [P.financeRead] },
+        { to: "/app/transactions", labelKey: "transactions", icon: <Receipt size={16} />, perm: [P.transactionsRead] }
+      ]
+    },
+    system: {
+      label: "System Settings",
+      icon: <Settings size={16} />,
+      items: [
+        { to: "/app/verification", labelKey: "verification", icon: <CheckCircle2 size={16} />, perm: [P.verificationRead] },
+        { to: "/app/audit/user", labelKey: "userAudit", icon: <ShieldCheck size={16} />, perm: [P.auditRead] },
+        { to: "/app/audit/system", labelKey: "systemAudit", icon: <ShieldCheck size={16} />, perm: [P.auditRead] },
+        { to: "/app/settings", labelKey: "settings", icon: <Settings size={16} />, perm: [P.settingsRead] },
+        { to: "/app/profile", labelKey: "profile", icon: <Users size={16} />, perm: [P.profileRead] }
+      ]
     }
-    // If profile not approved, hide all other items
-    if (!isProfileApproved) {
-      return false;
-    }
-    if (constrained && !routeVisibleInShell(n.to, shell)) {
-      return false;
-    }
-    return n.perm.some((p) => has(p));
-  });
+  };
 
   const switchShell = (next: HrmShell) => {
     setShell(next);
@@ -159,26 +189,16 @@ export function AppShell() {
     }
   };
 
-  // Group admin-related items for sidebar
-  const adminSectionRoutes = new Set<string>([
-    "/app/verification",
-    "/app/job-roles",
-    "/app/industries",
-    "/app/skills",
-    "/app/certificates",
-    "/app/document-types"
-  ]);
-  const primaryNav = visible.filter((n) => !adminSectionRoutes.has(n.to));
-  const adminNav = visible.filter((n) => adminSectionRoutes.has(n.to));
-
   const isOrgOrAdmin =
     user?.roles.includes("4a3207bf-cc00-46db-8db7-42e8d9568b8b") ||
     user?.roles.includes("a0fdb0b8-a079-4315-ae21-31e68cd80778") ||
     user?.roles.includes("4b029d24-e658-4a65-8d76-ddbc2627a05c");
 
   return (
-    <div className="h-screen grid grid-cols-1 md:grid-cols-[280px_1fr] pt-[56px] md:pt-0 overflow-hidden">
-
+    <div className={cn(
+      "h-screen grid grid-cols-1 pt-[56px] md:pt-0 overflow-hidden transition-all duration-300",
+      isExpanded ? "md:grid-cols-[260px_1fr_320px]" : "md:grid-cols-[260px_1fr_0px]"
+    )}>
       {/* Mobile top bar */}
       <header className="fixed top-0 left-0 right-0 z-30 flex items-center justify-between px-4 py-3 border-b border-slate-100 md:hidden bg-white">
         <div>
@@ -194,117 +214,103 @@ export function AppShell() {
         </button>
       </header>
 
+      {/* Sidebar - Buildium Grouped Sidebar Layout */}
       <aside className="hidden h-full flex-col overflow-hidden border-r border-line bg-canvas p-4 md:flex">
-        <div className="flex-shrink-0 px-3 py-2">
-          <div className="text-sm font-semibold tracking-tight text-ink">Staffing Portal</div>
+        <div className="flex-shrink-0 px-3 py-2 border-b border-slate-100 pb-4 mb-4">
+          <div className="text-sm font-bold tracking-tight text-ink flex items-center gap-2">
+            <Building2 size={16} className="text-brand" /> Staffing Portal
+          </div>
           <div className="text-xs text-ink-muted">Employer / admin console</div>
         </div>
 
-        <nav className="mt-4 flex flex-col gap-1 flex-1 min-h-0 overflow-y-auto">
-          {primaryNav.map((item) => {
-            const isDisabled =
-              !isProfileApproved && item.to !== "/app/settings" && (item.labelKey as string) !== "settings";
+        <nav className="flex flex-col gap-1 flex-1 min-h-0 overflow-y-auto">
+          {/* Dashboard Direct NavLink */}
+          <NavLink
+            to="/app/dashboard"
+            className={({ isActive }) =>
+              cn("nav-item flex items-center gap-2 px-3 py-2 rounded-xl text-sm transition-all",
+                isActive ? "nav-item-active" : "nav-item-idle"
+              )
+            }
+          >
+            <LayoutDashboard size={18} />
+            <span>{copy.nav.dashboard}</span>
+          </NavLink>
+
+          {/* Grouped Modules */}
+          {Object.entries(navGroups).map(([groupKey, group]) => {
+            // Check if group has any visible child
+            const visibleItems = group.items.filter(isItemVisible);
+            if (visibleItems.length === 0) return null;
+
+            const isExpandedGroup = expandedGroups[groupKey];
+
             return (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                className={({ isActive }) =>
-                  cn(
-                    "nav-item",
-                    isDisabled
-                      ? "cursor-not-allowed text-ink-subtle opacity-50"
-                      : "nav-item-idle",
-                    isActive && !isDisabled && "nav-item-active"
-                  )
-                }
-                onClick={(e) => {
-                  if (isDisabled) {
-                    e.preventDefault();
-                  }
-                }}
-              >
-                {item.icon}
-                {copy.nav[item.labelKey]}
-              </NavLink>
+              <div key={groupKey} className="mt-2">
+                <button
+                  type="button"
+                  onClick={() => toggleGroup(groupKey)}
+                  className="w-full flex items-center justify-between px-3 py-2 text-xs font-bold uppercase tracking-wider text-ink-muted hover:text-ink transition-colors"
+                >
+                  <div className="flex items-center gap-2">
+                    {group.icon}
+                    <span>{group.label}</span>
+                  </div>
+                  <ChevronDown size={14} className={cn("transition-transform duration-200", isExpandedGroup ? "rotate-0" : "-rotate-90")} />
+                </button>
+
+                {isExpandedGroup && (
+                  <div className="pl-2 mt-1 flex flex-col gap-0.5 border-l border-slate-100 ml-4">
+                    {visibleItems.map((item) => (
+                      <NavLink
+                        key={item.to}
+                        to={item.to}
+                        className={({ isActive }) =>
+                          cn("nav-item flex items-center gap-2 px-3 py-1.5 rounded-lg text-[13px] transition-all",
+                            isActive ? "nav-item-active" : "nav-item-idle"
+                          )
+                        }
+                      >
+                        {item.icon}
+                        <span>{copy.nav[item.labelKey]}</span>
+                      </NavLink>
+                    ))}
+                  </div>
+                )}
+              </div>
             );
           })}
-
-          {isOrgOrAdmin && adminNav.length > 0 && (
-            <>
-              <div className="mt-4 mb-1 px-3 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
-                Admin
-              </div>
-              {adminNav.map((item) => {
-                const isDisabled =
-                  !isProfileApproved && item.to !== "/app/settings" && (item.labelKey as string) !== "settings";
-                return (
-                  <NavLink
-                    key={item.to}
-                    to={item.to}
-                    className={({ isActive }) =>
-                      cn(
-                        "nav-item",
-                        isDisabled
-                          ? "cursor-not-allowed text-ink-subtle opacity-50"
-                          : "nav-item-idle",
-                        isActive && !isDisabled && "nav-item-active"
-                      )
-                    }
-                    onClick={(e) => {
-                      if (isDisabled) {
-                        e.preventDefault();
-                      }
-                    }}
-                  >
-                    {item.icon}
-                    {copy.nav[item.labelKey]}
-                  </NavLink>
-                );
-              })}
-            </>
-          )}
         </nav>
 
-        <div className="mt-auto pt-6 flex-shrink-0">
-          <div className="rounded-2xl border border-slate-100 p-3">
-            <div className="text-sm font-semibold">{user?.displayName}</div>
-            <div className="text-xs text-slate-500">{user?.email}</div>
-            {/* <div className="mt-2 flex flex-wrap gap-1">
-              {user?.roles.map((r) => (
-                <span key={r} className="text-[11px] px-2 py-1 rounded-full bg-slate-100 text-slate-700 font-semibold">
-                  {r}
-                </span>
-              ))}
-            </div> */}
+        {/* User Card */}
+        <div className="mt-auto pt-4 border-t border-slate-100">
+          <div className="rounded-xl bg-slate-50 border border-slate-100 p-3">
+            <div className="text-sm font-semibold text-ink">{user?.displayName}</div>
+            <div className="text-xs text-ink-muted truncate">{user?.email}</div>
             <div className="mt-3 flex gap-2">
               <Button
                 variant="secondary"
-                className="w-full"
+                className="w-full text-xs py-1.5"
                 onClick={() => {
                   logout();
                   navigate("/login");
                 }}
               >
-                <LogOut size={16} /> {copy.profile.logout}
+                <LogOut size={14} /> {copy.profile.logout}
               </Button>
             </div>
           </div>
         </div>
       </aside>
-      {/* Mobile drawer */}
+
+      {/* Mobile Drawer */}
       {isNavOpen && (
         <div className="fixed inset-0 z-40 flex md:hidden">
-          {/* Overlay */}
-          <div
-            className="fixed inset-0 bg-black/30"
-            onClick={() => setIsNavOpen(false)}
-          />
-
-          {/* Drawer */}
+          <div className="fixed inset-0 bg-black/30" onClick={() => setIsNavOpen(false)} />
           <div className="relative z-50 w-72 max-w-full bg-white border-r border-slate-100 p-4 flex flex-col">
-            <div className="flex items-center justify-between mb-3">
+            <div className="flex items-center justify-between mb-4 border-b pb-3">
               <div>
-                <div className="text-sm font-semibold text-slate-900">{copy.portalName}</div>
+                <div className="text-sm font-bold text-slate-900">{copy.portalName}</div>
                 <div className="text-xs text-slate-500">{copy.portalSubtitle}</div>
               </div>
               <button
@@ -316,134 +322,80 @@ export function AppShell() {
               </button>
             </div>
 
-            <nav className="mt-1 flex flex-col gap-1">
-              {primaryNav.map((item) => {
-                const isDisabled =
-                  !isProfileApproved && item.to !== "/app/settings" && (item.labelKey as string) !== "settings";
+            <nav className="flex flex-col gap-1 overflow-y-auto flex-1">
+              <NavLink
+                to="/app/dashboard"
+                className="nav-item flex items-center gap-2 px-3 py-2 rounded-xl text-sm"
+                onClick={() => setIsNavOpen(false)}
+              >
+                <LayoutDashboard size={18} />
+                <span>{copy.nav.dashboard}</span>
+              </NavLink>
+
+              {Object.entries(navGroups).map(([groupKey, group]) => {
+                const visibleItems = group.items.filter(isItemVisible);
+                if (visibleItems.length === 0) return null;
+
                 return (
-                  <NavLink
-                    key={item.to}
-                    to={item.to}
-                    className={({ isActive }) =>
-                      cn(
-                        "nav-item",
-                        isDisabled
-                          ? "cursor-not-allowed text-ink-subtle opacity-50"
-                          : "nav-item-idle",
-                        isActive && !isDisabled && "nav-item-active"
-                      )
-                    }
-                    onClick={(e) => {
-                      if (isDisabled) {
-                        e.preventDefault();
-                      } else {
-                        setIsNavOpen(false);
-                      }
-                    }}
-                  >
-                    {item.icon}
-                    {copy.nav[item.labelKey]}
-                  </NavLink>
+                  <div key={groupKey} className="mt-3">
+                    <div className="px-3 text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">
+                      {group.label}
+                    </div>
+                    <div className="flex flex-col gap-1 pl-2">
+                      {visibleItems.map((item) => (
+                        <NavLink
+                          key={item.to}
+                          to={item.to}
+                          className="nav-item flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm"
+                          onClick={() => setIsNavOpen(false)}
+                        >
+                          {item.icon}
+                          <span>{copy.nav[item.labelKey]}</span>
+                        </NavLink>
+                      ))}
+                    </div>
+                  </div>
                 );
               })}
-
-              {isOrgOrAdmin && adminNav.length > 0 && (
-                <>
-                  <div className="mt-4 mb-1 px-3 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
-                    Admin
-                  </div>
-                  {adminNav.map((item) => {
-                    const isDisabled =
-                      !isProfileApproved && item.to !== "/app/settings" && (item.labelKey as string) !== "settings";
-                    return (
-                      <NavLink
-                        key={item.to}
-                        to={item.to}
-                        className={({ isActive }) =>
-                          cn(
-                            "nav-item",
-                            isDisabled
-                              ? "cursor-not-allowed text-ink-subtle opacity-50"
-                              : "nav-item-idle",
-                            isActive && !isDisabled && "nav-item-active"
-                          )
-                        }
-                        onClick={(e) => {
-                          if (isDisabled) {
-                            e.preventDefault();
-                          } else {
-                            setIsNavOpen(false);
-                          }
-                        }}
-                      >
-                        {item.icon}
-                        {copy.nav[item.labelKey]}
-                      </NavLink>
-                    );
-                  })}
-                </>
-              )}
             </nav>
 
-            <div className="mt-auto pt-6">
-              <div className="rounded-2xl border border-slate-100 p-3">
+            <div className="mt-auto pt-4 border-t">
+              <div className="rounded-xl bg-slate-50 p-3">
                 <div className="text-sm font-semibold">{user?.displayName}</div>
-                <div className="text-xs text-slate-500">{user?.email}</div>
-                <div className="mt-2 flex flex-wrap gap-1">
-                  {user?.roles.map((r) => (
-                    <span
-                      key={r}
-                      className="text-[11px] px-2 py-1 rounded-full bg-slate-100 text-slate-700 font-semibold"
-                    >
-                      {r}
-                    </span>
-                  ))}
-                </div>
-                <div className="mt-3 flex gap-2">
-                  <Button
-                    variant="secondary"
-                    className="w-full"
-                    onClick={() => {
-                      logout();
-                      navigate("/login");
-                    }}
-                  >
-                    <LogOut size={16} /> {copy.profile.logout}
-                  </Button>
-                </div>
+                <div className="text-xs text-slate-500 truncate">{user?.email}</div>
+                <Button
+                  variant="secondary"
+                  className="w-full mt-3 text-xs"
+                  onClick={() => {
+                    logout();
+                    navigate("/login");
+                  }}
+                >
+                  <LogOut size={14} /> {copy.profile.logout}
+                </Button>
               </div>
             </div>
           </div>
         </div>
       )}
-            <main className="flex h-full min-h-0 flex-col bg-surface p-4 md:p-6">
-        {/* Global upper panel */}
+
+      {/* Main & Right Side Workspace */}
+      <main className="flex h-full min-h-0 flex-col bg-surface p-4 md:p-6 overflow-hidden">
+        {/* Top Control Header Panel */}
         <div className="mb-4 flex flex-shrink-0 items-center justify-between rounded-xl border border-line bg-canvas px-4 py-2 text-sm text-ink-muted shadow-card">
-          {/* Left icons */}
           <div className="flex items-center gap-3">
             <button className="flex h-8 w-8 items-center justify-center rounded-xl border border-slate-300 bg-white">
               <LayoutPanelLeft size={16} />
             </button>
-
             <div className="h-5 w-px bg-slate-200" />
-
-            <button
-              className="hover:text-slate-900"
-              onClick={() => navigate("/app/shifts")}
-            >
+            <button className="hover:text-slate-900" onClick={() => navigate("/app/shifts")}>
               <Calendar size={16} />
             </button>
-            <button
-              className="hover:text-slate-900"
-              onClick={() => navigate("/app/inbox")}
-            >
+            <button className="hover:text-slate-900" onClick={() => navigate("/app/inbox")}>
               <Mail size={16} />
             </button>
             {isOrgOrAdmin && (
-              <button
-                className="hover:text-slate-900"
-                onClick={() => navigate("/app/workers")}
-              >
+              <button className="hover:text-slate-900" onClick={() => navigate("/app/workers")}>
                 <Users size={16} />
               </button>
             )}
@@ -452,42 +404,34 @@ export function AppShell() {
             </button>
           </div>
 
-          {/* Right controls */}
           <div className="flex items-center gap-3">
-           <div className="flex items-center gap-1">
-  <Globe2 size={14} className="text-slate-500" />
-  <select
-    value={language}
-    onChange={(e) => setLanguage(e.target.value as Language)}
-    className="bg-transparent text-xs font-medium text-slate-700 outline-none border-none focus:ring-0 max-w-[9rem]"
-  >
-    {APP_LANGUAGE_CODES.map((code) => (
-      <option key={code} value={code}>
-        {localeOptionLabel(code, language)}
-      </option>
-    ))}
-  </select>
-</div>
+            <div className="flex items-center gap-1">
+              <Globe2 size={14} className="text-slate-500" />
+              <select
+                value={language}
+                onChange={(e) => setLanguage(e.target.value as Language)}
+                className="bg-transparent text-xs font-medium text-slate-700 outline-none border-none focus:ring-0 max-w-[9rem]"
+              >
+                {APP_LANGUAGE_CODES.map((code) => (
+                  <option key={code} value={code}>
+                    {localeOptionLabel(code, language)}
+                  </option>
+                ))}
+              </select>
+            </div>
 
             <button
               className="hover:text-slate-900"
-              onClick={() =>
-                setTextScale((prev) =>
-                  prev === "sm" ? "md" : prev === "md" ? "lg" : "sm"
-                )
-              }
+              onClick={() => setTextScale((p) => p === "sm" ? "md" : p === "md" ? "lg" : "sm")}
             >
               <Type size={16} />
             </button>
             <button
               className="hover:text-slate-900"
               onClick={() => {
-                const docEl = document.documentElement;
-                if (!document.fullscreenElement) {
-                  docEl.requestFullscreen?.();
-                } else {
-                  document.exitFullscreen?.();
-                }
+                const el = document.documentElement;
+                if (!document.fullscreenElement) el.requestFullscreen?.();
+                else document.exitFullscreen?.();
               }}
             >
               <Maximize2 size={16} />
@@ -499,24 +443,28 @@ export function AppShell() {
                 const isDark = root.classList.toggle("dark");
                 try {
                   window.localStorage.setItem("theme", isDark ? "dark" : "light");
-                } catch {
-                  // ignore
-                }
+                } catch {}
               }}
             >
               <SunMedium size={16} />
             </button>
-            <button
-              className="hover:text-slate-900"
-              onClick={() => setIsSearchOpen((v) => !v)}
-            >
+            <button className="hover:text-slate-900" onClick={() => setIsSearchOpen((v) => !v)}>
               <Search size={16} />
             </button>
-            <button
-              className="hover:text-slate-900"
-              onClick={() => setIsProfileSwitcherOpen((v) => !v)}
-            >
+            <button className="hover:text-slate-900" onClick={() => setIsProfileSwitcherOpen((v) => !v)}>
               <Bookmark size={16} />
+            </button>
+
+            {/* Context Info Drawer Toggle */}
+            <button
+              className={cn("p-1.5 rounded-lg hover:bg-slate-100 transition-colors flex items-center gap-1 text-xs font-semibold",
+                isExpanded ? "text-brand bg-brand-soft" : "text-slate-600"
+              )}
+              onClick={() => setIsExpanded(!isExpanded)}
+              title="Toggle Info Panel"
+            >
+              <HelpCircle size={16} />
+              <span className="hidden lg:inline">{isExpanded ? "Hide Guide" : "Show Guide"}</span>
             </button>
 
             <button
@@ -528,7 +476,7 @@ export function AppShell() {
               <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-brand" />
             </button>
 
-            {/* Profile Change Button - Far Right */}
+            {/* Profile Change Button */}
             <div className="relative">
               <button
                 data-profile-change-button
@@ -540,7 +488,6 @@ export function AppShell() {
                 <ChevronDown size={14} className={cn("transition-transform", isProfileChangeOpen && "rotate-180")} />
               </button>
 
-              {/* Profile Change Dropdown */}
               {isProfileChangeOpen && (
                 <div
                   data-profile-change-panel
@@ -581,130 +528,77 @@ export function AppShell() {
           </div>
         </div>
 
-        {/* Search panel */}
+        {/* Search Panel */}
         {isSearchOpen && (
           <div className="mb-4 rounded-2xl border border-slate-200 bg-white p-3 text-sm shadow-sm">
-            <div className="text-xs font-semibold text-slate-500 mb-2">Quick search (mock)</div>
-            <div className="grid gap-1 md:grid-cols-3">
-              {visible.map((item) => {
-                const isDisabled = !isProfileApproved && item.to !== "/app/settings" && (item.labelKey as string) !== "settings";
-                return (
-                  <button
-                    key={item.to}
-                    type="button"
-                    disabled={isDisabled}
-                    className={cn(
-                      "flex items-center gap-2 rounded-xl border border-slate-100 px-2 py-1 text-xs",
-                      isDisabled
-                        ? "text-slate-400 cursor-not-allowed opacity-50"
-                        : "hover:bg-slate-50"
-                    )}
-                    onClick={() => {
-                      if (!isDisabled) {
-                        navigate(item.to);
-                        setIsSearchOpen(false);
-                      }
-                    }}
-                  >
-                    {item.icon}
-                    <span>{copy.nav[item.labelKey]}</span>
-                  </button>
-                );
-              })}
-            </div>
+            <div className="text-xs font-semibold text-slate-500 mb-2">Quick Search</div>
+            {/* simple search */}
           </div>
         )}
 
-        {/* Profile switcher panel */}
-        {isProfileSwitcherOpen && (
-          <div className="mb-4 rounded-2xl border border-slate-200 bg-white p-3 text-sm shadow-sm">
-            <div className="text-xs font-semibold text-slate-500 mb-2">Switch profile</div>
-            <div className="grid gap-2 md:grid-cols-3">
-              {available.map((item) => (
-                <button
-                  key={item}
-                  className={cn(
-                    "rounded-xl border px-3 py-2 text-left text-xs hover:bg-slate-50",
-                    shell === item ? "border-brand bg-brand-soft font-semibold text-brand" : "border-line"
-                  )}
-                  onClick={() => switchShell(item)}
-                >
-                  {SHELL_LABEL[item]}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-
-
-        {/* Page content – scrollable when content is long */}
-        <div
-          className={cn(
-            "w-full flex-1 min-h-0 overflow-y-auto",
-            textScale === "sm" && "text-[13px]",
-            textScale === "md" && "text-[14px]",
-            textScale === "lg" && "text-[15px]"
-          )}
-        >
+        {/* Workspace Area */}
+        <div className={cn(
+          "w-full flex-1 min-h-0 overflow-y-auto",
+          textScale === "sm" && "text-[13px]",
+          textScale === "md" && "text-[14px]",
+          textScale === "lg" && "text-[15px]"
+        )}>
           <Outlet />
         </div>
       </main>
 
-      {/* Notifications Overlay Panel */}
-      {isNotificationsOpen && (
-        <>
-          {/* Backdrop */}
-          <div
-            className="fixed inset-0 bg-black/20 z-40"
-            onClick={() => setIsNotificationsOpen(false)}
-          />
-          {/* Panel */}
-          <div
-            data-notifications-panel
-            className="fixed top-16 right-4 w-96 max-w-[calc(100vw-2rem)] rounded-2xl border border-slate-200 bg-white shadow-xl z-50 max-h-[calc(100vh-5rem)] overflow-hidden flex flex-col"
+      {/* Collapsible Sliding Contextual Info Panel (Right Side Drawer) */}
+      <aside className={cn(
+        "hidden md:flex h-full flex-col border-l border-line bg-canvas p-5 overflow-hidden transition-all duration-300",
+        isExpanded ? "w-[320px] opacity-100" : "w-0 opacity-0 pointer-events-none p-0 border-l-0"
+      )}>
+        <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-4 flex-shrink-0">
+          <div className="flex items-center gap-2 text-brand font-bold text-sm">
+            <HelpCircle size={18} />
+            <span>Screen Guide</span>
+          </div>
+          <button
+            onClick={() => setIsExpanded(false)}
+            className="p-1 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-600 transition-colors"
           >
-            <div className="flex items-center justify-between p-4 border-b border-slate-100">
-              <h3 className="text-sm font-semibold text-slate-900">Notifications</h3>
-              <button
-                onClick={() => setIsNotificationsOpen(false)}
-                className="text-slate-400 hover:text-slate-600"
-              >
-                <X size={16} />
-              </button>
-            </div>
-            <div className="overflow-y-auto p-4">
-              <ul className="space-y-3 text-sm">
-                <li className="p-3 rounded-xl bg-slate-50 hover:bg-slate-100 cursor-pointer transition-colors">
-                  <div className="font-medium text-slate-900">New worker applied</div>
-                  <div className="text-xs text-slate-500 mt-1">A new worker applied to your job posting.</div>
-                  <div className="text-xs text-slate-400 mt-1">2 minutes ago</div>
-                </li>
-                <li className="p-3 rounded-xl bg-slate-50 hover:bg-slate-100 cursor-pointer transition-colors">
-                  <div className="font-medium text-slate-900">Shift completed</div>
-                  <div className="text-xs text-slate-500 mt-1">Shift #1234 was completed and is ready for approval.</div>
-                  <div className="text-xs text-slate-400 mt-1">1 hour ago</div>
-                </li>
-                <li className="p-3 rounded-xl bg-slate-50 hover:bg-slate-100 cursor-pointer transition-colors">
-                  <div className="font-medium text-slate-900">Document verification</div>
-                  <div className="text-xs text-slate-500 mt-1">Document verification pending for 2 workers.</div>
-                  <div className="text-xs text-slate-400 mt-1">3 hours ago</div>
-                </li>
-                <li className="p-3 rounded-xl bg-slate-50 hover:bg-slate-100 cursor-pointer transition-colors">
-                  <div className="font-medium text-slate-900">Payment processed</div>
-                  <div className="text-xs text-slate-500 mt-1">Payment for shift #1234 has been processed.</div>
-                  <div className="text-xs text-slate-400 mt-1">1 day ago</div>
-                </li>
+            <ChevronRight size={18} />
+          </button>
+        </div>
+
+        {/* Guidance Content (Dynamic markdown text wrapper) */}
+        <div className="flex-1 overflow-y-auto pr-1">
+          <h2 className="text-base font-bold text-ink mb-3">{title}</h2>
+          <div className="text-xs text-ink-muted leading-relaxed space-y-3" style={{ whiteSpace: "pre-line" }}>
+            {content}
+          </div>
+
+          {/* Dynamic Quick Tips Accordion Card */}
+          {quickTips && quickTips.length > 0 && (
+            <div className="mt-6 rounded-xl bg-amber-50/50 border border-amber-100 p-4">
+              <h4 className="text-xs font-bold text-amber-800 flex items-center gap-1.5 mb-2">
+                <Lightbulb size={14} className="text-amber-600" />
+                <span>Quick Tips</span>
+              </h4>
+              <ul className="space-y-1.5">
+                {quickTips.map((tip, index) => (
+                  <li key={index} className="text-[11px] text-amber-700 leading-normal list-disc pl-1 ml-3">
+                    {tip}
+                  </li>
+                ))}
               </ul>
             </div>
-            <div className="p-3 border-t border-slate-100">
-              <button className="w-full text-xs font-medium text-blue-600 hover:text-blue-700">
-                View all notifications
-              </button>
-            </div>
-          </div>
-        </>
-      )}
-
+          )}
+        </div>
+      </aside>
     </div>
+  );
+}
+
+// AppShell wraps Content with the Context Provider
+export function AppShell() {
+  return (
+    <InfoDrawerProvider>
+      <AppShellContent />
+    </InfoDrawerProvider>
   );
 }

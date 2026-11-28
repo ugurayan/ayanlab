@@ -6,11 +6,21 @@ import { Button } from "../../ui/components/Button";
 import { Input } from "../../ui/components/Input";
 import { P } from "../../security/permissions";
 import type { WorkLocation } from "../../api/services/staffing";
+import { useRegisterGuide } from "../../state/infoDrawer";
 
 export function LocationsPage() {
   const query = useWorkLocations();
   const [search, setSearch] = useState("");
   const [hits, setHits] = useState<Awaited<ReturnType<typeof apiSearchGooglePlaces>>>([]);
+
+  useRegisterGuide({
+    title: "Spatial & Location Assets",
+    content: "Define the exact work zones, check-in geofences, parking instructions, and physical layout settings.\n\nGeofence notice: Geofences are programmed based on the location coordinates. Staff can only clock-in if their GPS matches within a 200-meter radius of the pin.",
+    quickTips: [
+      "Attaching locations to appropriate Legal Entities is required for payroll tax calculations.",
+      "Add notes about parking and lockbox codes to reduce arrival delays."
+    ]
+  });
 
   return (
     <StaffingScreen<WorkLocation>

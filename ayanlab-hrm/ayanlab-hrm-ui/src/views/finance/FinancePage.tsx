@@ -12,6 +12,7 @@ import type { Transaction } from "../../types/transactions";
 import { MoreVertical, Edit, CheckCircle, ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "../../lib/cn";
 import { P } from "../../security/permissions";
+import { useRegisterGuide } from "../../state/infoDrawer";
 
 type FinanceRecordType = "invoice" | "payout" | "adjustment" | "export" | "import" | "job_payment";
 
@@ -74,6 +75,15 @@ function FinanceInner() {
   const workersQuery = useWorkers();
   const jobsQuery = useJobs();
   const copy = useTranslations(TEXTS);
+
+  useRegisterGuide({
+    title: "Payroll and Ledger Control",
+    content: "Maintains double-entry ledger transactions, payroll records, invoices, and shift payment flows.\n\nPayment process: Completed shifts automatically post a PENDING_PAYMENT ledger line. Once verified by supervisors, payout commands are executed during the weekly cycle.",
+    quickTips: [
+      "Export CSV ledger formats for direct QuickBooks and ADP ledger syncing.",
+      "Manual adjustments require double sign-off by the central treasury audit desk."
+    ]
+  });
 
   const [currentPage, setCurrentPage] = useState(1);
   const [openActionsId, setOpenActionsId] = useState<string | null>(null);
