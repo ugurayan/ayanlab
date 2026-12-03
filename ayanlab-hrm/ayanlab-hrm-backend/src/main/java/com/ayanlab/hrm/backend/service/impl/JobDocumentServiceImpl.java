@@ -19,10 +19,10 @@ import org.springframework.web.server.ResponseStatusException;
 @RequiredArgsConstructor
 public class JobDocumentServiceImpl implements JobDocumentService {
 
-    private static final String PERM_READ = "staffiq:job_documents:read";
-    private static final String PERM_CREATE = "staffiq:job_documents:create";
-    private static final String PERM_UPDATE = "staffiq:job_documents:update";
-    private static final String PERM_DELETE = "staffiq:job_documents:delete";
+    private static final String PERM_READ = "hrm:job_documents:read";
+    private static final String PERM_CREATE = "hrm:job_documents:create";
+    private static final String PERM_UPDATE = "hrm:job_documents:update";
+    private static final String PERM_DELETE = "hrm:job_documents:delete";
 
     private final JobDocumentRepository repository;
     private final HrmPlatformAuthorizationService platformAuthorization;

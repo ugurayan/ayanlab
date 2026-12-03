@@ -29,7 +29,7 @@ public class ApplicationController extends BaseController {
     private final ApplicationService service;
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:applications:read")
+    @RequirePermission("hrm:applications:read")
     public ResponseEntity<ApiResponse<List<Application>>> list(@ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "applications-list", "GET", BASE, headers, null, null);
         try {
@@ -43,7 +43,7 @@ public class ApplicationController extends BaseController {
     }
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:applications:read")
+    @RequirePermission("hrm:applications:read")
     public ResponseEntity<ApiResponse<Application>> get(
             @PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "applications-get", "GET", BASE + "/{id}", headers, null, Map.of("id", id));
@@ -58,7 +58,7 @@ public class ApplicationController extends BaseController {
     }
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:applications:create")
+    @RequirePermission("hrm:applications:create")
     public ResponseEntity<ApiResponse<Application>> create(
             @RequestBody Application body, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "applications-create", "POST", BASE, headers, body, null);
@@ -73,7 +73,7 @@ public class ApplicationController extends BaseController {
     }
 
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:applications:update")
+    @RequirePermission("hrm:applications:update")
     public ResponseEntity<ApiResponse<Application>> update(
             @PathVariable UUID id, @RequestBody Application body, @ClientHeaders ClientHeadersPayload headers) {
         body.setId(id);
@@ -89,7 +89,7 @@ public class ApplicationController extends BaseController {
     }
 
     @DeleteMapping("/{id}")
-    @RequirePermission("staffiq:applications:delete")
+    @RequirePermission("hrm:applications:delete")
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "applications-delete", "DELETE", BASE + "/{id}", headers, null, Map.of("id", id));
         try {

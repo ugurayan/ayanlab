@@ -29,7 +29,7 @@ public class ShiftTemplateController extends BaseController {
     private final ShiftTemplateService service;
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:shift_templates:read")
+    @RequirePermission("hrm:shift_templates:read")
     public ResponseEntity<ApiResponse<List<ShiftTemplate>>> list(@ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "shift-templates-list", "GET", BASE, headers, null, null);
         try {
@@ -43,7 +43,7 @@ public class ShiftTemplateController extends BaseController {
     }
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:shift_templates:read")
+    @RequirePermission("hrm:shift_templates:read")
     public ResponseEntity<ApiResponse<ShiftTemplate>> get(
             @PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "shift-templates-get", "GET", BASE + "/{id}", headers, null, Map.of("id", id));
@@ -58,7 +58,7 @@ public class ShiftTemplateController extends BaseController {
     }
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:shift_templates:create")
+    @RequirePermission("hrm:shift_templates:create")
     public ResponseEntity<ApiResponse<ShiftTemplate>> create(
             @RequestBody ShiftTemplate body, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "shift-templates-create", "POST", BASE, headers, body, null);
@@ -73,7 +73,7 @@ public class ShiftTemplateController extends BaseController {
     }
 
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:shift_templates:update")
+    @RequirePermission("hrm:shift_templates:update")
     public ResponseEntity<ApiResponse<ShiftTemplate>> update(
             @PathVariable UUID id, @RequestBody ShiftTemplate body, @ClientHeaders ClientHeadersPayload headers) {
         body.setId(id);
@@ -90,7 +90,7 @@ public class ShiftTemplateController extends BaseController {
 
 
     @PostMapping(value = "/{id}/instances", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:shift_templates:create")
+    @RequirePermission("hrm:shift_templates:create")
     public ResponseEntity<ApiResponse<java.util.List<com.ayanlab.hrm.backend.entity.Shift>>> generate(
             @PathVariable UUID id,
             @RequestBody com.ayanlab.hrm.backend.dto.request.GenerateShiftInstancesRequest body,
@@ -107,7 +107,7 @@ public class ShiftTemplateController extends BaseController {
     }
 
     @DeleteMapping("/{id}")
-    @RequirePermission("staffiq:shift_templates:delete")
+    @RequirePermission("hrm:shift_templates:delete")
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "shift-templates-delete", "DELETE", BASE + "/{id}", headers, null, Map.of("id", id));
         try {

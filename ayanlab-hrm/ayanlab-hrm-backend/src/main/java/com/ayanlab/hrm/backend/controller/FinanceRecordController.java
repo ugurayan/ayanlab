@@ -29,7 +29,7 @@ public class FinanceRecordController extends BaseController {
     private final FinanceRecordService service;
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:finance:read")
+    @RequirePermission("hrm:finance:read")
     public ResponseEntity<ApiResponse<List<FinanceRecord>>> list(@ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "finance_records-list", "GET", BASE, headers, null, null);
         try {
@@ -43,7 +43,7 @@ public class FinanceRecordController extends BaseController {
     }
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:finance:read")
+    @RequirePermission("hrm:finance:read")
     public ResponseEntity<ApiResponse<FinanceRecord>> get(
             @PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "finance_records-get", "GET", BASE + "/{id}", headers, null, Map.of("id", id));
@@ -58,7 +58,7 @@ public class FinanceRecordController extends BaseController {
     }
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:finance:create")
+    @RequirePermission("hrm:finance:create")
     public ResponseEntity<ApiResponse<FinanceRecord>> create(
             @RequestBody FinanceRecord body, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "finance_records-create", "POST", BASE, headers, body, null);
@@ -73,7 +73,7 @@ public class FinanceRecordController extends BaseController {
     }
 
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:finance:update")
+    @RequirePermission("hrm:finance:update")
     public ResponseEntity<ApiResponse<FinanceRecord>> update(
             @PathVariable UUID id, @RequestBody FinanceRecord body, @ClientHeaders ClientHeadersPayload headers) {
         body.setId(id);
@@ -89,7 +89,7 @@ public class FinanceRecordController extends BaseController {
     }
 
     @DeleteMapping("/{id}")
-    @RequirePermission("staffiq:finance:delete")
+    @RequirePermission("hrm:finance:delete")
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "finance_records-delete", "DELETE", BASE + "/{id}", headers, null, Map.of("id", id));
         try {

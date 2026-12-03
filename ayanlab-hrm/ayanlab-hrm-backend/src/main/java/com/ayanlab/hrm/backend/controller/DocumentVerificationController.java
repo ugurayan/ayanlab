@@ -29,7 +29,7 @@ public class DocumentVerificationController extends BaseController {
     private final DocumentVerificationService service;
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:verification:read")
+    @RequirePermission("hrm:verification:read")
     public ResponseEntity<ApiResponse<List<DocumentVerification>>> list(@ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "document_verifications-list", "GET", BASE, headers, null, null);
         try {
@@ -43,7 +43,7 @@ public class DocumentVerificationController extends BaseController {
     }
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:verification:read")
+    @RequirePermission("hrm:verification:read")
     public ResponseEntity<ApiResponse<DocumentVerification>> get(
             @PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "document_verifications-get", "GET", BASE + "/{id}", headers, null, Map.of("id", id));
@@ -58,7 +58,7 @@ public class DocumentVerificationController extends BaseController {
     }
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:verification:create")
+    @RequirePermission("hrm:verification:create")
     public ResponseEntity<ApiResponse<DocumentVerification>> create(
             @RequestBody DocumentVerification body, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "document_verifications-create", "POST", BASE, headers, body, null);
@@ -73,7 +73,7 @@ public class DocumentVerificationController extends BaseController {
     }
 
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:verification:update")
+    @RequirePermission("hrm:verification:update")
     public ResponseEntity<ApiResponse<DocumentVerification>> update(
             @PathVariable UUID id, @RequestBody DocumentVerification body, @ClientHeaders ClientHeadersPayload headers) {
         body.setId(id);
@@ -89,7 +89,7 @@ public class DocumentVerificationController extends BaseController {
     }
 
     @DeleteMapping("/{id}")
-    @RequirePermission("staffiq:verification:delete")
+    @RequirePermission("hrm:verification:delete")
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "document_verifications-delete", "DELETE", BASE + "/{id}", headers, null, Map.of("id", id));
         try {

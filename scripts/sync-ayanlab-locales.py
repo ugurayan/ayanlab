@@ -30,7 +30,7 @@ def load_catalog():
 
 
 def patch_navigation_seed(locales: list) -> None:
-    path = ROOT / "ayanlab-hrm/ayanlab-hrm-backend/src/main/resources/db/staffiq-navigation-seed.json"
+    path = ROOT / "ayanlab-hrm/ayanlab-hrm-backend/src/main/resources/db/hrm-navigation-seed.json"
     root = json.loads(path.read_text(encoding="utf-8"))
     root["locales"] = [
         {

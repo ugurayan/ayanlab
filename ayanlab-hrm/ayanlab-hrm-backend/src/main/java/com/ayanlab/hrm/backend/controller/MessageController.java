@@ -29,7 +29,7 @@ public class MessageController extends BaseController {
     private final MessageService service;
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:inbox:read")
+    @RequirePermission("hrm:inbox:read")
     public ResponseEntity<ApiResponse<List<Message>>> list(@ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "messages-list", "GET", BASE, headers, null, null);
         try {
@@ -43,7 +43,7 @@ public class MessageController extends BaseController {
     }
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:inbox:read")
+    @RequirePermission("hrm:inbox:read")
     public ResponseEntity<ApiResponse<Message>> get(
             @PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "messages-get", "GET", BASE + "/{id}", headers, null, Map.of("id", id));
@@ -58,7 +58,7 @@ public class MessageController extends BaseController {
     }
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:inbox:create")
+    @RequirePermission("hrm:inbox:create")
     public ResponseEntity<ApiResponse<Message>> create(
             @RequestBody Message body, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "messages-create", "POST", BASE, headers, body, null);
@@ -73,7 +73,7 @@ public class MessageController extends BaseController {
     }
 
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:inbox:update")
+    @RequirePermission("hrm:inbox:update")
     public ResponseEntity<ApiResponse<Message>> update(
             @PathVariable UUID id, @RequestBody Message body, @ClientHeaders ClientHeadersPayload headers) {
         body.setId(id);
@@ -89,7 +89,7 @@ public class MessageController extends BaseController {
     }
 
     @DeleteMapping("/{id}")
-    @RequirePermission("staffiq:inbox:delete")
+    @RequirePermission("hrm:inbox:delete")
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "messages-delete", "DELETE", BASE + "/{id}", headers, null, Map.of("id", id));
         try {

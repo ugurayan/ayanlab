@@ -19,10 +19,10 @@ import org.springframework.web.server.ResponseStatusException;
 @RequiredArgsConstructor
 public class MessageServiceImpl implements MessageService {
 
-    private static final String PERM_READ = "staffiq:inbox:read";
-    private static final String PERM_CREATE = "staffiq:inbox:create";
-    private static final String PERM_UPDATE = "staffiq:inbox:update";
-    private static final String PERM_DELETE = "staffiq:inbox:delete";
+    private static final String PERM_READ = "hrm:inbox:read";
+    private static final String PERM_CREATE = "hrm:inbox:create";
+    private static final String PERM_UPDATE = "hrm:inbox:update";
+    private static final String PERM_DELETE = "hrm:inbox:delete";
 
     private final MessageRepository repository;
     private final HrmPlatformAuthorizationService platformAuthorization;

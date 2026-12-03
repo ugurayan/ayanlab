@@ -19,10 +19,10 @@ import org.springframework.web.server.ResponseStatusException;
 @RequiredArgsConstructor
 public class WorkExperienceServiceImpl implements WorkExperienceService {
 
-    private static final String PERM_READ = "staffiq:experiences:read";
-    private static final String PERM_CREATE = "staffiq:experiences:create";
-    private static final String PERM_UPDATE = "staffiq:experiences:update";
-    private static final String PERM_DELETE = "staffiq:experiences:delete";
+    private static final String PERM_READ = "hrm:experiences:read";
+    private static final String PERM_CREATE = "hrm:experiences:create";
+    private static final String PERM_UPDATE = "hrm:experiences:update";
+    private static final String PERM_DELETE = "hrm:experiences:delete";
 
     private final WorkExperienceRepository repository;
     private final HrmPlatformAuthorizationService platformAuthorization;

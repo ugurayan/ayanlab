@@ -19,10 +19,10 @@ import org.springframework.web.server.ResponseStatusException;
 @RequiredArgsConstructor
 public class JobRoleCategoryServiceImpl implements JobRoleCategoryService {
 
-    private static final String PERM_READ = "staffiq:industries:read";
-    private static final String PERM_CREATE = "staffiq:industries:create";
-    private static final String PERM_UPDATE = "staffiq:industries:update";
-    private static final String PERM_DELETE = "staffiq:industries:delete";
+    private static final String PERM_READ = "hrm:industries:read";
+    private static final String PERM_CREATE = "hrm:industries:create";
+    private static final String PERM_UPDATE = "hrm:industries:update";
+    private static final String PERM_DELETE = "hrm:industries:delete";
 
     private final JobRoleCategoryRepository repository;
     private final HrmPlatformAuthorizationService platformAuthorization;

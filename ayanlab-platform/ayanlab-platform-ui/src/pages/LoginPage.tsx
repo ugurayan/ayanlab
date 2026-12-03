@@ -131,12 +131,12 @@ export function LoginPage() {
             className="muted"
             style={{ display: "block", width: "100%", textAlign: "left" }}
             onClick={() => {
-              setAppCode("staffiq");
+              setAppCode("hrm");
               setEmail("next.is.future@icloud.com");
               setPassword("password");
             }}
           >
-            staffiq → next.is.future@icloud.com / password
+            hrm → next.is.future@icloud.com / password
           </button>
         </div>
 

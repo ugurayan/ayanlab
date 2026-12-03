@@ -11,11 +11,11 @@ export const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? "http://localhost
  */
 export const authApiBaseUrl = import.meta.env.VITE_AUTH_API_BASE_URL ?? "";
 
-/** StaffIQ / HRM app id from platform apps catalog. */
+/** HRM app id from platform apps catalog. */
 export const appId =
   import.meta.env.VITE_APP_ID ?? "f01ae844-85fd-48a0-90ed-8bdd7e0e48a6";
 
-export const appKey = import.meta.env.VITE_APP_KEY ?? "staffiq";
+export const appKey = import.meta.env.VITE_APP_KEY ?? "hrm";
 
 export const http = axios.create({
   baseURL: apiBaseUrl,
@@ -64,7 +64,7 @@ authHttp.interceptors.request.use((config) => {
 
 /** Sent by the backend when the access token predates a role/permission change. */
 const AUTHZ_STALE_HEADER = "x-authz-stale";
-export const AUTH_USER_REFRESHED_EVENT = "staffiq:auth-user-refreshed";
+export const AUTH_USER_REFRESHED_EVENT = "hrm:auth-user-refreshed";
 
 let refreshInFlight: Promise<boolean> | null = null;
 

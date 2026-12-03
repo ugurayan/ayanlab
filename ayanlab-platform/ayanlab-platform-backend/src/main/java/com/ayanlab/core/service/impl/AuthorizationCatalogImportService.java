@@ -263,9 +263,9 @@ public class AuthorizationCatalogImportService {
         }
     }
 
-    /** Same bytes as HRM {@code Ids.parse("staffiq-org:" + code)} so both sides share one organization id. */
+    /** Same bytes as HRM {@code Ids.parse("hrm-org:" + code)} so both sides share one organization id. */
     static UUID stableOrganizationId(String code) {
-        return UUID.nameUUIDFromBytes(("staffiq-org:" + code).getBytes(StandardCharsets.UTF_8));
+        return UUID.nameUUIDFromBytes(("hrm-org:" + code).getBytes(StandardCharsets.UTF_8));
     }
 
     private static ProfileTenancyEnum parseTenancy(String value) {

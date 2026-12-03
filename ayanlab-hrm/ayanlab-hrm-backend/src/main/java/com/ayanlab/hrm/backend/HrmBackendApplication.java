@@ -7,7 +7,7 @@ import org.springframework.context.annotation.ComponentScan;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 
 /**
- * StaffIQ (HRM) backend — domain API under {@code /hrm/api/**}.
+ * HRM (HRM) backend — domain API under {@code /hrm/api/**}.
  * Auth/JWT: always {@code ayanlab-platform-backend} ({@code /auth/api/**}); token validation via platform-core.
  */
 @SpringBootApplication

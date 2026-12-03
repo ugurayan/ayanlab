@@ -14,9 +14,9 @@ export function OrgsPage() {
       subtitle="Staffing profile for a platform organization"
       empty="No organization profiles yet."
       read={P.orgsRead}
-      create="staffiq:organizations:create"
-      update="staffiq:organizations:update"
-      remove="staffiq:organizations:delete"
+      create="hrm:organizations:create"
+      update="hrm:organizations:update"
+      remove="hrm:organizations:delete"
       columns={[
         { key: "name", label: "Name" },
         { key: "email", label: "Email" },

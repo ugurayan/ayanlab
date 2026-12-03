@@ -29,7 +29,7 @@ public class SystemAuditController extends BaseController {
     private final SystemAuditService service;
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:audit:read")
+    @RequirePermission("hrm:audit:read")
     public ResponseEntity<ApiResponse<List<SystemAudit>>> list(@ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "system_audits-list", "GET", BASE, headers, null, null);
         try {
@@ -43,7 +43,7 @@ public class SystemAuditController extends BaseController {
     }
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:audit:read")
+    @RequirePermission("hrm:audit:read")
     public ResponseEntity<ApiResponse<SystemAudit>> get(
             @PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "system_audits-get", "GET", BASE + "/{id}", headers, null, Map.of("id", id));
@@ -58,7 +58,7 @@ public class SystemAuditController extends BaseController {
     }
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:audit:create")
+    @RequirePermission("hrm:audit:create")
     public ResponseEntity<ApiResponse<SystemAudit>> create(
             @RequestBody SystemAudit body, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "system_audits-create", "POST", BASE, headers, body, null);
@@ -73,7 +73,7 @@ public class SystemAuditController extends BaseController {
     }
 
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:audit:update")
+    @RequirePermission("hrm:audit:update")
     public ResponseEntity<ApiResponse<SystemAudit>> update(
             @PathVariable UUID id, @RequestBody SystemAudit body, @ClientHeaders ClientHeadersPayload headers) {
         body.setId(id);
@@ -89,7 +89,7 @@ public class SystemAuditController extends BaseController {
     }
 
     @DeleteMapping("/{id}")
-    @RequirePermission("staffiq:audit:delete")
+    @RequirePermission("hrm:audit:delete")
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "system_audits-delete", "DELETE", BASE + "/{id}", headers, null, Map.of("id", id));
         try {

@@ -19,10 +19,10 @@ import org.springframework.web.server.ResponseStatusException;
 @RequiredArgsConstructor
 public class JobTemplateServiceImpl implements JobTemplateService {
 
-    private static final String PERM_READ = "staffiq:job_templates:read";
-    private static final String PERM_CREATE = "staffiq:job_templates:create";
-    private static final String PERM_UPDATE = "staffiq:job_templates:update";
-    private static final String PERM_DELETE = "staffiq:job_templates:delete";
+    private static final String PERM_READ = "hrm:job_templates:read";
+    private static final String PERM_CREATE = "hrm:job_templates:create";
+    private static final String PERM_UPDATE = "hrm:job_templates:update";
+    private static final String PERM_DELETE = "hrm:job_templates:delete";
 
     private final JobTemplateRepository repository;
     private final HrmPlatformAuthorizationService platformAuthorization;

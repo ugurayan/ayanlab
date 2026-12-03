@@ -21,7 +21,7 @@ public class NavigationSeedLoader implements ApplicationRunner {
     public void run(ApplicationArguments args) throws Exception {
         if (!dataProperties.isReloadNavigationOnStartup()) {
             System.out.println(
-                    "[NavigationSeedLoader] Disabled (staffiq.db.reload-navigation-on-startup=false)");
+                    "[NavigationSeedLoader] Disabled (hrm.db.reload-navigation-on-startup=false)");
             return;
         }
         navigationSeedService.reloadFromClasspathResource();

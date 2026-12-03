@@ -19,10 +19,10 @@ import org.springframework.web.server.ResponseStatusException;
 @RequiredArgsConstructor
 public class ExpertiseLevelServiceImpl implements ExpertiseLevelService {
 
-    private static final String PERM_READ = "staffiq:expertise_levels:read";
-    private static final String PERM_CREATE = "staffiq:expertise_levels:create";
-    private static final String PERM_UPDATE = "staffiq:expertise_levels:update";
-    private static final String PERM_DELETE = "staffiq:expertise_levels:delete";
+    private static final String PERM_READ = "hrm:expertise_levels:read";
+    private static final String PERM_CREATE = "hrm:expertise_levels:create";
+    private static final String PERM_UPDATE = "hrm:expertise_levels:update";
+    private static final String PERM_DELETE = "hrm:expertise_levels:delete";
 
     private final ExpertiseLevelRepository repository;
     private final HrmPlatformAuthorizationService platformAuthorization;

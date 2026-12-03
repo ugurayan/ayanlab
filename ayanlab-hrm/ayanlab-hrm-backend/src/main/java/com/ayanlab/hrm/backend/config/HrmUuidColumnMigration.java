@@ -23,14 +23,14 @@ import org.springframework.context.annotation.Configuration;
  */
 @Slf4j
 @Configuration
-public class StaffiqUuidColumnMigration {
+public class HrmUuidColumnMigration {
 
     private static final Set<String> ID_COLUMNS = Set.of(
             "id", "profileId", "orgId", "workerId", "platformUserId", "platformRecordId", "shiftId", "locationId");
     private static final Set<String> SKIP_TABLES = Set.of("MenuItem", "MenuItemLabel", "Locale", "MockRecord");
 
     @Bean
-    public HibernatePropertiesCustomizer staffiqUuidColumns(DataSource dataSource) {
+    public HibernatePropertiesCustomizer hrmUuidColumns(DataSource dataSource) {
         migrate(dataSource);
         return properties -> {};
     }
@@ -53,7 +53,7 @@ public class StaffiqUuidColumnMigration {
             dropColumnIfExists(connection, "Organization", "country");
             relaxNonKeyNotNull(connection);
         } catch (Exception ex) {
-            log.warn("StaffIQ UUID column migration skipped: {}", ex.getMessage());
+            log.warn("HRM UUID column migration skipped: {}", ex.getMessage());
         }
     }
 
@@ -64,7 +64,7 @@ public class StaffiqUuidColumnMigration {
                 JOIN pg_namespace n ON n.oid = c.relnamespace
                 JOIN pg_attribute a ON a.attrelid = c.oid
                 JOIN pg_type t ON t.oid = a.atttypid
-                WHERE n.nspname = 'staffiq'
+                WHERE n.nspname = 'hrm'
                   AND c.relkind = 'r'
                   AND a.attnum > 0
                   AND NOT a.attisdropped
@@ -84,7 +84,7 @@ public class StaffiqUuidColumnMigration {
     }
 
     private void convert(Connection connection, String table, String column) throws Exception {
-        String qualified = "staffiq.\"" + table + "\"";
+        String qualified = "hrm.\"" + table + "\"";
         String tmp = column + "__uuid";
         try (Statement statement = connection.createStatement()) {
             statement.execute("ALTER TABLE " + qualified + " ADD COLUMN IF NOT EXISTS \"" + tmp + "\" uuid");
@@ -113,7 +113,7 @@ public class StaffiqUuidColumnMigration {
                 statement.execute("ALTER TABLE " + qualified + " ADD PRIMARY KEY (\"" + column + "\")");
             }
         }
-        log.info("Converted staffiq.{}.{} to uuid", table, column);
+        log.info("Converted hrm.{}.{} to uuid", table, column);
     }
 
     private void convertTimestamp(Connection connection, String table, String column) {
@@ -123,7 +123,7 @@ public class StaffiqUuidColumnMigration {
                 JOIN pg_namespace n ON n.oid = c.relnamespace
                 JOIN pg_attribute a ON a.attrelid = c.oid
                 JOIN pg_type t ON t.oid = a.atttypid
-                WHERE n.nspname = 'staffiq' AND c.relname = ? AND a.attname = ?
+                WHERE n.nspname = 'hrm' AND c.relname = ? AND a.attname = ?
                 """;
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, table);
@@ -141,7 +141,7 @@ public class StaffiqUuidColumnMigration {
             log.warn("Could not inspect {}.{}: {}", table, column, ex.getMessage());
             return;
         }
-        String alter = "ALTER TABLE staffiq.\"" + table + "\" ALTER COLUMN \"" + column
+        String alter = "ALTER TABLE hrm.\"" + table + "\" ALTER COLUMN \"" + column
                 + "\" TYPE timestamptz USING CASE WHEN \"" + column + "\" IS NULL OR \"" + column
                 + "\" = '' THEN NULL ELSE \"" + column + "\"::timestamptz END";
         try (Statement statement = connection.createStatement()) {
@@ -154,7 +154,7 @@ public class StaffiqUuidColumnMigration {
     private void dropColumnIfExists(Connection connection, String table, String column) {
         String exists = """
                 SELECT 1 FROM information_schema.columns
-                WHERE table_schema = 'staffiq' AND table_name = ? AND column_name = ?
+                WHERE table_schema = 'hrm' AND table_name = ? AND column_name = ?
                 """;
         try (PreparedStatement statement = connection.prepareStatement(exists)) {
             statement.setString(1, table);
@@ -169,8 +169,8 @@ public class StaffiqUuidColumnMigration {
             return;
         }
         try (Statement statement = connection.createStatement()) {
-            statement.execute("ALTER TABLE staffiq.\"" + table + "\" DROP COLUMN \"" + column + "\" CASCADE");
-            log.info("Dropped leftover column staffiq.{}.{}", table, column);
+            statement.execute("ALTER TABLE hrm.\"" + table + "\" DROP COLUMN \"" + column + "\" CASCADE");
+            log.info("Dropped leftover column hrm.{}.{}", table, column);
         } catch (Exception ex) {
             log.warn("Could not drop {}.{}: {}", table, column, ex.getMessage());
         }
@@ -182,7 +182,7 @@ public class StaffiqUuidColumnMigration {
                 FROM pg_attribute a
                 JOIN pg_class c ON c.oid = a.attrelid
                 JOIN pg_namespace n ON n.oid = c.relnamespace
-                WHERE n.nspname = 'staffiq'
+                WHERE n.nspname = 'hrm'
                   AND c.relkind = 'r'
                   AND a.attnum > 0
                   AND NOT a.attisdropped
@@ -200,18 +200,18 @@ public class StaffiqUuidColumnMigration {
                 columns.add(new String[] {rs.getString(1), rs.getString(2)});
             }
         } catch (Exception ex) {
-            log.warn("Could not list staffiq NOT NULL columns: {}", ex.getMessage());
+            log.warn("Could not list hrm NOT NULL columns: {}", ex.getMessage());
             return;
         }
         for (String[] column : columns) {
             try (Statement statement = connection.createStatement()) {
-                statement.execute("ALTER TABLE staffiq.\"" + column[0] + "\" ALTER COLUMN \"" + column[1] + "\" DROP NOT NULL");
+                statement.execute("ALTER TABLE hrm.\"" + column[0] + "\" ALTER COLUMN \"" + column[1] + "\" DROP NOT NULL");
             } catch (Exception ex) {
                 log.warn("Could not relax {}.{}: {}", column[0], column[1], ex.getMessage());
             }
         }
         if (!columns.isEmpty()) {
-            log.info("Relaxed NOT NULL on {} leftover staffiq columns", columns.size());
+            log.info("Relaxed NOT NULL on {} leftover hrm columns", columns.size());
         }
     }
 

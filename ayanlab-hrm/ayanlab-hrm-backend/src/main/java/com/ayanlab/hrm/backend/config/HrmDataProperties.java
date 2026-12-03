@@ -6,10 +6,12 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 
 @Getter
 @Setter
-@ConfigurationProperties(prefix = "staffiq.db")
+@ConfigurationProperties(prefix = "hrm.db")
 public class HrmDataProperties {
     private boolean reloadMockDataOnStartup = true;
-    private String mockDataResource = "classpath:db/staffiq-mock-data.json";
+    private String mockDataResource = "classpath:db/hrm-mock-data.json";
     private boolean reloadNavigationOnStartup = true;
-    private String navigationSeedResource = "classpath:db/staffiq-navigation-seed.json";
+    private String navigationSeedResource = "classpath:db/hrm-navigation-seed.json";
+    /** Industries + job roles; reloaded on every startup with mock data. */
+    private String jobCatalogResource = "classpath:db/hrm-job-catalog.json";
 }

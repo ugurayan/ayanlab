@@ -29,7 +29,7 @@ public class OrganizationController extends BaseController {
     private final OrganizationService service;
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:organizations:read")
+    @RequirePermission("hrm:organizations:read")
     public ResponseEntity<ApiResponse<List<Organization>>> list(@ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "organizations-list", "GET", BASE, headers, null, null);
         try {
@@ -43,7 +43,7 @@ public class OrganizationController extends BaseController {
     }
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:organizations:read")
+    @RequirePermission("hrm:organizations:read")
     public ResponseEntity<ApiResponse<Organization>> get(
             @PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "organizations-get", "GET", BASE + "/{id}", headers, null, Map.of("id", id));
@@ -58,7 +58,7 @@ public class OrganizationController extends BaseController {
     }
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:organizations:create")
+    @RequirePermission("hrm:organizations:create")
     public ResponseEntity<ApiResponse<Organization>> create(
             @RequestBody Organization body, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "organizations-create", "POST", BASE, headers, body, null);
@@ -73,7 +73,7 @@ public class OrganizationController extends BaseController {
     }
 
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:organizations:update")
+    @RequirePermission("hrm:organizations:update")
     public ResponseEntity<ApiResponse<Organization>> update(
             @PathVariable UUID id, @RequestBody Organization body, @ClientHeaders ClientHeadersPayload headers) {
         body.setId(id);
@@ -89,7 +89,7 @@ public class OrganizationController extends BaseController {
     }
 
     @DeleteMapping("/{id}")
-    @RequirePermission("staffiq:organizations:delete")
+    @RequirePermission("hrm:organizations:delete")
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "organizations-delete", "DELETE", BASE + "/{id}", headers, null, Map.of("id", id));
         try {

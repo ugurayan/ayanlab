@@ -22,7 +22,7 @@ import java.util.*;
 
 /**
  * Imports the platform-owned app catalogs ({@code db/authz/*.json}, schema v2) and {@code db/menu-catalog.json}.
- * App backends that own their catalog (e.g. HRM / staffiq) publish it via the internal catalog endpoint instead.
+ * App backends that own their catalog (e.g. HRM / hrm) publish it via the internal catalog endpoint instead.
  */
 @Slf4j
 @AuthSeedSurface

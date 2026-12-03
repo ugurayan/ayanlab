@@ -114,12 +114,12 @@ Auth API: `POST http://localhost:8102/auth/api/login` — **application (appKey)
 | **Core** | `admin@core.local` | `Admin123!` |
 | **Core** | `ugur.ayan@gmail.com` | `superadmin` |
 | **Core** | `ugur.ayan.us@gmail.com` | `admin` |
-| **StaffIQ** | `next.is.future@icloud.com` | `password` |
-| **StaffIQ** | `admin@acme.test` | `password` |
+| **HRM** | `next.is.future@icloud.com` | `password` |
+| **HRM** | `admin@acme.test` | `password` |
 
-Yanlış app + doğru şifre yine de `Invalid email or password` döner (ör. Core seçiliyken StaffIQ kullanıcısı).
+Yanlış app + doğru şifre yine de `Invalid email or password` döner (ör. Core seçiliyken HRM kullanıcısı).
 
-### HRM / StaffIQ UI (`:3104`)
+### HRM UI (`:3104`)
 
 Auth platform’a gider; ekran verisi mock (`VITE_USE_MOCKS=true`). **Şifre (hepsi):** `password`
 

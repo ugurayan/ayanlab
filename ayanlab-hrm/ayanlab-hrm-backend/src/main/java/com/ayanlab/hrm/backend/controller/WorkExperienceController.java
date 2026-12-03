@@ -29,7 +29,7 @@ public class WorkExperienceController extends BaseController {
     private final WorkExperienceService service;
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:experiences:read")
+    @RequirePermission("hrm:experiences:read")
     public ResponseEntity<ApiResponse<List<WorkExperience>>> list(@ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "work_experiences-list", "GET", BASE, headers, null, null);
         try {
@@ -43,7 +43,7 @@ public class WorkExperienceController extends BaseController {
     }
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:experiences:read")
+    @RequirePermission("hrm:experiences:read")
     public ResponseEntity<ApiResponse<WorkExperience>> get(
             @PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "work_experiences-get", "GET", BASE + "/{id}", headers, null, Map.of("id", id));
@@ -58,7 +58,7 @@ public class WorkExperienceController extends BaseController {
     }
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:experiences:create")
+    @RequirePermission("hrm:experiences:create")
     public ResponseEntity<ApiResponse<WorkExperience>> create(
             @RequestBody WorkExperience body, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "work_experiences-create", "POST", BASE, headers, body, null);
@@ -73,7 +73,7 @@ public class WorkExperienceController extends BaseController {
     }
 
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:experiences:update")
+    @RequirePermission("hrm:experiences:update")
     public ResponseEntity<ApiResponse<WorkExperience>> update(
             @PathVariable UUID id, @RequestBody WorkExperience body, @ClientHeaders ClientHeadersPayload headers) {
         body.setId(id);
@@ -89,7 +89,7 @@ public class WorkExperienceController extends BaseController {
     }
 
     @DeleteMapping("/{id}")
-    @RequirePermission("staffiq:experiences:delete")
+    @RequirePermission("hrm:experiences:delete")
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "work_experiences-delete", "DELETE", BASE + "/{id}", headers, null, Map.of("id", id));
         try {

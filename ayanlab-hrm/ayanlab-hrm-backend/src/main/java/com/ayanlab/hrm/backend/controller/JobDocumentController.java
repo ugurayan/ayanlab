@@ -28,7 +28,7 @@ public class JobDocumentController extends BaseController {
     private final JobDocumentService service;
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:job_documents:read")
+    @RequirePermission("hrm:job_documents:read")
     public ResponseEntity<ApiResponse<List<JobDocument>>> list(@ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "job_documents-list", "GET", BASE, headers, null, null);
         try {
@@ -42,7 +42,7 @@ public class JobDocumentController extends BaseController {
     }
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:job_documents:read")
+    @RequirePermission("hrm:job_documents:read")
     public ResponseEntity<ApiResponse<JobDocument>> get(
             @PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "job_documents-get", "GET", BASE + "/{id}", headers, null, Map.of("id", id));
@@ -57,7 +57,7 @@ public class JobDocumentController extends BaseController {
     }
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:job_documents:create")
+    @RequirePermission("hrm:job_documents:create")
     public ResponseEntity<ApiResponse<JobDocument>> create(
             @RequestBody JobDocument body, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "job_documents-create", "POST", BASE, headers, body, null);
@@ -72,7 +72,7 @@ public class JobDocumentController extends BaseController {
     }
 
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:job_documents:update")
+    @RequirePermission("hrm:job_documents:update")
     public ResponseEntity<ApiResponse<JobDocument>> update(
             @PathVariable UUID id, @RequestBody JobDocument body, @ClientHeaders ClientHeadersPayload headers) {
         body.setId(id);
@@ -88,7 +88,7 @@ public class JobDocumentController extends BaseController {
     }
 
     @DeleteMapping("/{id}")
-    @RequirePermission("staffiq:job_documents:delete")
+    @RequirePermission("hrm:job_documents:delete")
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "job_documents-delete", "DELETE", BASE + "/{id}", headers, null, Map.of("id", id));
         try {

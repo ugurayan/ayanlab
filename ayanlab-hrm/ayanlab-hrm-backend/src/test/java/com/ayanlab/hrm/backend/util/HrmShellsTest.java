@@ -12,7 +12,7 @@ class HrmShellsTest {
     void organizationAdminStaysOnTheEmployerShell() {
         assertThat(HrmShells.available(ctx(
                 Set.of("ORG_ADMIN"),
-                Set.of("staffiq:organizations:read", "staffiq:shifts:create", "staffiq:applications:create"))))
+                Set.of("hrm:organizations:read", "hrm:shifts:create", "hrm:applications:create"))))
                 .containsExactly("employer");
     }
 
@@ -20,7 +20,7 @@ class HrmShellsTest {
     void workerRoleOpensOnlyTheWorkerShell() {
         assertThat(HrmShells.available(ctx(
                 Set.of("WORKER"),
-                Set.of("staffiq:applications:create", "staffiq:jobs:read"))))
+                Set.of("hrm:applications:create", "hrm:jobs:read"))))
                 .containsExactly("worker");
     }
 
@@ -28,19 +28,19 @@ class HrmShellsTest {
     void bothRolesOpenEmployerAndWorker() {
         assertThat(HrmShells.available(ctx(
                 Set.of("ORG_ADMIN", "WORKER"),
-                Set.of("staffiq:organizations:read", "staffiq:applications:create"))))
+                Set.of("hrm:organizations:read", "hrm:applications:create"))))
                 .containsExactly("employer", "worker");
     }
 
     @Test
     void platformGrantOpensEveryShell() {
-        assertThat(HrmShells.available(ctx(Set.of("PLATFORM_ADMIN"), Set.of("staffiq:*:*"))))
+        assertThat(HrmShells.available(ctx(Set.of("PLATFORM_ADMIN"), Set.of("hrm:*:*"))))
                 .containsExactly("employer", "worker", "admin");
     }
 
     @Test
     void platformRoleOpensEveryShellWithoutAWildcardGrant() {
-        assertThat(HrmShells.available(ctx(Set.of("PLATFORM_ADMIN"), Set.of("staffiq:dashboard:read"))))
+        assertThat(HrmShells.available(ctx(Set.of("PLATFORM_ADMIN"), Set.of("hrm:dashboard:read"))))
                 .containsExactly("employer", "worker", "admin");
     }
 

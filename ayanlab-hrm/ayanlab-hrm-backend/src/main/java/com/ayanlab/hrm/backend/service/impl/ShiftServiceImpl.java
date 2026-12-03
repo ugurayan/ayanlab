@@ -22,10 +22,10 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class ShiftServiceImpl implements ShiftService {
 
-    private static final String PERM_READ = "staffiq:shifts:read";
-    private static final String PERM_CREATE = "staffiq:shifts:create";
-    private static final String PERM_UPDATE = "staffiq:shifts:update";
-    private static final String PERM_DELETE = "staffiq:shifts:delete";
+    private static final String PERM_READ = "hrm:shifts:read";
+    private static final String PERM_CREATE = "hrm:shifts:create";
+    private static final String PERM_UPDATE = "hrm:shifts:update";
+    private static final String PERM_DELETE = "hrm:shifts:delete";
     private static final String OWNER = "INSTANCE";
 
     private final ShiftRepository repository;

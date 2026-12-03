@@ -17,7 +17,7 @@ Tüm ürünlerin paylaştığı **platform**: uygulama kataloğu, RBAC, abonelik
 - **Role**, **Permission**, **PolicyGroup**, join tabloları
 - **ProfileRole**, **ProfilePermission**, **ProfilePolicyGroup**
 - **AuthorizationResolverService** → `EffectiveAuthorization`
-- Permission kodu: `{app}:{resource}:{action}`; grant'larda `*` (ör. `staffiq:shifts:*`, `ipms:*:*`)
+- Permission kodu: `{app}:{resource}:{action}`; grant'larda `*` (ör. `hrm:shifts:*`, `ipms:*:*`)
 - Rol'ler app-scoped (`Role.appId`)
 - Rol → PolicyGroup → Permission tek yol; doğrudan rol izni (`RolePermission`) ve `ApplicationRole` kaldırıldı. Eski tablolar açılış migrasyonunda `*_legacy` olarak yeniden adlandırılır (silinmez).
 - Seed: `db/authz/{core,ipms}.json` (catalog v2), `apps-catalog.json`
@@ -47,7 +47,7 @@ Tüm ürünlerin paylaştığı **platform**: uygulama kataloğu, RBAC, abonelik
 | `ipms` | `ayanlab-pms` | site manager, tenant, vendor, owner |
 | `crm` | `ayanlab-crm` | org admin, staff, customer, vendor |
 | `vault` | `ayanlab-vault` | personal, org member |
-| `staffiq` | `ayanlab-hrm` | worker, hiring mgr (InstaWork) |
+| `hrm` | `ayanlab-hrm` | worker, hiring mgr (InstaWork) |
 | `booking` | `ayanlab-booking` | provider, customer |
 | `comm` | `ayanlab-comm` | school admin, parent, student, staff (i18n SMS/email) |
 

@@ -91,7 +91,7 @@ function isShell(value: string): value is HrmShell {
 }
 
 function hasPerm(perms: string[], code: string): boolean {
-  if (perms.includes(code) || perms.includes("staffiq:*:*")) return true;
+  if (perms.includes(code) || perms.includes("hrm:*:*")) return true;
   const [app, resource, action] = code.split(":");
   return perms.some((grant) => {
     const parts = grant.split(":");
@@ -107,15 +107,15 @@ export function shellsFor(user: User | null): HrmShell[] {
   const roles = user?.roles ?? [];
   const perms = user?.permissions ?? [];
   const roleHit = (set: Set<string>) => roles.some((role) => set.has(role));
-  const wildcard = hasPerm(perms, "staffiq:*:*");
+  const wildcard = hasPerm(perms, "hrm:*:*");
   const allShells = wildcard || roles.includes("PLATFORM_ADMIN") || roles.includes("ADMIN");
-  const orgWork = hasPerm(perms, "staffiq:organizations:read") || hasPerm(perms, "staffiq:shifts:create");
+  const orgWork = hasPerm(perms, "hrm:organizations:read") || hasPerm(perms, "hrm:shifts:create");
   const shells: HrmShell[] = [];
   if (allShells || roleHit(EMPLOYER_ROLES) || orgWork) shells.push("employer");
-  if (allShells || roleHit(WORKER_ROLES) || (hasPerm(perms, "staffiq:applications:create") && !orgWork)) {
+  if (allShells || roleHit(WORKER_ROLES) || (hasPerm(perms, "hrm:applications:create") && !orgWork)) {
     shells.push("worker");
   }
-  if (allShells || roleHit(ADMIN_ROLES) || hasPerm(perms, "staffiq:job_roles:create")) shells.push("admin");
+  if (allShells || roleHit(ADMIN_ROLES) || hasPerm(perms, "hrm:job_roles:create")) shells.push("admin");
   return shells;
 }
 

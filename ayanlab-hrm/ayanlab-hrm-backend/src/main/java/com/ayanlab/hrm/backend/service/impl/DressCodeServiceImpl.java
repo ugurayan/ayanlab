@@ -19,10 +19,10 @@ import org.springframework.web.server.ResponseStatusException;
 @RequiredArgsConstructor
 public class DressCodeServiceImpl implements DressCodeService {
 
-    private static final String PERM_READ = "staffiq:dress_codes:read";
-    private static final String PERM_CREATE = "staffiq:dress_codes:create";
-    private static final String PERM_UPDATE = "staffiq:dress_codes:update";
-    private static final String PERM_DELETE = "staffiq:dress_codes:delete";
+    private static final String PERM_READ = "hrm:dress_codes:read";
+    private static final String PERM_CREATE = "hrm:dress_codes:create";
+    private static final String PERM_UPDATE = "hrm:dress_codes:update";
+    private static final String PERM_DELETE = "hrm:dress_codes:delete";
 
     private final DressCodeRepository repository;
     private final HrmPlatformAuthorizationService platformAuthorization;

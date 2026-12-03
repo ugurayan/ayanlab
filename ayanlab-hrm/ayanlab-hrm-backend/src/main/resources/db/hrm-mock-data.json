@@ -14,24 +14,24 @@
       "createdAt": "2026-11-23T06:21:11.177Z"
     },
     {
-      "id": "staffiq-org:HARBOR_CATERING",
+      "id": "hrm-org:HARBOR_CATERING",
       "name": "Harbor Catering Ltd",
       "country": "GB",
-      "email": "harbor.admin@staffiq.test",
+      "email": "harbor.admin@hrm.test",
       "createdAt": "2026-11-25T08:00:00.000Z"
     },
     {
-      "id": "staffiq-org:NORTHLINE_LOGISTICS",
+      "id": "hrm-org:NORTHLINE_LOGISTICS",
       "name": "Northline Logistics GmbH",
       "country": "DE",
-      "email": "northline.admin@staffiq.test",
+      "email": "northline.admin@hrm.test",
       "createdAt": "2026-11-25T08:00:00.000Z"
     },
     {
-      "id": "staffiq-org:CITYLINE_RETAIL",
+      "id": "hrm-org:CITYLINE_RETAIL",
       "name": "Cityline Retail AG",
       "country": "CH",
-      "email": "cityline.admin@staffiq.test",
+      "email": "cityline.admin@hrm.test",
       "createdAt": "2026-11-25T08:00:00.000Z"
     }
   ],
@@ -59,21 +59,21 @@
     },
     {
       "id": "loc_harbor_1",
-      "orgId": "staffiq-org:HARBOR_CATERING",
+      "orgId": "hrm-org:HARBOR_CATERING",
       "name": "Harbor — Shoreditch",
       "city": "London",
       "createdAt": "2026-11-25T08:00:00.000Z"
     },
     {
       "id": "loc_northline_1",
-      "orgId": "staffiq-org:NORTHLINE_LOGISTICS",
+      "orgId": "hrm-org:NORTHLINE_LOGISTICS",
       "name": "Northline — Warehouse A",
       "city": "Berlin",
       "createdAt": "2026-11-25T08:00:00.000Z"
     },
     {
       "id": "loc_cityline_1",
-      "orgId": "staffiq-org:CITYLINE_RETAIL",
+      "orgId": "hrm-org:CITYLINE_RETAIL",
       "name": "Cityline — Bahnhofstrasse",
       "city": "Zurich",
       "createdAt": "2026-11-25T08:00:00.000Z"
@@ -102,7 +102,7 @@
     },
     {
       "id": "sh_harbor_barista",
-      "orgId": "staffiq-org:HARBOR_CATERING",
+      "orgId": "hrm-org:HARBOR_CATERING",
       "locationId": "loc_harbor_1",
       "role": "Barista",
       "startAt": "2026-12-01T08:00:00.000Z",
@@ -112,7 +112,7 @@
     },
     {
       "id": "sh_northline_warehouse",
-      "orgId": "staffiq-org:NORTHLINE_LOGISTICS",
+      "orgId": "hrm-org:NORTHLINE_LOGISTICS",
       "locationId": "loc_northline_1",
       "role": "Warehouse operative",
       "startAt": "2026-12-02T06:00:00.000Z",
@@ -122,7 +122,7 @@
     },
     {
       "id": "sh_cityline_cashier",
-      "orgId": "staffiq-org:CITYLINE_RETAIL",
+      "orgId": "hrm-org:CITYLINE_RETAIL",
       "locationId": "loc_cityline_1",
       "role": "Cashier",
       "startAt": "2026-12-03T09:00:00.000Z",
@@ -275,8 +275,17 @@
       "ratingCount": 65,
       "reliability": 0.96,
       "acceptanceRate": 0.9,
-      "jobProfiles": ["Barista", "Cashier", "Warehouse operative"],
-      "skills": ["Coffee Making", "Customer Service", "Cash Handling", "Order Taking"],
+      "jobProfiles": [
+        "Barista",
+        "Cashier",
+        "Warehouse operative"
+      ],
+      "skills": [
+        "Coffee Making",
+        "Customer Service",
+        "Cash Handling",
+        "Order Taking"
+      ],
       "onTimeStarts": 60,
       "lateStarts": 2,
       "jobsCompleted": 64,
@@ -285,9 +294,15 @@
       "criticalIncidents": 0,
       "reliabilityIncidents": 1,
       "avgHourlyRateCents": 1850,
-      "earnings": { "currency": "GBP", "lastMonthCents": 248000, "last3MonthsCents": 710000, "last6MonthsCents": 1400000, "last12MonthsCents": 2680000 },
+      "earnings": {
+        "currency": "GBP",
+        "lastMonthCents": 248000,
+        "last3MonthsCents": 710000,
+        "last6MonthsCents": 1400000,
+        "last12MonthsCents": 2680000
+      },
       "lastIncidents": [],
-      "notes": "Expert in food service, retail checkout and warehouse. Login maya.chen@staffiq.test."
+      "notes": "Expert in food service, retail checkout and warehouse. Login maya.chen@hrm.test."
     },
     {
       "id": "w_jonah",
@@ -296,8 +311,14 @@
       "ratingCount": 22,
       "reliability": 0.91,
       "acceptanceRate": 0.8,
-      "jobProfiles": ["Kitchen assistant"],
-      "skills": ["Food Preparation", "Food Hygiene", "Kitchen Equipment"],
+      "jobProfiles": [
+        "Kitchen assistant"
+      ],
+      "skills": [
+        "Food Preparation",
+        "Food Hygiene",
+        "Kitchen Equipment"
+      ],
       "onTimeStarts": 20,
       "lateStarts": 1,
       "jobsCompleted": 21,
@@ -306,9 +327,15 @@
       "criticalIncidents": 0,
       "reliabilityIncidents": 0,
       "avgHourlyRateCents": 1600,
-      "earnings": { "currency": "GBP", "lastMonthCents": 180000, "last3MonthsCents": 520000, "last6MonthsCents": 980000, "last12MonthsCents": 1760000 },
+      "earnings": {
+        "currency": "GBP",
+        "lastMonthCents": 180000,
+        "last3MonthsCents": 520000,
+        "last6MonthsCents": 980000,
+        "last12MonthsCents": 1760000
+      },
       "lastIncidents": [],
-      "notes": "Kitchen only. Login jonah.ellis@staffiq.test."
+      "notes": "Kitchen only. Login jonah.ellis@hrm.test."
     },
     {
       "id": "w_priya",
@@ -317,8 +344,14 @@
       "ratingCount": 41,
       "reliability": 0.95,
       "acceptanceRate": 0.88,
-      "jobProfiles": ["Waitress / Waiter"],
-      "skills": ["Customer Service", "Order Taking", "Teamwork"],
+      "jobProfiles": [
+        "Waitress / Waiter"
+      ],
+      "skills": [
+        "Customer Service",
+        "Order Taking",
+        "Teamwork"
+      ],
       "onTimeStarts": 38,
       "lateStarts": 1,
       "jobsCompleted": 39,
@@ -327,9 +360,15 @@
       "criticalIncidents": 0,
       "reliabilityIncidents": 0,
       "avgHourlyRateCents": 1550,
-      "earnings": { "currency": "GBP", "lastMonthCents": 162000, "last3MonthsCents": 470000, "last6MonthsCents": 910000, "last12MonthsCents": 1640000 },
+      "earnings": {
+        "currency": "GBP",
+        "lastMonthCents": 162000,
+        "last3MonthsCents": 470000,
+        "last6MonthsCents": 910000,
+        "last12MonthsCents": 1640000
+      },
       "lastIncidents": [],
-      "notes": "Front of house. Login priya.shah@staffiq.test."
+      "notes": "Front of house. Login priya.shah@hrm.test."
     },
     {
       "id": "w_lukas",
@@ -338,8 +377,14 @@
       "ratingCount": 33,
       "reliability": 0.94,
       "acceptanceRate": 0.84,
-      "jobProfiles": ["Warehouse operative"],
-      "skills": ["Inventory", "Heavy Lifting", "Safety Procedures"],
+      "jobProfiles": [
+        "Warehouse operative"
+      ],
+      "skills": [
+        "Inventory",
+        "Heavy Lifting",
+        "Safety Procedures"
+      ],
       "onTimeStarts": 30,
       "lateStarts": 2,
       "jobsCompleted": 31,
@@ -348,9 +393,15 @@
       "criticalIncidents": 0,
       "reliabilityIncidents": 1,
       "avgHourlyRateCents": 1900,
-      "earnings": { "currency": "EUR", "lastMonthCents": 210000, "last3MonthsCents": 620000, "last6MonthsCents": 1210000, "last12MonthsCents": 2280000 },
+      "earnings": {
+        "currency": "EUR",
+        "lastMonthCents": 210000,
+        "last3MonthsCents": 620000,
+        "last6MonthsCents": 1210000,
+        "last12MonthsCents": 2280000
+      },
       "lastIncidents": [],
-      "notes": "Warehouse only. Login lukas.meier@staffiq.test."
+      "notes": "Warehouse only. Login lukas.meier@hrm.test."
     },
     {
       "id": "w_elena",
@@ -359,8 +410,14 @@
       "ratingCount": 18,
       "reliability": 0.97,
       "acceptanceRate": 0.79,
-      "jobProfiles": ["Handyman"],
-      "skills": ["Basic Repairs", "Tools", "Problem Solving"],
+      "jobProfiles": [
+        "Handyman"
+      ],
+      "skills": [
+        "Basic Repairs",
+        "Tools",
+        "Problem Solving"
+      ],
       "onTimeStarts": 17,
       "lateStarts": 0,
       "jobsCompleted": 17,
@@ -369,9 +426,15 @@
       "criticalIncidents": 0,
       "reliabilityIncidents": 0,
       "avgHourlyRateCents": 2400,
-      "earnings": { "currency": "CHF", "lastMonthCents": 196000, "last3MonthsCents": 540000, "last6MonthsCents": 1020000, "last12MonthsCents": 1880000 },
+      "earnings": {
+        "currency": "CHF",
+        "lastMonthCents": 196000,
+        "last3MonthsCents": 540000,
+        "last6MonthsCents": 1020000,
+        "last12MonthsCents": 1880000
+      },
       "lastIncidents": [],
-      "notes": "Facilities and repairs. Login elena.rossi@staffiq.test."
+      "notes": "Facilities and repairs. Login elena.rossi@hrm.test."
     }
   ],
   "jobProfiles": [
@@ -4205,114 +4268,8 @@
     }
   ],
   "jobCatalog": {
-    "jobRoleCategories": [
-      {
-        "id": "food_beverage",
-        "name": "Food & Beverage",
-        "description": "Cafes, restaurants and kitchens"
-      },
-      {
-        "id": "retail",
-        "name": "Retail & Sales",
-        "description": "Stores, checkout and merchandising"
-      },
-      {
-        "id": "logistics",
-        "name": "Logistics & Warehouse",
-        "description": "Inventory, picking and warehouse work"
-      },
-      {
-        "id": "facilities",
-        "name": "Facilities & Maintenance",
-        "description": "Repairs and on-site maintenance"
-      }
-    ],
-    "jobRoles": [
-      {
-        "id": "barista",
-        "nameKey": "roles.barista",
-        "descriptionKey": "roles.barista.description",
-        "requiredSkills": [
-          "coffee_making",
-          "customer_service",
-          "cash_handling",
-          "hygiene"
-        ],
-        "name": "Barista",
-        "description": "Prepares and serves coffee and other drinks.",
-        "categoryId": "food_beverage"
-      },
-      {
-        "id": "waiter",
-        "nameKey": "roles.waiter",
-        "descriptionKey": "roles.waiter.description",
-        "requiredSkills": [
-          "customer_service",
-          "order_taking",
-          "cash_handling",
-          "teamwork"
-        ],
-        "name": "Waitress / Waiter",
-        "description": "Takes orders and serves guests.",
-        "categoryId": "food_beverage"
-      },
-      {
-        "id": "handyman",
-        "nameKey": "roles.handyman",
-        "descriptionKey": "roles.handyman.description",
-        "requiredSkills": [
-          "basic_repairs",
-          "tools",
-          "problem_solving",
-          "physical_fitness"
-        ],
-        "name": "Handyman",
-        "description": "Handles basic repairs and maintenance.",
-        "categoryId": "facilities"
-      },
-      {
-        "id": "kitchen",
-        "nameKey": "roles.kitchen",
-        "descriptionKey": "roles.kitchen.description",
-        "requiredSkills": [
-          "food_preparation",
-          "hygiene",
-          "kitchen_equipment",
-          "time_management"
-        ],
-        "name": "Kitchen assistant",
-        "description": "Prepares food and keeps the kitchen running.",
-        "categoryId": "food_beverage"
-      },
-      {
-        "id": "cashier",
-        "nameKey": "roles.cashier",
-        "descriptionKey": "roles.cashier.description",
-        "requiredSkills": [
-          "cash_handling",
-          "customer_service",
-          "accuracy",
-          "basic_math"
-        ],
-        "name": "Cashier",
-        "description": "Handles payments and checkout.",
-        "categoryId": "retail"
-      },
-      {
-        "id": "warehouse",
-        "nameKey": "roles.warehouse",
-        "descriptionKey": "roles.warehouse.description",
-        "requiredSkills": [
-          "inventory_management",
-          "heavy_lifting",
-          "safety_procedures",
-          "organization"
-        ],
-        "name": "Warehouse operative",
-        "description": "Moves stock and keeps inventory organized.",
-        "categoryId": "logistics"
-      }
-    ],
+    "jobRoleCategories": [],
+    "jobRoles": [],
     "skills": [
       {
         "id": "customer_service",

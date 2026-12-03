@@ -45,7 +45,7 @@
     },
     {
       "id": "f01ae844-85fd-48a0-90ed-8bdd7e0e48a6",
-      "code": "staffiq",
+      "code": "hrm",
       "name": "HRM / InstaWork",
       "apiBasePath": "/hrm/api",
       "subscriptionMode": "ORGANIZATION",

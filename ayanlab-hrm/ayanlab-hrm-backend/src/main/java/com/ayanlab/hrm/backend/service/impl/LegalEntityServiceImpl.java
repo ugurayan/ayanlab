@@ -20,10 +20,10 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class LegalEntityServiceImpl implements LegalEntityService {
 
-    private static final String READ = "staffiq:legal_entities:read";
-    private static final String CREATE = "staffiq:legal_entities:create";
-    private static final String UPDATE = "staffiq:legal_entities:update";
-    private static final String DELETE = "staffiq:legal_entities:delete";
+    private static final String READ = "hrm:legal_entities:read";
+    private static final String CREATE = "hrm:legal_entities:create";
+    private static final String UPDATE = "hrm:legal_entities:update";
+    private static final String DELETE = "hrm:legal_entities:delete";
 
     private final LegalEntityRepository repository;
     private final OrganizationRepository organizations;

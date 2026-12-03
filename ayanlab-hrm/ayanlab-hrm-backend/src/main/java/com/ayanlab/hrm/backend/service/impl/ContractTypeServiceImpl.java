@@ -19,10 +19,10 @@ import org.springframework.web.server.ResponseStatusException;
 @RequiredArgsConstructor
 public class ContractTypeServiceImpl implements ContractTypeService {
 
-    private static final String PERM_READ = "staffiq:contract_types:read";
-    private static final String PERM_CREATE = "staffiq:contract_types:create";
-    private static final String PERM_UPDATE = "staffiq:contract_types:update";
-    private static final String PERM_DELETE = "staffiq:contract_types:delete";
+    private static final String PERM_READ = "hrm:contract_types:read";
+    private static final String PERM_CREATE = "hrm:contract_types:create";
+    private static final String PERM_UPDATE = "hrm:contract_types:update";
+    private static final String PERM_DELETE = "hrm:contract_types:delete";
 
     private final ContractTypeRepository repository;
     private final HrmPlatformAuthorizationService platformAuthorization;

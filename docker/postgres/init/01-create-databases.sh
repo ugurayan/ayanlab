@@ -62,7 +62,7 @@ create_service_db "${COMM_DB_NAME:-}" "${COMM_DB_USER:-}" "${COMM_DB_PASSWORD:-}
 create_service_schema "${PLATFORM_DB_NAME:-}" "${PLATFORM_DB_USER:-}" "${PLATFORM_DB_SCHEMA:-core}"
 create_service_schema "${BOOKING_DB_NAME:-}" "${BOOKING_DB_USER:-}" "${BOOKING_DB_SCHEMA:-booking}"
 create_service_schema "${CRM_DB_NAME:-}" "${CRM_DB_USER:-}" "${CRM_DB_SCHEMA:-crm}"
-create_service_schema "${HRM_DB_NAME:-}" "${HRM_DB_USER:-}" "${HRM_DB_SCHEMA:-staffiq}"
+create_service_schema "${HRM_DB_NAME:-}" "${HRM_DB_USER:-}" "${HRM_DB_SCHEMA:-hrm}"
 create_service_schema "${PMS_DB_NAME:-}" "${PMS_DB_USER:-}" "${PMS_DB_SCHEMA:-ipms}"
 create_service_schema "${VAULT_DB_NAME:-}" "${VAULT_DB_USER:-}" "${VAULT_DB_SCHEMA:-vault}"
 create_service_schema "${COMM_DB_NAME:-}" "${COMM_DB_USER:-}" "${COMM_DB_SCHEMA:-comm}"

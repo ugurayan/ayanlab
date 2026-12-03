@@ -11,10 +11,10 @@ export function LegalEntitiesPage() {
       title="Legal entities"
       subtitle="Legal names and VAT numbers for the organization"
       empty="No legal entities yet."
-      read="staffiq:legal_entities:read"
-      create="staffiq:legal_entities:create"
-      update="staffiq:legal_entities:update"
-      remove="staffiq:legal_entities:delete"
+      read="hrm:legal_entities:read"
+      create="hrm:legal_entities:create"
+      update="hrm:legal_entities:update"
+      remove="hrm:legal_entities:delete"
       columns={[
         { key: "legalName", label: "Legal name" },
         { key: "entityType", label: "Type" },

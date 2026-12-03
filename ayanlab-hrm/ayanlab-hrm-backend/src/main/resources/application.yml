@@ -8,7 +8,7 @@ spring:
 
   datasource:
     # Prefer POSTGIS_URL; otherwise POSTGIS_HOST (postgis on VPS internal network, localhost locally)
-    url: ${POSTGIS_URL:jdbc:postgresql://${POSTGIS_HOST:localhost}:${POSTGIS_PORT:5432}/${POSTGIS_DB:ayanLabs}?currentSchema=${POSTGIS_SCHEMA:staffiq}}
+    url: ${POSTGIS_URL:jdbc:postgresql://${POSTGIS_HOST:localhost}:${POSTGIS_PORT:5432}/${POSTGIS_DB:ayanLabs}?currentSchema=${POSTGIS_SCHEMA:hrm}}
     username: ${POSTGIS_USER:core}
     password: ${POSTGIS_PASSWORD:}
     driver-class-name: org.postgresql.Driver
@@ -22,7 +22,7 @@ spring:
         physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
     properties:
       hibernate:
-        default_schema: ${POSTGIS_SCHEMA:staffiq}
+        default_schema: ${POSTGIS_SCHEMA:hrm}
         dialect: org.hibernate.dialect.PostgreSQLDialect
         format_sql: true
         globally_quoted_identifiers: true
@@ -56,10 +56,10 @@ postgis:
   host: ${POSTGIS_HOST:localhost}
   port: ${POSTGIS_PORT:5432}
   database: ${POSTGIS_DB:ayanLabs}
-  schema: ${POSTGIS_SCHEMA:staffiq}
+  schema: ${POSTGIS_SCHEMA:hrm}
   user: ${POSTGIS_USER:core}
   password: ${POSTGIS_PASSWORD:secret}
-  schemas: ${POSTGIS_SCHEMAS:core,ipms,crm,vault,staffiq}
+  schemas: ${POSTGIS_SCHEMAS:core,ipms,crm,vault,hrm}
 
 gcp:
   project-id: ${GCP_PROJECT_ID:}
@@ -125,7 +125,7 @@ platform:
   api-url: ${AYANLAB_PLATFORM_URL:http://localhost:8102}
   internal-token: ${PLATFORM_INTERNAL_TOKEN:}
   app-id: f01ae844-85fd-48a0-90ed-8bdd7e0e48a6
-  # StaffIQ roles, policy groups, permissions and seed users (src/main/resources/authz/*.json) are
+  # HRM roles, policy groups, permissions and seed users (src/main/resources/authz/*.json) are
   # published to the platform on every startup; the platform import is idempotent.
   authz:
     catalog:
@@ -146,10 +146,8 @@ platform:
 hrm:
   platform-auth:
     enabled: ${HRM_PLATFORM_AUTH_ENABLED:true}
-
-staffiq:
   db:
-    reload-mock-data-on-startup: ${STAFFIQ_RELOAD_MOCK_DATA:true}
-    mock-data-resource: classpath:db/staffiq-mock-data.json
-    reload-navigation-on-startup: ${STAFFIQ_RELOAD_NAVIGATION:true}
-    navigation-seed-resource: classpath:db/staffiq-navigation-seed.json
+    reload-mock-data-on-startup: ${HRM_RELOAD_MOCK_DATA:true}
+    mock-data-resource: classpath:db/hrm-mock-data.json
+    reload-navigation-on-startup: ${HRM_RELOAD_NAVIGATION:true}
+    navigation-seed-resource: classpath:db/hrm-navigation-seed.json

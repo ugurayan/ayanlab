@@ -1,4 +1,4 @@
-# StaffIQ (ayanlab-hrm) Use Cases
+# HRM (ayanlab-hrm) Use Cases
 
 This document maps product use cases to platform responsibilities vs. HRM backend domain APIs.
 
@@ -7,7 +7,7 @@ This document maps product use cases to platform responsibilities vs. HRM backen
 | Concern | Owner | Notes |
 |--------|--------|--------|
 | Users, login, JWT | **Platform** (`/auth/api`) | Single identity per person |
-| Profiles, org membership, roles, permissions, policy groups | **Platform** | Scoped by application (`staffiq`), organization, and profile |
+| Profiles, org membership, roles, permissions, policy groups | **Platform** | Scoped by application (`hrm`), organization, and profile |
 | Worker profile payloads (education, skills, documents, …) | **HRM backend** (`/hrm/api`) | Linked by `profileId`, `orgId`, `workerId`, `platformUserId` |
 | Permission enforcement | **Platform JWT** + **HRM service** | Controllers use `@RequirePermission`; services call platform `GET /auth/api/authorization/effective` before mutating data |
 
@@ -17,13 +17,13 @@ This document maps product use cases to platform responsibilities vs. HRM backen
 
 **Actor:** Application Admin, Agent Admin, System Admin
 
-**Goal:** Configure StaffIQ at application, organization, and worker levels.
+**Goal:** Configure HRM at application, organization, and worker levels.
 
 **Platform (not implemented in HRM backend):**
 
 - Define application roles (`ADMIN`, `AGENT_USER`, `ORG_FINANCE`, `WORKER`, …) and map them to policy groups.
 - Assign users to profiles under organizations with those roles.
-- Department personas (e.g. finance-only UI) are modeled as policy groups such as `STAFFIQ_FINANCE_ONLY` in `authz/policy-groups.json`.
+- Department personas (e.g. finance-only UI) are modeled as policy groups such as `HRM_FINANCE_ONLY` in `authz/policy-groups.json`.
 - CRUD for users, roles, permissions, organizations: Platform Admin UI → `/auth/api/*`.
 
 **HRM backend:**
@@ -33,8 +33,8 @@ This document maps product use cases to platform responsibilities vs. HRM backen
 
 **Acceptance:**
 
-- Finance role sees finance modules only (`staffiq:finance:*`, `staffiq:transactions:*`).
-- Worker role can manage own profile data policy group `STAFFIQ_PROFILE_DATA_MANAGE`.
+- Finance role sees finance modules only (`hrm:finance:*`, `hrm:transactions:*`).
+- Worker role can manage own profile data policy group `HRM_PROFILE_DATA_MANAGE`.
 
 ---
 
@@ -64,7 +64,7 @@ This document maps product use cases to platform responsibilities vs. HRM backen
 
 **List scoping:** When `X-Profile-Id` is present on the request context, list endpoints return rows for that profile only; org admins with `orgId` see org-scoped rows.
 
-**Mutations:** `HrmPlatformAuthorizationService` re-validates the required `staffiq:{resource}:{action}` permission against platform effective authorization before create/update/delete.
+**Mutations:** `HrmPlatformAuthorizationService` re-validates the required `hrm:{resource}:{action}` permission against platform effective authorization before create/update/delete.
 
 ---
 
@@ -72,8 +72,8 @@ This document maps product use cases to platform responsibilities vs. HRM backen
 
 **Actors:** Worker, Vendor User, Recruiter
 
-- Workers upload documents (`staffiq:documents:create`).
-- Vendors review (`staffiq:verification:*`).
+- Workers upload documents (`hrm:documents:create`).
+- Vendors review (`hrm:verification:*`).
 - Entities: `Document`, `DocumentVerification`.
 
 ---
@@ -88,7 +88,7 @@ Shifts, jobs, applications, tasks, locations, organizations — unchanged CRUD u
 
 **Actor:** `ORG_FINANCE` role
 
-- Policy group `STAFFIQ_FINANCE_ONLY`: dashboard + finance + transactions + settings read.
+- Policy group `HRM_FINANCE_ONLY`: dashboard + finance + transactions + settings read.
 - No worker profile write, no shift manage.
 
 ---
@@ -104,7 +104,7 @@ Shifts, jobs, applications, tasks, locations, organizations — unchanged CRUD u
 
 ## Initial seed data
 
-On startup (`staffiq.db.reload-mock-data-on-startup=true`), `staffiq-mock-data.json` loads demo rows including `profileEducations`, `profileExperiences`, `profileLanguages`, `profileContacts`, `profileLocationDetails`, `workerSkills`, and `workerCertificates` for worker `w_1`.
+On startup (`hrm.db.reload-mock-data-on-startup=true`), `hrm-mock-data.json` loads demo rows including `profileEducations`, `profileExperiences`, `profileLanguages`, `profileContacts`, `profileLocationDetails`, `workerSkills`, and `workerCertificates` for worker `w_1`.
 
 ---
 

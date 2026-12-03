@@ -35,7 +35,7 @@ class JwtAuthenticationFilterAuthzVersionTest {
     @Test
     void currentTokenAuthenticates() throws Exception {
         Result result = run("3.7", "3.7");
-        assertThat(result.permissions()).containsExactly("staffiq:shifts:read");
+        assertThat(result.permissions()).containsExactly("hrm:shifts:read");
         assertThat(result.authzVersion()).isEqualTo("3.7");
         assertThat(result.response().getHeader(AuthzVersionChecker.STALE_HEADER)).isNull();
     }
@@ -51,7 +51,7 @@ class JwtAuthenticationFilterAuthzVersionTest {
     @Test
     void tokenWithoutVersionClaimIsAccepted() throws Exception {
         Result result = run(null, "4.7");
-        assertThat(result.permissions()).containsExactly("staffiq:shifts:read");
+        assertThat(result.permissions()).containsExactly("hrm:shifts:read");
     }
 
     private record Result(MockHttpServletResponse response, List<String> permissions, String authzVersion) {}
@@ -60,8 +60,8 @@ class JwtAuthenticationFilterAuthzVersionTest {
         var claimsBuilder = Jwts.claims()
             .subject(UUID.randomUUID().toString())
             .add("profileId", PROFILE.toString())
-            .add("appKey", "staffiq")
-            .add("permissions", List.of("staffiq:shifts:read"));
+            .add("appKey", "hrm")
+            .add("permissions", List.of("hrm:shifts:read"));
         if (tokenVersion != null) {
             claimsBuilder.add(AuthzVersionChecker.CLAIM, tokenVersion);
         }

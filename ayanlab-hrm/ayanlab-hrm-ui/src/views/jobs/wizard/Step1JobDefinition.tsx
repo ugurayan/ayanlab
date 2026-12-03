@@ -29,7 +29,9 @@ export function Step1JobDefinition({ formData, updateFormData, onNext, onBack, c
   const s = w.step1;
   const { language } = useLanguage();
   const { data: industries } = useJobIndustries();
-  const { data: jobRoles } = useJobRolesByCategory(formData.selectedIndustryId || null);
+  const { data: jobRoles = [], isFetching: rolesLoading } = useJobRolesByCategory(
+    formData.selectedIndustryId || null
+  );
   const { data: contractTypes } = useContractTypesWithLanguage();
 
   const hasError = (field: string) => !!errors[field];
@@ -82,9 +84,13 @@ export function Step1JobDefinition({ formData, updateFormData, onNext, onBack, c
             disabled={!formData.selectedIndustryId}
           >
             <option value="">
-              {formData.selectedIndustryId ? c.selectRole : c.selectIndustryFirst}
+              {!formData.selectedIndustryId
+                ? c.selectIndustryFirst
+                : rolesLoading
+                  ? "Loading roles…"
+                  : c.selectRole}
             </option>
-            {jobRoles?.map((role) => (
+            {jobRoles.map((role) => (
               <option key={role.id} value={role.id}>
                 {role.name}
               </option>

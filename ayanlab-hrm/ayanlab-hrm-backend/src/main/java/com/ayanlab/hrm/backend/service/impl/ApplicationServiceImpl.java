@@ -18,10 +18,10 @@ import org.springframework.web.server.ResponseStatusException;
 @RequiredArgsConstructor
 public class ApplicationServiceImpl implements ApplicationService {
 
-    private static final String PERM_READ = "staffiq:applications:read";
-    private static final String PERM_CREATE = "staffiq:applications:create";
-    private static final String PERM_UPDATE = "staffiq:applications:update";
-    private static final String PERM_DELETE = "staffiq:applications:delete";
+    private static final String PERM_READ = "hrm:applications:read";
+    private static final String PERM_CREATE = "hrm:applications:create";
+    private static final String PERM_UPDATE = "hrm:applications:update";
+    private static final String PERM_DELETE = "hrm:applications:delete";
 
     private final ApplicationRepository repository;
     private final HrmPlatformAuthorizationService platformAuthorization;

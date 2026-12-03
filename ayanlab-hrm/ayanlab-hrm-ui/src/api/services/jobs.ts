@@ -3,6 +3,7 @@ import { endpoints } from "../endpoints";
 import { unwrapHrmData } from "../hrmApi";
 import { jobApi } from "../../mock/jobApi";
 import { JOB_INDUSTRIES, JOB_ROLES, SKILLS } from "../../mock/jobData";
+import jobCatalog from "../../mock/hrm-job-catalog.json";
 import { TEXTS } from "../../views/jobs/i18n";
 
 // Generate correlation ID
@@ -40,6 +41,7 @@ const getCache = <T>(key: string, maxAge = ONE_DAY_MS): T | null => {
 
 const setCache = <T>(key: string, data: T) => {
   if (typeof window === "undefined") return;
+  if (Array.isArray(data) && data.length === 0) return;
   try {
     const entry: CachedEntry<T> = { data, timestamp: Date.now() };
     window.localStorage.setItem(key, JSON.stringify(entry));
@@ -47,6 +49,9 @@ const setCache = <T>(key: string, data: T) => {
     // ignore storage failures
   }
 };
+
+type CatalogRole = { id: string; uuid?: string; name: string; description?: string; categoryId: string };
+type CatalogCategory = { id: string; uuid?: string; name: string };
 
 export type JobIndustry = {
   id: string;
@@ -59,8 +64,67 @@ type CatalogRow = {
 };
 
 function detailText(row: CatalogRow, key: string, fallback = ""): string {
-  const value = row.details?.[key];
-  return typeof value === "string" && value.trim() ? value : fallback;
+  const fromDetails = row.details?.[key];
+  if (typeof fromDetails === "string" && fromDetails.trim()) return fromDetails;
+  const loose = row as Record<string, unknown>;
+  const fromRoot = loose[key];
+  return typeof fromRoot === "string" && fromRoot.trim() ? fromRoot : fallback;
+}
+
+const looksLikeUuid = (value: string) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
+
+/** Stable catalog key from JSON details (slug); API row id may be a derived UUID. */
+function catalogKey(row: CatalogRow): string {
+  const fromDetails = detailText(row, "id");
+  if (fromDetails && !looksLikeUuid(fromDetails)) return fromDetails;
+
+  const seed = ((jobCatalog.jobRoleCategories ?? []) as CatalogCategory[]).find(
+    (cat) =>
+      cat.id === fromDetails ||
+      cat.id === row.id ||
+      (cat.uuid && (cat.uuid === row.id || cat.uuid === fromDetails))
+  );
+  if (seed) return seed.id;
+
+  const seedRole = ((jobCatalog.jobRoles ?? []) as CatalogRole[]).find(
+    (role) =>
+      role.id === fromDetails ||
+      role.id === row.id ||
+      (role.uuid && (role.uuid === row.id || role.uuid === fromDetails))
+  );
+  if (seedRole) return seedRole.id;
+
+  return fromDetails || row.id;
+}
+
+function catalogFallbackRoles(categorySlug: string): { id: string; name: string; description: string }[] {
+  return ((jobCatalog.jobRoles ?? []) as CatalogRole[])
+    .filter((role) => role.categoryId === categorySlug)
+    .map((role) => ({
+      id: role.id,
+      name: role.name,
+      description: role.description ?? "",
+    }));
+}
+
+function resolveCategorySlug(industryId: string, industries: CatalogRow[]): string {
+  const byRow = industries.find((row) => row.id === industryId || catalogKey(row) === industryId);
+  if (byRow) {
+    const key = catalogKey(byRow);
+    if (key && !/^[0-9a-f-]{36}$/i.test(key)) return key;
+  }
+
+  const fromSeed = ((jobCatalog.jobRoleCategories ?? []) as CatalogCategory[]).find(
+    (cat) => cat.id === industryId || (cat.uuid && cat.uuid.toLowerCase() === industryId.toLowerCase())
+  );
+  if (fromSeed) return fromSeed.id;
+
+  return industryId;
+}
+
+function categoryMatchesRole(row: CatalogRow, industrySlug: string): boolean {
+  const categoryId = detailText(row, "categoryId");
+  return categoryId === industrySlug;
 }
 
 function catalogRows(payload: unknown): CatalogRow[] {
@@ -97,27 +161,33 @@ export type ApiJobRole = {
 
 export async function apiGetIndustries(language?: string): Promise<JobIndustry[]> {
   const lang = language || getLanguage();
-  const cacheKey = `job-industries:hrm:${lang}`;
+  const cacheKey = `job-industries:hrm:v3:${lang}`;
 
   const cached = getCache<JobIndustry[]>(cacheKey);
   if (cached?.length) return cached;
 
+  const seedIndustries = ((jobCatalog.jobRoleCategories ?? []) as CatalogCategory[])
+    .map((cat) => ({ id: cat.id, name: cat.name }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+
   try {
     const res = await http.get(endpoints.jobs.industries);
     const sorted = catalogRows(res.data)
-      .map((row) => ({ id: row.id, name: detailText(row, "name", row.id) }))
+      .map((row) => ({ id: catalogKey(row), name: detailText(row, "name", catalogKey(row)) }))
       .filter((row) => row.id)
       .sort((a, b) => a.name.localeCompare(b.name));
-    if (!sorted.length) return JOB_INDUSTRIES;
+    if (!sorted.length) return seedIndustries.length ? seedIndustries : JOB_INDUSTRIES;
     setCache(cacheKey, sorted);
     return sorted;
   } catch (error) {
     console.error("Error fetching industries:", error);
-    return JOB_INDUSTRIES;
+    return seedIndustries.length ? seedIndustries : JOB_INDUSTRIES;
   }
 }
 
 function fallbackRoles(categoryId: string): ApiJobRole[] {
+  const fromCatalog = catalogFallbackRoles(categoryId);
+  if (fromCatalog.length) return fromCatalog;
   return JOB_ROLES.filter((role) => role.categoryId === categoryId).map((role) => ({
     id: role.id,
     name: role.name || role.nameKey,
@@ -126,30 +196,35 @@ function fallbackRoles(categoryId: string): ApiJobRole[] {
 }
 
 export async function apiGetJobRolesByCategory(categoryId: string): Promise<ApiJobRole[]> {
-  const cacheKey = `job-roles-by-category:hrm:${categoryId}`;
-
-  const cached = getCache<ApiJobRole[]>(cacheKey);
-  if (cached?.length) return cached;
-
   if (!categoryId) {
     throw new Error("Category ID is required");
   }
 
+  const industrySlug = resolveCategorySlug(categoryId, []);
+  const cacheKey = `job-roles-by-category:hrm:v3:${industrySlug}`;
+  const cached = getCache<ApiJobRole[]>(cacheKey);
+  if (cached?.length) return cached;
+
   try {
-    const res = await http.get(endpoints.jobs.roles);
-    const roles = catalogRows(res.data)
-      .filter((row) => detailText(row, "categoryId") === categoryId)
+    const [rolesRes, industriesRes] = await Promise.all([
+      http.get(endpoints.jobs.roles),
+      http.get(endpoints.jobs.industries),
+    ]);
+    const industries = catalogRows(industriesRes.data);
+    const slug = resolveCategorySlug(categoryId, industries);
+    const roles = catalogRows(rolesRes.data)
+      .filter((row) => categoryMatchesRole(row, slug))
       .map((row) => ({
-        id: row.id,
-        name: detailText(row, "name", row.id),
+        id: catalogKey(row),
+        name: detailText(row, "name", catalogKey(row)),
         description: detailText(row, "description", detailText(row, "descriptionKey"))
       }));
-    if (!roles.length) return fallbackRoles(categoryId);
-    setCache(cacheKey, roles);
-    return roles;
+    const resolved = roles.length ? roles : fallbackRoles(slug);
+    setCache(`job-roles-by-category:hrm:v3:${slug}`, resolved);
+    return resolved;
   } catch (error) {
     console.error("Error fetching job roles by category:", error);
-    return fallbackRoles(categoryId);
+    return fallbackRoles(industrySlug);
   }
 }
 

@@ -20,7 +20,7 @@ public class MockDataLoader implements ApplicationRunner {
     @Override
     public void run(ApplicationArguments args) throws Exception {
         if (!dataProperties.isReloadMockDataOnStartup()) {
-            System.out.println("[MockDataLoader] Disabled (staffiq.db.reload-mock-data-on-startup=false)");
+            System.out.println("[MockDataLoader] Disabled (hrm.db.reload-mock-data-on-startup=false)");
             return;
         }
         mockDataService.reloadFromClasspathResource();

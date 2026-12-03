@@ -328,7 +328,7 @@ run_ui() {
       "VITE_PROXY_TARGET=http://localhost:${auth_api}"
       "VITE_API_BASE_URL=http://localhost:${api}/hrm/api"
       "VITE_APP_ID=f01ae844-85fd-48a0-90ed-8bdd7e0e48a6"
-      "VITE_APP_KEY=staffiq"
+      "VITE_APP_KEY=hrm"
       "VITE_USE_MOCKS=true"
     )
   elif [[ "$p" == "platform" ]]; then
@@ -374,7 +374,7 @@ seed_demo_users() {
   require_env_file || return 1
   yellow "Platform backend yeniden başlatılır → default-data.json seed"
   echo ""
-  echo "  HRM (staffiq) — şifre: password"
+  echo "  HRM (hrm) — şifre: password"
   echo "    next.is.future@icloud.com   PLATFORM_ADMIN"
   echo "    admin@acme.test             ORG_ADMIN"
   echo ""

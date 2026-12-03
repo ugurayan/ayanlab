@@ -29,7 +29,7 @@ public class HrmUserController extends BaseController {
     private final HrmUserService service;
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:settings:read")
+    @RequirePermission("hrm:settings:read")
     public ResponseEntity<ApiResponse<List<HrmUser>>> list(@ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "users-list", "GET", BASE, headers, null, null);
         try {
@@ -43,7 +43,7 @@ public class HrmUserController extends BaseController {
     }
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:settings:read")
+    @RequirePermission("hrm:settings:read")
     public ResponseEntity<ApiResponse<HrmUser>> get(
             @PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "users-get", "GET", BASE + "/{id}", headers, null, Map.of("id", id));
@@ -58,7 +58,7 @@ public class HrmUserController extends BaseController {
     }
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:settings:create")
+    @RequirePermission("hrm:settings:create")
     public ResponseEntity<ApiResponse<HrmUser>> create(
             @RequestBody HrmUser body, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "users-create", "POST", BASE, headers, body, null);
@@ -73,7 +73,7 @@ public class HrmUserController extends BaseController {
     }
 
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:settings:update")
+    @RequirePermission("hrm:settings:update")
     public ResponseEntity<ApiResponse<HrmUser>> update(
             @PathVariable UUID id, @RequestBody HrmUser body, @ClientHeaders ClientHeadersPayload headers) {
         body.setId(id);
@@ -89,7 +89,7 @@ public class HrmUserController extends BaseController {
     }
 
     @DeleteMapping("/{id}")
-    @RequirePermission("staffiq:settings:delete")
+    @RequirePermission("hrm:settings:delete")
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "users-delete", "DELETE", BASE + "/{id}", headers, null, Map.of("id", id));
         try {

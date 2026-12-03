@@ -29,7 +29,7 @@ public class ProfileLanguageController extends BaseController {
     private final ProfileLanguageService service;
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:languages:read")
+    @RequirePermission("hrm:languages:read")
     public ResponseEntity<ApiResponse<List<ProfileLanguage>>> list(@ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "profile_languages-list", "GET", BASE, headers, null, null);
         try {
@@ -43,7 +43,7 @@ public class ProfileLanguageController extends BaseController {
     }
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:languages:read")
+    @RequirePermission("hrm:languages:read")
     public ResponseEntity<ApiResponse<ProfileLanguage>> get(
             @PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "profile_languages-get", "GET", BASE + "/{id}", headers, null, Map.of("id", id));
@@ -58,7 +58,7 @@ public class ProfileLanguageController extends BaseController {
     }
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:languages:create")
+    @RequirePermission("hrm:languages:create")
     public ResponseEntity<ApiResponse<ProfileLanguage>> create(
             @RequestBody ProfileLanguage body, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "profile_languages-create", "POST", BASE, headers, body, null);
@@ -73,7 +73,7 @@ public class ProfileLanguageController extends BaseController {
     }
 
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:languages:update")
+    @RequirePermission("hrm:languages:update")
     public ResponseEntity<ApiResponse<ProfileLanguage>> update(
             @PathVariable UUID id, @RequestBody ProfileLanguage body, @ClientHeaders ClientHeadersPayload headers) {
         body.setId(id);
@@ -89,7 +89,7 @@ public class ProfileLanguageController extends BaseController {
     }
 
     @DeleteMapping("/{id}")
-    @RequirePermission("staffiq:languages:delete")
+    @RequirePermission("hrm:languages:delete")
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "profile_languages-delete", "DELETE", BASE + "/{id}", headers, null, Map.of("id", id));
         try {

@@ -29,7 +29,7 @@ public class ShiftController extends BaseController {
     private final ShiftService service;
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:shifts:read")
+    @RequirePermission("hrm:shifts:read")
     public ResponseEntity<ApiResponse<List<Shift>>> list(@ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "shifts-list", "GET", BASE, headers, null, null);
         try {
@@ -43,7 +43,7 @@ public class ShiftController extends BaseController {
     }
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:shifts:read")
+    @RequirePermission("hrm:shifts:read")
     public ResponseEntity<ApiResponse<Shift>> get(
             @PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "shifts-get", "GET", BASE + "/{id}", headers, null, Map.of("id", id));
@@ -58,7 +58,7 @@ public class ShiftController extends BaseController {
     }
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:shifts:create")
+    @RequirePermission("hrm:shifts:create")
     public ResponseEntity<ApiResponse<Shift>> create(
             @RequestBody Shift body, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "shifts-create", "POST", BASE, headers, body, null);
@@ -73,7 +73,7 @@ public class ShiftController extends BaseController {
     }
 
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:shifts:update")
+    @RequirePermission("hrm:shifts:update")
     public ResponseEntity<ApiResponse<Shift>> update(
             @PathVariable UUID id, @RequestBody Shift body, @ClientHeaders ClientHeadersPayload headers) {
         body.setId(id);
@@ -89,7 +89,7 @@ public class ShiftController extends BaseController {
     }
 
     @DeleteMapping("/{id}")
-    @RequirePermission("staffiq:shifts:delete")
+    @RequirePermission("hrm:shifts:delete")
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "shifts-delete", "DELETE", BASE + "/{id}", headers, null, Map.of("id", id));
         try {

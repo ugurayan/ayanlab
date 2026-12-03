@@ -17,7 +17,7 @@ services:
       POSTGIS_DB: ${POSTGRES_DB:-ayanLabs}
       POSTGIS_USER: ${POSTGRES_USER:-ayanlab}
       POSTGIS_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
-      POSTGIS_SCHEMA: staffiq
+      POSTGIS_SCHEMA: hrm
       KAFKA_SERVERS: kafka:9092
 
   ayanlab_hrm_ui:

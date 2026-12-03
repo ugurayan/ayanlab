@@ -28,7 +28,7 @@ public class FreeTimeWindowController extends BaseController {
     private final FreeTimeWindowService service;
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:free_time_windows:read")
+    @RequirePermission("hrm:free_time_windows:read")
     public ResponseEntity<ApiResponse<List<FreeTimeWindow>>> list(@ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "free_time_windows-list", "GET", BASE, headers, null, null);
         try {
@@ -42,7 +42,7 @@ public class FreeTimeWindowController extends BaseController {
     }
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:free_time_windows:read")
+    @RequirePermission("hrm:free_time_windows:read")
     public ResponseEntity<ApiResponse<FreeTimeWindow>> get(
             @PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "free_time_windows-get", "GET", BASE + "/{id}", headers, null, Map.of("id", id));
@@ -57,7 +57,7 @@ public class FreeTimeWindowController extends BaseController {
     }
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:free_time_windows:create")
+    @RequirePermission("hrm:free_time_windows:create")
     public ResponseEntity<ApiResponse<FreeTimeWindow>> create(
             @RequestBody FreeTimeWindow body, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "free_time_windows-create", "POST", BASE, headers, body, null);
@@ -72,7 +72,7 @@ public class FreeTimeWindowController extends BaseController {
     }
 
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:free_time_windows:update")
+    @RequirePermission("hrm:free_time_windows:update")
     public ResponseEntity<ApiResponse<FreeTimeWindow>> update(
             @PathVariable UUID id, @RequestBody FreeTimeWindow body, @ClientHeaders ClientHeadersPayload headers) {
         body.setId(id);
@@ -88,7 +88,7 @@ public class FreeTimeWindowController extends BaseController {
     }
 
     @DeleteMapping("/{id}")
-    @RequirePermission("staffiq:free_time_windows:delete")
+    @RequirePermission("hrm:free_time_windows:delete")
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "free_time_windows-delete", "DELETE", BASE + "/{id}", headers, null, Map.of("id", id));
         try {

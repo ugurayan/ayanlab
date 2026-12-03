@@ -19,10 +19,10 @@ import org.springframework.web.server.ResponseStatusException;
 @RequiredArgsConstructor
 public class UserAuditServiceImpl implements UserAuditService {
 
-    private static final String PERM_READ = "staffiq:audit:read";
-    private static final String PERM_CREATE = "staffiq:audit:create";
-    private static final String PERM_UPDATE = "staffiq:audit:update";
-    private static final String PERM_DELETE = "staffiq:audit:delete";
+    private static final String PERM_READ = "hrm:audit:read";
+    private static final String PERM_CREATE = "hrm:audit:create";
+    private static final String PERM_UPDATE = "hrm:audit:update";
+    private static final String PERM_DELETE = "hrm:audit:delete";
 
     private final UserAuditRepository repository;
     private final HrmPlatformAuthorizationService platformAuthorization;

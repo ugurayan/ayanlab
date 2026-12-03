@@ -17,10 +17,10 @@ Kabuk, JWT’deki rol kodundan ve izinlerden gelir. `GET /hrm/api/navigation/she
 | Kabuk | Kimde açılır | Menü | Profil |
 | --- | --- | --- | --- |
 | employer | `ORG_ADMIN`, `ORG_FINANCE`, `LOCATION_MANAGER`, `RECRUITER`, `BUSINESS_ADMIN`, `BUSINESS_MEMBER`, `EMPLOYER`, `AGENT_ADMIN`, `AGENT_USER` veya organizasyon/vardiya izni | iş, vardiya, başvuru, işçi, finans | hesap, şifre, silme ekranı |
-| worker | `WORKER`, `RIDER` veya yalnız `staffiq:applications:create` | iş, vardiya, başvuru, belge | mevcut işçi kartı |
-| admin | `PLATFORM_ADMIN`, `ADMIN`, `SYSTEM_ADMIN`, `STAFF`, `staffiq:*:*` veya `staffiq:job_roles:create` | doğrulama ve kataloglar | hesap ve katalog bağlantıları |
+| worker | `WORKER`, `RIDER` veya yalnız `hrm:applications:create` | iş, vardiya, başvuru, belge | mevcut işçi kartı |
+| admin | `PLATFORM_ADMIN`, `ADMIN`, `SYSTEM_ADMIN`, `STAFF`, `hrm:*:*` veya `hrm:job_roles:create` | doğrulama ve kataloglar | hesap ve katalog bağlantıları |
 
-`PLATFORM_ADMIN`, `ADMIN` ve `staffiq:*:*` üç kabuğu birden açar. Yalnız `ORG_ADMIN` işçi kabuğu açmaz. İşçi kabuğu, `WORKER` rolü de varsa açılır. Platform oturumu profillere `kind` yazmaz; kabuk rol ailesinden türetilir.
+`PLATFORM_ADMIN`, `ADMIN` ve `hrm:*:*` üç kabuğu birden açar. Yalnız `ORG_ADMIN` işçi kabuğu açmaz. İşçi kabuğu, `WORKER` rolü de varsa açılır. Platform oturumu profillere `kind` yazmaz; kabuk rol ailesinden türetilir.
 
 ## İşveren — iş ilanı
 

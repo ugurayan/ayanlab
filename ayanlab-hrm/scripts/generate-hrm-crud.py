@@ -2,8 +2,8 @@
 """Generate HRM CRUD boilerplate (entity, repo, service, controller).
 
 Startup seed: MockDataSeeder + MockDataLoader on backend boot
-(staffiq.db.reload-mock-data-on-startup=true) loads
-classpath:db/staffiq-mock-data.json into JPA tables.
+(hrm.db.reload-mock-data-on-startup=true) loads
+classpath:db/hrm-mock-data.json into JPA tables.
 """
 from __future__ import annotations
 
@@ -139,10 +139,10 @@ import org.springframework.web.server.ResponseStatusException;
 @RequiredArgsConstructor
 public class {entity}ServiceImpl implements {entity}Service {{
 
-    private static final String PERM_READ = "staffiq:{perm}:read";
-    private static final String PERM_CREATE = "staffiq:{perm}:create";
-    private static final String PERM_UPDATE = "staffiq:{perm}:update";
-    private static final String PERM_DELETE = "staffiq:{perm}:delete";
+    private static final String PERM_READ = "hrm:{perm}:read";
+    private static final String PERM_CREATE = "hrm:{perm}:create";
+    private static final String PERM_UPDATE = "hrm:{perm}:update";
+    private static final String PERM_DELETE = "hrm:{perm}:delete";
 
     private final {entity}Repository repository;
     private final HrmPlatformAuthorizationService platformAuthorization;
@@ -220,10 +220,10 @@ import org.springframework.web.server.ResponseStatusException;
 @RequiredArgsConstructor
 public class {entity}ServiceImpl implements {entity}Service {{
 
-    private static final String PERM_READ = "staffiq:{perm}:read";
-    private static final String PERM_CREATE = "staffiq:{perm}:create";
-    private static final String PERM_UPDATE = "staffiq:{perm}:update";
-    private static final String PERM_DELETE = "staffiq:{perm}:delete";
+    private static final String PERM_READ = "hrm:{perm}:read";
+    private static final String PERM_CREATE = "hrm:{perm}:create";
+    private static final String PERM_UPDATE = "hrm:{perm}:update";
+    private static final String PERM_DELETE = "hrm:{perm}:delete";
 
     private final {entity}Repository repository;
     private final HrmPlatformAuthorizationService platformAuthorization;
@@ -305,7 +305,7 @@ public class {entity}Controller extends BaseController {{
     private final {entity}Service service;
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:{perm}:read")
+    @RequirePermission("hrm:{perm}:read")
     public ResponseEntity<ApiResponse<List<{entity}>>> list(@ClientHeaders ClientHeadersPayload headers) {{
         TracedCall call = tracedCall(log, "{op}-list", "GET", BASE, headers, null, null);
         try {{
@@ -319,7 +319,7 @@ public class {entity}Controller extends BaseController {{
     }}
 
     @GetMapping(value = "/{{id}}", produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:{perm}:read")
+    @RequirePermission("hrm:{perm}:read")
     public ResponseEntity<ApiResponse<{entity}>> get(
             @PathVariable String id, @ClientHeaders ClientHeadersPayload headers) {{
         TracedCall call = tracedCall(log, "{op}-get", "GET", BASE + "/{{id}}", headers, null, Map.of("id", id));
@@ -334,7 +334,7 @@ public class {entity}Controller extends BaseController {{
     }}
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:{perm}:create")
+    @RequirePermission("hrm:{perm}:create")
     public ResponseEntity<ApiResponse<{entity}>> create(
             @RequestBody {entity} body, @ClientHeaders ClientHeadersPayload headers) {{
         TracedCall call = tracedCall(log, "{op}-create", "POST", BASE, headers, body, null);
@@ -349,7 +349,7 @@ public class {entity}Controller extends BaseController {{
     }}
 
     @PutMapping(value = "/{{id}}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:{perm}:update")
+    @RequirePermission("hrm:{perm}:update")
     public ResponseEntity<ApiResponse<{entity}>> update(
             @PathVariable String id, @RequestBody {entity} body, @ClientHeaders ClientHeadersPayload headers) {{
         body.setId(id);
@@ -365,7 +365,7 @@ public class {entity}Controller extends BaseController {{
     }}
 
     @DeleteMapping("/{{id}}")
-    @RequirePermission("staffiq:{perm}:delete")
+    @RequirePermission("hrm:{perm}:delete")
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable String id, @ClientHeaders ClientHeadersPayload headers) {{
         TracedCall call = tracedCall(log, "{op}-delete", "DELETE", BASE + "/{{id}}", headers, null, Map.of("id", id));
         try {{

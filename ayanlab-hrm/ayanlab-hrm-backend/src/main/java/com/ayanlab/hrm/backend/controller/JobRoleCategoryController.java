@@ -29,7 +29,7 @@ public class JobRoleCategoryController extends BaseController {
     private final JobRoleCategoryService service;
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:industries:read")
+    @RequirePermission("hrm:industries:read")
     public ResponseEntity<ApiResponse<List<JobRoleCategory>>> list(@ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "job_role_categories-list", "GET", BASE, headers, null, null);
         try {
@@ -43,7 +43,7 @@ public class JobRoleCategoryController extends BaseController {
     }
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:industries:read")
+    @RequirePermission("hrm:industries:read")
     public ResponseEntity<ApiResponse<JobRoleCategory>> get(
             @PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "job_role_categories-get", "GET", BASE + "/{id}", headers, null, Map.of("id", id));
@@ -58,7 +58,7 @@ public class JobRoleCategoryController extends BaseController {
     }
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:industries:create")
+    @RequirePermission("hrm:industries:create")
     public ResponseEntity<ApiResponse<JobRoleCategory>> create(
             @RequestBody JobRoleCategory body, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "job_role_categories-create", "POST", BASE, headers, body, null);
@@ -73,7 +73,7 @@ public class JobRoleCategoryController extends BaseController {
     }
 
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:industries:update")
+    @RequirePermission("hrm:industries:update")
     public ResponseEntity<ApiResponse<JobRoleCategory>> update(
             @PathVariable UUID id, @RequestBody JobRoleCategory body, @ClientHeaders ClientHeadersPayload headers) {
         body.setId(id);
@@ -89,7 +89,7 @@ public class JobRoleCategoryController extends BaseController {
     }
 
     @DeleteMapping("/{id}")
-    @RequirePermission("staffiq:industries:delete")
+    @RequirePermission("hrm:industries:delete")
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "job_role_categories-delete", "DELETE", BASE + "/{id}", headers, null, Map.of("id", id));
         try {

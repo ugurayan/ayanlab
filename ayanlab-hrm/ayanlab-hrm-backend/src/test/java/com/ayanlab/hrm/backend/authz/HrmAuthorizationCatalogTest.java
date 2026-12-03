@@ -34,7 +34,7 @@ class HrmAuthorizationCatalogTest {
 
     @Test
     void catalogIsValid() {
-        assertThat(catalog.appCode()).isEqualTo("staffiq");
+        assertThat(catalog.appCode()).isEqualTo("hrm");
         assertThat(catalog.validate()).isEmpty();
     }
 
@@ -46,33 +46,33 @@ class HrmAuthorizationCatalogTest {
     @Test
     void orgFinanceMatchesMock() {
         Set<String> perms = permissionsOf("ORG_FINANCE");
-        assertThat(perms).contains("staffiq:finance:update", "staffiq:transactions:read", "staffiq:dashboard:read");
+        assertThat(perms).contains("hrm:finance:update", "hrm:transactions:read", "hrm:dashboard:read");
         assertThat(perms).doesNotContain(
-                "staffiq:organizations:read", "staffiq:shifts:read", "staffiq:workers:read", "staffiq:education:read");
+                "hrm:organizations:read", "hrm:shifts:read", "hrm:workers:read", "hrm:education:read");
     }
 
     @Test
     void locationManagerCannotEditLocations() {
         Set<String> perms = permissionsOf("LOCATION_MANAGER");
-        assertThat(perms).contains("staffiq:locations:read", "staffiq:shifts:create", "staffiq:applications:update");
-        assertThat(perms).doesNotContain("staffiq:locations:update", "staffiq:finance:read");
+        assertThat(perms).contains("hrm:locations:read", "hrm:shifts:create", "hrm:applications:update");
+        assertThat(perms).doesNotContain("hrm:locations:update", "hrm:finance:read");
     }
 
     @Test
     void workerOnlySeesWorkersThroughOverride() {
-        assertThat(permissionsOf("WORKER")).doesNotContain("staffiq:workers:read", "staffiq:shifts:create");
+        assertThat(permissionsOf("WORKER")).doesNotContain("hrm:workers:read", "hrm:shifts:create");
         AppAuthorizationCatalog.UserSpec pending = catalog.usersOrEmpty().stream()
             .filter(u -> u.email().equals("notApproved@platform.test")).findFirst().orElseThrow();
         assertThat(pending.permissionOverrides())
             .extracting(AppAuthorizationCatalog.PermissionOverrideSpec::code)
-            .containsExactly("staffiq:workers:read");
+            .containsExactly("hrm:workers:read");
     }
 
     @Test
     void systemAdminsSplitModuleAccess() {
-        assertThat(policyGroupsOf("users.admin@staffiq.test")).containsExactly("STAFFIQ_MODULE_USERS");
-        assertThat(policyGroupsOf("orgs.admin@staffiq.test")).containsExactly("STAFFIQ_MODULE_ORGS");
-        assertThat(policyGroupsOf("full.admin@staffiq.test")).containsExactly("STAFFIQ_PLATFORM_ALL");
+        assertThat(policyGroupsOf("users.admin@hrm.test")).containsExactly("HRM_MODULE_USERS");
+        assertThat(policyGroupsOf("orgs.admin@hrm.test")).containsExactly("HRM_MODULE_ORGS");
+        assertThat(policyGroupsOf("full.admin@hrm.test")).containsExactly("HRM_PLATFORM_ALL");
         assertThat(catalog.organizationsOrEmpty())
                 .extracting(AppAuthorizationCatalog.OrganizationSpec::code)
                 .contains("HARBOR_CATERING", "NORTHLINE_LOGISTICS", "CITYLINE_RETAIL");
@@ -81,8 +81,8 @@ class HrmAuthorizationCatalogTest {
     @Test
     void vendorUserReviewsDocumentsOnly() {
         Set<String> perms = permissionsOf("VENDOR_USER");
-        assertThat(perms).contains("staffiq:documents:read", "staffiq:documents:review");
-        assertThat(perms).noneMatch(p -> p.startsWith("staffiq:shifts:") || p.startsWith("staffiq:applications:"));
+        assertThat(perms).contains("hrm:documents:read", "hrm:documents:review");
+        assertThat(perms).noneMatch(p -> p.startsWith("hrm:shifts:") || p.startsWith("hrm:applications:"));
     }
 
     private static List<String> policyGroupsOf(String email) {

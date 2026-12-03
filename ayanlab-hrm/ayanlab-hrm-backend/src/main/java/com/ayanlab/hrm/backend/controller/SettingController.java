@@ -29,7 +29,7 @@ public class SettingController extends BaseController {
     private final SettingService service;
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:settings:read")
+    @RequirePermission("hrm:settings:read")
     public ResponseEntity<ApiResponse<List<Setting>>> list(@ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "settings-list", "GET", BASE, headers, null, null);
         try {
@@ -43,7 +43,7 @@ public class SettingController extends BaseController {
     }
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:settings:read")
+    @RequirePermission("hrm:settings:read")
     public ResponseEntity<ApiResponse<Setting>> get(
             @PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "settings-get", "GET", BASE + "/{id}", headers, null, Map.of("id", id));
@@ -58,7 +58,7 @@ public class SettingController extends BaseController {
     }
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:settings:create")
+    @RequirePermission("hrm:settings:create")
     public ResponseEntity<ApiResponse<Setting>> create(
             @RequestBody Setting body, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "settings-create", "POST", BASE, headers, body, null);
@@ -73,7 +73,7 @@ public class SettingController extends BaseController {
     }
 
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:settings:update")
+    @RequirePermission("hrm:settings:update")
     public ResponseEntity<ApiResponse<Setting>> update(
             @PathVariable UUID id, @RequestBody Setting body, @ClientHeaders ClientHeadersPayload headers) {
         body.setId(id);
@@ -89,7 +89,7 @@ public class SettingController extends BaseController {
     }
 
     @DeleteMapping("/{id}")
-    @RequirePermission("staffiq:settings:delete")
+    @RequirePermission("hrm:settings:delete")
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "settings-delete", "DELETE", BASE + "/{id}", headers, null, Map.of("id", id));
         try {

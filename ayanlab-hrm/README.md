@@ -1,6 +1,6 @@
-# AyanLab HRM (StaffIQ)
+# AyanLab HRM (HRM)
 
-StaffIQ işveren / yönetici portalı ve mobil uygulama için monorepo. Kimlik doğrulama ve yetkilendirme **platform** üzerindedir; bu repodaki backend yalnızca HRM domain API’sini sunar.
+HRM işveren / yönetici portalı ve mobil uygulama için monorepo. Kimlik doğrulama ve yetkilendirme **platform** üzerindedir; bu repodaki backend yalnızca HRM domain API’sini sunar.
 
 | Bileşen | Klasör | Varsayılan port |
 |---------|--------|-----------------|
@@ -21,7 +21,7 @@ Platform API: **8102** (`/auth/api/**`) — login, JWT, kullanıcı/rol/izin.
 └──────┬──────┘                                   └──────────┬───────────┘
        │ login / me                                          │ JPA
        ▼                                                      ▼
-┌─────────────┐                                   PostgreSQL (schema: staffiq)
+┌─────────────┐                                   PostgreSQL (schema: hrm)
 │  platform   │ ◄── authz katalog publish (startup) ──────────┘
 │  :8102      │
 └─────────────┘
@@ -29,7 +29,7 @@ Platform API: **8102** (`/auth/api/**`) — login, JWT, kullanıcı/rol/izin.
 
 - **Şifre ve token üretimi** platformdadır; HRM backend token doğrular (`com.ayanlab.security`).
 - **Roller / izinler / seed kullanıcılar**: `ayanlab-hrm-backend/src/main/resources/authz/*.json` — her HRM backend açılışında platforma idempotent yayınlanır (`platform.authz.catalog.publish.enabled=true`, `PLATFORM_INTERNAL_TOKEN` gerekir).
-- **Domain verisi**: Postgres `staffiq` şeması; açılışta mock JSON → tablolar (`staffiq.db.reload-*`).
+- **Domain verisi**: Postgres `hrm` şeması; açılışta mock JSON → tablolar (`hrm.db.reload-*`).
 
 ---
 
@@ -63,13 +63,27 @@ Tüm env ve portlar için ana rehber: [`run-apps.sh`](../run-apps.sh) başlığ�
 
 Kısa formlar: `./run-apps.sh remote hrm backend`, `./run-apps.sh local hrm ui`.
 
+**Docker zorunlu değil.** Backend’ler Maven `spring-boot:run` ile laptop’ta çalışır; Postgres genelde VPS (`.env.remote` → `POSTGIS_HOST` / `REMOTE_HOST`). Authz katalog yenileme: önce platform, sonra HRM backend.
+
+```bash
+# staffiq → hrm DB (VPS, psql)
+ENV=remote ./scripts/db/apply-staffiq-to-hrm-migration.sh
+
+# JVM — iki ayrı terminal (ön plan, log ekranda)
+./run-apps.sh remote platform backend
+./run-apps.sh remote hrm backend
+
+# veya arka plan + logs/platform-backend.log, logs/hrm-backend.log
+ENV=remote ./scripts/restart-platform-hrm-backends.sh
+```
+
 **Sıra:** Önce platform backend, sonra HRM backend, sonra UI. UI için Vite genelde auth’u aynı origin üzerinden platforma proxy eder; API tabanı `http://localhost:8104/hrm/api`.
 
 ### Ortam dosyası
 
 Repo kökündeki `.env.local` / `.env.remote` şunları taşır (örnek):
 
-- `POSTGIS_*` veya `POSTGIS_URL` — HRM DB (`currentSchema=staffiq`)
+- `POSTGIS_*` veya `POSTGIS_URL` — HRM DB (`currentSchema=hrm`)
 - `AYANLAB_PLATFORM_URL`, `PLATFORM_INTERNAL_TOKEN` — katalog publish
 - `SERVER_PORT=8104` (HRM backend)
 
@@ -98,7 +112,7 @@ UI önemli değişkenler (`ayanlab-hrm-ui/.env.example`):
 |----------|----------|
 | `VITE_API_BASE_URL` | Örn. `http://localhost:8104/hrm/api` |
 | `VITE_AUTH_API_BASE_URL` | Boş = Vite `/auth` → platform proxy |
-| `VITE_APP_ID` | StaffIQ uygulama UUID (platform ile aynı) |
+| `VITE_APP_ID` | HRM uygulama UUID (platform ile aynı) |
 | `VITE_USE_MOCKS` | `false` = gerçek HRM API; `true` = yerel mock veri |
 
 ---
@@ -122,14 +136,14 @@ Swagger (backend ayaktayken): `http://localhost:8104/swagger-ui.html`
 
 | Ayar | Varsayılan | Kaynak |
 |------|------------|--------|
-| `staffiq.db.reload-navigation-on-startup` | `true` | `db/staffiq-navigation-seed.json` |
-| `staffiq.db.reload-mock-data-on-startup` | `true` | `db/staffiq-mock-data.json` |
+| `hrm.db.reload-navigation-on-startup` | `true` | `db/hrm-navigation-seed.json` |
+| `hrm.db.reload-mock-data-on-startup` | `true` | `db/hrm-mock-data.json` |
 
-Kapatmak: `STAFFIQ_RELOAD_MOCK_DATA=false` / `STAFFIQ_RELOAD_NAVIGATION=false`.
+Kapatmak: `HRM_RELOAD_MOCK_DATA=false` / `HRM_RELOAD_NAVIGATION=false`.
 
 Mock JSON → entity eşlemesi: `MockDataServiceImpl` + `MockDataSeeder` + `MockDataJsonMapper`.
 
-HRM domain kayıtları (`staffiq-mock-data.json`) her backend açılışında silinip yeniden yazılır. Platform kullanıcıları `authz/users.json` içinden aynı açılışta yayınlanır: kullanıcı yoksa oluşturulur, var olanın şifresi değiştirilmez.
+HRM domain kayıtları (`hrm-mock-data.json`) her backend açılışında silinip yeniden yazılır. Platform kullanıcıları `authz/users.json` içinden aynı açılışta yayınlanır: kullanıcı yoksa oluşturulur, var olanın şifresi değiştirilmez.
 
 ### Demo girişleri
 
@@ -137,23 +151,23 @@ UI: `http://localhost:3104/login`. Hepsinin şifresi `password`.
 
 | E-posta | Kim | Ne görür |
 |---------|-----|----------|
-| `harbor.admin@staffiq.test` | Harbor Catering Ltd | İşveren kabuğu, yiyecek-içecek vardiyası |
-| `northline.admin@staffiq.test` | Northline Logistics GmbH | İşveren kabuğu, depo vardiyası |
-| `cityline.admin@staffiq.test` | Cityline Retail AG | İşveren kabuğu, kasa vardiyası |
-| `maya.chen@staffiq.test` | İşçi | Barista, kasiyer ve depo (üç dal) |
-| `jonah.ellis@staffiq.test` | İşçi | Mutfak asistanı |
-| `priya.shah@staffiq.test` | İşçi | Garson |
-| `lukas.meier@staffiq.test` | İşçi | Depo |
-| `elena.rossi@staffiq.test` | İşçi | Tesisat / tamir |
-| `users.admin@staffiq.test` | Sistem yöneticisi | Yalnız kullanıcı modülü |
-| `orgs.admin@staffiq.test` | Sistem yöneticisi | Yalnız organizasyon modülü |
-| `full.admin@staffiq.test` | Sistem yöneticisi | Tüm modüller |
+| `harbor.admin@hrm.test` | Harbor Catering Ltd | İşveren kabuğu, yiyecek-içecek vardiyası |
+| `northline.admin@hrm.test` | Northline Logistics GmbH | İşveren kabuğu, depo vardiyası |
+| `cityline.admin@hrm.test` | Cityline Retail AG | İşveren kabuğu, kasa vardiyası |
+| `maya.chen@hrm.test` | İşçi | Barista, kasiyer ve depo (üç dal) |
+| `jonah.ellis@hrm.test` | İşçi | Mutfak asistanı |
+| `priya.shah@hrm.test` | İşçi | Garson |
+| `lukas.meier@hrm.test` | İşçi | Depo |
+| `elena.rossi@hrm.test` | İşçi | Tesisat / tamir |
+| `users.admin@hrm.test` | Sistem yöneticisi | Yalnız kullanıcı modülü |
+| `orgs.admin@hrm.test` | Sistem yöneticisi | Yalnız organizasyon modülü |
+| `full.admin@hrm.test` | Sistem yöneticisi | Tüm modüller |
 
 Eski seed hesapları da durur: `admin@acme.test`, `next.is.future@icloud.com` (şifre yine `password`).
 
 ### Yetkilendirme
 
-İzin formatı: `staffiq:{kaynak}:{eylem}` — tanımlar `authz/permissions.json`. Controller’lar `@RequirePermission` kullanır.
+İzin formatı: `hrm:{kaynak}:{eylem}` — tanımlar `authz/permissions.json`. Controller’lar `@RequirePermission` kullanır.
 
 Yayın için platformda internal token tanımlı olmalı; aksi halde logda katalog publish uyarısı görülür, izinler güncellenmez.
 
@@ -181,15 +195,15 @@ CRUD kalıbı: `GET/POST /hrm/api/{kaynak}`, `GET/PUT/DELETE /hrm/api/{kaynak}/{
 | Araç | Açıklama |
 |------|----------|
 | `scripts/generate-hrm-crud.py` | Entity/repo/service/controller iskeleti üretir |
-| `scripts/export-staffiq-mock-data.mts` | UI mock → `staffiq-mock-data.json` export |
+| `scripts/export-hrm-mock-data.mts` | UI mock → `hrm-mock-data.json` export |
 | `mvn -f ayanlab-hrm-backend/pom.xml test` | `HrmAuthorizationCatalogTest` authz doğrulama |
 
 Mock veriyi UI’dan yenilemek:
 
 ```bash
 cd ayanlab-hrm/ayanlab-hrm-ui
-npx tsx ../scripts/export-staffiq-mock-data.mts
-# çıktı: ayanlab-hrm-backend/src/main/resources/db/staffiq-mock-data.json
+npx tsx ../scripts/export-hrm-mock-data.mts
+# çıktı: ayanlab-hrm-backend/src/main/resources/db/hrm-mock-data.json
 ```
 
 Derleme:
@@ -211,7 +225,7 @@ mvn -f ayanlab-hrm/ayanlab-hrm-backend/pom.xml -DskipTests compile
 | Belirti | Kontrol |
 |---------|---------|
 | 401 / 403 API | Platform ayakta mı? Token geçerli mi? Yeni izinler için refresh/login |
-| DB permission denied | `01.remote_db_initialization.sh`, `POSTGIS_SCHEMA=staffiq` |
+| DB permission denied | `01.remote_db_initialization.sh`, `POSTGIS_SCHEMA=hrm` |
 | Boş listeler UI’da | `VITE_USE_MOCKS=false`, backend seed logları (`MockDataLoader`) |
 | Authz publish fail | `PLATFORM_INTERNAL_TOKEN`, platform URL, platform önce başlatıldı mı |
 | Port çakışması | Önceki JVM/UI sürecini kapat (`8104`, `3104`) |

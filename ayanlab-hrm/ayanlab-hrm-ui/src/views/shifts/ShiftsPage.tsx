@@ -28,10 +28,10 @@ export function ShiftsPage() {
           title="Shift templates"
           subtitle="One template is one schedule at one location, in the Instawork posting shape"
           empty="No shift templates yet."
-          read="staffiq:shift_templates:read"
-          create="staffiq:shift_templates:create"
-          update="staffiq:shift_templates:update"
-          remove="staffiq:shift_templates:delete"
+          read="hrm:shift_templates:read"
+          create="hrm:shift_templates:create"
+          update="hrm:shift_templates:update"
+          remove="hrm:shift_templates:delete"
           columns={[
             { key: "name", label: "Name" },
             { key: "staffingType", label: "Staffing" },
@@ -91,8 +91,8 @@ export function ShiftsPage() {
           empty="No shift instances yet."
           read={P.shiftsRead}
           create={P.shiftsCreate}
-          update="staffiq:shifts:update"
-          remove="staffiq:shifts:delete"
+          update="hrm:shifts:update"
+          remove="hrm:shifts:delete"
           columns={[
             { key: "name", label: "Name" },
             { key: "status", label: "Status" },

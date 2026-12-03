@@ -4,7 +4,7 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Configuration;
 
 /**
- * StaffIQ app configuration.
+ * HRM app configuration.
  * <p>
  * Login, JWT issuance, and authorization catalog live on {@code ayanlab-platform-backend}
  * ({@code platform.api-url}). This service validates tokens via {@code com.ayanlab.security}

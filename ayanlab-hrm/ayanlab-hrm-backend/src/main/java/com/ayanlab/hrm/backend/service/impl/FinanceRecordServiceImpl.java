@@ -19,10 +19,10 @@ import org.springframework.web.server.ResponseStatusException;
 @RequiredArgsConstructor
 public class FinanceRecordServiceImpl implements FinanceRecordService {
 
-    private static final String PERM_READ = "staffiq:finance:read";
-    private static final String PERM_CREATE = "staffiq:finance:create";
-    private static final String PERM_UPDATE = "staffiq:finance:update";
-    private static final String PERM_DELETE = "staffiq:finance:delete";
+    private static final String PERM_READ = "hrm:finance:read";
+    private static final String PERM_CREATE = "hrm:finance:create";
+    private static final String PERM_UPDATE = "hrm:finance:update";
+    private static final String PERM_DELETE = "hrm:finance:delete";
 
     private final FinanceRecordRepository repository;
     private final HrmPlatformAuthorizationService platformAuthorization;

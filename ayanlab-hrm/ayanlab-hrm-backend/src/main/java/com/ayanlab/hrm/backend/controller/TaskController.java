@@ -29,7 +29,7 @@ public class TaskController extends BaseController {
     private final TaskService service;
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:tasks:read")
+    @RequirePermission("hrm:tasks:read")
     public ResponseEntity<ApiResponse<List<Task>>> list(@ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "tasks-list", "GET", BASE, headers, null, null);
         try {
@@ -43,7 +43,7 @@ public class TaskController extends BaseController {
     }
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:tasks:read")
+    @RequirePermission("hrm:tasks:read")
     public ResponseEntity<ApiResponse<Task>> get(
             @PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "tasks-get", "GET", BASE + "/{id}", headers, null, Map.of("id", id));
@@ -58,7 +58,7 @@ public class TaskController extends BaseController {
     }
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:tasks:create")
+    @RequirePermission("hrm:tasks:create")
     public ResponseEntity<ApiResponse<Task>> create(
             @RequestBody Task body, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "tasks-create", "POST", BASE, headers, body, null);
@@ -73,7 +73,7 @@ public class TaskController extends BaseController {
     }
 
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:tasks:update")
+    @RequirePermission("hrm:tasks:update")
     public ResponseEntity<ApiResponse<Task>> update(
             @PathVariable UUID id, @RequestBody Task body, @ClientHeaders ClientHeadersPayload headers) {
         body.setId(id);
@@ -89,7 +89,7 @@ public class TaskController extends BaseController {
     }
 
     @DeleteMapping("/{id}")
-    @RequirePermission("staffiq:tasks:delete")
+    @RequirePermission("hrm:tasks:delete")
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "tasks-delete", "DELETE", BASE + "/{id}", headers, null, Map.of("id", id));
         try {

@@ -29,7 +29,7 @@ public class WorkerController extends BaseController {
     private final WorkerService service;
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:workers:read")
+    @RequirePermission("hrm:workers:read")
     public ResponseEntity<ApiResponse<List<Worker>>> list(@ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "workers-list", "GET", BASE, headers, null, null);
         try {
@@ -43,7 +43,7 @@ public class WorkerController extends BaseController {
     }
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:workers:read")
+    @RequirePermission("hrm:workers:read")
     public ResponseEntity<ApiResponse<Worker>> get(
             @PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "workers-get", "GET", BASE + "/{id}", headers, null, Map.of("id", id));
@@ -58,7 +58,7 @@ public class WorkerController extends BaseController {
     }
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:workers:create")
+    @RequirePermission("hrm:workers:create")
     public ResponseEntity<ApiResponse<Worker>> create(
             @RequestBody Worker body, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "workers-create", "POST", BASE, headers, body, null);
@@ -73,7 +73,7 @@ public class WorkerController extends BaseController {
     }
 
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:workers:update")
+    @RequirePermission("hrm:workers:update")
     public ResponseEntity<ApiResponse<Worker>> update(
             @PathVariable UUID id, @RequestBody Worker body, @ClientHeaders ClientHeadersPayload headers) {
         body.setId(id);
@@ -89,7 +89,7 @@ public class WorkerController extends BaseController {
     }
 
     @DeleteMapping("/{id}")
-    @RequirePermission("staffiq:workers:delete")
+    @RequirePermission("hrm:workers:delete")
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "workers-delete", "DELETE", BASE + "/{id}", headers, null, Map.of("id", id));
         try {

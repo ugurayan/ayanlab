@@ -28,7 +28,7 @@ public class ContractTypeController extends BaseController {
     private final ContractTypeService service;
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:contract_types:read")
+    @RequirePermission("hrm:contract_types:read")
     public ResponseEntity<ApiResponse<List<ContractType>>> list(@ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "contract_types-list", "GET", BASE, headers, null, null);
         try {
@@ -42,7 +42,7 @@ public class ContractTypeController extends BaseController {
     }
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:contract_types:read")
+    @RequirePermission("hrm:contract_types:read")
     public ResponseEntity<ApiResponse<ContractType>> get(
             @PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "contract_types-get", "GET", BASE + "/{id}", headers, null, Map.of("id", id));
@@ -57,7 +57,7 @@ public class ContractTypeController extends BaseController {
     }
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:contract_types:create")
+    @RequirePermission("hrm:contract_types:create")
     public ResponseEntity<ApiResponse<ContractType>> create(
             @RequestBody ContractType body, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "contract_types-create", "POST", BASE, headers, body, null);
@@ -72,7 +72,7 @@ public class ContractTypeController extends BaseController {
     }
 
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:contract_types:update")
+    @RequirePermission("hrm:contract_types:update")
     public ResponseEntity<ApiResponse<ContractType>> update(
             @PathVariable UUID id, @RequestBody ContractType body, @ClientHeaders ClientHeadersPayload headers) {
         body.setId(id);
@@ -88,7 +88,7 @@ public class ContractTypeController extends BaseController {
     }
 
     @DeleteMapping("/{id}")
-    @RequirePermission("staffiq:contract_types:delete")
+    @RequirePermission("hrm:contract_types:delete")
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "contract_types-delete", "DELETE", BASE + "/{id}", headers, null, Map.of("id", id));
         try {

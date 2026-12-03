@@ -1,0 +1,2569 @@
+{
+  "$schema": "ayanlab-hrm-job-catalog",
+  "version": 1,
+  "source": "Coople public job profiles + employer catalog (inferred taxonomy)",
+  "jobRoleCategories": [
+    {
+      "id": "hospitality",
+      "uuid": "6b1ac989-9049-31ca-8d95-b23b555decac",
+      "name": "Hospitality & Food Service",
+      "description": "Restaurants, hotels, bars, and catering"
+    },
+    {
+      "id": "retail",
+      "uuid": "3338b936-1100-3c12-bea4-1bcd7e9ad8c1",
+      "name": "Retail & Sales",
+      "description": "Stores, checkout, merchandising, and promotions"
+    },
+    {
+      "id": "logistics",
+      "uuid": "9b7817dc-eaaf-3410-afce-1b9357a1ff9a",
+      "name": "Logistics & Warehouse",
+      "description": "Warehousing, picking, packing, and inventory"
+    },
+    {
+      "id": "healthcare",
+      "uuid": "9ff28bfa-80b1-3eac-a18e-167df071db6e",
+      "name": "Healthcare",
+      "description": "Clinical, care support, and patient-facing roles"
+    },
+    {
+      "id": "office",
+      "uuid": "e72f4545-eb68-396c-b54f-91fc01573517",
+      "name": "Office & Administration",
+      "description": "Admin, customer service, and back office"
+    },
+    {
+      "id": "events",
+      "uuid": "16908b06-05f2-345d-bcb4-c3a8d248cef3",
+      "name": "Events & Catering",
+      "description": "Conferences, banquets, and on-site event staffing"
+    },
+    {
+      "id": "facilities",
+      "uuid": "6e5f1255-c3b7-3300-8e41-ca8974012fc4",
+      "name": "Facilities & Maintenance",
+      "description": "Cleaning, maintenance, and building services"
+    },
+    {
+      "id": "construction",
+      "uuid": "f5355504-c535-3403-b74b-6fd440b96c94",
+      "name": "Construction & Trades",
+      "description": "Skilled trades, construction labour, and site work"
+    },
+    {
+      "id": "manufacturing",
+      "uuid": "8d31d9aa-2193-3bd9-b731-d668fe8caadc",
+      "name": "Manufacturing & Production",
+      "description": "Factory, assembly, and production lines"
+    },
+    {
+      "id": "transportation",
+      "uuid": "4d709210-65c0-3a29-b597-936b693345aa",
+      "name": "Transportation & Delivery",
+      "description": "Driving, courier, and fleet support"
+    },
+    {
+      "id": "security",
+      "uuid": "e91e6348-1578-38de-9dd8-b25c81aebfb9",
+      "name": "Security",
+      "description": "Venue, retail, and corporate security"
+    },
+    {
+      "id": "education",
+      "uuid": "d0bb80aa-bb86-39b6-a351-13f02e72752b",
+      "name": "Education & Childcare",
+      "description": "Teaching, tutoring, and childcare"
+    },
+    {
+      "id": "beauty",
+      "uuid": "bd273e23-8dc0-3056-bff9-3c0e1e8de576",
+      "name": "Beauty & Wellness",
+      "description": "Salon, spa, and personal care"
+    },
+    {
+      "id": "sports",
+      "uuid": "088495f3-0901-380d-9d51-71531cd26649",
+      "name": "Sports & Recreation",
+      "description": "Athletics, recreation, and venue operations"
+    },
+    {
+      "id": "professional",
+      "uuid": "27ade1b6-4f95-35db-b776-cc3cc5bc3377",
+      "name": "Professional & Creative",
+      "description": "Specialist, creative, and knowledge work"
+    }
+  ],
+  "jobRoles": [
+    {
+      "id": "administrative_assistant",
+      "uuid": "a2d56da4-bf41-33bd-9f85-76069da26efb",
+      "name": "Administrative Assistant",
+      "nameKey": "roles.administrative_assistant",
+      "description": "Flexible staffing role: Administrative Assistant.",
+      "descriptionKey": "roles.administrative_assistant.description",
+      "categoryId": "office",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "alcohol_compliance_monitor",
+      "uuid": "f6eb79fa-1d05-323c-9db2-082982f41564",
+      "name": "Alcohol Compliance Monitor",
+      "nameKey": "roles.alcohol_compliance_monitor",
+      "description": "Flexible staffing role: Alcohol Compliance Monitor.",
+      "descriptionKey": "roles.alcohol_compliance_monitor.description",
+      "categoryId": "hospitality",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "ambassador",
+      "uuid": "1a4b20ed-dc87-3101-9b5a-02ae3b8e65a6",
+      "name": "Ambassador",
+      "nameKey": "roles.ambassador",
+      "description": "Flexible staffing role: Ambassador.",
+      "descriptionKey": "roles.ambassador.description",
+      "categoryId": "events",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "assistant_floor_manager",
+      "uuid": "5f194ca6-41c0-327e-894b-aa5e335d7966",
+      "name": "Assistant / Floor Manager",
+      "nameKey": "roles.assistant_floor_manager",
+      "description": "Flexible staffing role: Assistant / Floor Manager.",
+      "descriptionKey": "roles.assistant_floor_manager.description",
+      "categoryId": "hospitality",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "banquet_captain",
+      "uuid": "5b9c6786-b47f-3b5f-8919-eba4314bec8b",
+      "name": "Banquet Captain",
+      "nameKey": "roles.banquet_captain",
+      "description": "Flexible staffing role: Banquet Captain.",
+      "descriptionKey": "roles.banquet_captain.description",
+      "categoryId": "events",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "barback",
+      "uuid": "849a0583-0e96-3d80-ae53-8b0986cb8e7c",
+      "name": "Barback",
+      "nameKey": "roles.barback",
+      "description": "Flexible staffing role: Barback.",
+      "descriptionKey": "roles.barback.description",
+      "categoryId": "hospitality",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "barista",
+      "uuid": "ada9c74b-e4e5-3451-86d0-b9ae3b31b7ce",
+      "name": "Barista",
+      "nameKey": "roles.barista",
+      "description": "Flexible staffing role: Barista.",
+      "descriptionKey": "roles.barista.description",
+      "categoryId": "hospitality",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "bartender",
+      "uuid": "7bb0b63f-e7ca-369b-be05-fc6200931b82",
+      "name": "Bartender",
+      "nameKey": "roles.bartender",
+      "description": "Flexible staffing role: Bartender.",
+      "descriptionKey": "roles.bartender.description",
+      "categoryId": "hospitality",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "bar_staff",
+      "uuid": "3d18ce70-240f-3430-a9ee-d4a29d02e718",
+      "name": "Bar Staff",
+      "nameKey": "roles.bar_staff",
+      "description": "Flexible staffing role: Bar Staff.",
+      "descriptionKey": "roles.bar_staff.description",
+      "categoryId": "hospitality",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "busser",
+      "uuid": "21871c6e-b50b-3963-ad2a-7f3f3e60c42f",
+      "name": "Busser",
+      "nameKey": "roles.busser",
+      "description": "Flexible staffing role: Busser.",
+      "descriptionKey": "roles.busser.description",
+      "categoryId": "hospitality",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "catering_assistant",
+      "uuid": "31f0f39b-b0b3-36ef-87ad-1b9ffabe4fe3",
+      "name": "Catering Assistant",
+      "nameKey": "roles.catering_assistant",
+      "description": "Flexible staffing role: Catering Assistant.",
+      "descriptionKey": "roles.catering_assistant.description",
+      "categoryId": "events",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "chef",
+      "uuid": "cbb4581b-a3ad-31dd-af9b-431eef2660ce",
+      "name": "Chef",
+      "nameKey": "roles.chef",
+      "description": "Flexible staffing role: Chef.",
+      "descriptionKey": "roles.chef.description",
+      "categoryId": "hospitality",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "commis_chef",
+      "uuid": "08e56ae6-4b15-39a9-a129-a348ccb1fb7c",
+      "name": "Commis Chef",
+      "nameKey": "roles.commis_chef",
+      "description": "Flexible staffing role: Commis Chef.",
+      "descriptionKey": "roles.commis_chef.description",
+      "categoryId": "hospitality",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "dish_prep",
+      "uuid": "6a09b07c-a61c-3eac-9d62-44e2417c4b10",
+      "name": "Dish / Prep",
+      "nameKey": "roles.dish_prep",
+      "description": "Flexible staffing role: Dish / Prep.",
+      "descriptionKey": "roles.dish_prep.description",
+      "categoryId": "hospitality",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "dishwasher",
+      "uuid": "a1515828-e3ab-3803-bd76-8e827aeb8647",
+      "name": "Dishwasher",
+      "nameKey": "roles.dishwasher",
+      "description": "Flexible staffing role: Dishwasher.",
+      "descriptionKey": "roles.dishwasher.description",
+      "categoryId": "hospitality",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "food_hospitality_worker",
+      "uuid": "d94192a3-5180-3741-a3e0-50195c9c8d53",
+      "name": "Food & Hospitality Worker",
+      "nameKey": "roles.food_hospitality_worker",
+      "description": "Flexible staffing role: Food & Hospitality Worker.",
+      "descriptionKey": "roles.food_hospitality_worker.description",
+      "categoryId": "hospitality",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "food_service_worker",
+      "uuid": "f64162f8-5e03-3254-a767-f01cdc79a117",
+      "name": "Food Service Worker",
+      "nameKey": "roles.food_service_worker",
+      "description": "Flexible staffing role: Food Service Worker.",
+      "descriptionKey": "roles.food_service_worker.description",
+      "categoryId": "hospitality",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "host_hostess",
+      "uuid": "11228db0-82c2-3159-af51-5e990133a198",
+      "name": "Host / Hostess",
+      "nameKey": "roles.host_hostess",
+      "description": "Flexible staffing role: Host / Hostess.",
+      "descriptionKey": "roles.host_hostess.description",
+      "categoryId": "hospitality",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "host_reservationist",
+      "uuid": "3ef8644d-793b-30a8-9bad-a3cd467aeed1",
+      "name": "Host / Reservationist",
+      "nameKey": "roles.host_reservationist",
+      "description": "Flexible staffing role: Host / Reservationist.",
+      "descriptionKey": "roles.host_reservationist.description",
+      "categoryId": "hospitality",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "hotel_housekeeper",
+      "uuid": "2aa1ff1d-0934-36dc-91b6-92441628b3c2",
+      "name": "Hotel Housekeeper",
+      "nameKey": "roles.hotel_housekeeper",
+      "description": "Flexible staffing role: Hotel Housekeeper.",
+      "descriptionKey": "roles.hotel_housekeeper.description",
+      "categoryId": "hospitality",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "hotel_housekeeping_supervisor",
+      "uuid": "46fef6b7-6227-3f3f-b5e7-ff1a1d20ea6a",
+      "name": "Hotel Housekeeping Supervisor",
+      "nameKey": "roles.hotel_housekeeping_supervisor",
+      "description": "Flexible staffing role: Hotel Housekeeping Supervisor.",
+      "descriptionKey": "roles.hotel_housekeeping_supervisor.description",
+      "categoryId": "hospitality",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "housekeeper_general",
+      "uuid": "8e7f969a-4eee-3bc0-a0be-0176931b2b8d",
+      "name": "Housekeeper - General",
+      "nameKey": "roles.housekeeper_general",
+      "description": "Flexible staffing role: Housekeeper - General.",
+      "descriptionKey": "roles.housekeeper_general.description",
+      "categoryId": "facilities",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "housekeeping_assistant",
+      "uuid": "8bcfdae1-f80f-3d71-b863-b20208114c2c",
+      "name": "Housekeeping Assistant",
+      "nameKey": "roles.housekeeping_assistant",
+      "description": "Flexible staffing role: Housekeeping Assistant.",
+      "descriptionKey": "roles.housekeeping_assistant.description",
+      "categoryId": "facilities",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "kitchen_porter",
+      "uuid": "356f1676-aa1c-3bd9-8343-d81d32e63de2",
+      "name": "Kitchen Porter",
+      "nameKey": "roles.kitchen_porter",
+      "description": "Flexible staffing role: Kitchen Porter.",
+      "descriptionKey": "roles.kitchen_porter.description",
+      "categoryId": "hospitality",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "kitchen_assistant",
+      "uuid": "e7fbbaa5-d72e-31ac-ade2-9fcdb95fe2ae",
+      "name": "Kitchen Assistant",
+      "nameKey": "roles.kitchen_assistant",
+      "description": "Flexible staffing role: Kitchen Assistant.",
+      "descriptionKey": "roles.kitchen_assistant.description",
+      "categoryId": "hospitality",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "line_cook",
+      "uuid": "8bbd62e6-958d-34a3-bbcf-35aaf3e73654",
+      "name": "Line Cook",
+      "nameKey": "roles.line_cook",
+      "description": "Flexible staffing role: Line Cook.",
+      "descriptionKey": "roles.line_cook.description",
+      "categoryId": "hospitality",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "prep_cook",
+      "uuid": "b56116ad-06b5-374a-a524-8031464e3837",
+      "name": "Prep Cook",
+      "nameKey": "roles.prep_cook",
+      "description": "Flexible staffing role: Prep Cook.",
+      "descriptionKey": "roles.prep_cook.description",
+      "categoryId": "hospitality",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "runner",
+      "uuid": "4bad0b8d-d307-3cd4-bf64-1c2ac22a3571",
+      "name": "Runner",
+      "nameKey": "roles.runner",
+      "description": "Flexible staffing role: Runner.",
+      "descriptionKey": "roles.runner.description",
+      "categoryId": "hospitality",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "server",
+      "uuid": "cf1e8c14-e545-35f6-8aa1-0ceb8d5d8ab3",
+      "name": "Server",
+      "nameKey": "roles.server",
+      "description": "Flexible staffing role: Server.",
+      "descriptionKey": "roles.server.description",
+      "categoryId": "hospitality",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "waiter_waitress",
+      "uuid": "f1108cb8-e875-3021-bf60-db91ab1309a2",
+      "name": "Waiter / Waitress",
+      "nameKey": "roles.waiter_waitress",
+      "description": "Flexible staffing role: Waiter / Waitress.",
+      "descriptionKey": "roles.waiter_waitress.description",
+      "categoryId": "hospitality",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "sous_chef_kitchen_manager",
+      "uuid": "bdf50df6-34ad-362e-b87f-32f1769d2a63",
+      "name": "Sous Chef / Kitchen Manager",
+      "nameKey": "roles.sous_chef_kitchen_manager",
+      "description": "Flexible staffing role: Sous Chef / Kitchen Manager.",
+      "descriptionKey": "roles.sous_chef_kitchen_manager.description",
+      "categoryId": "hospitality",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "room_attendant",
+      "uuid": "6e3d6602-51b8-3d77-8c27-d2bad81d9a63",
+      "name": "Room Attendant",
+      "nameKey": "roles.room_attendant",
+      "description": "Flexible staffing role: Room Attendant.",
+      "descriptionKey": "roles.room_attendant.description",
+      "categoryId": "hospitality",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "front_desk_attendant",
+      "uuid": "afa1a4c1-c4cf-3171-9927-7b6974b985c5",
+      "name": "Front Desk Attendant",
+      "nameKey": "roles.front_desk_attendant",
+      "description": "Flexible staffing role: Front Desk Attendant.",
+      "descriptionKey": "roles.front_desk_attendant.description",
+      "categoryId": "hospitality",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "concierge",
+      "uuid": "57ffd047-8a52-3637-bcb3-098ef6a94f9c",
+      "name": "Concierge",
+      "nameKey": "roles.concierge",
+      "description": "Flexible staffing role: Concierge.",
+      "descriptionKey": "roles.concierge.description",
+      "categoryId": "hospitality",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "cloakroom_attendant",
+      "uuid": "cfec0164-b793-34c9-ba79-bca165265409",
+      "name": "Cloakroom Attendant",
+      "nameKey": "roles.cloakroom_attendant",
+      "description": "Flexible staffing role: Cloakroom Attendant.",
+      "descriptionKey": "roles.cloakroom_attendant.description",
+      "categoryId": "events",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "brand_ambassador",
+      "uuid": "06930595-407d-3960-81e8-fcadf53820d5",
+      "name": "Brand Ambassador",
+      "nameKey": "roles.brand_ambassador",
+      "description": "Flexible staffing role: Brand Ambassador.",
+      "descriptionKey": "roles.brand_ambassador.description",
+      "categoryId": "retail",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "cashier",
+      "uuid": "6ac2470e-d8cc-3204-bd5f-f89b32a355cf",
+      "name": "Cashier",
+      "nameKey": "roles.cashier",
+      "description": "Flexible staffing role: Cashier.",
+      "descriptionKey": "roles.cashier.description",
+      "categoryId": "retail",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "counter_staff_cashier",
+      "uuid": "4f5dad58-fb3e-3d96-a1dc-d10b58db20c0",
+      "name": "Counter Staff / Cashier",
+      "nameKey": "roles.counter_staff_cashier",
+      "description": "Flexible staffing role: Counter Staff / Cashier.",
+      "descriptionKey": "roles.counter_staff_cashier.description",
+      "categoryId": "retail",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "concession_stand_worker",
+      "uuid": "7a78af3c-99b9-3425-910c-6996e4d91403",
+      "name": "Concession / Stand Worker",
+      "nameKey": "roles.concession_stand_worker",
+      "description": "Flexible staffing role: Concession / Stand Worker.",
+      "descriptionKey": "roles.concession_stand_worker.description",
+      "categoryId": "retail",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "deli_grocery",
+      "uuid": "b2dafbd9-1a40-3097-9c92-f56b4fad86fc",
+      "name": "Deli / Grocery",
+      "nameKey": "roles.deli_grocery",
+      "description": "Flexible staffing role: Deli / Grocery.",
+      "descriptionKey": "roles.deli_grocery.description",
+      "categoryId": "retail",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "independent_merchandiser",
+      "uuid": "4e4624f0-031c-3d73-89ad-29f08b02f320",
+      "name": "Independent Merchandiser",
+      "nameKey": "roles.independent_merchandiser",
+      "description": "Flexible staffing role: Independent Merchandiser.",
+      "descriptionKey": "roles.independent_merchandiser.description",
+      "categoryId": "retail",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "retail_sales_assistant",
+      "uuid": "db9a45b1-3c43-3e69-ad9a-42ba2431f9d9",
+      "name": "Retail Sales Assistant",
+      "nameKey": "roles.retail_sales_assistant",
+      "description": "Flexible staffing role: Retail Sales Assistant.",
+      "descriptionKey": "roles.retail_sales_assistant.description",
+      "categoryId": "retail",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "sales_representative",
+      "uuid": "5765b6a9-53f5-3099-9de5-8b8fe33d96cf",
+      "name": "Sales Representative",
+      "nameKey": "roles.sales_representative",
+      "description": "Flexible staffing role: Sales Representative.",
+      "descriptionKey": "roles.sales_representative.description",
+      "categoryId": "retail",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "stock_replenisher",
+      "uuid": "34f0adc1-176f-3237-8c65-7b9c5b3ccb8f",
+      "name": "Stock Replenisher",
+      "nameKey": "roles.stock_replenisher",
+      "description": "Flexible staffing role: Stock Replenisher.",
+      "descriptionKey": "roles.stock_replenisher.description",
+      "categoryId": "retail",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "visual_merchandiser",
+      "uuid": "5a8bfe60-f6e1-3a2e-95f9-5382a125ebbd",
+      "name": "Visual Merchandiser",
+      "nameKey": "roles.visual_merchandiser",
+      "description": "Flexible staffing role: Visual Merchandiser.",
+      "descriptionKey": "roles.visual_merchandiser.description",
+      "categoryId": "retail",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "store_supervisor",
+      "uuid": "72972c16-60e4-3063-bc29-926f3316ec53",
+      "name": "Store Supervisor",
+      "nameKey": "roles.store_supervisor",
+      "description": "Flexible staffing role: Store Supervisor.",
+      "descriptionKey": "roles.store_supervisor.description",
+      "categoryId": "retail",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "fitting_room_associate",
+      "uuid": "e9043a2b-b713-3076-bc9d-ec595632fec2",
+      "name": "Fitting Room Associate",
+      "nameKey": "roles.fitting_room_associate",
+      "description": "Flexible staffing role: Fitting Room Associate.",
+      "descriptionKey": "roles.fitting_room_associate.description",
+      "categoryId": "retail",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "forklift_driver",
+      "uuid": "b85e3d00-d5ee-3144-bc59-05f53394a4da",
+      "name": "Forklift Driver",
+      "nameKey": "roles.forklift_driver",
+      "description": "Flexible staffing role: Forklift Driver.",
+      "descriptionKey": "roles.forklift_driver.description",
+      "categoryId": "logistics",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "picker_and_packer",
+      "uuid": "47fa9bad-c3b1-3306-875b-b9b2f0e8ea57",
+      "name": "Picker and Packer",
+      "nameKey": "roles.picker_and_packer",
+      "description": "Flexible staffing role: Picker and Packer.",
+      "descriptionKey": "roles.picker_and_packer.description",
+      "categoryId": "logistics",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "warehouse_operative",
+      "uuid": "a39a21da-3ebe-34b7-8e47-40107e92ba55",
+      "name": "Warehouse Operative",
+      "nameKey": "roles.warehouse_operative",
+      "description": "Flexible staffing role: Warehouse Operative.",
+      "descriptionKey": "roles.warehouse_operative.description",
+      "categoryId": "logistics",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "inventory_clerk",
+      "uuid": "fb0aeaa0-7479-3de0-9e29-7df4587b9a74",
+      "name": "Inventory Clerk",
+      "nameKey": "roles.inventory_clerk",
+      "description": "Flexible staffing role: Inventory Clerk.",
+      "descriptionKey": "roles.inventory_clerk.description",
+      "categoryId": "logistics",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "logistics_coordinator",
+      "uuid": "ab5bddf0-fead-3370-9651-66564b42627d",
+      "name": "Logistics Coordinator",
+      "nameKey": "roles.logistics_coordinator",
+      "description": "Flexible staffing role: Logistics Coordinator.",
+      "descriptionKey": "roles.logistics_coordinator.description",
+      "categoryId": "logistics",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "loading_dock_associate",
+      "uuid": "d66a3c66-77f8-3559-b0ba-d18023463cc0",
+      "name": "Loading Dock Associate",
+      "nameKey": "roles.loading_dock_associate",
+      "description": "Flexible staffing role: Loading Dock Associate.",
+      "descriptionKey": "roles.loading_dock_associate.description",
+      "categoryId": "logistics",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "order_fulfillment_associate",
+      "uuid": "a36f7231-7f44-39b8-a24c-e8e36ef939ce",
+      "name": "Order Fulfillment Associate",
+      "nameKey": "roles.order_fulfillment_associate",
+      "description": "Flexible staffing role: Order Fulfillment Associate.",
+      "descriptionKey": "roles.order_fulfillment_associate.description",
+      "categoryId": "logistics",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "shipping_clerk",
+      "uuid": "24d0f4da-451c-323f-992c-1db730cfef12",
+      "name": "Shipping Clerk",
+      "nameKey": "roles.shipping_clerk",
+      "description": "Flexible staffing role: Shipping Clerk.",
+      "descriptionKey": "roles.shipping_clerk.description",
+      "categoryId": "logistics",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "receiving_clerk",
+      "uuid": "fa8c79d1-c61f-3ca6-9563-a167fdcd8737",
+      "name": "Receiving Clerk",
+      "nameKey": "roles.receiving_clerk",
+      "description": "Flexible staffing role: Receiving Clerk.",
+      "descriptionKey": "roles.receiving_clerk.description",
+      "categoryId": "logistics",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "quality_control_inspector",
+      "uuid": "828fad97-3783-3962-a0ca-0a2fc2dadf5e",
+      "name": "Quality Control Inspector",
+      "nameKey": "roles.quality_control_inspector",
+      "description": "Flexible staffing role: Quality Control Inspector.",
+      "descriptionKey": "roles.quality_control_inspector.description",
+      "categoryId": "logistics",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "delivery_driver",
+      "uuid": "c23676b7-f766-366e-ad25-7c791beffd1c",
+      "name": "Delivery Driver",
+      "nameKey": "roles.delivery_driver",
+      "description": "Flexible staffing role: Delivery Driver.",
+      "descriptionKey": "roles.delivery_driver.description",
+      "categoryId": "transportation",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "assistant_delivery_driver",
+      "uuid": "1b57dab9-e1ec-3304-9916-5691ef370035",
+      "name": "Assistant Delivery Driver",
+      "nameKey": "roles.assistant_delivery_driver",
+      "description": "Flexible staffing role: Assistant Delivery Driver.",
+      "descriptionKey": "roles.assistant_delivery_driver.description",
+      "categoryId": "transportation",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "driver",
+      "uuid": "e2d45d57-c7e2-341b-a5c6-ccd64af4223e",
+      "name": "Driver",
+      "nameKey": "roles.driver",
+      "description": "Flexible staffing role: Driver.",
+      "descriptionKey": "roles.driver.description",
+      "categoryId": "transportation",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "bike_courier",
+      "uuid": "5f6cc34d-deaf-38ee-bb08-80dd979c74d4",
+      "name": "Bike Courier",
+      "nameKey": "roles.bike_courier",
+      "description": "Flexible staffing role: Bike Courier.",
+      "descriptionKey": "roles.bike_courier.description",
+      "categoryId": "transportation",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "last_mile_courier",
+      "uuid": "0c0c6a75-26b4-3fc3-b59d-aea2a81bdcee",
+      "name": "Last-Mile Courier",
+      "nameKey": "roles.last_mile_courier",
+      "description": "Flexible staffing role: Last-Mile Courier.",
+      "descriptionKey": "roles.last_mile_courier.description",
+      "categoryId": "transportation",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "van_driver",
+      "uuid": "0c2ee97c-9a94-3860-b5d7-f9f18552002c",
+      "name": "Van Driver",
+      "nameKey": "roles.van_driver",
+      "description": "Flexible staffing role: Van Driver.",
+      "descriptionKey": "roles.van_driver.description",
+      "categoryId": "transportation",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "transportation_support",
+      "uuid": "238e0590-96bc-3103-a7e7-b58de70d2065",
+      "name": "Transportation Support",
+      "nameKey": "roles.transportation_support",
+      "description": "Flexible staffing role: Transportation Support.",
+      "descriptionKey": "roles.transportation_support.description",
+      "categoryId": "transportation",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "fleet_washer",
+      "uuid": "b8a58a28-e631-3d34-91bb-1c0107b18fd8",
+      "name": "Fleet Washer",
+      "nameKey": "roles.fleet_washer",
+      "description": "Flexible staffing role: Fleet Washer.",
+      "descriptionKey": "roles.fleet_washer.description",
+      "categoryId": "transportation",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "event_captain",
+      "uuid": "1045016f-a4b5-319c-a22e-a58f6a950014",
+      "name": "Event Captain",
+      "nameKey": "roles.event_captain",
+      "description": "Flexible staffing role: Event Captain.",
+      "descriptionKey": "roles.event_captain.description",
+      "categoryId": "events",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "event_coordinator",
+      "uuid": "20feccea-584f-3a5c-b80c-e82adf3226ff",
+      "name": "Event Coordinator",
+      "nameKey": "roles.event_coordinator",
+      "description": "Flexible staffing role: Event Coordinator.",
+      "descriptionKey": "roles.event_coordinator.description",
+      "categoryId": "events",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "event_server",
+      "uuid": "fad0b1fa-85c3-3a14-9c0b-a5ab4279c580",
+      "name": "Event Server",
+      "nameKey": "roles.event_server",
+      "description": "Flexible staffing role: Event Server.",
+      "descriptionKey": "roles.event_server.description",
+      "categoryId": "events",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "event_setup_and_takedown",
+      "uuid": "bdca86da-85e2-3aef-9f43-d33a442fd9c4",
+      "name": "Event Setup and Takedown",
+      "nameKey": "roles.event_setup_and_takedown",
+      "description": "Flexible staffing role: Event Setup and Takedown.",
+      "descriptionKey": "roles.event_setup_and_takedown.description",
+      "categoryId": "events",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "event_manager",
+      "uuid": "51773ace-321e-3b9d-bd92-03c34bf8e6eb",
+      "name": "Event Manager",
+      "nameKey": "roles.event_manager",
+      "description": "Flexible staffing role: Event Manager.",
+      "descriptionKey": "roles.event_manager.description",
+      "categoryId": "events",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "event_assistant",
+      "uuid": "9bd86ef7-2011-3406-97aa-f6825cc69d5d",
+      "name": "Event Assistant",
+      "nameKey": "roles.event_assistant",
+      "description": "Flexible staffing role: Event Assistant.",
+      "descriptionKey": "roles.event_assistant.description",
+      "categoryId": "events",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "registration_staff",
+      "uuid": "42fa426e-af96-3d05-9753-eba1ab3308be",
+      "name": "Registration Staff",
+      "nameKey": "roles.registration_staff",
+      "description": "Flexible staffing role: Registration Staff.",
+      "descriptionKey": "roles.registration_staff.description",
+      "categoryId": "events",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "ticket_scanner",
+      "uuid": "e0b30a06-2d41-3d52-94a6-2a267fc031b8",
+      "name": "Ticket Scanner",
+      "nameKey": "roles.ticket_scanner",
+      "description": "Flexible staffing role: Ticket Scanner.",
+      "descriptionKey": "roles.ticket_scanner.description",
+      "categoryId": "events",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "customer_service_representative",
+      "uuid": "db536e83-0558-3d9c-9e4a-057425f38890",
+      "name": "Customer Service Representative",
+      "nameKey": "roles.customer_service_representative",
+      "description": "Flexible staffing role: Customer Service Representative.",
+      "descriptionKey": "roles.customer_service_representative.description",
+      "categoryId": "office",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "customer_service_agent",
+      "uuid": "e61d6416-9b44-3f37-8a2f-1f3771b29385",
+      "name": "Customer Service Agent",
+      "nameKey": "roles.customer_service_agent",
+      "description": "Flexible staffing role: Customer Service Agent.",
+      "descriptionKey": "roles.customer_service_agent.description",
+      "categoryId": "office",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "data_entry_clerk",
+      "uuid": "7ff91c5f-1dda-3cb7-9405-4eb2f8ac69c8",
+      "name": "Data Entry Clerk",
+      "nameKey": "roles.data_entry_clerk",
+      "description": "Flexible staffing role: Data Entry Clerk.",
+      "descriptionKey": "roles.data_entry_clerk.description",
+      "categoryId": "office",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "office_assistant",
+      "uuid": "86c601dd-9ca1-3e6d-9040-2a2674eb60d1",
+      "name": "Office Assistant",
+      "nameKey": "roles.office_assistant",
+      "description": "Flexible staffing role: Office Assistant.",
+      "descriptionKey": "roles.office_assistant.description",
+      "categoryId": "office",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "receptionist",
+      "uuid": "0a9b3767-c8b9-369c-aa12-9110e8daeda2",
+      "name": "Receptionist",
+      "nameKey": "roles.receptionist",
+      "description": "Flexible staffing role: Receptionist.",
+      "descriptionKey": "roles.receptionist.description",
+      "categoryId": "office",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "executive_assistant",
+      "uuid": "b5c240fd-c2c7-37f5-b933-1f9b7121e81b",
+      "name": "Executive Assistant",
+      "nameKey": "roles.executive_assistant",
+      "description": "Flexible staffing role: Executive Assistant.",
+      "descriptionKey": "roles.executive_assistant.description",
+      "categoryId": "office",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "hr_specialist",
+      "uuid": "92cab815-84bd-3a53-a365-0979d3b1d482",
+      "name": "HR Specialist",
+      "nameKey": "roles.hr_specialist",
+      "description": "Flexible staffing role: HR Specialist.",
+      "descriptionKey": "roles.hr_specialist.description",
+      "categoryId": "office",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "financial_analyst",
+      "uuid": "83bc5444-e210-3b9f-9e03-14ed5156314c",
+      "name": "Financial Analyst",
+      "nameKey": "roles.financial_analyst",
+      "description": "Flexible staffing role: Financial Analyst.",
+      "descriptionKey": "roles.financial_analyst.description",
+      "categoryId": "professional",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "growth_manager",
+      "uuid": "347fdff9-4ad2-3345-aa45-35d81f39c69e",
+      "name": "Growth Manager",
+      "nameKey": "roles.growth_manager",
+      "description": "Flexible staffing role: Growth Manager.",
+      "descriptionKey": "roles.growth_manager.description",
+      "categoryId": "professional",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "marketing_specialist",
+      "uuid": "1cf69151-a962-34b7-bac2-dd76da638f46",
+      "name": "Marketing Specialist",
+      "nameKey": "roles.marketing_specialist",
+      "description": "Flexible staffing role: Marketing Specialist.",
+      "descriptionKey": "roles.marketing_specialist.description",
+      "categoryId": "professional",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "compliance_officer",
+      "uuid": "c3d60ae1-8fcd-3950-980a-be956e185d04",
+      "name": "Compliance Officer",
+      "nameKey": "roles.compliance_officer",
+      "description": "Flexible staffing role: Compliance Officer.",
+      "descriptionKey": "roles.compliance_officer.description",
+      "categoryId": "office",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "call_center_agent",
+      "uuid": "5ee48b08-df5b-3396-b29b-1c7a9542c961",
+      "name": "Call Center Agent",
+      "nameKey": "roles.call_center_agent",
+      "description": "Flexible staffing role: Call Center Agent.",
+      "descriptionKey": "roles.call_center_agent.description",
+      "categoryId": "office",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "payroll_administrator",
+      "uuid": "e4ed1cd6-7577-3cab-9ee5-08cf9af9a466",
+      "name": "Payroll Administrator",
+      "nameKey": "roles.payroll_administrator",
+      "description": "Flexible staffing role: Payroll Administrator.",
+      "descriptionKey": "roles.payroll_administrator.description",
+      "categoryId": "office",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "healthcare_professional",
+      "uuid": "62861512-d4e4-3d5c-b7a3-82b076d1fc26",
+      "name": "Healthcare Professional",
+      "nameKey": "roles.healthcare_professional",
+      "description": "Flexible staffing role: Healthcare Professional.",
+      "descriptionKey": "roles.healthcare_professional.description",
+      "categoryId": "healthcare",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "healthcare_support",
+      "uuid": "22dbb44e-b108-31e9-a527-5c360b00b4c2",
+      "name": "Healthcare Support",
+      "nameKey": "roles.healthcare_support",
+      "description": "Flexible staffing role: Healthcare Support.",
+      "descriptionKey": "roles.healthcare_support.description",
+      "categoryId": "healthcare",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "nursing_assistant",
+      "uuid": "35fa8ed3-7539-3267-bd05-eaebddbcc391",
+      "name": "Nursing Assistant",
+      "nameKey": "roles.nursing_assistant",
+      "description": "Flexible staffing role: Nursing Assistant.",
+      "descriptionKey": "roles.nursing_assistant.description",
+      "categoryId": "healthcare",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "caregiver",
+      "uuid": "ce0cf55c-f4a6-3dd0-b051-6a07331009f0",
+      "name": "Caregiver",
+      "nameKey": "roles.caregiver",
+      "description": "Flexible staffing role: Caregiver.",
+      "descriptionKey": "roles.caregiver.description",
+      "categoryId": "healthcare",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "patient_transport_aide",
+      "uuid": "6463a5ad-3222-37ec-b708-8182dd0ec87d",
+      "name": "Patient Transport Aide",
+      "nameKey": "roles.patient_transport_aide",
+      "description": "Flexible staffing role: Patient Transport Aide.",
+      "descriptionKey": "roles.patient_transport_aide.description",
+      "categoryId": "healthcare",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "medical_receptionist",
+      "uuid": "616a8367-e2a1-3a15-99fc-2150947edcfe",
+      "name": "Medical Receptionist",
+      "nameKey": "roles.medical_receptionist",
+      "description": "Flexible staffing role: Medical Receptionist.",
+      "descriptionKey": "roles.medical_receptionist.description",
+      "categoryId": "healthcare",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "pharmacy_assistant",
+      "uuid": "60dd8fc3-b727-30f0-bbcf-778ff31bf91a",
+      "name": "Pharmacy Assistant",
+      "nameKey": "roles.pharmacy_assistant",
+      "description": "Flexible staffing role: Pharmacy Assistant.",
+      "descriptionKey": "roles.pharmacy_assistant.description",
+      "categoryId": "healthcare",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "custodial",
+      "uuid": "3348978d-f610-3a92-b83b-be577a84e1ca",
+      "name": "Custodial",
+      "nameKey": "roles.custodial",
+      "description": "Flexible staffing role: Custodial.",
+      "descriptionKey": "roles.custodial.description",
+      "categoryId": "facilities",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "janitor",
+      "uuid": "1fa3bde3-0bd9-3db3-b024-3b33a82d3871",
+      "name": "Janitor",
+      "nameKey": "roles.janitor",
+      "description": "Flexible staffing role: Janitor.",
+      "descriptionKey": "roles.janitor.description",
+      "categoryId": "facilities",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "maintenance_technician",
+      "uuid": "e0f96cc9-54b4-3aed-b9cf-a0fcc11cc3ee",
+      "name": "Maintenance Technician",
+      "nameKey": "roles.maintenance_technician",
+      "description": "Flexible staffing role: Maintenance Technician.",
+      "descriptionKey": "roles.maintenance_technician.description",
+      "categoryId": "facilities",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "handyman",
+      "uuid": "92ce4e4b-fd1a-3463-9b1f-b5a8b5021771",
+      "name": "Handyman",
+      "nameKey": "roles.handyman",
+      "description": "Flexible staffing role: Handyman.",
+      "descriptionKey": "roles.handyman.description",
+      "categoryId": "facilities",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "groundskeeper",
+      "uuid": "ab4e7f85-2901-319c-b524-da38137ab870",
+      "name": "Groundskeeper",
+      "nameKey": "roles.groundskeeper",
+      "description": "Flexible staffing role: Groundskeeper.",
+      "descriptionKey": "roles.groundskeeper.description",
+      "categoryId": "facilities",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "hvac_technician",
+      "uuid": "cdb1099d-c4c3-3822-a2db-0e978b1531b8",
+      "name": "HVAC Technician",
+      "nameKey": "roles.hvac_technician",
+      "description": "Flexible staffing role: HVAC Technician.",
+      "descriptionKey": "roles.hvac_technician.description",
+      "categoryId": "facilities",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "service_maintenance_worker",
+      "uuid": "1c1cbd55-e991-3e36-813b-7afc8e4694d6",
+      "name": "Service & Maintenance Worker",
+      "nameKey": "roles.service_maintenance_worker",
+      "description": "Flexible staffing role: Service & Maintenance Worker.",
+      "descriptionKey": "roles.service_maintenance_worker.description",
+      "categoryId": "facilities",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "window_cleaner",
+      "uuid": "f66dfaa9-c6e2-391a-98ff-1019064b5791",
+      "name": "Window Cleaner",
+      "nameKey": "roles.window_cleaner",
+      "description": "Flexible staffing role: Window Cleaner.",
+      "descriptionKey": "roles.window_cleaner.description",
+      "categoryId": "facilities",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "pest_control_technician",
+      "uuid": "a060d4b0-410d-3855-9518-89a510d81e67",
+      "name": "Pest Control Technician",
+      "nameKey": "roles.pest_control_technician",
+      "description": "Flexible staffing role: Pest Control Technician.",
+      "descriptionKey": "roles.pest_control_technician.description",
+      "categoryId": "facilities",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "carpenter",
+      "uuid": "8395aa2f-a6cd-3a6b-ba78-14f4bdd5a9e9",
+      "name": "Carpenter",
+      "nameKey": "roles.carpenter",
+      "description": "Flexible staffing role: Carpenter.",
+      "descriptionKey": "roles.carpenter.description",
+      "categoryId": "construction",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "construction_trades_worker",
+      "uuid": "847f8643-edf0-3608-b535-0790bec89c66",
+      "name": "Construction & Trades Worker",
+      "nameKey": "roles.construction_trades_worker",
+      "description": "Flexible staffing role: Construction & Trades Worker.",
+      "descriptionKey": "roles.construction_trades_worker.description",
+      "categoryId": "construction",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "construction_infrastructure_engineer",
+      "uuid": "1fdbf5c7-2ddd-3ef9-ad62-6f955e81aa17",
+      "name": "Construction & Infrastructure Engineer",
+      "nameKey": "roles.construction_infrastructure_engineer",
+      "description": "Flexible staffing role: Construction & Infrastructure Engineer.",
+      "descriptionKey": "roles.construction_infrastructure_engineer.description",
+      "categoryId": "construction",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "electrician",
+      "uuid": "f122aeec-44e4-33ae-b44f-1ddacb93d265",
+      "name": "Electrician",
+      "nameKey": "roles.electrician",
+      "description": "Flexible staffing role: Electrician.",
+      "descriptionKey": "roles.electrician.description",
+      "categoryId": "construction",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "plumber",
+      "uuid": "74d3077c-3d99-36a8-a6b4-8dc557e1fcc4",
+      "name": "Plumber",
+      "nameKey": "roles.plumber",
+      "description": "Flexible staffing role: Plumber.",
+      "descriptionKey": "roles.plumber.description",
+      "categoryId": "construction",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "painter",
+      "uuid": "0ba1ec3e-fff8-3420-9283-f6d4e2395ca2",
+      "name": "Painter",
+      "nameKey": "roles.painter",
+      "description": "Flexible staffing role: Painter.",
+      "descriptionKey": "roles.painter.description",
+      "categoryId": "construction",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "roofer",
+      "uuid": "f395eb06-a46a-3e5d-8a09-edf1c6d32396",
+      "name": "Roofer",
+      "nameKey": "roles.roofer",
+      "description": "Flexible staffing role: Roofer.",
+      "descriptionKey": "roles.roofer.description",
+      "categoryId": "construction",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "drywall_installer",
+      "uuid": "69f1737a-ad33-3874-9ca4-957f5fb7ada2",
+      "name": "Drywall Installer",
+      "nameKey": "roles.drywall_installer",
+      "description": "Flexible staffing role: Drywall Installer.",
+      "descriptionKey": "roles.drywall_installer.description",
+      "categoryId": "construction",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "general_labor",
+      "uuid": "eac22c83-2dd7-3b82-8fd6-bc619bbcd4c5",
+      "name": "General Labor",
+      "nameKey": "roles.general_labor",
+      "description": "Flexible staffing role: General Labor.",
+      "descriptionKey": "roles.general_labor.description",
+      "categoryId": "construction",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "heavy_equipment_operator",
+      "uuid": "69ca37c3-f994-3364-8c57-e136b8ef6d42",
+      "name": "Heavy Equipment Operator",
+      "nameKey": "roles.heavy_equipment_operator",
+      "description": "Flexible staffing role: Heavy Equipment Operator.",
+      "descriptionKey": "roles.heavy_equipment_operator.description",
+      "categoryId": "construction",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "manufacturing_production_worker",
+      "uuid": "ee62db5b-17ca-3f3e-9b89-e3ad50cf950e",
+      "name": "Manufacturing & Production Worker",
+      "nameKey": "roles.manufacturing_production_worker",
+      "description": "Flexible staffing role: Manufacturing & Production Worker.",
+      "descriptionKey": "roles.manufacturing_production_worker.description",
+      "categoryId": "manufacturing",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "assembly_line_worker",
+      "uuid": "c3e12c0a-8d4d-305e-99a1-d0d183bdb883",
+      "name": "Assembly Line Worker",
+      "nameKey": "roles.assembly_line_worker",
+      "description": "Flexible staffing role: Assembly Line Worker.",
+      "descriptionKey": "roles.assembly_line_worker.description",
+      "categoryId": "manufacturing",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "machine_operator",
+      "uuid": "de6e2c16-48d4-3312-86c9-e84ae74e3325",
+      "name": "Machine Operator",
+      "nameKey": "roles.machine_operator",
+      "description": "Flexible staffing role: Machine Operator.",
+      "descriptionKey": "roles.machine_operator.description",
+      "categoryId": "manufacturing",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "production_supervisor",
+      "uuid": "3f14386b-a49b-380d-a2dd-614809001534",
+      "name": "Production Supervisor",
+      "nameKey": "roles.production_supervisor",
+      "description": "Flexible staffing role: Production Supervisor.",
+      "descriptionKey": "roles.production_supervisor.description",
+      "categoryId": "manufacturing",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "packaging_operator",
+      "uuid": "b2dd4a97-40ce-3703-8bb0-1974565e3177",
+      "name": "Packaging Operator",
+      "nameKey": "roles.packaging_operator",
+      "description": "Flexible staffing role: Packaging Operator.",
+      "descriptionKey": "roles.packaging_operator.description",
+      "categoryId": "manufacturing",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "resource_extraction_worker",
+      "uuid": "203ea175-6967-3d1a-bf01-d84d21ef7910",
+      "name": "Resource Extraction Worker",
+      "nameKey": "roles.resource_extraction_worker",
+      "description": "Flexible staffing role: Resource Extraction Worker.",
+      "descriptionKey": "roles.resource_extraction_worker.description",
+      "categoryId": "manufacturing",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "security",
+      "uuid": "e91e6348-1578-38de-9dd8-b25c81aebfb9",
+      "name": "Security",
+      "nameKey": "roles.security",
+      "description": "Flexible staffing role: Security.",
+      "descriptionKey": "roles.security.description",
+      "categoryId": "security",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "security_officer",
+      "uuid": "a9089408-7577-3f34-8104-6273a405b0a4",
+      "name": "Security Officer",
+      "nameKey": "roles.security_officer",
+      "description": "Flexible staffing role: Security Officer.",
+      "descriptionKey": "roles.security_officer.description",
+      "categoryId": "security",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "door_supervisor",
+      "uuid": "14841319-a988-3d15-8fa8-25f3b4a41f56",
+      "name": "Door Supervisor",
+      "nameKey": "roles.door_supervisor",
+      "description": "Flexible staffing role: Door Supervisor.",
+      "descriptionKey": "roles.door_supervisor.description",
+      "categoryId": "security",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "cctv_operator",
+      "uuid": "34c3f5f2-9d58-35bc-954a-77c12774b87b",
+      "name": "CCTV Operator",
+      "nameKey": "roles.cctv_operator",
+      "description": "Flexible staffing role: CCTV Operator.",
+      "descriptionKey": "roles.cctv_operator.description",
+      "categoryId": "security",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "teacher_tutor",
+      "uuid": "10cb12ad-4cc1-3452-8958-188b5f893529",
+      "name": "Teacher / Tutor",
+      "nameKey": "roles.teacher_tutor",
+      "description": "Flexible staffing role: Teacher / Tutor.",
+      "descriptionKey": "roles.teacher_tutor.description",
+      "categoryId": "education",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "childcare_worker",
+      "uuid": "d609c556-6c9f-3e7d-8083-6bc744b0e209",
+      "name": "Childcare Worker",
+      "nameKey": "roles.childcare_worker",
+      "description": "Flexible staffing role: Childcare Worker.",
+      "descriptionKey": "roles.childcare_worker.description",
+      "categoryId": "education",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "teaching_assistant",
+      "uuid": "b6dfd907-726a-31c9-9078-a7c23402dcde",
+      "name": "Teaching Assistant",
+      "nameKey": "roles.teaching_assistant",
+      "description": "Flexible staffing role: Teaching Assistant.",
+      "descriptionKey": "roles.teaching_assistant.description",
+      "categoryId": "education",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "after_school_program_leader",
+      "uuid": "cf58ac48-084f-37a7-8eb9-b638a1309345",
+      "name": "After-School Program Leader",
+      "nameKey": "roles.after_school_program_leader",
+      "description": "Flexible staffing role: After-School Program Leader.",
+      "descriptionKey": "roles.after_school_program_leader.description",
+      "categoryId": "education",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "beauty_professional",
+      "uuid": "cd4bc255-b6a5-3a2a-a26f-057b70edc835",
+      "name": "Beauty Professional",
+      "nameKey": "roles.beauty_professional",
+      "description": "Flexible staffing role: Beauty Professional.",
+      "descriptionKey": "roles.beauty_professional.description",
+      "categoryId": "beauty",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "hair_stylist",
+      "uuid": "899b2934-7df2-3592-a925-db7e6ad09aca",
+      "name": "Hair Stylist",
+      "nameKey": "roles.hair_stylist",
+      "description": "Flexible staffing role: Hair Stylist.",
+      "descriptionKey": "roles.hair_stylist.description",
+      "categoryId": "beauty",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "nail_technician",
+      "uuid": "c47ff783-4bb8-334c-b3b6-decc06b378d2",
+      "name": "Nail Technician",
+      "nameKey": "roles.nail_technician",
+      "description": "Flexible staffing role: Nail Technician.",
+      "descriptionKey": "roles.nail_technician.description",
+      "categoryId": "beauty",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "spa_attendant",
+      "uuid": "cfe62cee-8ce1-3122-9b56-1e4de46050c5",
+      "name": "Spa Attendant",
+      "nameKey": "roles.spa_attendant",
+      "description": "Flexible staffing role: Spa Attendant.",
+      "descriptionKey": "roles.spa_attendant.description",
+      "categoryId": "beauty",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "sports_athletics_professionals",
+      "uuid": "8586d3c4-cba8-35c1-8c29-78aa57d9712b",
+      "name": "Sports & Athletics Professionals",
+      "nameKey": "roles.sports_athletics_professionals",
+      "description": "Flexible staffing role: Sports & Athletics Professionals.",
+      "descriptionKey": "roles.sports_athletics_professionals.description",
+      "categoryId": "sports",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "lifeguard",
+      "uuid": "56f95211-d397-33e5-a00d-5ac2a7f61acb",
+      "name": "Lifeguard",
+      "nameKey": "roles.lifeguard",
+      "description": "Flexible staffing role: Lifeguard.",
+      "descriptionKey": "roles.lifeguard.description",
+      "categoryId": "sports",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "fitness_instructor",
+      "uuid": "1bd11e79-a3c2-3f87-a8c0-54d3e3c3a9f9",
+      "name": "Fitness Instructor",
+      "nameKey": "roles.fitness_instructor",
+      "description": "Flexible staffing role: Fitness Instructor.",
+      "descriptionKey": "roles.fitness_instructor.description",
+      "categoryId": "sports",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "recreation_attendant",
+      "uuid": "fe5b6037-1415-3206-9af3-f993cf5cd6e5",
+      "name": "Recreation Attendant",
+      "nameKey": "roles.recreation_attendant",
+      "description": "Flexible staffing role: Recreation Attendant.",
+      "descriptionKey": "roles.recreation_attendant.description",
+      "categoryId": "sports",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "creative_professional",
+      "uuid": "7f548d30-a81d-3151-bb89-849a03e71f45",
+      "name": "Creative Professional",
+      "nameKey": "roles.creative_professional",
+      "description": "Flexible staffing role: Creative Professional.",
+      "descriptionKey": "roles.creative_professional.description",
+      "categoryId": "professional",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "legal_professional",
+      "uuid": "8fe328b7-a3af-3b82-8684-998b84aebdda",
+      "name": "Legal Professional",
+      "nameKey": "roles.legal_professional",
+      "description": "Flexible staffing role: Legal Professional.",
+      "descriptionKey": "roles.legal_professional.description",
+      "categoryId": "professional",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "trading_specialist",
+      "uuid": "9ec94e2c-dfeb-34b5-9461-384893f25467",
+      "name": "Trading Specialist",
+      "nameKey": "roles.trading_specialist",
+      "description": "Flexible staffing role: Trading Specialist.",
+      "descriptionKey": "roles.trading_specialist.description",
+      "categoryId": "professional",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "information_technology_software_professional",
+      "uuid": "815be6dd-52a1-3cc7-b3bf-981134fd35bd",
+      "name": "Information Technology & Software Professional",
+      "nameKey": "roles.information_technology_software_professional",
+      "description": "Flexible staffing role: Information Technology & Software Professional.",
+      "descriptionKey": "roles.information_technology_software_professional.description",
+      "categoryId": "professional",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "electrical_computer_systems_technician",
+      "uuid": "ed9e99f6-bb86-3d21-9581-75d4b0da84f0",
+      "name": "Electrical & Computer Systems Technician",
+      "nameKey": "roles.electrical_computer_systems_technician",
+      "description": "Flexible staffing role: Electrical & Computer Systems Technician.",
+      "descriptionKey": "roles.electrical_computer_systems_technician.description",
+      "categoryId": "professional",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "environmental_resource_engineer",
+      "uuid": "47575fce-b288-3ade-9247-4bfabfe25c56",
+      "name": "Environmental & Resource Engineer",
+      "nameKey": "roles.environmental_resource_engineer",
+      "description": "Flexible staffing role: Environmental & Resource Engineer.",
+      "descriptionKey": "roles.environmental_resource_engineer.description",
+      "categoryId": "professional",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "firefighter",
+      "uuid": "4ffdabcd-4b1c-3a58-a75e-9958a2e4a998",
+      "name": "Firefighter",
+      "nameKey": "roles.firefighter",
+      "description": "Flexible staffing role: Firefighter.",
+      "descriptionKey": "roles.firefighter.description",
+      "categoryId": "professional",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "flight_attendant",
+      "uuid": "15853ad6-892f-3712-a181-e30dc0949948",
+      "name": "Flight Attendant",
+      "nameKey": "roles.flight_attendant",
+      "description": "Flexible staffing role: Flight Attendant.",
+      "descriptionKey": "roles.flight_attendant.description",
+      "categoryId": "transportation",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "general_manager",
+      "uuid": "f751457e-0073-367c-8065-77cf1930e588",
+      "name": "General Manager",
+      "nameKey": "roles.general_manager",
+      "description": "Flexible staffing role: General Manager.",
+      "descriptionKey": "roles.general_manager.description",
+      "categoryId": "office",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "supervisor",
+      "uuid": "09348c20-a019-3e03-9838-7c08df7a783d",
+      "name": "Supervisor",
+      "nameKey": "roles.supervisor",
+      "description": "Flexible staffing role: Supervisor.",
+      "descriptionKey": "roles.supervisor.description",
+      "categoryId": "office",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "specialized_service_worker",
+      "uuid": "2df52988-ab43-381f-846c-d6f298820129",
+      "name": "Specialized Service Worker",
+      "nameKey": "roles.specialized_service_worker",
+      "description": "Flexible staffing role: Specialized Service Worker.",
+      "descriptionKey": "roles.specialized_service_worker.description",
+      "categoryId": "professional",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "business_analyst",
+      "uuid": "ebd4ca33-cb62-3053-9b8c-fc7abf6fc399",
+      "name": "Business Analyst",
+      "nameKey": "roles.business_analyst",
+      "description": "Flexible staffing role: Business Analyst.",
+      "descriptionKey": "roles.business_analyst.description",
+      "categoryId": "professional",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "project_coordinator",
+      "uuid": "e797c667-f9b0-3806-bce2-bcc929c3a0c9",
+      "name": "Project Coordinator",
+      "nameKey": "roles.project_coordinator",
+      "description": "Flexible staffing role: Project Coordinator.",
+      "descriptionKey": "roles.project_coordinator.description",
+      "categoryId": "professional",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "social_media_coordinator",
+      "uuid": "7e648b97-6ab0-31c5-a883-ed0a574ae002",
+      "name": "Social Media Coordinator",
+      "nameKey": "roles.social_media_coordinator",
+      "description": "Flexible staffing role: Social Media Coordinator.",
+      "descriptionKey": "roles.social_media_coordinator.description",
+      "categoryId": "professional",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "graphic_designer",
+      "uuid": "b716b3b0-2429-3135-bf4a-9133b8f0b98b",
+      "name": "Graphic Designer",
+      "nameKey": "roles.graphic_designer",
+      "description": "Flexible staffing role: Graphic Designer.",
+      "descriptionKey": "roles.graphic_designer.description",
+      "categoryId": "professional",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "photographer",
+      "uuid": "ab5b0381-7caa-31c4-a2a0-eadcfe64869c",
+      "name": "Photographer",
+      "nameKey": "roles.photographer",
+      "description": "Flexible staffing role: Photographer.",
+      "descriptionKey": "roles.photographer.description",
+      "categoryId": "professional",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "videographer",
+      "uuid": "c93fb79a-b6ac-319f-a671-8f5d7a4b0346",
+      "name": "Videographer",
+      "nameKey": "roles.videographer",
+      "description": "Flexible staffing role: Videographer.",
+      "descriptionKey": "roles.videographer.description",
+      "categoryId": "professional",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "copywriter",
+      "uuid": "300a2bd0-eacf-3f3c-b084-9cdea7b56c00",
+      "name": "Copywriter",
+      "nameKey": "roles.copywriter",
+      "description": "Flexible staffing role: Copywriter.",
+      "descriptionKey": "roles.copywriter.description",
+      "categoryId": "professional",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "interpreter",
+      "uuid": "9b5677c0-863c-388d-8074-75f0d7617707",
+      "name": "Interpreter",
+      "nameKey": "roles.interpreter",
+      "description": "Flexible staffing role: Interpreter.",
+      "descriptionKey": "roles.interpreter.description",
+      "categoryId": "professional",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "translator",
+      "uuid": "607f2f30-99f2-3347-b327-caa70e0be4b2",
+      "name": "Translator",
+      "nameKey": "roles.translator",
+      "description": "Flexible staffing role: Translator.",
+      "descriptionKey": "roles.translator.description",
+      "categoryId": "professional",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "lab_technician",
+      "uuid": "802d3229-ff20-3ba2-b769-e89d08ccab98",
+      "name": "Lab Technician",
+      "nameKey": "roles.lab_technician",
+      "description": "Flexible staffing role: Lab Technician.",
+      "descriptionKey": "roles.lab_technician.description",
+      "categoryId": "healthcare",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "dental_assistant",
+      "uuid": "f616a8ec-7540-317f-81ef-c198a3efefb5",
+      "name": "Dental Assistant",
+      "nameKey": "roles.dental_assistant",
+      "description": "Flexible staffing role: Dental Assistant.",
+      "descriptionKey": "roles.dental_assistant.description",
+      "categoryId": "healthcare",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "veterinary_assistant",
+      "uuid": "c64deec2-6087-382a-95ec-fc3db3b4e883",
+      "name": "Veterinary Assistant",
+      "nameKey": "roles.veterinary_assistant",
+      "description": "Flexible staffing role: Veterinary Assistant.",
+      "descriptionKey": "roles.veterinary_assistant.description",
+      "categoryId": "healthcare",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "landscape_labourer",
+      "uuid": "52a0a2f8-0a6d-3fe9-9ab5-0608ef301ba8",
+      "name": "Landscape Labourer",
+      "nameKey": "roles.landscape_labourer",
+      "description": "Flexible staffing role: Landscape Labourer.",
+      "descriptionKey": "roles.landscape_labourer.description",
+      "categoryId": "construction",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "solar_panel_installer",
+      "uuid": "9c7542dd-f672-32bf-b8c7-e5603a2785a3",
+      "name": "Solar Panel Installer",
+      "nameKey": "roles.solar_panel_installer",
+      "description": "Flexible staffing role: Solar Panel Installer.",
+      "descriptionKey": "roles.solar_panel_installer.description",
+      "categoryId": "construction",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "welder",
+      "uuid": "508f1a73-ea03-38bd-8df6-d1a6020807b8",
+      "name": "Welder",
+      "nameKey": "roles.welder",
+      "description": "Flexible staffing role: Welder.",
+      "descriptionKey": "roles.welder.description",
+      "categoryId": "construction",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "scaffolder",
+      "uuid": "d10e1490-30a4-33b6-a357-ed86fa8067c7",
+      "name": "Scaffolder",
+      "nameKey": "roles.scaffolder",
+      "description": "Flexible staffing role: Scaffolder.",
+      "descriptionKey": "roles.scaffolder.description",
+      "categoryId": "construction",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "demolition_labourer",
+      "uuid": "1ef23ad6-e6ca-3a44-a756-3eedf9ceea1b",
+      "name": "Demolition Labourer",
+      "nameKey": "roles.demolition_labourer",
+      "description": "Flexible staffing role: Demolition Labourer.",
+      "descriptionKey": "roles.demolition_labourer.description",
+      "categoryId": "construction",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "traffic_marshal",
+      "uuid": "bf9c7c73-2ae0-3dca-9e3e-0d347134aabe",
+      "name": "Traffic Marshal",
+      "nameKey": "roles.traffic_marshal",
+      "description": "Flexible staffing role: Traffic Marshal.",
+      "descriptionKey": "roles.traffic_marshal.description",
+      "categoryId": "construction",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "parking_attendant",
+      "uuid": "79effeb2-b7eb-32bd-8239-758ccff4d767",
+      "name": "Parking Attendant",
+      "nameKey": "roles.parking_attendant",
+      "description": "Flexible staffing role: Parking Attendant.",
+      "descriptionKey": "roles.parking_attendant.description",
+      "categoryId": "transportation",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "rail_support_worker",
+      "uuid": "a1dd1779-8419-3854-8557-8785fe951a62",
+      "name": "Rail Support Worker",
+      "nameKey": "roles.rail_support_worker",
+      "description": "Flexible staffing role: Rail Support Worker.",
+      "descriptionKey": "roles.rail_support_worker.description",
+      "categoryId": "transportation",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "airport_ground_crew",
+      "uuid": "93694d76-fe62-322b-963c-e11c599ae060",
+      "name": "Airport Ground Crew",
+      "nameKey": "roles.airport_ground_crew",
+      "description": "Flexible staffing role: Airport Ground Crew.",
+      "descriptionKey": "roles.airport_ground_crew.description",
+      "categoryId": "transportation",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "agricultural_worker",
+      "uuid": "4433d265-e817-337b-8f64-1f78a1c07679",
+      "name": "Agricultural Worker",
+      "nameKey": "roles.agricultural_worker",
+      "description": "Flexible staffing role: Agricultural Worker.",
+      "descriptionKey": "roles.agricultural_worker.description",
+      "categoryId": "manufacturing",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "baker",
+      "uuid": "623466d6-3908-3f64-bb88-d946e2f2fbd6",
+      "name": "Baker",
+      "nameKey": "roles.baker",
+      "description": "Flexible staffing role: Baker.",
+      "descriptionKey": "roles.baker.description",
+      "categoryId": "hospitality",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "butcher",
+      "uuid": "8604df49-2743-3bb8-a239-64f96d06bba5",
+      "name": "Butcher",
+      "nameKey": "roles.butcher",
+      "description": "Flexible staffing role: Butcher.",
+      "descriptionKey": "roles.butcher.description",
+      "categoryId": "retail",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "fishmonger",
+      "uuid": "5c258539-9630-3dcc-aa04-cbd4a1577b2e",
+      "name": "Fishmonger",
+      "nameKey": "roles.fishmonger",
+      "description": "Flexible staffing role: Fishmonger.",
+      "descriptionKey": "roles.fishmonger.description",
+      "categoryId": "retail",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "florist",
+      "uuid": "4530c6fa-d948-3c83-b53d-97e77626c344",
+      "name": "Florist",
+      "nameKey": "roles.florist",
+      "description": "Flexible staffing role: Florist.",
+      "descriptionKey": "roles.florist.description",
+      "categoryId": "retail",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "personal_shopper",
+      "uuid": "33cd3896-662a-38a6-9eb9-4cbf94ca9cfd",
+      "name": "Personal Shopper",
+      "nameKey": "roles.personal_shopper",
+      "description": "Flexible staffing role: Personal Shopper.",
+      "descriptionKey": "roles.personal_shopper.description",
+      "categoryId": "retail",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "mystery_shopper",
+      "uuid": "647bc25d-aa50-3e34-b036-b3db4f069009",
+      "name": "Mystery Shopper",
+      "nameKey": "roles.mystery_shopper",
+      "description": "Flexible staffing role: Mystery Shopper.",
+      "descriptionKey": "roles.mystery_shopper.description",
+      "categoryId": "retail",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "inventory_auditor",
+      "uuid": "bc05d007-ad7c-3b21-895c-70bd4d2092cd",
+      "name": "Inventory Auditor",
+      "nameKey": "roles.inventory_auditor",
+      "description": "Flexible staffing role: Inventory Auditor.",
+      "descriptionKey": "roles.inventory_auditor.description",
+      "categoryId": "logistics",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "cold_storage_operator",
+      "uuid": "ea2c77a6-04db-379e-86c6-1c08203546f9",
+      "name": "Cold Storage Operator",
+      "nameKey": "roles.cold_storage_operator",
+      "description": "Flexible staffing role: Cold Storage Operator.",
+      "descriptionKey": "roles.cold_storage_operator.description",
+      "categoryId": "logistics",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "recycler_sorter",
+      "uuid": "1cbece0a-c019-3802-befd-e91626ea70d7",
+      "name": "Recycler / Sorter",
+      "nameKey": "roles.recycler_sorter",
+      "description": "Flexible staffing role: Recycler / Sorter.",
+      "descriptionKey": "roles.recycler_sorter.description",
+      "categoryId": "logistics",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "laundry_attendant",
+      "uuid": "5482b714-4a83-37df-a000-48a93d6d9d66",
+      "name": "Laundry Attendant",
+      "nameKey": "roles.laundry_attendant",
+      "description": "Flexible staffing role: Laundry Attendant.",
+      "descriptionKey": "roles.laundry_attendant.description",
+      "categoryId": "facilities",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "pool_maintenance_technician",
+      "uuid": "ab9823c4-b975-3896-bcf4-67976cfcde41",
+      "name": "Pool Maintenance Technician",
+      "nameKey": "roles.pool_maintenance_technician",
+      "description": "Flexible staffing role: Pool Maintenance Technician.",
+      "descriptionKey": "roles.pool_maintenance_technician.description",
+      "categoryId": "facilities",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "av_technician",
+      "uuid": "e52eb515-5411-3b81-828f-8a2c9bd220c9",
+      "name": "AV Technician",
+      "nameKey": "roles.av_technician",
+      "description": "Flexible staffing role: AV Technician.",
+      "descriptionKey": "roles.av_technician.description",
+      "categoryId": "events",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "stagehand",
+      "uuid": "5c67019f-04b2-369c-a66e-be2170df0e99",
+      "name": "Stagehand",
+      "nameKey": "roles.stagehand",
+      "description": "Flexible staffing role: Stagehand.",
+      "descriptionKey": "roles.stagehand.description",
+      "categoryId": "events",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "usher",
+      "uuid": "0d5e410c-96a5-30d4-94fe-2b3485f5f864",
+      "name": "Usher",
+      "nameKey": "roles.usher",
+      "description": "Flexible staffing role: Usher.",
+      "descriptionKey": "roles.usher.description",
+      "categoryId": "events",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "sommelier",
+      "uuid": "2f097c4b-07db-3de8-81d8-3ce69860ab3b",
+      "name": "Sommelier",
+      "nameKey": "roles.sommelier",
+      "description": "Flexible staffing role: Sommelier.",
+      "descriptionKey": "roles.sommelier.description",
+      "categoryId": "hospitality",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "pastry_chef",
+      "uuid": "50f6deb2-0b30-3a7f-a5e7-1d367374c21b",
+      "name": "Pastry Chef",
+      "nameKey": "roles.pastry_chef",
+      "description": "Flexible staffing role: Pastry Chef.",
+      "descriptionKey": "roles.pastry_chef.description",
+      "categoryId": "hospitality",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "buffet_attendant",
+      "uuid": "69019fe9-17e8-3326-a03e-d890d4ff4640",
+      "name": "Buffet Attendant",
+      "nameKey": "roles.buffet_attendant",
+      "description": "Flexible staffing role: Buffet Attendant.",
+      "descriptionKey": "roles.buffet_attendant.description",
+      "categoryId": "hospitality",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "room_service_attendant",
+      "uuid": "25460e37-f68e-3ad1-b991-e3ac66cbb83e",
+      "name": "Room Service Attendant",
+      "nameKey": "roles.room_service_attendant",
+      "description": "Flexible staffing role: Room Service Attendant.",
+      "descriptionKey": "roles.room_service_attendant.description",
+      "categoryId": "hospitality",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "night_auditor",
+      "uuid": "b7efaa9b-42f6-3467-85a9-c063408ad7bd",
+      "name": "Night Auditor",
+      "nameKey": "roles.night_auditor",
+      "description": "Flexible staffing role: Night Auditor.",
+      "descriptionKey": "roles.night_auditor.description",
+      "categoryId": "hospitality",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "valet_attendant",
+      "uuid": "89fad5eb-6aaf-32a4-8dd1-bae67be029d6",
+      "name": "Valet Attendant",
+      "nameKey": "roles.valet_attendant",
+      "description": "Flexible staffing role: Valet Attendant.",
+      "descriptionKey": "roles.valet_attendant.description",
+      "categoryId": "transportation",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "warehouse_team_lead",
+      "uuid": "ce68d9fc-bf93-32ce-9503-e25aa00721dd",
+      "name": "Warehouse Team Lead",
+      "nameKey": "roles.warehouse_team_lead",
+      "description": "Flexible staffing role: Warehouse Team Lead.",
+      "descriptionKey": "roles.warehouse_team_lead.description",
+      "categoryId": "logistics",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "retail_inventory_specialist",
+      "uuid": "a2c2d028-e6be-3050-89d2-e198da5f332e",
+      "name": "Retail Inventory Specialist",
+      "nameKey": "roles.retail_inventory_specialist",
+      "description": "Flexible staffing role: Retail Inventory Specialist.",
+      "descriptionKey": "roles.retail_inventory_specialist.description",
+      "categoryId": "retail",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "e_commerce_packer",
+      "uuid": "23cf7319-2a18-35d0-be97-89e519ec76f3",
+      "name": "E-commerce Packer",
+      "nameKey": "roles.e_commerce_packer",
+      "description": "Flexible staffing role: E-commerce Packer.",
+      "descriptionKey": "roles.e_commerce_packer.description",
+      "categoryId": "logistics",
+      "requiredSkills": [
+        "customer_service",
+        "teamwork"
+      ]
+    }
+  ]
+}

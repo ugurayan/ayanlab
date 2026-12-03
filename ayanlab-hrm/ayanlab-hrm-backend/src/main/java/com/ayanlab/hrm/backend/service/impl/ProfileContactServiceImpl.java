@@ -19,10 +19,10 @@ import org.springframework.web.server.ResponseStatusException;
 @RequiredArgsConstructor
 public class ProfileContactServiceImpl implements ProfileContactService {
 
-    private static final String PERM_READ = "staffiq:contacts:read";
-    private static final String PERM_CREATE = "staffiq:contacts:create";
-    private static final String PERM_UPDATE = "staffiq:contacts:update";
-    private static final String PERM_DELETE = "staffiq:contacts:delete";
+    private static final String PERM_READ = "hrm:contacts:read";
+    private static final String PERM_CREATE = "hrm:contacts:create";
+    private static final String PERM_UPDATE = "hrm:contacts:update";
+    private static final String PERM_DELETE = "hrm:contacts:delete";
 
     private final ProfileContactRepository repository;
     private final HrmPlatformAuthorizationService platformAuthorization;

@@ -35,22 +35,22 @@ public final class HrmShells {
             return List.of();
         }
         Set<String> roles = ctx.getRoles() == null ? Set.of() : ctx.getRoles();
-        boolean wildcard = ctx.hasPermission("staffiq:*:*");
+        boolean wildcard = ctx.hasPermission("hrm:*:*");
         boolean allShells = wildcard || containsAny(roles, Set.of("PLATFORM_ADMIN", "ADMIN"));
         boolean employerRole = containsAny(roles, EMPLOYER_ROLES);
         boolean workerRole = containsAny(roles, WORKER_ROLES);
         boolean adminRole = containsAny(roles, ADMIN_ROLES);
-        boolean orgWork = ctx.hasPermission("staffiq:organizations:read")
-                || ctx.hasPermission("staffiq:shifts:create");
+        boolean orgWork = ctx.hasPermission("hrm:organizations:read")
+                || ctx.hasPermission("hrm:shifts:create");
 
         List<String> shells = new ArrayList<>();
         if (allShells || employerRole || orgWork) {
             shells.add(HrmShell.EMPLOYER.code());
         }
-        if (allShells || workerRole || (ctx.hasPermission("staffiq:applications:create") && !orgWork)) {
+        if (allShells || workerRole || (ctx.hasPermission("hrm:applications:create") && !orgWork)) {
             shells.add(HrmShell.WORKER.code());
         }
-        if (allShells || adminRole || ctx.hasPermission("staffiq:job_roles:create")) {
+        if (allShells || adminRole || ctx.hasPermission("hrm:job_roles:create")) {
             shells.add(HrmShell.ADMIN.code());
         }
         return List.copyOf(shells);

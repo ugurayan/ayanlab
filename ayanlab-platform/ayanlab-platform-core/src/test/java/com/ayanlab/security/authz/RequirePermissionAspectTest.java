@@ -25,7 +25,7 @@ class RequirePermissionAspectTest {
     }
 
     static class MixedApi {
-        @RequirePermission({"staffiq:shifts:create", "staffiq:shifts:update"})
+        @RequirePermission({"hrm:shifts:create", "hrm:shifts:update"})
         public String save() { return "save"; }
 
         @RequireAppRole("PLATFORM_ADMIN")
@@ -60,7 +60,7 @@ class RequirePermissionAspectTest {
     @Test
     void anyListedPermissionIsEnoughAndWildcardsMatch() {
         MixedApi api = proxy(new MixedApi());
-        login(Set.of("staffiq:shifts:*"), Set.of());
+        login(Set.of("hrm:shifts:*"), Set.of());
 
         assertThat(api.save()).isEqualTo("save");
         assertThat(api.open()).isEqualTo("open");

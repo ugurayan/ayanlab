@@ -29,7 +29,7 @@ public class SkillController extends BaseController {
     private final SkillService service;
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:skills:read")
+    @RequirePermission("hrm:skills:read")
     public ResponseEntity<ApiResponse<List<Skill>>> list(@ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "skills-list", "GET", BASE, headers, null, null);
         try {
@@ -43,7 +43,7 @@ public class SkillController extends BaseController {
     }
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:skills:read")
+    @RequirePermission("hrm:skills:read")
     public ResponseEntity<ApiResponse<Skill>> get(
             @PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "skills-get", "GET", BASE + "/{id}", headers, null, Map.of("id", id));
@@ -58,7 +58,7 @@ public class SkillController extends BaseController {
     }
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:skills:create")
+    @RequirePermission("hrm:skills:create")
     public ResponseEntity<ApiResponse<Skill>> create(
             @RequestBody Skill body, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "skills-create", "POST", BASE, headers, body, null);
@@ -73,7 +73,7 @@ public class SkillController extends BaseController {
     }
 
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:skills:update")
+    @RequirePermission("hrm:skills:update")
     public ResponseEntity<ApiResponse<Skill>> update(
             @PathVariable UUID id, @RequestBody Skill body, @ClientHeaders ClientHeadersPayload headers) {
         body.setId(id);
@@ -89,7 +89,7 @@ public class SkillController extends BaseController {
     }
 
     @DeleteMapping("/{id}")
-    @RequirePermission("staffiq:skills:delete")
+    @RequirePermission("hrm:skills:delete")
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "skills-delete", "DELETE", BASE + "/{id}", headers, null, Map.of("id", id));
         try {

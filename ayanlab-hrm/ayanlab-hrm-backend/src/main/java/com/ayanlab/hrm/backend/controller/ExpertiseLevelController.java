@@ -28,7 +28,7 @@ public class ExpertiseLevelController extends BaseController {
     private final ExpertiseLevelService service;
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:expertise_levels:read")
+    @RequirePermission("hrm:expertise_levels:read")
     public ResponseEntity<ApiResponse<List<ExpertiseLevel>>> list(@ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "expertise_levels-list", "GET", BASE, headers, null, null);
         try {
@@ -42,7 +42,7 @@ public class ExpertiseLevelController extends BaseController {
     }
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:expertise_levels:read")
+    @RequirePermission("hrm:expertise_levels:read")
     public ResponseEntity<ApiResponse<ExpertiseLevel>> get(
             @PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "expertise_levels-get", "GET", BASE + "/{id}", headers, null, Map.of("id", id));
@@ -57,7 +57,7 @@ public class ExpertiseLevelController extends BaseController {
     }
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:expertise_levels:create")
+    @RequirePermission("hrm:expertise_levels:create")
     public ResponseEntity<ApiResponse<ExpertiseLevel>> create(
             @RequestBody ExpertiseLevel body, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "expertise_levels-create", "POST", BASE, headers, body, null);
@@ -72,7 +72,7 @@ public class ExpertiseLevelController extends BaseController {
     }
 
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:expertise_levels:update")
+    @RequirePermission("hrm:expertise_levels:update")
     public ResponseEntity<ApiResponse<ExpertiseLevel>> update(
             @PathVariable UUID id, @RequestBody ExpertiseLevel body, @ClientHeaders ClientHeadersPayload headers) {
         body.setId(id);
@@ -88,7 +88,7 @@ public class ExpertiseLevelController extends BaseController {
     }
 
     @DeleteMapping("/{id}")
-    @RequirePermission("staffiq:expertise_levels:delete")
+    @RequirePermission("hrm:expertise_levels:delete")
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "expertise_levels-delete", "DELETE", BASE + "/{id}", headers, null, Map.of("id", id));
         try {

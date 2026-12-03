@@ -1,216 +1,216 @@
 {
   "schemaVersion": 2,
-  "appCode": "staffiq",
+  "appCode": "hrm",
   "policyGroups": [
     {
-      "code": "STAFFIQ_PLATFORM_ALL",
+      "code": "HRM_PLATFORM_ALL",
       "name": "Platform Full Access",
-      "description": "Every StaffIQ permission",
-      "permissions": ["staffiq:*:*"]
+      "description": "Every HRM permission",
+      "permissions": ["hrm:*:*"]
     },
     {
-      "code": "STAFFIQ_BASE",
+      "code": "HRM_BASE",
       "name": "Base Access",
       "description": "Dashboard, own profile, inbox and support for every signed-in user",
       "permissions": [
-        "staffiq:dashboard:read",
-        "staffiq:profile:read", "staffiq:profile:update",
-        "staffiq:inbox:read", "staffiq:inbox:create",
-        "staffiq:support:read", "staffiq:support:create",
-        "staffiq:settings:read",
-        "staffiq:education:read", "staffiq:education:create", "staffiq:education:update",
-        "staffiq:experiences:read", "staffiq:experiences:create", "staffiq:experiences:update",
-        "staffiq:languages:read", "staffiq:languages:create", "staffiq:languages:update",
-        "staffiq:contacts:read", "staffiq:contacts:create", "staffiq:contacts:update",
-        "staffiq:profile_locations:read", "staffiq:profile_locations:create", "staffiq:profile_locations:update",
-        "staffiq:worker_skills:read", "staffiq:worker_skills:create", "staffiq:worker_skills:update",
-        "staffiq:worker_certificates:read", "staffiq:worker_certificates:create", "staffiq:worker_certificates:update"
+        "hrm:dashboard:read",
+        "hrm:profile:read", "hrm:profile:update",
+        "hrm:inbox:read", "hrm:inbox:create",
+        "hrm:support:read", "hrm:support:create",
+        "hrm:settings:read",
+        "hrm:education:read", "hrm:education:create", "hrm:education:update",
+        "hrm:experiences:read", "hrm:experiences:create", "hrm:experiences:update",
+        "hrm:languages:read", "hrm:languages:create", "hrm:languages:update",
+        "hrm:contacts:read", "hrm:contacts:create", "hrm:contacts:update",
+        "hrm:profile_locations:read", "hrm:profile_locations:create", "hrm:profile_locations:update",
+        "hrm:worker_skills:read", "hrm:worker_skills:create", "hrm:worker_skills:update",
+        "hrm:worker_certificates:read", "hrm:worker_certificates:create", "hrm:worker_certificates:update"
       ]
     },
     {
-      "code": "STAFFIQ_PROFILE_DATA_MANAGE",
+      "code": "HRM_PROFILE_DATA_MANAGE",
       "name": "Profile Data Manage",
       "description": "Full CRUD on worker profile payloads (education, skills, documents, etc.)",
       "permissions": [
-        "staffiq:profile:*",
-        "staffiq:education:*",
-        "staffiq:experiences:*",
-        "staffiq:languages:*",
-        "staffiq:contacts:*",
-        "staffiq:profile_locations:*",
-        "staffiq:worker_skills:*",
-        "staffiq:worker_certificates:*",
-        "staffiq:documents:*"
+        "hrm:profile:*",
+        "hrm:education:*",
+        "hrm:experiences:*",
+        "hrm:languages:*",
+        "hrm:contacts:*",
+        "hrm:profile_locations:*",
+        "hrm:worker_skills:*",
+        "hrm:worker_certificates:*",
+        "hrm:documents:*"
       ]
     },
     {
-      "code": "STAFFIQ_FINANCE_ONLY",
+      "code": "HRM_FINANCE_ONLY",
       "name": "Finance Department",
       "description": "Finance UI: finance and transactions only (department-scoped persona)",
       "permissions": [
-        "staffiq:dashboard:read",
-        "staffiq:finance:*",
-        "staffiq:transactions:*",
-        "staffiq:settings:read"
+        "hrm:dashboard:read",
+        "hrm:finance:*",
+        "hrm:transactions:*",
+        "hrm:settings:read"
       ]
     },
     {
-      "code": "STAFFIQ_GUEST",
+      "code": "HRM_GUEST",
       "name": "Guest Access",
       "description": "Public job board",
-      "permissions": ["staffiq:dashboard:read", "staffiq:jobs:read"]
+      "permissions": ["hrm:dashboard:read", "hrm:jobs:read"]
     },
     {
-      "code": "STAFFIQ_ORG_READ",
+      "code": "HRM_ORG_READ",
       "name": "Organizations Read",
       "description": "mock org:read",
-      "permissions": ["staffiq:organizations:read", "staffiq:legal_entities:read", "staffiq:brands:read"]
+      "permissions": ["hrm:organizations:read", "hrm:legal_entities:read", "hrm:brands:read"]
     },
     {
-      "code": "STAFFIQ_ORG_MANAGE",
+      "code": "HRM_ORG_MANAGE",
       "name": "Organizations Manage",
       "description": "mock org:read + org:write",
-      "permissions": ["staffiq:organizations:*", "staffiq:legal_entities:*", "staffiq:brands:*"]
+      "permissions": ["hrm:organizations:*", "hrm:legal_entities:*", "hrm:brands:*"]
     },
     {
-      "code": "STAFFIQ_LOCATION_READ",
+      "code": "HRM_LOCATION_READ",
       "name": "Locations Read",
       "description": "mock location:read",
-      "permissions": ["staffiq:locations:read"]
+      "permissions": ["hrm:locations:read"]
     },
     {
-      "code": "STAFFIQ_LOCATION_MANAGE",
+      "code": "HRM_LOCATION_MANAGE",
       "name": "Locations Manage",
       "description": "mock location:read + location:write",
-      "permissions": ["staffiq:locations:*"]
+      "permissions": ["hrm:locations:*"]
     },
     {
-      "code": "STAFFIQ_SHIFT_READ",
+      "code": "HRM_SHIFT_READ",
       "name": "Shifts Read",
       "description": "mock shift:read",
-      "permissions": ["staffiq:shifts:read", "staffiq:shift_templates:read", "staffiq:jobs:read"]
+      "permissions": ["hrm:shifts:read", "hrm:shift_templates:read", "hrm:jobs:read"]
     },
     {
-      "code": "STAFFIQ_SHIFT_MANAGE",
+      "code": "HRM_SHIFT_MANAGE",
       "name": "Shifts Manage",
       "description": "mock shift:read + shift:write (jobs and tasks included)",
-      "permissions": ["staffiq:shifts:*", "staffiq:shift_templates:*", "staffiq:jobs:*", "staffiq:tasks:*", "staffiq:job_templates:*"]
+      "permissions": ["hrm:shifts:*", "hrm:shift_templates:*", "hrm:jobs:*", "hrm:tasks:*", "hrm:job_templates:*"]
     },
     {
-      "code": "STAFFIQ_RECRUITING",
+      "code": "HRM_RECRUITING",
       "name": "Recruiting",
       "description": "mock application:read + application:write",
-      "permissions": ["staffiq:applications:*"]
+      "permissions": ["hrm:applications:*"]
     },
     {
-      "code": "STAFFIQ_WORKFORCE_READ",
+      "code": "HRM_WORKFORCE_READ",
       "name": "Workers Read",
       "description": "mock worker:read",
-      "permissions": ["staffiq:workers:read"]
+      "permissions": ["hrm:workers:read"]
     },
     {
-      "code": "STAFFIQ_WORKFORCE_MANAGE",
+      "code": "HRM_WORKFORCE_MANAGE",
       "name": "Workers Manage",
       "description": "mock worker:read + worker:write",
       "permissions": [
-        "staffiq:workers:*",
-        "staffiq:profile:read",
-        "staffiq:education:read", "staffiq:experiences:read", "staffiq:languages:read",
-        "staffiq:contacts:read", "staffiq:profile_locations:read",
-        "staffiq:worker_skills:read", "staffiq:worker_certificates:read",
-        "staffiq:documents:read"
+        "hrm:workers:*",
+        "hrm:profile:read",
+        "hrm:education:read", "hrm:experiences:read", "hrm:languages:read",
+        "hrm:contacts:read", "hrm:profile_locations:read",
+        "hrm:worker_skills:read", "hrm:worker_certificates:read",
+        "hrm:documents:read"
       ]
     },
     {
-      "code": "STAFFIQ_DOCUMENT_READ",
+      "code": "HRM_DOCUMENT_READ",
       "name": "Documents Read",
       "description": "mock document:read",
-      "permissions": ["staffiq:documents:read"]
+      "permissions": ["hrm:documents:read"]
     },
     {
-      "code": "STAFFIQ_DOCUMENT_REVIEW",
+      "code": "HRM_DOCUMENT_REVIEW",
       "name": "Documents Review",
       "description": "mock document:read + document:review",
       "permissions": [
-        "staffiq:documents:*",
-        "staffiq:verification:*"
+        "hrm:documents:*",
+        "hrm:verification:*"
       ]
     },
     {
-      "code": "STAFFIQ_FINANCE_READ",
+      "code": "HRM_FINANCE_READ",
       "name": "Finance Read",
       "description": "mock finance:read",
-      "permissions": ["staffiq:finance:read", "staffiq:transactions:read"]
+      "permissions": ["hrm:finance:read", "hrm:transactions:read"]
     },
     {
-      "code": "STAFFIQ_FINANCE_MANAGE",
+      "code": "HRM_FINANCE_MANAGE",
       "name": "Finance Manage",
       "description": "mock finance:read + finance:write",
-      "permissions": ["staffiq:finance:*", "staffiq:transactions:*"]
+      "permissions": ["hrm:finance:*", "hrm:transactions:*"]
     },
     {
-      "code": "STAFFIQ_AUDIT_READ",
+      "code": "HRM_AUDIT_READ",
       "name": "Audit Read",
       "description": "mock audit:read",
-      "permissions": ["staffiq:audit:read", "staffiq:audit:export"]
+      "permissions": ["hrm:audit:read", "hrm:audit:export"]
     },
     {
-      "code": "STAFFIQ_TAXONOMY_READ",
+      "code": "HRM_TAXONOMY_READ",
       "name": "Taxonomy Read",
       "description": "Job roles, industries, skills, certificates, document types, and job posting catalogs",
       "permissions": [
-        "staffiq:job_roles:read", "staffiq:industries:read", "staffiq:skills:read",
-        "staffiq:certificates:read", "staffiq:document_types:read",
-        "staffiq:contract_types:read", "staffiq:contact_types:read", "staffiq:dress_codes:read",
-        "staffiq:free_time_windows:read", "staffiq:expertise_levels:read",
-        "staffiq:job_documents:read", "staffiq:job_templates:read"
+        "hrm:job_roles:read", "hrm:industries:read", "hrm:skills:read",
+        "hrm:certificates:read", "hrm:document_types:read",
+        "hrm:contract_types:read", "hrm:contact_types:read", "hrm:dress_codes:read",
+        "hrm:free_time_windows:read", "hrm:expertise_levels:read",
+        "hrm:job_documents:read", "hrm:job_templates:read"
       ]
     },
     {
-      "code": "STAFFIQ_TAXONOMY_MANAGE",
+      "code": "HRM_TAXONOMY_MANAGE",
       "name": "Taxonomy Manage",
       "description": "Maintain job roles, industries, skills, certificates, document types, and job posting catalogs",
       "permissions": [
-        "staffiq:job_roles:*", "staffiq:industries:*", "staffiq:skills:*",
-        "staffiq:certificates:*", "staffiq:document_types:*",
-        "staffiq:contract_types:*", "staffiq:contact_types:*", "staffiq:dress_codes:*",
-        "staffiq:free_time_windows:*", "staffiq:expertise_levels:*",
-        "staffiq:job_documents:*", "staffiq:job_templates:*"
+        "hrm:job_roles:*", "hrm:industries:*", "hrm:skills:*",
+        "hrm:certificates:*", "hrm:document_types:*",
+        "hrm:contract_types:*", "hrm:contact_types:*", "hrm:dress_codes:*",
+        "hrm:free_time_windows:*", "hrm:expertise_levels:*",
+        "hrm:job_documents:*", "hrm:job_templates:*"
       ]
     },
     {
-      "code": "STAFFIQ_WORKER_SELF",
+      "code": "HRM_WORKER_SELF",
       "name": "Worker Self-Service",
       "description": "mock WORKER: shift:read, application:write, document:read",
       "permissions": [
-        "staffiq:shifts:read", "staffiq:jobs:read",
-        "staffiq:applications:read", "staffiq:applications:create", "staffiq:applications:update",
-        "staffiq:documents:read", "staffiq:documents:create"
+        "hrm:shifts:read", "hrm:jobs:read",
+        "hrm:applications:read", "hrm:applications:create", "hrm:applications:update",
+        "hrm:documents:read", "hrm:documents:create"
       ]
     },
     {
-      "code": "STAFFIQ_SUBSCRIPTION_MANAGE",
+      "code": "HRM_SUBSCRIPTION_MANAGE",
       "name": "Subscriptions Manage",
       "description": "Organization subscription management",
-      "permissions": ["staffiq:subscriptions:*"]
+      "permissions": ["hrm:subscriptions:*"]
     },
     {
-      "code": "STAFFIQ_RIDES",
+      "code": "HRM_RIDES",
       "name": "Rideshare",
       "description": "Book rides and view routes",
-      "permissions": ["staffiq:rides:*", "staffiq:routes:read"]
+      "permissions": ["hrm:rides:*", "hrm:routes:read"]
     },
     {
-      "code": "STAFFIQ_MODULE_USERS",
+      "code": "HRM_MODULE_USERS",
       "name": "Users Module",
       "description": "System admin limited to HRM user records",
-      "permissions": ["staffiq:users:*"]
+      "permissions": ["hrm:users:*"]
     },
     {
-      "code": "STAFFIQ_MODULE_ORGS",
+      "code": "HRM_MODULE_ORGS",
       "name": "Organizations Module",
       "description": "System admin limited to organizations, legal entities, brands and locations",
-      "permissions": ["staffiq:organizations:*", "staffiq:legal_entities:*", "staffiq:brands:*", "staffiq:locations:*"]
+      "permissions": ["hrm:organizations:*", "hrm:legal_entities:*", "hrm:brands:*", "hrm:locations:*"]
     }
   ]
 }

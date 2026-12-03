@@ -21,7 +21,7 @@ Use `@ClientHeaders(requireTokens = false)` on sign-in/auth and public catalog G
 ## Required headers (enforced by resolver)
 
 - `X-Correlation-Id`
-- `X-App-Id`
+- `X-App-Id` 
 - `X-Client-Type`
 - `X-Client-Token` (unless `requireTokens = false`)
 - `X-Client-Refresh-Token` (unless `requireTokens = false`)

@@ -29,7 +29,7 @@ public class LocationController extends BaseController {
     private final LocationService service;
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:locations:read")
+    @RequirePermission("hrm:locations:read")
     public ResponseEntity<ApiResponse<List<Location>>> list(
             @RequestParam(required = false) String referenceEntity,
             @RequestParam(required = false) UUID referenceId,
@@ -46,7 +46,7 @@ public class LocationController extends BaseController {
     }
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:locations:read")
+    @RequirePermission("hrm:locations:read")
     public ResponseEntity<ApiResponse<Location>> get(
             @PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "locations-get", "GET", BASE + "/{id}", headers, null, Map.of("id", id));
@@ -61,7 +61,7 @@ public class LocationController extends BaseController {
     }
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:locations:create")
+    @RequirePermission("hrm:locations:create")
     public ResponseEntity<ApiResponse<Location>> create(
             @RequestBody Location body, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "locations-create", "POST", BASE, headers, body, null);
@@ -76,7 +76,7 @@ public class LocationController extends BaseController {
     }
 
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:locations:update")
+    @RequirePermission("hrm:locations:update")
     public ResponseEntity<ApiResponse<Location>> update(
             @PathVariable UUID id, @RequestBody Location body, @ClientHeaders ClientHeadersPayload headers) {
         body.setId(id);
@@ -92,7 +92,7 @@ public class LocationController extends BaseController {
     }
 
     @DeleteMapping("/{id}")
-    @RequirePermission("staffiq:locations:delete")
+    @RequirePermission("hrm:locations:delete")
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "locations-delete", "DELETE", BASE + "/{id}", headers, null, Map.of("id", id));
         try {

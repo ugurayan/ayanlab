@@ -29,7 +29,7 @@ public class CertificateController extends BaseController {
     private final CertificateService service;
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:certificates:read")
+    @RequirePermission("hrm:certificates:read")
     public ResponseEntity<ApiResponse<List<Certificate>>> list(@ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "certificates-list", "GET", BASE, headers, null, null);
         try {
@@ -43,7 +43,7 @@ public class CertificateController extends BaseController {
     }
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:certificates:read")
+    @RequirePermission("hrm:certificates:read")
     public ResponseEntity<ApiResponse<Certificate>> get(
             @PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "certificates-get", "GET", BASE + "/{id}", headers, null, Map.of("id", id));
@@ -58,7 +58,7 @@ public class CertificateController extends BaseController {
     }
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:certificates:create")
+    @RequirePermission("hrm:certificates:create")
     public ResponseEntity<ApiResponse<Certificate>> create(
             @RequestBody Certificate body, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "certificates-create", "POST", BASE, headers, body, null);
@@ -73,7 +73,7 @@ public class CertificateController extends BaseController {
     }
 
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:certificates:update")
+    @RequirePermission("hrm:certificates:update")
     public ResponseEntity<ApiResponse<Certificate>> update(
             @PathVariable UUID id, @RequestBody Certificate body, @ClientHeaders ClientHeadersPayload headers) {
         body.setId(id);
@@ -89,7 +89,7 @@ public class CertificateController extends BaseController {
     }
 
     @DeleteMapping("/{id}")
-    @RequirePermission("staffiq:certificates:delete")
+    @RequirePermission("hrm:certificates:delete")
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "certificates-delete", "DELETE", BASE + "/{id}", headers, null, Map.of("id", id));
         try {

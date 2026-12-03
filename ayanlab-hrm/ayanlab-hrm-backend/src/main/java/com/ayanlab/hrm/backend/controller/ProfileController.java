@@ -29,7 +29,7 @@ public class ProfileController extends BaseController {
     private final ProfileService service;
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:profile:read")
+    @RequirePermission("hrm:profile:read")
     public ResponseEntity<ApiResponse<List<Profile>>> list(@ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "profiles-list", "GET", BASE, headers, null, null);
         try {
@@ -43,7 +43,7 @@ public class ProfileController extends BaseController {
     }
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:profile:read")
+    @RequirePermission("hrm:profile:read")
     public ResponseEntity<ApiResponse<Profile>> get(
             @PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "profiles-get", "GET", BASE + "/{id}", headers, null, Map.of("id", id));
@@ -58,7 +58,7 @@ public class ProfileController extends BaseController {
     }
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:profile:create")
+    @RequirePermission("hrm:profile:create")
     public ResponseEntity<ApiResponse<Profile>> create(
             @RequestBody Profile body, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "profiles-create", "POST", BASE, headers, body, null);
@@ -73,7 +73,7 @@ public class ProfileController extends BaseController {
     }
 
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:profile:update")
+    @RequirePermission("hrm:profile:update")
     public ResponseEntity<ApiResponse<Profile>> update(
             @PathVariable UUID id, @RequestBody Profile body, @ClientHeaders ClientHeadersPayload headers) {
         body.setId(id);
@@ -89,7 +89,7 @@ public class ProfileController extends BaseController {
     }
 
     @DeleteMapping("/{id}")
-    @RequirePermission("staffiq:profile:delete")
+    @RequirePermission("hrm:profile:delete")
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "profiles-delete", "DELETE", BASE + "/{id}", headers, null, Map.of("id", id));
         try {

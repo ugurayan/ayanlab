@@ -19,10 +19,10 @@ import org.springframework.web.server.ResponseStatusException;
 @RequiredArgsConstructor
 public class DepartmentServiceImpl implements DepartmentService {
 
-    private static final String PERM_READ = "staffiq:departments:read";
-    private static final String PERM_CREATE = "staffiq:departments:create";
-    private static final String PERM_UPDATE = "staffiq:departments:update";
-    private static final String PERM_DELETE = "staffiq:departments:delete";
+    private static final String PERM_READ = "hrm:departments:read";
+    private static final String PERM_CREATE = "hrm:departments:create";
+    private static final String PERM_UPDATE = "hrm:departments:update";
+    private static final String PERM_DELETE = "hrm:departments:delete";
 
     private final DepartmentRepository repository;
     private final HrmPlatformAuthorizationService platformAuthorization;

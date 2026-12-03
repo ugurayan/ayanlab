@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "appCode": "staffiq",
+  "appCode": "hrm",
   "organizations": [
     { "code": "ACME_RETAIL", "name": "Acme Retail GmbH", "description": "Mock org_acme (CH)" },
     { "code": "ZEN_LOGISTICS", "name": "Zen Logistics AG", "description": "Mock org_zen (DE)" },
@@ -10,13 +10,13 @@
   ],
   "users": [
     {
-      "email": "admin@staffiq.local",
+      "email": "admin@hrm.local",
       "password": "Admin123!",
-      "firstName": "StaffIQ",
+      "firstName": "HRM",
       "lastName": "Admin",
       "mobile": "+10000000005",
       "birthDate": "1980-01-05",
-      "profileSlug": "staffiq-admin",
+      "profileSlug": "hrm-admin",
       "tenancy": "PERSONAL",
       "registrationStatus": "Approved",
       "roles": ["PLATFORM_ADMIN", "SYSTEM_ADMIN"]
@@ -93,11 +93,11 @@
       "registrationStatus": "Pending",
       "roles": ["WORKER"],
       "permissionOverrides": [
-        { "code": "staffiq:workers:read", "effect": "GRANT" }
+        { "code": "hrm:workers:read", "effect": "GRANT" }
       ]
     },
     {
-      "email": "harbor.admin@staffiq.test",
+      "email": "harbor.admin@hrm.test",
       "password": "password",
       "firstName": "Harbor",
       "lastName": "Admin",
@@ -109,7 +109,7 @@
       "roles": ["ORG_ADMIN", "BUSINESS_ADMIN"]
     },
     {
-      "email": "northline.admin@staffiq.test",
+      "email": "northline.admin@hrm.test",
       "password": "password",
       "firstName": "Northline",
       "lastName": "Admin",
@@ -121,7 +121,7 @@
       "roles": ["ORG_ADMIN", "BUSINESS_ADMIN"]
     },
     {
-      "email": "cityline.admin@staffiq.test",
+      "email": "cityline.admin@hrm.test",
       "password": "password",
       "firstName": "Cityline",
       "lastName": "Admin",
@@ -133,7 +133,7 @@
       "roles": ["ORG_ADMIN", "BUSINESS_ADMIN"]
     },
     {
-      "email": "maya.chen@staffiq.test",
+      "email": "maya.chen@hrm.test",
       "password": "password",
       "firstName": "Maya",
       "lastName": "Chen",
@@ -145,7 +145,7 @@
       "roles": ["WORKER"]
     },
     {
-      "email": "jonah.ellis@staffiq.test",
+      "email": "jonah.ellis@hrm.test",
       "password": "password",
       "firstName": "Jonah",
       "lastName": "Ellis",
@@ -157,7 +157,7 @@
       "roles": ["WORKER"]
     },
     {
-      "email": "priya.shah@staffiq.test",
+      "email": "priya.shah@hrm.test",
       "password": "password",
       "firstName": "Priya",
       "lastName": "Shah",
@@ -169,7 +169,7 @@
       "roles": ["WORKER"]
     },
     {
-      "email": "lukas.meier@staffiq.test",
+      "email": "lukas.meier@hrm.test",
       "password": "password",
       "firstName": "Lukas",
       "lastName": "Meier",
@@ -181,7 +181,7 @@
       "roles": ["WORKER"]
     },
     {
-      "email": "elena.rossi@staffiq.test",
+      "email": "elena.rossi@hrm.test",
       "password": "password",
       "firstName": "Elena",
       "lastName": "Rossi",
@@ -193,7 +193,7 @@
       "roles": ["WORKER"]
     },
     {
-      "email": "users.admin@staffiq.test",
+      "email": "users.admin@hrm.test",
       "password": "password",
       "firstName": "Users",
       "lastName": "Admin",
@@ -203,10 +203,10 @@
       "tenancy": "PERSONAL",
       "registrationStatus": "Approved",
       "roles": ["SYSTEM_ADMIN"],
-      "policyGroups": ["STAFFIQ_MODULE_USERS"]
+      "policyGroups": ["HRM_MODULE_USERS"]
     },
     {
-      "email": "orgs.admin@staffiq.test",
+      "email": "orgs.admin@hrm.test",
       "password": "password",
       "firstName": "Orgs",
       "lastName": "Admin",
@@ -216,10 +216,10 @@
       "tenancy": "PERSONAL",
       "registrationStatus": "Approved",
       "roles": ["SYSTEM_ADMIN"],
-      "policyGroups": ["STAFFIQ_MODULE_ORGS"]
+      "policyGroups": ["HRM_MODULE_ORGS"]
     },
     {
-      "email": "full.admin@staffiq.test",
+      "email": "full.admin@hrm.test",
       "password": "password",
       "firstName": "Full",
       "lastName": "Admin",
@@ -229,7 +229,7 @@
       "tenancy": "PERSONAL",
       "registrationStatus": "Approved",
       "roles": ["SYSTEM_ADMIN", "PLATFORM_ADMIN"],
-      "policyGroups": ["STAFFIQ_PLATFORM_ALL"]
+      "policyGroups": ["HRM_PLATFORM_ALL"]
     }
   ]
 }

@@ -32,10 +32,10 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class ShiftTemplateServiceImpl implements ShiftTemplateService {
 
-    private static final String READ = "staffiq:shift_templates:read";
-    private static final String CREATE = "staffiq:shift_templates:create";
-    private static final String UPDATE = "staffiq:shift_templates:update";
-    private static final String DELETE = "staffiq:shift_templates:delete";
+    private static final String READ = "hrm:shift_templates:read";
+    private static final String CREATE = "hrm:shift_templates:create";
+    private static final String UPDATE = "hrm:shift_templates:update";
+    private static final String DELETE = "hrm:shift_templates:delete";
     private static final String OWNER = "TEMPLATE";
 
     private final ShiftTemplateRepository repository;

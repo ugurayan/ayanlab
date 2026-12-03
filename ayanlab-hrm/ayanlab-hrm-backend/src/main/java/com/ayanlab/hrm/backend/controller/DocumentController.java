@@ -29,7 +29,7 @@ public class DocumentController extends BaseController {
     private final DocumentService service;
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:documents:read")
+    @RequirePermission("hrm:documents:read")
     public ResponseEntity<ApiResponse<List<Document>>> list(@ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "documents-list", "GET", BASE, headers, null, null);
         try {
@@ -43,7 +43,7 @@ public class DocumentController extends BaseController {
     }
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:documents:read")
+    @RequirePermission("hrm:documents:read")
     public ResponseEntity<ApiResponse<Document>> get(
             @PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "documents-get", "GET", BASE + "/{id}", headers, null, Map.of("id", id));
@@ -58,7 +58,7 @@ public class DocumentController extends BaseController {
     }
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:documents:create")
+    @RequirePermission("hrm:documents:create")
     public ResponseEntity<ApiResponse<Document>> create(
             @RequestBody Document body, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "documents-create", "POST", BASE, headers, body, null);
@@ -73,7 +73,7 @@ public class DocumentController extends BaseController {
     }
 
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:documents:update")
+    @RequirePermission("hrm:documents:update")
     public ResponseEntity<ApiResponse<Document>> update(
             @PathVariable UUID id, @RequestBody Document body, @ClientHeaders ClientHeadersPayload headers) {
         body.setId(id);
@@ -89,7 +89,7 @@ public class DocumentController extends BaseController {
     }
 
     @DeleteMapping("/{id}")
-    @RequirePermission("staffiq:documents:delete")
+    @RequirePermission("hrm:documents:delete")
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "documents-delete", "DELETE", BASE + "/{id}", headers, null, Map.of("id", id));
         try {

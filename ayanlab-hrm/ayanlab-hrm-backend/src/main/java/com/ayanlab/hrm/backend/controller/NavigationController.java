@@ -26,7 +26,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/hrm/api/navigation")
 @RequiredArgsConstructor
-@Tag(name = "StaffIQ · Navigation", description = "Sidebar menu items and i18n labels")
+@Tag(name = "HRM · Navigation", description = "Sidebar menu items and i18n labels")
 public class NavigationController extends BaseController {
 
     private static final String BASE_PATH = "/hrm/api/navigation";
@@ -34,7 +34,7 @@ public class NavigationController extends BaseController {
     private final NavigationService navigationService;
 
     @GetMapping("/menu-items")
-    @RequirePermission("staffiq:dashboard:read")
+    @RequirePermission("hrm:dashboard:read")
     public ResponseEntity<ApiResponse<List<Map<String, Object>>>> listMenuItems(
             @RequestParam(name = "locale", defaultValue = "en") String locale,
             @ClientHeaders ClientHeadersPayload headers) {
@@ -52,7 +52,7 @@ public class NavigationController extends BaseController {
     }
 
     @GetMapping("/shells")
-    @RequirePermission("staffiq:dashboard:read")
+    @RequirePermission("hrm:dashboard:read")
     public ResponseEntity<ApiResponse<HrmShellsResponse>> listShells(@ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "list-shells", "GET", BASE_PATH + "/shells", headers, null, null);
         try {
@@ -67,7 +67,7 @@ public class NavigationController extends BaseController {
     }
 
     @GetMapping("/locales")
-    @RequirePermission("staffiq:dashboard:read")
+    @RequirePermission("hrm:dashboard:read")
     public ResponseEntity<ApiResponse<List<Map<String, Object>>>> listLocales(
             @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "list-locales", "GET", BASE_PATH + "/locales", headers, null, null);

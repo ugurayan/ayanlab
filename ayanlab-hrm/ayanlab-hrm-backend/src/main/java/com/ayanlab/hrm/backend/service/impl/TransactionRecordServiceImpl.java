@@ -19,10 +19,10 @@ import org.springframework.web.server.ResponseStatusException;
 @RequiredArgsConstructor
 public class TransactionRecordServiceImpl implements TransactionRecordService {
 
-    private static final String PERM_READ = "staffiq:transactions:read";
-    private static final String PERM_CREATE = "staffiq:transactions:create";
-    private static final String PERM_UPDATE = "staffiq:transactions:update";
-    private static final String PERM_DELETE = "staffiq:transactions:delete";
+    private static final String PERM_READ = "hrm:transactions:read";
+    private static final String PERM_CREATE = "hrm:transactions:create";
+    private static final String PERM_UPDATE = "hrm:transactions:update";
+    private static final String PERM_DELETE = "hrm:transactions:delete";
 
     private final TransactionRecordRepository repository;
     private final HrmPlatformAuthorizationService platformAuthorization;

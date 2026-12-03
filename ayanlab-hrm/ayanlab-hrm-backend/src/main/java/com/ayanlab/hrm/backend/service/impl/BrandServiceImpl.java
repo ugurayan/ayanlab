@@ -20,10 +20,10 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class BrandServiceImpl implements BrandService {
 
-    private static final String READ = "staffiq:brands:read";
-    private static final String CREATE = "staffiq:brands:create";
-    private static final String UPDATE = "staffiq:brands:update";
-    private static final String DELETE = "staffiq:brands:delete";
+    private static final String READ = "hrm:brands:read";
+    private static final String CREATE = "hrm:brands:create";
+    private static final String UPDATE = "hrm:brands:update";
+    private static final String DELETE = "hrm:brands:delete";
 
     private final BrandRepository repository;
     private final OrganizationRepository organizations;

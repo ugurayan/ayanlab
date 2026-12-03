@@ -52,9 +52,9 @@ public class AuthorizationModelMigration implements CommandLineRunner {
         Map.entry("vault:documents:file:read", "vault:documents:read"),
         Map.entry("vault:documents:file:create", "vault:documents:create"),
         Map.entry("vault:sharing:share:read", "vault:sharing:read"),
-        Map.entry("staffiq:rides:ride:read", "staffiq:rides:read"),
-        Map.entry("staffiq:rides:ride:create", "staffiq:rides:create"),
-        Map.entry("staffiq:dispatch:route:read", "staffiq:routes:read")
+        Map.entry("hrm:rides:ride:read", "hrm:rides:read"),
+        Map.entry("hrm:rides:ride:create", "hrm:rides:create"),
+        Map.entry("hrm:dispatch:route:read", "hrm:routes:read")
     );
 
     static final String ROLE_PERMISSION_TABLE = "RolePermission";

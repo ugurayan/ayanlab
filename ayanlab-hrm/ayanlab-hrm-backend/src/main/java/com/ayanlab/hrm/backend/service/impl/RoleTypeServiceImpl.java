@@ -19,10 +19,10 @@ import org.springframework.web.server.ResponseStatusException;
 @RequiredArgsConstructor
 public class RoleTypeServiceImpl implements RoleTypeService {
 
-    private static final String PERM_READ = "staffiq:job_roles:read";
-    private static final String PERM_CREATE = "staffiq:job_roles:create";
-    private static final String PERM_UPDATE = "staffiq:job_roles:update";
-    private static final String PERM_DELETE = "staffiq:job_roles:delete";
+    private static final String PERM_READ = "hrm:job_roles:read";
+    private static final String PERM_CREATE = "hrm:job_roles:create";
+    private static final String PERM_UPDATE = "hrm:job_roles:update";
+    private static final String PERM_DELETE = "hrm:job_roles:delete";
 
     private final RoleTypeRepository repository;
     private final HrmPlatformAuthorizationService platformAuthorization;

@@ -37,7 +37,7 @@ class ProfileAuthzCacheServiceTest {
 
         ProfileAuthzSnapshot result = service.resolve(context(), "2.4");
 
-        assertThat(result.permissions()).containsExactly("staffiq:shifts:read");
+        assertThat(result.permissions()).containsExactly("hrm:shifts:read");
         assertThat(result.roles()).containsExactly("ORG_ADMIN");
         assertThat(result.policyGroups()).containsExactly("employer");
         assertThat(loads).hasValue(0);
@@ -54,7 +54,7 @@ class ProfileAuthzCacheServiceTest {
 
         assertThat(loads).hasValue(1);
         assertThat(result.authzVersion()).isEqualTo("9.1");
-        assertThat(result.permissions()).containsExactly("staffiq:shifts:create");
+        assertThat(result.permissions()).containsExactly("hrm:shifts:create");
         assertThat(store.saved.authzVersion()).isEqualTo("9.1");
         assertThat(store.ttl).isEqualTo(TTL);
         assertThat(store.saved.expiresAt()).isEqualTo(NOW.plus(TTL));
@@ -77,7 +77,7 @@ class ProfileAuthzCacheServiceTest {
         ProfileAuthzSnapshot result = service(store, loads).resolve(context(), "9.1");
 
         assertThat(loads).hasValue(1);
-        assertThat(result.permissions()).containsExactly("staffiq:shifts:create");
+        assertThat(result.permissions()).containsExactly("hrm:shifts:create");
     }
 
     private ProfileAuthzCacheService service(ProfileAuthzCacheStore store, AtomicInteger loads) {
@@ -90,7 +90,7 @@ class ProfileAuthzCacheServiceTest {
             return EffectiveAuthorization.builder()
                     .profileId(profileId)
                     .authzVersion("9.1")
-                    .permissionCodes(new LinkedHashSet<>(List.of("staffiq:shifts:create")))
+                    .permissionCodes(new LinkedHashSet<>(List.of("hrm:shifts:create")))
                     .roleCodes(new LinkedHashSet<>(List.of("WORKER")))
                     .policyGroupCodes(new LinkedHashSet<>(List.of("worker")))
                     .build();
@@ -105,7 +105,7 @@ class ProfileAuthzCacheServiceTest {
     private ProfileAuthzSnapshot snapshot(String version, Instant expiresAt) {
         return new ProfileAuthzSnapshot(
                 profileId,
-                List.of("staffiq:shifts:read"),
+                List.of("hrm:shifts:read"),
                 List.of("ORG_ADMIN"),
                 List.of("employer"),
                 version,

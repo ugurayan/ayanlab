@@ -18,10 +18,10 @@ import org.springframework.web.server.ResponseStatusException;
 @RequiredArgsConstructor
 public class WorkerIncidentServiceImpl implements WorkerIncidentService {
 
-    private static final String PERM_READ = "staffiq:workers:read";
-    private static final String PERM_CREATE = "staffiq:workers:create";
-    private static final String PERM_UPDATE = "staffiq:workers:update";
-    private static final String PERM_DELETE = "staffiq:workers:delete";
+    private static final String PERM_READ = "hrm:workers:read";
+    private static final String PERM_CREATE = "hrm:workers:create";
+    private static final String PERM_UPDATE = "hrm:workers:update";
+    private static final String PERM_DELETE = "hrm:workers:delete";
 
     private final WorkerIncidentRepository repository;
     private final HrmPlatformAuthorizationService platformAuthorization;

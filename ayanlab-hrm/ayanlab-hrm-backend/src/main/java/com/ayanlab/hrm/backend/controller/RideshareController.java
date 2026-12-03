@@ -18,13 +18,13 @@ import org.springframework.web.bind.annotation.RestController;
 @Slf4j
 @RestController
 @RequestMapping("/hrm/api")
-@Tag(name = "StaffIQ · RideshareController", description = "Rideshare endpoints (StaffIQ)")
+@Tag(name = "HRM · RideshareController", description = "Rideshare endpoints (HRM)")
 public class RideshareController extends BaseController {
 
     private static final String BASE_PATH = "/hrm/api";
 
     @PostMapping("/rides/request")
-    @RequirePermission("staffiq:rides:create")
+    @RequirePermission("hrm:rides:create")
     public ResponseEntity<ApiResponse<Map<String, Object>>> requestRide(
             @RequestBody Map<String, Object> request,
             @ClientHeaders ClientHeadersPayload headers) {

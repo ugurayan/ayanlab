@@ -1,10 +1,13 @@
 import type { JobIndustry, JobRole, Skill, DressCode, ContractType, ContactType, FreeTimeWindow, ExpertiseLevel, Certificate, JobDocument, JobTemplate } from "../types/jobs";
 
 export const JOB_INDUSTRIES: JobIndustry[] = [
-  { id: "food_beverage", name: "Food & Beverage", description: "Cafes, restaurants and kitchens" },
-  { id: "retail", name: "Retail & Sales", description: "Stores, checkout and merchandising" },
-  { id: "logistics", name: "Logistics & Warehouse", description: "Inventory, picking and warehouse work" },
-  { id: "facilities", name: "Facilities & Maintenance", description: "Repairs and on-site maintenance" }
+  { id: "hospitality", name: "Hospitality & Food Service", description: "Restaurants, hotels, bars, and catering" },
+  { id: "retail", name: "Retail & Sales", description: "Stores, checkout, merchandising, and promotions" },
+  { id: "logistics", name: "Logistics & Warehouse", description: "Warehousing, picking, packing, and inventory" },
+  { id: "healthcare", name: "Healthcare", description: "Clinical, care support, and patient-facing roles" },
+  { id: "office", name: "Office & Administration", description: "Admin, customer service, and back office" },
+  { id: "events", name: "Events & Catering", description: "Conferences, banquets, and on-site event staffing" },
+  { id: "facilities", name: "Facilities & Maintenance", description: "Cleaning, maintenance, and building services" },
 ];
 
 export const JOB_ROLES: JobRole[] = [

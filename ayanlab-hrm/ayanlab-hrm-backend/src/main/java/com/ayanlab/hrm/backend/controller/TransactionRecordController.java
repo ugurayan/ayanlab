@@ -29,7 +29,7 @@ public class TransactionRecordController extends BaseController {
     private final TransactionRecordService service;
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:transactions:read")
+    @RequirePermission("hrm:transactions:read")
     public ResponseEntity<ApiResponse<List<TransactionRecord>>> list(@ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "transactions-list", "GET", BASE, headers, null, null);
         try {
@@ -43,7 +43,7 @@ public class TransactionRecordController extends BaseController {
     }
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:transactions:read")
+    @RequirePermission("hrm:transactions:read")
     public ResponseEntity<ApiResponse<TransactionRecord>> get(
             @PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "transactions-get", "GET", BASE + "/{id}", headers, null, Map.of("id", id));
@@ -58,7 +58,7 @@ public class TransactionRecordController extends BaseController {
     }
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:transactions:create")
+    @RequirePermission("hrm:transactions:create")
     public ResponseEntity<ApiResponse<TransactionRecord>> create(
             @RequestBody TransactionRecord body, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "transactions-create", "POST", BASE, headers, body, null);
@@ -73,7 +73,7 @@ public class TransactionRecordController extends BaseController {
     }
 
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:transactions:update")
+    @RequirePermission("hrm:transactions:update")
     public ResponseEntity<ApiResponse<TransactionRecord>> update(
             @PathVariable UUID id, @RequestBody TransactionRecord body, @ClientHeaders ClientHeadersPayload headers) {
         body.setId(id);
@@ -89,7 +89,7 @@ public class TransactionRecordController extends BaseController {
     }
 
     @DeleteMapping("/{id}")
-    @RequirePermission("staffiq:transactions:delete")
+    @RequirePermission("hrm:transactions:delete")
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "transactions-delete", "DELETE", BASE + "/{id}", headers, null, Map.of("id", id));
         try {

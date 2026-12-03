@@ -183,7 +183,7 @@
       "section": "PRIMARY",
       "iconKey": "layout-dashboard",
       "sortOrder": 10,
-      "requiredPermission": "staffiq:dashboard:read"
+      "requiredPermission": "hrm:dashboard:read"
     },
     {
       "code": "jobs",
@@ -191,7 +191,7 @@
       "section": "PRIMARY",
       "iconKey": "briefcase",
       "sortOrder": 20,
-      "requiredPermission": "staffiq:jobs:read"
+      "requiredPermission": "hrm:jobs:read"
     },
     {
       "code": "tasks",
@@ -199,7 +199,7 @@
       "section": "PRIMARY",
       "iconKey": "clipboard-list",
       "sortOrder": 30,
-      "requiredPermission": "staffiq:tasks:read"
+      "requiredPermission": "hrm:tasks:read"
     },
     {
       "code": "inbox",
@@ -207,7 +207,7 @@
       "section": "PRIMARY",
       "iconKey": "mail",
       "sortOrder": 40,
-      "requiredPermission": "staffiq:inbox:read"
+      "requiredPermission": "hrm:inbox:read"
     },
     {
       "code": "orgs",
@@ -215,7 +215,7 @@
       "section": "PRIMARY",
       "iconKey": "building-2",
       "sortOrder": 50,
-      "requiredPermission": "staffiq:organizations:read"
+      "requiredPermission": "hrm:organizations:read"
     },
     {
       "code": "legal-entities",
@@ -223,7 +223,7 @@
       "section": "PRIMARY",
       "iconKey": "building-2",
       "sortOrder": 52,
-      "requiredPermission": "staffiq:legal_entities:read"
+      "requiredPermission": "hrm:legal_entities:read"
     },
     {
       "code": "brands",
@@ -231,7 +231,7 @@
       "section": "PRIMARY",
       "iconKey": "tag",
       "sortOrder": 54,
-      "requiredPermission": "staffiq:brands:read"
+      "requiredPermission": "hrm:brands:read"
     },
     {
       "code": "locations",
@@ -239,7 +239,7 @@
       "section": "PRIMARY",
       "iconKey": "map-pin",
       "sortOrder": 60,
-      "requiredPermission": "staffiq:locations:read"
+      "requiredPermission": "hrm:locations:read"
     },
     {
       "code": "shifts",
@@ -247,7 +247,7 @@
       "section": "PRIMARY",
       "iconKey": "calendar-clock",
       "sortOrder": 70,
-      "requiredPermission": "staffiq:shifts:read"
+      "requiredPermission": "hrm:shifts:read"
     },
     {
       "code": "applications",
@@ -255,7 +255,7 @@
       "section": "PRIMARY",
       "iconKey": "clipboard-list",
       "sortOrder": 80,
-      "requiredPermission": "staffiq:applications:read"
+      "requiredPermission": "hrm:applications:read"
     },
     {
       "code": "workers",
@@ -263,7 +263,7 @@
       "section": "PRIMARY",
       "iconKey": "users",
       "sortOrder": 90,
-      "requiredPermission": "staffiq:workers:read"
+      "requiredPermission": "hrm:workers:read"
     },
     {
       "code": "documents",
@@ -271,7 +271,7 @@
       "section": "PRIMARY",
       "iconKey": "file-check-2",
       "sortOrder": 100,
-      "requiredPermission": "staffiq:documents:read"
+      "requiredPermission": "hrm:documents:read"
     },
     {
       "code": "finance",
@@ -279,7 +279,7 @@
       "section": "PRIMARY",
       "iconKey": "receipt",
       "sortOrder": 110,
-      "requiredPermission": "staffiq:finance:read"
+      "requiredPermission": "hrm:finance:read"
     },
     {
       "code": "transactions",
@@ -287,7 +287,7 @@
       "section": "PRIMARY",
       "iconKey": "receipt",
       "sortOrder": 120,
-      "requiredPermission": "staffiq:transactions:read"
+      "requiredPermission": "hrm:transactions:read"
     },
     {
       "code": "userAudit",
@@ -295,7 +295,7 @@
       "section": "PRIMARY",
       "iconKey": "shield-check",
       "sortOrder": 130,
-      "requiredPermission": "staffiq:audit:read"
+      "requiredPermission": "hrm:audit:read"
     },
     {
       "code": "systemAudit",
@@ -303,7 +303,7 @@
       "section": "PRIMARY",
       "iconKey": "shield-check",
       "sortOrder": 140,
-      "requiredPermission": "staffiq:audit:read"
+      "requiredPermission": "hrm:audit:read"
     },
     {
       "code": "support",
@@ -311,7 +311,7 @@
       "section": "PRIMARY",
       "iconKey": "star",
       "sortOrder": 150,
-      "requiredPermission": "staffiq:support:read"
+      "requiredPermission": "hrm:support:read"
     },
     {
       "code": "settings",
@@ -319,7 +319,7 @@
       "section": "PRIMARY",
       "iconKey": "settings",
       "sortOrder": 160,
-      "requiredPermission": "staffiq:settings:read"
+      "requiredPermission": "hrm:settings:read"
     },
     {
       "code": "profile",
@@ -327,7 +327,7 @@
       "section": "PRIMARY",
       "iconKey": "users",
       "sortOrder": 170,
-      "requiredPermission": "staffiq:profile:read"
+      "requiredPermission": "hrm:profile:read"
     },
     {
       "code": "verification",
@@ -335,7 +335,7 @@
       "section": "ADMIN",
       "iconKey": "check-circle-2",
       "sortOrder": 210,
-      "requiredPermission": "staffiq:verification:read"
+      "requiredPermission": "hrm:verification:read"
     },
     {
       "code": "jobRoles",
@@ -343,7 +343,7 @@
       "section": "ADMIN",
       "iconKey": "briefcase",
       "sortOrder": 220,
-      "requiredPermission": "staffiq:job_roles:read"
+      "requiredPermission": "hrm:job_roles:read"
     },
     {
       "code": "industries",
@@ -351,7 +351,7 @@
       "section": "ADMIN",
       "iconKey": "tag",
       "sortOrder": 230,
-      "requiredPermission": "staffiq:industries:read"
+      "requiredPermission": "hrm:industries:read"
     },
     {
       "code": "skills",
@@ -359,7 +359,7 @@
       "section": "ADMIN",
       "iconKey": "star",
       "sortOrder": 240,
-      "requiredPermission": "staffiq:skills:read"
+      "requiredPermission": "hrm:skills:read"
     },
     {
       "code": "certificates",
@@ -367,7 +367,7 @@
       "section": "ADMIN",
       "iconKey": "file-check-2",
       "sortOrder": 250,
-      "requiredPermission": "staffiq:certificates:read"
+      "requiredPermission": "hrm:certificates:read"
     },
     {
       "code": "documentTypes",
@@ -375,7 +375,7 @@
       "section": "ADMIN",
       "iconKey": "file-check-2",
       "sortOrder": 260,
-      "requiredPermission": "staffiq:document_types:read"
+      "requiredPermission": "hrm:document_types:read"
     }
   ],
   "menuItemLabels": [

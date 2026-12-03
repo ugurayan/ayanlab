@@ -29,7 +29,7 @@ public class ProfileLocationDetailController extends BaseController {
     private final ProfileLocationDetailService service;
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:profile_locations:read")
+    @RequirePermission("hrm:profile_locations:read")
     public ResponseEntity<ApiResponse<List<ProfileLocationDetail>>> list(@ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "profile_location_details-list", "GET", BASE, headers, null, null);
         try {
@@ -43,7 +43,7 @@ public class ProfileLocationDetailController extends BaseController {
     }
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:profile_locations:read")
+    @RequirePermission("hrm:profile_locations:read")
     public ResponseEntity<ApiResponse<ProfileLocationDetail>> get(
             @PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "profile_location_details-get", "GET", BASE + "/{id}", headers, null, Map.of("id", id));
@@ -58,7 +58,7 @@ public class ProfileLocationDetailController extends BaseController {
     }
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:profile_locations:create")
+    @RequirePermission("hrm:profile_locations:create")
     public ResponseEntity<ApiResponse<ProfileLocationDetail>> create(
             @RequestBody ProfileLocationDetail body, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "profile_location_details-create", "POST", BASE, headers, body, null);
@@ -73,7 +73,7 @@ public class ProfileLocationDetailController extends BaseController {
     }
 
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:profile_locations:update")
+    @RequirePermission("hrm:profile_locations:update")
     public ResponseEntity<ApiResponse<ProfileLocationDetail>> update(
             @PathVariable UUID id, @RequestBody ProfileLocationDetail body, @ClientHeaders ClientHeadersPayload headers) {
         body.setId(id);
@@ -89,7 +89,7 @@ public class ProfileLocationDetailController extends BaseController {
     }
 
     @DeleteMapping("/{id}")
-    @RequirePermission("staffiq:profile_locations:delete")
+    @RequirePermission("hrm:profile_locations:delete")
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "profile_location_details-delete", "DELETE", BASE + "/{id}", headers, null, Map.of("id", id));
         try {

@@ -93,7 +93,7 @@ The aspects currently live in `ayanlab-platform-backend`. App backends only depe
 - ProfileRole / ProfilePermission / ProfilePolicyGroup / ProfileResourceScope controllers → class `core:profiles:manage`, GET `core:profiles:read`
 - `SubscriptionController` in vault / pms / crm / hrm → `{app}:subscriptions:manage` (and `assertCanReadOrganization` uses the same permission instead of `hasRole("ADMIN")`)
 - CRM `AccountingController` → `crm:accounting:read`
-- HRM `RideshareController.requestRide` → `staffiq:rides:create`
+- HRM `RideshareController.requestRide` → `hrm:rides:create`
 - Platform UI `src/auth/permissions.ts`: `canAccess` fails closed and uses exact/wildcard matching. `src/config/entities.ts` moves to v2 codes.
 
 - [ ] Apply the annotations and confirm with `rg "@RequireAppRole" -g '*.java'` that no `ADMIN`/`RIDER`/`CLIENT` role guards remain.
@@ -141,18 +141,18 @@ The aspects currently live in `ayanlab-platform-backend`. App backends only depe
 - Replace: `ayanlab-platform-backend/.../core/startup/AuthorizationCatalogLoader.java` (imports `db/authz/*.json`)
 - Create: `ayanlab-platform-backend/src/main/resources/db/authz/{core,ipms,crm,vault}.json` (converted from `authorization-catalog.json` + `permission-catalog.json`)
 - Delete: `authorization-catalog.json`, `permission-catalog.json`
-- Modify: `default-data.json` (staffiq roles/users move to the HRM catalog)
+- Modify: `default-data.json` (hrm roles/users move to the HRM catalog)
 
 **Catalog format:**
 
 ```json
 {
   "schemaVersion": 2,
-  "appCode": "staffiq",
+  "appCode": "hrm",
   "organizations": [{ "code": "ACME_RETAIL", "name": "Acme Retail GmbH" }],
   "resources": [{ "code": "shifts", "module": "scheduling", "name": "Shifts", "actions": ["read", "create"] }],
-  "policyGroups": [{ "code": "STAFFIQ_SHIFT_MANAGE", "name": "…", "permissions": ["staffiq:shifts:*"], "excludes": [] }],
-  "roles": [{ "code": "ORG_ADMIN", "name": "…", "policyGroups": ["STAFFIQ_SHIFT_MANAGE"] }],
+  "policyGroups": [{ "code": "HRM_SHIFT_MANAGE", "name": "…", "permissions": ["hrm:shifts:*"], "excludes": [] }],
+  "roles": [{ "code": "ORG_ADMIN", "name": "…", "policyGroups": ["HRM_SHIFT_MANAGE"] }],
   "users": [{
     "email": "admin@acme.test",
     "password": "…",
@@ -164,7 +164,7 @@ The aspects currently live in `ayanlab-platform-backend`. App backends only depe
     "registrationStatus": "Approved",
     "roles": ["ORG_ADMIN"],
     "policyGroups": [],
-    "permissionOverrides": [{ "code": "staffiq:workers:read", "effect": "GRANT" }]
+    "permissionOverrides": [{ "code": "hrm:workers:read", "effect": "GRANT" }]
   }]
 }
 ```
@@ -194,7 +194,7 @@ The aspects currently live in `ayanlab-platform-backend`. App backends only depe
 
 - **`RolePermission` removed.** The resolver reads roles → policy groups → permissions only. On startup, `AuthorizationModelMigration` converts each role's direct grants into a policy group `{APP}_ROLE_{CODE}_DIRECT` (org roles get an `_{roleId[0..8]}` suffix) and renames the table to `RolePermission_legacy`.
 - **`ApplicationRole` removed**, together with its controller. A role's app is `Role.appId`, and the platform UI shows it in the roles list. The table is renamed to `ApplicationRole_legacy` after global roles have been split per app.
-- **The HRM UI uses backend codes.** The login and `/me` responses supply `permissionCodes`, and `has()` matches wildcards like the backend (`implies`). Navigation and page guards use `staffiq:{resource}:{action}`. `computePermissions` remains only for mock mode and mirrors `authz/roles.json`.
+- **The HRM UI uses backend codes.** The login and `/me` responses supply `permissionCodes`, and `has()` matches wildcards like the backend (`implies`). Navigation and page guards use `hrm:{resource}:{action}`. `computePermissions` remains only for mock mode and mirrors `authz/roles.json`.
 - **App-owned catalogs.** CRM, Vault, Booking and Comm keep `src/main/resources/authz/{code}.json` and publish it on startup (`AUTHZ_CATALOG_PUBLISH`, default `true`). PMS is still pending: see the status above.
 - **`authzVersion`.**
   - `App.authzVersion` and `UserProfile.authzVersion` are bumped after commit, whenever a role, policy group, permission or profile grant changes (`AuthzChangeListener` → `AuthzVersionService`).

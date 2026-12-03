@@ -19,10 +19,10 @@ import org.springframework.web.server.ResponseStatusException;
 @RequiredArgsConstructor
 public class CertificateServiceImpl implements CertificateService {
 
-    private static final String PERM_READ = "staffiq:certificates:read";
-    private static final String PERM_CREATE = "staffiq:certificates:create";
-    private static final String PERM_UPDATE = "staffiq:certificates:update";
-    private static final String PERM_DELETE = "staffiq:certificates:delete";
+    private static final String PERM_READ = "hrm:certificates:read";
+    private static final String PERM_CREATE = "hrm:certificates:create";
+    private static final String PERM_UPDATE = "hrm:certificates:update";
+    private static final String PERM_DELETE = "hrm:certificates:delete";
 
     private final CertificateRepository repository;
     private final HrmPlatformAuthorizationService platformAuthorization;

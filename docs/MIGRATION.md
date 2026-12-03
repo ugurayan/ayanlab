@@ -22,7 +22,7 @@ Each `*-backend` Gradle project includes these via `settings.gradle.kts`.
 | `ayanlab-vault` | `libs/*` + vault controllers (auth removed → central auth) | Migrated |
 | `ayanlab-pms` | `libs/*` + `old/app-ipms` (`propertymgmt`) | Migrated |
 | `ayanlab-crm` | `libs/*` + `old/app-crm` (`accounting`) | Migrated |
-| `ayanlab-hrm` | `libs/*` + `old/app-staffiq` (`rideshare`) | Migrated |
+| `ayanlab-hrm` | `libs/*` + `old/app-hrm` (`rideshare`) | Migrated |
 | `ayanlab-booking` | Shell + shared libs (no legacy app module yet) | Placeholder |
 | `ayanlab-comm` | Shell + shared libs | Placeholder |
 

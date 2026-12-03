@@ -19,10 +19,10 @@ import org.springframework.web.server.ResponseStatusException;
 @RequiredArgsConstructor
 public class ProfileLocationDetailServiceImpl implements ProfileLocationDetailService {
 
-    private static final String PERM_READ = "staffiq:profile_locations:read";
-    private static final String PERM_CREATE = "staffiq:profile_locations:create";
-    private static final String PERM_UPDATE = "staffiq:profile_locations:update";
-    private static final String PERM_DELETE = "staffiq:profile_locations:delete";
+    private static final String PERM_READ = "hrm:profile_locations:read";
+    private static final String PERM_CREATE = "hrm:profile_locations:create";
+    private static final String PERM_UPDATE = "hrm:profile_locations:update";
+    private static final String PERM_DELETE = "hrm:profile_locations:delete";
 
     private final ProfileLocationDetailRepository repository;
     private final HrmPlatformAuthorizationService platformAuthorization;

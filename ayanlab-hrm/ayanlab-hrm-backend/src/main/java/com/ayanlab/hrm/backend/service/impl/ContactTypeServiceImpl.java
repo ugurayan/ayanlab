@@ -19,10 +19,10 @@ import org.springframework.web.server.ResponseStatusException;
 @RequiredArgsConstructor
 public class ContactTypeServiceImpl implements ContactTypeService {
 
-    private static final String PERM_READ = "staffiq:contact_types:read";
-    private static final String PERM_CREATE = "staffiq:contact_types:create";
-    private static final String PERM_UPDATE = "staffiq:contact_types:update";
-    private static final String PERM_DELETE = "staffiq:contact_types:delete";
+    private static final String PERM_READ = "hrm:contact_types:read";
+    private static final String PERM_CREATE = "hrm:contact_types:create";
+    private static final String PERM_UPDATE = "hrm:contact_types:update";
+    private static final String PERM_DELETE = "hrm:contact_types:delete";
 
     private final ContactTypeRepository repository;
     private final HrmPlatformAuthorizationService platformAuthorization;

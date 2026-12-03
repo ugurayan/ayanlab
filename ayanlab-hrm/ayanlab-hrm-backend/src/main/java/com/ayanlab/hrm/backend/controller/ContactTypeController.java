@@ -28,7 +28,7 @@ public class ContactTypeController extends BaseController {
     private final ContactTypeService service;
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:contact_types:read")
+    @RequirePermission("hrm:contact_types:read")
     public ResponseEntity<ApiResponse<List<ContactType>>> list(@ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "contact_types-list", "GET", BASE, headers, null, null);
         try {
@@ -42,7 +42,7 @@ public class ContactTypeController extends BaseController {
     }
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:contact_types:read")
+    @RequirePermission("hrm:contact_types:read")
     public ResponseEntity<ApiResponse<ContactType>> get(
             @PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "contact_types-get", "GET", BASE + "/{id}", headers, null, Map.of("id", id));
@@ -57,7 +57,7 @@ public class ContactTypeController extends BaseController {
     }
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:contact_types:create")
+    @RequirePermission("hrm:contact_types:create")
     public ResponseEntity<ApiResponse<ContactType>> create(
             @RequestBody ContactType body, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "contact_types-create", "POST", BASE, headers, body, null);
@@ -72,7 +72,7 @@ public class ContactTypeController extends BaseController {
     }
 
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:contact_types:update")
+    @RequirePermission("hrm:contact_types:update")
     public ResponseEntity<ApiResponse<ContactType>> update(
             @PathVariable UUID id, @RequestBody ContactType body, @ClientHeaders ClientHeadersPayload headers) {
         body.setId(id);
@@ -88,7 +88,7 @@ public class ContactTypeController extends BaseController {
     }
 
     @DeleteMapping("/{id}")
-    @RequirePermission("staffiq:contact_types:delete")
+    @RequirePermission("hrm:contact_types:delete")
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "contact_types-delete", "DELETE", BASE + "/{id}", headers, null, Map.of("id", id));
         try {

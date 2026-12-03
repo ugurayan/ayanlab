@@ -5,7 +5,7 @@
 | platform | `ayanlab_platform` | `platform_admin` | `core` |
 | booking | `ayanlab_booking` | `booking_admin` | `booking` |
 | crm | `ayanlab_crm` | `crm_admin` | `crm` |
-| hrm | `ayanlab_hrm` | `hrm_admin` | `staffiq` |
+| hrm | `ayanlab_hrm` | `hrm_admin` | `hrm` |
 | pms | `ayanlab_pms` | `pms_admin` | `ipms` |
 | vault | `ayanlab_vault` | `vault_admin` | `vault` |
 | comm | `ayanlab_comm` | `comm_admin` | `comm` |
@@ -22,3 +22,5 @@ Timezone: `TZ=America/Los_Angeles`.
 Validate: `./scripts/validate-env-local.sh`
 
 SQL migrations per DB: coming next (Flyway folders per service).
+
+Legacy `staffiq` app code or Postgres schema: `ENV=remote ./scripts/db/apply-staffiq-to-hrm-migration.sh` (host `psql` → VPS; falls back to `python3` + `psycopg2` when `psql` is missing; Docker optional via `USE_DOCKER_POSTGRES=1`).

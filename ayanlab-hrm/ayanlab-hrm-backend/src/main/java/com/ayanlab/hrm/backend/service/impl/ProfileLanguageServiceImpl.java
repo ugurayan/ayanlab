@@ -19,10 +19,10 @@ import org.springframework.web.server.ResponseStatusException;
 @RequiredArgsConstructor
 public class ProfileLanguageServiceImpl implements ProfileLanguageService {
 
-    private static final String PERM_READ = "staffiq:languages:read";
-    private static final String PERM_CREATE = "staffiq:languages:create";
-    private static final String PERM_UPDATE = "staffiq:languages:update";
-    private static final String PERM_DELETE = "staffiq:languages:delete";
+    private static final String PERM_READ = "hrm:languages:read";
+    private static final String PERM_CREATE = "hrm:languages:create";
+    private static final String PERM_UPDATE = "hrm:languages:update";
+    private static final String PERM_DELETE = "hrm:languages:delete";
 
     private final ProfileLanguageRepository repository;
     private final HrmPlatformAuthorizationService platformAuthorization;

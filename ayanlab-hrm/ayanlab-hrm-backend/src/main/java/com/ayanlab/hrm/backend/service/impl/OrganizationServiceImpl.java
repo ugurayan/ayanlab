@@ -23,10 +23,10 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class OrganizationServiceImpl implements OrganizationService {
 
-    private static final String PERM_READ = "staffiq:organizations:read";
-    private static final String PERM_CREATE = "staffiq:organizations:create";
-    private static final String PERM_UPDATE = "staffiq:organizations:update";
-    private static final String PERM_DELETE = "staffiq:organizations:delete";
+    private static final String PERM_READ = "hrm:organizations:read";
+    private static final String PERM_CREATE = "hrm:organizations:create";
+    private static final String PERM_UPDATE = "hrm:organizations:update";
+    private static final String PERM_DELETE = "hrm:organizations:delete";
 
     private final OrganizationRepository repository;
     private final LegalEntityRepository legalEntities;

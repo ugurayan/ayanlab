@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "appCode": "staffiq",
+  "appCode": "hrm",
   "resources": [
     { "code": "dashboard", "module": "dashboard", "name": "Dashboard", "actions": ["read"] },
     { "code": "users", "module": "settings", "name": "HRM Users", "actions": ["read", "create", "update", "delete"] },

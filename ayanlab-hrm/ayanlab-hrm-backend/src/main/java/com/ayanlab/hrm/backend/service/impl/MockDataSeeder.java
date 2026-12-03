@@ -69,7 +69,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 import com.ayanlab.hrm.backend.mapping.MockDataJsonMapper;
-/** Maps {@code staffiq-mock-data.json} into JPA entities for CRUD APIs. */
+/** Maps {@code hrm-mock-data.json} into JPA entities for CRUD APIs. */
 @Component
 @RequiredArgsConstructor
 public class MockDataSeeder {
@@ -364,12 +364,20 @@ public class MockDataSeeder {
         }
     }
 
-    private void loadJobCatalog(JsonNode catalog) {
-        if (catalog.isMissingNode() || !catalog.isObject()) {
+    /** Loads industries and roles from {@code hrm-job-catalog.json} (startup). */
+    public void loadJobTaxonomy(JsonNode catalog) {
+        if (catalog == null || catalog.isMissingNode() || !catalog.isObject()) {
             return;
         }
         saveCatalog(catalog.path("jobRoleCategories"), JobRoleCategory.class, jobRoleCategoryRepository);
         saveCatalog(catalog.path("jobRoles"), JobRole.class, jobRoleRepository);
+    }
+
+    /** Public so {@link MockDataServiceImpl} can load {@code hrm-job-catalog.json} separately. */
+    public void loadJobCatalog(JsonNode catalog) {
+        if (catalog.isMissingNode() || !catalog.isObject()) {
+            return;
+        }
         saveCatalog(catalog.path("skills"), Skill.class, skillRepository);
         saveCatalog(
                 List.of(catalog.path("certificates"), catalog.path("mockCertificatesList")),

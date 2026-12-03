@@ -28,9 +28,9 @@ export function LocationsPage() {
       subtitle="A location can belong to an organization, a brand, a legal entity, a profile, a user, or a bank"
       empty="No locations yet."
       read={P.locationsRead}
-      create="staffiq:locations:create"
-      update="staffiq:locations:update"
-      remove="staffiq:locations:delete"
+      create="hrm:locations:create"
+      update="hrm:locations:update"
+      remove="hrm:locations:delete"
       columns={[
         { key: "name", label: "Name" },
         { key: "referenceEntity", label: "Attached to" },

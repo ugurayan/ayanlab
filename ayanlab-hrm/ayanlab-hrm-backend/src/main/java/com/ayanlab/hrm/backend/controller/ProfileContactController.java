@@ -29,7 +29,7 @@ public class ProfileContactController extends BaseController {
     private final ProfileContactService service;
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:contacts:read")
+    @RequirePermission("hrm:contacts:read")
     public ResponseEntity<ApiResponse<List<ProfileContact>>> list(@ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "profile_contacts-list", "GET", BASE, headers, null, null);
         try {
@@ -43,7 +43,7 @@ public class ProfileContactController extends BaseController {
     }
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:contacts:read")
+    @RequirePermission("hrm:contacts:read")
     public ResponseEntity<ApiResponse<ProfileContact>> get(
             @PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "profile_contacts-get", "GET", BASE + "/{id}", headers, null, Map.of("id", id));
@@ -58,7 +58,7 @@ public class ProfileContactController extends BaseController {
     }
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:contacts:create")
+    @RequirePermission("hrm:contacts:create")
     public ResponseEntity<ApiResponse<ProfileContact>> create(
             @RequestBody ProfileContact body, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "profile_contacts-create", "POST", BASE, headers, body, null);
@@ -73,7 +73,7 @@ public class ProfileContactController extends BaseController {
     }
 
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:contacts:update")
+    @RequirePermission("hrm:contacts:update")
     public ResponseEntity<ApiResponse<ProfileContact>> update(
             @PathVariable UUID id, @RequestBody ProfileContact body, @ClientHeaders ClientHeadersPayload headers) {
         body.setId(id);
@@ -89,7 +89,7 @@ public class ProfileContactController extends BaseController {
     }
 
     @DeleteMapping("/{id}")
-    @RequirePermission("staffiq:contacts:delete")
+    @RequirePermission("hrm:contacts:delete")
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "profile_contacts-delete", "DELETE", BASE + "/{id}", headers, null, Map.of("id", id));
         try {

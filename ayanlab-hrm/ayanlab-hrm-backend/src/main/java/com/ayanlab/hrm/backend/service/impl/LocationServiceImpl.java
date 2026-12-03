@@ -27,10 +27,10 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class LocationServiceImpl implements LocationService {
 
-    private static final String PERM_READ = "staffiq:locations:read";
-    private static final String PERM_CREATE = "staffiq:locations:create";
-    private static final String PERM_UPDATE = "staffiq:locations:update";
-    private static final String PERM_DELETE = "staffiq:locations:delete";
+    private static final String PERM_READ = "hrm:locations:read";
+    private static final String PERM_CREATE = "hrm:locations:create";
+    private static final String PERM_UPDATE = "hrm:locations:update";
+    private static final String PERM_DELETE = "hrm:locations:delete";
 
     private final LocationRepository repository;
     private final OrganizationRepository organizations;

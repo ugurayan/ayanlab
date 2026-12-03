@@ -11,10 +11,10 @@ export function BrandsPage() {
       title="Brands"
       subtitle="An organization can have no brands, or several brands in different areas"
       empty="This organization has no brands. That is allowed."
-      read="staffiq:brands:read"
-      create="staffiq:brands:create"
-      update="staffiq:brands:update"
-      remove="staffiq:brands:delete"
+      read="hrm:brands:read"
+      create="hrm:brands:create"
+      update="hrm:brands:update"
+      remove="hrm:brands:delete"
       columns={[
         { key: "name", label: "Name" },
         { key: "area", label: "Area" }

@@ -19,10 +19,10 @@ import org.springframework.web.server.ResponseStatusException;
 @RequiredArgsConstructor
 public class EducationServiceImpl implements EducationService {
 
-    private static final String PERM_READ = "staffiq:education:read";
-    private static final String PERM_CREATE = "staffiq:education:create";
-    private static final String PERM_UPDATE = "staffiq:education:update";
-    private static final String PERM_DELETE = "staffiq:education:delete";
+    private static final String PERM_READ = "hrm:education:read";
+    private static final String PERM_CREATE = "hrm:education:create";
+    private static final String PERM_UPDATE = "hrm:education:update";
+    private static final String PERM_DELETE = "hrm:education:delete";
 
     private final EducationRepository repository;
     private final HrmPlatformAuthorizationService platformAuthorization;

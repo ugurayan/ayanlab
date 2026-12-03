@@ -19,10 +19,10 @@ import org.springframework.web.server.ResponseStatusException;
 @RequiredArgsConstructor
 public class FreeTimeWindowServiceImpl implements FreeTimeWindowService {
 
-    private static final String PERM_READ = "staffiq:free_time_windows:read";
-    private static final String PERM_CREATE = "staffiq:free_time_windows:create";
-    private static final String PERM_UPDATE = "staffiq:free_time_windows:update";
-    private static final String PERM_DELETE = "staffiq:free_time_windows:delete";
+    private static final String PERM_READ = "hrm:free_time_windows:read";
+    private static final String PERM_CREATE = "hrm:free_time_windows:create";
+    private static final String PERM_UPDATE = "hrm:free_time_windows:update";
+    private static final String PERM_DELETE = "hrm:free_time_windows:delete";
 
     private final FreeTimeWindowRepository repository;
     private final HrmPlatformAuthorizationService platformAuthorization;

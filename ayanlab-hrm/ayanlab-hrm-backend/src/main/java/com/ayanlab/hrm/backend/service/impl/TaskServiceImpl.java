@@ -19,10 +19,10 @@ import org.springframework.web.server.ResponseStatusException;
 @RequiredArgsConstructor
 public class TaskServiceImpl implements TaskService {
 
-    private static final String PERM_READ = "staffiq:tasks:read";
-    private static final String PERM_CREATE = "staffiq:tasks:create";
-    private static final String PERM_UPDATE = "staffiq:tasks:update";
-    private static final String PERM_DELETE = "staffiq:tasks:delete";
+    private static final String PERM_READ = "hrm:tasks:read";
+    private static final String PERM_CREATE = "hrm:tasks:create";
+    private static final String PERM_UPDATE = "hrm:tasks:update";
+    private static final String PERM_DELETE = "hrm:tasks:delete";
 
     private final TaskRepository repository;
     private final HrmPlatformAuthorizationService platformAuthorization;

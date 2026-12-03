@@ -1,7 +1,7 @@
 /**
  * Export UI mock stores → backend JSON seed.
  * Run from repo root:
- *   cd ayanlab-hrm/ayanlab-hrm-ui && npx --yes tsx ../scripts/export-staffiq-mock-data.mts
+ *   cd ayanlab-hrm/ayanlab-hrm-ui && npx --yes tsx ../scripts/export-hrm-mock-data.mts
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -25,7 +25,7 @@ import {
 import { departments } from "../ayanlab-hrm-ui/src/mock/departmentData.ts";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const out = resolve(here, "../ayanlab-hrm-backend/src/main/resources/db/staffiq-mock-data.json");
+const out = resolve(here, "../ayanlab-hrm-backend/src/main/resources/db/hrm-mock-data.json");
 
 const bundle = {
   version: 1,

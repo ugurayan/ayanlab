@@ -29,7 +29,7 @@ public class JobRoleController extends BaseController {
     private final JobRoleService service;
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:job_roles:read")
+    @RequirePermission("hrm:job_roles:read")
     public ResponseEntity<ApiResponse<List<JobRole>>> list(@ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "job_roles-list", "GET", BASE, headers, null, null);
         try {
@@ -43,7 +43,7 @@ public class JobRoleController extends BaseController {
     }
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:job_roles:read")
+    @RequirePermission("hrm:job_roles:read")
     public ResponseEntity<ApiResponse<JobRole>> get(
             @PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "job_roles-get", "GET", BASE + "/{id}", headers, null, Map.of("id", id));
@@ -58,7 +58,7 @@ public class JobRoleController extends BaseController {
     }
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:job_roles:create")
+    @RequirePermission("hrm:job_roles:create")
     public ResponseEntity<ApiResponse<JobRole>> create(
             @RequestBody JobRole body, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "job_roles-create", "POST", BASE, headers, body, null);
@@ -73,7 +73,7 @@ public class JobRoleController extends BaseController {
     }
 
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:job_roles:update")
+    @RequirePermission("hrm:job_roles:update")
     public ResponseEntity<ApiResponse<JobRole>> update(
             @PathVariable UUID id, @RequestBody JobRole body, @ClientHeaders ClientHeadersPayload headers) {
         body.setId(id);
@@ -89,7 +89,7 @@ public class JobRoleController extends BaseController {
     }
 
     @DeleteMapping("/{id}")
-    @RequirePermission("staffiq:job_roles:delete")
+    @RequirePermission("hrm:job_roles:delete")
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "job_roles-delete", "DELETE", BASE + "/{id}", headers, null, Map.of("id", id));
         try {

@@ -29,7 +29,7 @@ public class EducationController extends BaseController {
     private final EducationService service;
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:education:read")
+    @RequirePermission("hrm:education:read")
     public ResponseEntity<ApiResponse<List<Education>>> list(@ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "educations-list", "GET", BASE, headers, null, null);
         try {
@@ -43,7 +43,7 @@ public class EducationController extends BaseController {
     }
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:education:read")
+    @RequirePermission("hrm:education:read")
     public ResponseEntity<ApiResponse<Education>> get(
             @PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "educations-get", "GET", BASE + "/{id}", headers, null, Map.of("id", id));
@@ -58,7 +58,7 @@ public class EducationController extends BaseController {
     }
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:education:create")
+    @RequirePermission("hrm:education:create")
     public ResponseEntity<ApiResponse<Education>> create(
             @RequestBody Education body, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "educations-create", "POST", BASE, headers, body, null);
@@ -73,7 +73,7 @@ public class EducationController extends BaseController {
     }
 
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:education:update")
+    @RequirePermission("hrm:education:update")
     public ResponseEntity<ApiResponse<Education>> update(
             @PathVariable UUID id, @RequestBody Education body, @ClientHeaders ClientHeadersPayload headers) {
         body.setId(id);
@@ -89,7 +89,7 @@ public class EducationController extends BaseController {
     }
 
     @DeleteMapping("/{id}")
-    @RequirePermission("staffiq:education:delete")
+    @RequirePermission("hrm:education:delete")
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "educations-delete", "DELETE", BASE + "/{id}", headers, null, Map.of("id", id));
         try {

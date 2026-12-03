@@ -19,10 +19,10 @@ import org.springframework.web.server.ResponseStatusException;
 @RequiredArgsConstructor
 public class SkillServiceImpl implements SkillService {
 
-    private static final String PERM_READ = "staffiq:skills:read";
-    private static final String PERM_CREATE = "staffiq:skills:create";
-    private static final String PERM_UPDATE = "staffiq:skills:update";
-    private static final String PERM_DELETE = "staffiq:skills:delete";
+    private static final String PERM_READ = "hrm:skills:read";
+    private static final String PERM_CREATE = "hrm:skills:create";
+    private static final String PERM_UPDATE = "hrm:skills:update";
+    private static final String PERM_DELETE = "hrm:skills:delete";
 
     private final SkillRepository repository;
     private final HrmPlatformAuthorizationService platformAuthorization;

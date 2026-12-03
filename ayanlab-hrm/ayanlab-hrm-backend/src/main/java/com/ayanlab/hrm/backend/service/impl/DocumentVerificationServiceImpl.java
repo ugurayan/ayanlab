@@ -19,10 +19,10 @@ import org.springframework.web.server.ResponseStatusException;
 @RequiredArgsConstructor
 public class DocumentVerificationServiceImpl implements DocumentVerificationService {
 
-    private static final String PERM_READ = "staffiq:verification:read";
-    private static final String PERM_CREATE = "staffiq:verification:create";
-    private static final String PERM_UPDATE = "staffiq:verification:update";
-    private static final String PERM_DELETE = "staffiq:verification:delete";
+    private static final String PERM_READ = "hrm:verification:read";
+    private static final String PERM_CREATE = "hrm:verification:create";
+    private static final String PERM_UPDATE = "hrm:verification:update";
+    private static final String PERM_DELETE = "hrm:verification:delete";
 
     private final DocumentVerificationRepository repository;
     private final HrmPlatformAuthorizationService platformAuthorization;

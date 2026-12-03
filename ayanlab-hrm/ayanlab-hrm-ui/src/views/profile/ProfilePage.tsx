@@ -104,7 +104,7 @@ const mockCompleteness: ProfileCompleteness = {
   positionsNeedReview: 0,
   positionsNotEligible: 0,
   businessesFavoritedCount: 3,
-  publicProfileUrl: "https://app.staffiq.example.com/users/jane-doe/profile",
+  publicProfileUrl: "https://app.hrm.example.com/users/jane-doe/profile",
   contributionStreakWeeks: 0,
   lastContributionWeek: null,
 };

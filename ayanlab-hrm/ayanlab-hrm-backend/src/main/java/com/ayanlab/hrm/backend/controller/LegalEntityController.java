@@ -29,7 +29,7 @@ public class LegalEntityController extends BaseController {
     private final LegalEntityService service;
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:legal_entities:read")
+    @RequirePermission("hrm:legal_entities:read")
     public ResponseEntity<ApiResponse<List<LegalEntity>>> list(@ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "legal-entities-list", "GET", BASE, headers, null, null);
         try {
@@ -43,7 +43,7 @@ public class LegalEntityController extends BaseController {
     }
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:legal_entities:read")
+    @RequirePermission("hrm:legal_entities:read")
     public ResponseEntity<ApiResponse<LegalEntity>> get(
             @PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "legal-entities-get", "GET", BASE + "/{id}", headers, null, Map.of("id", id));
@@ -58,7 +58,7 @@ public class LegalEntityController extends BaseController {
     }
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:legal_entities:create")
+    @RequirePermission("hrm:legal_entities:create")
     public ResponseEntity<ApiResponse<LegalEntity>> create(
             @RequestBody LegalEntity body, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "legal-entities-create", "POST", BASE, headers, body, null);
@@ -73,7 +73,7 @@ public class LegalEntityController extends BaseController {
     }
 
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:legal_entities:update")
+    @RequirePermission("hrm:legal_entities:update")
     public ResponseEntity<ApiResponse<LegalEntity>> update(
             @PathVariable UUID id, @RequestBody LegalEntity body, @ClientHeaders ClientHeadersPayload headers) {
         body.setId(id);
@@ -89,7 +89,7 @@ public class LegalEntityController extends BaseController {
     }
 
     @DeleteMapping("/{id}")
-    @RequirePermission("staffiq:legal_entities:delete")
+    @RequirePermission("hrm:legal_entities:delete")
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "legal-entities-delete", "DELETE", BASE + "/{id}", headers, null, Map.of("id", id));
         try {

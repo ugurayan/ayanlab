@@ -11,7 +11,7 @@ Platform `core.Organization` stays the identity. This work does not create or de
 
 ## Decisions
 
-- HRM tables live in the `staffiq` schema. Hibernate `ddl-auto: update` adds new columns. It does not change an existing `varchar` id into `uuid`. Mock seed data is rewritten to real UUIDs.
+- HRM tables live in the `hrm` schema. Hibernate `ddl-auto: update` adds new columns. It does not change an existing `varchar` id into `uuid`. Mock seed data is rewritten to real UUIDs.
 - Every HRM row in this feature extends a local `com.ayanlab.hrm.backend.entity.BaseEntity`. It is not the platform class. Platform `BaseEntity` has no `isDeleted`, and its `updatedBy` column is not updatable.
 - Every identifier that is a UUID is `java.util.UUID` in Java and `uuid` in PostgreSQL, in platform, HRM, PMS, and every other app. It is never stored as `String`, and code does not call `UUID.toString()` to persist or query it. Path variables for those ids are `UUID`. JSON has no UUID type, so the wire format remains a UUID string and TypeScript keeps `string` only at that boundary.
 - These are not UUIDs and stay `String`: correlation id, GCP project id, Kafka group id, Apple and Google product ids, payment-provider ids, WhatsApp business and phone-number ids, tax ids, Google `placeId`, and menu or locale codes.
@@ -268,7 +268,7 @@ Add these resources to `ayanlab-hrm-backend/src/main/resources/authz/permissions
 
 ## UI
 
-Navigation codes `legal-entities` and `brands` are added beside `orgs`, `locations`, and `shifts` in `staffiq-navigation-seed.json` and in `ayanlab-hrm-ui/src/router/index.tsx`.
+Navigation codes `legal-entities` and `brands` are added beside `orgs`, `locations`, and `shifts` in `hrm-navigation-seed.json` and in `ayanlab-hrm-ui/src/router/index.tsx`.
 
 | Screen | Behavior |
 |---|---|

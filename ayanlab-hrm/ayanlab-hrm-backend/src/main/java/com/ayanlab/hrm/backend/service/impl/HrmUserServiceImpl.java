@@ -19,10 +19,10 @@ import org.springframework.web.server.ResponseStatusException;
 @RequiredArgsConstructor
 public class HrmUserServiceImpl implements HrmUserService {
 
-    private static final String PERM_READ = "staffiq:settings:read";
-    private static final String PERM_CREATE = "staffiq:settings:create";
-    private static final String PERM_UPDATE = "staffiq:settings:update";
-    private static final String PERM_DELETE = "staffiq:settings:delete";
+    private static final String PERM_READ = "hrm:settings:read";
+    private static final String PERM_CREATE = "hrm:settings:create";
+    private static final String PERM_UPDATE = "hrm:settings:update";
+    private static final String PERM_DELETE = "hrm:settings:delete";
 
     private final HrmUserRepository repository;
     private final HrmPlatformAuthorizationService platformAuthorization;

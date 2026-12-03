@@ -28,7 +28,7 @@ public class DressCodeController extends BaseController {
     private final DressCodeService service;
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:dress_codes:read")
+    @RequirePermission("hrm:dress_codes:read")
     public ResponseEntity<ApiResponse<List<DressCode>>> list(@ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "dress_codes-list", "GET", BASE, headers, null, null);
         try {
@@ -42,7 +42,7 @@ public class DressCodeController extends BaseController {
     }
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:dress_codes:read")
+    @RequirePermission("hrm:dress_codes:read")
     public ResponseEntity<ApiResponse<DressCode>> get(
             @PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "dress_codes-get", "GET", BASE + "/{id}", headers, null, Map.of("id", id));
@@ -57,7 +57,7 @@ public class DressCodeController extends BaseController {
     }
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:dress_codes:create")
+    @RequirePermission("hrm:dress_codes:create")
     public ResponseEntity<ApiResponse<DressCode>> create(
             @RequestBody DressCode body, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "dress_codes-create", "POST", BASE, headers, body, null);
@@ -72,7 +72,7 @@ public class DressCodeController extends BaseController {
     }
 
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("staffiq:dress_codes:update")
+    @RequirePermission("hrm:dress_codes:update")
     public ResponseEntity<ApiResponse<DressCode>> update(
             @PathVariable UUID id, @RequestBody DressCode body, @ClientHeaders ClientHeadersPayload headers) {
         body.setId(id);
@@ -88,7 +88,7 @@ public class DressCodeController extends BaseController {
     }
 
     @DeleteMapping("/{id}")
-    @RequirePermission("staffiq:dress_codes:delete")
+    @RequirePermission("hrm:dress_codes:delete")
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable UUID id, @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "dress_codes-delete", "DELETE", BASE + "/{id}", headers, null, Map.of("id", id));
         try {
