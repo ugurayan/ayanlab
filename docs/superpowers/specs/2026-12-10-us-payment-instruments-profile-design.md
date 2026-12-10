@@ -1,7 +1,7 @@
 # US payment instruments (bank account + card) — profile-scoped Core + product proxy
 
 **Date:** 2026-12-10  
-**Status:** Draft  
+**Status:** Implemented  
 **Related:** [`docs/Flows.md`](../../Flows.md), Core `BankAccount` / `BankCard`, HRM Settings UI
 
 ## Goal
