@@ -1,12 +1,39 @@
-import React, { useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
+import {
+  createBankAccount,
+  createBankCard,
+  deleteBankAccount,
+  deleteBankCard,
+  listBankAccounts,
+  listBankCards,
+  lookupRouting,
+  type BankAccount,
+  type BankAccountType,
+  type BankCard
+} from "../../api/services/paymentInstruments";
 import { Card, CardContent, CardHeader, CardTitle } from "../../ui/components/Card";
 import { Button } from "../../ui/components/Button";
 import { Input } from "../../ui/components/Input";
 import type { AccountSettings as AccountSettingsModel, LanguageLevel } from "../../types/settings";
-import { AYANLAB_LOCALES } from "../../i18n/localeCatalog";
-import { useTranslations } from "../../state/i18n";
-import { SETTINGS_TEXTS, FOOTER_TEXTS, ACCOUNT_TEXTS, SECURITY_TEXTS } from "./i18n";
+import { AYANLAB_LOCALES, APP_LANGUAGE_CODES, isAppLanguage, localeOptionLabel } from "../../i18n/localeCatalog";
+import { TIME_ZONE_IDS, timeZoneOptionLabel } from "../../i18n/timeZoneCatalog";
+import { persistTimeZone, readTimeZone } from "../../i18n/timeZonePersistence";
+import { useLanguage, useTranslations, type Language } from "../../state/i18n";
+import {
+  SETTINGS_TEXTS,
+  FOOTER_TEXTS,
+  ACCOUNT_TEXTS,
+  SECURITY_TEXTS,
+  APP_SETTINGS_TEXTS,
+  PLAN_TEXTS,
+  NOTIFICATION_TEXTS,
+  TEAM_TEXTS,
+  BANK_TEXTS,
+  CARDS_TEXTS,
+  ORG_TEXTS,
+} from "./i18n";
 import { useAuth } from "../../state/auth";
+import { cn } from "../../lib/cn";
 
 const sections = ["account", "security", "plan", "notifications", "team", "app", "bank", "cards", "org"] as const;
 type SectionId = typeof sections[number];
@@ -239,11 +266,11 @@ function AccountSettings() {
                         setAccount((prev) => ({ ...prev, isEmailVerified: true }))
                       }
                     >
-                      Verify
+                      {copy.personal.verify}
                     </Button>
                   )}
                   {account.isEmailVerified && (
-                    <span className="text-[11px] font-semibold text-emerald-600">Verified</span>
+                    <span className="text-[11px] font-semibold text-emerald-600">{copy.personal.verified}</span>
                   )}
                 </div>
               </div>
@@ -265,11 +292,11 @@ function AccountSettings() {
                         setAccount((prev) => ({ ...prev, isPhoneVerified: true }))
                       }
                     >
-                      Verify
+                      {copy.personal.verify}
                     </Button>
                   )}
                   {account.isPhoneVerified && (
-                    <span className="text-[11px] font-semibold text-emerald-600">Verified</span>
+                    <span className="text-[11px] font-semibold text-emerald-600">{copy.personal.verified}</span>
                   )}
                 </div>
               </div>
@@ -296,12 +323,12 @@ function AccountSettings() {
 
           {/* Multi-language skills */}
           <div>
-            <div className="text-sm font-semibold mb-2">Languages & Levels</div>
+            <div className="text-sm font-semibold mb-2">{copy.languages.title}</div>
             <div className="space-y-2">
               {(isEdit ? draft.languages : account.languages).map((item, idx) => (
                 <div key={idx} className="grid gap-2 md:grid-cols-[2fr_1.5fr]">
                   <Input
-                    placeholder="Language (e.g. English)"
+                    placeholder={copy.languages.codePlaceholder}
                     value={item.code}
                     onChange={(e) => {
                       if (!isEdit) return;
@@ -322,10 +349,10 @@ function AccountSettings() {
                     }}
                     disabled={!isEdit}
                   >
-                    <option value="basic">Basic</option>
-                    <option value="intermediate">Intermediate</option>
-                    <option value="advanced">Advanced</option>
-                    <option value="native">Native</option>
+                    <option value="basic">{copy.languages.levelBasic}</option>
+                    <option value="intermediate">{copy.languages.levelIntermediate}</option>
+                    <option value="advanced">{copy.languages.levelAdvanced}</option>
+                    <option value="native">{copy.languages.levelNative}</option>
                   </select>
                 </div>
               ))}
@@ -341,7 +368,7 @@ function AccountSettings() {
                     ] as unknown as AccountSettingsModel["languages"])
                   }
                 >
-                  + Add language
+                  {copy.languages.add}
                 </Button>
               )}
             </div>
@@ -349,46 +376,52 @@ function AccountSettings() {
 
           {/* Additional documents & IDs */}
           <div>
-            <div className="text-sm font-semibold mb-2">Work & Legal</div>
+            <div className="text-sm font-semibold mb-2">{copy.workLegal.title}</div>
             <div className="grid gap-4 md:grid-cols-2">
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-slate-600">Work permit</label>
+                <label className="text-xs font-semibold text-slate-600">{copy.workLegal.workPermit}</label>
                 <Input
-                  placeholder="e.g. B-permit, EU citizen"
+                  placeholder={copy.workLegal.workPermitPlaceholder}
                   value={isEdit ? (draft.workPermit ?? "") : (account.workPermit ?? "")}
                   onChange={(e) => isEdit && updateField("workPermit", e.target.value)}
                   readOnly={!isEdit}
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-slate-600">Driving licence</label>
+                <label className="text-xs font-semibold text-slate-600">{copy.workLegal.drivingLicence}</label>
                 <Input
-                  placeholder="e.g. Category B"
+                  placeholder={copy.workLegal.drivingLicencePlaceholder}
                   value={isEdit ? (draft.drivingLicense ?? "") : (account.drivingLicense ?? "")}
                   onChange={(e) => isEdit && updateField("drivingLicense", e.target.value)}
                   readOnly={!isEdit}
                 />
               </div>
               <SensitiveField
-                label="ITIN"
-                placeholder="Mock ITIN"
+                label={copy.workLegal.itin}
+                placeholder={copy.workLegal.itinPlaceholder}
                 value={isEdit ? (draft.itin ?? "") : (account.itin ?? "")}
                 onChange={(v) => isEdit && updateField("itin", v as any)}
                 readOnly={!isEdit}
+                showLabel={copy.workLegal.show}
+                hideLabel={copy.workLegal.hide}
               />
               <SensitiveField
-                label="Employer ID"
-                placeholder="Mock Employer ID"
+                label={copy.workLegal.employerId}
+                placeholder={copy.workLegal.employerIdPlaceholder}
                 value={isEdit ? (draft.employerId ?? "") : (account.employerId ?? "")}
                 onChange={(v) => isEdit && updateField("employerId", v as any)}
                 readOnly={!isEdit}
+                showLabel={copy.workLegal.show}
+                hideLabel={copy.workLegal.hide}
               />
               <SensitiveField
-                label="SSN"
-                placeholder="Mock SSN"
+                label={copy.workLegal.ssn}
+                placeholder={copy.workLegal.ssnPlaceholder}
                 value={isEdit ? (draft.ssn ?? "") : (account.ssn ?? "")}
                 onChange={(v) => isEdit && updateField("ssn", v as any)}
                 readOnly={!isEdit}
+                showLabel={copy.workLegal.show}
+                hideLabel={copy.workLegal.hide}
               />
             </div>
           </div>
@@ -429,9 +462,11 @@ type SensitiveFieldProps = {
   value: string;
   onChange: (value: string) => void;
   readOnly?: boolean;
+  showLabel: string;
+  hideLabel: string;
 };
 
-function SensitiveField({ label, placeholder, value, onChange, readOnly }: SensitiveFieldProps) {
+function SensitiveField({ label, placeholder, value, onChange, readOnly, showLabel, hideLabel }: SensitiveFieldProps) {
   const [visible, setVisible] = useState(false);
   return (
     <div className="space-y-1">
@@ -449,7 +484,7 @@ function SensitiveField({ label, placeholder, value, onChange, readOnly }: Sensi
           className="text-xs text-slate-500 hover:text-slate-800"
           onClick={() => setVisible((v) => !v)}
         >
-          {visible ? "Hide" : "Show"}
+          {visible ? hideLabel : showLabel}
         </button>
       </div>
     </div>
@@ -457,133 +492,356 @@ function SensitiveField({ label, placeholder, value, onChange, readOnly }: Sensi
 }
 
 function BankAccountsSettings() {
-  const mockAccounts = [
-    { id: 1, bankName: "Mock Bank AG", iban: "CH93 0076 2011 6238 5295 7", currency: "CHF" },
-    { id: 2, bankName: "Coople Bank", iban: "CH12 0000 0000 1234 5678 9", currency: "EUR" }
-  ];
+  const copy = useTranslations(BANK_TEXTS);
+  const [accounts, setAccounts] = useState<BankAccount[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [bankName, setBankName] = useState("");
+  const [accountName, setAccountName] = useState("");
+  const [routingNumber, setRoutingNumber] = useState("");
+  const [accountNumber, setAccountNumber] = useState("");
+  const [accountType, setAccountType] = useState<BankAccountType>("CHECKING");
+  const [currency, setCurrency] = useState("USD");
+  const [nickname, setNickname] = useState("");
+
+  const reload = async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      setAccounts(await listBankAccounts());
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Failed to load bank accounts");
+      setAccounts([]);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    void reload();
+  }, []);
+
+  const onRoutingBlur = async () => {
+    const digits = routingNumber.replace(/\D/g, "");
+    if (digits.length !== 9 || bankName.trim()) return;
+    try {
+      const hit = await lookupRouting(digits);
+      if (hit?.bankName) setBankName(hit.bankName);
+    } catch {
+      /* optional enrichment */
+    }
+  };
+
+  const onAdd = async () => {
+    setSaving(true);
+    setError(null);
+    try {
+      await createBankAccount({
+        bankName: bankName.trim(),
+        accountName: accountName.trim(),
+        routingNumber,
+        accountNumber,
+        accountType,
+        currency: currency.trim() || "USD",
+        nickname: nickname.trim() || undefined
+      });
+      setBankName("");
+      setAccountName("");
+      setRoutingNumber("");
+      setAccountNumber("");
+      setNickname("");
+      setAccountType("CHECKING");
+      setCurrency("USD");
+      await reload();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Failed to add bank account");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const onDelete = async (id: string) => {
+    setError(null);
+    try {
+      await deleteBankAccount(id);
+      await reload();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Failed to delete bank account");
+    }
+  };
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Bank accounts</CardTitle>
+        <CardTitle>{copy.title}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4 text-sm">
-        <div className="space-y-2 max-w-xl">
-          <div className="text-xs font-semibold text-slate-600">Add bank account</div>
-          <div className="grid gap-2 md:grid-cols-3">
-            <Input placeholder="Bank name" />
-            <Input placeholder="IBAN" />
-            <Input placeholder="Currency" defaultValue="CHF" />
+        <div className="space-y-2 max-w-2xl">
+          <div className="text-xs font-semibold text-slate-600">{copy.addTitle}</div>
+          <div className="grid gap-2 md:grid-cols-2">
+            <Input placeholder={copy.bankName} value={bankName} onChange={(e) => setBankName(e.target.value)} />
+            <Input
+              placeholder={copy.accountName}
+              value={accountName}
+              onChange={(e) => setAccountName(e.target.value)}
+            />
+            <Input
+              placeholder={copy.routingNumber}
+              inputMode="numeric"
+              value={routingNumber}
+              onChange={(e) => setRoutingNumber(e.target.value)}
+              onBlur={() => void onRoutingBlur()}
+            />
+            <Input
+              placeholder={copy.accountNumber}
+              inputMode="numeric"
+              value={accountNumber}
+              onChange={(e) => setAccountNumber(e.target.value)}
+            />
+            <select
+              className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm"
+              value={accountType}
+              onChange={(e) => setAccountType(e.target.value as BankAccountType)}
+              aria-label={copy.accountType}
+            >
+              <option value="CHECKING">{copy.checking}</option>
+              <option value="SAVINGS">{copy.savings}</option>
+            </select>
+            <Input placeholder={copy.currency} value={currency} onChange={(e) => setCurrency(e.target.value)} />
+            <Input
+              placeholder={copy.nickname}
+              value={nickname}
+              onChange={(e) => setNickname(e.target.value)}
+              className="md:col-span-2"
+            />
           </div>
           <div className="flex justify-end">
-            <Button type="button" size="sm">
-              Add
+            <Button type="button" size="sm" disabled={saving} onClick={() => void onAdd()}>
+              {copy.add}
             </Button>
           </div>
         </div>
 
-        <div className="mt-4 border border-slate-200 rounded-2xl overflow-hidden">
-          {mockAccounts.map((acc) => (
-            <div
-              key={acc.id}
-              className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 px-3 py-2 bg-white border-b last:border-b-0 border-slate-100"
-            >
-              <div>
-                <div className="text-sm font-semibold">{acc.bankName}</div>
-                <div className="text-xs text-slate-500">{acc.iban}</div>
+        {error && <div className="text-xs text-red-600">{error}</div>}
+        {loading ? (
+          <div className="text-xs text-slate-500">Loading…</div>
+        ) : (
+          <div className="mt-4 border border-slate-200 rounded-2xl overflow-hidden">
+            {accounts.length === 0 && (
+              <div className="px-3 py-4 text-xs text-slate-500">No bank accounts yet.</div>
+            )}
+            {accounts.map((acc) => (
+              <div
+                key={acc.id}
+                className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 px-3 py-2 bg-white border-b last:border-b-0 border-slate-100"
+              >
+                <div>
+                  <div className="text-sm font-semibold">{acc.bankName}</div>
+                  <div className="text-xs text-slate-500">
+                    {acc.accountName}
+                    {acc.accountNumberMasked ? ` · ${acc.accountNumberMasked}` : ""}
+                    {acc.accountType ? ` · ${acc.accountType}` : ""}
+                  </div>
+                </div>
+                <div className="flex items-center gap-2 text-xs">
+                  <span className="rounded-full bg-slate-50 px-2 py-0.5 border border-slate-200">
+                    {acc.currency || "USD"}
+                  </span>
+                  <Button variant="secondary" size="xs" type="button" onClick={() => void onDelete(acc.id)}>
+                    {copy.delete}
+                  </Button>
+                </div>
               </div>
-              <div className="flex items-center gap-2 text-xs">
-                <span className="rounded-full bg-slate-50 px-2 py-0.5 border border-slate-200">
-                  {acc.currency}
-                </span>
-                <Button variant="secondary" size="xs" type="button">
-                  Edit
-                </Button>
-              </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
+
+        <p className="text-[11px] leading-relaxed text-slate-400 pt-2">{copy.footerLegal}</p>
       </CardContent>
     </Card>
   );
 }
 
 function CreditCardsSettings() {
-  const mockCards = [
-    { id: 1, brand: "Visa", last4: "4242", holder: "Brian Hughes", expires: "12/27" },
-    { id: 2, brand: "Mastercard", last4: "1881", holder: "XYZ Software", expires: "04/26" }
-  ];
+  const copy = useTranslations(CARDS_TEXTS);
+  const [cards, setCards] = useState<BankCard[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [holder, setHolder] = useState("");
+  const [number, setNumber] = useState("");
+  const [expiry, setExpiry] = useState("");
+  const [cvv, setCvv] = useState("");
+
+  const reload = async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      setCards(await listBankCards());
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Failed to load cards");
+      setCards([]);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    void reload();
+  }, []);
+
+  const formatCardNumber = (raw: string) => {
+    const digits = raw.replace(/\D/g, "").slice(0, 19);
+    return digits.replace(/(\d{4})(?=\d)/g, "$1 ").trim();
+  };
+
+  const onAdd = async () => {
+    const digits = number.replace(/\D/g, "");
+    const match = expiry.trim().match(/^(\d{1,2})\s*\/\s*(\d{2}|\d{4})$/);
+    if (!match) {
+      setError("Expiry must be MM/YY");
+      return;
+    }
+    setSaving(true);
+    setError(null);
+    try {
+      await createBankCard({
+        cardholderName: holder.trim(),
+        cardNumber: digits,
+        expiryMonth: Number(match[1]),
+        expiryYear: Number(match[2]),
+        cvv: cvv.replace(/\D/g, "") || undefined
+      });
+      setHolder("");
+      setNumber("");
+      setExpiry("");
+      setCvv("");
+      await reload();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Failed to add card");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const onDelete = async (id: string) => {
+    setError(null);
+    try {
+      await deleteBankCard(id);
+      await reload();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Failed to delete card");
+    }
+  };
+
+  const formatExpiry = (month?: number, year?: number) => {
+    if (!month || !year) return "";
+    const yy = String(year).slice(-2);
+    return `${String(month).padStart(2, "0")}/${yy}`;
+  };
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Credit cards</CardTitle>
+        <CardTitle>{copy.title}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4 text-sm">
-        <div className="space-y-2 max-w-xl">
-          <div className="text-xs font-semibold text-slate-600">Add credit card</div>
-          <div className="grid gap-2 md:grid-cols-3">
-            <Input placeholder="Card holder" />
-            <Input placeholder="Card number (mock)" />
-            <Input placeholder="Expiry (MM/YY)" />
+        <div className="space-y-2 max-w-2xl">
+          <div className="text-xs font-semibold text-slate-600">{copy.addTitle}</div>
+          <div className="grid gap-2 md:grid-cols-2">
+            <Input placeholder={copy.holder} value={holder} onChange={(e) => setHolder(e.target.value)} />
+            <Input
+              placeholder={copy.number}
+              inputMode="numeric"
+              autoComplete="cc-number"
+              value={number}
+              onChange={(e) => setNumber(formatCardNumber(e.target.value))}
+            />
+            <Input
+              placeholder={copy.expiry}
+              inputMode="numeric"
+              autoComplete="cc-exp"
+              value={expiry}
+              onChange={(e) => setExpiry(e.target.value)}
+            />
+            <Input
+              placeholder={copy.cvv}
+              inputMode="numeric"
+              autoComplete="cc-csc"
+              value={cvv}
+              onChange={(e) => setCvv(e.target.value.replace(/\D/g, "").slice(0, 4))}
+            />
           </div>
           <div className="flex justify-end">
-            <Button type="button" size="sm">
-              Add
+            <Button type="button" size="sm" disabled={saving} onClick={() => void onAdd()}>
+              {copy.add}
             </Button>
           </div>
         </div>
 
-        <div className="mt-4 border border-slate-200 rounded-2xl overflow-hidden">
-          {mockCards.map((card) => (
-            <div
-              key={card.id}
-              className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 px-3 py-2 bg-white border-b last:border-b-0 border-slate-100"
-            >
-              <div>
-                <div className="text-sm font-semibold">
-                  {card.brand} •••• {card.last4}
+        {error && <div className="text-xs text-red-600">{error}</div>}
+        {loading ? (
+          <div className="text-xs text-slate-500">Loading…</div>
+        ) : (
+          <div className="mt-4 border border-slate-200 rounded-2xl overflow-hidden">
+            {cards.length === 0 && (
+              <div className="px-3 py-4 text-xs text-slate-500">No cards yet.</div>
+            )}
+            {cards.map((card) => (
+              <div
+                key={card.id}
+                className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 px-3 py-2 bg-white border-b last:border-b-0 border-slate-100"
+              >
+                <div>
+                  <div className="text-sm font-semibold">
+                    {card.brand || "Card"} •••• {card.lastFour}
+                  </div>
+                  <div className="text-xs text-slate-500">
+                    {card.cardholderName} · {copy.expires} {formatExpiry(card.expiryMonth, card.expiryYear)}
+                  </div>
                 </div>
-                <div className="text-xs text-slate-500">
-                  {card.holder} · Expires {card.expires}
+                <div className="flex items-center gap-2 text-xs">
+                  <Button variant="secondary" size="xs" type="button" onClick={() => void onDelete(card.id)}>
+                    {copy.delete}
+                  </Button>
                 </div>
               </div>
-              <div className="flex items-center gap-2 text-xs">
-                <Button variant="secondary" size="xs" type="button">
-                  Edit
-                </Button>
-              </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
+
+        <p className="text-[11px] leading-relaxed text-slate-400 pt-2">{copy.footerLegal}</p>
       </CardContent>
     </Card>
   );
 }
 
 function OrganizationSettings() {
+  const copy = useTranslations(ORG_TEXTS);
   const [isVerified, setIsVerified] = useState(true);
+  const statusSuffix = isVerified ? copy.verified : copy.unverified;
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Organization profile</CardTitle>
+        <CardTitle>{copy.title}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4 text-sm">
         {isVerified ? (
           <div className="text-xs text-emerald-700 bg-emerald-50 border border-emerald-100 rounded-2xl px-3 py-2">
-            All organization details are verified. Editing any field will mark them as unverified.
+            {copy.verifiedBanner}
           </div>
         ) : (
           <div className="text-xs text-amber-700 bg-amber-50 border border-amber-100 rounded-2xl px-3 py-2">
-            Changes pending verification by platform admin.
+            {copy.pendingBanner}
           </div>
         )}
 
         <div className="grid gap-4 md:grid-cols-2">
           <div className="space-y-1">
             <label className="text-xs font-semibold text-slate-600">
-              Organization name {isVerified ? "(verified)" : "(unverified)"}
+              {copy.name} {statusSuffix}
             </label>
             <Input
               defaultValue="Acme Staffing AG"
@@ -592,7 +850,7 @@ function OrganizationSettings() {
           </div>
           <div className="space-y-1">
             <label className="text-xs font-semibold text-slate-600">
-              Legal entity type {isVerified ? "(verified)" : "(unverified)"}
+              {copy.legalType} {statusSuffix}
             </label>
             <Input
               defaultValue="AG"
@@ -601,7 +859,7 @@ function OrganizationSettings() {
           </div>
           <div className="space-y-1">
             <label className="text-xs font-semibold text-slate-600">
-              VAT number {isVerified ? "(verified)" : "(unverified)"}
+              {copy.vat} {statusSuffix}
             </label>
             <Input
               defaultValue="CHE-123.456.789"
@@ -610,7 +868,7 @@ function OrganizationSettings() {
           </div>
           <div className="space-y-1">
             <label className="text-xs font-semibold text-slate-600">
-              Registered address {isVerified ? "(verified)" : "(unverified)"}
+              {copy.address} {statusSuffix}
             </label>
             <Input
               defaultValue="Main Street 1, 8000 Zurich"
@@ -642,66 +900,202 @@ function SecurityToggle({ label, description, defaultChecked }: { label: string;
   );
 }
 
+function passwordStrength(value: string) {
+  let score = 0;
+  if (value.length >= 8) score += 1;
+  if (/[A-Z]/.test(value)) score += 1;
+  if (/[0-9]/.test(value)) score += 1;
+  if (/[^A-Za-z0-9]/.test(value)) score += 1;
+  return score;
+}
+
 function SecuritySettings() {
   const copy = useTranslations(SECURITY_TEXTS);
+  const [current, setCurrent] = useState("");
+  const [next, setNext] = useState("");
+  const [repeat, setRepeat] = useState("");
+  const [deleteConfirm, setDeleteConfirm] = useState("");
+  const [notice, setNotice] = useState<string | null>(null);
+
+  const strength = passwordStrength(next);
+  const strengthLabel =
+    strength <= 0
+      ? ""
+      : strength === 1
+        ? copy.password.strengthWeak
+        : strength === 2
+          ? copy.password.strengthFair
+          : strength === 3
+            ? copy.password.strengthGood
+            : copy.password.strengthStrong;
+  const mismatch = repeat.length > 0 && next !== repeat;
+  const passwordReady =
+    current.length >= 8 && next.length >= 8 && next === repeat && strength >= 2;
+  const deleteReady = deleteConfirm.trim().toUpperCase() === "DELETE";
+
+  return (
+    <div className="space-y-4">
+      <Card>
+        <CardHeader>
+          <CardTitle>{copy.title}</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          <div>
+            <div className="text-sm font-semibold mb-2">{copy.password.title}</div>
+            <p className="text-xs text-slate-500 mb-3">{copy.password.hint}</p>
+            <div className="space-y-3 max-w-md">
+              <div className="space-y-1">
+                <label className="text-xs font-semibold text-slate-600">{copy.password.current}</label>
+                <Input
+                  type="password"
+                  value={current}
+                  onChange={(e) => setCurrent(e.target.value)}
+                  placeholder={copy.password.current}
+                />
+                <button
+                  type="button"
+                  className="text-xs font-medium text-fuchsia-700 hover:underline"
+                  onClick={() => setNotice(copy.notices.forgotDemo)}
+                >
+                  {copy.password.forgot}
+                </button>
+              </div>
+              <div className="space-y-1">
+                <label className="text-xs font-semibold text-slate-600">{copy.password.new}</label>
+                <Input
+                  type="password"
+                  value={next}
+                  onChange={(e) => setNext(e.target.value)}
+                  placeholder={copy.password.new}
+                />
+                {next.length > 0 && (
+                  <div className="space-y-1">
+                    <div className="h-1.5 overflow-hidden rounded-full bg-slate-100">
+                      <div
+                        className={cn(
+                          "h-full transition-all",
+                          strength <= 1 && "bg-red-500",
+                          strength === 2 && "bg-amber-500",
+                          strength >= 3 && "bg-emerald-500"
+                        )}
+                        style={{ width: `${Math.max(12, (strength / 4) * 100)}%` }}
+                      />
+                    </div>
+                    <div className="text-[11px] text-slate-500">{strengthLabel}</div>
+                  </div>
+                )}
+              </div>
+              <div className="space-y-1">
+                <label className="text-xs font-semibold text-slate-600">{copy.password.repeat}</label>
+                <Input
+                  type="password"
+                  value={repeat}
+                  onChange={(e) => setRepeat(e.target.value)}
+                  placeholder={copy.password.repeat}
+                />
+                {mismatch && (
+                  <div className="text-[11px] text-red-600">{copy.password.mismatch}</div>
+                )}
+              </div>
+              <Button
+                type="button"
+                disabled={!passwordReady}
+                onClick={() => {
+                  setNotice(copy.notices.passwordUpdated);
+                  setCurrent("");
+                  setNext("");
+                  setRepeat("");
+                }}
+              >
+                {copy.password.apply}
+              </Button>
+            </div>
+          </div>
+
+          <div>
+            <div className="text-sm font-semibold mb-2">{copy.preferences.title}</div>
+            <div className="space-y-2 max-w-xl">
+              <SecurityToggle
+                label={copy.preferences.twoStep.label}
+                description={copy.preferences.twoStep.description}
+                defaultChecked
+              />
+              <SecurityToggle
+                label={copy.preferences.rotate.label}
+                description={copy.preferences.rotate.description}
+              />
+            </div>
+          </div>
+
+          {notice && <div className="text-xs text-emerald-700">{notice}</div>}
+          <FormFooter />
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>{copy.delete.title}</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4 max-w-lg">
+          <div>
+            <div className="text-base font-semibold text-slate-900">{copy.delete.heading}</div>
+            <p className="mt-1 text-sm text-slate-600">{copy.delete.body}</p>
+            <p className="mt-1 text-xs text-slate-400">{copy.delete.hint}</p>
+          </div>
+          <div className="space-y-1">
+            <label className="text-xs font-semibold text-slate-600">{copy.delete.confirmLabel}</label>
+            <Input
+              value={deleteConfirm}
+              onChange={(e) => setDeleteConfirm(e.target.value)}
+              placeholder="DELETE"
+            />
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Button
+              type="button"
+              variant="secondary"
+              onClick={() => {
+                setDeleteConfirm("");
+                setNotice(copy.notices.accountKept);
+              }}
+            >
+              {copy.delete.keep}
+            </Button>
+            <Button
+              type="button"
+              disabled={!deleteReady}
+              className="bg-red-600 hover:bg-red-700 disabled:bg-slate-200"
+              onClick={() => {
+                setNotice(copy.notices.accountDeleteRequested);
+                setDeleteConfirm("");
+              }}
+            >
+              {copy.delete.delete}
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+
+function PlanSettings() {
+  const copy = useTranslations(PLAN_TEXTS);
   return (
     <Card>
       <CardHeader>
         <CardTitle>{copy.title}</CardTitle>
       </CardHeader>
-      <CardContent className="space-y-6">
-        <div>
-          <div className="text-sm font-semibold mb-2">{copy.password.title}</div>
-          <p className="text-xs text-slate-500 mb-3">{copy.password.hint}</p>
-          <div className="space-y-3 max-w-md">
-            <div className="space-y-1">
-              <label className="text-xs font-semibold text-slate-600">{copy.password.current}</label>
-              <Input type="password" placeholder={copy.password.current} />
-            </div>
-            <div className="space-y-1">
-              <label className="text-xs font-semibold text-slate-600">{copy.password.new}</label>
-              <Input type="password" placeholder={copy.password.new} />
-            </div>
-          </div>
-        </div>
-
-        <div>
-          <div className="text-sm font-semibold mb-2">{copy.preferences.title}</div>
-          <div className="space-y-2 max-w-xl">
-            <SecurityToggle
-              label={copy.preferences.twoStep.label}
-              description={copy.preferences.twoStep.description}
-              defaultChecked
-            />
-            <SecurityToggle
-              label={copy.preferences.rotate.label}
-              description={copy.preferences.rotate.description}
-            />
-          </div>
-        </div>
-
-        <FormFooter />
-      </CardContent>
-    </Card>
-  );
-}
-
-function PlanSettings() {
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Plan & Billing</CardTitle>
-      </CardHeader>
       <CardContent className="space-y-4 text-sm">
-        <p className="text-slate-600">Manage your subscription, payment methods, and invoices.</p>
+        <p className="text-slate-600">{copy.description}</p>
         <div className="rounded-2xl border border-slate-200 p-4 flex items-center justify-between">
           <div>
-            <div className="text-sm font-semibold">Pro plan</div>
-            <div className="text-xs text-slate-500">Up to 50 active workers and locations.</div>
+            <div className="text-sm font-semibold">{copy.planName}</div>
+            <div className="text-xs text-slate-500">{copy.planDetail}</div>
           </div>
           <div className="text-right">
-            <div className="text-base font-semibold">CHF 89 / month</div>
-            <Button variant="secondary" className="mt-2 text-xs">Change plan</Button>
+            <div className="text-base font-semibold">{copy.price}</div>
+            <Button variant="secondary" className="mt-2 text-xs">{copy.changePlan}</Button>
           </div>
         </div>
         <FormFooter />
@@ -728,28 +1122,29 @@ function NotificationRow({ label, description, defaultChecked }: { label: string
 }
 
 function NotificationSettings() {
+  const copy = useTranslations(NOTIFICATION_TEXTS);
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Notifications</CardTitle>
+        <CardTitle>{copy.title}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-6 text-sm">
         <div>
-          <div className="text-sm font-semibold mb-2">Alerts</div>
+          <div className="text-sm font-semibold mb-2">{copy.alerts.title}</div>
           <div className="space-y-2 max-w-xl">
-            <NotificationRow label="Communication" description="Get news, announcements, and product updates." defaultChecked />
-            <NotificationRow label="Security" description="Get important notifications about your account security." defaultChecked />
-            <NotificationRow label="Meetups" description="Get an email when a meetup is posted close to my location." />
+            <NotificationRow label={copy.alerts.communication.label} description={copy.alerts.communication.description} defaultChecked />
+            <NotificationRow label={copy.alerts.security.label} description={copy.alerts.security.description} defaultChecked />
+            <NotificationRow label={copy.alerts.meetups.label} description={copy.alerts.meetups.description} />
           </div>
         </div>
 
         <div>
-          <div className="text-sm font-semibold mb-2">Account activity</div>
+          <div className="text-sm font-semibold mb-2">{copy.activity.title}</div>
           <div className="space-y-2 max-w-xl">
-            <NotificationRow label="Someone comments on one of my items" description="Emails about comments" />
-            <NotificationRow label="Someone mentions me" description="Mentions in comments or notes" defaultChecked />
-            <NotificationRow label="Someone follows me" description="New followers" defaultChecked />
-            <NotificationRow label="Someone replies to my job posting" description="Applications and replies" defaultChecked />
+            <NotificationRow label={copy.activity.comments.label} description={copy.activity.comments.description} />
+            <NotificationRow label={copy.activity.mentions.label} description={copy.activity.mentions.description} defaultChecked />
+            <NotificationRow label={copy.activity.follows.label} description={copy.activity.follows.description} defaultChecked />
+            <NotificationRow label={copy.activity.replies.label} description={copy.activity.replies.description} defaultChecked />
           </div>
         </div>
 
@@ -760,6 +1155,7 @@ function NotificationSettings() {
 }
 
 function TeamSettings() {
+  const copy = useTranslations(TEAM_TEXTS);
   const members = [
     { id: 1, name: "Dejesus Michael", email: "dejesusmichael@mail.org", role: "Admin" },
     { id: 2, name: "Mclaughlin Steele", email: "mclaughlinsteele@mail.me", role: "Admin" },
@@ -770,14 +1166,14 @@ function TeamSettings() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Team</CardTitle>
+        <CardTitle>{copy.title}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4 text-sm">
         <div className="space-y-2">
-          <label className="text-xs font-semibold text-slate-600">Add team member</label>
+          <label className="text-xs font-semibold text-slate-600">{copy.addLabel}</label>
           <div className="flex gap-2">
-            <Input placeholder="Enter email" className="flex-1" />
-            <Button type="button" variant="secondary">Invite</Button>
+            <Input placeholder={copy.emailPlaceholder} className="flex-1" />
+            <Button type="button" variant="secondary">{copy.invite}</Button>
           </div>
         </div>
 
@@ -790,11 +1186,11 @@ function TeamSettings() {
               </div>
               <div className="flex items-center gap-2">
                 <select className="rounded-xl border border-slate-200 px-2 py-1 text-xs bg-white" defaultValue={m.role}>
-                  <option>Admin</option>
-                  <option>Write</option>
-                  <option>Read</option>
+                  <option value="Admin">{copy.roles.admin}</option>
+                  <option value="Write">{copy.roles.write}</option>
+                  <option value="Read">{copy.roles.read}</option>
                 </select>
-                <button className="text-xs text-rose-600 hover:text-rose-700">Remove</button>
+                <button className="text-xs text-rose-600 hover:text-rose-700">{copy.remove}</button>
               </div>
             </div>
           ))}
@@ -807,66 +1203,62 @@ function TeamSettings() {
 }
 
 function AppSettings() {
-  const STORAGE_KEY = "app-settings";
-  const [language, setLanguage] = useState("en");
-  const [timeZone, setTimeZone] = useState("Europe/Zurich");
+  const copy = useTranslations(APP_SETTINGS_TEXTS);
+  const { language, setLanguage } = useLanguage();
+  const [timeZone, setTimeZone] = useState(() => readTimeZone());
+  const localeBcp47 =
+    AYANLAB_LOCALES.find((l) => l.code === language)?.bcp47 ?? language;
+
+  const timeZoneOptions = useMemo(
+    () =>
+      TIME_ZONE_IDS.map((zone) => ({
+        value: zone,
+        label: timeZoneOptionLabel(zone, localeBcp47),
+      })),
+    [localeBcp47]
+  );
 
   React.useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as { language?: string; timeZone?: string };
-        if (parsed.language) setLanguage(parsed.language);
-        if (parsed.timeZone) setTimeZone(parsed.timeZone);
-      }
-    } catch {
-      // ignore
-    }
-  }, []);
-
-  React.useEffect(() => {
-    try {
-      window.localStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify({ language, timeZone })
-      );
-    } catch {
-      // ignore
-    }
-  }, [language, timeZone]);
+    persistTimeZone(timeZone);
+  }, [timeZone]);
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Application Settings</CardTitle>
+        <CardTitle>{copy.title}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4 text-sm">
-        <p className="text-slate-600">Configure global options for this staffing portal workspace.</p>
+        <p className="text-slate-600">{copy.description}</p>
         <div className="grid gap-4 md:grid-cols-2 max-w-2xl">
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-600">Default language</label>
+            <label className="text-xs font-semibold text-slate-600">{copy.language}</label>
             <select
-              className="rounded-xl border border-slate-200 px-2 py-1 text-sm bg-white"
+              className="rounded-xl border border-slate-200 px-2 py-1 text-sm bg-white w-full"
               value={language}
-              onChange={(e) => setLanguage(e.target.value)}
+              onChange={(e) => {
+                const next = e.target.value;
+                if (isAppLanguage(next)) setLanguage(next as Language);
+              }}
             >
-              {AYANLAB_LOCALES.map((l) => (
-                <option key={l.code} value={l.code}>
-                  {l.displayName}
+              {APP_LANGUAGE_CODES.map((code) => (
+                <option key={code} value={code}>
+                  {localeOptionLabel(code, language)}
                 </option>
               ))}
             </select>
           </div>
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-600">Time zone</label>
+            <label className="text-xs font-semibold text-slate-600">{copy.timeZone}</label>
             <select
-              className="rounded-xl border border-slate-200 px-2 py-1 text-sm bg-white"
+              className="rounded-xl border border-slate-200 px-2 py-1 text-sm bg-white w-full"
               value={timeZone}
               onChange={(e) => setTimeZone(e.target.value)}
             >
-              <option value="Europe/Zurich">Europe/Zurich</option>
-              <option value="Europe/Berlin">Europe/Berlin</option>
-              <option value="America/Los_Angeles">America/Los_Angeles</option>
+              {timeZoneOptions.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
             </select>
           </div>
         </div>

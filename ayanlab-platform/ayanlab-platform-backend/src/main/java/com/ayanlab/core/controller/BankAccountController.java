@@ -3,6 +3,8 @@ package com.ayanlab.core.controller;
 import com.ayanlab.core.annotation.ClientHeaders;
 import com.ayanlab.core.condition.CoreBusinessApi;
 import com.ayanlab.core.dto.ClientHeadersPayload;
+import com.ayanlab.core.dto.request.BankAccountCreateRequest;
+import com.ayanlab.core.dto.request.BankAccountUpdateRequest;
 import com.ayanlab.core.dto.response.ApiResponse;
 import com.ayanlab.core.entity.BankAccount;
 import com.ayanlab.core.service.IBankAccountService;
@@ -23,7 +25,7 @@ import java.util.UUID;
 @CoreBusinessApi
 @RestController
 @RequestMapping("/core/api/bank-accounts")
-@Tag(name = "Core · BankAccountController", description = "Profile-scoped bank accounts")
+@Tag(name = "Core · BankAccountController", description = "Profile-scoped US bank accounts")
 @RequiredArgsConstructor
 public class BankAccountController extends BaseController {
 
@@ -33,11 +35,16 @@ public class BankAccountController extends BaseController {
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<ApiResponse<BankAccount>> create(
-            @Valid @RequestBody BankAccount body,
+            @Valid @RequestBody BankAccountCreateRequest body,
             @ClientHeaders ClientHeadersPayload headers) {
-        TracedCall call = tracedCall(log, "create-bank-account", "POST", BASE_PATH, headers, body, null);
+        Map<String, Object> safeBody = Map.of(
+            "bankName", body.bankName(),
+            "accountType", body.accountType() != null ? body.accountType().name() : "",
+            "currency", body.currency() != null ? body.currency() : "USD"
+        );
+        TracedCall call = tracedCall(log, "create-bank-account", "POST", BASE_PATH, headers, safeBody, null);
         try {
-            BankAccount created = bankAccountService.create(body, call.context());
+            BankAccount created = bankAccountService.createFromRequest(body, call.context());
             return ok(created, call.context());
         } catch (Exception e) {
             call.trace().error(e);
@@ -48,13 +55,12 @@ public class BankAccountController extends BaseController {
     @PutMapping(value = "{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<ApiResponse<BankAccount>> update(
             @PathVariable UUID id,
-            @Valid @RequestBody BankAccount body,
+            @Valid @RequestBody BankAccountUpdateRequest body,
             @ClientHeaders ClientHeadersPayload headers) {
         Map<String, Object> params = Map.of("id", id);
         TracedCall call = tracedCall(log, "update-bank-account", "PUT", BASE_PATH + "/{id}", headers, body, params);
         try {
-            body.setId(id);
-            return ok(bankAccountService.update(body, call.context()), call.context());
+            return ok(bankAccountService.updateFromRequest(id, body, call.context()), call.context());
         } catch (Exception e) {
             call.trace().error(e);
             throw e;
@@ -100,9 +106,9 @@ public class BankAccountController extends BaseController {
         TracedCall call = tracedCall(log, "delete-bank-account", "DELETE", BASE_PATH + "/{id}", headers, null, Map.of("id", id));
         try {
             if (hard) {
-            bankAccountService.hardDeleteById(id, call.context());
+                bankAccountService.hardDeleteById(id, call.context());
             } else {
-            bankAccountService.deleteById(id, call.context());
+                bankAccountService.deleteById(id, call.context());
             }
             return ok(null, call.context());
         } catch (Exception e) {

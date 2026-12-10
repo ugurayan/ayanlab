@@ -1,5 +1,6 @@
 package com.ayanlab.core.entity;
 
+import com.ayanlab.core.enums.BankAccountTypeEnum;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import lombok.*;
@@ -33,11 +34,22 @@ public class BankAccount extends BaseEntity {
     @Column(nullable = false, name = "accountName")
     private String accountName;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "accountType", length = 16)
+    @Builder.Default
+    private BankAccountTypeEnum accountType = BankAccountTypeEnum.CHECKING;
+
+    @Column(name = "nickname")
+    private String nickname;
+
     @Column(name = "accountNumberMasked")
     private String accountNumberMasked;
 
     @Column(name = "routingNumberMasked")
     private String routingNumberMasked;
+
+    @Column(name = "tokenRef")
+    private String tokenRef;
 
     @Column(name = "currency", length = 8)
     @Builder.Default

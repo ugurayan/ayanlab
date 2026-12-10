@@ -1,9 +1,12 @@
 export const endpoints = {
   auth: {
-    login: "/auth/api/login",
-    me: "/auth/api/me",
-    signup: "/auth/api/register",
-    validation: "/auth/api/validation"
+    login: "/login",
+    me: "/me",
+    signup: "/user/register",
+    refresh: "/refresh",
+    validation: "/validation",
+    placesAutocomplete: "/places/autocomplete",
+    authorizationSnapshot: "/authorization/snapshot"
   },
   orgs: {
     list: "/organizations",
@@ -96,5 +99,24 @@ export const endpoints = {
     widgets: "/dashboard/widgets",
     defaults: "/dashboard/defaults",
     config: "/dashboard/config"
+  },
+  bankAccounts: {
+    list: "/bank-accounts",
+    create: "/bank-accounts",
+    detail: (id: string) => `/bank-accounts/${id}`,
+    update: (id: string) => `/bank-accounts/${id}`,
+    delete: (id: string) => `/bank-accounts/${id}`
+  },
+  bankCards: {
+    list: "/bank-cards",
+    create: "/bank-cards",
+    detail: (id: string) => `/bank-cards/${id}`,
+    update: (id: string) => `/bank-cards/${id}`,
+    delete: (id: string) => `/bank-cards/${id}`
+  },
+  bankRouting: {
+    lookup: (routing: string) =>
+      `/bank-routing-institutions/lookup?routing=${encodeURIComponent(routing)}`,
+    search: (q: string) => `/bank-routing-institutions?q=${encodeURIComponent(q)}`
   }
 } as const;

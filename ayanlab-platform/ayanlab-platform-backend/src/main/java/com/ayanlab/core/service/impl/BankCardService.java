@@ -1,16 +1,21 @@
 package com.ayanlab.core.service.impl;
 
 import com.ayanlab.core.dto.CoreContext;
+import com.ayanlab.core.dto.request.BankCardCreateRequest;
+import com.ayanlab.core.dto.request.BankCardUpdateRequest;
 import com.ayanlab.core.enums.ActionEnum;
 import com.ayanlab.core.entity.BankCard;
 import com.ayanlab.core.exception.CoreException;
 import com.ayanlab.core.repository.BankCardRepository;
 import com.ayanlab.core.service.IBankCardService;
+import com.ayanlab.core.util.PaymentInstrumentMasking;
 import com.ayanlab.core.util.ProfileScopeSupport;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
 
+import java.time.YearMonth;
 import java.util.List;
 import java.util.UUID;
 
@@ -21,6 +26,70 @@ import static com.ayanlab.core.mapping.BaseMapper.map;
 public class BankCardService implements IBankCardService {
 
     private final BankCardRepository bankCardRepository;
+
+    @Override
+    @Transactional
+    public BankCard createFromRequest(BankCardCreateRequest request, CoreContext context) {
+        // CVV may be present on the wire; validate then discard — never map to entity.
+        if (!PaymentInstrumentMasking.validCvv(request.cvv())) {
+            throw new CoreException("INVALID_ARGUMENT", "CVV must be 3 or 4 digits when provided");
+        }
+        if (!PaymentInstrumentMasking.luhnValid(request.cardNumber())) {
+            throw new CoreException("INVALID_ARGUMENT", "Card number failed validation");
+        }
+        int year = request.expiryYear();
+        if (year < 100) {
+            year += 2000;
+        }
+        YearMonth expiry = YearMonth.of(year, request.expiryMonth());
+        if (expiry.isBefore(YearMonth.now())) {
+            throw new CoreException("INVALID_ARGUMENT", "Card is expired");
+        }
+
+        BankCard item = BankCard.builder()
+            .cardholderName(request.cardholderName().trim())
+            .brand(PaymentInstrumentMasking.detectBrand(request.cardNumber()))
+            .lastFour(PaymentInstrumentMasking.lastFour(request.cardNumber()))
+            .expiryMonth(request.expiryMonth())
+            .expiryYear(year)
+            .tokenRef(PaymentInstrumentMasking.mockCardToken())
+            .isDefault(Boolean.TRUE.equals(request.isDefault()))
+            .build();
+        item.setProfileId(request.profileId());
+        return create(item, context);
+    }
+
+    @Override
+    @Transactional
+    public BankCard updateFromRequest(UUID id, BankCardUpdateRequest request, CoreContext context) {
+        BankCard current = findById(id, context);
+        if (current == null) {
+            throw new CoreException("NOT_FOUND", "Bank card not found");
+        }
+        if (StringUtils.hasText(request.cardholderName())) {
+            current.setCardholderName(request.cardholderName().trim());
+        }
+        if (request.expiryMonth() != null) {
+            current.setExpiryMonth(request.expiryMonth());
+        }
+        if (request.expiryYear() != null) {
+            int year = request.expiryYear();
+            if (year < 100) {
+                year += 2000;
+            }
+            current.setExpiryYear(year);
+        }
+        if (current.getExpiryMonth() != null && current.getExpiryYear() != null) {
+            YearMonth expiry = YearMonth.of(current.getExpiryYear(), current.getExpiryMonth());
+            if (expiry.isBefore(YearMonth.now())) {
+                throw new CoreException("INVALID_ARGUMENT", "Card is expired");
+            }
+        }
+        if (request.isDefault() != null) {
+            current.setIsDefault(request.isDefault());
+        }
+        return update(current, context);
+    }
 
     @Override
     @Transactional

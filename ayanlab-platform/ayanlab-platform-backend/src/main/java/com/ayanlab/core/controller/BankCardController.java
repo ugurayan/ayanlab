@@ -3,6 +3,8 @@ package com.ayanlab.core.controller;
 import com.ayanlab.core.annotation.ClientHeaders;
 import com.ayanlab.core.condition.CoreBusinessApi;
 import com.ayanlab.core.dto.ClientHeadersPayload;
+import com.ayanlab.core.dto.request.BankCardCreateRequest;
+import com.ayanlab.core.dto.request.BankCardUpdateRequest;
 import com.ayanlab.core.dto.response.ApiResponse;
 import com.ayanlab.core.entity.BankCard;
 import com.ayanlab.core.service.IBankCardService;
@@ -23,7 +25,7 @@ import java.util.UUID;
 @CoreBusinessApi
 @RestController
 @RequestMapping("/core/api/bank-cards")
-@Tag(name = "Core · BankCardController", description = "Profile-scoped payment cards")
+@Tag(name = "Core · BankCardController", description = "Profile-scoped payment cards (no CVV persistence)")
 @RequiredArgsConstructor
 public class BankCardController extends BaseController {
 
@@ -33,11 +35,16 @@ public class BankCardController extends BaseController {
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<ApiResponse<BankCard>> create(
-            @Valid @RequestBody BankCard body,
+            @Valid @RequestBody BankCardCreateRequest body,
             @ClientHeaders ClientHeadersPayload headers) {
-        TracedCall call = tracedCall(log, "create-bank-card", "POST", BASE_PATH, headers, body, null);
+        Map<String, Object> safeBody = Map.of(
+            "cardholderName", body.cardholderName(),
+            "expiryMonth", body.expiryMonth(),
+            "expiryYear", body.expiryYear()
+        );
+        TracedCall call = tracedCall(log, "create-bank-card", "POST", BASE_PATH, headers, safeBody, null);
         try {
-            return ok(bankCardService.create(body, call.context()), call.context());
+            return ok(bankCardService.createFromRequest(body, call.context()), call.context());
         } catch (Exception e) {
             call.trace().error(e);
             throw e;
@@ -47,12 +54,11 @@ public class BankCardController extends BaseController {
     @PutMapping(value = "{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<ApiResponse<BankCard>> update(
             @PathVariable UUID id,
-            @Valid @RequestBody BankCard body,
+            @Valid @RequestBody BankCardUpdateRequest body,
             @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "update-bank-card", "PUT", BASE_PATH + "/{id}", headers, body, Map.of("id", id));
         try {
-            body.setId(id);
-            return ok(bankCardService.update(body, call.context()), call.context());
+            return ok(bankCardService.updateFromRequest(id, body, call.context()), call.context());
         } catch (Exception e) {
             call.trace().error(e);
             throw e;
@@ -97,9 +103,9 @@ public class BankCardController extends BaseController {
         TracedCall call = tracedCall(log, "delete-bank-card", "DELETE", BASE_PATH + "/{id}", headers, null, Map.of("id", id));
         try {
             if (hard) {
-            bankCardService.hardDeleteById(id, call.context());
+                bankCardService.hardDeleteById(id, call.context());
             } else {
-            bankCardService.deleteById(id, call.context());
+                bankCardService.deleteById(id, call.context());
             }
             return ok(null, call.context());
         } catch (Exception e) {
