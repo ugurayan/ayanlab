@@ -28,5 +28,11 @@
 	<string>MainMenu</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Add and manage photos on your profile.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Take a photo to add to your profile gallery.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Save photos to your profile gallery.</string>
 </dict>
 </plist>

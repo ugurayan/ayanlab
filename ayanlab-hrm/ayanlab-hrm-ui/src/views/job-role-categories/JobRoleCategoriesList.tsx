@@ -151,7 +151,7 @@ export function JobRoleCategoriesList() {
         </div>
       </div>
 
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div className="bg-canvas rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <Table>
           <thead className="bg-slate-50">
             <tr>
@@ -180,7 +180,7 @@ export function JobRoleCategoriesList() {
                     …
                   </button>
                   {openMenuId === category.id && (
-                    <div className="absolute right-0 mt-2 w-40 rounded-xl border border-slate-200 bg-white shadow-md z-10">
+                    <div className="absolute right-0 mt-2 w-40 rounded-xl border border-slate-200 bg-canvas shadow-md z-10">
                       <button
                         type="button"
                         className="w-full px-3 py-2 text-left text-sm hover:bg-slate-50"

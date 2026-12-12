@@ -54,7 +54,7 @@ class _SecurityPageState extends State<SecurityPage> {
                 icon: const Icon(Icons.logout_rounded),
                 onPressed: () {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('$device (mock)')),
+                    SnackBar(content: Text(loc.mockTagged(device))),
                   );
                 },
               ),

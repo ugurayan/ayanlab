@@ -1,0 +1,30 @@
+import type { AppLanguage } from "../../../../i18n/localeCatalog";
+
+/** Shown under the company form. Translated for every locale in ayanlab-locales.json. */
+export const VERIFICATION_NOTICE: Record<AppLanguage, string> = {
+  en: "The information you enter here must be officially verified before your account is activated.",
+  zh: "您在此输入的信息必须经过官方核实，账户才会被激活。",
+  hi: "यहाँ दर्ज की गई जानकारी को आधिकारिक रूप से सत्यापित किए जाने के बाद ही आपका खाता सक्रिय होगा।",
+  es: "La información que ingrese aquí debe verificarse oficialmente antes de que su cuenta se active.",
+  ar: "يجب التحقق رسميًا من المعلومات التي تدخلها هنا قبل تفعيل حسابك.",
+  fr: "Les informations saisies ici doivent être vérifiées officiellement avant l'activation de votre compte.",
+  bn: "আপনি এখানে যে তথ্য দেবেন তা সরকারিভাবে যাচাই না হওয়া পর্যন্ত আপনার অ্যাকাউন্ট সক্রিয় হবে না।",
+  pt: "As informações inseridas aqui devem ser verificadas oficialmente antes da ativação da sua conta.",
+  id: "Informasi yang Anda masukkan di sini harus diverifikasi secara resmi sebelum akun Anda diaktifkan.",
+  ur: "یہاں درج کی گئی معلومات کی سرکاری طور پر تصدیق ہونے کے بعد ہی آپ کا اکاؤنٹ فعال ہوگا۔",
+  ru: "Введённые здесь данные должны быть официально подтверждены, прежде чем ваша учётная запись будет активирована.",
+  de: "Die hier eingegebenen Angaben müssen offiziell verifiziert werden, bevor Ihr Konto aktiviert wird.",
+  ja: "ここに入力した情報は、アカウントが有効化される前に公式に確認される必要があります。",
+  pcm: "Di information wey you put here must dey verify officially before your account go activate.",
+  mr: "येथे दिलेली माहिती अधिकृतपणे सत्यापित झाल्यानंतरच तुमचे खाते सक्रिय होईल.",
+  vi: "Thông tin bạn nhập tại đây phải được xác minh chính thức trước khi tài khoản được kích hoạt.",
+  te: "ఇక్కడ మీరు నమోదు చేసే సమాచారాన్ని అధికారికంగా ధృవీకరించిన తర్వాతే మీ ఖాతా సక్రియం అవుతుంది.",
+  sw: "Taarifa unazoingiza hapa lazima zithibitishwe rasmi kabla ya akaunti yako kuwashwa.",
+  ha: "Dole ne a tabbatar da bayanan da kuka shigar a nan a hukumance kafin a kunna asusunku.",
+  it: "Le informazioni inserite qui devono essere verificate ufficialmente prima dell'attivazione del tuo account.",
+  pl: "Informacje wpisane tutaj muszą zostać oficjalnie zweryfikowane, zanim konto zostanie aktywowane.",
+  uk: "Введені тут дані мають бути офіційно перевірені, перш ніж ваш обліковий запис буде активовано.",
+  ro: "Informațiile introduse aici trebuie verificate oficial înainte ca contul dumneavoastră să fie activat.",
+  nl: "De hier ingevoerde gegevens moeten officieel worden geverifieerd voordat uw account wordt geactiveerd.",
+  tr: "Burada girilen bilgiler resmi olarak doğrulanmadan hesabınız aktive edilemez.",
+};

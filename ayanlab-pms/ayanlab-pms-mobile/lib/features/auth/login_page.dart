@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/mock/pms_mock.dart';
 import '../../core/state/app_state.dart';
+import '../../core/widgets/language_sheet.dart';
 
 /// Mock login: any input signs in and opens the main shell.
 class LoginPage extends StatefulWidget {
@@ -40,6 +41,11 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
+    final localeNotifier = context.watch<LocaleNotifier>();
+    final languageLabel = localeNotifier.tag == null
+        ? loc.systemDefault
+        : (LocaleNotifier.displayNames[localeNotifier.tag!] ?? localeNotifier.tag!);
+
     return Scaffold(
       body: SafeArea(
         child: Center(
@@ -50,6 +56,14 @@ class _LoginPageState extends State<LoginPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: TextButton.icon(
+                      onPressed: () => showLanguageSheet(context),
+                      icon: const Icon(Icons.language),
+                      label: Text(languageLabel),
+                    ),
+                  ),
                   Icon(
                     Icons.lock_rounded,
                     size: 72,

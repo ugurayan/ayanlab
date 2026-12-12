@@ -300,7 +300,7 @@ export function CreateProfilePage() {
                     placeholder="Document name"
                   />
                   <select
-                    className="rounded-xl border border-slate-200 px-2 py-1 text-xs bg-white"
+                    className="rounded-xl border border-slate-200 px-2 py-1 text-xs bg-canvas"
                     value={doc.type}
                     onChange={(e) =>
                       setDraft((prev) => ({

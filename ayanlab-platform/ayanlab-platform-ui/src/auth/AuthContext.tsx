@@ -32,7 +32,7 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 
 async function loadPlatformAuthz(profileId?: string): Promise<ProfileAuthzSnapshot | null> {
   return ensureProfileAuthz("platform", profileId, async () => {
-    const res = await apiRequest<ProfileAuthzSnapshot>("/auth/api/authorization/snapshot");
+    const res = await apiRequest<ProfileAuthzSnapshot>("/core/api/authorization/snapshot");
     return res.data ?? null;
   });
 }
@@ -61,11 +61,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener(SESSION_REFRESHED_EVENT, refresh);
   }, [refresh]);
 
-  const login = useCallback(async (appId: string, appKey: string, email: string, password: string) => {
-    const res = await fetch("/auth/api/login", {
+  const login = useCallback(async (appId: string, _appKey: string, email: string, password: string) => {
+    const res = await fetch("/core/api/login", {
       method: "POST",
       headers: clientHeaders({ appId, requireTokens: false }),
-      body: JSON.stringify({ email, password, appKey }),
+      body: JSON.stringify({ email, password }),
     });
     const json = (await res.json()) as ApiResponse<TokenResponse>;
     if (!res.ok || !json.success) {
@@ -74,7 +74,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const saved = saveSessionFromToken(appId, json.data, email);
     setSession(saved);
     try {
-      const meRes = await apiRequest<CurrentSession>("/auth/api/me");
+      const meRes = await apiRequest<CurrentSession>("/core/api/me");
       const snapshot = await loadPlatformAuthz(meRes.data?.profileId ?? saved.profileId);
       setMe(applySnapshot(meRes.data, snapshot));
     } catch {
@@ -85,7 +85,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const logout = useCallback(() => {
     const s = getSession();
     if (s?.accessToken) {
-      fetch("/auth/api/logout", {
+      fetch("/core/api/logout", {
         method: "POST",
         headers: {
           ...clientHeaders({
@@ -107,7 +107,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!session?.accessToken) return;
-    void apiRequest<CurrentSession>("/auth/api/me")
+    void apiRequest<CurrentSession>("/core/api/me")
       .then(async (r) => {
         const snapshot = await loadPlatformAuthz(r.data?.profileId ?? session.profileId);
         setMe(applySnapshot(r.data, snapshot));
@@ -121,7 +121,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return;
     }
     try {
-      const meRes = await apiRequest<CurrentSession>("/auth/api/me");
+      const meRes = await apiRequest<CurrentSession>("/core/api/me");
       const snapshot = await loadPlatformAuthz(meRes.data?.profileId ?? getSession()?.profileId);
       setMe(applySnapshot(meRes.data, snapshot));
     } catch {

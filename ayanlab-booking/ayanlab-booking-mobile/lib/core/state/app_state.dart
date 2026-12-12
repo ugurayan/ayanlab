@@ -51,7 +51,8 @@ class LocaleNotifier extends ChangeNotifier {
 
   final SharedPreferences _prefs;
 
-  static const _keyLanguage = 'app.language';
+  static const _keyLanguage = 'ayanlab.language';
+  static const _legacyKeyLanguage = 'app.language';
 
   /// Supported language tags (matches the ARB files).
   static const supportedTags = <String>[
@@ -93,7 +94,16 @@ class LocaleNotifier extends ChangeNotifier {
   Locale? get locale => _tag == null ? null : Locale(_tag!);
 
   void restore() {
-    _tag = _prefs.getString(_keyLanguage);
+    var stored = _prefs.getString(_keyLanguage);
+    if (stored == null || stored.isEmpty) {
+      final legacy = _prefs.getString(_legacyKeyLanguage);
+      if (legacy != null && legacy.isNotEmpty) {
+        stored = legacy;
+        _prefs.setString(_keyLanguage, legacy);
+        _prefs.remove(_legacyKeyLanguage);
+      }
+    }
+    _tag = stored;
     notifyListeners();
   }
 
@@ -101,8 +111,10 @@ class LocaleNotifier extends ChangeNotifier {
     _tag = tag;
     if (tag == null) {
       _prefs.remove(_keyLanguage);
+      _prefs.remove(_legacyKeyLanguage);
     } else {
       _prefs.setString(_keyLanguage, tag);
+      _prefs.remove(_legacyKeyLanguage);
     }
     notifyListeners();
   }

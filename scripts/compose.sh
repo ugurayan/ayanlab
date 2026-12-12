@@ -109,7 +109,7 @@ case "${cmd}" in
       docker restart ayanlab-platform-backend 2>/dev/null || true
       echo ""
       echo "Loaded env: ${ENV_FILE}"
-      echo "Platform API:  http://localhost:8102/auth/api/login"
+      echo "Platform API:  http://localhost:8102/core/api/login"
       echo "Swagger:       http://localhost:8102/swagger-ui/index.html"
       echo "UI:            http://localhost:3102"
       echo "Postgres:      localhost:${AYANLAB_POSTGRES_HOST_PORT:-5433}"

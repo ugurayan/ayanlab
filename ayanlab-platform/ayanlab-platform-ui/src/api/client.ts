@@ -35,7 +35,7 @@ function refreshSession(): Promise<boolean> {
     const session = getSession();
     if (!session?.refreshToken) return false;
     clearProfileAuthz("platform");
-    const res = await fetch(API_BASE + "/auth/api/refresh", {
+    const res = await fetch(API_BASE + "/core/api/refresh", {
       method: "POST",
       headers: clientHeaders({ appId: session.appId, requireTokens: false }),
       body: JSON.stringify({ refreshToken: session.refreshToken }),

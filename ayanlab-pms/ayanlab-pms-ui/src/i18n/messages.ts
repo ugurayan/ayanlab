@@ -2,14 +2,12 @@ import type { Locale, MessageTree } from "./types";
 import { SUPPORTED_LOCALES } from "./types";
 import { deepMerge } from "./deepMerge";
 import { en } from "./catalog/en";
-import { tr } from "./catalog/tr";
 import { LOCALE_PATCHES } from "./catalog/packs";
 
 function buildMessages(): Record<Locale, MessageTree> {
   const out = {} as Record<Locale, MessageTree>;
   for (const code of SUPPORTED_LOCALES) {
     if (code === "en") out[code] = en;
-    else if (code === "tr") out[code] = tr;
     else out[code] = deepMerge(en, LOCALE_PATCHES[code] ?? {});
   }
   return out;

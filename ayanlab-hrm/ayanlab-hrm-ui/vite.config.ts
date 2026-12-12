@@ -11,7 +11,7 @@ export default defineConfig({
     host: '0.0.0.0',
     // Same-origin proxy avoids browser CORS while still hitting platform backend
     proxy: {
-      '/auth': { target: platformTarget, changeOrigin: true },
+      '/core': { target: platformTarget, changeOrigin: true },
     },
   },
 })

@@ -284,7 +284,7 @@ export function InboxPage() {
   return (
     <div className="grid gap-4 lg:grid-cols-[360px_1fr] h-[calc(100vh-140px)]">
       {/* List column */}
-      <div className="flex flex-col rounded-2xl border border-slate-200 bg-white overflow-hidden">
+      <div className="flex flex-col rounded-2xl border border-slate-200 bg-canvas overflow-hidden">
         <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
           <div className="text-sm font-semibold">{copy.sidebar.folderNames[activeFolder]}</div>
           <Button onClick={() => setIsComposeOpen(true)}>{copy.sidebar.compose}</Button>
@@ -330,7 +330,7 @@ export function InboxPage() {
       </div>
 
       {/* Right detail column */}
-      <div className="flex flex-col rounded-2xl border border-slate-200 bg-white overflow-hidden">
+      <div className="flex flex-col rounded-2xl border border-slate-200 bg-canvas overflow-hidden">
         {selected ? (
           <>
             <div className="px-4 py-3 border-b border-slate-100">
@@ -469,7 +469,7 @@ export function InboxPage() {
       </div>
 
       {isComposeOpen && (
-        <div className="fixed inset-0 z-40 flex items-center justify-center bg-slate-900/40 p-4">
+        <div className="fixed inset-0 z-40 flex items-center justify-center bg-overlay/40 p-4">
           <div className="w-full max-w-2xl max-h-[90vh] overflow-y-auto">
             <Card>
               <CardHeader className="flex flex-row items-center justify-between">
@@ -482,7 +482,7 @@ export function InboxPage() {
                 <div className="space-y-1">
                   <label className="text-xs font-semibold text-slate-600">{copy.compose.to}</label>
                   <select
-                    className="w-full rounded-2xl border border-slate-200 bg-white px-3 py-2 text-sm"
+                    className="w-full rounded-2xl border border-slate-200 bg-canvas px-3 py-2 text-sm"
                     value={composeDepartmentId}
                     onChange={(e) => {
                       setComposeDepartmentId(e.target.value);
@@ -500,7 +500,7 @@ export function InboxPage() {
                 <div className="space-y-1">
                 <label className="text-xs font-semibold text-slate-600">{copy.compose.subject}</label>
                 <select
-                    className="w-full rounded-2xl border border-slate-200 bg-white px-3 py-2 text-sm"
+                    className="w-full rounded-2xl border border-slate-200 bg-canvas px-3 py-2 text-sm"
                     value={composeIssue}
                     onChange={(e) => setComposeIssue(e.target.value)}
                     disabled={!composeDepartmentId}
@@ -519,7 +519,7 @@ export function InboxPage() {
                 <div className="space-y-1">
                   <label className="text-xs font-semibold text-slate-600">{copy.compose.jobId}</label>
                   <select
-                    className="w-full rounded-2xl border border-slate-200 bg-white px-3 py-2 text-sm"
+                    className="w-full rounded-2xl border border-slate-200 bg-canvas px-3 py-2 text-sm"
                     value={composeJobId}
                     onChange={(e) => setComposeJobId(e.target.value)}
                   >

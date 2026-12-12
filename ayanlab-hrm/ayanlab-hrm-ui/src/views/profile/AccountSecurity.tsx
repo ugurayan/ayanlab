@@ -1,10 +1,12 @@
 import React, { useState } from "react";
-import { authHttp } from "../../api/client";
+import { http } from "../../api/client";
 import { getToken } from "../../state/authStorage";
 import { useAuth } from "../../state/auth";
+import { useTranslations } from "../../state/i18n";
 import { Button } from "../../ui/components/Button";
 import { Card, CardContent, CardHeader, CardTitle } from "../../ui/components/Card";
 import { Input } from "../../ui/components/Input";
+import { TEXTS } from "./i18n";
 
 export function AccountSecurity({
   title,
@@ -15,6 +17,7 @@ export function AccountSecurity({
   description: string;
   children?: React.ReactNode;
 }) {
+  const copy = useTranslations(TEXTS);
   const { user } = useAuth();
   const [oldPassword, setOldPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
@@ -29,23 +32,23 @@ export function AccountSecurity({
     setMessage(null);
     setError(null);
     if (!user?.id) {
-      setError("This session has no user id.");
+      setError(copy.password.noUserId);
       return;
     }
     if (newPassword.length < 8) {
-      setError("New password must be at least 8 characters.");
+      setError(copy.password.tooShort);
       return;
     }
     if (newPassword !== confirm) {
-      setError("New password and confirmation do not match.");
+      setError(copy.password.mismatch);
       return;
     }
     setBusy(true);
     try {
       const token = getToken();
       const refresh = window.localStorage.getItem("refreshToken");
-      await authHttp.post(
-        "/auth/api/change-password",
+      await http.post(
+        "/change-password",
         { userId: user.id, oldPassword, newPassword },
         {
           headers: {
@@ -57,10 +60,10 @@ export function AccountSecurity({
       setOldPassword("");
       setNewPassword("");
       setConfirm("");
-      setMessage("Password updated.");
+      setMessage(copy.password.updated);
     } catch (err: unknown) {
       const response = (err as { response?: { data?: { message?: string } } }).response;
-      setError(response?.data?.message || "Password was not changed.");
+      setError(response?.data?.message || copy.password.failed);
     } finally {
       setBusy(false);
     }
@@ -75,44 +78,44 @@ export function AccountSecurity({
 
       <Card>
         <CardHeader>
-          <CardTitle>Account</CardTitle>
+          <CardTitle>{copy.account.title}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-1 text-sm">
-          <div className="font-semibold">{user?.displayName || "Signed in"}</div>
+          <div className="font-semibold">{user?.displayName || copy.account.signedIn}</div>
           <div className="text-slate-500">{user?.email}</div>
         </CardContent>
       </Card>
 
       <Card>
         <CardHeader>
-          <CardTitle>Change password</CardTitle>
+          <CardTitle>{copy.password.title}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
           <Input
             type="password"
             autoComplete="current-password"
-            placeholder="Current password"
+            placeholder={copy.password.current}
             value={oldPassword}
             onChange={(e) => setOldPassword(e.target.value)}
           />
           <Input
             type="password"
             autoComplete="new-password"
-            placeholder="New password"
+            placeholder={copy.password.next}
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
           />
           <Input
             type="password"
             autoComplete="new-password"
-            placeholder="Confirm new password"
+            placeholder={copy.password.confirm}
             value={confirm}
             onChange={(e) => setConfirm(e.target.value)}
           />
           {error && <div className="text-sm text-rose-600">{error}</div>}
           {message && <div className="text-sm text-emerald-700">{message}</div>}
           <Button onClick={changePassword} isLoading={busy} disabled={busy}>
-            Update password
+            {copy.password.update}
           </Button>
         </CardContent>
       </Card>
@@ -121,24 +124,22 @@ export function AccountSecurity({
 
       <Card>
         <CardHeader>
-          <CardTitle>Delete account</CardTitle>
+          <CardTitle>{copy.delete.title}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
-          <div className="text-sm text-slate-500">
-            Type DELETE to confirm. Account deletion is not available on the platform yet, so this does not send a request.
-          </div>
+          <div className="text-sm text-slate-500">{copy.delete.hint}</div>
           <Input
             value={deleteText}
-            placeholder="DELETE"
+            placeholder={copy.delete.placeholder}
             onChange={(e) => setDeleteText(e.target.value)}
           />
           {deleteNote && <div className="text-sm text-slate-600">{deleteNote}</div>}
           <Button
             variant="danger"
             disabled={deleteText !== "DELETE"}
-            onClick={() => setDeleteNote("Account deletion is not available.")}
+            onClick={() => setDeleteNote(copy.delete.unavailable)}
           >
-            Delete account
+            {copy.delete.action}
           </Button>
         </CardContent>
       </Card>

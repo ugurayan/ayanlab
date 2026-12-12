@@ -5,15 +5,18 @@ import 'schedule_flow.dart';
 import 'staffing_chrome.dart';
 import 'staffing_store.dart';
 import 'staffing_theme.dart';
+import 'package:ayanlab_hrm_mobile/core/l10n/app_localizations.dart';
 
 class DressPage extends StatelessWidget {
   const DressPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final store = context.read<StaffingStore>();
+    final loc = AppLocalizations.of(context)!;
+    final store = context.watch<StaffingStore>();
+    final selectedId = store.draft.dressId;
     return FlowPage(
-      title: 'Dress code',
+      title: loc.uiDressCode,
       body: ListView(
         children: [
           for (final option in dressOptions) ...[
@@ -42,6 +45,12 @@ class DressPage extends StatelessWidget {
                         ],
                       ),
                     ),
+                    Icon(
+                      selectedId == option.id
+                          ? Icons.radio_button_checked
+                          : Icons.radio_button_off,
+                      color: selectedId == option.id ? S.accent : S.muted(context),
+                    ),
                   ],
                 ),
               ),
@@ -49,6 +58,19 @@ class DressPage extends StatelessWidget {
             const Hairline(),
           ],
         ],
+      ),
+      footer: StaffFooter(
+        label: loc.uiContinue2,
+        filled: true,
+        onPressed: selectedId.isEmpty
+            ? null
+            : () {
+                final option = dressOptions.firstWhere((o) => o.id == selectedId);
+                final next = option.id == 'custom'
+                    ? const ClothingPage()
+                    : const ClothingNotesPage();
+                Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => next));
+              },
       ),
     );
   }
@@ -66,6 +88,7 @@ class _ClothingPageState extends State<ClothingPage> {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final store = context.watch<StaffingStore>();
     final query = _query.trim().toLowerCase();
     final items = [
@@ -73,7 +96,7 @@ class _ClothingPageState extends State<ClothingPage> {
         if (query.isEmpty || item.name.toLowerCase().contains(query)) item,
     ];
     return FlowPage(
-      title: 'Choose clothing items',
+      title: loc.uiChooseClothingItems,
       body: Column(
         children: [
           Padding(
@@ -82,7 +105,18 @@ class _ClothingPageState extends State<ClothingPage> {
           ),
           const Hairline(),
           Expanded(
-            child: ListView(
+            child: items.isEmpty
+                ? Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(24),
+                      child: Text(
+                        AppLocalizations.of(context)!.noClothingMatch(_query),
+                        textAlign: TextAlign.center,
+                        style: S.caption(context),
+                      ),
+                    ),
+                  )
+                : ListView(
               children: [
                 for (final item in items) ...[
                   InkWell(
@@ -120,7 +154,7 @@ class _ClothingPageState extends State<ClothingPage> {
         ],
       ),
       footer: StaffFooter(
-        label: 'CONTINUE',
+        label: loc.uiContinue2,
         onPressed: () => Navigator.of(context).push(
           MaterialPageRoute<void>(builder: (_) => const ClothingNotesPage()),
         ),
@@ -153,16 +187,17 @@ class _ClothingNotesPageState extends State<ClothingNotesPage> {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final store = context.watch<StaffingStore>();
     return FlowPage(
-      title: 'Dress code',
+      title: loc.uiDressCode,
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
           Row(
             children: [
-              Expanded(child: Text('Additional clothing requirements', style: S.body(context))),
-              Text('Optional', style: S.caption(context)),
+              Expanded(child: Text(loc.uiAdditionalClothingRequirements, style: S.body(context))),
+              Text(loc.uiOptional, style: S.caption(context)),
             ],
           ),
           const SizedBox(height: 8),
@@ -174,7 +209,7 @@ class _ClothingNotesPageState extends State<ClothingNotesPage> {
             onChanged: (value) => store.draft.clothingNote = value,
           ),
           const SizedBox(height: 24),
-          Text('Grooming', style: S.section(context)),
+          Text(loc.uiGrooming, style: S.section(context)),
           const SizedBox(height: 10),
           Wrap(
             spacing: 8,
@@ -194,7 +229,7 @@ class _ClothingNotesPageState extends State<ClothingNotesPage> {
         ],
       ),
       footer: StaffFooter(
-        label: 'CONTINUE',
+        label: loc.uiContinue2,
         onPressed: () => Navigator.of(context).push(
           MaterialPageRoute<void>(builder: (_) => const ShiftsPage()),
         ),

@@ -4,8 +4,7 @@ Her deploy edilen backend kendi kök önekiyle yayınlanır:
 
 | Ürün | Önek | Örnek |
 |------|------|--------|
-| auth | `/auth/api` | `POST /auth/api/login` |
-| core | `/core/api` | `GET /core/api/users` |
+| platform (identity + RBAC + business) | `/core/api` | `POST /core/api/login`, `GET /core/api/users` |
 | vault | `/vault/api` | `GET /vault/api/me` |
 | crm | `/crm/api` | `GET /crm/api/...` |
 | hrm | `/hrm/api` | `GET /hrm/api/health` |
@@ -13,7 +12,7 @@ Her deploy edilen backend kendi kök önekiyle yayınlanır:
 | booking | `/booking/api` | (stub) |
 | comm | `/comm/api` | (stub) |
 
-Eski `/ayanlabs/api/...` ve `/api/core/...` kullanımı kaldırıldı.
+Eski `/auth/api/**`, `/ayanlabs/api/...` ve `/api/core/...` kullanımı kaldırıldı — platform tek kök: `/core/api/{entity}`.
 
 Swagger her serviste aynı host portunda: `/swagger-ui/index.html` — bkz. [`API-SWAGGER.md`](API-SWAGGER.md).
 

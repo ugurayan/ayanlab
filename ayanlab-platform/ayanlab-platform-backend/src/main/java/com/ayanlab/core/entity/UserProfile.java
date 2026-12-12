@@ -48,12 +48,6 @@ public class UserProfile extends BaseEntity {
     @Column(nullable = true, name = "registeredAt")
     private Instant registeredAt;
 
-    @Column(nullable = true, name = "approvedBy")
-    private UUID approvedBy;
-
-    @Column(nullable = true, name = "approvedAt")
-    private Instant approvedAt;
-
     @Column(nullable = true, name = "organizationId")
     private UUID organizationId;
 

@@ -19,7 +19,7 @@ class _SearchPageState extends State<SearchPage> {
   Widget build(BuildContext context) {
     final persona = context.watch<SessionNotifier>().persona;
     final modules = pmsModules
-        .where((m) => m.personas.contains(persona))
+        .where((m) => m.personas.contains(persona.family))
         .where((m) {
           if (_query.isEmpty) return true;
           final q = _query.toLowerCase();

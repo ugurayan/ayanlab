@@ -1,8 +1,11 @@
 import { useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
-import { Building2, ChevronDown, LayoutDashboard, LogOut, Menu, User, X } from "lucide-react";
+import { Building2, ChevronDown, LayoutDashboard, Lock, LogOut, Menu, User, X } from "lucide-react";
 import { cn } from "../../lib/cn";
-import { NAV_SECTIONS, DEMO_ACCOUNTS } from "../../config/nav";
+import { NAV_SECTIONS, DEMO_ACCOUNTS, moduleForItem, moduleForPath } from "../../config/nav";
+import { MODULES, type ModuleId } from "../../config/modules";
+import { personaAllowedModules } from "../../config/personas";
+import { ModuleUpsellPage } from "../../views/billing/ModuleUpsellPage";
 import { useAuth } from "../../state/auth";
 import { useLiteMode } from "../../state/liteMode";
 import { useLocale } from "../../state/locale";
@@ -40,14 +43,29 @@ export function AppShell() {
   const { lite, setLite } = useLiteMode();
   const { locale, setLocale, t } = useLocale();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
+
+  // Two gates per module: the persona may open it (role) AND the organization bought it (per-module pricing).
+  const allowedByRole = personaAllowedModules(user?.roles ?? []);
+  const entitled = new Set<ModuleId>(user?.entitledModules ?? []);
 
   const sections = NAV_SECTIONS.map((section) => ({
     ...section,
-    items: section.items.filter((item) => !lite || !item.proOnly)
+    items: section.items
+      .filter((item) => !lite || !item.proOnly)
+      .filter((item) => allowedByRole.has(moduleForItem(section, item)))
   })).filter((s) => s.items.length > 0);
 
   const { expanded, toggle } = useNavExpanded(sections.map((s) => s.id));
+
+  const pathModule = moduleForPath(pathname);
+  let content = <Outlet />;
+  if (pathModule && !allowedByRole.has(pathModule)) {
+    content = <ModuleUpsellPage module={pathModule} reason="role" />;
+  } else if (pathModule && !entitled.has(pathModule)) {
+    content = <ModuleUpsellPage module={pathModule} reason="purchase" />;
+  }
 
   return (
     <div className="flex min-h-screen bg-[rgb(var(--surface-muted))]">
@@ -114,7 +132,19 @@ export function AppShell() {
                             )
                           }
                         >
-                          {t(item.labelKey)}
+                          <span className="flex items-center justify-between gap-2">
+                            <span className={cn(!entitled.has(moduleForItem(section, item)) && "text-[rgb(var(--text-muted))]")}>
+                              {t(item.labelKey)}
+                            </span>
+                            {!entitled.has(moduleForItem(section, item)) && (
+                              <span
+                                className="inline-flex items-center gap-1 text-[10px] text-amber-700 dark:text-amber-300"
+                                title={t(`modules.${MODULES[moduleForItem(section, item)].key}.name`)}
+                              >
+                                <Lock size={11} aria-hidden /> {t("modules.locked")}
+                              </span>
+                            )}
+                          </span>
                         </NavLink>
                       </li>
                     ))}
@@ -189,9 +219,7 @@ export function AppShell() {
             <LogOut size={16} />
           </Button>
         </header>
-        <main className="flex-1 p-4 md:p-6 lg:p-8">
-          <Outlet />
-        </main>
+        <main className="flex-1 p-4 md:p-6 lg:p-8">{content}</main>
       </div>
     </div>
   );

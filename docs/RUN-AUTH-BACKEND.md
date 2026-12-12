@@ -1,6 +1,6 @@
 # ayanlab-platform-backend — run (auth + core API)
 
-Single JVM: `/auth/api/**` and `/core/api/**` on port **8102**.
+Single JVM: `/core/api/**` and `/core/api/**` on port **8102**.
 
 ## Docker (recommended)
 
@@ -24,7 +24,7 @@ Swagger: http://localhost:8102/swagger-ui/index.html
 Login smoke:
 
 ```bash
-curl -s -o /dev/null -w "%{http_code}\n" -X POST http://localhost:8102/auth/api/login \
+curl -s -o /dev/null -w "%{http_code}\n" -X POST http://localhost:8102/core/api/login \
   -H 'Content-Type: application/json' -d '{}'
 # 400 = up (validation error on empty body)
 ```

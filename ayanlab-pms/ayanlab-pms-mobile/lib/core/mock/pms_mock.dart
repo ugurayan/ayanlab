@@ -142,8 +142,8 @@ class PmsMock {
   ];
 
   List<MockNotification> notificationsFor(PmsPersona persona) {
-    switch (persona) {
-      case PmsPersona.manager:
+    switch (persona.family) {
+      case PmsFamily.manager:
         return const [
           MockNotification(
             title: '3 onay bekliyor',
@@ -162,7 +162,7 @@ class PmsMock {
             unread: false,
           ),
         ];
-      case PmsPersona.resident:
+      case PmsFamily.resident:
         return const [
           MockNotification(
             title: 'Aidat hatırlatma',
@@ -181,7 +181,7 @@ class PmsMock {
             unread: false,
           ),
         ];
-      case PmsPersona.field:
+      case PmsFamily.field:
         return const [
           MockNotification(
             title: 'Yeni iş emri',
@@ -203,37 +203,132 @@ class PmsMock {
   }
 }
 
-enum PmsPersona { manager, resident, field }
+/// Experience families: decide the dashboard, FAB and default menus.
+enum PmsFamily { manager, resident, field }
+
+/// Buildium-aligned personas. Ids match the web app and the platform ipms roles.
+enum PmsPersona {
+  organizationAdministrator,
+  propertyManager,
+  leasingAgent,
+  accountant,
+  communityAssociationManager,
+  maintenanceOrganization,
+  maintenanceStaff,
+  vendor,
+  propertyOwner,
+  tenant,
+  fieldStaff,
+}
 
 extension PmsPersonaX on PmsPersona {
+  PmsFamily get family {
+    switch (this) {
+      case PmsPersona.organizationAdministrator:
+      case PmsPersona.propertyManager:
+      case PmsPersona.leasingAgent:
+      case PmsPersona.accountant:
+      case PmsPersona.communityAssociationManager:
+      case PmsPersona.maintenanceOrganization:
+        return PmsFamily.manager;
+      case PmsPersona.propertyOwner:
+      case PmsPersona.tenant:
+        return PmsFamily.resident;
+      case PmsPersona.maintenanceStaff:
+      case PmsPersona.vendor:
+      case PmsPersona.fieldStaff:
+        return PmsFamily.field;
+    }
+  }
+
+  /// Demo login email (same accounts as the web app's demoAccounts.ts).
+  String get email {
+    switch (this) {
+      case PmsPersona.organizationAdministrator:
+        return 'orgadmin@demo.ayanlab';
+      case PmsPersona.propertyManager:
+        return 'pm@demo.ayanlab';
+      case PmsPersona.leasingAgent:
+        return 'leasing@demo.ayanlab';
+      case PmsPersona.accountant:
+        return 'accountant@demo.ayanlab';
+      case PmsPersona.communityAssociationManager:
+        return 'association@demo.ayanlab';
+      case PmsPersona.maintenanceOrganization:
+        return 'maintenance@demo.ayanlab';
+      case PmsPersona.maintenanceStaff:
+        return 'worker@demo.ayanlab';
+      case PmsPersona.vendor:
+        return 'vendor@demo.ayanlab';
+      case PmsPersona.propertyOwner:
+        return 'owner@demo.ayanlab';
+      case PmsPersona.tenant:
+        return 'tenant@demo.ayanlab';
+      case PmsPersona.fieldStaff:
+        return 'field@demo.ayanlab';
+    }
+  }
+
   String get label {
     switch (this) {
-      case PmsPersona.manager:
-        return 'Yönetici';
-      case PmsPersona.resident:
-        return 'Sakin / Malik';
-      case PmsPersona.field:
-        return 'Saha';
+      case PmsPersona.organizationAdministrator:
+        return 'Kurum yöneticisi';
+      case PmsPersona.propertyManager:
+        return 'Yönetici (PM)';
+      case PmsPersona.leasingAgent:
+        return 'Kiralama danışmanı';
+      case PmsPersona.accountant:
+        return 'Muhasebeci';
+      case PmsPersona.communityAssociationManager:
+        return 'Site yöneticisi';
+      case PmsPersona.maintenanceOrganization:
+        return 'Bakım yöneticisi';
+      case PmsPersona.maintenanceStaff:
+        return 'Bakım personeli';
+      case PmsPersona.vendor:
+        return 'Tedarikçi';
+      case PmsPersona.propertyOwner:
+        return 'Mülk sahibi';
+      case PmsPersona.tenant:
+        return 'Sakin / Kiracı';
+      case PmsPersona.fieldStaff:
+        return 'Saha ekibi';
     }
   }
 
   IconData get icon {
     switch (this) {
-      case PmsPersona.manager:
+      case PmsPersona.organizationAdministrator:
+      case PmsPersona.propertyManager:
         return Icons.apartment_rounded;
-      case PmsPersona.resident:
-        return Icons.home_work_rounded;
-      case PmsPersona.field:
+      case PmsPersona.leasingAgent:
+        return Icons.key_rounded;
+      case PmsPersona.accountant:
+        return Icons.calculate_rounded;
+      case PmsPersona.communityAssociationManager:
+        return Icons.holiday_village_rounded;
+      case PmsPersona.maintenanceOrganization:
+        return Icons.build_circle_rounded;
+      case PmsPersona.maintenanceStaff:
         return Icons.engineering_rounded;
+      case PmsPersona.vendor:
+        return Icons.storefront_rounded;
+      case PmsPersona.propertyOwner:
+        return Icons.house_rounded;
+      case PmsPersona.tenant:
+        return Icons.home_work_rounded;
+      case PmsPersona.fieldStaff:
+        return Icons.qr_code_scanner_rounded;
     }
   }
 }
 
 PmsPersona personaFromEmail(String email) {
   final e = email.trim().toLowerCase();
-  if (e == 'owner@demo.ayanlab') return PmsPersona.resident;
-  if (e == 'field@demo.ayanlab') return PmsPersona.field;
-  return PmsPersona.manager;
+  for (final p in PmsPersona.values) {
+    if (p.email == e) return p;
+  }
+  return PmsPersona.propertyManager;
 }
 
 enum DueStatus { paid, overdue, upcoming }
@@ -371,7 +466,7 @@ class PmsModule {
   final String subtitle;
   final IconData icon;
   final String route;
-  final Set<PmsPersona> personas;
+  final Set<PmsFamily> personas;
 }
 
 class MockUser {
@@ -395,67 +490,74 @@ const mockUser = MockUser(
   memberSince: '2026-01-01',
 );
 
-const demoLogins = <({String email, String password, String label})>[
+final demoLogins = <({String email, String password, String label})>[
+  (email: 'orgadmin@demo.ayanlab', password: 'password', label: 'Kurum yöneticisi'),
   (email: 'pm@demo.ayanlab', password: 'password', label: 'Yönetici (PM)'),
-  (email: 'owner@demo.ayanlab', password: 'password', label: 'Sakin / Malik'),
+  (email: 'leasing@demo.ayanlab', password: 'password', label: 'Kiralama danışmanı'),
+  (email: 'accountant@demo.ayanlab', password: 'password', label: 'Muhasebeci'),
+  (email: 'association@demo.ayanlab', password: 'password', label: 'Site yöneticisi'),
+  (email: 'maintenance@demo.ayanlab', password: 'password', label: 'Bakım yöneticisi'),
+  (email: 'worker@demo.ayanlab', password: 'password', label: 'Bakım personeli'),
+  (email: 'vendor@demo.ayanlab', password: 'password', label: 'Tedarikçi'),
+  (email: 'owner@demo.ayanlab', password: 'password', label: 'Mülk sahibi'),
+  (email: 'tenant@demo.ayanlab', password: 'password', label: 'Sakin / Kiracı'),
   (email: 'field@demo.ayanlab', password: 'password', label: 'Saha ekibi'),
 ];
-
 final pmsModules = <PmsModule>[
   PmsModule(
     title: 'Onaylar',
     subtitle: 'Mimari, EFT, ihtar',
     icon: Icons.fact_check_rounded,
     route: '/pms/approvals',
-    personas: {PmsPersona.manager},
+    personas: {PmsFamily.manager},
   ),
   PmsModule(
     title: 'Aidat & borç',
     subtitle: 'Ödeme geçmişi',
     icon: Icons.payments_rounded,
     route: '/pms/dues',
-    personas: {PmsPersona.resident, PmsPersona.manager},
+    personas: {PmsFamily.resident, PmsFamily.manager},
   ),
   PmsModule(
     title: 'Bakım / iş emri',
     subtitle: 'Talepler ve SLA',
     icon: Icons.handyman_rounded,
     route: '/pms/maintenance',
-    personas: PmsPersona.values.toSet(),
+    personas: PmsFamily.values.toSet(),
   ),
   PmsModule(
     title: 'İhtarlar',
     subtitle: 'Kural ihlalleri',
     icon: Icons.gavel_rounded,
     route: '/pms/violations',
-    personas: {PmsPersona.manager, PmsPersona.resident},
+    personas: {PmsFamily.manager, PmsFamily.resident},
   ),
   PmsModule(
     title: 'Tur kontrol',
     subtitle: 'Checkpoint rotası',
     icon: Icons.route_rounded,
     route: '/pms/patrol',
-    personas: {PmsPersona.field, PmsPersona.manager},
+    personas: {PmsFamily.field, PmsFamily.manager},
   ),
   PmsModule(
     title: 'Kargo',
     subtitle: 'Bekleyen paketler',
     icon: Icons.local_shipping_rounded,
     route: '/pms/parcels',
-    personas: {PmsPersona.resident},
+    personas: {PmsFamily.resident},
   ),
   PmsModule(
     title: 'ATS borç kodu',
     subtitle: '10 haneli sorgu',
     icon: Icons.pin_rounded,
     route: '/pms/ats',
-    personas: {PmsPersona.resident},
+    personas: {PmsFamily.resident},
   ),
   PmsModule(
     title: 'Duyurular',
     subtitle: 'Site haberleri',
     icon: Icons.campaign_rounded,
     route: '/pms/announcements',
-    personas: PmsPersona.values.toSet(),
+    personas: PmsFamily.values.toSet(),
   ),
 ];

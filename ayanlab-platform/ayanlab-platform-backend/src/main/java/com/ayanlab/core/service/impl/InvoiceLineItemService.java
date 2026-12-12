@@ -84,7 +84,9 @@ public class InvoiceLineItemService implements IInvoiceLineItemService {
     private void assertInvoiceAccessible(UUID invoiceId, CoreContext context) {
         Invoice invoice = invoiceRepository.findById(invoiceId)
             .orElseThrow(() -> new CoreException("NOT_FOUND", "Invoice not found"));
-        if (context.getAppId() != null && !context.getAppId().equals(invoice.getAppId())) {
+        if (!com.ayanlab.core.provider.AppSecurityContext.isSuperAdmin()
+            && context.getAppId() != null
+            && !context.getAppId().equals(invoice.getAppId())) {
             throw new CoreException("FORBIDDEN", "Invoice does not belong to the current app");
         }
     }

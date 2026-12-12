@@ -39,7 +39,7 @@ export function ProfileStrength({ profile, completeness }: ProfileStrengthProps)
         </div>
         <div className="h-2.5 w-full rounded-full bg-slate-200 overflow-hidden">
           <div
-            className="h-full rounded-full bg-emerald-500 transition-all duration-300"
+            className="h-full rounded-full bg-success transition-all duration-300"
             style={{ width: `${score}%` }}
           />
         </div>

@@ -8,7 +8,7 @@ HRM işveren / yönetici portalı ve mobil uygulama için monorepo. Kimlik doğr
 | Web UI | `ayanlab-hrm-ui` | **3104** (Vite) |
 | Mobile | `ayanlab-hrm-mobile` | — |
 
-Platform API: **8102** (`/auth/api/**`) — login, JWT, kullanıcı/rol/izin.
+Platform API: **8102** (`/core/api/**`) — login, JWT, kullanıcı/rol/izin.
 
 ---
 
@@ -111,7 +111,7 @@ UI önemli değişkenler (`ayanlab-hrm-ui/.env.example`):
 | Değişken | Açıklama |
 |----------|----------|
 | `VITE_API_BASE_URL` | Örn. `http://localhost:8104/hrm/api` |
-| `VITE_AUTH_API_BASE_URL` | Boş = Vite `/auth` → platform proxy |
+| `VITE_AUTH_API_BASE_URL` | Boş = Vite `/core` → platform proxy (`/core/api/**`) |
 | `VITE_APP_ID` | HRM uygulama UUID (platform ile aynı) |
 | `VITE_USE_MOCKS` | `false` = gerçek HRM API; `true` = yerel mock veri |
 
@@ -145,25 +145,31 @@ Mock JSON → entity eşlemesi: `MockDataServiceImpl` + `MockDataSeeder` + `Mock
 
 HRM domain kayıtları (`hrm-mock-data.json`) her backend açılışında silinip yeniden yazılır. Platform kullanıcıları `authz/users.json` içinden aynı açılışta yayınlanır: kullanıcı yoksa oluşturulur, var olanın şifresi değiştirilmez.
 
-### Demo girişleri
+### Demo / test girişleri
 
-UI: `http://localhost:3104/login`. Hepsinin şifresi `password`.
+UI: `http://localhost:3104/login` — login ekranında **Quick select** / hesap listesinden seçilebilir.  
+Kaynak: `ayanlab-hrm-ui/src/data/constants/demoAccounts.ts` · seed: `authz/users.json`.  
+**Tüm hesapların şifresi:** `password`
 
-| E-posta | Kim | Ne görür |
-|---------|-----|----------|
-| `harbor.admin@hrm.test` | Harbor Catering Ltd | İşveren kabuğu, yiyecek-içecek vardiyası |
-| `northline.admin@hrm.test` | Northline Logistics GmbH | İşveren kabuğu, depo vardiyası |
-| `cityline.admin@hrm.test` | Cityline Retail AG | İşveren kabuğu, kasa vardiyası |
-| `maya.chen@hrm.test` | İşçi | Barista, kasiyer ve depo (üç dal) |
-| `jonah.ellis@hrm.test` | İşçi | Mutfak asistanı |
-| `priya.shah@hrm.test` | İşçi | Garson |
-| `lukas.meier@hrm.test` | İşçi | Depo |
-| `elena.rossi@hrm.test` | İşçi | Tesisat / tamir |
-| `users.admin@hrm.test` | Sistem yöneticisi | Yalnız kullanıcı modülü |
-| `orgs.admin@hrm.test` | Sistem yöneticisi | Yalnız organizasyon modülü |
-| `full.admin@hrm.test` | Sistem yöneticisi | Tüm modüller |
-
-Eski seed hesapları da durur: `admin@acme.test`, `next.is.future@icloud.com` (şifre yine `password`).
+| E-posta | Rol | Ne test edilir |
+|---------|-----|----------------|
+| `next.is.future@icloud.com` / `admin.full@hrm.test` | PLATFORM_ADMIN | Tam erişim |
+| `admin.app-owner@hrm.test` | APP_OWNER | Kural/katalog; belge onayı yok (SoD) |
+| `admin.sysadmin@hrm.test` | SYSADMIN | Hesap/ayar; belge içeriği yok |
+| `admin.senior-reviewer@hrm.test` | SENIOR_REVIEWER | Tüm onay kuyrukları + bulk |
+| `admin.reviewer@hrm.test` | REVIEWER | Atanmış onay kuyrukları |
+| `admin.employer-verifier@hrm.test` | EMPLOYER_VERIFIER | İşveren kayıt / ilan doğrulama |
+| `admin.auditor@hrm.test` | AUDITOR | Audit + rapor (salt okunur) |
+| `admin.support@hrm.test` | SUPPORT | Destek; belge yok |
+| `admin.users-only@hrm.test` / `admin.orgs-only@hrm.test` | SYSTEM_ADMIN | Modül kısıtlı admin |
+| `org.admin@acme.test` | ORG_ADMIN | Acme işveren |
+| `org.hiring@acme.test` | HIRING_MANAGER | Vardiya + recruiting |
+| `org.manager@acme.test` / `org.finance@acme.test` / `agent.approved@staffing.test` | Org roller | Site / finance / agent |
+| `org.harbor@hrm.test` | ORG_ADMIN | Harbor Catering |
+| `org.northline@hrm.test` | ORG_ADMIN | Northline Logistics |
+| `org.cityline@hrm.test` | ORG_ADMIN | Cityline Retail |
+| `worker.approved@hrm.test` … `worker.facilities@hrm.test` | WORKER | Çalışan kabuğu |
+| `not-approved.worker@hrm.test` | WORKER | Pending kayıt (onaysız senaryo) |
 
 ### Yetkilendirme
 

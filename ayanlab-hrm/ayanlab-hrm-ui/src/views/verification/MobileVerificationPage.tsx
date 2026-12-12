@@ -5,7 +5,7 @@ import { Button } from "../../ui/components/Button";
 import { Input } from "../../ui/components/Input";
 import { useTranslations } from "../../state/i18n";
 import { TEXTS } from "./i18n";
-import { sendVerificationCode, verifyCode, getVerificationRequest } from "../../mock/verificationApi";
+import { requestOtp, verifyOtp } from "../../api/services/otp";
 import { CheckCircle2, XCircle, Loader2 } from "lucide-react";
 
 export function MobileVerificationPage() {
@@ -14,35 +14,22 @@ export function MobileVerificationPage() {
   const copy = useTranslations(TEXTS);
   const [mobile, setMobile] = useState("");
   const [code, setCode] = useState("");
+  const [challengeId, setChallengeId] = useState("");
   const [step, setStep] = useState<"enter-mobile" | "enter-code" | "verified" | "error">("enter-mobile");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [countdown, setCountdown] = useState(0);
 
-  // Check query params on mount
   useEffect(() => {
     const mobileParam = searchParams.get("mobile");
-    const codeParam = searchParams.get("code");
-
     if (mobileParam) {
       setMobile(mobileParam);
-      if (codeParam) {
-        setCode(codeParam);
-        setStep("enter-code");
-        handleVerify(mobileParam, codeParam);
-      } else {
-        setStep("enter-code");
-      }
     } else {
-      // Try to get saved mobile from localStorage
-      const savedMobile = localStorage.getItem("user_mobile");
-      if (savedMobile) {
-        setMobile(savedMobile);
-      }
+      const saved = localStorage.getItem("user_mobile");
+      if (saved) setMobile(saved);
     }
   }, [searchParams]);
 
-  // Countdown timer
   useEffect(() => {
     if (countdown > 0) {
       const timer = setTimeout(() => setCountdown(countdown - 1), 1000);
@@ -51,142 +38,104 @@ export function MobileVerificationPage() {
   }, [countdown]);
 
   const handleSendCode = async () => {
-    if (!mobile.trim()) {
-      setError(copy.mobile.errors.required);
+    if (!mobile.trim() || mobile.replace(/\D/g, "").length < 10) {
+      setError(copy.mobile?.errors?.invalidMobile || "Enter a valid mobile number");
       return;
     }
-
     setLoading(true);
     setError("");
-
     try {
-      await sendVerificationCode("mobile", mobile);
+      const result = await requestOtp("sms", mobile.trim(), "hrm_mobile_verify");
+      setChallengeId(result.challengeId || result.id || "");
       localStorage.setItem("user_mobile", mobile);
       setStep("enter-code");
-      setCountdown(60); // 60 seconds countdown
-    } catch (err) {
-      setError(copy.mobile.errors.sendFailed);
+      setCountdown(60);
+    } catch {
+      setError(copy.mobile?.errors?.sendFailed || "Failed to send code");
     } finally {
       setLoading(false);
     }
   };
 
-  const handleVerify = async (mobileNum?: string, codeNum?: string) => {
-    const mobileToUse = mobileNum || mobile;
-    const codeToUse = codeNum || code;
-
-    if (!codeToUse.trim()) {
-      setError(copy.mobile.errors.codeRequired);
+  const handleVerify = async () => {
+    if (!code.trim() || !challengeId) {
+      setError(copy.mobile?.errors?.codeRequired || "Enter the code");
       return;
     }
-
     setLoading(true);
     setError("");
-
     try {
-      const result = await verifyCode("mobile", mobileToUse, codeToUse);
-      if (result.success) {
+      const result = await verifyOtp(challengeId, code.trim(), "sms");
+      if (result.valid) {
         setStep("verified");
-        setTimeout(() => {
-          navigate("/login");
-        }, 2000);
+        setTimeout(() => navigate("/app/dashboard"), 1500);
       } else {
-        setError(result.message);
+        setError(result.message || copy.mobile?.errors?.verifyFailed || "Verification failed");
         setStep("error");
       }
-    } catch (err) {
-      setError(copy.mobile.errors.verifyFailed);
+    } catch {
+      setError(copy.mobile?.errors?.verifyFailed || "Verification failed");
       setStep("error");
     } finally {
       setLoading(false);
     }
   };
 
-  const handleResend = async () => {
-    await handleSendCode();
-  };
-
   return (
     <div className="min-h-screen flex items-center justify-center bg-slate-50 p-4">
       <Card className="w-full max-w-md">
         <CardHeader>
-          <CardTitle className="text-xl">{copy.mobile.title}</CardTitle>
+          <CardTitle className="text-xl">{copy.mobile?.title || "Verify mobile"}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           {step === "enter-mobile" && (
             <>
-              <div className="space-y-2">
-                <label className="text-sm font-semibold text-slate-700">{copy.mobile.labels.mobile}</label>
-                <Input
-                  type="tel"
-                  placeholder={copy.mobile.placeholders.mobile}
-                  value={mobile}
-                  onChange={(e) => setMobile(e.target.value)}
-                  disabled={loading}
-                />
-              </div>
+              <Input
+                type="tel"
+                placeholder="+1 555 123 4567"
+                value={mobile}
+                onChange={(e) => setMobile(e.target.value)}
+                disabled={loading}
+              />
               {error && <div className="text-sm text-rose-600">{error}</div>}
               <Button onClick={handleSendCode} disabled={loading || !mobile.trim()} className="w-full">
-                {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : copy.mobile.actions.sendCode}
+                {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : "Send code"}
               </Button>
             </>
           )}
-
           {step === "enter-code" && (
             <>
-              <div className="space-y-2">
-                <label className="text-sm font-semibold text-slate-700">{copy.mobile.labels.code}</label>
-                <Input
-                  type="text"
-                  placeholder={copy.mobile.placeholders.code}
-                  value={code}
-                  onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
-                  maxLength={6}
-                  disabled={loading}
-                  className="text-center text-2xl tracking-widest"
-                />
-                <p className="text-xs text-slate-500">{copy.mobile.hints.codeSent.replace("{mobile}", mobile)}</p>
-              </div>
+              <Input
+                type="text"
+                value={code}
+                onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
+                maxLength={6}
+                className="text-center text-2xl tracking-widest"
+                disabled={loading}
+              />
               {error && <div className="text-sm text-rose-600">{error}</div>}
-              <div className="flex gap-2">
-                <Button onClick={() => handleVerify()} disabled={loading || !code.trim()} className="flex-1">
-                  {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : copy.mobile.actions.verify}
-                </Button>
-                <Button
-                  variant="secondary"
-                  onClick={() => setStep("enter-mobile")}
-                  disabled={loading}
-                >
-                  {copy.mobile.actions.changeMobile}
-                </Button>
-              </div>
-              {countdown > 0 ? (
-                <p className="text-xs text-center text-slate-500">
-                  {copy.mobile.hints.resendIn.replace("{seconds}", countdown.toString())}
-                </p>
-              ) : (
-                <Button variant="ghost" onClick={handleResend} disabled={loading} className="w-full text-sm">
-                  {copy.mobile.actions.resendCode}
+              <Button onClick={handleVerify} disabled={loading || !code.trim()} className="w-full">
+                {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : "Verify"}
+              </Button>
+              {countdown === 0 && (
+                <Button variant="ghost" onClick={handleSendCode} className="w-full text-sm">
+                  Resend code
                 </Button>
               )}
             </>
           )}
-
           {step === "verified" && (
-            <div className="text-center space-y-4 py-4">
+            <div className="text-center space-y-3 py-4">
               <CheckCircle2 className="w-16 h-16 text-green-600 mx-auto" />
-              <p className="text-lg font-semibold text-green-600">{copy.mobile.success.title}</p>
-              <p className="text-sm text-slate-600">{copy.mobile.success.message}</p>
+              <p className="font-semibold text-green-700">Mobile verified</p>
             </div>
           )}
-
           {step === "error" && (
-            <div className="text-center space-y-4 py-4">
+            <div className="text-center space-y-3 py-4">
               <XCircle className="w-16 h-16 text-rose-600 mx-auto" />
-              <p className="text-lg font-semibold text-rose-600">{copy.mobile.errors.title}</p>
-              <p className="text-sm text-slate-600">{error}</p>
+              <p className="text-sm text-rose-700">{error}</p>
               <Button onClick={() => { setStep("enter-code"); setError(""); }} className="w-full">
-                {copy.mobile.actions.retry}
+                Retry
               </Button>
             </div>
           )}
@@ -195,4 +144,3 @@ export function MobileVerificationPage() {
     </div>
   );
 }
-

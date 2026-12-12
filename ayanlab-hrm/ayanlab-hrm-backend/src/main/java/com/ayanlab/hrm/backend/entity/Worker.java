@@ -3,6 +3,7 @@ package com.ayanlab.hrm.backend.entity;
 import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
 import jakarta.persistence.ElementCollection;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -11,6 +12,8 @@ import jakarta.persistence.Table;
 import java.util.ArrayList;
 import java.util.List;
 import lombok.Getter;
+import org.hibernate.annotations.Fetch;
+import org.hibernate.annotations.FetchMode;
 import lombok.Setter;
 import java.util.UUID;
 
@@ -39,12 +42,14 @@ public class Worker {
     @Column(columnDefinition = "text")
     private String notes;
 
-    @ElementCollection
+    @ElementCollection(fetch = FetchType.EAGER)
+    @Fetch(FetchMode.SELECT)
     @CollectionTable(name = "WorkerJobProfile", joinColumns = @JoinColumn(name = "workerId"))
     @Column(name = "label")
     private List<String> jobProfiles = new ArrayList<>();
 
-    @ElementCollection
+    @ElementCollection(fetch = FetchType.EAGER)
+    @Fetch(FetchMode.SELECT)
     @CollectionTable(name = "WorkerSkillTag", joinColumns = @JoinColumn(name = "workerId"))
     @Column(name = "skill")
     private List<String> skills = new ArrayList<>();

@@ -18,6 +18,7 @@ import { Select } from "../../ui/components/Select";
 import { cn } from "../../lib/cn";
 import type { Locale } from "../../i18n/types";
 import { LOCALE_OPTIONS, localeOptionLabel } from "../../i18n/localeMeta";
+import { landingForRoles } from "../../config/personas";
 
 const schema = z.object({
   email: z.string().email(),
@@ -44,8 +45,8 @@ export function LoginPage() {
 
   async function doLogin(email: string, password: string) {
     setErr(null);
-    await login(email, password);
-    navigate("/app/dashboard", { replace: true });
+    const user = await login(email, password);
+    navigate(landingForRoles(user.roles), { replace: true });
   }
 
   async function onSubmit(values: Form) {
@@ -161,6 +162,10 @@ export function LoginPage() {
             </form>
           </div>
           <p className="text-center text-[11px] text-[rgb(var(--text-muted))]">
+            <Link to="/signup" className="font-medium text-teal-800 hover:underline dark:text-teal-300">
+              {t("login.signUp")}
+            </Link>
+            {" · "}
             <Link to="/legal/privacy" className="font-medium text-teal-800 hover:underline dark:text-teal-300">
               {t("nav.privacy")}
             </Link>

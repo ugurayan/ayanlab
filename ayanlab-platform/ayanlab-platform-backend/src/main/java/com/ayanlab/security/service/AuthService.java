@@ -9,6 +9,7 @@ import com.ayanlab.core.dto.request.LoginRequest;
 import com.ayanlab.core.dto.request.RefreshTokenRequest;
 import com.ayanlab.core.dto.request.RegisterRequest;
 import com.ayanlab.core.dto.response.AccessSummary;
+import com.ayanlab.core.dto.response.DeviceSessionResponse;
 import com.ayanlab.core.dto.response.TokenResponse;
 import com.ayanlab.core.dto.response.UserDetails;
 import com.ayanlab.core.exception.*;
@@ -25,6 +26,8 @@ import com.ayanlab.core.service.impl.UserService;
 import com.ayanlab.core.service.INotificationTemplateService;
 import com.ayanlab.core.entity.NotificationTemplate;
 import com.ayanlab.core.enums.ProfileTenancyEnum;
+import com.ayanlab.core.session.DeviceSessionPort;
+import com.ayanlab.core.session.DeviceSessionRecord;
 import com.ayanlab.core.util.IdGenerator;
 import com.ayanlab.core.util.PhoneNumberHelper;
 import com.ayanlab.core.util.ProfileSlugHelper;
@@ -38,6 +41,7 @@ import org.springframework.util.StringUtils;
 
 import java.time.Instant;
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Service
@@ -63,8 +67,22 @@ public class AuthService {
     private final UserTypeRepository userTypeRepository;
     private final ILoginHistoryService loginHistoryService;
     private final IIpLogService ipLogService;
+    private final DeviceSessionPort deviceSessionPort;
 
     @Transactional
+    /** Only Business and Worker can be chosen at sign-up. */
+    static String resolveProfileSlug(String profileType, CoreContext context) {
+        if (profileType == null || profileType.isBlank()) {
+            return ProfileSlugHelper.defaultSlug(context.getOrgId());
+        }
+        switch (profileType.trim().toUpperCase()) {
+            case "BUSINESS": return "business";
+            case "WORKER": return "worker";
+            default:
+                throw new CoreException("VALIDATION_ERROR", "profileType must be BUSINESS or WORKER");
+        }
+    }
+
     public TokenResponse register(RegisterRequest req, CoreContext context) {
         UUID appId = context.getAppId();
         if (appId == null)
@@ -92,13 +110,15 @@ public class AuthService {
         UserProfile profile = UserProfile.builder()
                 .userId(user.getId())
                 .appId(appId)
-                .profileSlug(ProfileSlugHelper.defaultSlug(context.getOrgId()))
+                .profileSlug(resolveProfileSlug(req.profileType(), context))
                 .tenancy(context.getOrgId() != null ? ProfileTenancyEnum.ORGANIZATION : ProfileTenancyEnum.PERSONAL)
                 .organizationId(context.getOrgId())
                 .registeredAt(Instant.now())
-                .registrationStatus(RegistrationStatusEnum.Created)
+                .registrationStatus(RegistrationStatusEnum.Pending)
                 .build();
+        profile.setIsApproved(false);
         profile = profileService.create(profile, context);
+        attachDefaultRoleForSignup(profile.getId(), appId, req.profileType());
 
         boolean sendEmail = Boolean.TRUE.equals(req.sendEmail());
         boolean sendSms = Boolean.TRUE.equals(req.sendSms());
@@ -141,7 +161,6 @@ public class AuthService {
             .orgId(profile.getOrganizationId())
             .userId(user.getId())
             .clientType(context.getClientType())
-            .clientPlatform(context.getClientPlatform())
             .correlationId(context.getCorrelationId())
             .build();
 
@@ -153,17 +172,7 @@ public class AuthService {
             log.warn("[register] access summary failed (non-fatal): {}", ex.getMessage(), ex);
         }
 
-        return TokenResponse.builder()
-                .userId(user.getId())
-                .appId(appId)
-                .profileId(profile.getId())
-                .orgId(profile.getOrganizationId())
-                .accessToken(jwtService.generateAccessToken(user, tokenContext, authorization))
-                .refreshToken(jwtService.generateRefreshToken(user, tokenContext))
-                .user(toUserDetails(user, profile))
-                .access(access)
-                .additionalInfo(additional)
-                .build();
+        return buildTokenResponseWithSession(user, profile, tokenContext, authorization, access, additional);
     }
 
     @Transactional
@@ -204,7 +213,6 @@ public class AuthService {
             .orgId(profile.getOrganizationId())
             .userId(user.getId())
             .clientType(context.getClientType())
-            .clientPlatform(context.getClientPlatform())
             .correlationId(context.getCorrelationId())
             .language(context.getLanguage())
             .build();
@@ -220,17 +228,7 @@ public class AuthService {
         loginHistoryService.record(user.getId(), appId, profile.getId(), true, null, tokenContext);
         ipLogService.record("login", true, tokenContext);
 
-        return TokenResponse.builder()
-                .userId(user.getId())
-            .appId(appId)
-            .profileId(profile.getId())
-            .orgId(profile.getOrganizationId())
-            .accessToken(jwtService.generateAccessToken(user, tokenContext, authorization))
-            .refreshToken(jwtService.generateRefreshToken(user, tokenContext))
-            .user(toUserDetails(user, profile))
-            .access(access)
-            .additionalInfo(additional)
-            .build();
+        return buildTokenResponseWithSession(user, profile, tokenContext, authorization, access, additional);
     }
 
     private User resolveLoginUser(LoginRequest req, UUID appId) {
@@ -281,22 +279,51 @@ public class AuthService {
                 .orgId(profile.getOrganizationId())
                 .userId(userId)
                 .clientType(context.getClientType() != null ? context.getClientType() : fromToken.getClientType())
-                .clientPlatform(context.getClientPlatform())
                 .correlationId(context.getCorrelationId())
                 .build();
 
             EffectiveAuthorization authorization = resolveAndRemember(profile.getId(), tokenContext);
             AccessSummary access = accessSummaryService.build(authorization, profile, null);
-            Map<String, String> tokens = jwtService.refreshTokensIfValid(
+
+            String sessionId = jwtService.sessionIdFromToken(req.getRefreshToken());
+            if (sessionId == null || sessionId.isBlank()) {
+                sessionId = UUID.randomUUID().toString();
+            }
+            if (deviceSessionPort.find(sessionId).isPresent() && !deviceSessionPort.isActive(sessionId)) {
+                throw new BadRequestException("Refresh token session revoked");
+            }
+            jwtService.refreshTokensIfValid(
                 req.getRefreshToken(),
                 user,
                 tokenContext,
                 Set.of(),
                 Set.of()
             );
-            // regenerate with authorization codes
-            String accessToken = jwtService.generateAccessToken(user, tokenContext, authorization);
-            String refreshToken = tokens.get("refreshToken");
+
+            if (!deviceSessionPort.isActive(sessionId)) {
+                // Legacy refresh tokens (no registered session) — adopt into device store.
+                String clientType = tokenContext.getClientType() != null
+                        ? tokenContext.getClientType().name() : null;
+                deviceSessionPort.register(
+                        userId,
+                        appId,
+                        profile.getId(),
+                        sessionId,
+                        clientType,
+                        null,
+                        jwtService.refreshTokenTtl()
+                );
+            } else {
+                deviceSessionPort.touch(sessionId);
+            }
+
+            String refreshToken = jwtService.generateRefreshToken(user, tokenContext, sessionId);
+            String accessToken = jwtService.generateAccessToken(user, tokenContext, authorization, sessionId);
+
+            Map<String, Object> additional = new HashMap<>();
+            additional.put("orgCode", access.orgCode() != null ? access.orgCode() : "");
+            additional.put("redirectTo", access.redirectTo() != null ? access.redirectTo() : "/dashboard");
+            additional.put("sessionId", sessionId);
 
             return TokenResponse.builder()
                 .userId(userId)
@@ -307,10 +334,7 @@ public class AuthService {
                 .refreshToken(refreshToken)
                 .user(toUserDetails(user, profile))
                 .access(access)
-                .additionalInfo(Map.of(
-                    "orgCode", access.orgCode() != null ? access.orgCode() : "",
-                    "redirectTo", access.redirectTo() != null ? access.redirectTo() : "/dashboard"
-                ))
+                .additionalInfo(additional)
                 .build();
         } catch (JwtException ex) {
             throw new BadRequestException("Invalid or expired refresh token");
@@ -318,9 +342,203 @@ public class AuthService {
     }
 
     @Transactional
-    public void logout(String token, CoreContext context) {
-        // Stateless JWT: client discards tokens. Hook for future blacklist.
-        log.info("[logout] userId={} correlationId={}", context.getUserId(), context.getCorrelationId());
+    public void logout(String accessToken, CoreContext context, boolean allDevices) {
+        UUID userId = context.getUserId();
+        String sessionId = null;
+        try {
+            sessionId = jwtService.sessionIdFromToken(accessToken);
+            deviceSessionPort.blacklistAccess(sessionId, jwtService.remainingTtl(accessToken));
+        } catch (Exception ex) {
+            log.debug("[logout] could not parse access token for blacklist: {}", ex.getMessage());
+        }
+        if (allDevices && userId != null) {
+            deviceSessionPort.revokeAllForUser(userId);
+            log.info("[logout-all] userId={} correlationId={}", userId, context.getCorrelationId());
+            return;
+        }
+        if (sessionId != null) {
+            deviceSessionPort.revoke(sessionId);
+        }
+        log.info("[logout] userId={} sessionId={} correlationId={}", userId, sessionId, context.getCorrelationId());
+    }
+
+    public List<DeviceSessionResponse> listDeviceSessions(CoreContext context, String accessToken) {
+        UUID userId = context.getUserId();
+        if (userId == null) {
+            throw new ForbiddenException("Authenticated user required");
+        }
+        String currentSid = null;
+        try {
+            currentSid = jwtService.sessionIdFromToken(accessToken);
+        } catch (Exception ignored) {
+            // ignore
+        }
+        String finalCurrent = currentSid;
+        return deviceSessionPort.listForUser(userId).stream()
+                .map(r -> toDeviceSessionResponse(r, finalCurrent))
+                .collect(Collectors.toList());
+    }
+
+    public void revokeDeviceSession(CoreContext context, String sessionId) {
+        UUID userId = context.getUserId();
+        if (userId == null) {
+            throw new ForbiddenException("Authenticated user required");
+        }
+        DeviceSessionRecord record = deviceSessionPort.find(sessionId)
+                .orElseThrow(() -> new ResourceNotFoundException("DeviceSession", "id", sessionId));
+        if (!userId.equals(record.getUserId())) {
+            throw new ForbiddenException("Cannot revoke another user's session");
+        }
+        deviceSessionPort.revoke(sessionId);
+    }
+
+    /**
+     * Complete social OAuth after IdP profile is resolved: find/create user + profile, issue JWT session.
+     */
+    @Transactional
+    public TokenResponse completeSocialLogin(
+            UUID appId,
+            String email,
+            String firstName,
+            String lastName,
+            String avatarUrl,
+            boolean emailVerified,
+            String profileType,
+            CoreContext context
+    ) {
+        if (appId == null) {
+            throw new CoreException("VALIDATION_ERROR", "appId is required");
+        }
+        if (email == null || email.isBlank()) {
+            throw new CoreException("VALIDATION_ERROR", "Email is required from the identity provider");
+        }
+        String normalizedEmail = email.trim().toLowerCase();
+
+        User user = userRepository.findByEmailAndAppId(normalizedEmail, appId)
+                .or(() -> userRepository.findByEmailAndAppId(email.trim(), appId))
+                .orElse(null);
+
+        if (user == null) {
+            String fn = (firstName == null || firstName.isBlank()) ? "User" : firstName.trim();
+            String ln = (lastName == null || lastName.isBlank()) ? "Social" : lastName.trim();
+            user = User.builder()
+                    .appId(appId)
+                    .email(normalizedEmail)
+                    .firstName(fn)
+                    .lastName(ln)
+                    .avatarUrl(avatarUrl)
+                    .password(passwordEncoder.encode(UUID.randomUUID() + "!" + UUID.randomUUID()))
+                    .isEmailVerified(emailVerified)
+                    .emailVerificationDate(emailVerified ? Instant.now() : null)
+                    .isMobileVerified(false)
+                    .build();
+            user.setIsApproved(false);
+            CoreContext createCtx = CoreContext.builder()
+                    .appId(appId)
+                    .correlationId(context != null ? context.getCorrelationId() : null)
+                    .clientType(context != null ? context.getClientType() : null)
+                    .build();
+            user = userService.create(user, createCtx);
+        } else if (emailVerified && !Boolean.TRUE.equals(user.getIsEmailVerified())) {
+            user.setIsEmailVerified(true);
+            user.setEmailVerificationDate(Instant.now());
+            if (avatarUrl != null && (user.getAvatarUrl() == null || user.getAvatarUrl().isBlank())) {
+                user.setAvatarUrl(avatarUrl);
+            }
+            user = userRepository.save(user);
+        }
+
+        UserProfile profile = userProfileRepository.findByUserIdAndAppId(user.getId(), appId).orElse(null);
+        if (profile == null) {
+            profile = UserProfile.builder()
+                    .userId(user.getId())
+                    .appId(appId)
+                    .profileSlug(resolveProfileSlug(profileType, context))
+                    .tenancy(ProfileTenancyEnum.PERSONAL)
+                    .registeredAt(Instant.now())
+                    .registrationStatus(RegistrationStatusEnum.Created)
+                    .build();
+            CoreContext createCtx = CoreContext.builder()
+                    .appId(appId)
+                    .userId(user.getId())
+                    .correlationId(context != null ? context.getCorrelationId() : null)
+                    .build();
+            profile = profileService.create(profile, createCtx);
+            // approvedBy is always a profileId (same convention as catalog seed / admin approve).
+            profile.setIsApproved(true);
+            profile.setApprovedBy(profile.getId());
+            profile.setApprovedAt(Instant.now());
+            profile = userProfileRepository.save(profile);
+        }
+
+        CoreContext tokenContext = CoreContext.builder()
+                .appId(appId)
+                .profileId(profile.getId())
+                .orgId(profile.getOrganizationId())
+                .userId(user.getId())
+                .clientType(context != null ? context.getClientType() : null)
+                .correlationId(context != null ? context.getCorrelationId() : null)
+                .build();
+
+        EffectiveAuthorization authorization = resolveAndRemember(profile.getId(), tokenContext);
+        AccessSummary access = null;
+        try {
+            access = accessSummaryService.build(authorization, profile, null);
+        } catch (Exception ex) {
+            log.warn("[completeSocialLogin] access summary failed (non-fatal): {}", ex.getMessage());
+        }
+        Map<String, Object> additional = new HashMap<>();
+        additional.put("authMethod", "oauth");
+        return buildTokenResponseWithSession(user, profile, tokenContext, authorization, access, additional);
+    }
+
+    private TokenResponse buildTokenResponseWithSession(
+            User user,
+            UserProfile profile,
+            CoreContext tokenContext,
+            EffectiveAuthorization authorization,
+            AccessSummary access,
+            Map<String, Object> additional
+    ) {
+        String sessionId = UUID.randomUUID().toString();
+        String clientType = tokenContext.getClientType() != null ? tokenContext.getClientType().name() : null;
+        deviceSessionPort.register(
+                user.getId(),
+                tokenContext.getAppId(),
+                profile.getId(),
+                sessionId,
+                clientType,
+                null,
+                jwtService.refreshTokenTtl()
+        );
+        String accessToken = jwtService.generateAccessToken(user, tokenContext, authorization, sessionId);
+        String refreshToken = jwtService.generateRefreshToken(user, tokenContext, sessionId);
+        Map<String, Object> info = additional != null ? new HashMap<>(additional) : new HashMap<>();
+        info.put("sessionId", sessionId);
+        return TokenResponse.builder()
+                .userId(user.getId())
+                .appId(tokenContext.getAppId())
+                .profileId(profile.getId())
+                .orgId(profile.getOrganizationId())
+                .accessToken(accessToken)
+                .refreshToken(refreshToken)
+                .user(toUserDetails(user, profile))
+                .access(access)
+                .additionalInfo(info)
+                .build();
+    }
+
+    private static DeviceSessionResponse toDeviceSessionResponse(DeviceSessionRecord r, String currentSid) {
+        return DeviceSessionResponse.builder()
+                .sessionId(r.getSessionId())
+                .appId(r.getAppId())
+                .profileId(r.getProfileId())
+                .clientType(r.getClientType())
+                .label(r.getLabel())
+                .createdAt(r.getCreatedAt())
+                .lastSeenAt(r.getLastSeenAt())
+                .current(currentSid != null && currentSid.equals(r.getSessionId()))
+                .build();
     }
 
     @Transactional
@@ -422,7 +640,7 @@ public class AuthService {
         }
         List<UserProfile> profiles = userProfileRepository.findByUserIdAndAppIdAndIsActiveTrueOrderByCreatedAtDesc(userId, appId);
         if (profiles.isEmpty()) {
-            throw new BadRequestException("No profile found for this application — use POST /auth/api/enroll");
+            throw new BadRequestException("No profile found for this application — use POST /core/api/enroll");
         }
         if (profiles.size() > 1) {
             throw new BadRequestException(
@@ -454,7 +672,6 @@ public class AuthService {
             .orgId(profile.getOrganizationId())
             .userId(user.getId())
             .clientType(context.getClientType())
-            .clientPlatform(context.getClientPlatform())
             .correlationId(context.getCorrelationId())
             .language(context.getLanguage())
             .build();
@@ -467,17 +684,7 @@ public class AuthService {
         additional.put("redirectTo", access != null ? access.redirectTo() : "/dashboard");
         additional.put("profileSlug", profile.getProfileSlug());
 
-        return TokenResponse.builder()
-            .userId(user.getId())
-            .appId(profile.getAppId())
-            .profileId(profile.getId())
-            .orgId(profile.getOrganizationId())
-            .accessToken(jwtService.generateAccessToken(user, tokenContext, authorization))
-            .refreshToken(jwtService.generateRefreshToken(user, tokenContext))
-            .user(toUserDetails(user, profile))
-            .access(access)
-            .additionalInfo(additional)
-            .build();
+        return buildTokenResponseWithSession(user, profile, tokenContext, authorization, access, additional);
     }
 
     public Object createOrganization(Object req) {
@@ -522,6 +729,52 @@ public class AuthService {
         return userService.changePassword(userId, oldPassword, newPassword, context);
     }
 
+    /**
+     * WORKER → role code WORKER; BUSINESS → EMPLOYER. Soft-skip if role catalog missing.
+     */
+    private void attachDefaultRoleForSignup(UUID profileId, UUID appId, String profileType) {
+        if (profileId == null || appId == null) return;
+        String roleCode = "WORKER";
+        if (profileType != null && "BUSINESS".equalsIgnoreCase(profileType.trim())) {
+            roleCode = "EMPLOYER";
+        }
+        final String code = roleCode;
+        roleRepository.findFirstByAppIdAndCodeAndOrganizationIdIsNull(appId, code).ifPresentOrElse(role -> {
+            ProfileRole pr = ProfileRole.builder()
+                    .profileId(profileId)
+                    .roleId(role.getId())
+                    .grantedAt(Instant.now())
+                    .build();
+            IdGenerator.assignIfAbsent(pr);
+            profileRoleRepository.save(pr);
+            log.info("[register] attached default role={} profileId={}", code, profileId);
+        }, () -> log.warn("[register] default role {} not found for appId={}", code, appId));
+    }
+
+    /** After OTP verify succeeds — mark email or mobile verified for the authenticated user. */
+    @Transactional
+    public boolean completeChannelVerification(String channel, CoreContext context) {
+        if (context == null || context.getUserId() == null) {
+            throw new BadRequestException("Authenticated user required");
+        }
+        User user = userRepository.findById(context.getUserId())
+                .orElseThrow(() -> new ResourceNotFoundException("User", "id", context.getUserId().toString()));
+        String ch = channel == null ? "" : channel.trim().toLowerCase();
+        if ("email".equals(ch)) {
+            user.setIsEmailVerified(true);
+            user.setEmailVerificationDate(Instant.now());
+            userRepository.save(user);
+            return true;
+        }
+        if ("sms".equals(ch) || "mobile".equals(ch) || "phone".equals(ch)) {
+            user.setIsMobileVerified(true);
+            user.setMobileVerificationDate(Instant.now().getEpochSecond());
+            userRepository.save(user);
+            return true;
+        }
+        throw new BadRequestException("channel must be email or sms");
+    }
+
     private UserDetails toUserDetails(User user, UserProfile profile) {
         return UserDetails.builder()
             .id(user.getId())
@@ -531,6 +784,8 @@ public class AuthService {
             .mobile(user.getMobile())
             .organizationId(profile.getOrganizationId())
             .registrationStatus(profile.getRegistrationStatus() != null ? profile.getRegistrationStatus().name() : null)
+            .approvalStatus(Boolean.TRUE.equals(profile.getIsApproved()))
+            .approvedAt(profile.getApprovedAt())
             .build();
     }
 

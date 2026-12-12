@@ -11,6 +11,7 @@ import java.util.UUID;
 public interface ApplicationUserRepository extends JpaRepository<ApplicationUser, UUID> {
 
     boolean existsByAppIdAndUserId(UUID appId, UUID userId);
+    void deleteByAppIdAndUserId(UUID appId, UUID userId);
 
     List<ApplicationUser> findByIsActiveTrue();
 

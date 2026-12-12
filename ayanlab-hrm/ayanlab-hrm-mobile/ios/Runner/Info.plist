@@ -4,6 +4,12 @@
 <dict>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Add and manage photos on your profile.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Take a photo to add to your profile gallery.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Save photos to your profile gallery.</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
@@ -18,6 +24,19 @@
 	<string>ayanlab_hrm_mobile</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>com.ayanlab.hrm.oauth</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>ayanlabhrm</string>
+			</array>
+		</dict>
+	</array>
 	<key>CFBundleShortVersionString</key>
 	<string>$(FLUTTER_BUILD_NAME)</string>
 	<key>CFBundleSignature</key>

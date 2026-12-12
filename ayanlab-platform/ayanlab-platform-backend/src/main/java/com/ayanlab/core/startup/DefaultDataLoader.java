@@ -8,6 +8,7 @@ import com.ayanlab.core.util.ProfileSlugHelper;
 import com.ayanlab.core.enums.RegistrationStatusEnum;
 import com.ayanlab.core.repository.*;
 import com.ayanlab.core.util.IdGenerator;
+import com.ayanlab.core.util.SystemActorIds;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.beans.factory.annotation.Value;
@@ -238,16 +239,19 @@ public class DefaultDataLoader implements CommandLineRunner {
 
                         // optional: assign role to profile if assignRole present
                         if (u.has("assignRole")) {
-                            String roleCode = u.get("assignRole").asText();
-                            Optional<Role> roleOpt = roleRepository.findFirstByAppIdAndCodeAndOrganizationIdIsNull(app.getId(), roleCode);
-                            if (roleOpt.isPresent()) {
-                                ProfileRole pr = ProfileRole.builder().profileId(profile.getId()).roleId(roleOpt.get().getId()).grantedAt(Instant.now()).build();
-                                IdGenerator.assignIfAbsent(pr);
-                                profileRoleRepository.save(pr); profileRolesCreated++;
-                            }
+                            profileRolesCreated += ensureProfileRole(profile.getId(), app.getId(), u.get("assignRole").asText());
                         }
                     } else {
                         System.out.println("[DefaultDataLoader] User already exists: " + email + " for app " + appCode);
+                        // Idempotent role upgrade (e.g. ADMIN → SUPER_ADMIN for seed superadmin)
+                        if (u.has("assignRole")) {
+                            Optional<UserProfile> profileOpt = profileRepository.findByUserIdAndAppId(
+                                existingUser.get().getId(), app.getId());
+                            if (profileOpt.isPresent()) {
+                                profileRolesCreated += ensureProfileRole(
+                                    profileOpt.get().getId(), app.getId(), u.get("assignRole").asText());
+                            }
+                        }
                     }
                 }
             }
@@ -261,5 +265,29 @@ public class DefaultDataLoader implements CommandLineRunner {
             System.out.println("  Profiles created: " + profilesCreated);
             System.out.println("  ProfileRoles created: " + profileRolesCreated);
         }
+    }
+
+    /** @return 1 if a new ProfileRole was created, else 0 */
+    private int ensureProfileRole(UUID profileId, UUID appId, String roleCode) {
+        Optional<Role> roleOpt = roleRepository.findFirstByAppIdAndCodeAndOrganizationIdIsNull(appId, roleCode);
+        if (roleOpt.isEmpty()) {
+            System.out.println("[DefaultDataLoader] Role not found for assignRole=" + roleCode + " appId=" + appId);
+            return 0;
+        }
+        UUID roleId = roleOpt.get().getId();
+        boolean already = profileRoleRepository.findByProfileIdAndIsActiveTrue(profileId).stream()
+            .anyMatch(pr -> roleId.equals(pr.getRoleId()));
+        if (already) {
+            return 0;
+        }
+        ProfileRole pr = ProfileRole.builder()
+            .profileId(profileId)
+            .roleId(roleId)
+            .grantedAt(Instant.now())
+            .build();
+        IdGenerator.assignIfAbsent(pr);
+        profileRoleRepository.save(pr);
+        System.out.println("[DefaultDataLoader] Assigned role " + roleCode + " to profile " + profileId);
+        return 1;
     }
 }

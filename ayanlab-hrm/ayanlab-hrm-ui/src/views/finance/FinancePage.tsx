@@ -413,7 +413,7 @@ function FinanceInner() {
                                   className="fixed inset-0 z-10"
                                   onClick={() => setOpenActionsId(null)}
                                 />
-                                <div className="absolute right-0 top-full mt-1 z-20 w-48 rounded-xl border border-slate-200 bg-white shadow-lg">
+                                <div className="absolute right-0 top-full mt-1 z-20 w-48 rounded-xl border border-slate-200 bg-canvas shadow-lg">
                                   <div className="p-1">
                                     <button
                                       onClick={() => handleEdit(record)}

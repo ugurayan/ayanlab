@@ -7,6 +7,13 @@ import com.ayanlab.core.annotation.ClientHeaders;
 import com.ayanlab.core.controller.BaseController;
 import com.ayanlab.core.dto.response.ApiResponse;
 import com.ayanlab.core.provider.AuthorizationSnapshots;
+import com.ayanlab.crm.backend.service.AccessModules;
+import com.ayanlab.crm.backend.service.AccessProfileService;
+import com.ayanlab.crm.backend.service.CrmScope;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Set;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
@@ -22,12 +29,25 @@ public class AuthorizationController extends BaseController {
 
     private static final String BASE_PATH = "/crm/api/authorization";
 
+    private final AccessProfileService accessProfiles;
+
+    public AuthorizationController(AccessProfileService accessProfiles) {
+        this.accessProfiles = accessProfiles;
+    }
+
     @GetMapping("/context")
     public ResponseEntity<ApiResponse<Map<String, Object>>> context(
             @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "get-authorization-context", "GET", BASE_PATH + "/context", headers, null, null);
         try {
-            Map<String, Object> data = AuthorizationSnapshots.currentPrincipal();
+            CrmScope scope = CrmScope.of(call.context());
+            Map<String, Object> data = new LinkedHashMap<>(AuthorizationSnapshots.currentPrincipal());
+            Set<String> allowed = accessProfiles.allowedModules(scope);
+            List<String> modules = AccessModules.CATALOG.stream().map(AccessModules.Module::key)
+                    .filter(k -> allowed == null || allowed.contains(k)).toList();
+            data.put("modules", new ArrayList<>(modules));
+            data.put("restricted", allowed != null);
+            data.put("moduleCatalog", AccessModules.CATALOG);
             ResponseEntity<ApiResponse<Map<String, Object>>> response = okBody(data, call.context());
             call.trace().success(Map.of("success", true));
             return response;

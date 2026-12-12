@@ -1,4 +1,5 @@
 import type { PmsPersona } from "../types/auth";
+import { PERSONA_IDS } from "./personas";
 
 export type DashboardWidgetId =
   | "balances"
@@ -20,102 +21,116 @@ export type DashboardWidgetDef = {
   roles: PmsPersona[];
 };
 
+const MANAGEMENT: PmsPersona[] = ["ORGANIZATION_ADMINISTRATOR", "PROPERTY_MANAGER"];
+
 export const DASHBOARD_WIDGETS: DashboardWidgetDef[] = [
   {
     id: "balances",
     titleKey: "dashboard.widgets.balances",
     href: "/app/rentals/balances",
-    roles: ["PROPERTY_MANAGER", "ACCOUNTANT", "LEASING_AGENT"]
+    roles: [...MANAGEMENT, "ACCOUNTANT", "LEASING_AGENT", "PROPERTY_OWNER"]
   },
   {
     id: "tasks",
     titleKey: "dashboard.widgets.tasks",
     href: "/app/tasks",
-    roles: ["PROPERTY_MANAGER", "LEASING_AGENT", "FIELD_STAFF"]
+    roles: [
+      ...MANAGEMENT,
+      "LEASING_AGENT",
+      "COMMUNITY_ASSOCIATION_MANAGER",
+      "MAINTENANCE_ORGANIZATION",
+      "MAINTENANCE_STAFF",
+      "FIELD_STAFF"
+    ]
   },
   {
     id: "maintenance",
     titleKey: "dashboard.widgets.maintenance",
     href: "/app/maintenance/requests",
-    roles: ["PROPERTY_MANAGER", "FIELD_STAFF", "LEASING_AGENT"]
+    roles: [...MANAGEMENT, "MAINTENANCE_ORGANIZATION", "MAINTENANCE_STAFF", "VENDOR", "FIELD_STAFF", "TENANT"]
   },
   {
     id: "insurance",
     titleKey: "dashboard.widgets.insurance",
     href: "/app/rentals/tenants",
-    roles: ["PROPERTY_MANAGER", "LEASING_AGENT"]
+    roles: [...MANAGEMENT, "LEASING_AGENT"]
   },
   {
     id: "expiringLeases",
     titleKey: "dashboard.widgets.expiringLeases",
     href: "/app/leasing/renewals",
-    roles: ["PROPERTY_MANAGER", "LEASING_AGENT"]
+    roles: [...MANAGEMENT, "LEASING_AGENT"]
   },
   {
     id: "listings",
     titleKey: "dashboard.widgets.listings",
     href: "/app/leasing/listings",
-    roles: ["PROPERTY_MANAGER", "LEASING_AGENT"]
+    roles: [...MANAGEMENT, "LEASING_AGENT"]
   },
   {
     id: "activity",
     titleKey: "dashboard.widgets.activity",
     href: "/app/dashboard",
-    roles: ["PROPERTY_MANAGER", "ACCOUNTANT", "LEASING_AGENT", "HOME_OWNER", "FIELD_STAFF"]
+    roles: [...PERSONA_IDS]
   },
   {
     id: "violations",
     titleKey: "dashboard.widgets.violations",
     href: "/app/associations/violations",
-    roles: ["PROPERTY_MANAGER", "HOME_OWNER"]
+    roles: [...MANAGEMENT, "COMMUNITY_ASSOCIATION_MANAGER", "PROPERTY_OWNER"]
   },
   {
     id: "bank",
     titleKey: "dashboard.widgets.bank",
     href: "/app/accounting/bank",
-    roles: ["PROPERTY_MANAGER", "ACCOUNTANT"]
+    roles: [...MANAGEMENT, "ACCOUNTANT"]
   },
   {
     id: "billsEft",
     titleKey: "dashboard.widgets.billsEft",
     href: "/app/accounting/eft",
-    roles: ["ACCOUNTANT", "PROPERTY_MANAGER"]
+    roles: [...MANAGEMENT, "ACCOUNTANT"]
   },
   {
     id: "patrol",
     titleKey: "dashboard.widgets.patrol",
     href: "/app/tr/patrol",
-    roles: ["FIELD_STAFF", "PROPERTY_MANAGER"]
+    roles: [...MANAGEMENT, "FIELD_STAFF"]
   }
 ];
 
+/** Widget order per persona (widgets not listed here are appended in catalog order). */
 const DEFAULT_ORDER: Record<PmsPersona, DashboardWidgetId[]> = {
-  PROPERTY_MANAGER: [
-    "balances",
-    "tasks",
-    "maintenance",
-    "insurance",
-    "expiringLeases",
-    "listings",
-    "activity",
-    "violations",
-    "bank"
-  ],
-  ACCOUNTANT: ["bank", "billsEft", "balances", "violations", "activity", "tasks"],
+  ORGANIZATION_ADMINISTRATOR: ["balances", "bank", "tasks", "maintenance", "expiringLeases", "listings", "violations", "activity"],
+  PROPERTY_MANAGER: ["balances", "tasks", "maintenance", "insurance", "expiringLeases", "listings", "activity", "violations", "bank"],
   LEASING_AGENT: ["listings", "expiringLeases", "insurance", "balances", "tasks", "activity", "maintenance"],
-  HOME_OWNER: ["violations", "activity", "balances"],
+  ACCOUNTANT: ["bank", "billsEft", "balances", "violations", "activity", "tasks"],
+  COMMUNITY_ASSOCIATION_MANAGER: ["violations", "tasks", "billsEft", "activity", "balances"],
+  MAINTENANCE_ORGANIZATION: ["maintenance", "tasks", "activity"],
+  MAINTENANCE_STAFF: ["tasks", "maintenance", "activity"],
+  VENDOR: ["maintenance", "activity"],
+  PROPERTY_OWNER: ["balances", "violations", "activity"],
+  TENANT: ["maintenance", "activity"],
   FIELD_STAFF: ["maintenance", "tasks", "patrol", "activity"]
 };
 
+/** Highest-priority persona decides the default widget set when a user holds several. */
+const PRIORITY: PmsPersona[] = [
+  "ORGANIZATION_ADMINISTRATOR",
+  "PROPERTY_MANAGER",
+  "COMMUNITY_ASSOCIATION_MANAGER",
+  "ACCOUNTANT",
+  "LEASING_AGENT",
+  "MAINTENANCE_ORGANIZATION",
+  "FIELD_STAFF",
+  "MAINTENANCE_STAFF",
+  "VENDOR",
+  "PROPERTY_OWNER",
+  "TENANT"
+];
+
 export function primaryPersona(roles: PmsPersona[]): PmsPersona {
-  const order: PmsPersona[] = [
-    "PROPERTY_MANAGER",
-    "ACCOUNTANT",
-    "LEASING_AGENT",
-    "FIELD_STAFF",
-    "HOME_OWNER"
-  ];
-  for (const r of order) {
+  for (const r of PRIORITY) {
     if (roles.includes(r)) return r;
   }
   return roles[0] ?? "PROPERTY_MANAGER";

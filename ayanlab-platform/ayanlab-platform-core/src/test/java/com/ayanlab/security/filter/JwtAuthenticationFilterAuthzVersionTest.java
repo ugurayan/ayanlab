@@ -1,6 +1,7 @@
 package com.ayanlab.security.filter;
 
 import com.ayanlab.core.provider.AppSecurityContext;
+import com.ayanlab.core.session.DeviceSessionPort;
 import com.ayanlab.security.authz.AuthzVersionChecker;
 import com.ayanlab.security.service.JwtTokenParser;
 import io.jsonwebtoken.Claims;
@@ -90,7 +91,10 @@ class JwtAuthenticationFilterAuthzVersionTest {
             }
         });
 
-        new JwtAuthenticationFilter(parser, provider).doFilter(request, response, chain);
+        @SuppressWarnings("unchecked")
+        ObjectProvider<DeviceSessionPort> sessions = mock(ObjectProvider.class);
+        when(sessions.getIfAvailable()).thenReturn(null);
+        new JwtAuthenticationFilter(parser, provider, sessions).doFilter(request, response, chain);
         return new Result(response, seen.get(), version.get());
     }
 }

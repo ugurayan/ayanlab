@@ -6,37 +6,140 @@
       "code": "ADMIN",
       "name": "Administrator",
       "description": "Full access",
-      "policyGroups": ["HRM_PLATFORM_ALL"]
+      "policyGroups": [
+        "HRM_PLATFORM_ALL"
+      ]
     },
     {
       "code": "PLATFORM_ADMIN",
       "name": "Platform Admin",
       "description": "HRM platform administrator",
-      "policyGroups": ["HRM_PLATFORM_ALL"]
+      "policyGroups": [
+        "HRM_PLATFORM_ALL"
+      ]
+    },
+    {
+      "code": "APP_OWNER",
+      "name": "App Owner",
+      "description": "Doc 09 uygulama sorumlusu — rules, catalogs, publish gates; SoD on worker document approve",
+      "policyGroups": [
+        "HRM_BASE",
+        "HRM_APP_OWNER",
+        "HRM_TAXONOMY_MANAGE",
+        "HRM_AUDIT_READ"
+      ]
+    },
+    {
+      "code": "SYSADMIN",
+      "name": "Sysadmin",
+      "description": "Doc 09 sistem yöneticisi — accounts/settings only; no document content",
+      "policyGroups": [
+        "HRM_BASE",
+        "HRM_SYSADMIN"
+      ]
+    },
+    {
+      "code": "SENIOR_REVIEWER",
+      "name": "Senior Reviewer",
+      "description": "Doc 09 kıdemli inceleyici — all queues, assign, bulk",
+      "policyGroups": [
+        "HRM_BASE",
+        "HRM_SENIOR_REVIEW",
+        "HRM_TAXONOMY_READ",
+        "HRM_AUDIT_READ"
+      ]
+    },
+    {
+      "code": "REVIEWER",
+      "name": "Reviewer",
+      "description": "Doc 09 inceleyici — assigned review queues",
+      "policyGroups": [
+        "HRM_BASE",
+        "HRM_REVIEW_QUEUE",
+        "HRM_TAXONOMY_READ"
+      ]
+    },
+    {
+      "code": "EMPLOYER_VERIFIER",
+      "name": "Employer Verifier",
+      "description": "Doc 09 işveren doğrulayıcı — employer registration and listing only",
+      "policyGroups": [
+        "HRM_BASE",
+        "HRM_EMPLOYER_VERIFY",
+        "HRM_ORG_READ",
+        "HRM_TAXONOMY_READ"
+      ]
+    },
+    {
+      "code": "AUDITOR",
+      "name": "Auditor",
+      "description": "Doc 09 denetçi — read-only audit and reports",
+      "policyGroups": [
+        "HRM_BASE",
+        "HRM_AUDIT_ONLY"
+      ]
+    },
+    {
+      "code": "SUPPORT",
+      "name": "Support",
+      "description": "Doc 09 destek ekibi — account help without document access",
+      "policyGroups": [
+        "HRM_BASE",
+        "HRM_SUPPORT"
+      ]
     },
     {
       "code": "ORG_ADMIN",
       "name": "Org Admin",
       "description": "HRM organization administrator",
       "policyGroups": [
-        "HRM_BASE", "HRM_ORG_MANAGE", "HRM_LOCATION_MANAGE", "HRM_SHIFT_MANAGE",
-        "HRM_RECRUITING", "HRM_WORKFORCE_READ", "HRM_DOCUMENT_REVIEW", "HRM_FINANCE_READ",
-        "HRM_AUDIT_READ", "HRM_TAXONOMY_READ", "HRM_SUBSCRIPTION_MANAGE"
+        "HRM_BASE",
+        "HRM_ORG_MANAGE",
+        "HRM_LOCATION_MANAGE",
+        "HRM_SHIFT_MANAGE",
+        "HRM_RECRUITING",
+        "HRM_WORKFORCE_READ",
+        "HRM_DOCUMENT_REVIEW",
+        "HRM_FINANCE_READ",
+        "HRM_AUDIT_READ",
+        "HRM_TAXONOMY_READ",
+        "HRM_SUBSCRIPTION_MANAGE"
       ]
     },
     {
       "code": "ORG_FINANCE",
       "name": "Org Finance",
       "description": "HRM finance",
-      "policyGroups": ["HRM_FINANCE_ONLY"]
+      "policyGroups": [
+        "HRM_FINANCE_ONLY"
+      ]
     },
     {
       "code": "LOCATION_MANAGER",
       "name": "Location Manager",
       "description": "HRM location manager",
       "policyGroups": [
-        "HRM_BASE", "HRM_LOCATION_READ", "HRM_SHIFT_MANAGE", "HRM_RECRUITING",
-        "HRM_WORKFORCE_READ", "HRM_DOCUMENT_READ", "HRM_TAXONOMY_READ"
+        "HRM_BASE",
+        "HRM_LOCATION_READ",
+        "HRM_SHIFT_MANAGE",
+        "HRM_RECRUITING",
+        "HRM_WORKFORCE_READ",
+        "HRM_DOCUMENT_READ",
+        "HRM_TAXONOMY_READ"
+      ]
+    },
+    {
+      "code": "HIRING_MANAGER",
+      "name": "Hiring Manager",
+      "description": "Employer hiring persona (apps-catalog) — shifts and recruiting",
+      "policyGroups": [
+        "HRM_BASE",
+        "HRM_LOCATION_READ",
+        "HRM_SHIFT_MANAGE",
+        "HRM_RECRUITING",
+        "HRM_WORKFORCE_READ",
+        "HRM_DOCUMENT_READ",
+        "HRM_TAXONOMY_READ"
       ]
     },
     {
@@ -44,23 +147,38 @@
       "name": "Recruiter",
       "description": "HRM recruiter",
       "policyGroups": [
-        "HRM_BASE", "HRM_SHIFT_MANAGE", "HRM_RECRUITING", "HRM_WORKFORCE_READ",
-        "HRM_DOCUMENT_READ", "HRM_TAXONOMY_READ"
+        "HRM_BASE",
+        "HRM_SHIFT_MANAGE",
+        "HRM_RECRUITING",
+        "HRM_WORKFORCE_READ",
+        "HRM_DOCUMENT_READ",
+        "HRM_TAXONOMY_READ"
       ]
     },
     {
       "code": "WORKER",
       "name": "Worker",
-      "description": "HRM worker",
-      "policyGroups": ["HRM_BASE", "HRM_WORKER_SELF", "HRM_TAXONOMY_READ", "HRM_PROFILE_DATA_MANAGE"]
+      "description": "HRM worker / flexible staff (docs 01/04)",
+      "policyGroups": [
+        "HRM_BASE",
+        "HRM_WORKER_SELF",
+        "HRM_TAXONOMY_READ",
+        "HRM_PROFILE_DATA_MANAGE"
+      ]
     },
     {
       "code": "AGENT_ADMIN",
       "name": "Agent Admin",
       "description": "HRM staffing agency administrator",
       "policyGroups": [
-        "HRM_BASE", "HRM_ORG_MANAGE", "HRM_SHIFT_MANAGE", "HRM_RECRUITING",
-        "HRM_WORKFORCE_READ", "HRM_DOCUMENT_READ", "HRM_AUDIT_READ", "HRM_TAXONOMY_READ"
+        "HRM_BASE",
+        "HRM_ORG_MANAGE",
+        "HRM_SHIFT_MANAGE",
+        "HRM_RECRUITING",
+        "HRM_WORKFORCE_READ",
+        "HRM_DOCUMENT_READ",
+        "HRM_AUDIT_READ",
+        "HRM_TAXONOMY_READ"
       ]
     },
     {
@@ -68,57 +186,124 @@
       "name": "Agent User",
       "description": "HRM staffing agent",
       "policyGroups": [
-        "HRM_BASE", "HRM_ORG_READ", "HRM_SHIFT_MANAGE", "HRM_RECRUITING",
-        "HRM_WORKFORCE_READ", "HRM_DOCUMENT_READ", "HRM_TAXONOMY_READ"
+        "HRM_BASE",
+        "HRM_ORG_READ",
+        "HRM_SHIFT_MANAGE",
+        "HRM_RECRUITING",
+        "HRM_WORKFORCE_READ",
+        "HRM_DOCUMENT_READ",
+        "HRM_TAXONOMY_READ"
       ]
     },
     {
       "code": "VENDOR_USER",
       "name": "Vendor User",
       "description": "HRM document / verification vendor",
-      "policyGroups": ["HRM_BASE", "HRM_DOCUMENT_REVIEW"]
+      "policyGroups": [
+        "HRM_BASE",
+        "HRM_DOCUMENT_REVIEW"
+      ]
     },
     {
       "code": "RIDER",
       "name": "Rider",
       "description": "Rideshare user",
-      "policyGroups": ["HRM_BASE", "HRM_RIDES"]
+      "policyGroups": [
+        "HRM_BASE",
+        "HRM_RIDES"
+      ]
     },
     {
       "code": "SYSTEM_ADMIN",
       "name": "System Admin",
       "description": "Main role 4a3207bf-cc00-46db-8db7-42e8d9568b8b (dashboard persona)",
-      "policyGroups": ["HRM_BASE"]
+      "policyGroups": [
+        "HRM_BASE"
+      ]
     },
     {
       "code": "STAFF",
       "name": "Staff",
       "description": "Main role a0fdb0b8-a079-4315-ae21-31e68cd80778 (dashboard persona)",
-      "policyGroups": ["HRM_BASE"]
+      "policyGroups": [
+        "HRM_BASE"
+      ]
     },
     {
       "code": "BUSINESS_ADMIN",
       "name": "Business Admin",
       "description": "Main role 4b029d24-e658-4a65-8d76-ddbc2627a05c (dashboard persona)",
-      "policyGroups": ["HRM_BASE"]
+      "policyGroups": [
+        "HRM_BASE"
+      ]
     },
     {
       "code": "BUSINESS_MEMBER",
       "name": "Business Member",
       "description": "Main role 055978b5-7e39-494d-9725-a0dca32dda6c (dashboard persona)",
-      "policyGroups": ["HRM_BASE"]
+      "policyGroups": [
+        "HRM_BASE"
+      ]
     },
     {
       "code": "EMPLOYER",
       "name": "Employer",
       "description": "Main role b0633699-641c-47c5-89c6-6a88f7d83754 (dashboard persona)",
-      "policyGroups": ["HRM_BASE"]
+      "policyGroups": [
+        "HRM_BASE"
+      ]
     },
     {
       "code": "GUEST",
       "name": "Guest",
       "description": "Main role e0cd0911-c905-436e-b729-6e9be593f4dd (dashboard persona)",
-      "policyGroups": ["HRM_GUEST"]
+      "policyGroups": [
+        "HRM_GUEST"
+      ]
+    },
+    {
+      "code": "DEMO_SYSTEM_ADMIN",
+      "name": "HRM System Admin",
+      "description": "Demo: system administration (users, orgs, taxonomy, audit, subscriptions)",
+      "policyGroups": [
+        "HRM_BASE",
+        "HRM_SYSADMIN",
+        "HRM_MODULE_USERS",
+        "HRM_MODULE_ORGS",
+        "HRM_AUDIT_READ",
+        "HRM_TAXONOMY_MANAGE",
+        "HRM_SUBSCRIPTION_MANAGE"
+      ]
+    },
+    {
+      "code": "DEMO_SYSTEM_USER",
+      "name": "HRM System User",
+      "description": "Demo: limited system user (support desk only)",
+      "policyGroups": [
+        "HRM_BASE",
+        "HRM_SUPPORT"
+      ]
+    },
+    {
+      "code": "DEMO_AUTH_USER_ORG",
+      "name": "Auth User + Org (read)",
+      "description": "Demo: may sign in as user and organization; read-only organization data",
+      "policyGroups": [
+        "HRM_BASE",
+        "HRM_ORG_READ"
+      ]
+    },
+    {
+      "code": "DEMO_ORG_SCREENS",
+      "name": "Org Screens Only",
+      "description": "Demo: organization-level read screens (locations, shifts, workforce); no finance",
+      "policyGroups": [
+        "HRM_BASE",
+        "HRM_ORG_READ",
+        "HRM_LOCATION_READ",
+        "HRM_SHIFT_READ",
+        "HRM_WORKFORCE_READ"
+      ]
     }
   ]
 }

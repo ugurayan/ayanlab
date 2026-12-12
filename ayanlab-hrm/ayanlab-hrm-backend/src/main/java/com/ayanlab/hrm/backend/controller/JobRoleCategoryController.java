@@ -29,8 +29,8 @@ public class JobRoleCategoryController extends BaseController {
     private final JobRoleCategoryService service;
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    @RequirePermission("hrm:industries:read")
-    public ResponseEntity<ApiResponse<List<JobRoleCategory>>> list(@ClientHeaders ClientHeadersPayload headers) {
+    public ResponseEntity<ApiResponse<List<JobRoleCategory>>> list(
+            @ClientHeaders(requireTokens = false) ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "job_role_categories-list", "GET", BASE, headers, null, null);
         try {
             List<JobRoleCategory> data = service.findAll(call.context());

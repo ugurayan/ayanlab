@@ -337,6 +337,10 @@ def patch_mobile_app_state(locales: list) -> None:
         if not path.exists():
             continue
         text = path.read_text(encoding="utf-8")
+        # HRM mobile uses locale_catalog.dart — keep appLanguageCodes alias.
+        if "static const supportedTags = appLanguageCodes" in text:
+            print(f"skip catalog-backed {path.relative_to(ROOT)}")
+            continue
         text = re.sub(
             r"  static const supportedTags = <String>\[[\s\S]*?\];\n\n  static const displayNames = <String, String>\{[\s\S]*?\};",
             block,
@@ -345,6 +349,26 @@ def patch_mobile_app_state(locales: list) -> None:
         )
         path.write_text(text, encoding="utf-8")
         print(f"updated {path.relative_to(ROOT)}")
+
+
+def ensure_hrm_mobile_arbs(locales: list) -> None:
+    """Ensure every catalog locale has an ARB (English stub if missing)."""
+    arb_dir = ROOT / "ayanlab-hrm/ayanlab-hrm-mobile/lib/core/i18n"
+    if not arb_dir.exists():
+        return
+    en_path = arb_dir / "app_en.arb"
+    if not en_path.exists():
+        return
+    en = json.loads(en_path.read_text(encoding="utf-8"))
+    for loc in locales:
+        code = loc["code"]
+        path = arb_dir / f"app_{code}.arb"
+        if path.exists():
+            continue
+        data = dict(en)
+        data["@@locale"] = code
+        path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"wrote stub {path.relative_to(ROOT)}")
 
 
 def main() -> None:
@@ -360,6 +384,7 @@ def main() -> None:
     write_hrm_ui_catalog(locales, codes)
     patch_hrm_i18n()
     patch_mobile_app_state(locales)
+    ensure_hrm_mobile_arbs(locales)
     patch_hrm_ui_screens()
     print("Done.")
 

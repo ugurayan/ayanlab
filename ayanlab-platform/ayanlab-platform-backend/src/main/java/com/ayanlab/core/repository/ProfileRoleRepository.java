@@ -15,5 +15,6 @@ public interface ProfileRoleRepository extends JpaRepository<ProfileRole, UUID> 
     List<ProfileRole> findByRoleId(UUID roleId);
 
     boolean existsByProfileIdAndRoleId(UUID profileId, UUID roleId);
+    void deleteByProfileId(UUID profileId);
 }
 

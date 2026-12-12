@@ -79,11 +79,11 @@ export const mockUsers: Record<string, { password: string; user: User }> = {
       scope: {}
     }
   },
-  "admin@acme.test": {
+  "org.admin@acme.test": {
     password: "password",
     user: {
       id: "u_org_admin",
-      email: "admin@acme.test",
+      email: "org.admin@acme.test",
       displayName: "Acme Org Admin",
       // Technical role + main role: Business Admin
       roles: ["ORG_ADMIN", "4b029d24-e658-4a65-8d76-ddbc2627a05c"],
@@ -91,11 +91,11 @@ export const mockUsers: Record<string, { password: string; user: User }> = {
       scope: { orgId: "org_acme", locationIds: ["loc_acme_1","loc_acme_2"] }
     }
   },
-  "manager@acme.test": {
+  "org.manager@acme.test": {
     password: "password",
     user: {
       id: "u_manager",
-      email: "manager@acme.test",
+      email: "org.manager@acme.test",
       displayName: "Site Manager",
       // Technical role + main role: Business Member
       roles: ["LOCATION_MANAGER", "055978b5-7e39-494d-9725-a0dca32dda6c"],
@@ -103,11 +103,11 @@ export const mockUsers: Record<string, { password: string; user: User }> = {
       scope: { orgId: "org_acme", locationIds: ["loc_acme_1"] }
     }
   },
-  "finance@acme.test": {
+  "org.finance@acme.test": {
     password: "password",
     user: {
       id: "u_finance",
-      email: "finance@acme.test",
+      email: "org.finance@acme.test",
       displayName: "Finance",
       // Technical role + main role: Business Admin
       roles: ["ORG_FINANCE", "4b029d24-e658-4a65-8d76-ddbc2627a05c"],
@@ -115,11 +115,11 @@ export const mockUsers: Record<string, { password: string; user: User }> = {
       scope: { orgId: "org_acme" }
     }
   },
-  "agent@staffing.test": {
+  "agent.approved@staffing.test": {
     password: "password",
     user: {
       id: "u_agent",
-      email: "agent@staffing.test",
+      email: "agent.approved@staffing.test",
       displayName: "Staffing Agent",
       // Technical role + main role: Staff
       roles: ["AGENT_USER", "a0fdb0b8-a079-4315-ae21-31e68cd80778"],
@@ -127,17 +127,128 @@ export const mockUsers: Record<string, { password: string; user: User }> = {
       scope: { orgId: "org_acme" }
     }
   },
-  "notApproved@platform.test": {
+  "agent.not-approved@staffing.test": {
+    password: "password",
+    user: {
+      id: "u_agent_pending",
+      email: "agent.not-approved@staffing.test",
+      displayName: "Pending Staffing Agent",
+      roles: ["AGENT_USER", "a0fdb0b8-a079-4315-ae21-31e68cd80778"],
+      permissions: [],
+      scope: { orgId: "org_acme" },
+      profileApproved: false
+    }
+  },
+  "worker.not-approved@hrm.test": {
     password: "password",
     user: {
       id: "u_not_approved",
-      email: "notApproved@platform.test",
+      email: "worker.not-approved@hrm.test",
       displayName: "Not Approved User",
       // Technical role + main role: Worker
       roles: ["WORKER", "9c2b8be8-bdec-4484-96b6-a2145b654b4d"],
       permissions: ["hrm:workers:read"],
       scope: {},
       profileApproved: false
+    }
+  },
+  "admin.app-owner@hrm.test": {
+    password: "password",
+    user: {
+      id: "u_app_owner",
+      email: "admin.app-owner@hrm.test",
+      displayName: "App Owner",
+      roles: ["APP_OWNER"],
+      permissions: [],
+      scope: {}
+    }
+  },
+  "admin.sysadmin@hrm.test": {
+    password: "password",
+    user: {
+      id: "u_sysadmin",
+      email: "admin.sysadmin@hrm.test",
+      displayName: "Sysadmin",
+      roles: ["SYSADMIN"],
+      permissions: [],
+      scope: {}
+    }
+  },
+  "admin.senior-reviewer@hrm.test": {
+    password: "password",
+    user: {
+      id: "u_senior_reviewer",
+      email: "admin.senior-reviewer@hrm.test",
+      displayName: "Senior Reviewer",
+      roles: ["SENIOR_REVIEWER"],
+      permissions: [],
+      scope: {}
+    }
+  },
+  "admin.reviewer@hrm.test": {
+    password: "password",
+    user: {
+      id: "u_reviewer",
+      email: "admin.reviewer@hrm.test",
+      displayName: "Reviewer",
+      roles: ["REVIEWER"],
+      permissions: [],
+      scope: {}
+    }
+  },
+  "admin.employer-verifier@hrm.test": {
+    password: "password",
+    user: {
+      id: "u_employer_verifier",
+      email: "admin.employer-verifier@hrm.test",
+      displayName: "Employer Verifier",
+      roles: ["EMPLOYER_VERIFIER"],
+      permissions: [],
+      scope: {}
+    }
+  },
+  "admin.auditor@hrm.test": {
+    password: "password",
+    user: {
+      id: "u_auditor",
+      email: "admin.auditor@hrm.test",
+      displayName: "Auditor",
+      roles: ["AUDITOR"],
+      permissions: [],
+      scope: {}
+    }
+  },
+  "admin.support@hrm.test": {
+    password: "password",
+    user: {
+      id: "u_support",
+      email: "admin.support@hrm.test",
+      displayName: "Support",
+      roles: ["SUPPORT"],
+      permissions: [],
+      scope: {}
+    }
+  },
+  "org.hiring@acme.test": {
+    password: "password",
+    user: {
+      id: "u_hiring_manager",
+      email: "org.hiring@acme.test",
+      displayName: "Hiring Manager",
+      roles: ["HIRING_MANAGER", "BUSINESS_MEMBER"],
+      permissions: [],
+      scope: { orgId: "org_acme", locationIds: ["loc_acme_1"] }
+    }
+  },
+  "admin.full@hrm.test": {
+    password: "password",
+    user: {
+      id: "u_full_admin",
+      email: "admin.full@hrm.test",
+      displayName: "Full Admin",
+      roles: ["PLATFORM_ADMIN", "SYSTEM_ADMIN"],
+      permissions: ["hrm:*:*"],
+      scope: {}
     }
   }
 };
@@ -296,8 +407,8 @@ export const db = {
   ] as AuditLog[],
   /** User audit: login, profile changes, permission changes, etc. */
   auditUser: [
-    { id: "aud_u_1", actorEmail: "admin@acme.test", action: "LOGIN", target: "auth", createdAt: now() },
-    { id: "aud_u_2", actorEmail: "manager@acme.test", action: "PROFILE_UPDATED", target: "profile", createdAt: now() },
+    { id: "aud_u_1", actorEmail: "org.admin@acme.test", action: "LOGIN", target: "auth", createdAt: now() },
+    { id: "aud_u_2", actorEmail: "org.manager@acme.test", action: "PROFILE_UPDATED", target: "profile", createdAt: now() },
     { id: "aud_u_3", actorEmail: "next.is.future@icloud.com", action: "ROLE_ASSIGNED", target: "user_u_org_admin", createdAt: now() }
   ] as AuditLog[],
   /** System audit: org/shift/worker/system-level events. */
@@ -412,7 +523,7 @@ export const db = {
     const currencies = ["CHF", "EUR", "USD"];
     const banks = ["UBS", "Credit Suisse", "ZKB", "PostFinance", "Raiffeisen"];
     const cardBrands = ["Visa", "Mastercard", "American Express"];
-    const admins = ["next.is.future@icloud.com", "admin@acme.test", "finance@acme.test"];
+    const admins = ["next.is.future@icloud.com", "org.admin@acme.test", "org.finance@acme.test"];
     const adminNames = ["Platform Admin", "Acme Admin", "Finance Team"];
 
     // Generate 100+ transactions

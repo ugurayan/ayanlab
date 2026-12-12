@@ -174,7 +174,7 @@ export function DressModalContent({ data, onDataChange, onClose }: DressModalCon
               `}
             >
               {data.selectedDressType === type.id && (
-                <div className="absolute top-2 right-2 bg-green-500 rounded-full p-1">
+                <div className="absolute top-2 right-2 bg-success rounded-full p-1">
                   <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
@@ -211,7 +211,7 @@ export function DressModalContent({ data, onDataChange, onClose }: DressModalCon
           <div>
             <div className="text-xs text-slate-500 mb-1">Dress Item</div>
             <select
-              className="w-full rounded-2xl border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/5"
+              className="w-full rounded-2xl border border-slate-200 bg-canvas px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-action/5"
               value={selectedItem}
               onChange={(e) => setSelectedItem(e.target.value)}
             >
@@ -224,7 +224,7 @@ export function DressModalContent({ data, onDataChange, onClose }: DressModalCon
           <div>
             <div className="text-xs text-slate-500 mb-1">Color</div>
             <select
-              className="w-full rounded-2xl border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/5"
+              className="w-full rounded-2xl border border-slate-200 bg-canvas px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-action/5"
               value={selectedColor}
               onChange={(e) => setSelectedColor(e.target.value)}
             >

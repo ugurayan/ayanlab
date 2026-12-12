@@ -4,7 +4,7 @@
 
 | Service | Owns | Exposes |
 |---------|------|---------|
-| **ayanlab-platform** | Login, JWT, RBAC, apps, profiles, subscriptions, billing, email/SMS/kafka/GCS | `/auth/api/**`, `/core/api/**` on one JVM — bkz. [`README.platform.md`](../README.platform.md) |
+| **ayanlab-platform** | Login, JWT, RBAC, apps, profiles, subscriptions, billing, email/SMS/kafka/GCS | `/core/api/**`, `/core/api/**` on one JVM — bkz. [`README.platform.md`](../README.platform.md) |
 
 **Other products** (vault, pms, crm, …) keep their own DB schema; they validate JWT from platform and call platform HTTP APIs for shared data.
 
@@ -35,4 +35,4 @@ Public edge: host port `8102` (API), `3102` (UI) — [`docs/PORTS.md`](PORTS.md)
 ENV=local ./scripts/up-platform.sh
 ```
 
-Health: `POST http://localhost:8102/auth/api/login`, Swagger `http://localhost:8102/swagger-ui/index.html`
+Health: `POST http://localhost:8102/core/api/login`, Swagger `http://localhost:8102/swagger-ui/index.html`

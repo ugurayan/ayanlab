@@ -136,7 +136,7 @@ export function Step4Requirements({ formData, updateFormData, onNext, onBack, ca
     <div className="space-y-6">
       <WizardStepHeader title={s.title} subtitle={s.subtitle} />
 
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-6">
+      <div className="bg-canvas rounded-2xl border border-slate-200 p-6 space-y-6">
         {/* Required Skills: multi-select + list with expertise & experience */}
         <div>
           <WizardSectionTitle title={s.requiredSkills} description={s.requiredSkillsHint} required />
@@ -150,7 +150,7 @@ export function Step4Requirements({ formData, updateFormData, onNext, onBack, ca
                 <button
                   type="button"
                   onClick={() => setSkillsOpen((o) => !o)}
-                  className="w-full flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-left text-sm text-slate-700 hover:border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-canvas px-3 py-2.5 text-left text-sm text-slate-700 hover:border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 >
                   <span className="truncate">
                     {skillsLoading
@@ -168,7 +168,7 @@ export function Step4Requirements({ formData, updateFormData, onNext, onBack, ca
                 {skillsOpen && (
                   <>
                     <div className="fixed inset-0 z-[5]" aria-hidden onClick={() => setSkillsOpen(false)} />
-                    <div className="absolute z-10 mt-1 w-full rounded-xl border border-slate-200 bg-white shadow-lg" style={{ minHeight: '200px' }}>
+                    <div className="absolute z-10 mt-1 w-full rounded-xl border border-slate-200 bg-canvas shadow-lg" style={{ minHeight: '200px' }}>
                       <div className="p-2 border-b border-slate-100">
                         <div className="relative">
                           <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
@@ -235,7 +235,7 @@ export function Step4Requirements({ formData, updateFormData, onNext, onBack, ca
                   </div>
                   <ul className="divide-y divide-slate-100">
                     {skillRequirements.map((req) => (
-                      <li key={req.skillId} className="grid grid-cols-12 gap-2 items-center px-3 py-2 bg-white hover:bg-slate-50/50">
+                      <li key={req.skillId} className="grid grid-cols-12 gap-2 items-center px-3 py-2 bg-canvas hover:bg-slate-50/50">
                         <div className="col-span-4 text-sm font-medium text-slate-800">{getSkillName(req)}</div>
                         <div className="col-span-4">
                           <select
@@ -309,7 +309,7 @@ export function Step4Requirements({ formData, updateFormData, onNext, onBack, ca
             <select
               value={langToAdd}
               onChange={(e) => setLangToAdd(e.target.value)}
-              className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 min-w-[140px]"
+              className="rounded-xl border border-slate-200 bg-canvas px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 min-w-[140px]"
             >
               <option value="">{s.selectLanguage}</option>
               {LANGUAGE_OPTIONS.map((lang) => (
@@ -321,7 +321,7 @@ export function Step4Requirements({ formData, updateFormData, onNext, onBack, ca
             <select
               value={levelToAdd}
               onChange={(e) => setLevelToAdd(e.target.value)}
-              className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 min-w-[100px]"
+              className="rounded-xl border border-slate-200 bg-canvas px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 min-w-[100px]"
             >
               {PROFICIENCY_LEVELS.map((l) => (
                 <option key={l} value={l}>
@@ -375,7 +375,7 @@ export function Step4Requirements({ formData, updateFormData, onNext, onBack, ca
         <div className="pt-6 mt-6 border-t border-slate-200">
           <WizardFieldLabel>{s.jobDuties}</WizardFieldLabel>
           <textarea
-            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 min-h-[120px]"
+            className="w-full rounded-xl border border-slate-200 bg-canvas px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 min-h-[120px]"
             value={formData.jobDuties}
             onChange={(e) => updateFormData({ jobDuties: e.target.value })}
             placeholder={s.jobDutiesPlaceholder}
@@ -386,7 +386,7 @@ export function Step4Requirements({ formData, updateFormData, onNext, onBack, ca
         <div className="pt-6 mt-6 border-t border-slate-200">
           <WizardFieldLabel>{s.additionalInstructions}</WizardFieldLabel>
           <textarea
-            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 min-h-[100px]"
+            className="w-full rounded-xl border border-slate-200 bg-canvas px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 min-h-[100px]"
             value={formData.otherInstructions}
             onChange={(e) => updateFormData({ otherInstructions: e.target.value })}
             placeholder={s.additionalInstructionsPlaceholder}

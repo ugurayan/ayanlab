@@ -100,12 +100,12 @@ Detay: [`docs/PORTS.md`](docs/PORTS.md).
 ## Demo hesaplar (login)
 
 Seed: platform backend açılışında `default-data.json`.  
-Auth API: `POST http://localhost:8102/auth/api/login` — **application (appKey) ile kullanıcı eşleşmeli**.
+Auth API: `POST http://localhost:8102/core/api/login` — **application (appKey) ile kullanıcı eşleşmeli**.
 
 | UI | URL | Proxy |
 |----|-----|-------|
-| Platform admin | http://localhost:3102 | `/auth` → `:8102` |
-| HRM | http://localhost:3104 | `/auth` → `:8102` (iş verisi mock) |
+| Platform admin | http://localhost:3102 | `/core` → `:8102` |
+| HRM | http://localhost:3104 | `/core` → `:8102` (iş verisi mock) |
 
 ### Platform UI (`:3102`) — app seçimi zorunlu
 
@@ -113,9 +113,10 @@ Auth API: `POST http://localhost:8102/auth/api/login` — **application (appKey)
 |-------------|-------|----------|
 | **Core** | `admin@core.local` | `Admin123!` |
 | **Core** | `ugur.ayan@gmail.com` | `superadmin` |
+| **Core** | `superuser@platform.test` | `password` |
 | **Core** | `ugur.ayan.us@gmail.com` | `admin` |
 | **HRM** | `next.is.future@icloud.com` | `password` |
-| **HRM** | `admin@acme.test` | `password` |
+| **HRM** | `org.admin@acme.test` | `password` |
 
 Yanlış app + doğru şifre yine de `Invalid email or password` döner (ör. Core seçiliyken HRM kullanıcısı).
 
@@ -126,11 +127,11 @@ Auth platform’a gider; ekran verisi mock (`VITE_USE_MOCKS=true`). **Şifre (he
 | Email | Rol |
 |-------|-----|
 | `next.is.future@icloud.com` | `PLATFORM_ADMIN` |
-| `admin@acme.test` | `ORG_ADMIN` |
-| `manager@acme.test` | `LOCATION_MANAGER` |
-| `finance@acme.test` | `ORG_FINANCE` |
-| `agent@staffing.test` | `AGENT_USER` |
-| `notApproved@platform.test` | `WORKER` |
+| `org.admin@acme.test` | `ORG_ADMIN` |
+| `org.manager@acme.test` | `LOCATION_MANAGER` |
+| `org.finance@acme.test` | `ORG_FINANCE` |
+| `agent.approved@staffing.test` | `AGENT_USER` |
+| `not-approved.worker@hrm.test` | `WORKER` (Pending — onaysız senaryo) |
 
 Önerilen sıra: `./run-apps.sh` → **1** veya **2** → **10** (seed) → Platform UI **3→2** veya HRM **4→2**
 
@@ -183,7 +184,7 @@ Host port tablosu yukarıda. 5432/6379 doluysa: [`docs/TROUBLESHOOTING-DOCKER.md
 
 ```bash
 curl -s -o /dev/null -w "%{http_code}\n" \
-  -X POST http://localhost:8102/auth/api/login \
+  -X POST http://localhost:8102/core/api/login \
   -H 'Content-Type: application/json' -d '{}'
 # 400 = servis ayakta (body eksik). Empty response = backend çöküyor → loglara bak.
 ```
@@ -196,7 +197,7 @@ docker logs -f ayanlab-platform-backend
 |---|-----|
 | Swagger | http://localhost:8102/swagger-ui/index.html |
 | OpenAPI | http://localhost:8102/v3/api-docs |
-| Login | `POST` http://localhost:8102/auth/api/login |
+| Login | `POST` http://localhost:8102/core/api/login |
 
 Diğer backend Swagger adresleri: [`docs/API-SWAGGER.md`](docs/API-SWAGGER.md).
 

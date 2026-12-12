@@ -1,7 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../i18n/locale_catalog.dart';
 
 /// Mock session: no API, login just flips a flag and stores a display name.
 class SessionNotifier extends ChangeNotifier {
@@ -45,46 +48,25 @@ class SessionNotifier extends ChangeNotifier {
   }
 }
 
+/// Keeps intl date/number formatting (DateFormat without an explicit locale) in step with the UI language.
+void _applyIntlLocale(String? tag) {
+  Intl.defaultLocale = tag ?? WidgetsBinding.instance.platformDispatcher.locale.toLanguageTag();
+}
+
 /// Active app locale; null means "follow the system".
 class LocaleNotifier extends ChangeNotifier {
   LocaleNotifier(this._prefs);
 
   final SharedPreferences _prefs;
 
-  static const _keyLanguage = 'app.language';
+  static const _keyLanguage = 'ayanlab.language';
+  static const _legacyKeyLanguage = 'app.language';
 
-  /// Supported language tags (matches the ARB files).
-  static const supportedTags = <String>[
-    'en', 'zh', 'hi', 'es', 'ar', 'fr', 'bn', 'pt', 'id', 'ur', 'ru', 'de', 'ja', 'pcm', 'mr', 'vi', 'te', 'sw', 'ha', 'it', 'pl', 'uk', 'ro', 'nl', 'tr',
-  ];
+  /// Same 25 codes as HRM UI / `locales/ayanlab-locales.json`.
+  static const supportedTags = appLanguageCodes;
 
-  static const displayNames = <String, String>{
-    'en': 'English',
-    'zh': '中文 (Mandarin Chinese)',
-    'hi': 'हिन्दी (Hindi)',
-    'es': 'Español (Spanish)',
-    'ar': 'العربية (Standard Arabic)',
-    'fr': 'Français (French)',
-    'bn': 'বাংলা (Bengali)',
-    'pt': 'Português (Portuguese)',
-    'id': 'Bahasa Indonesia (Indonesian)',
-    'ur': 'اردو (Urdu)',
-    'ru': 'Русский (Russian)',
-    'de': 'Deutsch (German)',
-    'ja': '日本語 (Japanese)',
-    'pcm': 'Nigerian Pidgin',
-    'mr': 'मराठी (Marathi)',
-    'vi': 'Tiếng Việt (Vietnamese)',
-    'te': 'తెలుగు (Telugu)',
-    'sw': 'Kiswahili (Swahili)',
-    'ha': 'Hausa',
-    'it': 'Italiano (Italian)',
-    'pl': 'Polski (Polish)',
-    'uk': 'Українська (Ukrainian)',
-    'ro': 'Română (Romanian)',
-    'nl': 'Nederlands (Dutch)',
-    'tr': 'Türkçe (Turkish)',
-  };
+  /// English UI labels; picker uses [localeOptionLabel] for the active UI language.
+  static final displayNames = localeDisplayNames();
 
   String? _tag;
 
@@ -93,16 +75,32 @@ class LocaleNotifier extends ChangeNotifier {
   Locale? get locale => _tag == null ? null : Locale(_tag!);
 
   void restore() {
-    _tag = _prefs.getString(_keyLanguage);
+    var stored = _prefs.getString(_keyLanguage);
+    if (stored == null || !isAppLanguage(stored)) {
+      final legacy = _prefs.getString(_legacyKeyLanguage);
+      if (legacy != null && isAppLanguage(legacy)) {
+        stored = legacy;
+        _prefs.setString(_keyLanguage, legacy);
+        _prefs.remove(_legacyKeyLanguage);
+      } else {
+        stored = null;
+      }
+    }
+    _tag = stored;
+    _applyIntlLocale(stored);
     notifyListeners();
   }
 
   void setTag(String? tag) {
+    if (tag != null && !isAppLanguage(tag)) return;
     _tag = tag;
+    _applyIntlLocale(tag);
     if (tag == null) {
       _prefs.remove(_keyLanguage);
+      _prefs.remove(_legacyKeyLanguage);
     } else {
       _prefs.setString(_keyLanguage, tag);
+      _prefs.remove(_legacyKeyLanguage);
     }
     notifyListeners();
   }

@@ -111,8 +111,8 @@ export function StaffingScreen<T extends { id: string }>(props: {
         </CardContent>
       </Card>
       {draft && (
-        <div className="fixed inset-0 z-40 bg-slate-900/40 flex items-center justify-center p-4">
-          <form onSubmit={onSave} className="bg-white rounded-3xl p-6 w-full max-w-xl space-y-3 max-h-[90vh] overflow-auto">
+        <div className="fixed inset-0 z-40 bg-overlay/40 flex items-center justify-center p-4">
+          <form onSubmit={onSave} className="bg-canvas rounded-3xl p-6 w-full max-w-xl space-y-3 max-h-[90vh] overflow-auto">
             <div className="text-lg font-semibold">{draft.id ? "Edit" : "Create"}</div>
             {props.fields.map((field) => (
               <label key={field.key} className="block text-sm">

@@ -1,6 +1,13 @@
 import type { CurrentSession } from "../api/types";
 
+export function isSuperAdmin(session: CurrentSession | null | undefined): boolean {
+  const roles = session?.authorization?.roleCodes ?? [];
+  return roles.some((r) => r.toUpperCase() === "SUPER_ADMIN");
+}
+
+/** Platform UI full access: SUPER_ADMIN (god) or legacy ADMIN. */
 export function isPlatformAdmin(session: CurrentSession | null | undefined): boolean {
+  if (isSuperAdmin(session)) return true;
   const roles = session?.authorization?.roleCodes ?? [];
   return roles.some((r) => r.toUpperCase() === "ADMIN");
 }

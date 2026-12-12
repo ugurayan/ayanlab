@@ -10,6 +10,8 @@ import com.ayanlab.core.exception.CoreException;
 import com.ayanlab.core.repository.*;
 import com.ayanlab.core.util.IdGenerator;
 import com.ayanlab.core.util.PermissionCodes;
+import com.ayanlab.core.util.SystemActorIds;
+import org.springframework.beans.factory.annotation.Value;
 import com.ayanlab.core.util.ProfileSlugHelper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -30,6 +32,13 @@ import java.util.*;
 @RequiredArgsConstructor
 public class AuthorizationCatalogImportService {
 
+    /**
+     * When true, a catalog publish also updates the password of users that already exist (matched by email + app).
+     * Off by default so production accounts are never reset by a startup publish. Dev/test only.
+     */
+    @Value("${platform.authz.catalog.sync-existing-passwords:${AUTHZ_CATALOG_SYNC_PASSWORDS:false}}")
+    private boolean syncExistingPasswords;
+
     private final AppRepository appRepository;
     private final OrganizationRepository organizationRepository;
     private final ApplicationOrganizationRepository applicationOrganizationRepository;
@@ -46,6 +55,9 @@ public class AuthorizationCatalogImportService {
     private final ProfileRoleRepository profileRoleRepository;
     private final ProfilePolicyGroupRepository profilePolicyGroupRepository;
     private final ProfilePermissionRepository profilePermissionRepository;
+    private final ProfileUserTypeRepository profileUserTypeRepository;
+    private final ProfileResourceScopeRepository profileResourceScopeRepository;
+    private final UserDetailRepository userDetailRepository;
     private final PasswordEncoder passwordEncoder;
 
     public record ImportResult(String appCode, int organizations, int permissions, int policyGroups,
@@ -78,7 +90,7 @@ public class AuthorizationCatalogImportService {
         for (OrganizationSpec spec : catalog.organizationsOrEmpty()) {
             Organization org = organizationRepository.findFirstByCode(spec.code()).orElseGet(() -> {
                 Organization created = Organization.builder().code(spec.code()).name(spec.name()).description(spec.description()).build();
-                created.setId(stableOrganizationId(spec.code()));
+                created.setId(spec.id() != null && !spec.id().isBlank() ? UUID.fromString(spec.id()) : stableOrganizationId(spec.code()));
                 created.markNew();
                 c.organizations++;
                 return organizationRepository.save(created);
@@ -175,21 +187,43 @@ public class AuthorizationCatalogImportService {
 
     private void importUsers(App app, AppAuthorizationCatalog catalog, Map<String, Organization> orgs,
                              Map<String, Role> roles, Map<String, PolicyGroup> groups, Counter c) {
-        for (UserSpec spec : catalog.usersOrEmpty()) {
+        List<UserSpec> ordered = new ArrayList<>(catalog.usersOrEmpty());
+        ordered.sort(Comparator.comparing((UserSpec u) -> !Boolean.TRUE.equals(u.systemActor())));
+
+        UUID systemProfileId = null;
+        for (UserSpec spec : ordered) {
+            boolean systemActor = Boolean.TRUE.equals(spec.systemActor());
             String email = spec.email().trim();
+            if (Boolean.TRUE.equals(spec.demo())) {
+                resetDemoUser(app, email, spec);
+            }
             Organization org = spec.organizationCode() != null ? orgs.get(spec.organizationCode()) : null;
 
-            User user = userRepository.findByEmailAndAppId(email, app.getId()).orElseGet(() -> {
+            UUID desiredUserId = parseUuid(spec.id()).orElseGet(() -> systemActor ? SystemActorIds.userId(app.getCode()) : null);
+            UUID desiredProfileId = parseUuid(spec.profileId()).orElseGet(() -> systemActor ? SystemActorIds.profileId(app.getCode()) : null);
+
+            User user = userRepository.findByEmailAndAppId(email, app.getId()).map(existing -> {
+                if (syncExistingPasswords && spec.password() != null && !spec.password().isBlank()) {
+                    existing.setPassword(passwordEncoder.encode(spec.password()));
+                    return userRepository.save(existing);
+                }
+                return existing;
+            }).orElseGet(() -> {
                 User created = User.builder()
                     .appId(app.getId())
                     .email(email)
-                    .password(passwordEncoder.encode(spec.password()))
-                    .firstName(spec.firstName())
-                    .lastName(spec.lastName())
+                    .password(passwordEncoder.encode(spec.password() != null ? spec.password() : "password"))
+                    .firstName(spec.firstName() != null ? spec.firstName() : "System")
+                    .lastName(spec.lastName() != null ? spec.lastName() : "Actor")
                     .mobile(spec.mobile())
                     .birthDate(spec.birthDate() != null ? spec.birthDate() : "1970-01-01")
                     .build();
-                IdGenerator.assignIfAbsent(created);
+                if (desiredUserId != null) {
+                    created.setId(desiredUserId);
+                    created.markNew();
+                } else {
+                    IdGenerator.assignIfAbsent(created);
+                }
                 c.users++;
                 return userRepository.save(created);
             });
@@ -199,18 +233,25 @@ public class AuthorizationCatalogImportService {
                 applicationUserRepository.save(link);
             }
 
-            UserProfile profile = profileRepository.findByUserIdAndAppId(user.getId(), app.getId()).orElseGet(() -> {
+            final UUID userId = user.getId();
+            final UUID fixedProfileId = desiredProfileId;
+            UserProfile profile = profileRepository.findByUserIdAndAppId(userId, app.getId()).orElseGet(() -> {
                 UserProfile created = UserProfile.builder()
-                    .userId(user.getId())
+                    .userId(userId)
                     .appId(app.getId())
-                    .profileSlug(spec.profileSlug() != null ? spec.profileSlug() : ProfileSlugHelper.defaultSlug(null))
-                    .profileName(spec.profileName())
+                    .profileSlug(spec.profileSlug() != null ? spec.profileSlug() : (systemActor ? "system" : ProfileSlugHelper.defaultSlug(null)))
+                    .profileName(spec.profileName() != null ? spec.profileName() : (systemActor ? "System" : null))
                     .tenancy(org != null ? ProfileTenancyEnum.ORGANIZATION : parseTenancy(spec.tenancy()))
                     .organizationId(org != null ? org.getId() : null)
-                    .registrationStatus(parseStatus(spec.registrationStatus()))
+                    .registrationStatus(parseStatus(spec.registrationStatus() != null ? spec.registrationStatus() : (systemActor ? "Approved" : null)))
                     .registeredAt(Instant.now())
                     .build();
-                IdGenerator.assignIfAbsent(created);
+                if (fixedProfileId != null) {
+                    created.setId(fixedProfileId);
+                    created.markNew();
+                } else {
+                    IdGenerator.assignIfAbsent(created);
+                }
                 return profileRepository.save(created);
             });
             if (org != null && profile.getOrganizationId() == null) {
@@ -224,9 +265,20 @@ public class AuthorizationCatalogImportService {
                 organizationUserRepository.save(link);
             }
 
+            if (systemActor) {
+                systemProfileId = profile.getId();
+            }
+            UUID approverProfileId = systemProfileId != null ? systemProfileId : profile.getId();
+            boolean approveProfile = systemActor || shouldApproveProfile(spec.registrationStatus());
+            applySeedApprovals(user, profile, approverProfileId, approveProfile);
+
             UUID profileId = profile.getId();
             for (String roleCode : spec.roles() != null ? spec.roles() : List.<String>of()) {
                 Role role = roles.get(roleCode);
+                if (role == null) {
+                    log.warn("[AuthorizationCatalogImport] Unknown role {} for user {}", roleCode, email);
+                    continue;
+                }
                 if (!profileRoleRepository.existsByProfileIdAndRoleId(profileId, role.getId())) {
                     ProfileRole link = ProfileRole.builder().profileId(profileId).roleId(role.getId()).grantedAt(Instant.now()).build();
                     IdGenerator.assignIfAbsent(link);
@@ -236,6 +288,10 @@ public class AuthorizationCatalogImportService {
             }
             for (String groupCode : spec.policyGroups() != null ? spec.policyGroups() : List.<String>of()) {
                 PolicyGroup group = groups.get(groupCode);
+                if (group == null) {
+                    log.warn("[AuthorizationCatalogImport] Unknown policy group {} for user {}", groupCode, email);
+                    continue;
+                }
                 if (!profilePolicyGroupRepository.existsByProfileIdAndPolicyGroupId(profileId, group.getId())) {
                     ProfilePolicyGroup link = ProfilePolicyGroup.builder().profileId(profileId).policyGroupId(group.getId()).grantedAt(Instant.now()).build();
                     IdGenerator.assignIfAbsent(link);
@@ -260,6 +316,97 @@ public class AuthorizationCatalogImportService {
                     c.userGrants++;
                 }
             }
+        }
+        if (systemProfileId == null) {
+            log.warn("[AuthorizationCatalogImport] No systemActor user in catalog for app '{}'; approvedBy fell back to each profile", app.getCode());
+        }
+    }
+
+    /** Email/SMS/name/birth verified for all seed users; profile isApproved only when not Pending. */
+    private void applySeedApprovals(User user, UserProfile profile, UUID approvedByProfileId, boolean approveProfile) {
+        Instant now = Instant.now();
+        user.setIsEmailVerified(true);
+        user.setEmailVerificationDate(now);
+        user.setIsMobileVerified(true);
+        user.setMobileVerificationDate(now.getEpochSecond());
+        user.setFullNameVerified(true);
+        user.setBirthdateVerified(true);
+        user.setIsApproved(true);
+        user.setApprovedBy(approvedByProfileId);
+        user.setApprovedAt(now);
+        userRepository.save(user);
+
+        // Seeds are the source of truth on every start: existing rows are updated too, so a demo
+        // that was Pending in the DB becomes Approved on re-run. Declined / Suspended / Terminated
+        // are explicit admin decisions and are never overwritten by a seed.
+        if (approveProfile) {
+            profile.setIsApproved(true);
+            profile.setApprovedBy(approvedByProfileId);
+            profile.setApprovedAt(now);
+            if (!isAdminDecision(profile.getRegistrationStatus())) {
+                profile.setRegistrationStatus(RegistrationStatusEnum.Approved);
+            }
+        } else {
+            // Intentional Pending demos stay gated on profile.isApproved=false.
+            profile.setIsApproved(false);
+            profile.setApprovedBy(null);
+            profile.setApprovedAt(null);
+            if (!isAdminDecision(profile.getRegistrationStatus())) {
+                profile.setRegistrationStatus(RegistrationStatusEnum.Pending);
+            }
+        }
+        profileRepository.save(profile);
+    }
+
+    private static boolean isAdminDecision(RegistrationStatusEnum status) {
+        return status == RegistrationStatusEnum.Declined
+            || status == RegistrationStatusEnum.Suspended
+            || status == RegistrationStatusEnum.Terminated;
+    }
+
+    private static boolean shouldApproveProfile(String registrationStatus) {
+        if (registrationStatus == null || registrationStatus.isBlank()) {
+            return true;
+        }
+        RegistrationStatusEnum status = parseStatus(registrationStatus);
+        return status != RegistrationStatusEnum.Pending
+            && status != RegistrationStatusEnum.Declined
+            && status != RegistrationStatusEnum.Suspended
+            && status != RegistrationStatusEnum.Terminated;
+    }
+
+    /**
+     * Demo accounts are reset on every platform start: the app-scoped profile with its roles, policy groups,
+     * permissions, user types, details and resource scopes are deleted, the password is rewritten and the
+     * profile is recreated by the regular import below (with its fixed profileId when the catalog gives one).
+     */
+    private void resetDemoUser(App app, String email, UserSpec spec) {
+        userRepository.findByEmailAndAppId(email, app.getId()).ifPresent(existing -> {
+            profileRepository.findByUserIdAndAppId(existing.getId(), app.getId()).ifPresent(profile -> {
+                UUID profileId = profile.getId();
+                profileRoleRepository.deleteByProfileId(profileId);
+                profilePolicyGroupRepository.deleteByProfileId(profileId);
+                profilePermissionRepository.deleteByProfileId(profileId);
+                profileUserTypeRepository.deleteByProfileId(profileId);
+                profileResourceScopeRepository.deleteByProfileId(profileId);
+                userDetailRepository.deleteByProfileId(profileId);
+                profileRepository.delete(profile);
+            });
+            applicationUserRepository.deleteByAppIdAndUserId(app.getId(), existing.getId());
+            existing.setPassword(passwordEncoder.encode(spec.password() != null ? spec.password() : "password"));
+            userRepository.save(existing);
+            log.info("[AuthorizationCatalogImport] demo account reset: {} ({})", email, app.getCode());
+        });
+    }
+
+    private static Optional<UUID> parseUuid(String raw) {
+        if (raw == null || raw.isBlank()) {
+            return Optional.empty();
+        }
+        try {
+            return Optional.of(UUID.fromString(raw.trim()));
+        } catch (IllegalArgumentException ex) {
+            return Optional.empty();
         }
     }
 

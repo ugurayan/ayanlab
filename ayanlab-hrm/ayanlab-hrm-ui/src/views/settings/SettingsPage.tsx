@@ -11,6 +11,16 @@ import {
   type BankAccountType,
   type BankCard
 } from "../../api/services/paymentInstruments";
+import {
+  defaultPreferences,
+  listProfileNotificationPreferences,
+  NOTIFICATION_CHANNEL_KEYS,
+  NOTIFICATION_EVENT_TYPES,
+  saveProfileNotificationPreferences,
+  type NotificationChannelKey,
+  type NotificationEventType,
+  type ProfileNotificationPreference,
+} from "../../api/services/profileNotificationPreferences";
 import { Card, CardContent, CardHeader, CardTitle } from "../../ui/components/Card";
 import { Button } from "../../ui/components/Button";
 import { Input } from "../../ui/components/Input";
@@ -34,6 +44,8 @@ import {
 } from "./i18n";
 import { useAuth } from "../../state/auth";
 import { cn } from "../../lib/cn";
+import { useRegisterGuide } from "../../state/infoDrawer";
+import { SETTINGS_SECTION_GUIDES } from "../../ui/guides/screenGuides";
 
 const sections = ["account", "security", "plan", "notifications", "team", "app", "bank", "cards", "org"] as const;
 type SectionId = typeof sections[number];
@@ -44,6 +56,13 @@ export function SettingsPage() {
   const { user } = useAuth();
 
   const isOrgAdmin = user?.roles.includes("ORG_ADMIN") || user?.roles.includes("PLATFORM_ADMIN");
+
+  const sectionGuide = SETTINGS_SECTION_GUIDES[active] ?? SETTINGS_SECTION_GUIDES.account;
+  useRegisterGuide({
+    title: sectionGuide.title,
+    content: sectionGuide.content,
+    quickTips: sectionGuide.quickTips
+  });
 
   return (
     <div className="grid gap-6 lg:grid-cols-[260px_1fr]">
@@ -63,7 +82,7 @@ export function SettingsPage() {
               onClick={() => setActive(sectionId)}
               className={`flex flex-col items-start rounded-2xl px-3 py-2 text-left text-sm border ${
                 active === sectionId
-                  ? "border-slate-900 bg-slate-900 text-white"
+                  ? "border-action bg-action text-white"
                   : "border-transparent text-slate-700 hover:bg-slate-50"
               }`}
             >
@@ -339,7 +358,7 @@ function AccountSettings() {
                     readOnly={!isEdit}
                   />
                   <select
-                    className="rounded-2xl border border-slate-200 px-3 py-2 text-sm bg-white"
+                    className="rounded-2xl border border-slate-200 px-3 py-2 text-sm bg-canvas"
                     value={item.level}
                     onChange={(e) => {
                       if (!isEdit) return;
@@ -429,7 +448,7 @@ function AccountSettings() {
       </Card>
 
       {isConfirmOpen && (
-        <div className="fixed inset-0 z-40 flex items-center justify-center bg-slate-900/40">
+        <div className="fixed inset-0 z-40 flex items-center justify-center bg-overlay/40">
           <div className="w-full max-w-md">
             <Card>
               <CardHeader>
@@ -600,7 +619,7 @@ function BankAccountsSettings() {
               onChange={(e) => setAccountNumber(e.target.value)}
             />
             <select
-              className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm"
+              className="rounded-xl border border-slate-200 bg-canvas px-3 py-2 text-sm"
               value={accountType}
               onChange={(e) => setAccountType(e.target.value as BankAccountType)}
               aria-label={copy.accountType}
@@ -634,7 +653,7 @@ function BankAccountsSettings() {
             {accounts.map((acc) => (
               <div
                 key={acc.id}
-                className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 px-3 py-2 bg-white border-b last:border-b-0 border-slate-100"
+                className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 px-3 py-2 bg-canvas border-b last:border-b-0 border-slate-100"
               >
                 <div>
                   <div className="text-sm font-semibold">{acc.bankName}</div>
@@ -791,7 +810,7 @@ function CreditCardsSettings() {
             {cards.map((card) => (
               <div
                 key={card.id}
-                className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 px-3 py-2 bg-white border-b last:border-b-0 border-slate-100"
+                className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 px-3 py-2 bg-canvas border-b last:border-b-0 border-slate-100"
               >
                 <div>
                   <div className="text-sm font-semibold">
@@ -892,8 +911,8 @@ function SecurityToggle({ label, description, defaultChecked }: { label: string;
       </div>
       <label className="inline-flex items-center cursor-pointer">
         <input type="checkbox" defaultChecked={defaultChecked} className="sr-only" />
-        <span className="h-5 w-9 rounded-full bg-slate-200 relative transition-colors peer-checked:bg-blue-500">
-          <span className="absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white shadow transition-transform" />
+        <span className="h-5 w-9 rounded-full bg-slate-200 relative transition-colors peer-checked:bg-action">
+          <span className="absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-canvas shadow transition-transform" />
         </span>
       </label>
     </div>
@@ -974,9 +993,9 @@ function SecuritySettings() {
                       <div
                         className={cn(
                           "h-full transition-all",
-                          strength <= 1 && "bg-red-500",
+                          strength <= 1 && "bg-error",
                           strength === 2 && "bg-amber-500",
-                          strength >= 3 && "bg-emerald-500"
+                          strength >= 3 && "bg-success"
                         )}
                         style={{ width: `${Math.max(12, (strength / 4) * 100)}%` }}
                       />
@@ -1064,7 +1083,7 @@ function SecuritySettings() {
             <Button
               type="button"
               disabled={!deleteReady}
-              className="bg-red-600 hover:bg-red-700 disabled:bg-slate-200"
+              className="bg-error hover:bg-error/90 disabled:bg-slate-200"
               onClick={() => {
                 setNotice(copy.notices.accountDeleteRequested);
                 setDeleteConfirm("");
@@ -1104,51 +1123,141 @@ function PlanSettings() {
   );
 }
 
-function NotificationRow({ label, description, defaultChecked }: { label: string; description: string; defaultChecked?: boolean }) {
-  return (
-    <div className="flex items-center justify-between gap-3 py-1">
-      <div>
-        <div className="text-sm text-slate-800">{label}</div>
-        <div className="text-xs text-slate-500">{description}</div>
-      </div>
-      <label className="inline-flex items-center cursor-pointer">
-        <input type="checkbox" defaultChecked={defaultChecked} className="sr-only" />
-        <span className="h-5 w-9 rounded-full bg-slate-200 relative">
-          <span className="absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white shadow" />
-        </span>
-      </label>
-    </div>
-  );
-}
-
 function NotificationSettings() {
   const copy = useTranslations(NOTIFICATION_TEXTS);
+  const footer = useTranslations(FOOTER_TEXTS);
+  const [rows, setRows] = useState<ProfileNotificationPreference[]>(() => defaultPreferences());
+  const [baseline, setBaseline] = useState<ProfileNotificationPreference[]>(() => defaultPreferences());
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [savedMsg, setSavedMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      setLoading(true);
+      setError(null);
+      try {
+        const data = await listProfileNotificationPreferences();
+        if (cancelled) return;
+        setRows(data);
+        setBaseline(data);
+      } catch (e) {
+        if (cancelled) return;
+        setError(e instanceof Error ? e.message : copy.loadError);
+        const fallback = defaultPreferences();
+        setRows(fallback);
+        setBaseline(fallback);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [copy.loadError]);
+
+  const toggle = (eventType: NotificationEventType, channel: NotificationChannelKey) => {
+    setSavedMsg(null);
+    setRows((prev) =>
+      prev.map((row) =>
+        row.eventType === eventType ? { ...row, [channel]: !row[channel] } : row
+      )
+    );
+  };
+
+  const onCancel = () => {
+    setRows(baseline);
+    setError(null);
+    setSavedMsg(null);
+  };
+
+  const onSave = async () => {
+    setSaving(true);
+    setError(null);
+    setSavedMsg(null);
+    try {
+      const saved = await saveProfileNotificationPreferences(rows);
+      setRows(saved);
+      setBaseline(saved);
+      setSavedMsg(copy.saved);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : copy.saveError);
+    } finally {
+      setSaving(false);
+    }
+  };
+
   return (
     <Card>
       <CardHeader>
         <CardTitle>{copy.title}</CardTitle>
       </CardHeader>
-      <CardContent className="space-y-6 text-sm">
-        <div>
-          <div className="text-sm font-semibold mb-2">{copy.alerts.title}</div>
-          <div className="space-y-2 max-w-xl">
-            <NotificationRow label={copy.alerts.communication.label} description={copy.alerts.communication.description} defaultChecked />
-            <NotificationRow label={copy.alerts.security.label} description={copy.alerts.security.description} defaultChecked />
-            <NotificationRow label={copy.alerts.meetups.label} description={copy.alerts.meetups.description} />
-          </div>
-        </div>
+      <CardContent className="space-y-4 text-sm">
+        <p className="text-slate-600">{copy.description}</p>
 
-        <div>
-          <div className="text-sm font-semibold mb-2">{copy.activity.title}</div>
-          <div className="space-y-2 max-w-xl">
-            <NotificationRow label={copy.activity.comments.label} description={copy.activity.comments.description} />
-            <NotificationRow label={copy.activity.mentions.label} description={copy.activity.mentions.description} defaultChecked />
-            <NotificationRow label={copy.activity.follows.label} description={copy.activity.follows.description} defaultChecked />
-            <NotificationRow label={copy.activity.replies.label} description={copy.activity.replies.description} defaultChecked />
+        {loading ? (
+          <div className="text-xs text-slate-500">{copy.loading}</div>
+        ) : (
+          <div className="overflow-x-auto border border-slate-200 rounded-2xl">
+            <table className="min-w-full text-sm">
+              <thead>
+                <tr className="bg-slate-50 text-left text-xs font-semibold text-slate-600">
+                  <th className="px-3 py-2.5 font-semibold">{copy.eventColumn}</th>
+                  {NOTIFICATION_CHANNEL_KEYS.map((channel) => (
+                    <th key={channel} className="px-3 py-2.5 text-center font-semibold whitespace-nowrap">
+                      {copy.channels[channel]}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 bg-canvas">
+                {NOTIFICATION_EVENT_TYPES.map((eventType) => {
+                  const row = rows.find((r) => r.eventType === eventType) ?? {
+                    eventType,
+                    sms: false,
+                    email: false,
+                    pullNotification: false,
+                    internalMessage: false,
+                  };
+                  const meta = copy.events[eventType];
+                  return (
+                    <tr key={eventType}>
+                      <td className="px-3 py-2.5 align-top min-w-[14rem]">
+                        <div className="font-medium text-slate-800">{meta.label}</div>
+                        <div className="text-xs text-slate-500">{meta.description}</div>
+                      </td>
+                      {NOTIFICATION_CHANNEL_KEYS.map((channel) => (
+                        <td key={channel} className="px-3 py-2.5 text-center align-middle">
+                          <input
+                            type="checkbox"
+                            className="h-4 w-4 rounded border-slate-300 text-slate-900 focus:ring-action"
+                            checked={Boolean(row[channel])}
+                            onChange={() => toggle(eventType, channel)}
+                            aria-label={`${meta.label} — ${copy.channels[channel]}`}
+                          />
+                        </td>
+                      ))}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
           </div>
-        </div>
+        )}
 
-        <FormFooter />
+        {error && <div className="text-xs text-red-600">{error}</div>}
+        {savedMsg && <div className="text-xs text-emerald-700">{savedMsg}</div>}
+
+        <div className="mt-6 flex justify-end gap-2">
+          <Button variant="secondary" type="button" disabled={saving || loading} onClick={onCancel}>
+            {footer.cancel}
+          </Button>
+          <Button type="button" disabled={saving || loading} onClick={() => void onSave()}>
+            {footer.save}
+          </Button>
+        </div>
       </CardContent>
     </Card>
   );
@@ -1179,13 +1288,13 @@ function TeamSettings() {
 
         <div className="divide-y divide-slate-100 border border-slate-200 rounded-2xl overflow-hidden mt-4">
           {members.map((m) => (
-            <div key={m.id} className="flex items-center justify-between gap-3 px-3 py-2 bg-white">
+            <div key={m.id} className="flex items-center justify-between gap-3 px-3 py-2 bg-canvas">
               <div>
                 <div className="text-sm font-semibold">{m.name}</div>
                 <div className="text-xs text-slate-500">{m.email}</div>
               </div>
               <div className="flex items-center gap-2">
-                <select className="rounded-xl border border-slate-200 px-2 py-1 text-xs bg-white" defaultValue={m.role}>
+                <select className="rounded-xl border border-slate-200 px-2 py-1 text-xs bg-canvas" defaultValue={m.role}>
                   <option value="Admin">{copy.roles.admin}</option>
                   <option value="Write">{copy.roles.write}</option>
                   <option value="Read">{copy.roles.read}</option>
@@ -1233,7 +1342,7 @@ function AppSettings() {
           <div className="space-y-1">
             <label className="text-xs font-semibold text-slate-600">{copy.language}</label>
             <select
-              className="rounded-xl border border-slate-200 px-2 py-1 text-sm bg-white w-full"
+              className="rounded-xl border border-slate-200 px-2 py-1 text-sm bg-canvas w-full"
               value={language}
               onChange={(e) => {
                 const next = e.target.value;
@@ -1250,7 +1359,7 @@ function AppSettings() {
           <div className="space-y-1">
             <label className="text-xs font-semibold text-slate-600">{copy.timeZone}</label>
             <select
-              className="rounded-xl border border-slate-200 px-2 py-1 text-sm bg-white w-full"
+              className="rounded-xl border border-slate-200 px-2 py-1 text-sm bg-canvas w-full"
               value={timeZone}
               onChange={(e) => setTimeZone(e.target.value)}
             >

@@ -136,7 +136,7 @@ function MultiSelectDropdown<T extends string>({
           type="button"
           onClick={() => !disabled && onOpenChange(!open)}
           disabled={disabled}
-          className="w-full flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-left text-sm text-slate-700 hover:border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-60"
+          className="w-full flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-canvas px-3 py-2.5 text-left text-sm text-slate-700 hover:border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-60"
         >
           <span className="truncate">
             {loading ? loadingLabel : total === 0 ? triggerLabel : (selectedCountLabel ? selectedCountLabel(total) : `${total} selected`)}
@@ -146,7 +146,7 @@ function MultiSelectDropdown<T extends string>({
         {open && (
           <>
             <div className="fixed inset-0 z-[5]" aria-hidden onClick={() => onOpenChange(false)} />
-            <div className="absolute z-10 mt-1 w-full rounded-xl border border-slate-200 bg-white shadow-lg py-2 max-h-64 overflow-y-auto">
+            <div className="absolute z-10 mt-1 w-full rounded-xl border border-slate-200 bg-canvas shadow-lg py-2 max-h-64 overflow-y-auto">
               {options.map((opt) => (
                 <label
                   key={opt.id}
@@ -417,7 +417,7 @@ export function Step5Certificates({ formData, updateFormData, onNext, onBack, ca
     <div className="space-y-6">
       <WizardStepHeader title={s.title} subtitle={s.subtitle} />
 
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-6">
+      <div className="bg-canvas rounded-2xl border border-slate-200 p-6 space-y-6">
         {/* Certificates */}
         <div>
           <WizardSectionTitle title={s.certificates} description={s.certificatesHint} />
@@ -472,7 +472,7 @@ export function Step5Certificates({ formData, updateFormData, onNext, onBack, ca
                       <button
                         type="button"
                         onClick={addCustomCertificate}
-                        className="p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-600"
+                        className="p-2 rounded-lg border border-slate-200 bg-canvas hover:bg-slate-50 text-slate-600"
                         aria-label="Add custom certificate"
                       >
                         <Plus className="w-4 h-4" />
@@ -551,7 +551,7 @@ export function Step5Certificates({ formData, updateFormData, onNext, onBack, ca
                   <button
                     type="button"
                     onClick={addCustomDocument}
-                    className="p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-600"
+                    className="p-2 rounded-lg border border-slate-200 bg-canvas hover:bg-slate-50 text-slate-600"
                     aria-label="Add custom document"
                   >
                     <Plus className="w-4 h-4" />
@@ -645,7 +645,7 @@ export function Step5Certificates({ formData, updateFormData, onNext, onBack, ca
                 <button
                   type="button"
                   onClick={addCustomDepartment}
-                  className="p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-600"
+                  className="p-2 rounded-lg border border-slate-200 bg-canvas hover:bg-slate-50 text-slate-600"
                   aria-label="Add custom department"
                 >
                   <Plus className="w-4 h-4" />
@@ -664,7 +664,7 @@ export function Step5Certificates({ formData, updateFormData, onNext, onBack, ca
           <select
             value={referenceCount}
             onChange={(e) => updateFormData({ referenceCount: Number(e.target.value) })}
-            className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 min-w-[120px]"
+            className="rounded-xl border border-slate-200 bg-canvas px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 min-w-[120px]"
           >
             <option value={0}>{c.none}</option>
             {REFERENCE_OPTIONS.map((n) => (

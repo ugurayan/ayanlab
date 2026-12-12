@@ -31,7 +31,7 @@ export function WizardSectionTitle({
     <div className="mb-3 pt-4 border-t border-slate-100 first:border-t-0 first:pt-0">
       <div className="rounded-xl border border-slate-200/60 bg-slate-50/80 px-3 py-2.5 sm:px-4">
         <h3 className="flex items-center gap-2.5 text-base sm:text-lg font-semibold text-slate-900">
-          <span className="inline-block h-6 w-1 shrink-0 rounded-full bg-blue-600" aria-hidden />
+          <span className="inline-block h-6 w-1 shrink-0 rounded-full bg-action" aria-hidden />
           <span>
             {title}
             {required ? <span className="text-red-600 font-bold ml-0.5">*</span> : null}

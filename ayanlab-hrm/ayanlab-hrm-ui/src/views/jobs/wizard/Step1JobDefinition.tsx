@@ -5,6 +5,7 @@ import type { JobFormData } from '../types';
 import type { StepErrors } from './validation';
 import { Button } from '../../../ui/components/Button';
 import { resolveTranslationLanguage, useLanguage } from '../../../state/i18n';
+import type { AppLanguage } from '../../../i18n/localeCatalog';
 import { getContractTypeName } from './i18n/contractTypes';
 import { WizardStepHeader, WizardFieldLabel } from './WizardSectionHeading';
 import { useJobWizardCopy } from '../i18n/wizardTexts';
@@ -41,7 +42,7 @@ export function Step1JobDefinition({ formData, updateFormData, onNext, onBack, c
     <div className="space-y-6">
       <WizardStepHeader title={s.title} subtitle={s.subtitle} />
 
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+      <div className="bg-canvas rounded-2xl border border-slate-200 p-6 space-y-4">
         <div>
           <WizardFieldLabel required>{s.jobTitle}</WizardFieldLabel>
           <Input
@@ -56,7 +57,7 @@ export function Step1JobDefinition({ formData, updateFormData, onNext, onBack, c
         <div>
           <WizardFieldLabel required>{s.jobIndustry}</WizardFieldLabel>
           <select
-            className={`w-full rounded-xl border bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 ${hasError('selectedIndustryId') ? 'border-red-400 focus:ring-red-500' : 'border-slate-200 focus:ring-blue-500'}`}
+            className={`w-full rounded-xl border bg-canvas px-3 py-2 text-sm focus:outline-none focus:ring-2 ${hasError('selectedIndustryId') ? 'border-red-400 focus:ring-red-500' : 'border-slate-200 focus:ring-blue-500'}`}
             value={formData.selectedIndustryId}
             onChange={(e) => {
               updateFormData({ 
@@ -78,7 +79,7 @@ export function Step1JobDefinition({ formData, updateFormData, onNext, onBack, c
         <div>
           <WizardFieldLabel required>{s.jobRole}</WizardFieldLabel>
           <select
-            className={`w-full rounded-xl border bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 ${hasError('selectedRoleId') ? 'border-red-400 focus:ring-red-500' : 'border-slate-200 focus:ring-blue-500'}`}
+            className={`w-full rounded-xl border bg-canvas px-3 py-2 text-sm focus:outline-none focus:ring-2 ${hasError('selectedRoleId') ? 'border-red-400 focus:ring-red-500' : 'border-slate-200 focus:ring-blue-500'}`}
             value={formData.selectedRoleId}
             onChange={(e) => updateFormData({ selectedRoleId: e.target.value })}
             disabled={!formData.selectedIndustryId}
@@ -102,7 +103,7 @@ export function Step1JobDefinition({ formData, updateFormData, onNext, onBack, c
         <div>
           <WizardFieldLabel required>{s.jobDescription}</WizardFieldLabel>
           <textarea
-            className={`w-full rounded-xl border bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 min-h-[120px] ${hasError('description') ? 'border-red-400 focus:ring-red-500' : 'border-slate-200 focus:ring-blue-500'}`}
+            className={`w-full rounded-xl border bg-canvas px-3 py-2 text-sm focus:outline-none focus:ring-2 min-h-[120px] ${hasError('description') ? 'border-red-400 focus:ring-red-500' : 'border-slate-200 focus:ring-blue-500'}`}
             value={formData.description}
             onChange={(e) => updateFormData({ description: e.target.value })}
             placeholder={s.descriptionPlaceholder}
@@ -113,14 +114,14 @@ export function Step1JobDefinition({ formData, updateFormData, onNext, onBack, c
         <div>
           <WizardFieldLabel required>{s.contractType}</WizardFieldLabel>
           <select
-            className={`w-full rounded-xl border bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 ${hasError('selectedContractTypeId') ? 'border-red-400 focus:ring-red-500' : 'border-slate-200 focus:ring-blue-500'}`}
+            className={`w-full rounded-xl border bg-canvas px-3 py-2 text-sm focus:outline-none focus:ring-2 ${hasError('selectedContractTypeId') ? 'border-red-400 focus:ring-red-500' : 'border-slate-200 focus:ring-blue-500'}`}
             value={formData.selectedContractTypeId}
             onChange={(e) => updateFormData({ selectedContractTypeId: e.target.value })}
           >
             <option value="">{c.selectContract}</option>
             {contractTypes?.map((type) => (
               <option key={type.id} value={type.id}>
-                {getContractTypeName(type.id, resolveTranslationLanguage(language))}
+                {getContractTypeName(type.id, resolveTranslationLanguage(language) as AppLanguage)}
               </option>
             ))}
           </select>

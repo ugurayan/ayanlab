@@ -35,7 +35,10 @@ public class InternalAuthorizationCatalogController extends BaseController {
                 Map.of("appCode", String.valueOf(catalog.appCode())), null);
         try {
             internalTokenGuard.require(token);
+            log.info("[InternalAuthorizationCatalog] Received catalog for app '{}' ({} users)", catalog.appCode(),
+                    catalog.users() == null ? 0 : catalog.users().size());
             AuthorizationCatalogImportService.ImportResult result = importService.importCatalog(catalog);
+            log.info("[InternalAuthorizationCatalog] Imported catalog for app '{}': {}", catalog.appCode(), result);
             ResponseEntity<ApiResponse<AuthorizationCatalogImportService.ImportResult>> response = okBody(result, call.context());
             call.trace().success(Map.of("success", true));
             return response;

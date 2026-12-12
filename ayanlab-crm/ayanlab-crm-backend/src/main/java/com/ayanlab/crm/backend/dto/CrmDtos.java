@@ -1,0 +1,110 @@
+package com.ayanlab.crm.backend.dto;
+
+import com.ayanlab.crm.backend.domain.CrmEnums.*;
+import com.ayanlab.crm.backend.domain.DocumentLine;
+
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+/** Request and view records for the CRM REST API. */
+public final class CrmDtos {
+
+    private CrmDtos() {}
+
+    public record CompanyRequest(String name, String tradingName, String phone, String mobile, String fax,
+                                 String email, String website, String addressLine1, String addressLine2,
+                                 String city, String state, String postalCode, String country, String taxId,
+                                 Integer paymentDueDays, String description, String industry,
+                                 Boolean publishToFeed, List<String> tags) {}
+
+    public record ContactRequest(String firstName, String lastName, String jobTitle, String email, String mobile,
+                                 String whatsapp, String workPhone, String fax, String website, String addressLine1,
+                                 String city, String state, String postalCode, String country, String description,
+                                 String externalId, Boolean starred, Integer paymentDueDays, UUID companyId,
+                                 List<String> tags) {}
+
+    public record OpportunityRequest(String name, UUID companyId, UUID contactId, BigDecimal expectedAmount,
+                                     String currency, String stage, LocalDate expectedCloseDate, String details,
+                                     List<String> tags) {}
+
+    public record StageRequest(String stage) {}
+
+    public record ProductRequest(String sku, String name, BigDecimal unitPrice, String currency,
+                                 BigDecimal taxRate, String description, Boolean active) {}
+
+    public record LineRequest(LineType lineType, UUID productId, String title, String description,
+                              BigDecimal quantity, BigDecimal unitPrice, BigDecimal taxRate, Integer sortOrder) {}
+
+    public record QuoteRequest(String subject, UUID companyId, UUID contactId, UUID opportunityId,
+                               QuoteStatus status, Boolean pricesIncludeTax, DiscountType discountType,
+                               BigDecimal discountValue, String currency, LocalDate validUntil,
+                               List<LineRequest> lines, List<String> tags) {}
+
+    public record OrderRequest(OrderDirection direction, OrderStatus status, UUID companyId, String currency,
+                               LocalDate orderDate, LocalDate dueDate, String notes, List<LineRequest> lines,
+                               List<String> tags) {}
+
+    public record StatusRequest(String status) {}
+
+    /** A document header plus its priced lines. */
+    public record DocumentDetail<T>(T document, List<DocumentLine> lines) {}
+
+    public record NoteRequest(String body) {}
+
+    public record ReminderRequest(String title, String details, Instant dueAt, RecordType recordType,
+                                  UUID recordId, Boolean done) {}
+
+    public record AttachmentView(UUID id, RecordType recordType, UUID recordId, String fileName,
+                                 String contentType, long sizeBytes, Instant createdAt, UUID ownerProfileId) {}
+
+    public record GranteeRef(GranteeType type, UUID id) {}
+
+    public record AccessRequest(List<GranteeRef> editors, List<GranteeRef> readers, UUID ownerProfileId) {}
+
+    public record GranteeView(GranteeType type, UUID id, String name) {}
+
+    public record AccessView(UUID ownerProfileId, String ownerName, List<GranteeView> editors,
+                             List<GranteeView> readers) {}
+
+    public record DepartmentRequest(String name, String code) {}
+
+    public record MemberRequest(UUID departmentId, String displayName, String jobTitle, Boolean active) {}
+
+    public record AccessProfileRequest(String name, String description, List<String> modules) {}
+
+    public record MemberAccessRequest(UUID accessProfileId) {}
+
+    public record TagRequest(String name, String color) {}
+
+    public record TagAssignRequest(List<String> tags) {}
+
+    public record PreferencesRequest(Map<String, String> preferences) {}
+
+    public record FeedbackRequest(String message) {}
+
+    // ----- Teamgram parity: leads, tasks/activities, helpdesk, feed, contracts, forms, settings -----
+    public record LeadRequest(String name, String companyName, String contactName, String email, String phone,
+                              String source, String status, String rating, String industry, String region,
+                              BigDecimal estimatedValue, String currency, String lossReason, UUID companyId,
+                              String description) {}
+    public record LeadStatusRequest(String status, String lossReason) {}
+    public record ActivityRequest(String subject, String kind, String status, Instant dueAt, UUID assigneeProfileId,
+                                  String relatedType, UUID relatedId, Integer durationMinutes, String notes) {}
+    public record TicketRequest(String subject, String description, String status, String priority, String source,
+                                String type, String category, UUID companyId, UUID contactId,
+                                UUID assigneeProfileId) {}
+    public record PostRequest(String body, String relatedType, UUID relatedId, Boolean pinned) {}
+    public record CommentRequest(String body) {}
+    public record ContractRequest(String title, String status, UUID companyId, UUID contactId, LocalDate startDate,
+                                  LocalDate endDate, BigDecimal value, String currency, String notes) {}
+    public record FormRequest(String name, String description, String category, String fieldsJson, Boolean published) {}
+    public record FormSubmitRequest(String payloadJson) {}
+    public record LookupRequest(String kind, String code, String label, Integer sortOrder, Boolean active) {}
+    public record EmailTemplateRequest(String name, String subject, String body) {}
+    public record WebhookRequest(String name, String url, String eventType, Boolean active) {}
+    public record GoalRequest(String name, String metric, BigDecimal target, String period, Boolean active) {}
+}

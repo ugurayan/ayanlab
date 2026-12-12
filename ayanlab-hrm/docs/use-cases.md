@@ -6,10 +6,10 @@ This document maps product use cases to platform responsibilities vs. HRM backen
 
 | Concern | Owner | Notes |
 |--------|--------|--------|
-| Users, login, JWT | **Platform** (`/auth/api`) | Single identity per person |
+| Users, login, JWT | **Platform** (`/core/api`) | Single identity per person |
 | Profiles, org membership, roles, permissions, policy groups | **Platform** | Scoped by application (`hrm`), organization, and profile |
 | Worker profile payloads (education, skills, documents, …) | **HRM backend** (`/hrm/api`) | Linked by `profileId`, `orgId`, `workerId`, `platformUserId` |
-| Permission enforcement | **Platform JWT** + **HRM service** | Controllers use `@RequirePermission`; services call platform `GET /auth/api/authorization/effective` before mutating data |
+| Permission enforcement | **Platform JWT** + **HRM service** | Controllers use `@RequirePermission`; services call platform `GET /core/api/authorization/effective` before mutating data |
 
 ---
 
@@ -24,7 +24,7 @@ This document maps product use cases to platform responsibilities vs. HRM backen
 - Define application roles (`ADMIN`, `AGENT_USER`, `ORG_FINANCE`, `WORKER`, …) and map them to policy groups.
 - Assign users to profiles under organizations with those roles.
 - Department personas (e.g. finance-only UI) are modeled as policy groups such as `HRM_FINANCE_ONLY` in `authz/policy-groups.json`.
-- CRUD for users, roles, permissions, organizations: Platform Admin UI → `/auth/api/*`.
+- CRUD for users, roles, permissions, organizations: Platform Admin UI → `/core/api/*`.
 
 **HRM backend:**
 

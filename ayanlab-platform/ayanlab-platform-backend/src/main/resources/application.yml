@@ -13,7 +13,9 @@ spring:
 
   jpa:
     hibernate:
-      ddl-auto: update
+      # update (default, keeps data) | create-drop (drops and recreates core tables on shutdown/startup).
+      # Set PLATFORM_DDL_AUTO=create-drop only for a disposable database.
+      ddl-auto: ${PLATFORM_DDL_AUTO:update}
       naming:
         implicit-strategy: org.hibernate.boot.model.naming.ImplicitNamingStrategyComponentPathImpl
         physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
@@ -104,13 +106,32 @@ ayanlabs:
     enabled: ${AUTHZ_CACHE_ENABLED:true}
     key-prefix: platform
     ttl: ${AUTHZ_CACHE_TTL:1h}
-    api-base: /auth/api
+    api-base: /core/api
     source: local
     redis:
       host: ${SPRING_DATA_REDIS_HOST:localhost}
       port: ${SPRING_DATA_REDIS_PORT:6379}
       password: ${SPRING_DATA_REDIS_PASSWORD:}
       database: ${SPRING_DATA_REDIS_DATABASE:0}
+  infra:
+    cache:
+      redis-enabled: ${AYANLAB_CACHE_REDIS_ENABLED:true}
+      key-prefix: ${AYANLAB_CACHE_KEY_PREFIX:platform:cache:}
+      default-ttl: ${AYANLAB_CACHE_DEFAULT_TTL:5m}
+    otp:
+      code-length: 6
+      max-requests-per-window: ${AYANLAB_OTP_MAX_REQUESTS:5}
+      rate-limit-window: ${AYANLAB_OTP_RATE_WINDOW:15m}
+      challenge-ttl: ${AYANLAB_OTP_CHALLENGE_TTL:10m}
+      log-code-when-unsent: ${AYANLAB_OTP_LOG_CODE:true}
+      message-template: "Your verification code is {code}"
+    fcm:
+      enabled: ${AYANLAB_FCM_ENABLED:false}
+      project-id: ${AYANLAB_FCM_PROJECT_ID:${GCP_PROJECT_ID:}}
+      credentials-resource: ${AYANLAB_FCM_CREDENTIALS:${GCP_CREDENTIALS_RESOURCE:}}
+    upload:
+      exif-strip-enabled: ${AYANLAB_EXIF_STRIP_ENABLED:true}
+      default-folder: ${AYANLAB_UPLOAD_FOLDER:uploads/}
 
 springdoc:
   api-docs:
@@ -129,6 +150,41 @@ server:
 platform:
   # Shared secret for service-to-service calls (app catalogs → /core/api/internal/**). Empty = disabled.
   internal-token: ${PLATFORM_INTERNAL_TOKEN:}
+  oauth:
+    public-base-url: ${OAUTH_PUBLIC_BASE_URL:${PLATFORM_PUBLIC_BASE_URL:http://localhost:8102}}
+    providers:
+      google:
+        enabled: ${OAUTH_GOOGLE_ENABLED:false}
+        client-id: ${OAUTH_GOOGLE_CLIENT_ID:}
+        client-secret: ${OAUTH_GOOGLE_CLIENT_SECRET:}
+        authorization-uri: https://accounts.google.com/o/oauth2/v2/auth
+        token-uri: https://oauth2.googleapis.com/token
+        user-info-uri: https://openidconnect.googleapis.com/v1/userinfo
+        scope: openid email profile
+      facebook:
+        enabled: ${OAUTH_FACEBOOK_ENABLED:false}
+        client-id: ${OAUTH_FACEBOOK_CLIENT_ID:}
+        client-secret: ${OAUTH_FACEBOOK_CLIENT_SECRET:}
+        authorization-uri: https://www.facebook.com/v19.0/dialog/oauth
+        token-uri: https://graph.facebook.com/v19.0/oauth/access_token
+        user-info-uri: https://graph.facebook.com/me
+        scope: email public_profile
+      github:
+        enabled: ${OAUTH_GITHUB_ENABLED:false}
+        client-id: ${OAUTH_GITHUB_CLIENT_ID:}
+        client-secret: ${OAUTH_GITHUB_CLIENT_SECRET:}
+        authorization-uri: https://github.com/login/oauth/authorize
+        token-uri: https://github.com/login/oauth/access_token
+        user-info-uri: https://api.github.com/user
+        scope: read:user user:email
+      linkedin:
+        enabled: ${OAUTH_LINKEDIN_ENABLED:false}
+        client-id: ${OAUTH_LINKEDIN_CLIENT_ID:}
+        client-secret: ${OAUTH_LINKEDIN_CLIENT_SECRET:}
+        authorization-uri: https://www.linkedin.com/oauth/v2/authorization
+        token-uri: https://www.linkedin.com/oauth/v2/accessToken
+        user-info-uri: https://api.linkedin.com/v2/userinfo
+        scope: openid profile email
   db:
     seed:
       surface: platform
@@ -141,3 +197,18 @@ platform:
     load-bank-routing-catalog: true
     load-country-catalog: true
     load-language-catalog: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  tracing:
+    sampling:
+      # Off by default for local; set OTEL_SAMPLE_PROBABILITY=1.0 (+ enable export) in deployed envs.
+      probability: ${OTEL_SAMPLE_PROBABILITY:0.0}
+  otlp:
+    tracing:
+      export:
+        enabled: ${OTEL_EXPORTER_OTLP_ENABLED:false}
+      endpoint: ${OTEL_EXPORTER_OTLP_ENDPOINT:http://localhost:4318/v1/traces}

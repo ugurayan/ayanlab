@@ -16,6 +16,8 @@
         "hrm:dashboard:read",
         "hrm:profile:read", "hrm:profile:update",
         "hrm:inbox:read", "hrm:inbox:create",
+        "hrm:messages:read", "hrm:messages:create",
+        "hrm:notifications:read", "hrm:notifications:update",
         "hrm:support:read", "hrm:support:create",
         "hrm:settings:read",
         "hrm:education:read", "hrm:education:create", "hrm:education:update",
@@ -40,7 +42,14 @@
         "hrm:profile_locations:*",
         "hrm:worker_skills:*",
         "hrm:worker_certificates:*",
-        "hrm:documents:*"
+        "hrm:documents:*",
+        "hrm:onboarding:*",
+        "hrm:attire_verifications:read", "hrm:attire_verifications:create",
+        "hrm:skill_assessments:read", "hrm:skill_assessments:create",
+        "hrm:quizzes:read", "hrm:quizzes:create",
+        "hrm:position_access:read", "hrm:position_access:create", "hrm:position_access:update",
+        "hrm:earnings:read",
+        "hrm:referrals:*"
       ]
     },
     {
@@ -51,6 +60,7 @@
         "hrm:dashboard:read",
         "hrm:finance:*",
         "hrm:transactions:*",
+        "hrm:earnings:read",
         "hrm:settings:read"
       ]
     },
@@ -64,13 +74,13 @@
       "code": "HRM_ORG_READ",
       "name": "Organizations Read",
       "description": "mock org:read",
-      "permissions": ["hrm:organizations:read", "hrm:legal_entities:read", "hrm:brands:read"]
+      "permissions": ["hrm:organizations:read", "hrm:legal_entities:read", "hrm:brands:read", "hrm:employers:read"]
     },
     {
       "code": "HRM_ORG_MANAGE",
       "name": "Organizations Manage",
       "description": "mock org:read + org:write",
-      "permissions": ["hrm:organizations:*", "hrm:legal_entities:*", "hrm:brands:*"]
+      "permissions": ["hrm:organizations:*", "hrm:legal_entities:*", "hrm:brands:*", "hrm:employers:read", "hrm:employers:create", "hrm:employers:update"]
     },
     {
       "code": "HRM_LOCATION_READ",
@@ -100,7 +110,7 @@
       "code": "HRM_RECRUITING",
       "name": "Recruiting",
       "description": "mock application:read + application:write",
-      "permissions": ["hrm:applications:*"]
+      "permissions": ["hrm:applications:*", "hrm:position_access:read", "hrm:position_access:review", "hrm:position_access:approve"]
     },
     {
       "code": "HRM_WORKFORCE_READ",
@@ -118,7 +128,8 @@
         "hrm:education:read", "hrm:experiences:read", "hrm:languages:read",
         "hrm:contacts:read", "hrm:profile_locations:read",
         "hrm:worker_skills:read", "hrm:worker_certificates:read",
-        "hrm:documents:read"
+        "hrm:documents:read",
+        "hrm:position_access:read"
       ]
     },
     {
@@ -133,25 +144,178 @@
       "description": "mock document:read + document:review",
       "permissions": [
         "hrm:documents:*",
-        "hrm:verification:*"
+        "hrm:verification:*",
+        "hrm:onboarding:read", "hrm:onboarding:review", "hrm:onboarding:approve"
+      ]
+    },
+    {
+      "code": "HRM_REVIEW_QUEUE",
+      "name": "Review Queues",
+      "description": "Assigned review queues: attire, skill, certificate, position, employer listing (doc 09)",
+      "permissions": [
+        "hrm:reviews:read", "hrm:reviews:update", "hrm:reviews:review", "hrm:reviews:approve",
+        "hrm:attire_verifications:read", "hrm:attire_verifications:review", "hrm:attire_verifications:approve",
+        "hrm:skill_assessments:read", "hrm:skill_assessments:review", "hrm:skill_assessments:approve",
+        "hrm:documents:read", "hrm:documents:review", "hrm:documents:approve",
+        "hrm:verification:read", "hrm:verification:review", "hrm:verification:approve",
+        "hrm:applications:read", "hrm:applications:review", "hrm:applications:approve",
+        "hrm:position_access:read", "hrm:position_access:review", "hrm:position_access:approve",
+        "hrm:jobs:read", "hrm:jobs:approve",
+        "hrm:shifts:read", "hrm:shifts:approve",
+        "hrm:onboarding:read", "hrm:onboarding:review", "hrm:onboarding:approve",
+        "hrm:workers:read"
+      ]
+    },
+    {
+      "code": "HRM_SENIOR_REVIEW",
+      "name": "Senior Review",
+      "description": "All review queues plus escalate, assign, and bulk decide (doc 09 senior reviewer)",
+      "permissions": [
+        "hrm:reviews:*",
+        "hrm:attire_verifications:*",
+        "hrm:skill_assessments:*",
+        "hrm:documents:*",
+        "hrm:verification:*",
+        "hrm:applications:*",
+        "hrm:position_access:*",
+        "hrm:jobs:read", "hrm:jobs:approve",
+        "hrm:shifts:read", "hrm:shifts:approve",
+        "hrm:onboarding:*",
+        "hrm:workers:read", "hrm:workers:review",
+        "hrm:employers:read", "hrm:employers:review", "hrm:employers:approve"
+      ]
+    },
+    {
+      "code": "HRM_EMPLOYER_VERIFY",
+      "name": "Employer Verifier",
+      "description": "Employer registration and listing verification only (cannot approve worker documents)",
+      "permissions": [
+        "hrm:dashboard:read",
+        "hrm:employers:*",
+        "hrm:organizations:read", "hrm:legal_entities:read", "hrm:brands:read", "hrm:locations:read",
+        "hrm:jobs:read", "hrm:jobs:approve",
+        "hrm:shifts:read", "hrm:shifts:approve",
+        "hrm:reviews:read", "hrm:reviews:review", "hrm:reviews:approve",
+        "hrm:audit:read"
+      ],
+      "excludes": [
+        "hrm:documents:*",
+        "hrm:verification:*",
+        "hrm:attire_verifications:*",
+        "hrm:skill_assessments:*",
+        "hrm:onboarding:*",
+        "hrm:workers:*"
+      ]
+    },
+    {
+      "code": "HRM_APP_OWNER",
+      "name": "App Owner",
+      "description": "Rules, catalogs, publish gates, audit/reports — cannot solo-approve worker documents (SoD)",
+      "permissions": [
+        "hrm:dashboard:read",
+        "hrm:rules:*",
+        "hrm:quizzes:*",
+        "hrm:attire_types:*",
+        "hrm:reports:*",
+        "hrm:audit:read", "hrm:audit:export",
+        "hrm:emergency:manage",
+        "hrm:notifications:*",
+        "hrm:jobs:read", "hrm:jobs:approve",
+        "hrm:shifts:read", "hrm:shifts:approve",
+        "hrm:reviews:read", "hrm:reviews:approve",
+        "hrm:settings:read", "hrm:settings:update",
+        "hrm:users:read",
+        "hrm:job_roles:*", "hrm:industries:*", "hrm:skills:*",
+        "hrm:certificates:*", "hrm:document_types:*",
+        "hrm:contract_types:*", "hrm:contact_types:*", "hrm:dress_codes:*",
+        "hrm:free_time_windows:*", "hrm:expertise_levels:*",
+        "hrm:job_documents:*", "hrm:job_templates:*"
+      ],
+      "excludes": [
+        "hrm:documents:review", "hrm:documents:approve",
+        "hrm:verification:review", "hrm:verification:approve",
+        "hrm:attire_verifications:review", "hrm:attire_verifications:approve",
+        "hrm:skill_assessments:review", "hrm:skill_assessments:approve",
+        "hrm:onboarding:review", "hrm:onboarding:approve"
+      ]
+    },
+    {
+      "code": "HRM_SYSADMIN",
+      "name": "System Admin Infrastructure",
+      "description": "Accounts, settings, integrations — cannot view document or decision content (doc 09)",
+      "permissions": [
+        "hrm:dashboard:read",
+        "hrm:users:*",
+        "hrm:settings:*",
+        "hrm:departments:*",
+        "hrm:support:*",
+        "hrm:inbox:read", "hrm:inbox:create", "hrm:inbox:update",
+        "hrm:messages:read", "hrm:messages:create",
+        "hrm:notifications:read", "hrm:notifications:create",
+        "hrm:subscriptions:*",
+        "hrm:emergency:manage",
+        "hrm:profile:read",
+        "hrm:audit:read"
+      ],
+      "excludes": [
+        "hrm:documents:*",
+        "hrm:verification:*",
+        "hrm:attire_verifications:*",
+        "hrm:skill_assessments:*",
+        "hrm:reviews:*",
+        "hrm:onboarding:*",
+        "hrm:workers:review"
+      ]
+    },
+    {
+      "code": "HRM_AUDIT_ONLY",
+      "name": "Auditor Read-Only",
+      "description": "Append-only audit trail search and export; no mutations",
+      "permissions": [
+        "hrm:dashboard:read",
+        "hrm:audit:read", "hrm:audit:export",
+        "hrm:reports:read", "hrm:reports:export"
+      ]
+    },
+    {
+      "code": "HRM_SUPPORT",
+      "name": "Support Desk",
+      "description": "Account help and messaging without document content access",
+      "permissions": [
+        "hrm:dashboard:read",
+        "hrm:users:read",
+        "hrm:support:*",
+        "hrm:inbox:*",
+        "hrm:messages:*",
+        "hrm:notifications:read", "hrm:notifications:create",
+        "hrm:profile:read",
+        "hrm:settings:read"
+      ],
+      "excludes": [
+        "hrm:documents:*",
+        "hrm:verification:*",
+        "hrm:attire_verifications:*",
+        "hrm:skill_assessments:*",
+        "hrm:reviews:*",
+        "hrm:onboarding:*"
       ]
     },
     {
       "code": "HRM_FINANCE_READ",
       "name": "Finance Read",
       "description": "mock finance:read",
-      "permissions": ["hrm:finance:read", "hrm:transactions:read"]
+      "permissions": ["hrm:finance:read", "hrm:transactions:read", "hrm:earnings:read"]
     },
     {
       "code": "HRM_FINANCE_MANAGE",
       "name": "Finance Manage",
       "description": "mock finance:read + finance:write",
-      "permissions": ["hrm:finance:*", "hrm:transactions:*"]
+      "permissions": ["hrm:finance:*", "hrm:transactions:*", "hrm:earnings:read"]
     },
     {
       "code": "HRM_AUDIT_READ",
       "name": "Audit Read",
-      "description": "mock audit:read",
+      "description": "mock audit:read — append-only, no update/delete",
       "permissions": ["hrm:audit:read", "hrm:audit:export"]
     },
     {
@@ -163,7 +327,8 @@
         "hrm:certificates:read", "hrm:document_types:read",
         "hrm:contract_types:read", "hrm:contact_types:read", "hrm:dress_codes:read",
         "hrm:free_time_windows:read", "hrm:expertise_levels:read",
-        "hrm:job_documents:read", "hrm:job_templates:read"
+        "hrm:job_documents:read", "hrm:job_templates:read",
+        "hrm:attire_types:read", "hrm:quizzes:read"
       ]
     },
     {
@@ -175,17 +340,28 @@
         "hrm:certificates:*", "hrm:document_types:*",
         "hrm:contract_types:*", "hrm:contact_types:*", "hrm:dress_codes:*",
         "hrm:free_time_windows:*", "hrm:expertise_levels:*",
-        "hrm:job_documents:*", "hrm:job_templates:*"
+        "hrm:job_documents:*", "hrm:job_templates:*",
+        "hrm:attire_types:*", "hrm:quizzes:*"
       ]
     },
     {
       "code": "HRM_WORKER_SELF",
       "name": "Worker Self-Service",
-      "description": "mock WORKER: shift:read, application:write, document:read",
+      "description": "Shift browse/book, applications, assessments, attire, earnings, referrals (docs 01/04)",
       "permissions": [
         "hrm:shifts:read", "hrm:jobs:read",
         "hrm:applications:read", "hrm:applications:create", "hrm:applications:update",
-        "hrm:documents:read", "hrm:documents:create"
+        "hrm:position_access:read", "hrm:position_access:create", "hrm:position_access:update",
+        "hrm:documents:read", "hrm:documents:create",
+        "hrm:attire_types:read",
+        "hrm:attire_verifications:read", "hrm:attire_verifications:create",
+        "hrm:skill_assessments:read", "hrm:skill_assessments:create",
+        "hrm:quizzes:read", "hrm:quizzes:create",
+        "hrm:onboarding:read", "hrm:onboarding:create", "hrm:onboarding:update",
+        "hrm:earnings:read",
+        "hrm:referrals:read", "hrm:referrals:create", "hrm:referrals:update",
+        "hrm:notifications:read", "hrm:notifications:update",
+        "hrm:messages:read", "hrm:messages:create"
       ]
     },
     {
@@ -210,7 +386,7 @@
       "code": "HRM_MODULE_ORGS",
       "name": "Organizations Module",
       "description": "System admin limited to organizations, legal entities, brands and locations",
-      "permissions": ["hrm:organizations:*", "hrm:legal_entities:*", "hrm:brands:*", "hrm:locations:*"]
+      "permissions": ["hrm:organizations:*", "hrm:legal_entities:*", "hrm:brands:*", "hrm:locations:*", "hrm:employers:read"]
     }
   ]
 }

@@ -367,7 +367,7 @@ export function JobsCreatePage() {
               {copy.templates.yourTemplatesGroup}
             </div>
             <select
-              className="w-full rounded-2xl border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/5"
+              className="w-full rounded-2xl border border-slate-200 bg-canvas px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-action/5"
               value={formData.selectedTemplateId}
               onChange={(e) => {
                 const value = e.target.value;
@@ -389,7 +389,7 @@ export function JobsCreatePage() {
               {copy.templates.predefinedTemplatesGroup}
             </div>
             <select
-              className="w-full rounded-2xl border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/5"
+              className="w-full rounded-2xl border border-slate-200 bg-canvas px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-action/5"
               value={formData.selectedPredefinedTemplateId}
               onChange={(e) => {
                 const value = e.target.value;
@@ -446,7 +446,7 @@ export function JobsCreatePage() {
             <div>
               <div className="text-xs text-slate-500 mb-1">Job Industry</div>
               <select 
-                className="w-full rounded-2xl border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/5"
+                className="w-full rounded-2xl border border-slate-200 bg-canvas px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-action/5"
                 value={formData.selectedIndustryId}
                 onChange={(e) => handleInputChange('selectedIndustryId', e.target.value)}
               >
@@ -467,7 +467,7 @@ export function JobsCreatePage() {
                 )}
               </div>
               <select 
-                className="w-full rounded-2xl border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/5 disabled:bg-slate-50 disabled:cursor-not-allowed"
+                className="w-full rounded-2xl border border-slate-200 bg-canvas px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-action/5 disabled:bg-slate-50 disabled:cursor-not-allowed"
                 value={formData.selectedRoleId}
                 onChange={(e) => handleInputChange('selectedRoleId', e.target.value)}
                 disabled={formData.selectedIndustryId ? categoryRolesLoading : false}
@@ -491,7 +491,7 @@ export function JobsCreatePage() {
             <div>
               <div className="text-xs text-slate-500 mb-1">Job Description</div>
               <textarea
-                className="w-full min-h-[120px] rounded-2xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/5"
+                className="w-full min-h-[120px] rounded-2xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-action/5"
                 placeholder="Enter job description"
                 value={formData.description}
                 onChange={(e) => handleInputChange('description', e.target.value)}
@@ -661,7 +661,7 @@ export function JobsCreatePage() {
               <div>
                 <div className="text-xs text-slate-500 mb-1">Contact Type</div>
                 <select 
-                  className="w-full rounded-2xl border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/5"
+                  className="w-full rounded-2xl border border-slate-200 bg-canvas px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-action/5"
                   value={formData.selectedContactTypeId}
                   onChange={(e) => handleInputChange('selectedContactTypeId', e.target.value)}
                 >
@@ -914,10 +914,10 @@ function Modal({ title, children, onClose, size = "medium" }: {
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" onClick={onClose}>
       <div 
-        className={`bg-white rounded-lg ${sizeClasses[size]} w-full max-h-[90vh] overflow-y-auto`}
+        className={`bg-canvas rounded-lg ${sizeClasses[size]} w-full max-h-[90vh] overflow-y-auto`}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sticky top-0 bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between z-10">
+        <div className="sticky top-0 bg-canvas border-b border-slate-200 px-6 py-4 flex items-center justify-between z-10">
           <h3 className="text-lg font-semibold">{title}</h3>
           <button
             type="button"
@@ -1018,7 +1018,7 @@ function CalendarComponent({ selectedDates, onDatesChange, onClose }: { selected
             className={`
               aspect-square text-sm rounded
               ${isCurrentMonth(date) ? 'text-slate-900' : 'text-slate-300'}
-              ${isSelected(date) ? 'bg-blue-600 text-white' : 'hover:bg-slate-100'}
+              ${isSelected(date) ? 'bg-action text-white' : 'hover:bg-slate-100'}
             `}
           >
             {date.getDate()}
@@ -1198,7 +1198,7 @@ function WorkLocationModalContent({ formData, handleInputChange, setFormData, on
             </div>
           )}
           {showSuggestions && addressSuggestions.length > 0 && (
-            <div className="absolute z-10 w-full mt-1 bg-white border border-slate-200 rounded-lg shadow-lg max-h-60 overflow-y-auto">
+            <div className="absolute z-10 w-full mt-1 bg-canvas border border-slate-200 rounded-lg shadow-lg max-h-60 overflow-y-auto">
               {addressSuggestions.map((suggestion, index) => (
                 <button
                   key={suggestion.placeId || index}
@@ -1421,7 +1421,7 @@ function ScheduleModalContent({ formData, handleInputChange, setFormData, setIsC
         <div>
           <div className="text-xs text-slate-500 mb-1">Start time</div>
           <select
-            className="w-full rounded-2xl border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/5"
+            className="w-full rounded-2xl border border-slate-200 bg-canvas px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-action/5"
             value={formData.scheduleStartTime}
             onChange={(e) => handleInputChange('scheduleStartTime', e.target.value)}
           >
@@ -1438,7 +1438,7 @@ function ScheduleModalContent({ formData, handleInputChange, setFormData, setIsC
         <div>
           <div className="text-xs text-slate-500 mb-1">End time</div>
           <select
-            className="w-full rounded-2xl border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/5"
+            className="w-full rounded-2xl border border-slate-200 bg-canvas px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-action/5"
             value={formData.scheduleEndTime}
             onChange={(e) => handleInputChange('scheduleEndTime', e.target.value)}
           >
@@ -1455,7 +1455,7 @@ function ScheduleModalContent({ formData, handleInputChange, setFormData, setIsC
         <div>
           <div className="text-xs text-slate-500 mb-1">Total unpaid break</div>
           <select
-            className="w-full rounded-2xl border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/5"
+            className="w-full rounded-2xl border border-slate-200 bg-canvas px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-action/5"
             value={formData.totalUnpaidBreak}
             onChange={(e) => handleInputChange('totalUnpaidBreak', e.target.value)}
           >
@@ -1469,7 +1469,7 @@ function ScheduleModalContent({ formData, handleInputChange, setFormData, setIsC
         <div>
           <div className="text-xs text-slate-500 mb-1">Wage Type*</div>
           <select
-            className="w-full rounded-2xl border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/5"
+            className="w-full rounded-2xl border border-slate-200 bg-canvas px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-action/5"
             value={formData.wageType}
             onChange={(e) => handleInputChange('wageType', e.target.value)}
           >
@@ -1580,7 +1580,7 @@ function ContactModalContent({ formData, handleInputChange, workers, setIsAddCon
         <div className="text-xs text-slate-500 mb-1">Onsite Contact</div>
         <div className="relative">
           <select
-            className="w-full rounded-2xl border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/5 pr-10"
+            className="w-full rounded-2xl border border-slate-200 bg-canvas px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-action/5 pr-10"
             value={formData.onsiteContactId}
             onChange={(e) => {
               handleInputChange('onsiteContactId', e.target.value);
@@ -1684,7 +1684,7 @@ function ExpertiseSkillsModalContent({ formData, handleInputChange, handleSkills
     <div className="space-y-4">
       <div>
         <div className="text-xs text-slate-500 mb-1">Required Skills</div>
-        <div className="min-h-[100px] rounded-2xl border border-slate-200 bg-white p-3 text-sm">
+        <div className="min-h-[100px] rounded-2xl border border-slate-200 bg-canvas p-3 text-sm">
           {allSkills?.map((skill: any) => (
             <label key={skill.id} className="inline-flex items-center mr-3 mb-2">
               <input 
@@ -1701,7 +1701,7 @@ function ExpertiseSkillsModalContent({ formData, handleInputChange, handleSkills
       <div>
         <div className="text-xs text-slate-500 mb-1">Expertise Level</div>
         <select
-          className="w-full rounded-2xl border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/5"
+          className="w-full rounded-2xl border border-slate-200 bg-canvas px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-action/5"
           value={formData.selectedExpertiseId}
           onChange={(e) => handleInputChange('selectedExpertiseId', e.target.value)}
         >

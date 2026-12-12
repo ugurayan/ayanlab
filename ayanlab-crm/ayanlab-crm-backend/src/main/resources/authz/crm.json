@@ -1,25 +1,27 @@
 {
   "schemaVersion": 2,
   "appCode": "crm",
+  "organizations": [
+    {
+      "code": "ACME_FIELD",
+      "name": "Acme Field Services Inc.",
+      "description": "US field services company (CRM demo)",
+      "id": "38643f85-44f0-5cca-ae4d-2961a7e0294d"
+    }
+  ],
   "resources": [
     {
       "code": "dashboard",
       "module": "dashboard",
       "name": "Dashboard",
       "actions": [
-        "read",
-        "create",
-        "update",
-        "delete",
-        "manage",
-        "export",
-        "import"
+        "read"
       ]
     },
     {
-      "code": "clients",
-      "module": "clients",
-      "name": "Clients",
+      "code": "companies",
+      "module": "companies",
+      "name": "Companies",
       "actions": [
         "read",
         "create",
@@ -54,36 +56,111 @@
         "update",
         "delete",
         "manage",
-        "export",
-        "import"
+        "export"
       ]
     },
     {
-      "code": "invoices",
-      "module": "invoices",
-      "name": "Invoices",
+      "code": "products",
+      "module": "products",
+      "name": "Products",
       "actions": [
         "read",
         "create",
         "update",
         "delete",
         "manage",
-        "export",
         "import"
       ]
     },
     {
-      "code": "accounting",
-      "module": "accounting",
-      "name": "Accounting",
+      "code": "quotes",
+      "module": "quotes",
+      "name": "Quotes",
       "actions": [
         "read",
         "create",
         "update",
         "delete",
         "manage",
-        "export",
-        "import"
+        "export"
+      ]
+    },
+    {
+      "code": "orders",
+      "module": "orders",
+      "name": "Orders",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete",
+        "manage",
+        "export"
+      ]
+    },
+    {
+      "code": "notes",
+      "module": "notes",
+      "name": "Notes",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete"
+      ]
+    },
+    {
+      "code": "reminders",
+      "module": "reminders",
+      "name": "Reminders",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete"
+      ]
+    },
+    {
+      "code": "attachments",
+      "module": "attachments",
+      "name": "Attachments",
+      "actions": [
+        "read",
+        "create",
+        "delete"
+      ]
+    },
+    {
+      "code": "tags",
+      "module": "tags",
+      "name": "Tags",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete"
+      ]
+    },
+    {
+      "code": "departments",
+      "module": "departments",
+      "name": "Departments",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete"
+      ]
+    },
+    {
+      "code": "members",
+      "module": "members",
+      "name": "Members",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete"
       ]
     },
     {
@@ -92,40 +169,7 @@
       "name": "Reports",
       "actions": [
         "read",
-        "create",
-        "update",
-        "delete",
-        "manage",
-        "export",
-        "import"
-      ]
-    },
-    {
-      "code": "communication",
-      "module": "communication",
-      "name": "Communication",
-      "actions": [
-        "read",
-        "create",
-        "update",
-        "delete",
-        "manage",
-        "export",
-        "import"
-      ]
-    },
-    {
-      "code": "files",
-      "module": "files",
-      "name": "Files",
-      "actions": [
-        "read",
-        "create",
-        "update",
-        "delete",
-        "manage",
-        "export",
-        "import"
+        "export"
       ]
     },
     {
@@ -134,18 +178,21 @@
       "name": "Settings",
       "actions": [
         "read",
-        "create",
-        "update",
-        "delete",
-        "manage",
-        "export",
-        "import"
+        "update"
       ]
     },
     {
-      "code": "users",
-      "module": "users",
-      "name": "Users",
+      "code": "feedback",
+      "module": "feedback",
+      "name": "Feedback",
+      "actions": [
+        "create"
+      ]
+    },
+    {
+      "code": "leads",
+      "module": "leads",
+      "name": "Leads",
       "actions": [
         "read",
         "create",
@@ -157,129 +204,338 @@
       ]
     },
     {
-      "code": "roles",
-      "module": "roles",
-      "name": "Roles",
+      "code": "activities",
+      "module": "activities",
+      "name": "Activities",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete",
+        "manage"
+      ]
+    },
+    {
+      "code": "tickets",
+      "module": "tickets",
+      "name": "Helpdesk tickets",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete",
+        "manage"
+      ]
+    },
+    {
+      "code": "feed",
+      "module": "feed",
+      "name": "News feed",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete",
+        "manage"
+      ]
+    },
+    {
+      "code": "contracts",
+      "module": "contracts",
+      "name": "Contracts",
       "actions": [
         "read",
         "create",
         "update",
         "delete",
         "manage",
-        "export",
-        "import"
+        "export"
       ]
     },
     {
-      "code": "subscriptions",
-      "module": "subscriptions",
-      "name": "Subscriptions",
+      "code": "forms",
+      "module": "forms",
+      "name": "Forms",
       "actions": [
         "read",
+        "create",
+        "update",
+        "delete",
+        "manage"
+      ]
+    },
+    {
+      "code": "goals",
+      "module": "goals",
+      "name": "Goals",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete",
+        "manage"
+      ]
+    },
+    {
+      "code": "access",
+      "module": "access",
+      "name": "Access profiles",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete",
         "manage"
       ]
     }
   ],
   "policyGroups": [
     {
-      "code": "CRM_ROLE_ADMIN",
-      "name": "Administrator Permissions",
-      "description": "CRM full access for role ADMIN",
+      "code": "CRM_ALL",
+      "name": "Full Access",
+      "description": "Every CRM permission (organization administrator)",
       "permissions": [
         "crm:*:*"
       ]
     },
     {
-      "code": "CRM_ACCOUNTING_READ",
-      "name": "CRM Accounting Read",
-      "permissions": [
-        "crm:accounting:read",
-        "crm:invoices:read",
-        "crm:clients:read"
-      ]
-    },
-    {
-      "code": "CRM_ROLE_ORGANIZATION_ADMINISTRATOR",
-      "name": "Organization Administrator Permissions",
-      "description": "CRM permission matrix for role ORGANIZATION_ADMINISTRATOR",
-      "permissions": [
-        "crm:*:*"
-      ]
-    },
-    {
-      "code": "CRM_ROLE_SYSTEM_ADMINISTRATOR",
-      "name": "System Administrator Permissions",
-      "description": "CRM permission matrix for role SYSTEM_ADMINISTRATOR",
-      "permissions": [
-        "crm:*:*"
-      ]
-    },
-    {
-      "code": "CRM_ROLE_VENDOR",
-      "name": "Vendor (Personal) Permissions",
-      "description": "CRM permission matrix for role VENDOR",
+      "code": "CRM_SALES_FULL",
+      "name": "Sales Manager",
+      "description": "Full sales CRUD incl. delete, leads, tasks, contracts, feed; products, reports and settings read-only",
       "permissions": [
         "crm:dashboard:read",
-        "crm:clients:read",
-        "crm:contacts:read",
-        "crm:invoices:read",
-        "crm:files:read"
+        "crm:companies:*",
+        "crm:contacts:*",
+        "crm:opportunities:*",
+        "crm:products:*",
+        "crm:quotes:*",
+        "crm:orders:*",
+        "crm:notes:*",
+        "crm:reminders:*",
+        "crm:attachments:*",
+        "crm:tags:*",
+        "crm:reports:*",
+        "crm:departments:read",
+        "crm:members:read",
+        "crm:settings:*",
+        "crm:feedback:create",
+        "crm:leads:*",
+        "crm:activities:*",
+        "crm:tickets:*",
+        "crm:feed:*",
+        "crm:contracts:*",
+        "crm:forms:*",
+        "crm:goals:read"
       ]
     },
     {
-      "code": "CRM_ROLE_VIEWER",
-      "name": "Viewer (Read Only) Permissions",
-      "description": "CRM permission matrix for role VIEWER",
+      "code": "CRM_SALES_CORE",
+      "name": "Sales Representative",
+      "description": "Create/read/update sales records; no delete; products and reports read-only",
       "permissions": [
         "crm:dashboard:read",
-        "crm:clients:read",
+        "crm:companies:read",
+        "crm:companies:create",
+        "crm:companies:update",
         "crm:contacts:read",
+        "crm:contacts:create",
+        "crm:contacts:update",
+        "crm:opportunities:read",
+        "crm:opportunities:create",
+        "crm:opportunities:update",
+        "crm:quotes:read",
+        "crm:quotes:create",
+        "crm:quotes:update",
+        "crm:orders:read",
+        "crm:orders:create",
+        "crm:orders:update",
+        "crm:products:read",
         "crm:reports:read",
-        "crm:settings:read"
+        "crm:notes:*",
+        "crm:reminders:*",
+        "crm:attachments:read",
+        "crm:attachments:create",
+        "crm:tags:read",
+        "crm:tags:create",
+        "crm:departments:read",
+        "crm:members:read",
+        "crm:settings:*",
+        "crm:feedback:create",
+        "crm:leads:read",
+        "crm:leads:create",
+        "crm:leads:update",
+        "crm:activities:read",
+        "crm:activities:create",
+        "crm:activities:update",
+        "crm:tickets:read",
+        "crm:tickets:create",
+        "crm:tickets:update",
+        "crm:feed:read",
+        "crm:feed:create",
+        "crm:contracts:read",
+        "crm:forms:read",
+        "crm:goals:read"
+      ]
+    },
+    {
+      "code": "CRM_VIEWER",
+      "name": "Viewer",
+      "description": "Read-only access to CRM records; own settings and feedback",
+      "permissions": [
+        "crm:dashboard:read",
+        "crm:companies:read",
+        "crm:contacts:read",
+        "crm:opportunities:read",
+        "crm:products:read",
+        "crm:quotes:read",
+        "crm:orders:read",
+        "crm:notes:read",
+        "crm:reminders:read",
+        "crm:attachments:read",
+        "crm:tags:read",
+        "crm:reports:read",
+        "crm:settings:read",
+        "crm:settings:update",
+        "crm:feedback:create",
+        "crm:leads:read",
+        "crm:activities:read",
+        "crm:tickets:read",
+        "crm:feed:read",
+        "crm:contracts:read",
+        "crm:forms:read",
+        "crm:goals:read"
       ]
     }
   ],
   "roles": [
     {
-      "code": "ADMIN",
-      "name": "Administrator",
-      "description": "Full access",
-      "policyGroups": [
-        "CRM_ROLE_ADMIN",
-        "CRM_ACCOUNTING_READ"
-      ]
-    },
-    {
       "code": "ORGANIZATION_ADMINISTRATOR",
       "name": "Organization Administrator",
-      "description": "Full access to organization data, users, and settings",
+      "description": "Full access including users and departments",
       "policyGroups": [
-        "CRM_ROLE_ORGANIZATION_ADMINISTRATOR"
+        "CRM_ALL"
       ]
     },
     {
-      "code": "SYSTEM_ADMINISTRATOR",
-      "name": "System Administrator",
-      "description": "Full system access with ability to manage all organizations and system settings",
+      "code": "SALES_MANAGER",
+      "name": "Sales Manager",
+      "description": "Manages the sales pipeline, quotes, orders and reports",
       "policyGroups": [
-        "CRM_ROLE_SYSTEM_ADMINISTRATOR"
+        "CRM_SALES_FULL"
       ]
     },
     {
-      "code": "VENDOR",
-      "name": "Vendor (Personal)",
-      "description": "Personal vendor account without company affiliation",
+      "code": "SALES_REP",
+      "name": "Sales Representative",
+      "description": "Works own and shared accounts; cannot delete",
       "policyGroups": [
-        "CRM_ROLE_VENDOR"
+        "CRM_SALES_CORE"
       ]
     },
     {
       "code": "VIEWER",
-      "name": "Viewer (Read Only)",
-      "description": "Read-only access to permitted modules (legacy alias toward SYSTEM_USER)",
+      "name": "Viewer",
+      "description": "Read-only",
       "policyGroups": [
-        "CRM_ROLE_VIEWER"
+        "CRM_VIEWER"
       ]
+    }
+  ],
+  "users": [
+    {
+      "id": "291abc37-0edc-5967-bd45-5b96fa2da45c",
+      "profileId": "b572fc31-c0fb-54a4-b726-6095528f97ab",
+      "email": "admin@crm.test",
+      "password": "Demo123!",
+      "firstName": "Jordan",
+      "lastName": "Lee",
+      "mobile": "+12125550101",
+      "birthDate": "1985-03-14",
+      "profileSlug": "admin",
+      "profileName": "Jordan Lee",
+      "tenancy": "ORGANIZATION",
+      "organizationCode": "ACME_FIELD",
+      "registrationStatus": "Approved",
+      "roles": [
+        "ORGANIZATION_ADMINISTRATOR"
+      ],
+      "demo": true
+    },
+    {
+      "id": "f759c406-01ac-5e52-92e6-35f76493309f",
+      "profileId": "6dc318bb-0a82-571a-903b-f4376876ad97",
+      "email": "manager@crm.test",
+      "password": "Demo123!",
+      "firstName": "Maya",
+      "lastName": "Chen",
+      "mobile": "+12125550102",
+      "birthDate": "1984-07-02",
+      "profileSlug": "manager",
+      "profileName": "Maya Chen",
+      "tenancy": "ORGANIZATION",
+      "organizationCode": "ACME_FIELD",
+      "registrationStatus": "Approved",
+      "roles": [
+        "SALES_MANAGER"
+      ],
+      "demo": true
+    },
+    {
+      "id": "fdc8492e-d22e-559c-9e79-7ca1fbfbc450",
+      "profileId": "d0acab24-c4b4-59fb-8cfc-3e307bc82444",
+      "email": "rep@crm.test",
+      "password": "Demo123!",
+      "firstName": "Ryan",
+      "lastName": "Brooks",
+      "mobile": "+12125550103",
+      "birthDate": "1991-11-20",
+      "profileSlug": "rep",
+      "profileName": "Ryan Brooks",
+      "tenancy": "ORGANIZATION",
+      "organizationCode": "ACME_FIELD",
+      "registrationStatus": "Approved",
+      "roles": [
+        "SALES_REP"
+      ],
+      "demo": true
+    },
+    {
+      "id": "b16a5f65-a5d3-52af-8d30-3b189f80b7b1",
+      "profileId": "24c521e8-8b62-5084-a60a-c5c031bb34c5",
+      "email": "rep2@crm.test",
+      "password": "Demo123!",
+      "firstName": "Sofia",
+      "lastName": "Martinez",
+      "mobile": "+13125550104",
+      "birthDate": "1993-05-09",
+      "profileSlug": "rep2",
+      "profileName": "Sofia Martinez",
+      "tenancy": "ORGANIZATION",
+      "organizationCode": "ACME_FIELD",
+      "registrationStatus": "Approved",
+      "roles": [
+        "SALES_REP"
+      ],
+      "demo": true
+    },
+    {
+      "id": "605974d6-168e-502b-8ace-48f4964abb27",
+      "profileId": "d9314777-47b9-567e-a803-cc9f183c1bad",
+      "email": "viewer@crm.test",
+      "password": "Demo123!",
+      "firstName": "Sam",
+      "lastName": "Patel",
+      "mobile": "+14155550105",
+      "birthDate": "1988-01-28",
+      "profileSlug": "viewer",
+      "profileName": "Sam Patel",
+      "tenancy": "ORGANIZATION",
+      "organizationCode": "ACME_FIELD",
+      "registrationStatus": "Approved",
+      "roles": [
+        "VIEWER"
+      ],
+      "demo": true
     }
   ]
 }

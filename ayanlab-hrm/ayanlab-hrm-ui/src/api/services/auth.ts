@@ -1,4 +1,4 @@
-import { authHttp, appKey } from "../client";
+import { http } from "../client";
 import { endpoints } from "../endpoints";
 import type { AuthSession, Role, User } from "../../types/auth";
 import { withMainRoleIds } from "../../data/constants/mainRoles";
@@ -16,12 +16,18 @@ type PlatformLoginData = {
   userId?: string;
   profileId?: string;
   orgId?: string;
+  firstName?: string;
+  lastName?: string;
   user?: {
     email?: string;
     firstName?: string;
     lastName?: string;
     registrationStatus?: string;
+    approvalStatus?: boolean;
   };
+  profileApproved?: boolean;
+  approvalStatus?: boolean;
+  registrationStatus?: string;
   access?: {
     roleCodes?: string[];
     permissionCodes?: string[];
@@ -33,7 +39,6 @@ type PlatformLoginData = {
   additionalInfo?: {
     frontendRole?: string;
   };
-  // legacy / alternate shapes
   token?: string;
   email?: string;
   displayName?: string;
@@ -42,8 +47,8 @@ type PlatformLoginData = {
 };
 
 /**
- * Login against ayanlab-platform-backend (`POST /auth/api/login`).
- * Afterwards HRM screens keep using mocks for business data (`VITE_USE_MOCKS`).
+ * Login via HRM (`POST /hrm/api/login` → Core). UI never calls Core directly.
+ * App identity is only via `X-App-Id` header.
  */
 export async function apiLogin(
   emailOrMobile: string,
@@ -53,14 +58,10 @@ export async function apiLogin(
   const lang = language || getLanguage();
 
   try {
-    const res = await authHttp.post(
-      `${endpoints.auth.login}?lang=${lang}`,
-      {
-        email: emailOrMobile,
-        password,
-        appKey
-      }
-    );
+    const res = await http.post(`${endpoints.auth.login}?lang=${lang}`, {
+      email: emailOrMobile,
+      password
+    });
 
     if (!res?.data) {
       throw new Error("Invalid response from server");
@@ -96,12 +97,16 @@ export async function apiLogin(
 
     const displayName =
       data.displayName ||
-      [data.user?.firstName, data.user?.lastName].filter(Boolean).join(" ") ||
+      [data.firstName ?? data.user?.firstName, data.lastName ?? data.user?.lastName]
+        .filter(Boolean)
+        .join(" ") ||
       emailOrMobile;
 
     const email = data.user?.email || data.email || emailOrMobile;
 
-    const permissions = Array.isArray(data.access?.permissionCodes) ? data.access!.permissionCodes : [];
+    const permissions = Array.isArray(data.access?.permissionCodes)
+      ? data.access!.permissionCodes
+      : [];
 
     const user: User = {
       id: data.userId || "",
@@ -113,7 +118,10 @@ export async function apiLogin(
         orgId: data.orgId || undefined
       },
       userApproved: true,
-      profileApproved: data.user?.registrationStatus !== "Pending",
+      // Unlock menus only when Core profile isApproved=true (admin)
+      profileApproved: data.profileApproved === true
+        || data.approvalStatus === true
+        || data.user?.approvalStatus === true,
       profileId: data.profileId || undefined
     };
 
@@ -130,7 +138,7 @@ export async function apiLogin(
       throw new Error(errorMessage);
     }
     if (error.request) {
-      throw new Error("No response from server. Is platform backend running on :8102?");
+      throw new Error("No response from server. Is HRM backend running on :8104?");
     }
     if (error.message) {
       throw new Error(error.message);
@@ -140,7 +148,7 @@ export async function apiLogin(
 }
 
 export async function apiMe(): Promise<User> {
-  const res = await authHttp.get("/auth/api/me");
+  const res = await http.get(endpoints.auth.me);
   const body = res.data?.data ?? res.data;
   const authorization = body?.authorization ?? body?.access;
   const roleCodes: Role[] = Array.isArray(authorization?.roleCodes) ? authorization.roleCodes : [];
@@ -155,7 +163,10 @@ export async function apiMe(): Promise<User> {
     permissions: Array.isArray(authorization?.permissionCodes) ? authorization.permissionCodes : [],
     scope: { orgId: body?.orgId },
     userApproved: true,
-    profileApproved: true,
+    profileApproved: body?.profileApproved === true
+      || body?.approvalStatus === true
+      || body?.user?.approvalStatus === true
+      || body?.authorization?.profileApproved === true,
     profileId: body?.profileId
   };
 }

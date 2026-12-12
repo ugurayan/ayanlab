@@ -44,6 +44,23 @@ class HrmAuthorizationCatalogTest {
     }
 
     @Test
+    void superUserHasEveryHrmPermission() {
+        assertThat(permissionsOf("ADMIN")).containsExactlyInAnyOrderElementsOf(declaredPermissions);
+        AppAuthorizationCatalog.UserSpec superUser = catalog.usersOrEmpty().stream()
+            .filter(u -> u.email().equals("superuser@platform.test")).findFirst().orElseThrow();
+        assertThat(superUser.roles()).containsExactly("ADMIN");
+        assertThat(superUser.registrationStatus()).isEqualTo("Approved");
+    }
+
+    @Test
+    void onlyIntentionallyPendingDemoAccountsAreNotApproved() {
+        assertThat(catalog.usersOrEmpty().stream()
+            .filter(u -> !"Approved".equals(u.registrationStatus()))
+            .map(AppAuthorizationCatalog.UserSpec::email))
+            .containsExactlyInAnyOrder("not-approved.agent@staffing.test", "not-approved.worker@hrm.test");
+    }
+
+    @Test
     void orgFinanceMatchesMock() {
         Set<String> perms = permissionsOf("ORG_FINANCE");
         assertThat(perms).contains("hrm:finance:update", "hrm:transactions:read", "hrm:dashboard:read");
@@ -62,7 +79,7 @@ class HrmAuthorizationCatalogTest {
     void workerOnlySeesWorkersThroughOverride() {
         assertThat(permissionsOf("WORKER")).doesNotContain("hrm:workers:read", "hrm:shifts:create");
         AppAuthorizationCatalog.UserSpec pending = catalog.usersOrEmpty().stream()
-            .filter(u -> u.email().equals("notApproved@platform.test")).findFirst().orElseThrow();
+            .filter(u -> u.email().equals("not-approved.worker@hrm.test")).findFirst().orElseThrow();
         assertThat(pending.permissionOverrides())
             .extracting(AppAuthorizationCatalog.PermissionOverrideSpec::code)
             .containsExactly("hrm:workers:read");
@@ -70,9 +87,9 @@ class HrmAuthorizationCatalogTest {
 
     @Test
     void systemAdminsSplitModuleAccess() {
-        assertThat(policyGroupsOf("users.admin@hrm.test")).containsExactly("HRM_MODULE_USERS");
-        assertThat(policyGroupsOf("orgs.admin@hrm.test")).containsExactly("HRM_MODULE_ORGS");
-        assertThat(policyGroupsOf("full.admin@hrm.test")).containsExactly("HRM_PLATFORM_ALL");
+        assertThat(policyGroupsOf("admin.users-only@hrm.test")).containsExactly("HRM_MODULE_USERS");
+        assertThat(policyGroupsOf("admin.orgs-only@hrm.test")).containsExactly("HRM_MODULE_ORGS");
+        assertThat(policyGroupsOf("admin.full@hrm.test")).containsExactly("HRM_PLATFORM_ALL");
         assertThat(catalog.organizationsOrEmpty())
                 .extracting(AppAuthorizationCatalog.OrganizationSpec::code)
                 .contains("HARBOR_CATERING", "NORTHLINE_LOGISTICS", "CITYLINE_RETAIL");

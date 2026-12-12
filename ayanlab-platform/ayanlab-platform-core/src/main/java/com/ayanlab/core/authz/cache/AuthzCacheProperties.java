@@ -17,7 +17,7 @@ public class AuthzCacheProperties {
     private Duration ttl = Duration.ofHours(1);
 
     /** Product API root that exposes {@code /authorization/snapshot}. */
-    private String apiBase = "/auth/api";
+    private String apiBase = "/core/api";
 
     /** {@code remote} calls the platform; {@code local} resolves inside the platform JVM. */
     private String source = "remote";

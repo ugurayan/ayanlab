@@ -14,4 +14,6 @@ public class HrmDataProperties {
     private String navigationSeedResource = "classpath:db/hrm-navigation-seed.json";
     /** Industries + job roles; reloaded on every startup with mock data. */
     private String jobCatalogResource = "classpath:db/hrm-job-catalog.json";
+    /** Marketplace shifts/bookings/reviews demo for worker+employer+admin slice. */
+    private boolean loadDomainDemo = true;
 }

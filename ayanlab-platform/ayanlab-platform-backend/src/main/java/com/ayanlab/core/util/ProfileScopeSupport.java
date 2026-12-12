@@ -2,6 +2,7 @@ package com.ayanlab.core.util;
 
 import com.ayanlab.core.dto.CoreContext;
 import com.ayanlab.core.exception.CoreException;
+import com.ayanlab.core.provider.AppSecurityContext;
 
 import java.util.UUID;
 
@@ -24,6 +25,9 @@ public final class ProfileScopeSupport {
     }
 
     public static void assertProfileScope(UUID entityProfileId, CoreContext context) {
+        if (AppSecurityContext.isSuperAdmin()) {
+            return;
+        }
         if (entityProfileId == null || context.getProfileId() == null) {
             return;
         }
@@ -33,6 +37,9 @@ public final class ProfileScopeSupport {
     }
 
     public static void assertAppScope(UUID appId, CoreContext context) {
+        if (AppSecurityContext.isSuperAdmin()) {
+            return;
+        }
         if (context.getAppId() != null && appId != null && !context.getAppId().equals(appId)) {
             throw new CoreException("FORBIDDEN", "Resource does not belong to the current app");
         }

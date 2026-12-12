@@ -4,7 +4,7 @@
       "id": "c18c3e8e-a1ef-4a43-bc0e-3bdf287c9387",
       "code": "auth",
       "name": "Authentication",
-      "apiBasePath": "/auth/api",
+      "apiBasePath": "/core/api",
       "subscriptionMode": "USER",
       "multiTenantEnabled": false,
       "description": "Central identity — not a billable product"
@@ -49,7 +49,18 @@
       "name": "HRM / InstaWork",
       "apiBasePath": "/hrm/api",
       "subscriptionMode": "ORGANIZATION",
-      "personas": ["WORKER", "HIRING_MANAGER", "ORG_ADMIN"]
+      "personas": [
+        "WORKER",
+        "HIRING_MANAGER",
+        "ORG_ADMIN",
+        "APP_OWNER",
+        "SYSADMIN",
+        "SENIOR_REVIEWER",
+        "REVIEWER",
+        "EMPLOYER_VERIFIER",
+        "AUDITOR",
+        "SUPPORT"
+      ]
     },
     {
       "id": "a080cf48-93a4-430c-a2d1-d0e3d3d231b2",

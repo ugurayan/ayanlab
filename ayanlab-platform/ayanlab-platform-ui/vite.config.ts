@@ -7,7 +7,6 @@ export default defineConfig({
     port: 3102,
     host: true,
     proxy: {
-      "/auth": { target: process.env.VITE_PROXY_TARGET ?? "http://localhost:8102", changeOrigin: true },
       "/core": { target: process.env.VITE_PROXY_TARGET ?? "http://localhost:8102", changeOrigin: true },
       "/swagger-ui": { target: process.env.VITE_PROXY_TARGET ?? "http://localhost:8102", changeOrigin: true },
       "/v3": { target: process.env.VITE_PROXY_TARGET ?? "http://localhost:8102", changeOrigin: true },

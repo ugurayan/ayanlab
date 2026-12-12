@@ -30,7 +30,7 @@ public class JobRoleServiceImpl implements JobRoleService {
 
     @Override
     public List<JobRole> findAll(CoreContext context) {
-        platformAuthorization.requirePermission(context, PERM_READ);
+        // Public catalog for signup wizard (anonymous). Mutating ops still require permission.
         return repository.findAll();
     }
 

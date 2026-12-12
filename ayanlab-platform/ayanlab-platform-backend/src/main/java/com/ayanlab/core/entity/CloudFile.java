@@ -43,13 +43,6 @@ public class CloudFile extends BaseEntity {
     @Column(nullable = false, name = "approvalNeeded")
     private Boolean approvalNeeded = false;
 
-    @Builder.Default
-    @Column(nullable = false, name = "isApproved")
-    private Boolean isApproved = false;
-
-    @Column(name = "approvedBy")
-    private UUID approvedBy;
-
     @Column(name = "approvedTimeStamp")
     private Long approvedTimeStamp;
 

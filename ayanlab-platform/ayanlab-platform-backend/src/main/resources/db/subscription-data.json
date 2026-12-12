@@ -263,6 +263,437 @@
           ]
         }
       ]
+    },
+    {
+      "appCode": "ipms",
+      "plans": [
+        {
+          "id": "72d8997a-e000-51e9-94dc-ebafb4a3090a",
+          "code": "IPMS_CORE",
+          "name": "Core",
+          "description": "Dashboard, settings, users and roles, tasks and files. Included with every property management account.",
+          "sortOrder": 10,
+          "isFree": true,
+          "trialDays": 0,
+          "pricingUnit": "FLAT",
+          "features": [
+            {
+              "id": "ab39193f-bee1-51d0-9653-3da4732edc47",
+              "featureCode": "dashboard",
+              "title": "Role-based dashboard",
+              "sortOrder": 10
+            },
+            {
+              "id": "3164dd19-1395-57a7-9df9-276a867ede86",
+              "featureCode": "tasks",
+              "title": "Tasks and to-dos",
+              "sortOrder": 20
+            },
+            {
+              "id": "f60d09b7-166b-5a62-a7dd-7999bd8805b9",
+              "featureCode": "files",
+              "title": "File library",
+              "sortOrder": 30
+            },
+            {
+              "id": "2686a83e-561f-5cbc-b863-ffc0968650b3",
+              "featureCode": "settings",
+              "title": "Organization settings and users",
+              "sortOrder": 40
+            }
+          ]
+        },
+        {
+          "id": "c3925ef5-aa8f-53e5-8406-6a10f72a2f72",
+          "code": "IPMS_RENTALS",
+          "name": "Rentals",
+          "description": "Properties, units, tenants, rent roll, rental owners and balances.",
+          "sortOrder": 11,
+          "isFree": false,
+          "trialDays": 14,
+          "pricingUnit": "FLAT",
+          "features": [
+            {
+              "id": "b61857a4-199b-524b-8685-624d76e33522",
+              "featureCode": "properties",
+              "title": "Properties and units",
+              "sortOrder": 10
+            },
+            {
+              "id": "264a6473-b69e-5660-83f8-c936e7ad7c9b",
+              "featureCode": "tenants",
+              "title": "Tenants and rent roll",
+              "sortOrder": 20
+            },
+            {
+              "id": "b2becc81-263d-558e-8a63-ce5eadff39fc",
+              "featureCode": "rental_owners",
+              "title": "Rental owners and management fees",
+              "sortOrder": 30
+            },
+            {
+              "id": "acf657dc-4022-5bc7-b785-f7c73da92e49",
+              "featureCode": "accounting_balances",
+              "title": "Outstanding balances",
+              "sortOrder": 40
+            }
+          ],
+          "prices": [
+            {
+              "id": "719bb8c2-aa24-5678-b733-d3a51c0d8799",
+              "billingPeriod": "MONTHLY",
+              "amountCents": 4900,
+              "currency": "USD"
+            }
+          ]
+        },
+        {
+          "id": "b17ce5fb-24c2-541e-8e5f-d79d425890f6",
+          "code": "IPMS_LEASING",
+          "name": "Leasing",
+          "description": "Listings, applicants, leases, draft leases and renewals.",
+          "sortOrder": 12,
+          "isFree": false,
+          "trialDays": 14,
+          "pricingUnit": "FLAT",
+          "features": [
+            {
+              "id": "d190ae0f-b0c4-5320-a241-08a842412007",
+              "featureCode": "leasing",
+              "title": "Listings, applicants, leases",
+              "sortOrder": 10
+            },
+            {
+              "id": "467d4b23-05f1-59ce-bcdc-6a2e9fb34fb4",
+              "featureCode": "applicants",
+              "title": "Applicant screening workflow",
+              "sortOrder": 20
+            },
+            {
+              "id": "8f951d41-94b1-5568-a6c3-2c95fd98e3b3",
+              "featureCode": "lease_renewals",
+              "title": "Lease renewals",
+              "sortOrder": 30
+            }
+          ],
+          "prices": [
+            {
+              "id": "1e32260f-262a-58d6-8cf9-58cb05e93cdc",
+              "billingPeriod": "MONTHLY",
+              "amountCents": 2900,
+              "currency": "USD"
+            }
+          ]
+        },
+        {
+          "id": "2735279e-aeab-5f51-9b40-34f680407124",
+          "code": "IPMS_ASSOCIATIONS",
+          "name": "Associations",
+          "description": "HOA / condo associations, ownership accounts, violations and architectural requests.",
+          "sortOrder": 13,
+          "isFree": false,
+          "trialDays": 14,
+          "pricingUnit": "FLAT",
+          "features": [
+            {
+              "id": "19907028-3bc8-5b52-afe8-22fcfdc86e08",
+              "featureCode": "associations",
+              "title": "Associations and ownership accounts",
+              "sortOrder": 10
+            },
+            {
+              "id": "a95b135d-935a-5e12-8459-c5323373588c",
+              "featureCode": "occupants",
+              "title": "Association owners and tenants",
+              "sortOrder": 20
+            },
+            {
+              "id": "130d59f5-af8e-5528-9f2f-9931ca01522b",
+              "featureCode": "violations",
+              "title": "Violations and enforcement",
+              "sortOrder": 30
+            },
+            {
+              "id": "b8d7da40-cc39-5f41-87b4-6c4f84393add",
+              "featureCode": "architectural_requests",
+              "title": "Architectural requests",
+              "sortOrder": 40
+            },
+            {
+              "id": "1f8175c8-ee7a-5e73-941b-5e52749fb55a",
+              "featureCode": "assessments",
+              "title": "Assessments",
+              "sortOrder": 50
+            }
+          ],
+          "prices": [
+            {
+              "id": "77b74f98-634f-595b-a8bc-2734370fcdfa",
+              "billingPeriod": "MONTHLY",
+              "amountCents": 3900,
+              "currency": "USD"
+            }
+          ]
+        },
+        {
+          "id": "89052fd1-6e8c-5bde-b4a5-7c9f31a7c2ea",
+          "code": "IPMS_ACCOUNTING",
+          "name": "Accounting",
+          "description": "General ledger, banking, bills, recurring transactions, EFT approvals, budgets and chart of accounts.",
+          "sortOrder": 14,
+          "isFree": false,
+          "trialDays": 14,
+          "pricingUnit": "FLAT",
+          "features": [
+            {
+              "id": "c938641c-35f8-548a-8c3d-9ae056e984a8",
+              "featureCode": "accounting",
+              "title": "General ledger and banking",
+              "sortOrder": 10
+            },
+            {
+              "id": "09619243-3fce-571e-9caf-88d184a64dc3",
+              "featureCode": "bills",
+              "title": "Bills and recurring transactions",
+              "sortOrder": 20
+            },
+            {
+              "id": "1432f2fd-c12d-535e-b9b9-0c335c48cf43",
+              "featureCode": "eft",
+              "title": "EFT approvals",
+              "sortOrder": 30
+            },
+            {
+              "id": "65347828-b4db-5aba-8f13-00a92b5961f8",
+              "featureCode": "budgets",
+              "title": "Budgets and chart of accounts",
+              "sortOrder": 40
+            }
+          ],
+          "prices": [
+            {
+              "id": "b3750ffb-c7ab-530f-bba7-c31ad5774135",
+              "billingPeriod": "MONTHLY",
+              "amountCents": 5900,
+              "currency": "USD"
+            }
+          ]
+        },
+        {
+          "id": "4d72fca0-b22f-50f7-ab3b-13de90e78c1c",
+          "code": "IPMS_MAINTENANCE",
+          "name": "Maintenance",
+          "description": "Maintenance requests, work orders, vendors and property inspections.",
+          "sortOrder": 15,
+          "isFree": false,
+          "trialDays": 14,
+          "pricingUnit": "FLAT",
+          "features": [
+            {
+              "id": "8411357c-8b7e-592b-ac85-bb8a571a96c2",
+              "featureCode": "maintenance",
+              "title": "Maintenance requests",
+              "sortOrder": 10
+            },
+            {
+              "id": "4b6b01a2-a9da-58ba-897d-db4f2a477234",
+              "featureCode": "work_orders",
+              "title": "Work orders",
+              "sortOrder": 20
+            },
+            {
+              "id": "5b89b96d-2be2-5dad-baa9-cf3dee844381",
+              "featureCode": "vendors",
+              "title": "Vendors and vendor portal",
+              "sortOrder": 30
+            },
+            {
+              "id": "c55ed896-b41c-5882-88a0-8e4754ab1bca",
+              "featureCode": "inspections",
+              "title": "Property inspections",
+              "sortOrder": 40
+            }
+          ],
+          "prices": [
+            {
+              "id": "4a82c6bb-25ce-5149-a70f-d89e68f062a0",
+              "billingPeriod": "MONTHLY",
+              "amountCents": 2900,
+              "currency": "USD"
+            }
+          ]
+        },
+        {
+          "id": "ed5f27c1-0f65-586e-9957-84a40fbd3d8e",
+          "code": "IPMS_COMMUNICATION",
+          "name": "Communication",
+          "description": "Announcements, text messages, mailings, email templates and automated emails.",
+          "sortOrder": 16,
+          "isFree": false,
+          "trialDays": 14,
+          "pricingUnit": "FLAT",
+          "features": [
+            {
+              "id": "1fd65f3a-d379-5cc8-acd7-46f89d0a3a98",
+              "featureCode": "communication",
+              "title": "Announcements and messages",
+              "sortOrder": 10
+            },
+            {
+              "id": "956c97fb-119d-5d35-abfd-aa95c302cb29",
+              "featureCode": "mailings",
+              "title": "Mailings and email templates",
+              "sortOrder": 20
+            }
+          ],
+          "prices": [
+            {
+              "id": "04d89c1d-d93a-52b4-b4b4-2ae96670d889",
+              "billingPeriod": "MONTHLY",
+              "amountCents": 1900,
+              "currency": "USD"
+            }
+          ]
+        },
+        {
+          "id": "06970f8c-fc03-591c-9207-777acc30560e",
+          "code": "IPMS_PORTALS",
+          "name": "Portals",
+          "description": "Resident Center, owner and tenant portals and the public website.",
+          "sortOrder": 17,
+          "isFree": false,
+          "trialDays": 14,
+          "pricingUnit": "FLAT",
+          "features": [
+            {
+              "id": "c55b0d4c-076b-5b00-84cd-4e653d6c9e16",
+              "featureCode": "portals",
+              "title": "Resident Center",
+              "sortOrder": 10
+            },
+            {
+              "id": "094e7a9a-2fef-52cc-b4ea-956e39cc1c8a",
+              "featureCode": "owner_portal",
+              "title": "Owner portal",
+              "sortOrder": 20
+            },
+            {
+              "id": "dbd631a8-46b8-55fa-8d22-8ffb8efc85c8",
+              "featureCode": "tenant_portal",
+              "title": "Tenant portal",
+              "sortOrder": 30
+            },
+            {
+              "id": "8d98f080-39fa-5790-ac67-e6898e1ad59d",
+              "featureCode": "public_site",
+              "title": "Public website",
+              "sortOrder": 40
+            }
+          ],
+          "prices": [
+            {
+              "id": "7c25a845-8c99-5bd3-8dbb-4d234e9b4ba2",
+              "billingPeriod": "MONTHLY",
+              "amountCents": 1900,
+              "currency": "USD"
+            }
+          ]
+        },
+        {
+          "id": "c7ebf366-e1e2-594d-816a-d9c5013466b5",
+          "code": "IPMS_ANALYTICS",
+          "name": "Analytics Hub",
+          "description": "Advanced reports and analytics (leasing performance, expenses, association performance).",
+          "sortOrder": 18,
+          "isFree": false,
+          "trialDays": 14,
+          "pricingUnit": "FLAT",
+          "features": [
+            {
+              "id": "b67faa84-286f-5b41-b278-2f09479391ae",
+              "featureCode": "reports",
+              "title": "Advanced reports",
+              "sortOrder": 10
+            },
+            {
+              "id": "c1789715-ffd5-56fc-980f-3f8b2d2c4303",
+              "featureCode": "analytics",
+              "title": "Analytics Hub",
+              "sortOrder": 20
+            }
+          ],
+          "prices": [
+            {
+              "id": "c6fdd71d-025c-5a17-8f83-c7a8b2cbc3fa",
+              "billingPeriod": "MONTHLY",
+              "amountCents": 2500,
+              "currency": "USD"
+            }
+          ]
+        },
+        {
+          "id": "1bdbc874-be83-5b11-8501-0347f9264c5c",
+          "code": "IPMS_TR_COMPLIANCE",
+          "name": "Turkey operations",
+          "description": "Regional modules: late penalties, meter readings, enforcement cases, ATS, parcels, patrol, access control, timesheets, WhatsApp.",
+          "sortOrder": 19,
+          "isFree": false,
+          "trialDays": 14,
+          "pricingUnit": "FLAT",
+          "features": [
+            {
+              "id": "8dfaf56a-3ade-5b26-b7cd-7bc7042a44a2",
+              "featureCode": "late_penalties",
+              "title": "Late penalty rules",
+              "sortOrder": 10
+            },
+            {
+              "id": "c3e8b32d-3bca-5df7-8ab9-e9a0332bd09e",
+              "featureCode": "meter_readings",
+              "title": "Meter readings",
+              "sortOrder": 20
+            },
+            {
+              "id": "fc1de949-933d-5b09-8dc1-4c13dff1cafd",
+              "featureCode": "enforcement_cases",
+              "title": "Enforcement cases",
+              "sortOrder": 30
+            },
+            {
+              "id": "87b7a005-2c79-52f0-ac10-afeb5bed128a",
+              "featureCode": "parcels",
+              "title": "Parcel delivery",
+              "sortOrder": 40
+            },
+            {
+              "id": "f9df0032-4a01-5409-8b3b-903d479e03f0",
+              "featureCode": "patrol_routes",
+              "title": "Patrol routes",
+              "sortOrder": 50
+            },
+            {
+              "id": "0b7b6f2e-7ac9-56bb-ac13-b8f0680e66d5",
+              "featureCode": "access_control",
+              "title": "Access control",
+              "sortOrder": 60
+            },
+            {
+              "id": "3f37c9cc-d23b-55a4-a344-1ddf3802b2bf",
+              "featureCode": "timesheets",
+              "title": "Staff timesheets",
+              "sortOrder": 70
+            }
+          ],
+          "prices": [
+            {
+              "id": "ab2e4138-771c-5eed-a69a-b049e063718a",
+              "billingPeriod": "MONTHLY",
+              "amountCents": 2500,
+              "currency": "USD"
+            }
+          ]
+        }
+      ]
     }
   ],
   "profileSubscriptions": [

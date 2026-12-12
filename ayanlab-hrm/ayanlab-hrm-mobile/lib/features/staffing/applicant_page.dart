@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import 'staffing_chrome.dart';
 import 'staffing_store.dart';
 import 'staffing_theme.dart';
+import 'package:ayanlab_hrm_mobile/core/l10n/app_localizations.dart';
 
 class ApplicantPage extends StatelessWidget {
   const ApplicantPage({super.key, required this.jobId, required this.applicantId});
@@ -13,6 +15,7 @@ class ApplicantPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final store = context.watch<StaffingStore>();
     final job = store.jobById(jobId);
     Applicant? person;
@@ -22,13 +25,13 @@ class ApplicantPage extends StatelessWidget {
       }
     }
     if (job == null || person == null) {
-      return const FlowPage(title: 'Applied', body: SizedBox.shrink());
+      return FlowPage(title: loc.uiApplied, body: SizedBox.shrink());
     }
     final applicant = person;
     final canDecide = applicant.status == 'applied' && job.hired < job.needed;
 
     return FlowPage(
-      title: 'Applied',
+      title: loc.uiApplied,
       actions: [
         IconButton(
           onPressed: () => store.toggleSaved(job.id, applicant.id),
@@ -39,7 +42,7 @@ class ApplicantPage extends StatelessWidget {
           onPressed: () => showStaffSheet(
             context,
             SheetAction(
-              label: applicant.saved ? 'Remove bookmark' : 'Bookmark',
+              label: applicant.saved ? loc.uiRemoveBookmark : loc.uiBookmark,
               onTap: () {
                 store.toggleSaved(job.id, applicant.id);
                 Navigator.pop(context);
@@ -51,7 +54,7 @@ class ApplicantPage extends StatelessWidget {
         ),
       ],
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 120),
         children: [
           Row(
             children: [
@@ -90,49 +93,84 @@ class ApplicantPage extends StatelessWidget {
               side: BorderSide(color: S.line(context)),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             ),
-            child: const Text('VIEW CV', style: TextStyle(fontWeight: FontWeight.w700, letterSpacing: 0.6)),
+            child: Text(loc.uiViewCv, style: TextStyle(fontWeight: FontWeight.w700, letterSpacing: 0.6)),
           ),
           const SizedBox(height: 16),
           _Fact(icon: Icons.payments_outlined, text: applicant.wageLabel),
-          _Fact(icon: Icons.star_outline, text: 'Favourite of ${applicant.favouriteOf} companies'),
+          _Fact(icon: Icons.star_outline, text: AppLocalizations.of(context)!.favouriteOfCompanies(applicant.favouriteOf)),
           _Fact(icon: Icons.directions_transit_outlined, text: applicant.travel),
           const SizedBox(height: 16),
-          Text('Contacts', style: S.section(context)),
+          Text(loc.uiContacts, style: S.section(context)),
           const SizedBox(height: 8),
-          _Fact(icon: Icons.mail_outline, text: applicant.email),
-          _Fact(icon: Icons.phone_outlined, text: applicant.phone),
+          _Fact(
+            icon: Icons.mail_outline,
+            text: applicant.email,
+            onTap: () async {
+              await Clipboard.setData(ClipboardData(text: applicant.email));
+              if (context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(AppLocalizations.of(context)!.copiedValue(applicant.email))),
+                );
+              }
+            },
+          ),
+          _Fact(
+            icon: Icons.phone_outlined,
+            text: applicant.phone,
+            onTap: () async {
+              await Clipboard.setData(ClipboardData(text: applicant.phone));
+              if (context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(AppLocalizations.of(context)!.copiedValue(applicant.phone))),
+                );
+              }
+            },
+          ),
           _Fact(icon: Icons.place_outlined, text: applicant.area),
           const SizedBox(height: 16),
-          Text('About', style: S.section(context)),
+          Text(loc.uiAbout, style: S.section(context)),
           const SizedBox(height: 6),
           Text(applicant.about, style: S.body(context)),
           const SizedBox(height: 18),
-          Text('Soft skills', style: S.section(context)),
+          Text(loc.uiSoftSkills, style: S.section(context)),
           Text(
-            'The number is how many workplaces confirmed the skill.',
+            loc.uiTheNumberIsHowMany,
             style: S.caption(context),
           ),
-          for (final (label, count) in applicant.softSkills)
-            Padding(
-              padding: const EdgeInsets.only(top: 10),
-              child: Text('$label · $count', style: S.body(context)),
-            ),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final (label, count) in applicant.softSkills)
+                _SkillChip(label: label, count: count),
+            ],
+          ),
           const SizedBox(height: 18),
-          Text('Skills and expertise', style: S.section(context)),
-          for (final (label, count) in applicant.skills)
-            Padding(
-              padding: const EdgeInsets.only(top: 10),
-              child: Text('$label · $count', style: S.body(context)),
-            ),
+          Text(loc.uiSkillsAndExpertise, style: S.section(context)),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final (label, count) in applicant.skills)
+                _SkillChip(label: label, count: count),
+            ],
+          ),
           const SizedBox(height: 18),
-          Text('Languages', style: S.section(context)),
+          Text(loc.uiLanguages, style: S.section(context)),
           for (final (name, spoken, written) in applicant.languages) ...[
-            const SizedBox(height: 10),
+            const SizedBox(height: 12),
             Text(name, style: S.body(context).copyWith(fontWeight: FontWeight.w600)),
-            Text('Spoken: $spoken, Written: $written', style: S.caption(context)),
+            const SizedBox(height: 6),
+            Text(AppLocalizations.of(context)!.spokenLabel(spoken), style: S.caption(context)),
+            _LanguageBar(level: spoken),
+            const SizedBox(height: 4),
+            Text(AppLocalizations.of(context)!.writtenLabel(written), style: S.caption(context)),
+            _LanguageBar(level: written),
           ],
           const SizedBox(height: 18),
-          Text('Recent shifts', style: S.section(context)),
+          Text(loc.uiRecentShifts, style: S.section(context)),
           for (final (date, venue, role) in applicant.history)
             Padding(
               padding: const EdgeInsets.only(top: 12),
@@ -154,7 +192,7 @@ class ApplicantPage extends StatelessWidget {
               ),
             ),
           const SizedBox(height: 18),
-          Text('Linked documents', style: S.section(context)),
+          Text(loc.uiLinkedDocuments, style: S.section(context)),
           for (final doc in applicant.documents)
             Align(
               alignment: Alignment.centerLeft,
@@ -169,11 +207,11 @@ class ApplicantPage extends StatelessWidget {
       ),
       footer: applicant.status != 'applied'
           ? StaffFooter(
-              label: applicant.status == 'hired' ? 'HIRED' : 'DECLINED',
+              label: applicant.status == 'hired' ? loc.badgeHired : loc.uiDeclined,
               onPressed: null,
             )
           : StaffFooter(
-              label: 'HIRE',
+              label: loc.uiHire,
               filled: true,
               onPressed: canDecide
                   ? () {
@@ -181,7 +219,7 @@ class ApplicantPage extends StatelessWidget {
                       store.hire(job.id, applicant.id);
                       Navigator.pop(context);
                       messenger.showSnackBar(
-                        SnackBar(content: Text('${applicant.name} is hired for ${job.name}.')),
+                        SnackBar(content: Text(AppLocalizations.of(context)!.hiredFor(applicant.name, job.name))),
                       );
                     }
                   : null,
@@ -193,11 +231,11 @@ class ApplicantPage extends StatelessWidget {
                     final confirmed = await showDialog<bool>(
                       context: context,
                       builder: (context) => AlertDialog(
-                        title: const Text('Decline application?'),
-                        content: Text('${applicant.name} will not be hired for this job.'),
+                        title: Text(loc.uiDeclineApplication),
+                        content: Text(AppLocalizations.of(context)!.notHiredForJob(applicant.name)),
                         actions: [
-                          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Back')),
-                          TextButton(onPressed: () => Navigator.pop(context, true), child: const Text('Decline')),
+                          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(loc.uiBack)),
+                          TextButton(onPressed: () => Navigator.pop(context, true), child: Text(loc.uiDecline2)),
                         ],
                       ),
                     );
@@ -211,7 +249,7 @@ class ApplicantPage extends StatelessWidget {
                     side: BorderSide(color: S.line(context)),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   ),
-                  child: const Text('DECLINE', style: TextStyle(fontWeight: FontWeight.w700, letterSpacing: 0.6)),
+                  child: Text(loc.uiDecline, style: TextStyle(fontWeight: FontWeight.w700, letterSpacing: 0.6)),
                 ),
               ),
             ),
@@ -220,21 +258,108 @@ class ApplicantPage extends StatelessWidget {
 }
 
 class _Fact extends StatelessWidget {
-  const _Fact({required this.icon, required this.text});
+  const _Fact({required this.icon, required this.text, this.onTap});
 
   final IconData icon;
   final String text;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
+    final row = Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
         children: [
           Icon(icon, size: 20, color: S.ink(context)),
           const SizedBox(width: 10),
-          Expanded(child: Text(text, style: S.body(context))),
+          Expanded(
+            child: Text(
+              text,
+              style: S.body(context).copyWith(
+                color: onTap != null ? S.accent : null,
+                decoration: onTap != null ? TextDecoration.underline : null,
+                decorationColor: onTap != null ? S.accent : null,
+              ),
+            ),
+          ),
         ],
+      ),
+    );
+    if (onTap == null) return row;
+    return InkWell(onTap: onTap, child: row);
+  }
+}
+
+class _SkillChip extends StatelessWidget {
+  const _SkillChip({required this.label, required this.count});
+
+  final String label;
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: S.field(context),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: S.line(context)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(label, style: S.body(context).copyWith(fontSize: 13)),
+          const SizedBox(width: 6),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+            decoration: BoxDecoration(
+              color: S.accent.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Text(
+              '$count',
+              style: S.caption(context).copyWith(
+                color: S.accent,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _LanguageBar extends StatelessWidget {
+  const _LanguageBar({required this.level});
+
+  final String level;
+
+  double get _value {
+    final upper = level.toUpperCase();
+    if (upper.contains('C2') || upper.contains('FLUENT') || upper.contains('NATIVE')) {
+      return 1;
+    }
+    if (upper.contains('C1') || upper.contains('L2')) return 0.85;
+    if (upper.contains('B2')) return 0.7;
+    if (upper.contains('B1')) return 0.55;
+    if (upper.contains('A2')) return 0.4;
+    if (upper.contains('A1') || upper.contains('ELEMENTARY')) return 0.25;
+    return 0.5;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 4, bottom: 2),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(4),
+        child: LinearProgressIndicator(
+          value: _value,
+          minHeight: 6,
+          backgroundColor: S.line(context),
+          color: S.accent,
+        ),
       ),
     );
   }
@@ -247,8 +372,9 @@ class CvPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     return FlowPage(
-      title: 'CV',
+      title: loc.uiCv,
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -257,7 +383,7 @@ class CvPage extends StatelessWidget {
           const SizedBox(height: 16),
           Text(applicant.about, style: S.body(context)),
           const SizedBox(height: 16),
-          Text('Experience on AyanLab', style: S.section(context)),
+          Text(loc.uiExperienceOnAyanlab, style: S.section(context)),
           for (final (date, venue, role) in applicant.history)
             Padding(
               padding: const EdgeInsets.only(top: 10),
@@ -265,7 +391,7 @@ class CvPage extends StatelessWidget {
             ),
           const SizedBox(height: 16),
           Text(
-            'This is the profile summary stored with the application. A full file download is not connected.',
+            loc.uiThisIsTheProfileSummary,
             style: S.caption(context),
           ),
         ],
@@ -281,12 +407,13 @@ class DocumentPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     return FlowPage(
       title: title,
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Text(
-          'A verified copy is on file. Opening the original document needs the worker-document service, which this screen does not call yet.',
+          loc.uiAVerifiedCopyIsOn,
           style: S.body(context),
         ),
       ),

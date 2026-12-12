@@ -11,4 +11,5 @@ public interface ProfilePolicyGroupRepository extends JpaRepository<ProfilePolic
     List<ProfilePolicyGroup> findByProfileIdAndIsActiveTrue(UUID profileId);
 
     boolean existsByProfileIdAndPolicyGroupId(UUID profileId, UUID policyGroupId);
+    void deleteByProfileId(UUID profileId);
 }

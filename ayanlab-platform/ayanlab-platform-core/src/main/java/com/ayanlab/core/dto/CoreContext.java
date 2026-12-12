@@ -1,6 +1,5 @@
 package com.ayanlab.core.dto;
 
-import com.ayanlab.core.enums.ClientPlatformEnum;
 import com.ayanlab.core.enums.ClientTypeEnum;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -29,11 +28,6 @@ public class CoreContext {
     @JsonProperty("clientType")
     @Builder.Default
     private ClientTypeEnum clientType = ClientTypeEnum.Web;
-
-
-    @JsonProperty("clientPlatform")
-    @Builder.Default
-    private ClientPlatformEnum clientPlatform = ClientPlatformEnum.Web;
 
     @JsonProperty("userId")
     private UUID userId;

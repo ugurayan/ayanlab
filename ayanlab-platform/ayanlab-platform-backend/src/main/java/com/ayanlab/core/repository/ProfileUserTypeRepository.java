@@ -9,4 +9,5 @@ import java.util.UUID;
 @Repository
 public interface ProfileUserTypeRepository extends JpaRepository<ProfileUserType, UUID> {
     boolean existsByProfileIdAndUserTypeId(UUID profileId, UUID userTypeId);
+    void deleteByProfileId(UUID profileId);
 }

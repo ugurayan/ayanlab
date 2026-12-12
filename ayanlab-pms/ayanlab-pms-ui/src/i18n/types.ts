@@ -3,13 +3,27 @@ export const SUPPORTED_LOCALES = [
   "zh",
   "hi",
   "es",
-  "fr",
   "ar",
+  "fr",
   "bn",
   "pt",
+  "id",
+  "ur",
   "ru",
-  "tr",
-  "ur"
+  "de",
+  "ja",
+  "pcm",
+  "mr",
+  "vi",
+  "te",
+  "sw",
+  "ha",
+  "it",
+  "pl",
+  "uk",
+  "ro",
+  "nl",
+  "tr"
 ] as const;
 
 export type Locale = (typeof SUPPORTED_LOCALES)[number];

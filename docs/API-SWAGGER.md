@@ -21,7 +21,7 @@ Docker içinde backend’ler `8080` dinler; host portu ürün `docker-compose.ym
 
 Swagger’da **Authorize** → `bearerAuth` → yalnızca access token (Bearer öneki ekleme).
 
-Public uçlar (`/auth/api/**`, `/*/api/auth/**`, seçili `/pms/api/...`, swagger, actuator) — bkz. [`API-PATHS.md`](API-PATHS.md).
+Public uçlar (`/core/api/**`, `/*/api/auth/**`, seçili `/pms/api/...`, swagger, actuator) — bkz. [`API-PATHS.md`](API-PATHS.md).
 
 ## Kod
 

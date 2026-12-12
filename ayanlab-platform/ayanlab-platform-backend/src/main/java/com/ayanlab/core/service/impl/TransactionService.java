@@ -109,6 +109,9 @@ public class TransactionService implements ITransactionService {
     }
 
     private void assertAppScope(UUID appId, CoreContext context) {
+        if (com.ayanlab.core.provider.AppSecurityContext.isSuperAdmin()) {
+            return;
+        }
         if (context.getAppId() != null && appId != null && !context.getAppId().equals(appId)) {
             throw new CoreException("FORBIDDEN", "Transaction does not belong to the current app");
         }

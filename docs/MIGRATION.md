@@ -17,7 +17,7 @@ Each `*-backend` Gradle project includes these via `settings.gradle.kts`.
 
 | New product | Backend contents | Status |
 |-------------|------------------|--------|
-| `ayanlab-platform` | `libs/*` + `AuthController` → `/auth/api/**` | Migrated |
+| `ayanlab-platform` | `libs/*` + `AuthController` → `/core/api/**` | Migrated |
 | `ayanlab-platform` | `libs/*` + `old/platform` (admin, seed loaders, DB init) | Migrated |
 | `ayanlab-vault` | `libs/*` + vault controllers (auth removed → central auth) | Migrated |
 | `ayanlab-pms` | `libs/*` + `old/app-ipms` (`propertymgmt`) | Migrated |
@@ -55,4 +55,4 @@ docker build -f docker/Dockerfile.backend \
 1. Thin `ayanlab-platform-core` (DTO/JWT only); persistence stays in `ayanlab-platform-backend`.
 2. Flyway per schema; turn off Hibernate `ddl-auto: update` on core.
 3. Port booking/comm domains from platform menus or greenfield.
-4. API gateway routes: `/auth/api` → auth, `/core/api` → core, module paths → respective services.
+4. API gateway routes: `/core/api` → auth, `/core/api` → core, module paths → respective services.

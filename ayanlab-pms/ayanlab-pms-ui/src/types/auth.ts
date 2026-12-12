@@ -1,8 +1,17 @@
+import type { ModuleId } from "../config/modules";
+
+/** Platform ipms role codes (Buildium-aligned personas). See config/personas.ts. */
 export type PmsPersona =
+  | "ORGANIZATION_ADMINISTRATOR"
   | "PROPERTY_MANAGER"
-  | "ACCOUNTANT"
   | "LEASING_AGENT"
-  | "HOME_OWNER"
+  | "ACCOUNTANT"
+  | "COMMUNITY_ASSOCIATION_MANAGER"
+  | "MAINTENANCE_ORGANIZATION"
+  | "MAINTENANCE_STAFF"
+  | "VENDOR"
+  | "PROPERTY_OWNER"
+  | "TENANT"
   | "FIELD_STAFF";
 
 export type User = {
@@ -12,6 +21,8 @@ export type User = {
   roles: PmsPersona[];
   orgId: string;
   orgName: string;
+  /** Modules the organization has purchased (per-module pricing). */
+  entitledModules: ModuleId[];
 };
 
 export type AuthSession = {

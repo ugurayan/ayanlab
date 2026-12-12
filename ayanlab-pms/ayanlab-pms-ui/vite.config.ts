@@ -11,7 +11,7 @@ export default defineConfig({
         target: "http://localhost:8105",
         changeOrigin: true
       },
-      "/auth": {
+      "/core": {
         target: "http://localhost:8102",
         changeOrigin: true
       }

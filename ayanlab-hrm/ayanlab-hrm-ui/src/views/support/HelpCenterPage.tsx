@@ -27,7 +27,7 @@ export function HelpCenterPage() {
               onClick={() => setActive(s.id)}
               className={`flex flex-col items-start rounded-2xl px-3 py-2 text-left text-sm border ${
                 active === s.id
-                  ? "border-slate-900 bg-slate-900 text-white"
+                  ? "border-action bg-action text-white"
                   : "border-transparent text-slate-700 hover:bg-slate-50"
               }`}
             >
@@ -40,7 +40,7 @@ export function HelpCenterPage() {
 
       <section className="space-y-4">
         {active === "guidelines" && (
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 md:p-8 text-sm text-slate-700 space-y-4">
+          <div className="rounded-3xl border border-slate-200 bg-canvas p-6 md:p-8 text-sm text-slate-700 space-y-4">
             <div className="text-lg font-semibold text-slate-900">Platform guidelines</div>
             <p>
               Use this workspace to manage jobs, workers, shifts and documents. Only share information that is
@@ -63,7 +63,7 @@ export function HelpCenterPage() {
         )}
 
         {active === "faqs" && (
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 md:p-8 text-sm text-slate-700 space-y-4">
+          <div className="rounded-3xl border border-slate-200 bg-canvas p-6 md:p-8 text-sm text-slate-700 space-y-4">
             <div className="text-lg font-semibold text-slate-900">Frequently asked questions</div>
             <div>
               <div className="text-sm font-semibold text-slate-900">How do I create a new job?</div>

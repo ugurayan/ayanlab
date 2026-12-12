@@ -21,7 +21,7 @@ export function ForgotPasswordPage() {
     e.preventDefault();
     setError(null);
     setMessage(null);
-    const res = await fetch("/auth/api/forgot-password", {
+    const res = await fetch("/core/api/forgot-password", {
       method: "POST",
       headers: clientHeaders({ appId: selected?.id, requireTokens: false }),
       body: JSON.stringify({ emailOrMobile }),

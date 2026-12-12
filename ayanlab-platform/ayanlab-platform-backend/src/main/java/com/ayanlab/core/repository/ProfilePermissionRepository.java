@@ -10,6 +10,7 @@ import java.util.UUID;
 @Repository
 public interface ProfilePermissionRepository extends JpaRepository<ProfilePermission, UUID> {
     boolean existsByProfileIdAndPermissionId(UUID profileId, UUID permissionId);
+    void deleteByProfileId(UUID profileId);
 
     List<ProfilePermission> findByProfileIdAndIsActiveTrue(UUID profileId);
 

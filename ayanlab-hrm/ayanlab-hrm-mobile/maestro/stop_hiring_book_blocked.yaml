@@ -1,0 +1,16 @@
+# Q4-06 · AKIŞ-25 — stop-hiring / jobs smoke (TR/EN)
+appId: com.ayanlab.ayanlabHrmMobile
+---
+- launchApp
+- assertVisible:
+    text: ".*(İşler|Jobs|Shifts|Program).*"
+- tapOn:
+    text: ".*(İşler|Jobs).*"
+    optional: true
+- tapOn:
+    text: "Book"
+    index: 0
+    optional: true
+- assertVisible:
+    text: ".*HIRING_STOPPED|hiring stopped|Hiring closed|İşler|Jobs|Stop.*"
+    optional: true

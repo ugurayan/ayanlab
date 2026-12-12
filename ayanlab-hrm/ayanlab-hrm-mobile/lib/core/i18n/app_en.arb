@@ -73,5 +73,1153 @@
   "termsBody": "This is mock terms of service text. Real content will be added later.",
   "privacyTitle": "Privacy policy",
   "logout": "Log out",
-  "mockNotice": "Mock data — no API connection"
+  "mockNotice": "Mock data — no API connection",
+  "menu": "Menu",
+  "information": "Information",
+  "signOut": "Sign out",
+  "switchWorkProfile": "Switch work profile",
+  "findJobs": "Find jobs",
+  "myApplications": "My applications",
+  "mySchedule": "My schedule",
+  "apply": "Apply",
+  "createJob": "Create job",
+  "jobs": "Jobs",
+  "applications": "Applications",
+  "schedule": "Schedule",
+  "dashboard": "Dashboard",
+  "profileWorker": "Worker / Staff",
+  "profileOrganization": "Organization",
+  "profileSystem": "System Admin",
+  "profileUser": "User",
+  "findShifts": "Shifts",
+  "myWork": "My work",
+  "messages": "Messages",
+  "hours": "Hours",
+  "reviews": "Reviews",
+  "comingSoon": "Coming soon — gated by roles & permissions.",
+  "aboutThisScreen": "About this screen",
+  "searchJobsHint": "Search jobs near you",
+  "noOpenJobs": "No open jobs right now.",
+  "understaffed": "Understaffed",
+  "fullyStaffed": "Fully staffed",
+  "menuSectionMain": "Main",
+  "menuSectionWorkspace": "Workspace",
+  "menuSectionCatalogs": "Catalogs",
+  "menuSectionAccount": "Account",
+  "allJobs": "All jobs",
+  "documents": "Documents",
+  "inbox": "Inbox",
+  "support": "Support",
+  "tasks": "Tasks",
+  "workers": "Workers",
+  "locations": "Locations",
+  "organization": "Organization",
+  "organizations": "Organizations",
+  "finance": "Finance",
+  "jobRoles": "Job roles",
+  "skills": "Skills",
+  "brands": "Brands",
+  "audits": "Audits",
+  "profileWorkerSubtitle": "Find shifts and apply",
+  "profileOrganizationSubtitle": "Post jobs and manage staffing",
+  "profileSystemSubtitle": "Platform catalogs and audits",
+  "profileUserSubtitle": "Account and notifications only",
+  "rolesLabel": "Roles: {roles}",
+  "@rolesLabel": {
+    "placeholders": {
+      "roles": {}
+    }
+  },
+  "myPhotos": "My photos",
+  "myPhotosEmpty": "No photos yet. Add photos from your gallery or camera.",
+  "addPhoto": "Add photo",
+  "photoFromGallery": "Choose from gallery",
+  "photoFromCamera": "Take a photo",
+  "photoAdded": "Photo added",
+  "photoAddFailed": "Could not add photo",
+  "deletePhoto": "Delete photo",
+  "deletePhotoConfirm": "Remove this photo from your gallery?",
+  "deleteAllPhotos": "Delete all photos",
+  "deleteAllPhotosConfirm": "Remove all photos from your gallery?",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "photoStatusWaiting": "Waiting Approval",
+  "photoStatusApproved": "Approved",
+  "photoStatusRejected": "Rejected",
+  "photoStatusMoreInfo": "More Info Needed",
+  "photoTipWaiting": "Your photo is waiting for admin review.",
+  "photoTipApproved": "Approved and can be used on your profile.",
+  "photoTipRejected": "Rejected. Please upload a clearer photo that meets guidelines.",
+  "photoTipMoreInfo": "More information is needed before this photo can be approved.",
+  "photoApprovalHelp": "After you add a photo it enters review. Tap or long-press a photo to see its status tip.",
+  "photoFilterAll": "All",
+  "photoFilterEmpty": "No photos in this status.",
+  "photoAddedWaiting": "Photo added — waiting for approval.",
+  "actionRefer": "Refer",
+  "admDescAudits": "Immutable log of administrative actions.",
+  "admDescCatalogBrands": "Brands linked to organizations.",
+  "admDescCatalogRoles": "Central job role catalog. Only the admin team can add roles.",
+  "admDescCatalogSkills": "Skill categories and assessment requirements.",
+  "admDescDocuments": "Business documents required before publishing shifts.",
+  "admDescFinance": "Settlement periods. Payments are out of scope for the MVP.",
+  "admDescInbox": "Applicant replies, reminders and platform notices.",
+  "admDescLocations": "Worksites where shifts are posted.",
+  "admDescOrganizations": "Organizations you can manage from this account.",
+  "admDescSysInbox": "Review requests and escalations waiting for a decision.",
+  "admDescSysOrgs": "All organizations on the platform and their verification state.",
+  "admDescSysWorkers": "Search every worker on the platform.",
+  "admDescTasks": "Onboarding and compliance tasks that block workers from booking.",
+  "admDescWorkers": "Workers who have worked or applied with your organization.",
+  "admDetails": "Details",
+  "admExportCsv": "Export CSV",
+  "admExportQueued": "CSV export has been queued.",
+  "admFieldAddress": "Address",
+  "admFieldAmount": "Amount",
+  "admFieldCount": "Count",
+  "admFieldExpires": "Expires",
+  "admFieldOwner": "Owner",
+  "admFieldRating": "Rating",
+  "admFieldRole": "Role",
+  "admFieldShiftsMonth": "Shifts this month",
+  "admFieldType": "Type",
+  "admFieldUpdated": "Last updated",
+  "admNoItems": "Nothing here yet.",
+  "admSearchHint": "Search by name or code",
+  "admStatDue": "Due",
+  "admStatHoursBilled": "Hours billed",
+  "admStatPaid": "Paid",
+  "admStatTotal": "Total",
+  "dashAccountCard": "Account",
+  "dashActionNeeded": "Action needed",
+  "dashActionNone": "You are all caught up.",
+  "dashAttention": "Needs your attention",
+  "dashAttentionApplicants": "{count} applicants waiting for a decision",
+  "@dashAttentionApplicants": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "dashAttentionHours": "{count} timesheets to approve",
+  "@dashAttentionHours": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "dashAttentionNone": "Nothing is waiting on you.",
+  "dashAttentionPaused": "{count} jobs paused from hiring",
+  "@dashAttentionPaused": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "dashCatalogHealth": "Catalog health",
+  "dashCheckInAt": "Check-in opens {time}",
+  "@dashCheckInAt": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "dashEditProfile": "Edit profile",
+  "dashFillRateLabel": "Fill rate {percent}%",
+  "@dashFillRateLabel": {
+    "placeholders": {
+      "percent": {}
+    }
+  },
+  "dashGetHelp": "Get help",
+  "dashHiringModes": "Hiring modes",
+  "dashModeAuto": "Auto-matching",
+  "dashModeManual": "Manual review",
+  "dashNextShift": "Next shift",
+  "dashNoNextShift": "No shift booked yet",
+  "dashNoNextShiftHint": "Browse open shifts and book one that fits your schedule.",
+  "dashNoShiftsToday": "No shifts scheduled today.",
+  "dashOrgSubtitle": "{count} jobs open right now",
+  "@dashOrgSubtitle": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "dashProfileStrength": "Profile strength {percent}%",
+  "@dashProfileStrength": {
+    "placeholders": {
+      "percent": {}
+    }
+  },
+  "dashQueueAttire": "Attire photos",
+  "dashQueueCertificates": "Certificates",
+  "dashQueueOrgVerification": "Organization verification",
+  "dashQueueSkillPhone": "Phone assessments",
+  "dashQueueSkillVideo": "Skill videos",
+  "dashQuickContribute": "Contribute",
+  "dashQuickFindShifts": "Find shifts",
+  "dashQuickRefer": "Refer a business",
+  "dashRecentActivity": "Recent activity",
+  "dashRecentAudits": "Recent audit events",
+  "dashReviewQueue": "Review queues",
+  "dashStatActiveWorkers": "Active workers",
+  "dashStatAuditsToday": "Audit events today",
+  "dashStatFillRate": "Fill rate",
+  "dashStatHoursToApprove": "Hours to approve",
+  "dashStatHoursWeek": "Hours, next 7 days",
+  "dashStatOpenJobs": "Open jobs",
+  "dashStatOrganizations": "Organizations",
+  "dashStatPendingPay": "Pending earnings",
+  "dashStatPendingReviews": "Pending reviews",
+  "dashStatUpcoming": "Upcoming shifts",
+  "dashStatWaitingApplicants": "Waiting applicants",
+  "dashSysSubtitle": "Platform health and review queues",
+  "dashTodayShifts": "Shifts today",
+  "dashUnreadCount": "{count} unread notifications",
+  "@dashUnreadCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "dashUserLimitedHint": "Your account has limited access. Ask an administrator to grant more permissions.",
+  "dashUserSubtitle": "Your account overview",
+  "dashViewAll": "View all",
+  "dashWorkerSubtitle": "Here is your week at a glance",
+  "eventPhotoStatus": "Photo status: {status}",
+  "@eventPhotoStatus": {
+    "placeholders": {
+      "status": {}
+    }
+  },
+  "eventStopHiring": "Stopped hiring for {job}",
+  "@eventStopHiring": {
+    "placeholders": {
+      "job": {}
+    }
+  },
+  "eventStopHiringReason": "Stopped hiring for {job} ({reason})",
+  "@eventStopHiringReason": {
+    "placeholders": {
+      "job": {},
+      "reason": {}
+    }
+  },
+  "eventWorkerHired": "{name} hired",
+  "@eventWorkerHired": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "infoBottomTabs": "Bottom tabs: {tabs}",
+  "@infoBottomTabs": {
+    "placeholders": {
+      "tabs": {}
+    }
+  },
+  "infoGroups": "Groups: {groups}",
+  "@infoGroups": {
+    "placeholders": {
+      "groups": {}
+    }
+  },
+  "infoSamplePermissions": "Sample permissions: {permissions}",
+  "@infoSamplePermissions": {
+    "placeholders": {
+      "permissions": {}
+    }
+  },
+  "infoScreen": "Screen: {screen}",
+  "@infoScreen": {
+    "placeholders": {
+      "screen": {}
+    }
+  },
+  "statusActive": "Active",
+  "statusApproved": "Approved",
+  "statusAwaitingApproval": "Awaiting approval",
+  "statusBooked": "Booked",
+  "statusCancelled": "Cancelled",
+  "statusCheckedIn": "Checked in",
+  "statusCompleted": "Completed",
+  "statusDue": "Due",
+  "statusExpired": "Expired",
+  "statusInReview": "In review",
+  "statusNoShow": "No-show",
+  "statusOpen": "Open",
+  "statusPaid": "Paid",
+  "statusPaused": "Paused",
+  "statusPending": "Pending",
+  "statusRejected": "Rejected",
+  "statusUnread": "Unread",
+  "statusVerified": "Verified",
+  "taskKindAttire": "Attire photo",
+  "taskKindCertificate": "Certificate",
+  "taskKindOnboarding": "Onboarding document",
+  "taskKindQuiz": "Quiz",
+  "taskKindSkill": "Skill check",
+  "placeholderRoute": "Route: {route}",
+  "@placeholderRoute": {
+    "placeholders": {
+      "route": {}
+    }
+  },
+  "uiAddShift": "Add shift",
+  "uiAddAPurchaseOrderNumber": "Add a purchase order number",
+  "uiAddJobRole": "Add job role",
+  "uiAddOneOrMoreShifts": "Add one or more shifts for this job.",
+  "uiAddProfilePhoto": "Add profile photo",
+  "uiAdditionalClothingRequirements": "Additional clothing requirements",
+  "uiAfterYouStopHiringCandidates": "After you stop hiring, candidates will no longer be able to see the job and all applicants will be declined.",
+  "uiAllMatchingWorkers": "All matching workers",
+  "uiAllShifts": "All shifts",
+  "uiApplyFilters": "Apply filters",
+  "uiApprove": "Approve",
+  "uiApproveAll": "Approve all",
+  "uiArrivalNotes": "Arrival notes",
+  "uiAttireRequirements": "Attire requirements",
+  "uiAudit": "Audit",
+  "uiAutoHire": "Auto-hire",
+  "uiAutoHireAutomaticallyOffersOpen": "Auto-hire automatically offers open slots to workers who already match the role, location, and your hiring preferences. You can limit it to trusted workers only from Manage auto-hire.",
+  "uiAttireVerification": "Attire verification",
+  "uiCancelBooking": "Cancel booking",
+  "uiCancelShift": "Cancel shift",
+  "uiCancelShift2": "Cancel shift?",
+  "uiCasualClothes": "Casual clothes",
+  "uiChooseClothingItems": "Choose clothing items",
+  "uiClear": "Clear",
+  "uiClose": "Close",
+  "uiComingSoonMock": "Coming soon (mock)",
+  "uiCompleteAPhoneAssessment": "Complete a phone assessment",
+  "uiCompleteBeverageGarnishSkill": "Complete beverage garnish skill",
+  "uiCompleteQuiz": "Complete quiz",
+  "uiCompleteShiftsToClimbTiers": "Complete shifts to climb tiers.",
+  "uiCompleteSkillAssessment": "Complete skill assessment",
+  "uiContactOptional": "Contact (optional)",
+  "uiContactPerson": "Contact person",
+  "uiContacts": "Contacts",
+  "uiContinue": "Continue",
+  "uiContractType": "Contract type *",
+  "uiContributeABusiness": "Contribute a business",
+  "uiCopy": "Copy",
+  "uiCostUsdH": "Cost ($/h)",
+  "uiCostIncludesTheStaffingFee": "Cost includes the staffing fee on top of the wage.",
+  "uiCreateNewJob": "Create new job",
+  "uiCreateUniform": "Create uniform",
+  "uiDecline": "DECLINE",
+  "uiDelete": "DELETE",
+  "uiDeleteAccount": "DELETE ACCOUNT",
+  "uiDate": "Date",
+  "uiDecide": "Decide",
+  "uiDecline2": "Decline",
+  "uiDeclineApplication": "Decline application?",
+  "uiDeleteAccount2": "Delete Account",
+  "uiDeleteAccount3": "Delete account",
+  "uiDeletionRequestedSignedOutMock": "Deletion requested · signed out (mock)",
+  "uiDemonstrateYourSkills": "Demonstrate your skills",
+  "uiDiscard": "Discard",
+  "uiDistanceUnit": "Distance unit",
+  "uiDone": "Done",
+  "uiDressCode": "Dress code",
+  "uiEligibleReadyToBook": "ELIGIBLE · READY TO BOOK",
+  "uiEarnTopProPoints": "Earn Top Pro points",
+  "uiEarnRewardsWhenBusinessesJoin": "Earn rewards when businesses join.",
+  "uiEarnings": "Earnings",
+  "uiEasyApply": "Easy apply",
+  "uiEdit": "Edit",
+  "uiEditJobText": "Edit job text",
+  "uiEditShifts": "Edit shifts",
+  "uiEducationCertificatesFormMockSaved": "Education & certificates form (mock saved)",
+  "uiEligible": "Eligible",
+  "uiEligiblePositions": "Eligible positions",
+  "uiEmergencyContact": "Emergency contact",
+  "uiEmployerCancellations": "Employer cancellations",
+  "uiEmploymentType": "Employment type",
+  "uiEnterBirthday": "Enter birthday",
+  "uiEnterYourPhoneNumberWe": "Enter your phone number. We will send a 6-digit code.",
+  "uiExisting": "Existing",
+  "uiExperienceOnAyanlab": "Experience on AyanLab",
+  "uiExpertise": "Expertise",
+  "uiExploreManageAndGetApproved": "Explore, manage and get approved for positions that match your skills.",
+  "uiFilter": "Filter",
+  "uiFilterJobs": "Filter jobs",
+  "uiFilterPositions": "Filter positions",
+  "uiFilterShiftTypes": "Filter shift types",
+  "uiFindShiftsAndJobs": "Find shifts and jobs",
+  "uiFinish": "Finish",
+  "uiFinishGoToHome": "Finish & Go to Home",
+  "uiFinishCertificatesToUnlockMore": "Finish certificates to unlock more positions.",
+  "uiFinishOnboardingPaperworkMarketPack": "Finish onboarding paperwork (market pack optional).",
+  "uiFirstName": "First name",
+  "uiForgotPasswordNeedsTheAccount": "Forgot password needs the account service. Use support for this demo.",
+  "uiGalleryStubMock": "Gallery stub (mock)",
+  "uiGrooming": "Grooming",
+  "uiGroomingRestrictions": "Grooming restrictions",
+  "uiHire": "HIRE",
+  "uiHealthSafetyRisks": "Health & safety risks",
+  "uiHireAndManageWorkers": "Hire and manage workers",
+  "uiHireSuitablePeopleAutomaticallySo": "Hire suitable people automatically so the shift fills without a manual review.",
+  "uiHired": "Hired",
+  "uiHiringOptions": "Hiring options",
+  "uiHourlyRate": "Hourly rate",
+  "uiHoursApproval": "Hours approval",
+  "uiHowWillYouUseHrm": "How will you use HRM?",
+  "uiIwAssistant": "IW Assistant",
+  "uiIdentityAttestation": "Identity attestation",
+  "uiIndustry": "Industry",
+  "uiIndustryJobRole": "Industry & job role",
+  "uiInterview": "Interview",
+  "uiJob": "Job",
+  "uiJobDescription": "Job description",
+  "uiJobDescription2": "Job description *",
+  "uiJobDetails": "Job details",
+  "uiJobDuties": "Job duties",
+  "uiJobIndustry": "Job industry *",
+  "uiJobName": "Job name",
+  "uiJobPosted": "Job posted",
+  "uiJobProfiles": "Job profiles",
+  "uiJobRole": "Job role",
+  "uiJobRole2": "Job role *",
+  "uiJobTemplates": "Job templates",
+  "uiJobTitle": "Job title",
+  "uiJobTitle2": "Job title *",
+  "uiKeepAccount": "KEEP ACCOUNT",
+  "uiKeep": "Keep",
+  "uiLanguages": "Languages",
+  "uiLastName": "Last name",
+  "uiLinkedDocuments": "Linked documents",
+  "uiLocation": "Location",
+  "uiManageAutoHire": "Manage auto-hire",
+  "uiMarkAllRead": "Mark all read",
+  "uiMessageIwAssistant": "Message IW Assistant",
+  "uiMissing": "Missing",
+  "uiMobile": "Mobile",
+  "uiNeedFurtherReview": "Need further review",
+  "uiNeedsApproval": "Needs approval",
+  "uiName": "Name",
+  "uiNeedsApproval2": "NEEDS APPROVAL",
+  "uiNewContact": "New contact",
+  "uiNewGroupChat": "New group chat",
+  "uiNewShift": "New shift",
+  "uiNoApplicantsYet": "No applicants yet",
+  "uiNoApplicationsNeedActionRight": "No applications need action right now.",
+  "uiNoApplicationsYetPostA": "No applications yet. Post a job to start receiving applicants.",
+  "uiNoApprovedHoursYet": "No approved hours yet.",
+  "uiNoEligiblePositionsYet": "No eligible positions yet.",
+  "uiNoShiftsMatchYourFilters": "No shifts match your filters",
+  "uiNoShiftsThisDay": "No shifts this day",
+  "uiNoUpcomingShiftsYet": "No upcoming shifts yet.",
+  "uiNoWorksiteSelected": "No worksite selected",
+  "uiNotEligible": "Not eligible",
+  "uiNotFound": "Not found",
+  "uiNotesOptional": "Notes (optional)",
+  "uiNothingWaiting": "Nothing waiting.",
+  "uiOnSiteContact": "On-site contact",
+  "uiOnboarding": "Onboarding",
+  "uiOnboardingChecklist": "Onboarding checklist",
+  "uiOpenThisPanelWhenA": "Open this panel when a screen needs extra context or help.",
+  "uiOpenYourJobToAll": "Open your job to all matching workers, or send invites to selected workers.",
+  "uiOptional": "Optional",
+  "uiOptionalYouCanSkipAnd": "Optional — you can skip and finish.",
+  "uiOptionalApplicantsWithoutTheseCan": "Optional. Applicants without these can still apply.",
+  "uiOptionalPeopleWithoutTheseCan": "Optional. People without these can still apply, and you will see who holds them.",
+  "uiOrContinueWith": "Or continue with",
+  "uiOrganizationName": "Organization name",
+  "uiOverview": "Overview",
+  "uiPublishJob": "PUBLISH JOB",
+  "uiPasswordUpdatedForThisDemo": "Password updated for this demo session.",
+  "uiPasswordsDoNotMatch": "Passwords do not match.",
+  "uiPermanentlyDeleteAccount": "Permanently delete account?",
+  "uiPhoneAssessmentQueuedMock": "Phone assessment queued (mock)",
+  "uiPhotoSubmittedForReview": "Photo submitted for review",
+  "uiPolicyAndTerms": "Policy and terms",
+  "uiPostAJob": "Post a job",
+  "uiPositionAccess": "Position access",
+  "uiPositionApprovals": "Position approvals",
+  "uiPrerequisites": "Prerequisites",
+  "uiPrivacyDataRetention": "Privacy & data retention",
+  "uiPrivatePool": "Private pool",
+  "uiProfileStrength": "Profile strength",
+  "uiQuizNotFound": "Quiz not found",
+  "uiQuizzes": "Quizzes",
+  "uiRecommended": "RECOMMENDED",
+  "uiRecentShifts": "Recent shifts",
+  "uiRecentlyCreatedJobs": "Recently created jobs",
+  "uiReferAFriend": "Refer a friend",
+  "uiReferBusinesses": "Refer businesses",
+  "uiReferrals": "Referrals",
+  "uiRequiredSkills": "Required skills",
+  "uiRequiredTasks": "Required tasks",
+  "uiStopHiring": "STOP HIRING",
+  "uiSearchOrganization3Chars": "Search organization (3+ chars)",
+  "uiSeeAllPositionAccess": "See all position access",
+  "uiSelectARole": "Select a role",
+  "uiSelectIndustry": "Select industry",
+  "uiSelectedWorkersOnly": "Selected workers only",
+  "uiSetYourselfUpForSuccess": "Set yourself up for success.",
+  "uiShareAyanlabAndEarnRewards": "Share AyanLab and earn rewards when businesses or friends join.",
+  "uiShift": "Shift",
+  "uiShiftAccess": "Shift access",
+  "uiShiftBooked": "Shift booked",
+  "uiShiftNotFound": "Shift not found",
+  "uiShiftReminders": "Shift reminders",
+  "uiShowJobTo": "Show job to",
+  "uiShowOnlyEasyApplyJobs": "Show only Easy apply jobs",
+  "uiShowOnlyInterviews": "Show only Interviews",
+  "uiShowcaseYourSkillsToConnect": "Showcase your skills to connect with the right opportunities.",
+  "uiSignOut": "Sign Out",
+  "uiSignInWithOtp": "Sign in with OTP",
+  "uiSignInWithOtpPhone": "Sign in with OTP (phone)",
+  "uiSkillCategories": "Skill categories",
+  "uiSkillsQuizzes": "Skills & quizzes",
+  "uiSkillsAndExpertise": "Skills and expertise",
+  "uiSmartCasual": "Smart casual",
+  "uiSmartOfficeWear": "Smart office wear",
+  "uiSoftSkills": "Soft skills",
+  "uiStart": "Start",
+  "uiStopHiring2": "Stop hiring",
+  "uiStopHiring3": "Stop hiring?",
+  "uiSubmitAnswers": "Submit answers",
+  "uiSubmitForReview": "Submit for Review",
+  "uiSubmitSuggestion": "Submit suggestion",
+  "uiSuggestAWorkplaceForThe": "Suggest a workplace for the team to review.",
+  "uiSuggestAWorkplaceSuggestionsGo": "Suggest a workplace. Suggestions go to admin review — we do not create accounts automatically.",
+  "uiSuggestionQueuedForReviewMock": "Suggestion queued for review (mock)",
+  "uiTake": "Take",
+  "uiTakeBaristaOverviewQuiz": "Take Barista Overview quiz",
+  "uiTakePhoto": "Take photo",
+  "uiTaxPayoutInfo": "Tax / payout info",
+  "uiTellUsAboutTheJob": "Tell us about the job",
+  "uiTemplates": "Templates",
+  "uiTheNumberIsHowMany": "The number is how many workplaces confirmed the skill.",
+  "uiTimeBlocks": "Time blocks",
+  "uiTimeDistanceDate": "Time, distance & date",
+  "uiToday": "Today",
+  "uiTrustedWorkers": "Trusted workers",
+  "uiUniformProvided": "Uniform provided",
+  "uiUnlockHigherPayRoles": "Unlock higher-pay roles",
+  "uiUploadSubmit": "Upload & submit",
+  "uiUploadAFullBodyPhoto": "Upload a full body photo",
+  "uiUploadAPhotoOfYourself": "Upload a photo of yourself in the exact attire listed below.",
+  "uiUploadAVideo": "Upload a video",
+  "uiUploadBlackAttirePhoto": "Upload black attire photo",
+  "uiUploadRequiredPaperworkReviewsUsually": "Upload required paperwork. Reviews usually take 1–2 days.",
+  "uiUseAtLeast8Characters": "Use at least 8 characters, including a number or symbol. This demo does not change a real password.",
+  "uiViewCv": "VIEW CV",
+  "uiVerifyAttire": "Verify attire",
+  "uiVerifyEmployment": "Verify employment",
+  "uiVideoUploadStubMock": "Video upload stub (mock)",
+  "uiVoluntarySelfIdentification": "Voluntary self-identification",
+  "uiWageUsdH": "Wage ($/h)",
+  "uiWeQueueADeletionRequest": "We queue a deletion request (processed within 30 days). Open bookings are cancelled without priority penalty. Audit records stay anonymized.",
+  "uiWearingTheRequiredAttireIs": "Wearing the required attire is critical to work shifts. Upload a full body photo of yourself wearing the attire.",
+  "uiWhereShouldPeopleMeet": "Where should people meet?",
+  "uiWhoDoYouNeed": "Who do you need?",
+  "uiWhyDoYouWantTo": "Why do you want to stop hiring?",
+  "uiWorker": "Worker",
+  "uiWorksite": "Worksite",
+  "uiWorksite2": "Worksite *",
+  "uiAyanlabAllRightsReserved": "© AyanLab. All rights reserved.",
+  "ui1Or10Digits": "+1… or 10 digits",
+  "ui5OfTheseWorkersAre": "5 of these workers are eligible for at least 1 shift",
+  "uiAShortBriefHelpsHired": "A short brief helps hired people prepare. This demo stores the attachment flag only.",
+  "uiAVerifiedCopyIsOn": "A verified copy is on file. Opening the original document needs the worker-document service, which this screen does not call yet.",
+  "uiAiHelpForShiftsAnd": "AI help for shifts and approvals",
+  "uiAiGeneratedResponsesMayBe": "AI-generated responses may be incorrect. Do not share sensitive personal data.",
+  "uiApply": "APPLY",
+  "uiAbout": "About",
+  "uiAboutAutoHire": "About auto-hire",
+  "uiAdd": "Add",
+  "uiAddAlcoholCertificate": "Add alcohol certificate",
+  "uiAddWorkExperience": "Add work experience",
+  "uiApplied": "Applied",
+  "uiAutoHireEnabledForMatching": "Auto-hire enabled for matching workers.",
+  "uiAvailable": "Available",
+  "uiBack": "Back",
+  "uiBreak": "Break",
+  "uiBusiness": "Business",
+  "uiBusinessName": "Business name",
+  "uiContinue2": "CONTINUE",
+  "uiCreateShift": "CREATE SHIFT",
+  "uiCv": "CV",
+  "uiMockApprovalQueueDecideWith": "Mock approval queue. Decide with reason codes; Kafka later.",
+  "uiMockOtpSentUse123456": "Mock OTP sent — use 123456",
+  "uiMockQuizTapSubmitTo": "Mock quiz — tap submit to record a score of 85%.",
+  "uiMorning5Am12Pm": "Morning 5 AM–12 PM · afternoon 12–5 · evening 5–10 · overnight 10–5. Local times.",
+  "uiMyPositions": "My positions",
+  "uiThisIsTheProfileSummary": "This is the profile summary stored with the application. A full file download is not connected.",
+  "uiThisJobIsNoLonger": "This job is no longer available.",
+  "uiCameraStubMock": "Camera stub (mock)",
+  "uiAutoHireIsOn": "AUTO-HIRE IS ON",
+  "uiAccessHigherPayingShiftsBy": "Access higher paying shifts by staying ready to book.",
+  "uiAddAShiftToEstimate": "Add a shift to estimate the cost",
+  "uiAddAtLeastOneShift": "Add at least one shift",
+  "uiAfternoon": "Afternoon",
+  "uiAllPositions": "All positions",
+  "uiAllShiftTypes": "All shift types",
+  "uiAnywhere": "Anywhere",
+  "uiAppliedJobs": "Applied jobs",
+  "uiAreYouSureYouWant": "Are you sure you want to cancel this booking?",
+  "uiAttachPdfInstructions": "Attach PDF instructions",
+  "uiBonusWhenTheyBook": "Bonus when they book",
+  "uiBookShift": "Book shift",
+  "uiBookingCanceled": "Booking canceled",
+  "uiBookmark": "Bookmark",
+  "uiBriefAttached": "Brief attached",
+  "uiCheckInOpen": "CHECK-IN OPEN",
+  "uiChats": "Chats",
+  "uiCompleteTheseStepsToUnlock": "Complete these steps to unlock the shift.",
+  "uiCanceledPriorityPenaltyApplied": "Canceled — priority penalty applied",
+  "uiCancelingWithin24HoursMay": "Canceling within 24 hours may lower your priority for future shifts.",
+  "uiDeclined": "DECLINED",
+  "uiEnableAutoHire": "ENABLE AUTO-HIRE",
+  "uiEnterAJobTitle": "Enter a job title",
+  "uiEnterAValidMobile": "Enter a valid mobile",
+  "uiEstimatedTotalCost": "Estimated total cost",
+  "uiEvening": "Evening",
+  "uiFavouritesAndPeopleWithStrong": "Favourites and people with strong ratings for this role.",
+  "uiFinishMustBeAfterThe": "Finish must be after the break",
+  "uiGood": "Good",
+  "uiFair": "Fair",
+  "uiStrong": "Strong",
+  "uiWeak": "Weak",
+  "uiGuest": "Guest",
+  "uiHospitalityFoodService": "Hospitality & Food Service",
+  "uiInterviews": "Interviews",
+  "uiInviteIndividualWorkersAndPrivate": "Invite individual workers and private pools.",
+  "uiJobsYouApplyToWill": "Jobs you apply to will show up here.",
+  "uiLongTerm": "Long-term",
+  "uiMorning": "Morning",
+  "uiMyJobs": "My jobs",
+  "uiMyShifts": "My shifts",
+  "uiNeedsResubmit": "Needs resubmit",
+  "uiNoApplicationsYet": "No applications yet",
+  "uiNoDates": "No dates",
+  "uiNoJobIsFullyStaffed": "No job is fully staffed yet.",
+  "uiNoOpenJobs": "No open jobs",
+  "uiNoOpenJobsToReview": "No open jobs to review.",
+  "uiNoOpenJobsTapTo": "No open jobs. Tap + to post one.",
+  "uiNotPassed": "Not passed",
+  "uiNotStarted": "Not started",
+  "uiOnlyPeopleYouHaveWorked": "Only people you have worked with before can be auto-hired.",
+  "uiOvernight": "Overnight",
+  "uiPoNumber": "PO number",
+  "uiPaidBackup": "Paid-backup",
+  "uiRequired": "Required",
+  "uiPassed": "Passed",
+  "uiPostJob": "POST JOB",
+  "uiRemoveBookmark": "Remove bookmark",
+  "uiRequiredTasksYouReAll": "Required tasks: You’re all caught up.",
+  "uiSelectADressCode": "Select a dress code",
+  "uiSelectAJobRole": "Select a job role",
+  "uiSelectAStaffingOption": "Select a staffing option",
+  "uiSelectAWorksite": "Select a worksite",
+  "uiSelectAnIndustry": "Select an industry",
+  "uiSendCode": "Send code",
+  "uiSingle": "Single",
+  "uiStaffingJob": "Staffing job",
+  "uiUntitledJob": "Untitled job",
+  "uiVerifyContinue": "Verify & continue",
+  "uiVisibilityAllMatchingWorkers": "Visibility: all matching workers",
+  "uiVisibilitySelectedWorkersOnly": "Visibility: selected workers only",
+  "uiWaiting": "Waiting",
+  "uiWaitingForReview": "Waiting for review",
+  "uiYourFavouritesWillAlsoBe": "Your favourites will also be notified immediately.",
+  "regAcceptTerms": "Accept the terms to continue",
+  "regAgeRequired": "You must be at least 18 years old",
+  "regChooseOrgMode": "Choose New or Existing organization",
+  "regOrgNameRequired": "Organization name is required",
+  "regOrgSearchMin": "Search at least 3 characters for an organization",
+  "regStepAccount": "1 · Account",
+  "regStepProfileType": "2 · Profile type",
+  "regStepBusiness": "3 · Business",
+  "regStepWorker": "3 · Worker",
+  "regBirthday": "Birthday",
+  "regMobileInvalid": "Enter a valid mobile",
+  "regPasswordMin": "Min 8 characters",
+  "oauthCouldNotOpen": "Could not open {provider} sign-in",
+  "@oauthCouldNotOpen": {
+    "placeholders": {
+      "provider": {}
+    }
+  },
+  "otpInvalidCode": "Invalid code. Try 123456 (mock).",
+  "otpCodeHint": "6-digit code",
+  "settingsSectionPreferences": "Preferences",
+  "unitMiles": "Miles",
+  "unitKilometers": "Kilometers",
+  "termsThirdPartyTitle": "Third-party services",
+  "termsThirdPartyBody": "Maps, payments, and messaging providers process data under their own terms when those features are connected.",
+  "mockTagged": "{label} (mock)",
+  "@mockTagged": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "copiedValue": "Copied {value}",
+  "@copiedValue": {
+    "placeholders": {
+      "value": {}
+    }
+  },
+  "profileAddEducation": "Add education / certificate",
+  "countTypes": "{count} types",
+  "@countTypes": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "countPositions": "{count} positions",
+  "@countPositions": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "requiredTasksUnlock": "{count, plural, one{Complete 1 required task to unlock higher-paying shifts.} other{Complete {count} required tasks to unlock higher-paying shifts.}}",
+  "@requiredTasksUnlock": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "badgeCheckedIn": "CHECKED IN",
+  "badgePendingHire": "PENDING HIRE",
+  "badgeUpcoming": "UPCOMING",
+  "badgeBooked": "BOOKED",
+  "requiredTasksStepsLeft": "Required tasks: {count, plural, one{Complete 1 step} other{Complete {count} steps}} to unlock new positions.",
+  "@requiredTasksStepsLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "thisMonth": "This month",
+  "pendingAmount": "Pending {amount}",
+  "@pendingAmount": {
+    "placeholders": {
+      "amount": {}
+    }
+  },
+  "avgHourly": "{amount} avg",
+  "@avgHourly": {
+    "placeholders": {
+      "amount": {}
+    }
+  },
+  "skillsCount": "{count} skills",
+  "@skillsCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "statusLocked": "locked",
+  "passedScore": "Passed ({score}/{pass})",
+  "@passedScore": {
+    "placeholders": {
+      "score": {},
+      "pass": {}
+    }
+  },
+  "passScore": "Pass score {score}",
+  "@passScore": {
+    "placeholders": {
+      "score": {}
+    }
+  },
+  "passScorePercent": "Pass score {score}%",
+  "@passScorePercent": {
+    "placeholders": {
+      "score": {}
+    }
+  },
+  "passedScorePercent": "Passed · {score}%",
+  "@passedScorePercent": {
+    "placeholders": {
+      "score": {}
+    }
+  },
+  "quizMarkedPassed": "{name} marked passed",
+  "@quizMarkedPassed": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "categoriesQuizzes": "{categories} categories · {quizzes} quizzes",
+  "@categoriesQuizzes": {
+    "placeholders": {
+      "categories": {},
+      "quizzes": {}
+    }
+  },
+  "takeQuiz": "Take {name} quiz",
+  "@takeQuiz": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "scoreNeed": "Score {score}% · need {pass}%",
+  "@scoreNeed": {
+    "placeholders": {
+      "score": {},
+      "pass": {}
+    }
+  },
+  "referReward": "$150 reward",
+  "percentComplete": "{pct}% complete",
+  "@percentComplete": {
+    "placeholders": {
+      "pct": {}
+    }
+  },
+  "stepSubmitted": "{title} submitted for review",
+  "@stepSubmitted": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "chatbotDisclaimer": "This chatbot provides AI-generated responses. Verify important details before acting.",
+  "chatbotGreeting": "Hi! I can help with shift requirements, attire, and approval status.",
+  "chatbotReply": "AI-generated: For \"{text}\", check Required tasks under My work. Mock reply — live assistant later.",
+  "@chatbotReply": {
+    "placeholders": {
+      "text": {}
+    }
+  },
+  "discover": "Discover",
+  "moreInfo": "More info",
+  "tryWidening": "Try widening your filters.",
+  "empFullTime": "Full-Time",
+  "empPartTime": "Part-Time",
+  "empContract": "Contract",
+  "tasksFor": "Tasks for {position}",
+  "@tasksFor": {
+    "placeholders": {
+      "position": {}
+    }
+  },
+  "openFlow": "Open {kind} flow",
+  "@openFlow": {
+    "placeholders": {
+      "kind": {}
+    }
+  },
+  "posBarista": "Barista",
+  "posWaiter": "Waiter / Waitress",
+  "posPorter": "Kitchen porter",
+  "posBartender": "Bartender",
+  "posPrep": "Prep Cook",
+  "posSecurity": "Security",
+  "maxDistance": "Max distance: {miles} mi",
+  "@maxDistance": {
+    "placeholders": {
+      "miles": {}
+    }
+  },
+  "tasksCount": "{count} tasks",
+  "@tasksCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "reviewSkillVideo": "Skill video",
+  "reviewEmployerShift": "Employer shift",
+  "reviewPositionApplication": "Position application",
+  "decideItem": "Decide · {type}",
+  "@decideItem": {
+    "placeholders": {
+      "type": {}
+    }
+  },
+  "wizardStepJobDefinition": "Job definition",
+  "wizardStepLocation": "Location & contact",
+  "wizardStepSkills": "Skills & language",
+  "wizardStepStaff": "Staff selection",
+  "wizardStepReview": "Review",
+  "indRetail": "Retail & Sales",
+  "indLogistics": "Logistics & Warehouse",
+  "indHealthcare": "Healthcare",
+  "indOffice": "Office & Administration",
+  "indEvents": "Events & Catering",
+  "indFacilities": "Facilities & Maintenance",
+  "contractHourly": "Hourly",
+  "contractDaily": "Daily",
+  "contractFixed": "Fixed term",
+  "contractTemp": "Temporary",
+  "staffOpenToAll": "Open to all",
+  "staffOpenToAllDetail": "Anyone matching the role can apply.",
+  "staffOpenToNew": "Open to new talent",
+  "staffOpenToNewDetail": "Prefer workers new to your company.",
+  "staffSmartAssign": "Smart assign",
+  "staffSmartAssignDetail": "Platform suggests the best matches first.",
+  "staffRequestApproval": "Request approval",
+  "staffRequestApprovalDetail": "You approve each applicant manually.",
+  "staffTopPros": "Top pros only",
+  "staffTopProsDetail": "Only highly rated workers can apply.",
+  "stepOf": "Step {current} of {total}",
+  "@stepOf": {
+    "placeholders": {
+      "current": {},
+      "total": {}
+    }
+  },
+  "jobTitleExample": "e.g. Weekend barista",
+  "jobDescriptionHint": "Describe the role, responsibilities and requirements…",
+  "shiftWorkers": "{count} workers",
+  "@shiftWorkers": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "scheduleCount": "Schedule ({count})",
+  "@scheduleCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "skillsList": "Skills: {list}",
+  "@skillsList": {
+    "placeholders": {
+      "list": {}
+    }
+  },
+  "certificatesList": "Certificates: {list}",
+  "@certificatesList": {
+    "placeholders": {
+      "list": {}
+    }
+  },
+  "dressList": "Dress: {title}",
+  "@dressList": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "staffingList": "Staffing: {label}",
+  "@staffingList": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "shiftsCountLabel": "{count, plural, one{1 shift} other{{count} shifts}}",
+  "@shiftsCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "workersNeeded": "{count} workers needed",
+  "@workersNeeded": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "totalWorkTime": "{hours} h total work time",
+  "@totalWorkTime": {
+    "placeholders": {
+      "hours": {}
+    }
+  },
+  "perHourWage": "{amount}/h wage",
+  "@perHourWage": {
+    "placeholders": {
+      "amount": {}
+    }
+  },
+  "perHourCost": "{amount}/h estimated employer cost",
+  "@perHourCost": {
+    "placeholders": {
+      "amount": {}
+    }
+  },
+  "autoHireEnabledPool": "Auto-hire is enabled ({pool})",
+  "@autoHireEnabledPool": {
+    "placeholders": {
+      "pool": {}
+    }
+  },
+  "scheduleWithShifts": "Schedule ({label})",
+  "@scheduleWithShifts": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "noJobProfilesMatch": "No job profiles match “{query}”.",
+  "@noJobProfilesMatch": {
+    "placeholders": {
+      "query": {}
+    }
+  },
+  "allCount": "All ({count})",
+  "@allCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "contactHint": "Door, parking, who to ask for",
+  "noJobsMatch": "No jobs match “{query}”.",
+  "@noJobsMatch": {
+    "placeholders": {
+      "query": {}
+    }
+  },
+  "applicantsCount": "{count, plural, one{1 applicant} other{{count} applicants}}",
+  "@applicantsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "appliedTo": "Applied to {name}",
+  "@appliedTo": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "uiSearch": "Search",
+  "jobIdLabel": "Job ID: {id}",
+  "@jobIdLabel": {
+    "placeholders": {
+      "id": {}
+    }
+  },
+  "peopleCount": "{count, plural, one{1 person} other{{count} people}}",
+  "@peopleCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tomorrow": "Tomorrow",
+  "closeJobBody": "{reason}\n\n{name} will close and open applications will be declined.",
+  "@closeJobBody": {
+    "placeholders": {
+      "reason": {},
+      "name": {}
+    }
+  },
+  "favouriteOfCompanies": "Favourite of {count} companies",
+  "@favouriteOfCompanies": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "spokenLabel": "Spoken: {value}",
+  "@spokenLabel": {
+    "placeholders": {
+      "value": {}
+    }
+  },
+  "writtenLabel": "Written: {value}",
+  "@writtenLabel": {
+    "placeholders": {
+      "value": {}
+    }
+  },
+  "badgeHired": "HIRED",
+  "hiredFor": "{name} is hired for {job}.",
+  "@hiredFor": {
+    "placeholders": {
+      "name": {},
+      "job": {}
+    }
+  },
+  "notHiredForJob": "{name} will not be hired for this job.",
+  "@notHiredForJob": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "oldPassword": "Old password",
+  "newPassword": "New password",
+  "repeatNewPassword": "Repeat new password",
+  "passwordHelpText": "Use 8+ characters with a mix of letters and numbers.",
+  "strengthLabel": "Strength: {label}",
+  "@strengthLabel": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "typeToConfirm": "Type '{word}' to confirm",
+  "@typeToConfirm": {
+    "placeholders": {
+      "word": {}
+    }
+  },
+  "typeWordToEnable": "Type {word} exactly to enable deletion.",
+  "@typeWordToEnable": {
+    "placeholders": {
+      "word": {}
+    }
+  },
+  "hiredOf": "{hired} of {total} hired",
+  "@hiredOf": {
+    "placeholders": {
+      "hired": {},
+      "total": {}
+    }
+  },
+  "noClothingMatch": "No clothing items match “{query}”.",
+  "@noClothingMatch": {
+    "placeholders": {
+      "query": {}
+    }
+  },
+  "poolFavourites": "Favourites (11)",
+  "poolPreviouslyHired": "Previously hired (534)",
+  "breakNone": "no break",
+  "breakHours": "{hours} h break",
+  "@breakHours": {
+    "placeholders": {
+      "hours": {}
+    }
+  },
+  "breakMinutes": "{minutes} min break",
+  "@breakMinutes": {
+    "placeholders": {
+      "minutes": {}
+    }
+  },
+  "postedDate": "posted {date}",
+  "@postedDate": {
+    "placeholders": {
+      "date": {}
+    }
+  },
+  "requiredTasksIntro": "Complete these steps to unlock the shift.",
+  "jobsAllTab": "All jobs",
+  "jobsMineTab": "My jobs",
+  "noJobFullyStaffed": "No job is fully staffed yet.",
+  "noOpenJobsToReview": "No open jobs to review.",
+  "errJobTitle": "Enter a job title",
+  "errIndustry": "Select an industry",
+  "errJobRole": "Select a job role",
+  "errWorksite": "Select a worksite",
+  "errAddShift": "Add at least one shift",
+  "errDressCode": "Select a dress code",
+  "errStaffingOption": "Select a staffing option",
+  "indHospitality": "Hospitality & Food Service",
+  "notifyFavouritesNow": "Your favourites will also be notified immediately.",
+  "inviteWorkersPools": "Invite individual workers and private pools.",
+  "favouritesRatingsDetail": "Favourites and people with strong ratings for this role.",
+  "autoHireRestrictionDetail": "Only people you have worked with before can be auto-hired.",
+  "addShiftToEstimate": "Add a shift to estimate the cost",
+  "estimatedTotalCost": "Estimated total cost",
+  "finishAfterBreak": "Finish must be after the break",
+  "noDates": "No dates",
+  "autoHireOn": "AUTO-HIRE IS ON",
+  "enableAutoHire": "ENABLE AUTO-HIRE",
+  "hoursValue": "{hours} h",
+  "@hoursValue": {
+    "placeholders": {
+      "hours": {}
+    }
+  },
+  "noOpenJobsTapPlus": "No open jobs. Tap + to post one.",
+  "jobNoApplicationsHint": "We'll let you know when there are applications to review. To increase your chances of filling this job, try using auto-hire.",
+  "reviewActionReject": "Reject",
+  "reviewActionRequestInfo": "Request info",
+  "profileWorkerLabel": "Worker / Staff",
+  "profileOrgLabel": "Organization",
+  "profileOrgSubtitle": "Post jobs and manage staffing",
+  "profileSystemLabel": "System Admin",
+  "profileUserLabel": "User"
 }

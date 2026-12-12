@@ -1,12 +1,12 @@
-# HRM Signup + `/auth/api` → `/core/api` Design
+# HRM Signup + legacy `/auth/api` → `/core/api` Design
 
 **Date:** 2026-12-06  
-**Status:** Approved approach (big-bang rename + cookie wizard; create at end)  
-**Related:** `ayanlab-hrm/docs/Flows.md`
+**Status:** Implemented (big-bang rename + cookie wizard; create at end)  
+**Related:** `docs/Flows.md`
 
 ## Goal
 
-1. Move all platform auth HTTP surfaces from `/auth/api/**` to `/core/api/**` (breaking, no dual-mount).
+1. Move all platform auth HTTP surfaces from legacy `/auth/api/**` to `/core/api/**` (breaking, no dual-mount).
 2. Rework HRM web signup into a multi-step wizard that validates each step, persists draft state in cookies, and performs create/register only on Finish.
 3. Align platform register semantics with Flows: unverified user, approved self-profile, then email/mobile validation sends.
 
@@ -20,7 +20,7 @@
 
 ### Path rename (platform)
 
-| Before | After |
+| Before (legacy) | After |
 |--------|--------|
 | `/auth/api/register` | `/core/api/register` |
 | `/auth/api/login` | `/core/api/login` |
@@ -34,7 +34,7 @@
 | `/auth/api/sessions` | `/core/api/sessions` |
 | `/auth/api/me` (if present) | `/core/api/me` |
 
-**Source of truth:** `ApiPathPrefixes` in `ayanlab-platform-core` — set auth base to `/core/api` (merge with `CORE` or redefine `AUTH = CORE`). Update `SecurityConfig` permitAll list, `AuthController` / `PlatformInfraController` mappings, `ayanlabs.authz-cache.api-base`, Vite proxies, HRM UI `authHttp` paths, HRM backend `PlatformInfraClient`, docs/scripts that curl `/auth/api`.
+**Source of truth:** `ApiPathPrefixes` in `ayanlab-platform-core` — `AUTH = CORE` (`/core/api`). Update `SecurityConfig` permitAll list, `AuthController` / `PlatformInfraController` mappings, `ayanlabs.authz-cache.api-base`, Vite proxies, HRM UI `authHttp` paths, HRM backend `PlatformInfraClient`, docs/scripts.
 
 ### Register semantics (platform `AuthService.register`)
 
@@ -84,11 +84,11 @@ On `POST /core/api/register` (header `x-app-id` / app context required):
 
 ## Testing
 
-- Platform: SecurityConfig permits `/core/api/register` and `/core/api/login` without JWT; old `/auth/api/login` returns 401/404.
+- Platform: SecurityConfig permits `/core/api/register` and `/core/api/login` without JWT; legacy `/auth/api/login` returns 401/404.
 - Register creates user flags + approved profile; duplicate rejected.
 - UI: cookie round-trip across refresh; Finish calls `/core/api/register` once.
 
 ## Out of scope follow-ups
 
-- Mobile OTP/login path updates to `/core/api` (do in same rename sweep for compile/runtime clients that hardcode `/auth/api`).
-- Platform UI login page path updates (must be in rename sweep or platform login breaks).
+- Flutter mobile signup rewrite remains out of cycle; OTP/login clients were updated to `/core/api` in the rename sweep.
+- Platform UI login paths were included in the same rename sweep.

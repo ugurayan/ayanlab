@@ -14,12 +14,12 @@ class SessionNotifier extends ChangeNotifier {
   static const _keyLoggedIn = 'mock.logged_in';
   static const _keyName = 'mock.user_name';
   static const _keyEmail = 'mock.user_email';
-  static const _keyPersona = 'mock.persona';
+  static const _keyPersona = 'mock.persona.v2';
 
   bool _loggedIn = false;
   String _name = '';
   String _email = '';
-  PmsPersona _persona = PmsPersona.manager;
+  PmsPersona _persona = PmsPersona.propertyManager;
 
   bool get isLoggedIn => _loggedIn;
   String get name => _name;
@@ -30,8 +30,8 @@ class SessionNotifier extends ChangeNotifier {
     _loggedIn = _prefs.getBool(_keyLoggedIn) ?? false;
     _name = _prefs.getString(_keyName) ?? 'Demo PM';
     _email = _prefs.getString(_keyEmail) ?? 'pm@demo.ayanlab';
-    _persona = PmsPersona.values[
-        _prefs.getInt(_keyPersona) ?? personaFromEmail(_email).index];
+    final stored = _prefs.getString(_keyPersona);
+    _persona = PmsPersona.values.asNameMap()[stored] ?? personaFromEmail(_email);
     notifyListeners();
   }
 
@@ -43,13 +43,13 @@ class SessionNotifier extends ChangeNotifier {
     _prefs.setBool(_keyLoggedIn, true);
     _prefs.setString(_keyName, _name);
     _prefs.setString(_keyEmail, _email);
-    _prefs.setInt(_keyPersona, _persona.index);
+    _prefs.setString(_keyPersona, _persona.name);
     notifyListeners();
   }
 
   void setPersona(PmsPersona persona) {
     _persona = persona;
-    _prefs.setInt(_keyPersona, persona.index);
+    _prefs.setString(_keyPersona, persona.name);
     notifyListeners();
   }
 
@@ -74,7 +74,8 @@ class LocaleNotifier extends ChangeNotifier {
 
   final SharedPreferences _prefs;
 
-  static const _keyLanguage = 'app.language';
+  static const _keyLanguage = 'ayanlab.language';
+  static const _legacyKeyLanguage = 'app.language';
 
   /// Supported language tags (matches the ARB files).
   static const supportedTags = <String>[
@@ -116,7 +117,16 @@ class LocaleNotifier extends ChangeNotifier {
   Locale? get locale => _tag == null ? null : Locale(_tag!);
 
   void restore() {
-    _tag = _prefs.getString(_keyLanguage);
+    var stored = _prefs.getString(_keyLanguage);
+    if (stored == null || stored.isEmpty) {
+      final legacy = _prefs.getString(_legacyKeyLanguage);
+      if (legacy != null && legacy.isNotEmpty) {
+        stored = legacy;
+        _prefs.setString(_keyLanguage, legacy);
+        _prefs.remove(_legacyKeyLanguage);
+      }
+    }
+    _tag = stored;
     notifyListeners();
   }
 
@@ -124,8 +134,10 @@ class LocaleNotifier extends ChangeNotifier {
     _tag = tag;
     if (tag == null) {
       _prefs.remove(_keyLanguage);
+      _prefs.remove(_legacyKeyLanguage);
     } else {
       _prefs.setString(_keyLanguage, tag);
+      _prefs.remove(_legacyKeyLanguage);
     }
     notifyListeners();
   }

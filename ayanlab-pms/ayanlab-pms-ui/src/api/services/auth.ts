@@ -1,14 +1,10 @@
-import { authHttp, appKey } from "../pmsClient";
+import { authHttp } from "../pmsClient";
 import { endpoints } from "../endpoints";
 import type { AuthSession, PmsPersona, User } from "../../types/auth";
+import { PERSONA_IDS } from "../../config/personas";
+import { MODULE_IDS, type ModuleId } from "../../config/modules";
 
-const PMS_ROLES: PmsPersona[] = [
-  "PROPERTY_MANAGER",
-  "ACCOUNTANT",
-  "LEASING_AGENT",
-  "HOME_OWNER",
-  "FIELD_STAFF"
-];
+const PMS_ROLES: PmsPersona[] = PERSONA_IDS;
 
 type PlatformLoginData = {
   accessToken?: string;
@@ -30,6 +26,8 @@ type PlatformLoginData = {
   email?: string;
   displayName?: string;
   roles?: string[];
+  /** Purchased IPMS module ids (IPMS_*). Absent → only the core module is assumed. */
+  modules?: string[];
 };
 
 function getLanguage(): string {
@@ -39,15 +37,27 @@ function getLanguage(): string {
   return "en";
 }
 
+/** Fail-closed: anything not returned by the platform is treated as not purchased. */
+function mapModules(codes: string[] | undefined): ModuleId[] {
+  if (!codes?.length) return ["IPMS_CORE"];
+  const known = codes.filter((c): c is ModuleId => (MODULE_IDS as readonly string[]).includes(c));
+  return known.includes("IPMS_CORE") ? known : ["IPMS_CORE", ...known];
+}
+
 function mapRoles(codes: string[]): PmsPersona[] {
   const mapped = codes
     .map((c) => c.toUpperCase().replace(/^IPMS_/, "").replace(/-/g, "_"))
     .filter((c): c is PmsPersona => PMS_ROLES.includes(c as PmsPersona));
-  return mapped.length ? mapped : ["PROPERTY_MANAGER"];
+  // Fail closed: an account without a recognised PMS persona must not silently become a property manager.
+  if (!mapped.length) {
+    throw new Error("No PMS persona is assigned to this account.");
+  }
+  return mapped;
 }
 
 /**
- * Login against ayanlab-platform-backend (`POST /auth/api/login`).
+ * Login against ayanlab-platform-backend (`POST /core/api/login`).
+ * App identity is only via `X-App-Id` (UUID) on authHttp — never in the body.
  */
 export async function apiLogin(email: string, password: string, language?: string): Promise<AuthSession> {
   const lang = language ?? getLanguage();
@@ -55,8 +65,7 @@ export async function apiLogin(email: string, password: string, language?: strin
   try {
     const res = await authHttp.post(`${endpoints.auth.login}?lang=${lang}`, {
       email,
-      password,
-      appKey
+      password
     });
 
     if (res.data?.success === false) {
@@ -91,7 +100,8 @@ export async function apiLogin(email: string, password: string, language?: strin
       displayName,
       roles: mapRoles(roleSource),
       orgId: data.orgId || "",
-      orgName: "Organization"
+      orgName: "Organization",
+      entitledModules: mapModules(data.modules)
     };
 
     return { accessToken, user };

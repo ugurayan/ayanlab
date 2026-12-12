@@ -4,14 +4,23 @@ import { unwrapHrmData } from "../api/hrmApi";
 import { useAuth } from "../state/auth";
 import type { User } from "../types/auth";
 
-export type HrmShell = "employer" | "worker" | "admin";
+export type HrmShell = "employer" | "worker" | "admin" | "user";
 
 const STORAGE_KEY = "hrm.activeShell";
+
+/** Primary destinations per shell (mirrors mobile bottom tabs). Permission still gates each route. */
+export const SHELL_PRIMARY_NAV: Record<HrmShell, string[]> = {
+  worker: ["/app/shifts", "/app/jobs", "/app/applications", "/app/inbox", "/app/profile"],
+  employer: ["/app/shifts", "/app/jobs", "/app/applications", "/app/profile"],
+  admin: ["/app/dashboard", "/app/reviews", "/app/orgs", "/app/audit/system", "/app/profile"],
+  user: ["/app/inbox", "/app/support", "/app/profile"]
+};
 
 const EMPLOYER_ROLES = new Set([
   "ORG_ADMIN",
   "ORG_FINANCE",
   "LOCATION_MANAGER",
+  "HIRING_MANAGER",
   "RECRUITER",
   "BUSINESS_ADMIN",
   "BUSINESS_MEMBER",
@@ -30,6 +39,13 @@ const ADMIN_ROLES = new Set([
   "ADMIN",
   "SYSTEM_ADMIN",
   "STAFF",
+  "APP_OWNER",
+  "SYSADMIN",
+  "SENIOR_REVIEWER",
+  "REVIEWER",
+  "EMPLOYER_VERIFIER",
+  "AUDITOR",
+  "SUPPORT",
   "4a3207bf-cc00-46db-8db7-42e8d9568b8b",
   "a0fdb0b8-a079-4315-ae21-31e68cd80778"
 ]);
@@ -45,8 +61,10 @@ const EMPLOYER_ROUTES = [
   "/app/brands",
   "/app/locations",
   "/app/shifts",
+  "/app/shifts/ops",
   "/app/applications",
   "/app/workers",
+  "/app/workers/favorites",
   "/app/documents",
   "/app/finance",
   "/app/transactions",
@@ -65,29 +83,41 @@ const WORKER_ROUTES = [
 const ADMIN_ROUTES = [
   ...SHARED_ROUTES,
   "/app/verification",
+  "/app/reviews",
+  "/app/admin/config",
+  "/app/admin/employer-verification",
   "/app/job-roles",
   "/app/industries",
   "/app/skills",
   "/app/certificates",
   "/app/document-types",
   "/app/audit/user",
-  "/app/audit/system"
+  "/app/audit/system",
+  "/app/orgs",
+  "/app/jobs",
+  "/app/workers",
+  "/app/workers/favorites",
+  "/app/shifts/ops"
 ];
+
+const USER_ROUTES = [...SHARED_ROUTES];
 
 const SHELL_ROUTES: Record<HrmShell, Set<string>> = {
   employer: new Set(EMPLOYER_ROUTES),
   worker: new Set(WORKER_ROUTES),
-  admin: new Set(ADMIN_ROUTES)
+  admin: new Set(ADMIN_ROUTES),
+  user: new Set(USER_ROUTES)
 };
 
 export const SHELL_LABEL: Record<HrmShell, string> = {
-  employer: "Company Admin",
-  worker: "Worker Profile",
-  admin: "System Admin"
+  employer: "Organization",
+  worker: "Worker / Staff",
+  admin: "System Admin",
+  user: "User"
 };
 
 function isShell(value: string): value is HrmShell {
-  return value === "employer" || value === "worker" || value === "admin";
+  return value === "employer" || value === "worker" || value === "admin" || value === "user";
 }
 
 function hasPerm(perms: string[], code: string): boolean {
@@ -116,6 +146,8 @@ export function shellsFor(user: User | null): HrmShell[] {
     shells.push("worker");
   }
   if (allShells || roleHit(ADMIN_ROLES) || hasPerm(perms, "hrm:job_roles:create")) shells.push("admin");
+  // Always offer a narrow User shell for signed-in accounts (settings / support / profile).
+  if (user) shells.push("user");
   return shells;
 }
 

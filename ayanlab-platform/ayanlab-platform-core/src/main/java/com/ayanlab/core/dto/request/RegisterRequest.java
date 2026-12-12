@@ -16,5 +16,7 @@ public record RegisterRequest(
     Boolean sendEmail,
     Boolean sendSms,
     String emailTemplateCode,
-    String smsTemplateCode
+    String smsTemplateCode,
+    /** Profile chosen after account details: BUSINESS or WORKER. Defaults to the app's default profile when blank. */
+    String profileType
 ) {}

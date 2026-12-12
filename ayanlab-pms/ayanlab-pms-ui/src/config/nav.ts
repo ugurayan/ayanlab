@@ -1,15 +1,20 @@
 import { LEGAL_NAV } from "./legalPages";
+import type { ModuleId } from "./modules";
 
 export type NavItem = {
   path: string;
   labelKey: string;
   /** Hidden in Apsis lite mode (M0.29) */
   proOnly?: boolean;
+  /** Overrides the section module (e.g. analytics pages inside Reports) */
+  module?: ModuleId;
 };
 
 export type NavSection = {
   id: string;
   labelKey: string;
+  /** Sellable module this section belongs to (per-module pricing) */
+  module: ModuleId;
   items: NavItem[];
 };
 
@@ -17,6 +22,7 @@ export const NAV_SECTIONS: NavSection[] = [
   {
     id: "rentals",
     labelKey: "nav.rentals",
+    module: "IPMS_RENTALS",
     items: [
       { path: "rentals/properties", labelKey: "nav.properties" },
       { path: "rentals/rent-roll", labelKey: "nav.rentRoll" },
@@ -28,6 +34,7 @@ export const NAV_SECTIONS: NavSection[] = [
   {
     id: "leasing",
     labelKey: "nav.leasing",
+    module: "IPMS_LEASING",
     items: [
       { path: "leasing/listings", labelKey: "nav.listings" },
       { path: "leasing/prospects", labelKey: "nav.prospects" },
@@ -40,6 +47,7 @@ export const NAV_SECTIONS: NavSection[] = [
   {
     id: "associations",
     labelKey: "nav.associations",
+    module: "IPMS_ASSOCIATIONS",
     items: [
       { path: "associations", labelKey: "nav.associationsList" },
       { path: "associations/occupants", labelKey: "nav.occupants" },
@@ -53,6 +61,7 @@ export const NAV_SECTIONS: NavSection[] = [
   {
     id: "accounting",
     labelKey: "nav.accounting",
+    module: "IPMS_ACCOUNTING",
     items: [
       { path: "accounting/coa", labelKey: "nav.coa", proOnly: true },
       { path: "accounting/transactions", labelKey: "nav.transactions" },
@@ -67,6 +76,7 @@ export const NAV_SECTIONS: NavSection[] = [
   {
     id: "maintenance",
     labelKey: "nav.maintenance",
+    module: "IPMS_MAINTENANCE",
     items: [
       { path: "maintenance/requests", labelKey: "nav.maintRequests" },
       { path: "maintenance/work-orders", labelKey: "nav.workOrders" },
@@ -77,6 +87,7 @@ export const NAV_SECTIONS: NavSection[] = [
   {
     id: "tasks",
     labelKey: "nav.tasks",
+    module: "IPMS_CORE",
     items: [
       { path: "tasks", labelKey: "nav.tasksList" },
       { path: "tasks/recurring", labelKey: "nav.recurringTasks", proOnly: true }
@@ -85,6 +96,7 @@ export const NAV_SECTIONS: NavSection[] = [
   {
     id: "communication",
     labelKey: "nav.communication",
+    module: "IPMS_COMMUNICATION",
     items: [
       { path: "communication/announcements", labelKey: "nav.announcements" },
       { path: "communication/templates", labelKey: "nav.emailTemplates", proOnly: true },
@@ -96,24 +108,28 @@ export const NAV_SECTIONS: NavSection[] = [
   {
     id: "files",
     labelKey: "nav.files",
+    module: "IPMS_CORE",
     items: [{ path: "files", labelKey: "nav.fileLibrary" }]
   },
   {
     id: "reports",
     labelKey: "nav.reports",
+    module: "IPMS_CORE",
     items: [
       { path: "reports", labelKey: "nav.reportsList" },
-      { path: "reports/analytics", labelKey: "nav.analyticsHub", proOnly: true }
+      { path: "reports/analytics", labelKey: "nav.analyticsHub", proOnly: true, module: "IPMS_ANALYTICS" }
     ]
   },
   {
     id: "shortcuts",
     labelKey: "nav.shortcuts",
+    module: "IPMS_CORE",
     items: [{ path: "shortcuts", labelKey: "nav.quickActions", proOnly: true }]
   },
   {
     id: "portals",
     labelKey: "nav.portals",
+    module: "IPMS_PORTALS",
     items: [
       { path: "portals/resident-center", labelKey: "nav.residentCenter" },
       { path: "portals/tenant", labelKey: "nav.tenantPreview" },
@@ -124,6 +140,7 @@ export const NAV_SECTIONS: NavSection[] = [
   {
     id: "tr",
     labelKey: "nav.tr",
+    module: "IPMS_TR_COMPLIANCE",
     items: [
       { path: "tr/late-penalty", labelKey: "nav.trLatePenalty" },
       { path: "tr/meters", labelKey: "nav.trMeters" },
@@ -139,6 +156,7 @@ export const NAV_SECTIONS: NavSection[] = [
   {
     id: "marketplace",
     labelKey: "nav.marketplace",
+    module: "IPMS_CORE",
     items: [
       { path: "marketplace/addons", labelKey: "nav.addons", proOnly: true },
       { path: "marketplace/apps", labelKey: "nav.marketplaceApps", proOnly: true }
@@ -147,6 +165,7 @@ export const NAV_SECTIONS: NavSection[] = [
   {
     id: "admin",
     labelKey: "nav.settings",
+    module: "IPMS_CORE",
     items: [
       { path: "settings/profile", labelKey: "nav.profile" },
       { path: "settings/application", labelKey: "nav.application" },
@@ -157,11 +176,35 @@ export const NAV_SECTIONS: NavSection[] = [
   {
     id: "support-legal",
     labelKey: "nav.supportLegal",
+    module: "IPMS_CORE",
     items: LEGAL_NAV.map(({ slug, labelKey }) => ({
       path: `legal/${slug}`,
       labelKey
     }))
   }
 ];
+
+
+/** Module that owns a path below `/app` (longest matching nav item wins). */
+export function moduleForPath(path: string): ModuleId | undefined {
+  const clean = path.replace(/^\/app\//, "").replace(/^\/+/, "");
+  let best: { len: number; module: ModuleId } | undefined;
+  for (const section of NAV_SECTIONS) {
+    for (const item of section.items) {
+      const hit = clean === item.path || clean.startsWith(`${item.path}/`);
+      if (!hit) continue;
+      if (!best || item.path.length > best.len) {
+        best = { len: item.path.length, module: item.module ?? section.module };
+      }
+    }
+  }
+  if (best) return best.module;
+  return clean === "" || clean === "dashboard" ? "IPMS_CORE" : undefined;
+}
+
+/** Module of a nav item (item override or its section). */
+export function moduleForItem(section: NavSection, item: NavItem): ModuleId {
+  return item.module ?? section.module;
+}
 
 export { DEMO_ACCOUNTS, DEMO_LOGIN_ACCOUNTS } from "./demoAccounts";

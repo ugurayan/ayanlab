@@ -6,10 +6,10 @@ import { getToken, setToken, setUser } from "../state/authStorage";
 export const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8104/hrm/api";
 
 /**
- * Platform auth — ayanlab-platform-backend.
- * Empty string = same-origin; Vite proxies `/auth` → http://localhost:8102 (no CORS).
+ * @deprecated Product UI must not call Core. Kept as alias of `http` (HRM backend)
+ * for gradual migration of leftover imports.
  */
-export const authApiBaseUrl = import.meta.env.VITE_AUTH_API_BASE_URL ?? "";
+export const authApiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? apiBaseUrl;
 
 /** HRM app id from platform apps catalog. */
 export const appId =
@@ -22,43 +22,43 @@ export const http = axios.create({
   timeout: 15000
 });
 
-export const authHttp = axios.create({
-  baseURL: authApiBaseUrl,
-  timeout: 15000
-});
+/** @deprecated Use `http` — all identity calls go through HRM `/hrm/api/**`. */
+export const authHttp = http;
 
 function correlationId() {
   return crypto.randomUUID();
 }
 
 http.interceptors.request.use((config) => {
-  const token = getToken();
-  const refresh = typeof window !== "undefined" ? window.localStorage.getItem("refreshToken") : null;
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
-    config.headers["X-Client-Token"] = token;
-  }
-  if (refresh) {
-    config.headers["X-Client-Refresh-Token"] = refresh;
-  }
-  config.headers["X-App-Id"] = appId;
-  config.headers["X-Client-Type"] = "Web";
-  config.headers["X-Client-Language"] =
-    (typeof window !== "undefined" && window.localStorage.getItem("language")) || "en";
-  config.headers["X-Correlation-Id"] = correlationId();
-  return config;
-});
+  const url = `${config.baseURL ?? ""}${config.url ?? ""}`;
+  const anonymousIdentity =
+    /\/(user\/register|login|refresh)(\?|$)/.test(url) ||
+    /\/(job-role-categories|job-roles)(\?|$|\/)/.test(url);
 
-authHttp.interceptors.request.use((config) => {
-  const token = getToken();
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
+  if (!anonymousIdentity) {
+    const token = getToken();
+    const refresh = typeof window !== "undefined" ? window.localStorage.getItem("refreshToken") : null;
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+      config.headers["X-Client-Token"] = token;
+    }
+    if (refresh) {
+      config.headers["X-Client-Refresh-Token"] = refresh;
+    }
+    const profileId =
+      typeof window !== "undefined" ? window.localStorage.getItem("profileId") : null;
+    if (profileId) {
+      config.headers["X-Profile-Id"] = profileId;
+    }
   }
+
   config.headers["X-App-Id"] = appId;
   config.headers["X-Client-Type"] = "Web";
   config.headers["X-Client-Language"] =
     (typeof window !== "undefined" && window.localStorage.getItem("language")) || "en";
-  config.headers["X-Correlation-Id"] = correlationId();
+  if (!config.headers["X-Correlation-Id"]) {
+    config.headers["X-Correlation-Id"] = correlationId();
+  }
   return config;
 });
 
@@ -75,8 +75,8 @@ function refreshAuthorization(): Promise<boolean> {
     const refreshToken = localStorage.getItem("refreshToken");
     if (!refreshToken) return false;
     try {
-      const res = await axios.post(
-        `${authApiBaseUrl}/auth/api/refresh`,
+      const res = await http.post(
+        "/refresh",
         { refreshToken },
         { headers: { "X-App-Id": appId, "X-Client-Type": "Web", "X-Correlation-Id": correlationId() } }
       );
@@ -100,7 +100,7 @@ function refreshAuthorization(): Promise<boolean> {
 
 type RetriableConfig = InternalAxiosRequestConfig & { _authzRetried?: boolean };
 
-for (const instance of [http, authHttp]) {
+{
   const retryIfStale = async (response: AxiosResponse | undefined): Promise<AxiosResponse | null> => {
     const config = response?.config as RetriableConfig | undefined;
     if (!response || !config || config._authzRetried || response.headers[AUTHZ_STALE_HEADER] !== "true") {
@@ -108,9 +108,9 @@ for (const instance of [http, authHttp]) {
     }
     if (!(await refreshAuthorization())) return null;
     config._authzRetried = true;
-    return instance.request(config);
+    return http.request(config);
   };
-  instance.interceptors.response.use(
+  http.interceptors.response.use(
     async (response) => (await retryIfStale(response)) ?? response,
     async (error) => {
       const retried = await retryIfStale(error?.response);

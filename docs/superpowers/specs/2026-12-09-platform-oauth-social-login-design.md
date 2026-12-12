@@ -25,20 +25,27 @@ Wire Google, Facebook, GitHub, and LinkedIn on HRM (and reusable for other apps)
 - `GET /core/api/oauth/{provider}/callback?code=&state=`
 - Providers: `google` | `facebook` | `github` | `linkedin`
 
-## UI
+## UI (web)
 
-- HRM `LoginPage` / `SignupPage` social buttons → `start` URL with `appKey=hrm` and app return URL.
+- Password register/login go through **HRM** (`/hrm/api/user/register`, `/hrm/api/login`) — never Core from the browser.
+- HRM `LoginPage` / `SignupPage` social buttons → Core `start` URL with `appKey=hrm` and app return URL (OAuth redirect exception).
 - On return, persist tokens like password login; continue signup wizard or dashboard.
+
+## Mobile (Flutter)
+
+- Open system browser to the same `/core/api/oauth/{provider}/start` with `returnUrl` = app deep link (`ayanlabhrm://oauth/callback`).
+- Handle deep link, store JWT, navigate to shell.
+- No native IdP SDKs / secrets in the app for v1.
 
 ## Out of scope (this cycle)
 
-- Mobile native SDK / token exchange (web redirect first).
 - Account linking UI in settings (backend supports multi-identity; settings UX later).
+- Native Google/Facebook SDKs (deep-link Authorization Code is enough for v1).
 
-## Implementation order (after this spec)
+## Implementation order
 
-1. Entity + migration `UserOauthIdentity`
+1. Entity + DDL reference `UserOauthIdentity`
 2. OAuth service + controller + SecurityConfig permitAll
 3. Env config for four providers
 4. HRM UI button wiring + callback landing
-5. Flows already documented; keep in sync if paths change
+5. HRM mobile deep-link OAuth buttons

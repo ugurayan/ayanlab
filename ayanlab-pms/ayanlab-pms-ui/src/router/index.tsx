@@ -3,6 +3,7 @@ import { createBrowserRouter, Navigate } from "react-router-dom";
 import { ProtectedRoute } from "./guards";
 import { AppShell } from "../ui/layout/AppShell";
 import { LoginPage } from "../views/auth/LoginPage";
+import { SignupPage } from "../views/auth/SignupPage";
 import { DashboardPage } from "../views/dashboard/DashboardPage";
 import { PropertiesPage } from "../views/rentals/PropertiesPage";
 import { PropertyDetailPage } from "../views/rentals/PropertyDetailPage";
@@ -49,6 +50,7 @@ const mockModuleRoutes = NAV_SECTIONS.flatMap((s) => s.items)
 
 export const router = createBrowserRouter([
   { path: "/login", element: <LoginPage /> },
+  { path: "/signup", element: <SignupPage /> },
   { path: "/legal/:slug", element: <LegalDocPage /> },
   {
     path: "/app",

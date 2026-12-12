@@ -124,7 +124,19 @@ export function LoginPage() {
               setPassword("superadmin");
             }}
           >
-            core → ugur.ayan@gmail.com / superadmin
+            core SUPER_ADMIN → ugur.ayan@gmail.com / superadmin
+          </button>
+          <button
+            type="button"
+            className="muted"
+            style={{ display: "block", width: "100%", textAlign: "left", marginBottom: "0.25rem" }}
+            onClick={() => {
+              setAppCode("core");
+              setEmail("superuser@platform.test");
+              setPassword("password");
+            }}
+          >
+            core Super User → superuser@platform.test / password
           </button>
           <button
             type="button"

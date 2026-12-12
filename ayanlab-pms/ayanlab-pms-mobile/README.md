@@ -14,9 +14,19 @@ flutter run
 
 | Persona | E-posta | Şifre |
 |---------|---------|-------|
-| Yönetici | `pm@demo.ayanlab` | `password` |
-| Sakin / malik | `owner@demo.ayanlab` | `password` |
-| Saha | `field@demo.ayanlab` | `password` |
+| Kurum yöneticisi | `orgadmin@demo.ayanlab` | `password` |
+| Yönetici (PM) | `pm@demo.ayanlab` | `password` |
+| Kiralama danışmanı | `leasing@demo.ayanlab` | `password` |
+| Muhasebeci | `accountant@demo.ayanlab` | `password` |
+| Site yöneticisi | `association@demo.ayanlab` | `password` |
+| Bakım yöneticisi | `maintenance@demo.ayanlab` | `password` |
+| Bakım personeli | `worker@demo.ayanlab` | `password` |
+| Tedarikçi | `vendor@demo.ayanlab` | `password` |
+| Mülk sahibi | `owner@demo.ayanlab` | `password` |
+| Sakin / Kiracı | `tenant@demo.ayanlab` | `password` |
+| Saha ekibi | `field@demo.ayanlab` | `password` |
+
+Mobil persona ailesi: manager (yönetim roller), resident (mülk sahibi, kiracı), field (bakım, tedarikçi, saha).
 
 ### API modu (M1.4)
 
@@ -25,7 +35,7 @@ Varsayılan mock. Gerçek backend için:
 ```bash
 flutter run --dart-define=USE_PMS_API=true \
   --dart-define=PMS_API_BASE=http://localhost:8105/pms/api \
-  --dart-define=AUTH_API_BASE=http://localhost:8102/auth/api
+  --dart-define=AUTH_API_BASE=http://localhost:8102/core/api
 ```
 
 `lib/core/config/app_config.dart` sabitleri.

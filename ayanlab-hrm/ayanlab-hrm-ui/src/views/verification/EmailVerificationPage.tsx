@@ -5,7 +5,7 @@ import { Button } from "../../ui/components/Button";
 import { Input } from "../../ui/components/Input";
 import { useTranslations } from "../../state/i18n";
 import { TEXTS } from "./i18n";
-import { sendVerificationCode, verifyCode } from "../../mock/verificationApi";
+import { requestOtp, verifyOtp } from "../../api/services/otp";
 import { CheckCircle2, XCircle, Loader2 } from "lucide-react";
 
 export function EmailVerificationPage() {
@@ -14,35 +14,23 @@ export function EmailVerificationPage() {
   const copy = useTranslations(TEXTS);
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
+  const [challengeId, setChallengeId] = useState("");
   const [step, setStep] = useState<"enter-email" | "enter-code" | "verified" | "error">("enter-email");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [countdown, setCountdown] = useState(0);
 
-  // Check query params on mount
   useEffect(() => {
     const emailParam = searchParams.get("email");
-    const codeParam = searchParams.get("code");
-
     if (emailParam) {
       setEmail(emailParam);
-      if (codeParam) {
-        setCode(codeParam);
-        setStep("enter-code");
-        handleVerify(emailParam, codeParam);
-      } else {
-        setStep("enter-code");
-      }
+      setStep("enter-email");
     } else {
-      // Try to get saved email from localStorage
-      const savedEmail = localStorage.getItem("user_email");
-      if (savedEmail) {
-        setEmail(savedEmail);
-      }
+      const savedEmail = localStorage.getItem("email") || localStorage.getItem("user_email");
+      if (savedEmail) setEmail(savedEmail);
     }
   }, [searchParams]);
 
-  // Countdown timer
   useEffect(() => {
     if (countdown > 0) {
       const timer = setTimeout(() => setCountdown(countdown - 1), 1000);
@@ -55,55 +43,47 @@ export function EmailVerificationPage() {
       setError(copy.email.errors.invalidEmail);
       return;
     }
-
     setLoading(true);
     setError("");
-
     try {
-      await sendVerificationCode("email", email);
+      const result = await requestOtp("email", email.trim(), "hrm_email_verify");
+      setChallengeId(result.challengeId || result.id || "");
       localStorage.setItem("user_email", email);
       setStep("enter-code");
-      setCountdown(60); // 60 seconds countdown
-    } catch (err) {
+      setCountdown(60);
+    } catch {
       setError(copy.email.errors.sendFailed);
     } finally {
       setLoading(false);
     }
   };
 
-  const handleVerify = async (emailAddr?: string, codeNum?: string) => {
-    const emailToUse = emailAddr || email;
-    const codeToUse = codeNum || code;
-
-    if (!codeToUse.trim()) {
+  const handleVerify = async () => {
+    if (!code.trim()) {
       setError(copy.email.errors.codeRequired);
       return;
     }
-
+    if (!challengeId) {
+      setError(copy.email.errors.verifyFailed);
+      return;
+    }
     setLoading(true);
     setError("");
-
     try {
-      const result = await verifyCode("email", emailToUse, codeToUse);
-      if (result.success) {
+      const result = await verifyOtp(challengeId, code.trim(), "email");
+      if (result.valid) {
         setStep("verified");
-        setTimeout(() => {
-          navigate("/login");
-        }, 2000);
+        setTimeout(() => navigate("/app/dashboard"), 1500);
       } else {
-        setError(result.message);
+        setError(result.message || copy.email.errors.verifyFailed);
         setStep("error");
       }
-    } catch (err) {
+    } catch {
       setError(copy.email.errors.verifyFailed);
       setStep("error");
     } finally {
       setLoading(false);
     }
-  };
-
-  const handleResend = async () => {
-    await handleSendCode();
   };
 
   return (
@@ -152,11 +132,7 @@ export function EmailVerificationPage() {
                 <Button onClick={() => handleVerify()} disabled={loading || !code.trim()} className="flex-1">
                   {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : copy.email.actions.verify}
                 </Button>
-                <Button
-                  variant="secondary"
-                  onClick={() => setStep("enter-email")}
-                  disabled={loading}
-                >
+                <Button variant="secondary" onClick={() => setStep("enter-email")} disabled={loading}>
                   {copy.email.actions.changeEmail}
                 </Button>
               </div>
@@ -165,7 +141,7 @@ export function EmailVerificationPage() {
                   {copy.email.hints.resendIn.replace("{seconds}", countdown.toString())}
                 </p>
               ) : (
-                <Button variant="ghost" onClick={handleResend} disabled={loading} className="w-full text-sm">
+                <Button variant="ghost" onClick={handleSendCode} disabled={loading} className="w-full text-sm">
                   {copy.email.actions.resendCode}
                 </Button>
               )}
@@ -195,4 +171,3 @@ export function EmailVerificationPage() {
     </div>
   );
 }
-

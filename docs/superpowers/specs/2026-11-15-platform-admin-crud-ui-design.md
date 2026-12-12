@@ -21,7 +21,7 @@ All standard entity APIs (`@AuthPlatformApi` / `@CoreBusinessApi`, excluding POS
 
 `IBaseService`: `deleteById` remains soft; add `hardDeleteById` and `setActive`.
 
-`GET /auth/api/me`: current user, profiles, `EffectiveAuthorization`.
+`GET /core/api/me`: current user, profiles, `EffectiveAuthorization`.
 
 Profile-scoped lists honor `X-Profile-Id` and optional `profileId` query.
 

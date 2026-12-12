@@ -1,0 +1,2182 @@
+{
+  "schemaVersion": 2,
+  "appCode": "hrm",
+  "organizations": [
+    {
+      "code": "ACME_RETAIL",
+      "name": "Acme Retail GmbH",
+      "description": "Mock org_acme (CH)"
+    },
+    {
+      "code": "ZEN_LOGISTICS",
+      "name": "Zen Logistics AG",
+      "description": "Mock org_zen (DE)"
+    },
+    {
+      "code": "HARBOR_CATERING",
+      "name": "Harbor Catering Ltd",
+      "description": "Food and beverage employer (London)"
+    },
+    {
+      "code": "NORTHLINE_LOGISTICS",
+      "name": "Northline Logistics GmbH",
+      "description": "Warehouse employer (Berlin)"
+    },
+    {
+      "code": "CITYLINE_RETAIL",
+      "name": "Cityline Retail AG",
+      "description": "Retail employer (Zurich)"
+    }
+  ],
+  "resources": [
+    {
+      "code": "dashboard",
+      "module": "dashboard",
+      "name": "Dashboard",
+      "actions": [
+        "read"
+      ]
+    },
+    {
+      "code": "users",
+      "module": "settings",
+      "name": "HRM Users",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete",
+        "manage"
+      ]
+    },
+    {
+      "code": "organizations",
+      "module": "organizations",
+      "name": "Organizations",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete"
+      ]
+    },
+    {
+      "code": "legal_entities",
+      "module": "organizations",
+      "name": "Legal Entities",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete"
+      ]
+    },
+    {
+      "code": "brands",
+      "module": "organizations",
+      "name": "Brands",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete"
+      ]
+    },
+    {
+      "code": "locations",
+      "module": "organizations",
+      "name": "Locations",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete"
+      ]
+    },
+    {
+      "code": "employers",
+      "module": "organizations",
+      "name": "Employer Registration",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "review",
+        "approve"
+      ]
+    },
+    {
+      "code": "jobs",
+      "module": "jobs",
+      "name": "Jobs",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete",
+        "approve"
+      ]
+    },
+    {
+      "code": "shifts",
+      "module": "shifts",
+      "name": "Shifts",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete",
+        "approve"
+      ]
+    },
+    {
+      "code": "shift_templates",
+      "module": "shifts",
+      "name": "Shift Templates",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete"
+      ]
+    },
+    {
+      "code": "tasks",
+      "module": "tasks",
+      "name": "Tasks",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete"
+      ]
+    },
+    {
+      "code": "applications",
+      "module": "applications",
+      "name": "Applications",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete",
+        "review",
+        "approve"
+      ]
+    },
+    {
+      "code": "position_access",
+      "module": "applications",
+      "name": "Position Access",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "review",
+        "approve"
+      ]
+    },
+    {
+      "code": "workers",
+      "module": "workers",
+      "name": "Workers",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete",
+        "review"
+      ]
+    },
+    {
+      "code": "documents",
+      "module": "documents",
+      "name": "Documents",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete",
+        "review",
+        "approve"
+      ]
+    },
+    {
+      "code": "verification",
+      "module": "documents",
+      "name": "Verification",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete",
+        "review",
+        "approve"
+      ]
+    },
+    {
+      "code": "reviews",
+      "module": "review",
+      "name": "Review Queues",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "manage",
+        "review",
+        "approve"
+      ]
+    },
+    {
+      "code": "attire_types",
+      "module": "review",
+      "name": "Attire Catalog",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete"
+      ]
+    },
+    {
+      "code": "attire_verifications",
+      "module": "review",
+      "name": "Attire Verifications",
+      "actions": [
+        "read",
+        "create",
+        "review",
+        "approve"
+      ]
+    },
+    {
+      "code": "skill_assessments",
+      "module": "review",
+      "name": "Skill Assessments",
+      "actions": [
+        "read",
+        "create",
+        "review",
+        "approve"
+      ]
+    },
+    {
+      "code": "quizzes",
+      "module": "review",
+      "name": "Quizzes",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete"
+      ]
+    },
+    {
+      "code": "rules",
+      "module": "admin",
+      "name": "Rules and Thresholds",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "approve"
+      ]
+    },
+    {
+      "code": "reports",
+      "module": "admin",
+      "name": "Admin Reports",
+      "actions": [
+        "read",
+        "export"
+      ]
+    },
+    {
+      "code": "emergency",
+      "module": "admin",
+      "name": "Emergency Controls",
+      "actions": [
+        "manage"
+      ]
+    },
+    {
+      "code": "onboarding",
+      "module": "profile",
+      "name": "W-2 Onboarding",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "review",
+        "approve"
+      ]
+    },
+    {
+      "code": "earnings",
+      "module": "finance",
+      "name": "Worker Earnings",
+      "actions": [
+        "read"
+      ]
+    },
+    {
+      "code": "finance",
+      "module": "finance",
+      "name": "Finance",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete",
+        "export"
+      ]
+    },
+    {
+      "code": "transactions",
+      "module": "finance",
+      "name": "Transactions",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete",
+        "export"
+      ]
+    },
+    {
+      "code": "audit",
+      "module": "audit",
+      "name": "Audit Log",
+      "actions": [
+        "read",
+        "create",
+        "export"
+      ]
+    },
+    {
+      "code": "inbox",
+      "module": "inbox",
+      "name": "Inbox",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete"
+      ]
+    },
+    {
+      "code": "messages",
+      "module": "inbox",
+      "name": "Messages",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete"
+      ]
+    },
+    {
+      "code": "notifications",
+      "module": "inbox",
+      "name": "Notifications",
+      "actions": [
+        "read",
+        "create",
+        "update"
+      ]
+    },
+    {
+      "code": "referrals",
+      "module": "growth",
+      "name": "Referrals",
+      "actions": [
+        "read",
+        "create",
+        "update"
+      ]
+    },
+    {
+      "code": "support",
+      "module": "support",
+      "name": "Support",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete"
+      ]
+    },
+    {
+      "code": "settings",
+      "module": "settings",
+      "name": "Settings",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete",
+        "manage"
+      ]
+    },
+    {
+      "code": "profile",
+      "module": "profile",
+      "name": "My Profile",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete"
+      ]
+    },
+    {
+      "code": "education",
+      "module": "profile",
+      "name": "Education",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete"
+      ]
+    },
+    {
+      "code": "experiences",
+      "module": "profile",
+      "name": "Work Experience",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete"
+      ]
+    },
+    {
+      "code": "languages",
+      "module": "profile",
+      "name": "Languages",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete"
+      ]
+    },
+    {
+      "code": "contacts",
+      "module": "profile",
+      "name": "Contact Details",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete"
+      ]
+    },
+    {
+      "code": "profile_locations",
+      "module": "profile",
+      "name": "Profile Locations",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete"
+      ]
+    },
+    {
+      "code": "worker_skills",
+      "module": "profile",
+      "name": "Worker Skills",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete"
+      ]
+    },
+    {
+      "code": "worker_certificates",
+      "module": "profile",
+      "name": "Worker Certificates",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete"
+      ]
+    },
+    {
+      "code": "departments",
+      "module": "settings",
+      "name": "Departments",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete",
+        "manage"
+      ]
+    },
+    {
+      "code": "job_roles",
+      "module": "taxonomy",
+      "name": "Job Roles",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete"
+      ]
+    },
+    {
+      "code": "industries",
+      "module": "taxonomy",
+      "name": "Industries",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete"
+      ]
+    },
+    {
+      "code": "skills",
+      "module": "taxonomy",
+      "name": "Skills",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete"
+      ]
+    },
+    {
+      "code": "certificates",
+      "module": "taxonomy",
+      "name": "Certificates",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete"
+      ]
+    },
+    {
+      "code": "document_types",
+      "module": "taxonomy",
+      "name": "Document Types",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete"
+      ]
+    },
+    {
+      "code": "contract_types",
+      "module": "jobs",
+      "name": "Contract Types",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete"
+      ]
+    },
+    {
+      "code": "contact_types",
+      "module": "jobs",
+      "name": "Contact Types",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete"
+      ]
+    },
+    {
+      "code": "dress_codes",
+      "module": "jobs",
+      "name": "Dress Codes",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete"
+      ]
+    },
+    {
+      "code": "free_time_windows",
+      "module": "jobs",
+      "name": "Free Time Windows",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete"
+      ]
+    },
+    {
+      "code": "expertise_levels",
+      "module": "jobs",
+      "name": "Expertise Levels",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete"
+      ]
+    },
+    {
+      "code": "job_documents",
+      "module": "jobs",
+      "name": "Job Documents",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete"
+      ]
+    },
+    {
+      "code": "job_templates",
+      "module": "jobs",
+      "name": "Job Templates",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete"
+      ]
+    },
+    {
+      "code": "subscriptions",
+      "module": "subscriptions",
+      "name": "Subscriptions",
+      "actions": [
+        "read",
+        "manage"
+      ]
+    },
+    {
+      "code": "rides",
+      "module": "rideshare",
+      "name": "Rides",
+      "actions": [
+        "read",
+        "create"
+      ]
+    },
+    {
+      "code": "routes",
+      "module": "rideshare",
+      "name": "Routes",
+      "actions": [
+        "read"
+      ]
+    }
+  ],
+  "policyGroups": [
+    {
+      "code": "HRM_PLATFORM_ALL",
+      "name": "Platform Full Access",
+      "description": "Every HRM permission",
+      "permissions": [
+        "hrm:*:*"
+      ]
+    },
+    {
+      "code": "HRM_BASE",
+      "name": "Base Access",
+      "description": "Dashboard, own profile, inbox and support for every signed-in user",
+      "permissions": [
+        "hrm:dashboard:read",
+        "hrm:profile:read",
+        "hrm:profile:update",
+        "hrm:inbox:read",
+        "hrm:inbox:create",
+        "hrm:messages:read",
+        "hrm:messages:create",
+        "hrm:notifications:read",
+        "hrm:notifications:update",
+        "hrm:support:read",
+        "hrm:support:create",
+        "hrm:settings:read",
+        "hrm:education:read",
+        "hrm:education:create",
+        "hrm:education:update",
+        "hrm:experiences:read",
+        "hrm:experiences:create",
+        "hrm:experiences:update",
+        "hrm:languages:read",
+        "hrm:languages:create",
+        "hrm:languages:update",
+        "hrm:contacts:read",
+        "hrm:contacts:create",
+        "hrm:contacts:update",
+        "hrm:profile_locations:read",
+        "hrm:profile_locations:create",
+        "hrm:profile_locations:update",
+        "hrm:worker_skills:read",
+        "hrm:worker_skills:create",
+        "hrm:worker_skills:update",
+        "hrm:worker_certificates:read",
+        "hrm:worker_certificates:create",
+        "hrm:worker_certificates:update"
+      ]
+    },
+    {
+      "code": "HRM_PROFILE_DATA_MANAGE",
+      "name": "Profile Data Manage",
+      "description": "Full CRUD on worker profile payloads (education, skills, documents, etc.)",
+      "permissions": [
+        "hrm:profile:*",
+        "hrm:education:*",
+        "hrm:experiences:*",
+        "hrm:languages:*",
+        "hrm:contacts:*",
+        "hrm:profile_locations:*",
+        "hrm:worker_skills:*",
+        "hrm:worker_certificates:*",
+        "hrm:documents:*",
+        "hrm:onboarding:*",
+        "hrm:attire_verifications:read",
+        "hrm:attire_verifications:create",
+        "hrm:skill_assessments:read",
+        "hrm:skill_assessments:create",
+        "hrm:quizzes:read",
+        "hrm:quizzes:create",
+        "hrm:position_access:read",
+        "hrm:position_access:create",
+        "hrm:position_access:update",
+        "hrm:earnings:read",
+        "hrm:referrals:*"
+      ]
+    },
+    {
+      "code": "HRM_FINANCE_ONLY",
+      "name": "Finance Department",
+      "description": "Finance UI: finance and transactions only (department-scoped persona)",
+      "permissions": [
+        "hrm:dashboard:read",
+        "hrm:finance:*",
+        "hrm:transactions:*",
+        "hrm:earnings:read",
+        "hrm:settings:read"
+      ]
+    },
+    {
+      "code": "HRM_GUEST",
+      "name": "Guest Access",
+      "description": "Public job board",
+      "permissions": [
+        "hrm:dashboard:read",
+        "hrm:jobs:read"
+      ]
+    },
+    {
+      "code": "HRM_ORG_READ",
+      "name": "Organizations Read",
+      "description": "mock org:read",
+      "permissions": [
+        "hrm:organizations:read",
+        "hrm:legal_entities:read",
+        "hrm:brands:read",
+        "hrm:employers:read"
+      ]
+    },
+    {
+      "code": "HRM_ORG_MANAGE",
+      "name": "Organizations Manage",
+      "description": "mock org:read + org:write",
+      "permissions": [
+        "hrm:organizations:*",
+        "hrm:legal_entities:*",
+        "hrm:brands:*",
+        "hrm:employers:read",
+        "hrm:employers:create",
+        "hrm:employers:update"
+      ]
+    },
+    {
+      "code": "HRM_LOCATION_READ",
+      "name": "Locations Read",
+      "description": "mock location:read",
+      "permissions": [
+        "hrm:locations:read"
+      ]
+    },
+    {
+      "code": "HRM_LOCATION_MANAGE",
+      "name": "Locations Manage",
+      "description": "mock location:read + location:write",
+      "permissions": [
+        "hrm:locations:*"
+      ]
+    },
+    {
+      "code": "HRM_SHIFT_READ",
+      "name": "Shifts Read",
+      "description": "mock shift:read",
+      "permissions": [
+        "hrm:shifts:read",
+        "hrm:shift_templates:read",
+        "hrm:jobs:read"
+      ]
+    },
+    {
+      "code": "HRM_SHIFT_MANAGE",
+      "name": "Shifts Manage",
+      "description": "mock shift:read + shift:write (jobs and tasks included)",
+      "permissions": [
+        "hrm:shifts:*",
+        "hrm:shift_templates:*",
+        "hrm:jobs:*",
+        "hrm:tasks:*",
+        "hrm:job_templates:*"
+      ]
+    },
+    {
+      "code": "HRM_RECRUITING",
+      "name": "Recruiting",
+      "description": "mock application:read + application:write",
+      "permissions": [
+        "hrm:applications:*",
+        "hrm:position_access:read",
+        "hrm:position_access:review",
+        "hrm:position_access:approve"
+      ]
+    },
+    {
+      "code": "HRM_WORKFORCE_READ",
+      "name": "Workers Read",
+      "description": "mock worker:read",
+      "permissions": [
+        "hrm:workers:read"
+      ]
+    },
+    {
+      "code": "HRM_WORKFORCE_MANAGE",
+      "name": "Workers Manage",
+      "description": "mock worker:read + worker:write",
+      "permissions": [
+        "hrm:workers:*",
+        "hrm:profile:read",
+        "hrm:education:read",
+        "hrm:experiences:read",
+        "hrm:languages:read",
+        "hrm:contacts:read",
+        "hrm:profile_locations:read",
+        "hrm:worker_skills:read",
+        "hrm:worker_certificates:read",
+        "hrm:documents:read",
+        "hrm:position_access:read"
+      ]
+    },
+    {
+      "code": "HRM_DOCUMENT_READ",
+      "name": "Documents Read",
+      "description": "mock document:read",
+      "permissions": [
+        "hrm:documents:read"
+      ]
+    },
+    {
+      "code": "HRM_DOCUMENT_REVIEW",
+      "name": "Documents Review",
+      "description": "mock document:read + document:review",
+      "permissions": [
+        "hrm:documents:*",
+        "hrm:verification:*",
+        "hrm:onboarding:read",
+        "hrm:onboarding:review",
+        "hrm:onboarding:approve"
+      ]
+    },
+    {
+      "code": "HRM_REVIEW_QUEUE",
+      "name": "Review Queues",
+      "description": "Assigned review queues: attire, skill, certificate, position, employer listing (doc 09)",
+      "permissions": [
+        "hrm:reviews:read",
+        "hrm:reviews:update",
+        "hrm:reviews:review",
+        "hrm:reviews:approve",
+        "hrm:attire_verifications:read",
+        "hrm:attire_verifications:review",
+        "hrm:attire_verifications:approve",
+        "hrm:skill_assessments:read",
+        "hrm:skill_assessments:review",
+        "hrm:skill_assessments:approve",
+        "hrm:documents:read",
+        "hrm:documents:review",
+        "hrm:documents:approve",
+        "hrm:verification:read",
+        "hrm:verification:review",
+        "hrm:verification:approve",
+        "hrm:applications:read",
+        "hrm:applications:review",
+        "hrm:applications:approve",
+        "hrm:position_access:read",
+        "hrm:position_access:review",
+        "hrm:position_access:approve",
+        "hrm:jobs:read",
+        "hrm:jobs:approve",
+        "hrm:shifts:read",
+        "hrm:shifts:approve",
+        "hrm:onboarding:read",
+        "hrm:onboarding:review",
+        "hrm:onboarding:approve",
+        "hrm:workers:read"
+      ]
+    },
+    {
+      "code": "HRM_SENIOR_REVIEW",
+      "name": "Senior Review",
+      "description": "All review queues plus escalate, assign, and bulk decide (doc 09 senior reviewer)",
+      "permissions": [
+        "hrm:reviews:*",
+        "hrm:attire_verifications:*",
+        "hrm:skill_assessments:*",
+        "hrm:documents:*",
+        "hrm:verification:*",
+        "hrm:applications:*",
+        "hrm:position_access:*",
+        "hrm:jobs:read",
+        "hrm:jobs:approve",
+        "hrm:shifts:read",
+        "hrm:shifts:approve",
+        "hrm:onboarding:*",
+        "hrm:workers:read",
+        "hrm:workers:review",
+        "hrm:employers:read",
+        "hrm:employers:review",
+        "hrm:employers:approve"
+      ]
+    },
+    {
+      "code": "HRM_EMPLOYER_VERIFY",
+      "name": "Employer Verifier",
+      "description": "Employer registration and listing verification only (cannot approve worker documents)",
+      "permissions": [
+        "hrm:dashboard:read",
+        "hrm:employers:*",
+        "hrm:organizations:read",
+        "hrm:legal_entities:read",
+        "hrm:brands:read",
+        "hrm:locations:read",
+        "hrm:jobs:read",
+        "hrm:jobs:approve",
+        "hrm:shifts:read",
+        "hrm:shifts:approve",
+        "hrm:reviews:read",
+        "hrm:reviews:review",
+        "hrm:reviews:approve",
+        "hrm:audit:read"
+      ],
+      "excludes": [
+        "hrm:documents:*",
+        "hrm:verification:*",
+        "hrm:attire_verifications:*",
+        "hrm:skill_assessments:*",
+        "hrm:onboarding:*",
+        "hrm:workers:*"
+      ]
+    },
+    {
+      "code": "HRM_APP_OWNER",
+      "name": "App Owner",
+      "description": "Rules, catalogs, publish gates, audit/reports — cannot solo-approve worker documents (SoD)",
+      "permissions": [
+        "hrm:dashboard:read",
+        "hrm:rules:*",
+        "hrm:quizzes:*",
+        "hrm:attire_types:*",
+        "hrm:reports:*",
+        "hrm:audit:read",
+        "hrm:audit:export",
+        "hrm:emergency:manage",
+        "hrm:notifications:*",
+        "hrm:jobs:read",
+        "hrm:jobs:approve",
+        "hrm:shifts:read",
+        "hrm:shifts:approve",
+        "hrm:reviews:read",
+        "hrm:reviews:approve",
+        "hrm:settings:read",
+        "hrm:settings:update",
+        "hrm:users:read",
+        "hrm:job_roles:*",
+        "hrm:industries:*",
+        "hrm:skills:*",
+        "hrm:certificates:*",
+        "hrm:document_types:*",
+        "hrm:contract_types:*",
+        "hrm:contact_types:*",
+        "hrm:dress_codes:*",
+        "hrm:free_time_windows:*",
+        "hrm:expertise_levels:*",
+        "hrm:job_documents:*",
+        "hrm:job_templates:*"
+      ],
+      "excludes": [
+        "hrm:documents:review",
+        "hrm:documents:approve",
+        "hrm:verification:review",
+        "hrm:verification:approve",
+        "hrm:attire_verifications:review",
+        "hrm:attire_verifications:approve",
+        "hrm:skill_assessments:review",
+        "hrm:skill_assessments:approve",
+        "hrm:onboarding:review",
+        "hrm:onboarding:approve"
+      ]
+    },
+    {
+      "code": "HRM_SYSADMIN",
+      "name": "System Admin Infrastructure",
+      "description": "Accounts, settings, integrations — cannot view document or decision content (doc 09)",
+      "permissions": [
+        "hrm:dashboard:read",
+        "hrm:users:*",
+        "hrm:settings:*",
+        "hrm:departments:*",
+        "hrm:support:*",
+        "hrm:inbox:read",
+        "hrm:inbox:create",
+        "hrm:inbox:update",
+        "hrm:messages:read",
+        "hrm:messages:create",
+        "hrm:notifications:read",
+        "hrm:notifications:create",
+        "hrm:subscriptions:*",
+        "hrm:emergency:manage",
+        "hrm:profile:read",
+        "hrm:audit:read"
+      ],
+      "excludes": [
+        "hrm:documents:*",
+        "hrm:verification:*",
+        "hrm:attire_verifications:*",
+        "hrm:skill_assessments:*",
+        "hrm:reviews:*",
+        "hrm:onboarding:*",
+        "hrm:workers:review"
+      ]
+    },
+    {
+      "code": "HRM_AUDIT_ONLY",
+      "name": "Auditor Read-Only",
+      "description": "Append-only audit trail search and export; no mutations",
+      "permissions": [
+        "hrm:dashboard:read",
+        "hrm:audit:read",
+        "hrm:audit:export",
+        "hrm:reports:read",
+        "hrm:reports:export"
+      ]
+    },
+    {
+      "code": "HRM_SUPPORT",
+      "name": "Support Desk",
+      "description": "Account help and messaging without document content access",
+      "permissions": [
+        "hrm:dashboard:read",
+        "hrm:users:read",
+        "hrm:support:*",
+        "hrm:inbox:*",
+        "hrm:messages:*",
+        "hrm:notifications:read",
+        "hrm:notifications:create",
+        "hrm:profile:read",
+        "hrm:settings:read"
+      ],
+      "excludes": [
+        "hrm:documents:*",
+        "hrm:verification:*",
+        "hrm:attire_verifications:*",
+        "hrm:skill_assessments:*",
+        "hrm:reviews:*",
+        "hrm:onboarding:*"
+      ]
+    },
+    {
+      "code": "HRM_FINANCE_READ",
+      "name": "Finance Read",
+      "description": "mock finance:read",
+      "permissions": [
+        "hrm:finance:read",
+        "hrm:transactions:read",
+        "hrm:earnings:read"
+      ]
+    },
+    {
+      "code": "HRM_FINANCE_MANAGE",
+      "name": "Finance Manage",
+      "description": "mock finance:read + finance:write",
+      "permissions": [
+        "hrm:finance:*",
+        "hrm:transactions:*",
+        "hrm:earnings:read"
+      ]
+    },
+    {
+      "code": "HRM_AUDIT_READ",
+      "name": "Audit Read",
+      "description": "mock audit:read — append-only, no update/delete",
+      "permissions": [
+        "hrm:audit:read",
+        "hrm:audit:export"
+      ]
+    },
+    {
+      "code": "HRM_TAXONOMY_READ",
+      "name": "Taxonomy Read",
+      "description": "Job roles, industries, skills, certificates, document types, and job posting catalogs",
+      "permissions": [
+        "hrm:job_roles:read",
+        "hrm:industries:read",
+        "hrm:skills:read",
+        "hrm:certificates:read",
+        "hrm:document_types:read",
+        "hrm:contract_types:read",
+        "hrm:contact_types:read",
+        "hrm:dress_codes:read",
+        "hrm:free_time_windows:read",
+        "hrm:expertise_levels:read",
+        "hrm:job_documents:read",
+        "hrm:job_templates:read",
+        "hrm:attire_types:read",
+        "hrm:quizzes:read"
+      ]
+    },
+    {
+      "code": "HRM_TAXONOMY_MANAGE",
+      "name": "Taxonomy Manage",
+      "description": "Maintain job roles, industries, skills, certificates, document types, and job posting catalogs",
+      "permissions": [
+        "hrm:job_roles:*",
+        "hrm:industries:*",
+        "hrm:skills:*",
+        "hrm:certificates:*",
+        "hrm:document_types:*",
+        "hrm:contract_types:*",
+        "hrm:contact_types:*",
+        "hrm:dress_codes:*",
+        "hrm:free_time_windows:*",
+        "hrm:expertise_levels:*",
+        "hrm:job_documents:*",
+        "hrm:job_templates:*",
+        "hrm:attire_types:*",
+        "hrm:quizzes:*"
+      ]
+    },
+    {
+      "code": "HRM_WORKER_SELF",
+      "name": "Worker Self-Service",
+      "description": "Shift browse/book, applications, assessments, attire, earnings, referrals (docs 01/04)",
+      "permissions": [
+        "hrm:shifts:read",
+        "hrm:jobs:read",
+        "hrm:applications:read",
+        "hrm:applications:create",
+        "hrm:applications:update",
+        "hrm:position_access:read",
+        "hrm:position_access:create",
+        "hrm:position_access:update",
+        "hrm:documents:read",
+        "hrm:documents:create",
+        "hrm:attire_types:read",
+        "hrm:attire_verifications:read",
+        "hrm:attire_verifications:create",
+        "hrm:skill_assessments:read",
+        "hrm:skill_assessments:create",
+        "hrm:quizzes:read",
+        "hrm:quizzes:create",
+        "hrm:onboarding:read",
+        "hrm:onboarding:create",
+        "hrm:onboarding:update",
+        "hrm:earnings:read",
+        "hrm:referrals:read",
+        "hrm:referrals:create",
+        "hrm:referrals:update",
+        "hrm:notifications:read",
+        "hrm:notifications:update",
+        "hrm:messages:read",
+        "hrm:messages:create"
+      ]
+    },
+    {
+      "code": "HRM_SUBSCRIPTION_MANAGE",
+      "name": "Subscriptions Manage",
+      "description": "Organization subscription management",
+      "permissions": [
+        "hrm:subscriptions:*"
+      ]
+    },
+    {
+      "code": "HRM_RIDES",
+      "name": "Rideshare",
+      "description": "Book rides and view routes",
+      "permissions": [
+        "hrm:rides:*",
+        "hrm:routes:read"
+      ]
+    },
+    {
+      "code": "HRM_MODULE_USERS",
+      "name": "Users Module",
+      "description": "System admin limited to HRM user records",
+      "permissions": [
+        "hrm:users:*"
+      ]
+    },
+    {
+      "code": "HRM_MODULE_ORGS",
+      "name": "Organizations Module",
+      "description": "System admin limited to organizations, legal entities, brands and locations",
+      "permissions": [
+        "hrm:organizations:*",
+        "hrm:legal_entities:*",
+        "hrm:brands:*",
+        "hrm:locations:*",
+        "hrm:employers:read"
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "code": "ADMIN",
+      "name": "Administrator",
+      "description": "Full access",
+      "policyGroups": [
+        "HRM_PLATFORM_ALL"
+      ]
+    },
+    {
+      "code": "PLATFORM_ADMIN",
+      "name": "Platform Admin",
+      "description": "HRM platform administrator",
+      "policyGroups": [
+        "HRM_PLATFORM_ALL"
+      ]
+    },
+    {
+      "code": "APP_OWNER",
+      "name": "App Owner",
+      "description": "Doc 09 uygulama sorumlusu — rules, catalogs, publish gates; SoD on worker document approve",
+      "policyGroups": [
+        "HRM_BASE",
+        "HRM_APP_OWNER",
+        "HRM_TAXONOMY_MANAGE",
+        "HRM_AUDIT_READ"
+      ]
+    },
+    {
+      "code": "SYSADMIN",
+      "name": "Sysadmin",
+      "description": "Doc 09 sistem yöneticisi — accounts/settings only; no document content",
+      "policyGroups": [
+        "HRM_BASE",
+        "HRM_SYSADMIN"
+      ]
+    },
+    {
+      "code": "SENIOR_REVIEWER",
+      "name": "Senior Reviewer",
+      "description": "Doc 09 kıdemli inceleyici — all queues, assign, bulk",
+      "policyGroups": [
+        "HRM_BASE",
+        "HRM_SENIOR_REVIEW",
+        "HRM_TAXONOMY_READ",
+        "HRM_AUDIT_READ"
+      ]
+    },
+    {
+      "code": "REVIEWER",
+      "name": "Reviewer",
+      "description": "Doc 09 inceleyici — assigned review queues",
+      "policyGroups": [
+        "HRM_BASE",
+        "HRM_REVIEW_QUEUE",
+        "HRM_TAXONOMY_READ"
+      ]
+    },
+    {
+      "code": "EMPLOYER_VERIFIER",
+      "name": "Employer Verifier",
+      "description": "Doc 09 işveren doğrulayıcı — employer registration and listing only",
+      "policyGroups": [
+        "HRM_BASE",
+        "HRM_EMPLOYER_VERIFY",
+        "HRM_ORG_READ",
+        "HRM_TAXONOMY_READ"
+      ]
+    },
+    {
+      "code": "AUDITOR",
+      "name": "Auditor",
+      "description": "Doc 09 denetçi — read-only audit and reports",
+      "policyGroups": [
+        "HRM_BASE",
+        "HRM_AUDIT_ONLY"
+      ]
+    },
+    {
+      "code": "SUPPORT",
+      "name": "Support",
+      "description": "Doc 09 destek ekibi — account help without document access",
+      "policyGroups": [
+        "HRM_BASE",
+        "HRM_SUPPORT"
+      ]
+    },
+    {
+      "code": "ORG_ADMIN",
+      "name": "Org Admin",
+      "description": "HRM organization administrator",
+      "policyGroups": [
+        "HRM_BASE",
+        "HRM_ORG_MANAGE",
+        "HRM_LOCATION_MANAGE",
+        "HRM_SHIFT_MANAGE",
+        "HRM_RECRUITING",
+        "HRM_WORKFORCE_READ",
+        "HRM_DOCUMENT_REVIEW",
+        "HRM_FINANCE_READ",
+        "HRM_AUDIT_READ",
+        "HRM_TAXONOMY_READ",
+        "HRM_SUBSCRIPTION_MANAGE"
+      ]
+    },
+    {
+      "code": "ORG_FINANCE",
+      "name": "Org Finance",
+      "description": "HRM finance",
+      "policyGroups": [
+        "HRM_FINANCE_ONLY"
+      ]
+    },
+    {
+      "code": "LOCATION_MANAGER",
+      "name": "Location Manager",
+      "description": "HRM location manager",
+      "policyGroups": [
+        "HRM_BASE",
+        "HRM_LOCATION_READ",
+        "HRM_SHIFT_MANAGE",
+        "HRM_RECRUITING",
+        "HRM_WORKFORCE_READ",
+        "HRM_DOCUMENT_READ",
+        "HRM_TAXONOMY_READ"
+      ]
+    },
+    {
+      "code": "HIRING_MANAGER",
+      "name": "Hiring Manager",
+      "description": "Employer hiring persona (apps-catalog) — shifts and recruiting",
+      "policyGroups": [
+        "HRM_BASE",
+        "HRM_LOCATION_READ",
+        "HRM_SHIFT_MANAGE",
+        "HRM_RECRUITING",
+        "HRM_WORKFORCE_READ",
+        "HRM_DOCUMENT_READ",
+        "HRM_TAXONOMY_READ"
+      ]
+    },
+    {
+      "code": "RECRUITER",
+      "name": "Recruiter",
+      "description": "HRM recruiter",
+      "policyGroups": [
+        "HRM_BASE",
+        "HRM_SHIFT_MANAGE",
+        "HRM_RECRUITING",
+        "HRM_WORKFORCE_READ",
+        "HRM_DOCUMENT_READ",
+        "HRM_TAXONOMY_READ"
+      ]
+    },
+    {
+      "code": "WORKER",
+      "name": "Worker",
+      "description": "HRM worker / flexible staff (docs 01/04)",
+      "policyGroups": [
+        "HRM_BASE",
+        "HRM_WORKER_SELF",
+        "HRM_TAXONOMY_READ",
+        "HRM_PROFILE_DATA_MANAGE"
+      ]
+    },
+    {
+      "code": "AGENT_ADMIN",
+      "name": "Agent Admin",
+      "description": "HRM staffing agency administrator",
+      "policyGroups": [
+        "HRM_BASE",
+        "HRM_ORG_MANAGE",
+        "HRM_SHIFT_MANAGE",
+        "HRM_RECRUITING",
+        "HRM_WORKFORCE_READ",
+        "HRM_DOCUMENT_READ",
+        "HRM_AUDIT_READ",
+        "HRM_TAXONOMY_READ"
+      ]
+    },
+    {
+      "code": "AGENT_USER",
+      "name": "Agent User",
+      "description": "HRM staffing agent",
+      "policyGroups": [
+        "HRM_BASE",
+        "HRM_ORG_READ",
+        "HRM_SHIFT_MANAGE",
+        "HRM_RECRUITING",
+        "HRM_WORKFORCE_READ",
+        "HRM_DOCUMENT_READ",
+        "HRM_TAXONOMY_READ"
+      ]
+    },
+    {
+      "code": "VENDOR_USER",
+      "name": "Vendor User",
+      "description": "HRM document / verification vendor",
+      "policyGroups": [
+        "HRM_BASE",
+        "HRM_DOCUMENT_REVIEW"
+      ]
+    },
+    {
+      "code": "RIDER",
+      "name": "Rider",
+      "description": "Rideshare user",
+      "policyGroups": [
+        "HRM_BASE",
+        "HRM_RIDES"
+      ]
+    },
+    {
+      "code": "SYSTEM_ADMIN",
+      "name": "System Admin",
+      "description": "Main role 4a3207bf-cc00-46db-8db7-42e8d9568b8b (dashboard persona)",
+      "policyGroups": [
+        "HRM_BASE"
+      ]
+    },
+    {
+      "code": "STAFF",
+      "name": "Staff",
+      "description": "Main role a0fdb0b8-a079-4315-ae21-31e68cd80778 (dashboard persona)",
+      "policyGroups": [
+        "HRM_BASE"
+      ]
+    },
+    {
+      "code": "BUSINESS_ADMIN",
+      "name": "Business Admin",
+      "description": "Main role 4b029d24-e658-4a65-8d76-ddbc2627a05c (dashboard persona)",
+      "policyGroups": [
+        "HRM_BASE"
+      ]
+    },
+    {
+      "code": "BUSINESS_MEMBER",
+      "name": "Business Member",
+      "description": "Main role 055978b5-7e39-494d-9725-a0dca32dda6c (dashboard persona)",
+      "policyGroups": [
+        "HRM_BASE"
+      ]
+    },
+    {
+      "code": "EMPLOYER",
+      "name": "Employer",
+      "description": "Main role b0633699-641c-47c5-89c6-6a88f7d83754 (dashboard persona)",
+      "policyGroups": [
+        "HRM_BASE"
+      ]
+    },
+    {
+      "code": "GUEST",
+      "name": "Guest",
+      "description": "Main role e0cd0911-c905-436e-b729-6e9be593f4dd (dashboard persona)",
+      "policyGroups": [
+        "HRM_GUEST"
+      ]
+    },
+    {
+      "code": "DEMO_SYSTEM_ADMIN",
+      "name": "HRM System Admin",
+      "description": "Demo: system administration (users, orgs, taxonomy, audit, subscriptions)",
+      "policyGroups": [
+        "HRM_BASE",
+        "HRM_SYSADMIN",
+        "HRM_MODULE_USERS",
+        "HRM_MODULE_ORGS",
+        "HRM_AUDIT_READ",
+        "HRM_TAXONOMY_MANAGE",
+        "HRM_SUBSCRIPTION_MANAGE"
+      ]
+    },
+    {
+      "code": "DEMO_SYSTEM_USER",
+      "name": "HRM System User",
+      "description": "Demo: limited system user (support desk only)",
+      "policyGroups": [
+        "HRM_BASE",
+        "HRM_SUPPORT"
+      ]
+    },
+    {
+      "code": "DEMO_AUTH_USER_ORG",
+      "name": "Auth User + Org (read)",
+      "description": "Demo: may sign in as user and organization; read-only organization data",
+      "policyGroups": [
+        "HRM_BASE",
+        "HRM_ORG_READ"
+      ]
+    },
+    {
+      "code": "DEMO_ORG_SCREENS",
+      "name": "Org Screens Only",
+      "description": "Demo: organization-level read screens (locations, shifts, workforce); no finance",
+      "policyGroups": [
+        "HRM_BASE",
+        "HRM_ORG_READ",
+        "HRM_LOCATION_READ",
+        "HRM_SHIFT_READ",
+        "HRM_WORKFORCE_READ"
+      ]
+    }
+  ],
+  "users": [
+    {
+      "id": "45134d93-4af9-306f-a4b5-9c89a9166d4a",
+      "profileId": "87182ff0-ae9a-376c-bc7d-7084c93c9cdc",
+      "email": "system@hrm.local",
+      "password": "password",
+      "firstName": "System",
+      "lastName": "Actor",
+      "mobile": "+10000000000",
+      "birthDate": "1970-01-01",
+      "profileSlug": "system",
+      "profileName": "System",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "systemActor": true,
+      "roles": [
+        "SYSTEM_ADMIN"
+      ]
+    },
+    {
+      "email": "next.is.future@icloud.com",
+      "password": "password",
+      "firstName": "Platform",
+      "lastName": "Admin",
+      "mobile": "+10000002001",
+      "birthDate": "1985-01-01",
+      "profileSlug": "platform-admin",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "PLATFORM_ADMIN",
+        "SYSTEM_ADMIN"
+      ]
+    },
+    {
+      "email": "superuser@platform.test",
+      "password": "password",
+      "firstName": "Super",
+      "lastName": "User",
+      "mobile": "+10000009001",
+      "birthDate": "1980-01-01",
+      "profileSlug": "super-user",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "email": "platform.admin@platform.test",
+      "password": "password",
+      "firstName": "Platform",
+      "lastName": "Admin",
+      "mobile": "+10000009002",
+      "birthDate": "1980-02-01",
+      "profileSlug": "platform-admin-demo",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "PLATFORM_ADMIN",
+        "SYSTEM_ADMIN"
+      ]
+    },
+    {
+      "email": "org.admin@acme.test",
+      "password": "password",
+      "firstName": "Acme",
+      "lastName": "Admin",
+      "mobile": "+10000002002",
+      "birthDate": "1985-02-01",
+      "profileSlug": "org-admin",
+      "organizationCode": "ACME_RETAIL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "ORG_ADMIN",
+        "BUSINESS_ADMIN"
+      ]
+    },
+    {
+      "email": "org.manager@acme.test",
+      "password": "password",
+      "firstName": "Site",
+      "lastName": "Manager",
+      "mobile": "+10000002003",
+      "birthDate": "1985-03-01",
+      "profileSlug": "location-manager",
+      "organizationCode": "ACME_RETAIL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "LOCATION_MANAGER",
+        "BUSINESS_MEMBER"
+      ]
+    },
+    {
+      "email": "org.finance@acme.test",
+      "password": "password",
+      "firstName": "Acme",
+      "lastName": "Finance",
+      "mobile": "+10000002004",
+      "birthDate": "1985-04-01",
+      "profileSlug": "org-finance",
+      "organizationCode": "ACME_RETAIL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "ORG_FINANCE",
+        "BUSINESS_ADMIN"
+      ]
+    },
+    {
+      "email": "agent.approved@staffing.test",
+      "password": "password",
+      "firstName": "Staffing",
+      "lastName": "Agent",
+      "mobile": "+10000002005",
+      "birthDate": "1985-05-01",
+      "profileSlug": "agent-user",
+      "organizationCode": "ACME_RETAIL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "AGENT_USER",
+        "STAFF"
+      ]
+    },
+    {
+      "email": "agent.not-approved@staffing.test",
+      "password": "password",
+      "firstName": "Staffing",
+      "lastName": "Pending Agent",
+      "mobile": "+10000002007",
+      "birthDate": "1985-07-01",
+      "profileSlug": "agent-user-pending",
+      "organizationCode": "ACME_RETAIL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "AGENT_USER",
+        "STAFF"
+      ]
+    },
+    {
+      "email": "worker.not-approved@hrm.test",
+      "password": "password",
+      "firstName": "Not",
+      "lastName": "Approved",
+      "mobile": "+10000002006",
+      "birthDate": "1985-06-01",
+      "profileSlug": "worker-pending",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "WORKER"
+      ],
+      "permissionOverrides": [
+        {
+          "code": "hrm:workers:read",
+          "effect": "GRANT"
+        }
+      ]
+    },
+    {
+      "email": "not-approved.agent@staffing.test",
+      "password": "password",
+      "firstName": "Staffing",
+      "lastName": "Not Approved Agent",
+      "mobile": "+10000002009",
+      "birthDate": "1985-07-02",
+      "profileSlug": "not-approved-agent",
+      "organizationCode": "ACME_RETAIL",
+      "registrationStatus": "Pending",
+      "roles": [
+        "AGENT_USER",
+        "STAFF"
+      ]
+    },
+    {
+      "email": "not-approved.worker@hrm.test",
+      "password": "password",
+      "firstName": "Not",
+      "lastName": "Approved Worker",
+      "mobile": "+10000002008",
+      "birthDate": "1985-06-02",
+      "profileSlug": "not-approved-worker",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Pending",
+      "roles": [
+        "WORKER"
+      ],
+      "permissionOverrides": [
+        {
+          "code": "hrm:workers:read",
+          "effect": "GRANT"
+        }
+      ]
+    },
+    {
+      "email": "org.harbor@hrm.test",
+      "password": "password",
+      "firstName": "Harbor",
+      "lastName": "Admin",
+      "mobile": "+10000003001",
+      "birthDate": "1982-03-12",
+      "profileSlug": "harbor-admin",
+      "organizationCode": "HARBOR_CATERING",
+      "registrationStatus": "Approved",
+      "roles": [
+        "ORG_ADMIN",
+        "BUSINESS_ADMIN"
+      ]
+    },
+    {
+      "email": "org.northline@hrm.test",
+      "password": "password",
+      "firstName": "Northline",
+      "lastName": "Admin",
+      "mobile": "+10000003002",
+      "birthDate": "1981-07-04",
+      "profileSlug": "northline-admin",
+      "organizationCode": "NORTHLINE_LOGISTICS",
+      "registrationStatus": "Approved",
+      "roles": [
+        "ORG_ADMIN",
+        "BUSINESS_ADMIN"
+      ]
+    },
+    {
+      "email": "org.cityline@hrm.test",
+      "password": "password",
+      "firstName": "Cityline",
+      "lastName": "Admin",
+      "mobile": "+10000003003",
+      "birthDate": "1983-11-19",
+      "profileSlug": "cityline-admin",
+      "organizationCode": "CITYLINE_RETAIL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "ORG_ADMIN",
+        "BUSINESS_ADMIN"
+      ]
+    },
+    {
+      "email": "worker.approved@hrm.test",
+      "password": "password",
+      "firstName": "Maya",
+      "lastName": "Chen",
+      "mobile": "+10000003011",
+      "birthDate": "1996-04-02",
+      "profileSlug": "maya-chen",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "WORKER"
+      ]
+    },
+    {
+      "email": "worker.kitchen@hrm.test",
+      "password": "password",
+      "firstName": "Jonah",
+      "lastName": "Ellis",
+      "mobile": "+10000003012",
+      "birthDate": "1994-09-15",
+      "profileSlug": "jonah-ellis",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "WORKER"
+      ]
+    },
+    {
+      "email": "worker.front-of-house@hrm.test",
+      "password": "password",
+      "firstName": "Priya",
+      "lastName": "Shah",
+      "mobile": "+10000003013",
+      "birthDate": "1998-01-28",
+      "profileSlug": "priya-shah",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "WORKER"
+      ]
+    },
+    {
+      "email": "worker.warehouse@hrm.test",
+      "password": "password",
+      "firstName": "Lukas",
+      "lastName": "Meier",
+      "mobile": "+10000003014",
+      "birthDate": "1992-06-08",
+      "profileSlug": "lukas-meier",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "WORKER"
+      ]
+    },
+    {
+      "email": "worker.facilities@hrm.test",
+      "password": "password",
+      "firstName": "Elena",
+      "lastName": "Rossi",
+      "mobile": "+10000003015",
+      "birthDate": "1990-12-21",
+      "profileSlug": "elena-rossi",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "WORKER"
+      ]
+    },
+    {
+      "email": "admin.users-only@hrm.test",
+      "password": "password",
+      "firstName": "Users",
+      "lastName": "Admin",
+      "mobile": "+10000003021",
+      "birthDate": "1979-05-03",
+      "profileSlug": "users-admin",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "SYSTEM_ADMIN"
+      ],
+      "policyGroups": [
+        "HRM_MODULE_USERS"
+      ]
+    },
+    {
+      "email": "admin.orgs-only@hrm.test",
+      "password": "password",
+      "firstName": "Orgs",
+      "lastName": "Admin",
+      "mobile": "+10000003022",
+      "birthDate": "1978-08-16",
+      "profileSlug": "orgs-admin",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "SYSTEM_ADMIN"
+      ],
+      "policyGroups": [
+        "HRM_MODULE_ORGS"
+      ]
+    },
+    {
+      "email": "admin.full@hrm.test",
+      "password": "password",
+      "firstName": "Full",
+      "lastName": "Admin",
+      "mobile": "+10000003023",
+      "birthDate": "1976-02-09",
+      "profileSlug": "full-admin",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "SYSTEM_ADMIN",
+        "PLATFORM_ADMIN"
+      ],
+      "policyGroups": [
+        "HRM_PLATFORM_ALL"
+      ]
+    },
+    {
+      "email": "admin.app-owner@hrm.test",
+      "password": "password",
+      "firstName": "App",
+      "lastName": "Owner",
+      "mobile": "+10000004001",
+      "birthDate": "1975-01-10",
+      "profileSlug": "app-owner",
+      "profileName": "App Owner",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "APP_OWNER"
+      ]
+    },
+    {
+      "email": "admin.sysadmin@hrm.test",
+      "password": "password",
+      "firstName": "System",
+      "lastName": "Sysadmin",
+      "mobile": "+10000004002",
+      "birthDate": "1977-04-18",
+      "profileSlug": "sysadmin",
+      "profileName": "Sysadmin",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "SYSADMIN"
+      ]
+    },
+    {
+      "email": "admin.senior-reviewer@hrm.test",
+      "password": "password",
+      "firstName": "Senior",
+      "lastName": "Reviewer",
+      "mobile": "+10000004003",
+      "birthDate": "1984-06-22",
+      "profileSlug": "senior-reviewer",
+      "profileName": "Senior Reviewer",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "SENIOR_REVIEWER"
+      ]
+    },
+    {
+      "email": "admin.reviewer@hrm.test",
+      "password": "password",
+      "firstName": "Queue",
+      "lastName": "Reviewer",
+      "mobile": "+10000004004",
+      "birthDate": "1988-09-03",
+      "profileSlug": "reviewer",
+      "profileName": "Reviewer",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "REVIEWER"
+      ]
+    },
+    {
+      "email": "admin.employer-verifier@hrm.test",
+      "password": "password",
+      "firstName": "Employer",
+      "lastName": "Verifier",
+      "mobile": "+10000004005",
+      "birthDate": "1983-12-14",
+      "profileSlug": "employer-verifier",
+      "profileName": "Employer Verifier",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "EMPLOYER_VERIFIER"
+      ]
+    },
+    {
+      "email": "admin.auditor@hrm.test",
+      "password": "password",
+      "firstName": "Audit",
+      "lastName": "Trail",
+      "mobile": "+10000004006",
+      "birthDate": "1979-08-27",
+      "profileSlug": "auditor",
+      "profileName": "Auditor",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "AUDITOR"
+      ]
+    },
+    {
+      "email": "admin.support@hrm.test",
+      "password": "password",
+      "firstName": "Help",
+      "lastName": "Desk",
+      "mobile": "+10000004007",
+      "birthDate": "1991-02-11",
+      "profileSlug": "support",
+      "profileName": "Support",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "SUPPORT"
+      ]
+    },
+    {
+      "email": "org.hiring@acme.test",
+      "password": "password",
+      "firstName": "Hiring",
+      "lastName": "Manager",
+      "mobile": "+10000004008",
+      "birthDate": "1986-05-19",
+      "profileSlug": "hiring-manager",
+      "profileName": "Hiring Manager",
+      "organizationCode": "ACME_RETAIL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "HIRING_MANAGER",
+        "BUSINESS_MEMBER"
+      ]
+    },
+    {
+      "email": "multi.user-only@hrm.test",
+      "password": "password",
+      "firstName": "User",
+      "lastName": "Only",
+      "mobile": "+10000004009",
+      "birthDate": "1990-01-01",
+      "profileSlug": "user-only",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "STAFF"
+      ]
+    },
+    {
+      "email": "multi.worker-org@hrm.test",
+      "password": "password",
+      "firstName": "Worker",
+      "lastName": "Org",
+      "mobile": "+10000004010",
+      "birthDate": "1990-01-01",
+      "profileSlug": "worker-org",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "WORKER",
+        "ORG_ADMIN"
+      ]
+    },
+    {
+      "email": "multi.worker-system@hrm.test",
+      "password": "password",
+      "firstName": "Worker",
+      "lastName": "System",
+      "mobile": "+10000004011",
+      "birthDate": "1990-01-01",
+      "profileSlug": "worker-system",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "WORKER",
+        "SYSTEM_ADMIN"
+      ]
+    },
+    {
+      "email": "multi.org-system@hrm.test",
+      "password": "password",
+      "firstName": "Org",
+      "lastName": "System",
+      "mobile": "+10000004012",
+      "birthDate": "1990-01-01",
+      "profileSlug": "org-system",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "ORG_ADMIN",
+        "SYSTEM_ADMIN"
+      ]
+    },
+    {
+      "email": "multi.all-profiles@hrm.test",
+      "password": "password",
+      "firstName": "All",
+      "lastName": "Profiles",
+      "mobile": "+10000004013",
+      "birthDate": "1990-01-01",
+      "profileSlug": "all-profiles",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "WORKER",
+        "ORG_ADMIN",
+        "SYSTEM_ADMIN",
+        "STAFF"
+      ]
+    },
+    {
+      "email": "admin.system@hrm.test",
+      "password": "password",
+      "firstName": "HRM",
+      "lastName": "SysAdmin",
+      "mobile": "+10000004014",
+      "birthDate": "1990-01-01",
+      "profileSlug": "hrm-sysadmin",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "DEMO_SYSTEM_ADMIN"
+      ]
+    },
+    {
+      "email": "admin.system-user@hrm.test",
+      "password": "password",
+      "firstName": "HRM",
+      "lastName": "SystemUser",
+      "mobile": "+10000004015",
+      "birthDate": "1990-01-01",
+      "profileSlug": "hrm-systemuser",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "DEMO_SYSTEM_USER"
+      ]
+    },
+    {
+      "email": "org.auth-read@acme.test",
+      "password": "password",
+      "firstName": "Auth",
+      "lastName": "UserOrg",
+      "mobile": "+10000004016",
+      "birthDate": "1990-01-01",
+      "profileSlug": "auth-user-org",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "DEMO_AUTH_USER_ORG",
+        "STAFF"
+      ]
+    },
+    {
+      "email": "org.finance-only@acme.test",
+      "password": "password",
+      "firstName": "Finance",
+      "lastName": "Only",
+      "mobile": "+10000004017",
+      "birthDate": "1990-01-01",
+      "profileSlug": "finance-only",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "ORG_FINANCE"
+      ]
+    },
+    {
+      "email": "org.screens@acme.test",
+      "password": "password",
+      "firstName": "Org",
+      "lastName": "Screens",
+      "mobile": "+10000004018",
+      "birthDate": "1990-01-01",
+      "profileSlug": "org-screens",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "DEMO_ORG_SCREENS"
+      ]
+    }
+  ]
+}

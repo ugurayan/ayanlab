@@ -33,17 +33,22 @@ import {
   ChevronRight,
   ChevronLeft,
   HelpCircle,
-  Lightbulb
+  Lightbulb,
+  Moon,
+  Monitor
 } from "lucide-react";
 import { cn } from "../../lib/cn";
 import { useAuth } from "../../state/auth";
+import { useTheme } from "../../state/theme";
 import { Language, useLanguage, useTranslations } from "../../state/i18n";
+import { NAV_GROUP_TEXTS } from "./i18n/navGroups";
 import { APP_LANGUAGE_CODES, localeOptionLabel } from "../../i18n/localeCatalog";
 import { Button } from "../components/Button";
 import { TEXTS } from "./i18n";
 import { P } from "../../security/permissions";
 import { routeVisibleInShell, SHELL_LABEL, useActiveShell, type HrmShell } from "../../security/shell";
 import { InfoDrawerProvider, useInfoDrawer } from "../../state/infoDrawer";
+import { ShellPrimaryNav } from "../components/ShellPrimaryNav";
 
 // Collapsible Group Definition for Buildium Flow
 interface NavGroup {
@@ -66,9 +71,14 @@ function AppShellContent() {
   const [isNavOpen, setIsNavOpen] = useState(false);
   const { language, setLanguage } = useLanguage();
   const copy = useTranslations(TEXTS);
+  const navGroupCopy = useTranslations(NAV_GROUP_TEXTS);
+  const { mode: themeMode, resolved: resolvedTheme, cycleMode: cycleTheme } = useTheme();
 
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
+  const [profileNotifications, setProfileNotifications] = useState<
+    { id: string; kind: string; title: string; body?: string; createdAt?: string }[]
+  >([]);
   const [isProfileSwitcherOpen, setIsProfileSwitcherOpen] = useState(false);
   const [isProfileChangeOpen, setIsProfileChangeOpen] = useState(false);
   const [textScale, setTextScale] = useState<"sm" | "md" | "lg" >("md");
@@ -104,6 +114,24 @@ function AppShellContent() {
   }, [isNotificationsOpen, isProfileChangeOpen]);
 
   React.useEffect(() => {
+    if (!isNotificationsOpen) return;
+    let cancelled = false;
+    void import("../../api/client")
+      .then(({ http }) => http.get("/profile-notifications"))
+      .then((res) => {
+        if (cancelled) return;
+        const rows = res.data?.data ?? res.data ?? [];
+        setProfileNotifications(Array.isArray(rows) ? rows : []);
+      })
+      .catch(() => {
+        if (!cancelled) setProfileNotifications([]);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [isNotificationsOpen]);
+
+  React.useEffect(() => {
     try {
       const stored = window.localStorage.getItem("app-text-scale");
       if (stored === "sm" || stored === "md" || stored === "lg") {
@@ -122,11 +150,11 @@ function AppShellContent() {
     }
   }, [textScale]);
 
-  const isProfileApproved = user?.profileApproved !== false;
-  
-  // Dynamic visible filter helper
+  const isProfileApproved = user?.profileApproved === true;
+
+  // Dynamic visible filter helper — unapproved: settings + profile only
   const isItemVisible = (item: { to: string; perm: string[] }) => {
-    if (item.to === "/app/settings") return true;
+    if (item.to === "/app/settings" || item.to === "/app/profile") return true;
     if (!isProfileApproved) return false;
     if (constrained && !routeVisibleInShell(item.to, shell)) return false;
     return item.perm.some((p) => has(p));
@@ -135,10 +163,11 @@ function AppShellContent() {
   // Buildium-Style Grouped Nav Structure
   const navGroups: Record<string, NavGroup> = {
     staffing: {
-      label: "Staffing & Roster",
+      label: navGroupCopy.staffing,
       icon: <Users size={16} />,
       items: [
         { to: "/app/workers", labelKey: "workers", icon: <FileCheck2 size={16} />, perm: [P.workersRead] },
+        { to: "/app/workers/favorites", labelKey: "favorites", icon: <Star size={16} />, perm: [P.workersRead] },
         { to: "/app/jobs", labelKey: "jobs", icon: <Briefcase size={16} />, perm: [P.jobsRead] },
         { to: "/app/applications", labelKey: "applications", icon: <ClipboardList size={16} />, perm: [P.applicationsRead] },
         { to: "/app/job-roles", labelKey: "jobRoles", icon: <Briefcase size={16} />, perm: [P.jobRolesRead] },
@@ -147,7 +176,7 @@ function AppShellContent() {
       ]
     },
     locations: {
-      label: "Locations & Assets",
+      label: navGroupCopy.locations,
       icon: <MapPin size={16} />,
       items: [
         { to: "/app/orgs", labelKey: "orgs", icon: <Building2 size={16} />, perm: [P.orgsRead] },
@@ -155,12 +184,13 @@ function AppShellContent() {
         { to: "/app/brands", labelKey: "brands", icon: <Tag size={16} />, perm: [P.brandsRead] },
         { to: "/app/locations", labelKey: "locations", icon: <MapPin size={16} />, perm: [P.locationsRead] },
         { to: "/app/shifts", labelKey: "shifts", icon: <CalendarClock size={16} />, perm: [P.shiftsRead] },
+        { to: "/app/shifts/ops", labelKey: "shiftOps", icon: <CalendarClock size={16} />, perm: [P.shiftsRead] },
         { to: "/app/documents", labelKey: "documents", icon: <FileCheck2 size={16} />, perm: [P.documentsRead] },
         { to: "/app/document-types", labelKey: "documentTypes", icon: <FileCheck2 size={16} />, perm: [P.documentTypesRead] }
       ]
     },
     finance: {
-      label: "Finance & Ledger",
+      label: navGroupCopy.finance,
       icon: <Receipt size={16} />,
       items: [
         { to: "/app/finance", labelKey: "finance", icon: <Receipt size={16} />, perm: [P.financeRead] },
@@ -168,10 +198,13 @@ function AppShellContent() {
       ]
     },
     system: {
-      label: "System Settings",
+      label: navGroupCopy.system,
       icon: <Settings size={16} />,
       items: [
         { to: "/app/verification", labelKey: "verification", icon: <CheckCircle2 size={16} />, perm: [P.verificationRead] },
+        { to: "/app/reviews", labelKey: "reviews", icon: <ClipboardList size={16} />, perm: [P.auditRead, P.verificationRead] },
+        { to: "/app/admin/employer-verification", labelKey: "employerVerification", icon: <CheckCircle2 size={16} />, perm: [P.verificationRead] },
+        { to: "/app/admin/config", labelKey: "adminConfig", icon: <Settings size={16} />, perm: [P.settingsRead] },
         { to: "/app/audit/user", labelKey: "userAudit", icon: <ShieldCheck size={16} />, perm: [P.auditRead] },
         { to: "/app/audit/system", labelKey: "systemAudit", icon: <ShieldCheck size={16} />, perm: [P.auditRead] },
         { to: "/app/settings", labelKey: "settings", icon: <Settings size={16} />, perm: [P.settingsRead] },
@@ -200,7 +233,7 @@ function AppShellContent() {
       isExpanded ? "md:grid-cols-[260px_1fr_320px]" : "md:grid-cols-[260px_1fr_0px]"
     )}>
       {/* Mobile top bar */}
-      <header className="fixed top-0 left-0 right-0 z-30 flex items-center justify-between px-4 py-3 border-b border-slate-100 md:hidden bg-white">
+      <header className="fixed top-0 left-0 right-0 z-30 flex items-center justify-between px-4 py-3 border-b border-line md:hidden bg-canvas">
         <div>
           <div className="text-sm font-semibold text-slate-900">{copy.portalName}</div>
           <div className="text-xs text-slate-500">{copy.portalSubtitle}</div>
@@ -216,11 +249,14 @@ function AppShellContent() {
 
       {/* Sidebar - Buildium Grouped Sidebar Layout */}
       <aside className="hidden h-full flex-col overflow-hidden border-r border-line bg-canvas p-4 md:flex">
-        <div className="flex-shrink-0 px-3 py-2 border-b border-slate-100 pb-4 mb-4">
-          <div className="text-sm font-bold tracking-tight text-ink flex items-center gap-2">
-            <Building2 size={16} className="text-brand" /> Staffing Portal
+        <div className="flex-shrink-0 flex items-center gap-3 px-2 pb-4 mb-3 border-b border-line">
+          <div className="grid h-9 w-9 flex-shrink-0 place-items-center rounded-xl bg-action text-white shadow-sm">
+            <Building2 size={18} />
           </div>
-          <div className="text-xs text-ink-muted">Employer / admin console</div>
+          <div className="min-w-0">
+            <div className="text-sm font-bold tracking-tight text-ink leading-tight">Staffing Portal</div>
+            <div className="text-xs text-ink-muted leading-tight mt-0.5">Employer / admin console</div>
+          </div>
         </div>
 
         <nav className="flex flex-col gap-1 flex-1 min-h-0 overflow-y-auto">
@@ -260,7 +296,7 @@ function AppShellContent() {
                 </button>
 
                 {isExpandedGroup && (
-                  <div className="pl-2 mt-1 flex flex-col gap-0.5 border-l border-slate-100 ml-4">
+                  <div className="pl-2 mt-1 flex flex-col gap-0.5 border-l border-line ml-4">
                     {visibleItems.map((item) => (
                       <NavLink
                         key={item.to}
@@ -283,8 +319,8 @@ function AppShellContent() {
         </nav>
 
         {/* User Card */}
-        <div className="mt-auto pt-4 border-t border-slate-100">
-          <div className="rounded-xl bg-slate-50 border border-slate-100 p-3">
+        <div className="mt-auto pt-4 border-t border-line">
+          <div className="rounded-xl bg-slate-50 border border-line p-3">
             <div className="text-sm font-semibold text-ink">{user?.displayName}</div>
             <div className="text-xs text-ink-muted truncate">{user?.email}</div>
             <div className="mt-3 flex gap-2">
@@ -307,7 +343,7 @@ function AppShellContent() {
       {isNavOpen && (
         <div className="fixed inset-0 z-40 flex md:hidden">
           <div className="fixed inset-0 bg-black/30" onClick={() => setIsNavOpen(false)} />
-          <div className="relative z-50 w-72 max-w-full bg-white border-r border-slate-100 p-4 flex flex-col">
+          <div className="relative z-50 w-72 max-w-full bg-canvas border-r border-line p-4 flex flex-col">
             <div className="flex items-center justify-between mb-4 border-b pb-3">
               <div>
                 <div className="text-sm font-bold text-slate-900">{copy.portalName}</div>
@@ -382,24 +418,24 @@ function AppShellContent() {
       {/* Main & Right Side Workspace */}
       <main className="flex h-full min-h-0 flex-col bg-surface p-4 md:p-6 overflow-hidden">
         {/* Top Control Header Panel */}
-        <div className="mb-4 flex flex-shrink-0 items-center justify-between rounded-xl border border-line bg-canvas px-4 py-2 text-sm text-ink-muted shadow-card">
+        <div className="mb-4 flex flex-shrink-0 items-center justify-between rounded-2xl border border-line bg-canvas/90 px-3 py-2 text-sm text-ink-muted shadow-card backdrop-blur supports-[backdrop-filter]:bg-canvas/80">
           <div className="flex items-center gap-3">
-            <button className="flex h-8 w-8 items-center justify-center rounded-xl border border-slate-300 bg-white">
+            <button className="flex h-8 w-8 items-center justify-center rounded-xl border border-slate-300 bg-canvas">
               <LayoutPanelLeft size={16} />
             </button>
             <div className="h-5 w-px bg-slate-200" />
-            <button className="hover:text-slate-900" onClick={() => navigate("/app/shifts")}>
+            <button className="hover:text-brand" onClick={() => navigate("/app/shifts")}>
               <Calendar size={16} />
             </button>
-            <button className="hover:text-slate-900" onClick={() => navigate("/app/inbox")}>
+            <button className="hover:text-brand" onClick={() => navigate("/app/inbox")}>
               <Mail size={16} />
             </button>
             {isOrgOrAdmin && (
-              <button className="hover:text-slate-900" onClick={() => navigate("/app/workers")}>
+              <button className="hover:text-brand" onClick={() => navigate("/app/workers")}>
                 <Users size={16} />
               </button>
             )}
-            <button className="hover:text-slate-900">
+            <button className="hover:text-brand">
               <Star size={16} />
             </button>
           </div>
@@ -421,13 +457,13 @@ function AppShellContent() {
             </div>
 
             <button
-              className="hover:text-slate-900"
+              className="hover:text-brand"
               onClick={() => setTextScale((p) => p === "sm" ? "md" : p === "md" ? "lg" : "sm")}
             >
               <Type size={16} />
             </button>
             <button
-              className="hover:text-slate-900"
+              className="hover:text-brand"
               onClick={() => {
                 const el = document.documentElement;
                 if (!document.fullscreenElement) el.requestFullscreen?.();
@@ -437,21 +473,18 @@ function AppShellContent() {
               <Maximize2 size={16} />
             </button>
             <button
-              className="hover:text-slate-900"
-              onClick={() => {
-                const root = document.documentElement;
-                const isDark = root.classList.toggle("dark");
-                try {
-                  window.localStorage.setItem("theme", isDark ? "dark" : "light");
-                } catch {}
-              }}
+              type="button"
+              className="hover:text-brand"
+              onClick={cycleTheme}
+              title={`Theme: ${themeMode} (${resolvedTheme})`}
+              aria-label={`Theme: ${themeMode}`}
             >
-              <SunMedium size={16} />
+              {themeMode === "dark" ? <Moon size={16} /> : themeMode === "light" ? <SunMedium size={16} /> : <Monitor size={16} />}
             </button>
-            <button className="hover:text-slate-900" onClick={() => setIsSearchOpen((v) => !v)}>
+            <button className="hover:text-brand" onClick={() => setIsSearchOpen((v) => !v)}>
               <Search size={16} />
             </button>
-            <button className="hover:text-slate-900" onClick={() => setIsProfileSwitcherOpen((v) => !v)}>
+            <button className="hover:text-brand" onClick={() => setIsProfileSwitcherOpen((v) => !v)}>
               <Bookmark size={16} />
             </button>
 
@@ -467,20 +500,43 @@ function AppShellContent() {
               <span className="hidden lg:inline">{isExpanded ? "Hide Guide" : "Show Guide"}</span>
             </button>
 
-            <button
-              data-notifications-button
-              className="relative hover:text-slate-900"
-              onClick={() => setIsNotificationsOpen((v) => !v)}
-            >
-              <Bell size={16} />
-              <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-brand" />
-            </button>
+            <div className="relative">
+              <button
+                data-notifications-button
+                className="relative hover:text-brand"
+                onClick={() => setIsNotificationsOpen((v) => !v)}
+              >
+                <Bell size={16} />
+                {profileNotifications.length > 0 && (
+                  <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-brand" />
+                )}
+              </button>
+              {isNotificationsOpen && (
+                <div
+                  data-notifications-panel
+                  className="absolute right-0 top-full mt-2 w-80 max-h-96 overflow-auto rounded-2xl border border-line bg-canvas p-2 shadow-panel z-50 animate-pop-in"
+                >
+                  <div className="px-3 py-2 text-xs font-semibold text-slate-500">Notifications</div>
+                  {profileNotifications.length === 0 ? (
+                    <div className="px-3 py-6 text-sm text-slate-500 text-center">No notifications yet</div>
+                  ) : (
+                    profileNotifications.map((n) => (
+                      <div key={n.id} className="rounded-xl px-3 py-2 hover:bg-slate-50 border-b border-slate-50 last:border-0">
+                        <div className="text-sm font-semibold text-slate-900">{n.title}</div>
+                        {n.body && <div className="text-xs text-slate-600 mt-0.5">{n.body}</div>}
+                        <div className="text-[10px] text-slate-400 mt-1 uppercase tracking-wide">{n.kind}</div>
+                      </div>
+                    ))
+                  )}
+                </div>
+              )}
+            </div>
 
             {/* Profile Change Button */}
             <div className="relative">
               <button
                 data-profile-change-button
-                className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 shadow-sm"
+                className="flex items-center gap-2 rounded-xl border border-line bg-canvas px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 shadow-sm"
                 onClick={() => setIsProfileChangeOpen((v) => !v)}
               >
                 <UserCircle size={16} />
@@ -491,10 +547,10 @@ function AppShellContent() {
               {isProfileChangeOpen && (
                 <div
                   data-profile-change-panel
-                  className="absolute right-0 top-full mt-2 w-64 rounded-2xl border border-slate-200 bg-white p-2 shadow-lg z-50"
+                  className="absolute right-0 top-full mt-2 w-64 rounded-2xl border border-line bg-canvas p-2 shadow-panel z-50 animate-pop-in"
                 >
                   <div className="space-y-1">
-                    {(["worker", "employer", "admin"] as HrmShell[])
+                    {(["worker", "employer", "admin", "user"] as HrmShell[])
                       .filter((item) => available.includes(item))
                       .map((item) => (
                         <button
@@ -505,11 +561,19 @@ function AppShellContent() {
                           )}
                           onClick={() => switchShell(item)}
                         >
-                          {item === "worker" ? <Users size={16} /> : item === "employer" ? <Building2 size={16} /> : <ShieldCheck size={16} />}
+                          {item === "worker" ? (
+                            <Users size={16} />
+                          ) : item === "employer" ? (
+                            <Building2 size={16} />
+                          ) : item === "admin" ? (
+                            <ShieldCheck size={16} />
+                          ) : (
+                            <UserCircle size={16} />
+                          )}
                           <span>{SHELL_LABEL[item]}</span>
                         </button>
                       ))}
-                    <div className="border-t border-slate-100 my-1"></div>
+                    <div className="border-t border-line my-1"></div>
                     <button
                       className="w-full rounded-xl px-3 py-2 text-left text-sm hover:bg-slate-50 flex items-center gap-2 text-red-600"
                       onClick={() => {
@@ -530,7 +594,7 @@ function AppShellContent() {
 
         {/* Search Panel */}
         {isSearchOpen && (
-          <div className="mb-4 rounded-2xl border border-slate-200 bg-white p-3 text-sm shadow-sm">
+          <div className="mb-4 rounded-2xl border border-line bg-canvas p-3 text-sm shadow-sm">
             <div className="text-xs font-semibold text-slate-500 mb-2">Quick Search</div>
             {/* simple search */}
           </div>
@@ -543,7 +607,10 @@ function AppShellContent() {
           textScale === "md" && "text-[14px]",
           textScale === "lg" && "text-[15px]"
         )}>
-          <Outlet />
+          <ShellPrimaryNav shell={shell} />
+          <div key={location.pathname} className="page-enter">
+            <Outlet />
+          </div>
         </div>
       </main>
 
@@ -552,7 +619,7 @@ function AppShellContent() {
         "hidden md:flex h-full flex-col border-l border-line bg-canvas p-5 overflow-hidden transition-all duration-300",
         isExpanded ? "w-[320px] opacity-100" : "w-0 opacity-0 pointer-events-none p-0 border-l-0"
       )}>
-        <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-4 flex-shrink-0">
+        <div className="flex items-center justify-between pb-4 border-b border-line mb-4 flex-shrink-0">
           <div className="flex items-center gap-2 text-brand font-bold text-sm">
             <HelpCircle size={18} />
             <span>Screen Guide</span>

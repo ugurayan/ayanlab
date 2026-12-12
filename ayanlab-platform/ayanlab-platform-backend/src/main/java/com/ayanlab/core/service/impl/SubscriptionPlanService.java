@@ -86,6 +86,9 @@ public class SubscriptionPlanService implements ISubscriptionPlanService {
     }
 
     private static void assertSameApp(UUID planAppId, CoreContext context) {
+        if (com.ayanlab.core.provider.AppSecurityContext.isSuperAdmin()) {
+            return;
+        }
         if (context.getAppId() != null && planAppId != null && !context.getAppId().equals(planAppId)) {
             throw new CoreException("FORBIDDEN", "Plan does not belong to the current app");
         }

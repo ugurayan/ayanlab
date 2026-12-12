@@ -4,7 +4,7 @@ import { clientHeaders } from "./headers";
 export type AppCatalogEntry = { id: string; code: string; name: string };
 
 export async function fetchAppCatalog(): Promise<AppCatalogEntry[]> {
-  const res = await fetch("/auth/api/apps/catalog", {
+  const res = await fetch("/core/api/apps/catalog", {
     headers: clientHeaders({ requireTokens: false, requireAppId: false }),
   });
   const json = (await res.json()) as ApiResponse<AppCatalogEntry[]>;

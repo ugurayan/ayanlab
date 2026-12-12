@@ -82,7 +82,6 @@ public class CloudFileService implements ICloudFileService {
                 .entityName(entityName)
                 .appId(context.getAppId())
                 .approvalNeeded(Boolean.TRUE.equals(approvalNeeded))
-                .isApproved(false)
                 .approvalDescription(approvalDescription)
                 .approvalReferenceId(truncate(approvalReferenceId, 200))
                 .bucketName(bucket)
@@ -122,7 +121,7 @@ public class CloudFileService implements ICloudFileService {
     public CloudFile approve(UUID fileId, String approvalDescription, CoreContext context) {
         CloudFile row = requireFile(fileId, context);
         row.setIsApproved(true);
-        row.setApprovedBy(context != null ? context.getUserId() : null);
+        row.setApprovedBy(context != null ? context.getProfileId() : null);
         row.setApprovedTimeStamp(Instant.now().toEpochMilli());
         if (approvalDescription != null) {
             row.setApprovalDescription(approvalDescription);
@@ -145,7 +144,10 @@ public class CloudFileService implements ICloudFileService {
         if (row == null) {
             throw new CoreException("NOT_FOUND", "File not found");
         }
-        if (context != null && context.getAppId() != null && !context.getAppId().equals(row.getAppId())) {
+        if (!com.ayanlab.core.provider.AppSecurityContext.isSuperAdmin()
+            && context != null
+            && context.getAppId() != null
+            && !context.getAppId().equals(row.getAppId())) {
             throw new CoreException("FORBIDDEN", "File belongs to a different app");
         }
         return row;

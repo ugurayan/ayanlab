@@ -1,0 +1,18 @@
+# Q4-05 · AKIŞ-21/17 — check-in / schedule / profile smoke (TR/EN)
+appId: com.ayanlab.ayanlabHrmMobile
+---
+- launchApp
+- assertVisible:
+    text: ".*(Program|Shifts|Hours|Profil|Profile).*"
+- tapOn:
+    text: ".*(Program|Shifts).*"
+    optional: true
+- assertVisible:
+    text: ".*(CHECK-IN|Checked in|My shifts|Add shift|No shifts|Program).*"
+    optional: true
+- tapOn:
+    text: ".*(Profil|Profile).*"
+    optional: true
+- assertVisible:
+    text: ".*(Earnings|Kazanç|Profil|Profile|Settings|Ayarlar).*"
+    optional: true

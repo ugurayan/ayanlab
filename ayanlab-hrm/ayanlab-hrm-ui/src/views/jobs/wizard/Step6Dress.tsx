@@ -75,7 +75,7 @@ function SectionCard({
   children?: React.ReactNode;
 }) {
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 p-5">
+    <div className="bg-canvas rounded-2xl border border-slate-200 p-5">
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0 flex-1">
           <h3 className="font-semibold text-slate-900 mb-1">{title}</h3>
@@ -244,7 +244,7 @@ export function Step6Dress({ formData, updateFormData, onNext, onBack, canGoBack
         </SectionCard>
 
         {/* Upload Files */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-5">
+        <div className="bg-canvas rounded-2xl border border-slate-200 p-5">
           <h3 className="font-semibold text-slate-900 mb-1">{s6.uploadFiles}</h3>
           <p className="text-sm text-slate-600 mb-2">{s6.uploadSubtitle}</p>
           <input
@@ -291,7 +291,7 @@ export function Step6Dress({ formData, updateFormData, onNext, onBack, canGoBack
       )}
 
       {(onNext || onBack) && (
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 flex justify-between items-center">
+        <div className="bg-canvas rounded-2xl border border-slate-200 p-6 flex justify-between items-center">
           <Button variant="secondary" onClick={onBack} disabled={!canGoBack}>{s6.back}</Button>
           <Button onClick={onNext}>{s6.next}</Button>
         </div>
@@ -316,7 +316,7 @@ export function Step6Dress({ formData, updateFormData, onNext, onBack, canGoBack
                 className={`relative border-2 rounded-xl p-4 text-left transition-all ${formData.selectedDressType === opt.id ? 'border-blue-500 bg-blue-50' : 'border-slate-200 hover:border-slate-300'}`}
               >
                 {formData.selectedDressType === opt.id && (
-                  <span className="absolute top-2 right-2 w-5 h-5 bg-green-500 rounded-full flex items-center justify-center text-white text-xs">✓</span>
+                  <span className="absolute top-2 right-2 w-5 h-5 bg-success rounded-full flex items-center justify-center text-white text-xs">✓</span>
                 )}
                 {opt.image ? (
                   <img src={opt.image} alt={name} className="w-full h-28 object-cover rounded-lg mb-2" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
@@ -647,7 +647,7 @@ function GroomingContent({
                 <p className="text-slate-600 font-medium mb-2">{s6.groomingSystemLabel ?? 'Select from system grooming rules:'}</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-48 overflow-y-auto border border-slate-200 rounded-xl p-3 bg-slate-50/50">
                   {GROOMING_ALL.map((r) => (
-                    <label key={r} className="flex items-center gap-2 py-1 cursor-pointer hover:bg-white rounded px-2">
+                    <label key={r} className="flex items-center gap-2 py-1 cursor-pointer hover:bg-canvas rounded px-2">
                       <input
                         type="checkbox"
                         checked={restrictions.includes(r)}

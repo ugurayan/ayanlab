@@ -60,7 +60,7 @@ export function TransactionModal({ transaction, onClose }: TransactionModalProps
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-overlay/40 p-4">
       <Card className="w-full max-w-3xl max-h-[90vh] overflow-y-auto">
         <CardHeader className="flex items-center justify-between">
           <CardTitle>{isEdit ? copy.modal.editTitle : copy.modal.createTitle}</CardTitle>
@@ -76,7 +76,7 @@ export function TransactionModal({ transaction, onClose }: TransactionModalProps
                   {copy.modal.direction}
                 </label>
                 <select
-                  className="w-full rounded-2xl border border-slate-200 px-3 py-2 text-sm bg-white"
+                  className="w-full rounded-2xl border border-slate-200 px-3 py-2 text-sm bg-canvas"
                   value={formData.direction}
                   onChange={(e) =>
                     setFormData((prev) => ({
@@ -95,7 +95,7 @@ export function TransactionModal({ transaction, onClose }: TransactionModalProps
                   {copy.modal.status}
                 </label>
                 <select
-                  className="w-full rounded-2xl border border-slate-200 px-3 py-2 text-sm bg-white"
+                  className="w-full rounded-2xl border border-slate-200 px-3 py-2 text-sm bg-canvas"
                   value={formData.status}
                   onChange={(e) =>
                     setFormData((prev) => ({
@@ -117,7 +117,7 @@ export function TransactionModal({ transaction, onClose }: TransactionModalProps
                     {copy.modal.worker}
                   </label>
                   <select
-                    className="w-full rounded-2xl border border-slate-200 px-3 py-2 text-sm bg-white"
+                    className="w-full rounded-2xl border border-slate-200 px-3 py-2 text-sm bg-canvas"
                     value={formData.workerId}
                     onChange={(e) =>
                       setFormData((prev) => ({ ...prev, workerId: e.target.value }))
@@ -162,7 +162,7 @@ export function TransactionModal({ transaction, onClose }: TransactionModalProps
                     className="flex-1"
                   />
                   <select
-                    className="rounded-2xl border border-slate-200 px-3 py-2 text-sm bg-white w-24"
+                    className="rounded-2xl border border-slate-200 px-3 py-2 text-sm bg-canvas w-24"
                     value={formData.currency}
                     onChange={(e) =>
                       setFormData((prev) => ({ ...prev, currency: e.target.value }))
@@ -221,7 +221,7 @@ export function TransactionModal({ transaction, onClose }: TransactionModalProps
                   {copy.modal.paymentType}
                 </label>
                 <select
-                  className="w-full rounded-2xl border border-slate-200 px-3 py-2 text-sm bg-white"
+                  className="w-full rounded-2xl border border-slate-200 px-3 py-2 text-sm bg-canvas"
                   value={formData.paymentType}
                   onChange={(e) =>
                     setFormData((prev) => ({
@@ -276,7 +276,7 @@ export function TransactionModal({ transaction, onClose }: TransactionModalProps
                       {copy.modal.cardBrand}
                     </label>
                     <select
-                      className="w-full rounded-2xl border border-slate-200 px-3 py-2 text-sm bg-white"
+                      className="w-full rounded-2xl border border-slate-200 px-3 py-2 text-sm bg-canvas"
                       value={formData.creditCardBrand}
                       onChange={(e) =>
                         setFormData((prev) => ({ ...prev, creditCardBrand: e.target.value }))

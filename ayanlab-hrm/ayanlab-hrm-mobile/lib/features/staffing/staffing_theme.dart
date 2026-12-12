@@ -1,48 +1,64 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+
+import '../../core/l10n/app_localizations.dart';
+
+export '../../core/format/money.dart';
 
 /// Visual language shared by the staffing screens.
-/// White canvas, hairline lists, and a single accent for actions.
+/// Stitch "VardiyaPro" / Cobalt Crisp design tokens.
 class S {
   S._();
 
-  static const accent = Color(0xFFE2186F);
-  static const green = Color(0xFF34C759);
-  static const danger = Color(0xFFB42318);
+  // Brand
+  static const accent = Color(0xFF0037B0); // primary
+  static const accentContainer = Color(0xFF1D4ED8); // primary-container
+  static const secondary = Color(0xFF4D5B94);
+  static const accentSoft = Color(0xFFE0E7FF); // secondary-container
+  static const tertiary = Color(0xFF7F2500);
+  static const tertiarySoft = Color(0xFFFFDBCF); // tertiary-container
+  static const sky = Color(0xFF0EA5E9); // accent
+  static const green = Color(0xFF15803D); // success
+  static const greenSoft = Color(0xFFDCFCE7); // success-container
+  static const warning = Color(0xFFB45309);
+  static const warningSoft = Color(0xFFFEF3C7);
+  static const danger = Color(0xFFBA1A1A); // error
+  static const dangerSoft = Color(0xFFFFDAD6); // error-container
+  static const outline = Color(0xFF64748B);
+  static const surfaceToken = Color(0xFFF8FAFC);
+  static const surfaceContainer = Color(0xFFE8EEF5);
+  static const surfaceBright = Color(0xFFFFFFFF);
 
   static bool dark(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark;
 
   static Color bg(BuildContext context) =>
-      dark(context) ? const Color(0xFF111113) : Colors.white;
+      dark(context) ? const Color(0xFF11131B) : surfaceBright;
 
   static Color ink(BuildContext context) =>
-      dark(context) ? const Color(0xFFF4F4F5) : const Color(0xFF161616);
+      dark(context) ? const Color(0xFFE2E1ED) : const Color(0xFF1A1B23);
 
   static Color muted(BuildContext context) =>
-      dark(context) ? const Color(0xFFA1A1AA) : const Color(0xFF8E8E93);
+      dark(context) ? const Color(0xFFC4C5D7) : const Color(0xFF434655);
 
   static Color line(BuildContext context) =>
-      dark(context) ? const Color(0xFF2C2C2E) : const Color(0xFFE6E6EA);
+      dark(context) ? const Color(0xFF434655) : const Color(0xFFCBD5E1);
 
   static Color field(BuildContext context) =>
-      dark(context) ? const Color(0xFF1C1C1E) : const Color(0xFFF2F2F4);
+      dark(context) ? const Color(0xFF1A1B23) : surfaceContainer;
 
   static Color chip(BuildContext context) =>
-      dark(context) ? const Color(0xFF2A2A2E) : const Color(0xFFE9E9ED);
+      dark(context) ? const Color(0xFF282932) : const Color(0xFFE2E8F0);
 
   static Color surface(BuildContext context) =>
-      dark(context) ? const Color(0xFF1A1A1C) : const Color(0xFFF6F6F8);
+      dark(context) ? const Color(0xFF1A1B23) : surfaceToken;
 
   static List<BoxShadow> cardShadow(BuildContext context) => [
         BoxShadow(
-          color: ink(context).withValues(alpha: dark(context) ? 0.35 : 0.06),
-          blurRadius: 14,
-          offset: const Offset(0, 4),
-        ),
-        BoxShadow(
-          color: ink(context).withValues(alpha: dark(context) ? 0.2 : 0.04),
-          blurRadius: 2,
-          offset: const Offset(0, 1),
+          color: const Color(0xFF0F172A)
+              .withValues(alpha: dark(context) ? 0.35 : 0.06),
+          blurRadius: 8,
+          offset: const Offset(0, 2),
         ),
       ];
 
@@ -70,6 +86,13 @@ class S {
         fontSize: 13,
         height: 1.35,
       );
+
+  static TextStyle mono(BuildContext context) => TextStyle(
+        color: ink(context),
+        fontSize: 14,
+        fontWeight: FontWeight.w500,
+        fontFeatures: const [FontFeature.tabularFigures()],
+      );
 }
 
 InputDecoration staffField(
@@ -78,7 +101,7 @@ InputDecoration staffField(
   bool filled = false,
 }) {
   final border = OutlineInputBorder(
-    borderRadius: BorderRadius.circular(10),
+    borderRadius: BorderRadius.circular(12),
     borderSide: BorderSide(color: S.line(context)),
   );
   return InputDecoration(
@@ -91,23 +114,12 @@ InputDecoration staffField(
     border: border,
     enabledBorder: border,
     focusedBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(10),
-      borderSide: BorderSide(color: S.ink(context), width: 1.4),
+      borderRadius: BorderRadius.circular(12),
+      borderSide: const BorderSide(color: S.accent, width: 1.4),
     ),
   );
 }
 
-String money(double value) {
-  final negative = value < 0;
-  final fixed = value.abs().toStringAsFixed(2).split('.');
-  final whole = fixed[0];
-  final buf = StringBuffer();
-  for (var i = 0; i < whole.length; i++) {
-    if (i > 0 && (whole.length - i) % 3 == 0) buf.write("'");
-    buf.write(whole[i]);
-  }
-  return "${negative ? '-' : ''}CHF $buf.${fixed[1]}";
-}
 
 String hhmm(int minutes) {
   final m = minutes.clamp(0, 24 * 60);
@@ -116,64 +128,30 @@ String hhmm(int minutes) {
   return '$h:$min';
 }
 
-String breakLabel(int minutes) {
-  if (minutes <= 0) return 'no break';
-  if (minutes % 60 == 0) {
-    final h = minutes ~/ 60;
-    return '$h h break';
-  }
-  return '$minutes min break';
+String breakLabel(AppLocalizations loc, int minutes) {
+  if (minutes <= 0) return loc.breakNone;
+  if (minutes % 60 == 0) return loc.breakHours(minutes ~/ 60);
+  return loc.breakMinutes(minutes);
 }
 
-const _months = [
-  'January',
-  'February',
-  'March',
-  'April',
-  'May',
-  'June',
-  'July',
-  'August',
-  'September',
-  'October',
-  'November',
-  'December',
-];
+/// Formats with the active app locale; falls back to English for unsupported locales.
+String _fmt(String pattern, DateTime date) {
+  try {
+    return DateFormat(pattern, Intl.getCurrentLocale()).format(date);
+  } catch (_) {
+    return DateFormat(pattern, 'en').format(date);
+  }
+}
 
-const _monthsShort = [
-  'Jan',
-  'Feb',
-  'Mar',
-  'Apr',
-  'May',
-  'Jun',
-  'Jul',
-  'Aug',
-  'Sep',
-  'Oct',
-  'Nov',
-  'Dec',
-];
+String monthName(DateTime date) => _fmt('MMMM', date);
 
-const _weekdays = [
-  'Monday',
-  'Tuesday',
-  'Wednesday',
-  'Thursday',
-  'Friday',
-  'Saturday',
-  'Sunday',
-];
+String monthShort(DateTime date) => _fmt('MMM', date);
 
-const _weekdaysShort = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+String weekdayName(DateTime date) => _fmt('EEEE', date);
 
-String monthName(DateTime date) => _months[date.month - 1];
+String weekdayShort(DateTime date) => _fmt('E', date);
 
-String monthShort(DateTime date) => _monthsShort[date.month - 1];
-
-String weekdayName(DateTime date) => _weekdays[date.weekday - 1];
-
-String weekdayShort(DateTime date) => _weekdaysShort[date.weekday - 1];
+String weekdayNarrow(DateTime date) => _fmt('EEEEE', date);
 
 String longDate(DateTime date) =>
     '${weekdayName(date)}, ${date.day} ${monthName(date)}';

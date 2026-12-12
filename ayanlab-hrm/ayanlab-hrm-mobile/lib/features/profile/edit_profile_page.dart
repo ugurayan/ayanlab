@@ -68,7 +68,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
           TextButton(
             onPressed: () {
               ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text('${loc.changePhoto} (mock)')),
+                SnackBar(content: Text(loc.mockTagged(loc.changePhoto))),
               );
             },
             child: Text(loc.changePhoto),
@@ -103,7 +103,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
           FilledButton(
             onPressed: () {
               ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text('${loc.save} (mock)')),
+                SnackBar(content: Text(loc.mockTagged(loc.save))),
               );
               Navigator.of(context).pop();
             },

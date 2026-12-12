@@ -2,8 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useS
 import type { Locale } from "../i18n/types";
 import { isLocale } from "../i18n/types";
 import { translate } from "../i18n/messages";
-
-const KEY = "pms.locale";
+import { persistLocale, readLocale } from "../i18n/localePersistence";
 
 type LocaleCtx = {
   locale: Locale;
@@ -14,20 +13,7 @@ type LocaleCtx = {
 const Ctx = createContext<LocaleCtx | undefined>(undefined);
 
 function readInitial(): Locale {
-  const stored = localStorage.getItem(KEY);
-  if (stored && isLocale(stored)) return stored;
-  const nav = navigator.language.toLowerCase();
-  if (nav.startsWith("tr")) return "tr";
-  if (nav.startsWith("zh")) return "zh";
-  if (nav.startsWith("hi")) return "hi";
-  if (nav.startsWith("es")) return "es";
-  if (nav.startsWith("fr")) return "fr";
-  if (nav.startsWith("ar")) return "ar";
-  if (nav.startsWith("bn")) return "bn";
-  if (nav.startsWith("pt")) return "pt";
-  if (nav.startsWith("ru")) return "ru";
-  if (nav.startsWith("ur")) return "ur";
-  return "en";
+  return readLocale(isLocale, "en") as Locale;
 }
 
 export function LocaleProvider({ children }: { children: React.ReactNode }) {
@@ -36,10 +22,12 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     document.documentElement.lang = locale;
     document.documentElement.dir = locale === "ar" || locale === "ur" ? "rtl" : "ltr";
+    persistLocale(locale);
   }, [locale]);
 
   const setLocale = useCallback((l: Locale) => {
-    localStorage.setItem(KEY, l);
+    if (!isLocale(l)) return;
+    persistLocale(l);
     setLocaleState(l);
     document.documentElement.lang = l;
   }, []);

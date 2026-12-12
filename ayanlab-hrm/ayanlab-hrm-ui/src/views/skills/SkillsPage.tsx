@@ -152,7 +152,7 @@ export function SkillsPage() {
       </div>
 
       <div className="flex-1 min-h-0 px-6 pb-4">
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden h-full flex flex-col">
+        <div className="bg-canvas rounded-2xl border border-slate-200 shadow-sm overflow-hidden h-full flex flex-col">
           <div className="overflow-y-auto flex-1">
             <Table>
               <thead className="bg-slate-50 sticky top-0 z-10">
@@ -182,7 +182,7 @@ export function SkillsPage() {
                         …
                       </button>
                       {openMenuId === skill.id && (
-                        <div className="absolute right-0 mt-2 w-40 rounded-xl border border-slate-200 bg-white shadow-md z-10">
+                        <div className="absolute right-0 mt-2 w-40 rounded-xl border border-slate-200 bg-canvas shadow-md z-10">
                           <button
                             type="button"
                             className="w-full px-3 py-2 text-left text-sm hover:bg-slate-50"

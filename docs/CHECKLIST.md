@@ -48,14 +48,14 @@ Controllers must use `@ClientHeaders ClientHeadersPayload headers` (not per-meth
 ```bash
 # Platform backend must be up: ./run-apps.sh remote platform backend
 curl -s -o /dev/null -w "without headers: %{http_code}\n" \
-  http://localhost:8102/auth/api/apps/catalog
+  http://localhost:8102/core/api/apps/catalog
 
 CID="verify-$(date +%s)"
 curl -s -o /dev/null -w "with headers: %{http_code}\n" \
   -H "X-Correlation-Id: ${CID}" \
   -H "X-Client-Type: WEB" \
   -H "X-App-Id: 1e7c675c-53e5-41cc-ae94-8f09244c8f91" \
-  http://localhost:8102/auth/api/apps/catalog
+  http://localhost:8102/core/api/apps/catalog
 ```
 
 Expected: without headers → client error (e.g. 400); with headers → **200** and JSON `success: true` listing apps whose IDs match the table above.
@@ -122,7 +122,7 @@ On success:
 
 ```bash
 # Failed login should not return tokens (use a known-bad password)
-curl -s -X POST http://localhost:8102/auth/api/login \
+curl -s -X POST http://localhost:8102/core/api/login \
   -H "Content-Type: application/json" \
   -H "X-Correlation-Id: login-$(date +%s)" \
   -H "X-Client-Type: WEB" \
@@ -132,7 +132,7 @@ curl -s -X POST http://localhost:8102/auth/api/login \
 
 Expected: error response, no `accessToken` in body. Successful login path is covered in platform UI E2E / manual QA.
 
-AuthZ snapshot after login: `GET /auth/api/me` (with tokens) and `profileAuthz` caching in the platform UI.
+AuthZ snapshot after login: `GET /core/api/me` (with tokens) and `profileAuthz` caching in the platform UI.
 
 ---
 
@@ -226,6 +226,6 @@ ENV=remote ./scripts/db/apply-staffiq-to-hrm-migration.sh
 CID="smoke-$(date +%s)"
 curl -sf -H "X-Correlation-Id: ${CID}" -H "X-Client-Type: WEB" \
   -H "X-App-Id: 1e7c675c-53e5-41cc-ae94-8f09244c8f91" \
-  http://localhost:8102/auth/api/apps/catalog >/dev/null && echo "platform API OK"
+  http://localhost:8102/core/api/apps/catalog >/dev/null && echo "platform API OK"
 curl -sf -o /dev/null http://localhost:3102/ && echo "platform UI OK"
 ```

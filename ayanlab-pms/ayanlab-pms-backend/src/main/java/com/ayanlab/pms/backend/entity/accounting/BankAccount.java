@@ -8,7 +8,7 @@ import lombok.*;
 
 import java.util.UUID;
 
-@Entity
+@Entity(name = "IpmsBankAccount")
 @Table(
     name = "BankAccount",
     schema = "ipms",

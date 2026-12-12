@@ -172,6 +172,9 @@ public class PaymentService implements IPaymentService {
     }
 
     private void assertAppScope(UUID appId, CoreContext context) {
+        if (com.ayanlab.core.provider.AppSecurityContext.isSuperAdmin()) {
+            return;
+        }
         if (context.getAppId() != null && appId != null && !context.getAppId().equals(appId)) {
             throw new CoreException("FORBIDDEN", "Payment does not belong to the current app");
         }

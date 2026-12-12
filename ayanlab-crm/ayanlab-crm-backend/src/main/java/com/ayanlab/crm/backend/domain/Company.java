@@ -1,0 +1,71 @@
+package com.ayanlab.crm.backend.domain;
+
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.util.UUID;
+import com.ayanlab.crm.backend.domain.CrmEnums.*;
+
+@Getter
+@Setter
+@NoArgsConstructor
+@Entity
+@Table(name = "crm_company")
+public class Company extends CrmBaseEntity {
+
+    @Column(nullable = false, length = 200)
+    private String name;
+
+    @Column(length = 200)
+    private String tradingName;
+
+    @Column(length = 40)
+    private String phone;
+
+    @Column(length = 40)
+    private String mobile;
+
+    @Column(length = 40)
+    private String fax;
+
+    @Column(length = 200)
+    private String email;
+
+    @Column(length = 200)
+    private String website;
+
+    @Column(length = 200)
+    private String addressLine1;
+
+    @Column(length = 200)
+    private String addressLine2;
+
+    @Column(length = 120)
+    private String city;
+
+    @Column(length = 60)
+    private String state;
+
+    @Column(length = 20)
+    private String postalCode;
+
+    @Column(length = 80)
+    private String country;
+
+    @Column(length = 40)
+    private String taxId;
+
+    private Integer paymentDueDays;
+
+    @Column(columnDefinition = "text")
+    private String description;
+
+    @Column(length = 120)
+    private String industry;
+
+    private Boolean publishToFeed = false;
+}

@@ -93,7 +93,7 @@ export function UploadDocumentPage() {
             <div
               className={[
                 "flex flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-10 text-center cursor-pointer transition",
-                isDragging ? "border-slate-900 bg-slate-50" : "border-slate-300 bg-slate-50/50"
+                isDragging ? "border-action bg-slate-50" : "border-slate-300 bg-slate-50/50"
               ].join(" ")}
               onDragOver={handleDragOver}
               onDragLeave={handleDragLeave}
@@ -146,7 +146,7 @@ export function UploadDocumentPage() {
                   {copy.upload.categoryLabel}
                 </label>
                 <select
-                  className="w-full rounded-2xl border border-slate-200 bg-white px-3 py-2 text-sm"
+                  className="w-full rounded-2xl border border-slate-200 bg-canvas px-3 py-2 text-sm"
                   value={category}
                   onChange={(e) => {
                     setCategory(e.target.value as CategoryKey);
@@ -165,7 +165,7 @@ export function UploadDocumentPage() {
                   {copy.upload.subtypeLabel}
                 </label>
                 <select
-                  className="w-full rounded-2xl border border-slate-200 bg-white px-3 py-2 text-sm"
+                  className="w-full rounded-2xl border border-slate-200 bg-canvas px-3 py-2 text-sm"
                   value={subtype}
                   onChange={(e) => setSubtype(e.target.value)}
                 >

@@ -7,6 +7,7 @@ import com.ayanlab.core.entity.NotificationTemplate;
 import com.ayanlab.core.entity.User;
 import com.ayanlab.core.exception.CoreException;
 import com.ayanlab.core.dto.response.PagedResponse;
+import com.ayanlab.core.provider.AppSecurityContext;
 import com.ayanlab.core.repository.UserRepository;
 import com.ayanlab.core.service.INotificationTemplateService;
 import com.ayanlab.core.service.IPasswordHistoryService;
@@ -76,14 +77,17 @@ public class UserService implements IUserService {
         if (currentUser == null) {
             throw new CoreException("NOT_FOUND", "User not found");
         }
-        if (currentUser.getAppId() != null && !currentUser.getAppId().equals(context.getAppId())) {
+        if (!AppSecurityContext.isSuperAdmin()
+            && currentUser.getAppId() != null
+            && !currentUser.getAppId().equals(context.getAppId())) {
             throw new CoreException("FORBIDDEN", "Cannot modify user of a different app");
         }
 
+        UUID appIdForConflict = currentUser.getAppId() != null ? currentUser.getAppId() : context.getAppId();
         // prevent changing email or mobile to one that already exists in the same app
         if  ( (item.getEmail() != null && !item.getEmail().equalsIgnoreCase(currentUser.getEmail()))
             || (item.getMobile() != null && !item.getMobile().equals(currentUser.getMobile())) ) {
-            Optional<User> otherUser= userRepository.findByEmailOrMobileAndAppIdNotId(item.getEmail(), item.getMobile(), context.getAppId(), item.getId());
+            Optional<User> otherUser= userRepository.findByEmailOrMobileAndAppIdNotId(item.getEmail(), item.getMobile(), appIdForConflict, item.getId());
             if (otherUser.isPresent() ){
                 if ( otherUser.get().getEmail() != null && otherUser.get().getEmail().equalsIgnoreCase(item.getEmail())) {
                     throw new CoreException("USER_CONFLICT_EMAIL", "Another user with this email already exists for this app");
@@ -94,7 +98,7 @@ public class UserService implements IUserService {
                 throw new CoreException("USER_CONFLICT", "Another user with this email or mobile already exists for this app");
             }
         }
-        item.setAppId(context.getAppId());
+        item.setAppId(currentUser.getAppId() != null ? currentUser.getAppId() : context.getAppId());
         item = map(item, context.getUserId(), ActionEnum.UPDATE);
         return userRepository.save(item);
     }
@@ -128,8 +132,10 @@ public class UserService implements IUserService {
             throw CoreException.wrap(ex);
         }
         if (user == null) return null;
-        // ensure scoping to current app
-        if (user.getAppId() != null && !user.getAppId().equals(context.getAppId())) {
+        // ensure scoping to current app (SUPER_ADMIN may cross apps)
+        if (!AppSecurityContext.isSuperAdmin()
+            && user.getAppId() != null
+            && !user.getAppId().equals(context.getAppId())) {
             throw new CoreException("FORBIDDEN", "User does not belong to the current app");
         }
         return user;

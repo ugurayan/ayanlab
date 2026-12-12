@@ -118,5 +118,9 @@ export const endpoints = {
     lookup: (routing: string) =>
       `/bank-routing-institutions/lookup?routing=${encodeURIComponent(routing)}`,
     search: (q: string) => `/bank-routing-institutions?q=${encodeURIComponent(q)}`
+  },
+  profileNotificationPreferences: {
+    list: "/profile-notification-preferences",
+    save: "/profile-notification-preferences"
   }
 } as const;

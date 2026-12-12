@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "../../../ui/components/Card";
 import { Input } from "../../../ui/components/Input";
 import { Button } from "../../../ui/components/Button";
-import { useJobRoles } from "../../../data/jobHooks";
+import { useJobRoles, useJobIndustries, useJobRolesByCategory } from "../../../data/jobHooks";
 import { useJobRoleCategories } from "../../../data/hooks/useJobRoleCategories";
 import { useOrgs } from "../../../data/hooks";
 import { Building2, Users, Briefcase, Shield, X, Plus, Trash2, Upload, Search, Globe2 } from "lucide-react";
@@ -11,7 +11,9 @@ import type { SignupType, BusinessSignupData, EmployerSignupData, WorkerSignupDa
 import { useSearchParams } from "react-router-dom";
 import { useTranslations, useLanguage, Language } from "../../../state/i18n";
 import { TEXTS } from "./i18n";
+import { TEXTS as JOB_TEXTS } from "../../jobs/i18n";
 import { CERTIFICATES } from "../../../mock/jobData";
+import jobCatalog from "../../../mock/hrm-job-catalog.json";
 import { TEXTS as DOCUMENT_TEXTS } from "../../documents/i18n";
 import { ToastProvider, useToast } from "../../../ui/components/Toast";
 import { 
@@ -22,13 +24,25 @@ import {
   validateName, 
   validatePassword,
   formatPhone,
+  maskPhoneInput,
+  phoneCountryIso,
+  defaultPhoneCountry,
+  isAtLeastAge,
+  maxBirthdayDate,
+  validateCompanyInfo,
+  MIN_AGE_YEARS,
   formatSSN,
-  formatITIN,
-  formatDate
+  formatITIN
 } from "../../../utils/validation";
-import { authHttp } from "../../../api/client";
+import { AUTH_USER_REFRESHED_EVENT, http } from "../../../api/client";
 import { endpoints } from "../../../api/endpoints";
+import { startOauth, type OauthProvider } from "../../../api/services/oauth";
+import { setToken, setUser } from "../../../state/authStorage";
 import { cn } from "../../../lib/cn";
+import { APP_LANGUAGE_CODES, localeOptionLabel } from "../../../i18n/localeCatalog";
+import { VERIFICATION_NOTICE } from "./i18n/verificationNotice";
+import type { CompanyInfoErrors } from "../../../utils/validation";
+import type { User } from "../../../types/auth";
 
 export function SignupPage() {
   return (
@@ -36,6 +50,83 @@ export function SignupPage() {
       <SignupPageInner />
     </ToastProvider>
   );
+}
+
+// Platform (RegisterRequest) field names -> signup form field names
+const SERVER_FIELD_MAP: Record<string, string> = {
+  birthDate: "birthday",
+  mobile: "phone",
+};
+
+const FIELD_LABELS: Record<string, string> = {
+  firstName: "First name",
+  lastName: "Last name",
+  birthday: "Birthday",
+  birthDate: "Birthday",
+  ssn: "SSN",
+  itin: "ITIN",
+  email: "Email",
+  phone: "Phone",
+  password: "Password",
+};
+
+function mapServerFieldErrors(errors: unknown): Record<string, string> {
+  if (!errors || typeof errors !== "object") return {};
+  const out: Record<string, string> = {};
+  for (const [key, message] of Object.entries(errors as Record<string, unknown>)) {
+    out[SERVER_FIELD_MAP[key] ?? key] = String(message);
+  }
+  return out;
+}
+
+function extractRegisterErrorMessage(body: unknown, fallback: string): string {
+  if (!body || typeof body !== "object") return fallback;
+  const b = body as Record<string, unknown>;
+  // ApiResponse from HRM/Core
+  if (typeof b.message === "string" && b.message.trim()) {
+    if (b.errors && typeof b.errors === "object" && !Array.isArray(b.errors)) {
+      const parts = Object.entries(b.errors as Record<string, unknown>).map(
+        ([k, v]) => `${FIELD_LABELS[SERVER_FIELD_MAP[k] ?? k] || k}: ${String(v)}`
+      );
+      if (parts.length) return `${b.message}: ${parts.join(" · ")}`;
+    }
+    return b.message;
+  }
+  // Spring Boot default error JSON
+  if (typeof b.detail === "string" && b.detail.trim()) return b.detail;
+  if (typeof b.title === "string" && b.title.trim()) return b.title;
+  if (typeof b.error === "string" && b.error.trim()) {
+    return typeof b.path === "string" ? `${b.error} (${b.path})` : b.error;
+  }
+  if (b.errors && typeof b.errors === "object") {
+    const parts = Object.entries(b.errors as Record<string, unknown>).map(
+      ([k, v]) => `${FIELD_LABELS[SERVER_FIELD_MAP[k] ?? k] || k}: ${String(v)}`
+    );
+    if (parts.length) return parts.join(" · ");
+  }
+  try {
+    return JSON.stringify(b);
+  } catch {
+    return fallback;
+  }
+}
+
+/** Job role nameKey (e.g. "roles.barista") -> translated label; falls back to a readable form of the key. */
+export function roleLabel(nameKey: string, language: Language): string {
+  const key = nameKey.replace(/^roles\./, "");
+  const dict = (JOB_TEXTS as any)[language]?.roles ?? (JOB_TEXTS as any).en?.roles ?? {};
+  return dict[key] ?? key.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
+function RoleName({ nameKey }: { nameKey: string }) {
+  const { language } = useLanguage();
+  return <>{roleLabel(nameKey, language)}</>;
+}
+
+// Signup pages: account step (Personal Information) is collected first, so profile steps start at 2.
+// Company checks only apply when the business creates a new organization.
+function isNewOrganization(data: Partial<BusinessSignupData>) {
+  return data.organizationType !== "existing";
 }
 
 function SignupPageInner() {
@@ -47,9 +138,15 @@ function SignupPageInner() {
   const copy = useTranslations(TEXTS);
   const { showToast } = useToast();
   const { language, setLanguage } = useLanguage();
+  // Field errors returned by the server (ApiResponse.errors), keyed by form field name
+  const [serverErrors, setServerErrors] = useState<Record<string, string>>({});
+  const [registerError, setRegisterError] = useState<string | null>(null);
+  // Flow: account details -> profile choice (Business / Worker) -> profile steps -> register
+  const [phase, setPhase] = useState<"account" | "profile" | "steps">(isAdminSignup ? "steps" : "account");
   
   // Form data states
   const [businessData, setBusinessData] = useState<Partial<BusinessSignupData>>({});
+  const companyErrors = signupType === "business" && isNewOrganization(businessData) ? validateCompanyInfo(businessData) : {};
   const [employerData, setemployerData] = useState<Partial<EmployerSignupData>>({});
   const [workerData, setWorkerData] = useState<Partial<WorkerSignupData>>({
     experiences: [],
@@ -64,6 +161,14 @@ function SignupPageInner() {
   // Validation state
   const [isStepValid, setIsStepValid] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const workerJobRoleCount = workerData.jobRoles?.length ?? 0;
+  const canFinishWorker = workerJobRoleCount >= 1;
+  const canFinish =
+    signupType === "admin"
+      ? true
+      : signupType === "worker"
+        ? canFinishWorker
+        : true;
 
   // Update state when query parameter changes
   useEffect(() => {
@@ -78,62 +183,180 @@ function SignupPageInner() {
     return `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
   };
 
-  // Signup API call for employer
-  const handleEmployerSignup = async () => {
-    if (!employerData.firstName || !employerData.lastName || !employerData.email || 
-        !employerData.phone || !employerData.ssn || !employerData.password || !employerData.birthday) {
-      showToast("Please fill in all required fields");
+  // Signup API call (HRM → Core RegisterRequest)
+  const handleRegister = async () => {
+    if (signupType === "worker" && !canFinishWorker) {
+      setRegisterError(copy.worker.step2.minJobRoles);
+      showToast(copy.worker.step2.minJobRoles);
+      return;
+    }
+    if (signupType === "business") {
+      if (!businessData.organizationType) {
+        setRegisterError("Choose New or Existing organization");
+        showToast("Choose New or Existing organization");
+        return;
+      }
+      if (businessData.organizationType === "existing" && !businessData.existingOrgId) {
+        setRegisterError("Select an existing organization");
+        showToast("Select an existing organization");
+        return;
+      }
+    }
+    if (employerData.birthday && !isAtLeastAge(employerData.birthday)) {
+      const msg = (copy.employer.step1.errors.birthdayTooYoung as string).replace(
+        "{age}",
+        String(MIN_AGE_YEARS)
+      );
+      setRegisterError(msg);
+      showToast(msg);
+      return;
+    }
+    if (!employerData.firstName || !employerData.lastName || !employerData.email ||
+        !employerData.phone || !employerData.password) {
+      setRegisterError(copy.common.registerFailed);
+      showToast(copy.common.registerFailed);
+      setPhase("account");
       return;
     }
 
     setIsSubmitting(true);
+    setServerErrors({});
+    setRegisterError(null);
     try {
       const correlationId = generateCorrelationId();
-      const formattedDate = formatDate(employerData.birthday);
-      const formattedPhone = formatPhone(employerData.phone || '');
-      const formattedSSN = formatSSN(employerData.ssn || '');
-      
-      const signupPayload = {
-        firstName: employerData.firstName,
-        lastName: employerData.lastName,
-        birthDate: formattedDate,
-        email: employerData.email,
-        mobile: formattedPhone,
-        ssn: formattedSSN,
-        password: employerData.password,
-        defaultProfile: "EMPLOYER" as const
-      };
-
-      if (employerData.itin) {
-        (signupPayload as any).itin = formatITIN(employerData.itin);
+      const phoneRegion = defaultPhoneCountry(language);
+      const formattedPhone = formatPhone(employerData.phone || "", phoneRegion);
+      const countryIso = phoneCountryIso(employerData.phone || "", phoneRegion);
+      if (!formattedPhone || !validatePhone(employerData.phone || "", phoneRegion)) {
+        const msg = copy.employer?.step1?.errors?.phoneInvalid || "Invalid phone number";
+        setRegisterError(msg);
+        setServerErrors({ phone: msg });
+        setPhase("account");
+        showToast(msg);
+        setIsSubmitting(false);
+        return;
       }
 
-      const response = await authHttp.post(
+      const looksLikeUuid = (value: string) =>
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
+      const resolveCatalogUuid = (raw: string | undefined | null, kind: "category" | "role"): string | null => {
+        if (!raw) return null;
+        if (looksLikeUuid(raw)) return raw;
+        if (kind === "category") {
+          const hit = (jobCatalog.jobRoleCategories ?? []).find(
+            (c: { id?: string; uuid?: string }) => c.id === raw || c.uuid === raw
+          );
+          return hit?.uuid && looksLikeUuid(hit.uuid) ? hit.uuid : null;
+        }
+        const hit = (jobCatalog.jobRoles ?? []).find(
+          (r: { id?: string; uuid?: string }) => r.id === raw || r.uuid === raw
+        );
+        return hit?.uuid && looksLikeUuid(hit.uuid) ? hit.uuid : null;
+      };
+
+      const signupPayload: Record<string, unknown> = {
+        firstName: employerData.firstName,
+        lastName: employerData.lastName,
+        email: employerData.email,
+        password: employerData.password,
+        phone: formattedPhone,
+        phoneCountryIso: countryIso,
+        profileType: signupType === "worker" ? "WORKER" : "BUSINESS",
+        sendEmail: true,
+        sendSms: true
+      };
+      if (signupType === "worker") {
+        const industryId = resolveCatalogUuid(workerData.industry, "category");
+        if (industryId) signupPayload.industryId = industryId;
+        const jobRoleIds = (workerData.jobRoles ?? [])
+          .map((id) => resolveCatalogUuid(id, "role"))
+          .filter((id): id is string => !!id);
+        if (jobRoleIds.length) signupPayload.jobRoleIds = jobRoleIds;
+        if (workerData.experiences?.length) {
+          signupPayload.experiences = workerData.experiences.map((e) => ({
+            jobRoleId: resolveCatalogUuid(e.jobRoleId, "role"),
+            years: e.years || 0,
+            months: e.months || 0,
+            days: e.days || 0
+          }));
+        }
+      }
+
+      const response = await http.post(
         `${endpoints.auth.signup}?lang=${language}`,
         signupPayload,
         {
           headers: {
-            'X-Correlation-ID': correlationId,
-            'Content-Type': 'application/json'
+            "X-Correlation-Id": correlationId,
+            "Content-Type": "application/json"
           }
         }
       );
 
-      if (response.data?.success && response.data?.data?.token) {
-        // Store tokens
-        localStorage.setItem('token', response.data.data.token);
-        localStorage.setItem('refreshToken', response.data.data.refreshToken);
-        
-        showToast("Signup successful! Redirecting...");
+      const data = response.data?.data ?? response.data;
+      const accessToken = data?.accessToken || data?.token;
+      if (response.data?.success !== false && accessToken) {
+        setToken(accessToken);
+        if (data.refreshToken) localStorage.setItem("refreshToken", data.refreshToken);
+        if (data.userId) localStorage.setItem("userId", String(data.userId));
+        if (data.profileId) localStorage.setItem("profileId", String(data.profileId));
+        const approved = data.profileApproved === true || data.approvalStatus === true
+          || data.user?.approvalStatus === true;
+        localStorage.setItem("profileStatus", String(approved));
+        const sessionUser: User = {
+          id: String(data.userId || ""),
+          email: data.email || data.user?.email || employerData.email || "",
+          displayName:
+            [data.firstName || data.user?.firstName, data.lastName || data.user?.lastName]
+              .filter(Boolean)
+              .join(" ") || employerData.firstName || "",
+          roles: [],
+          permissions: [],
+          scope: { orgId: data.orgId },
+          userApproved: true,
+          profileApproved: approved,
+          profileId: data.profileId ? String(data.profileId) : undefined
+        };
+        setUser(sessionUser);
+        window.dispatchEvent(new Event(AUTH_USER_REFRESHED_EVENT));
+        showToast(copy.common.registerSuccess);
         setTimeout(() => {
           nav("/app/dashboard");
-        }, 1000);
+        }, 800);
       } else {
-        showToast(response.data?.message || "Signup failed. Please try again.");
+        const msg = extractRegisterErrorMessage(response.data, copy.common.registerFailed);
+        setRegisterError(msg);
+        showToast(msg);
       }
     } catch (error: any) {
-      const errorMessage = error.response?.data?.message || "Signup failed. Please try again.";
-      showToast(errorMessage);
+      const body = error.response?.data;
+      const status = error.response?.status;
+      const fieldErrors = mapServerFieldErrors(body?.errors);
+      let msg = extractRegisterErrorMessage(body, copy.common.registerFailed);
+      if (!body && error.message) {
+        msg = error.message;
+      }
+      if (status) {
+        msg = `[${status}] ${msg}`;
+      }
+      setRegisterError(msg);
+      const phoneRelated =
+        /phone/i.test(msg) ||
+        Object.keys(fieldErrors).some((k) => /phone|mobile/i.test(k));
+      if (Object.keys(fieldErrors).length > 0 || phoneRelated) {
+        setServerErrors(
+          Object.keys(fieldErrors).length > 0
+            ? fieldErrors
+            : { phone: msg.replace(/^\[\d+\]\s*/, "") }
+        );
+        const labels = Object.keys(fieldErrors).length
+          ? Object.keys(fieldErrors).map((k) => FIELD_LABELS[k] || k)
+          : ["Phone"];
+        showToast(copy.common.correctFields.replace("{fields}", labels.join(", ")));
+        setPhase("account");
+      } else {
+        showToast(msg);
+      }
     } finally {
       setIsSubmitting(false);
     }
@@ -141,7 +364,8 @@ function SignupPageInner() {
 
   const handleTypeSelect = (type: SignupType) => {
     setSignupType(type);
-    setStep(1);
+    setStep(type === "admin" ? 1 : 2);
+    setPhase("steps");
   };
 
   const handleFinish = () => {
@@ -154,48 +378,93 @@ function SignupPageInner() {
     }
   };
 
-  const maxSteps = signupType === "worker" ? 8 : signupType === "business" ? 4 : signupType === "employer" ? 2 : signupType === "admin" ? 1 : 0;
+  const maxSteps = signupType === "worker" ? 2 : signupType === "business" ? 2 : signupType === "employer" ? 2 : signupType === "admin" ? 1 : 0;
+  const firstStep = signupType === "admin" ? 1 : 2;
 
   return (
     <div className="min-h-screen grid place-items-center p-6 bg-slate-50 relative">
       {/* Language Selector - Top Right */}
       <div className="absolute top-4 right-4 md:top-6 md:right-6">
-        <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 shadow-sm">
+        <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-canvas px-3 py-2 shadow-sm">
           <Globe2 size={16} className="text-slate-500" />
           <select
             value={language}
             onChange={(e) => setLanguage(e.target.value as Language)}
             className="bg-transparent text-sm font-medium text-slate-700 outline-none border-none focus:ring-0 cursor-pointer"
           >
-            <option value="en">EN</option>
-            <option value="de">DE</option>
-            <option value="tr">TR</option>
+            {APP_LANGUAGE_CODES.map((code) => (
+              <option key={code} value={code}>{localeOptionLabel(code, language)}</option>
+            ))}
           </select>
         </div>
       </div>
 
       <div className="w-full max-w-4xl space-y-4">
-        {step === 0 && !isAdminSignup && (
+        {phase === "account" && !isAdminSignup && (
+          <Card>
+            <CardHeader>
+              <CardTitle>{copy.steps.employer[1]?.title || "Account details"}</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                {(
+                  [
+                    { provider: "google" as OauthProvider, label: "Google" },
+                    { provider: "facebook" as OauthProvider, label: "Facebook" },
+                    { provider: "github" as OauthProvider, label: "Github" },
+                    { provider: "linkedin" as OauthProvider, label: "LinkedIn" }
+                  ] as const
+                ).map(({ provider, label }) => (
+                  <Button
+                    key={provider}
+                    type="button"
+                    variant="secondary"
+                    className="w-full justify-center text-xs"
+                    onClick={() => startOauth(provider)}
+                  >
+                    {label}
+                  </Button>
+                ))}
+              </div>
+              <div className="flex items-center gap-2 text-[11px] text-slate-400">
+                <span className="h-px flex-1 bg-slate-200" />
+                <span>Or continue with email</span>
+                <span className="h-px flex-1 bg-slate-200" />
+              </div>
+              <EmployerStep1
+                data={employerData}
+                onChange={setemployerData}
+                copy={copy.employer.step1}
+                language={language}
+                onValidationChange={setIsStepValid}
+                serverErrors={serverErrors}
+              />
+              <div className="flex justify-between pt-4 border-t">
+                <Link to="/login" className="text-sm text-slate-600 hover:text-slate-900 self-center">
+                  {copy.selection.loginInstead}
+                </Link>
+                <Button type="button" disabled={!isStepValid} onClick={() => setPhase("profile")}>
+                  {copy.common.next}
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+        {phase === "profile" && !isAdminSignup && (
           <>
             <div className="text-center">
               <h1 className="text-3xl font-bold text-slate-900 mb-2">
                 {copy.selection.title}
               </h1>
             </div>
-            <div className="grid gap-4 md:grid-cols-3">
+            <div className="grid gap-4 md:grid-cols-2">
               <SignupTypeCard
                 icon={<Building2 size={32} />}
                 title={copy.selection.business.title}
                 description={copy.selection.business.description}
                 selected={signupType === "business"}
                 onClick={() => handleTypeSelect("business")}
-              />
-              <SignupTypeCard
-                icon={<Users size={32} />}
-                title={copy.selection.employer.title}
-                description={copy.selection.employer.description}
-                selected={signupType === "employer"}
-                onClick={() => handleTypeSelect("employer")}
               />
               <SignupTypeCard
                 icon={<Briefcase size={32} />}
@@ -205,15 +474,15 @@ function SignupPageInner() {
                 onClick={() => handleTypeSelect("worker")}
               />
             </div>
-            <div className="text-center">
-              <Link to="/login" className="text-sm text-slate-600 hover:text-slate-900">
-                {copy.selection.loginInstead}
-              </Link>
+            <div className="flex justify-start">
+              <Button type="button" variant="secondary" onClick={() => setPhase("account")}>
+                {copy.common.back}
+              </Button>
             </div>
           </>
         )}
 
-        {step > 0 && signupType && (
+        {phase === "steps" && signupType && (
           <Card>
             <CardHeader>
               <CardTitle>
@@ -242,6 +511,7 @@ function SignupPageInner() {
                       data={businessData}
                       onChange={setBusinessData}
                       copy={copy.business.step3}
+                      errors={companyErrors}
                     />
                   )}
                   {step === 4 && (
@@ -265,6 +535,7 @@ function SignupPageInner() {
                       copy={copy.employer.step1}
                       language={language}
                       onValidationChange={setIsStepValid}
+                      serverErrors={serverErrors}
                     />
                   )}
                   {step === 2 && (
@@ -304,8 +575,6 @@ function SignupPageInner() {
                     <WorkerStep2
                       data={workerData}
                       onChange={setWorkerData}
-                      jobRoles={jobRoles}
-                      jobRoleCategories={jobRoleCategories}
                       copy={copy.worker.step2}
                     />
                   )}
@@ -361,6 +630,14 @@ function SignupPageInner() {
                 </>
               )}
 
+              {registerError && (
+                <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-800">
+                  {registerError}
+                </div>
+              )}
+              {signupType === "worker" && step >= maxSteps && !canFinishWorker && (
+                <p className="text-xs font-medium text-rose-600">{copy.worker.step2.minJobRoles}</p>
+              )}
               <div className="flex justify-between pt-4 border-t">
                 <Button
                   type="button"
@@ -369,14 +646,14 @@ function SignupPageInner() {
                     if (signupType === "admin") {
                       nav("/signup");
                     } else {
-                      step === 1 ? setStep(0) : setStep(step - 1);
+                      step === firstStep ? setPhase("profile") : setStep(step - 1);
                     }
                   }}
                 >
                   {copy.common.back}
                 </Button>
                 <div className="flex gap-2">
-                  {step < maxSteps && step > 1 && (
+                  {step < maxSteps && step > firstStep && (
                     <Button
                       type="button"
                       variant="ghost"
@@ -393,21 +670,26 @@ function SignupPageInner() {
                     <Button
                       type="button"
                       onClick={async () => {
-                        // For employer step 1, validate and call signup API
-                        if (signupType === "employer" && step === 1) {
-                          await handleEmployerSignup();
-                        } else {
+                        {
+                          if (signupType === "business" && step === 3 && Object.keys(companyErrors).length > 0) {
+                            showToast("Please correct the highlighted company fields");
+                            return;
+                          }
                           const stepTitle = copy.steps[signupType]?.[step]?.title || `Step ${step}`;
                           showToast(copy.common.stepSaved.replace("{step}", stepTitle));
                           setStep(step + 1);
                         }
                       }}
-                      disabled={isSubmitting || (signupType === "employer" && step === 1 && !isStepValid)}
+                      disabled={isSubmitting}
                     >
                       {isSubmitting ? "Submitting..." : copy.common.next}
                     </Button>
                   ) : (
-                    <Button type="button" onClick={handleFinish}>
+                    <Button
+                      type="button"
+                      disabled={isSubmitting || !canFinish}
+                      onClick={signupType === "admin" ? handleFinish : handleRegister}
+                    >
                       {signupType === "admin" ? copy.common.finishAndLogin : copy.common.finish}
                     </Button>
                   )}
@@ -438,8 +720,8 @@ function SignupTypeCard({ icon, title, description, selected, onClick }: SignupT
       className={[
         "flex flex-col items-center rounded-2xl border-2 p-6 text-center transition",
         selected
-          ? "border-slate-900 bg-slate-900 text-white"
-          : "border-slate-200 bg-white hover:border-slate-300"
+          ? "border-action bg-action text-white"
+          : "border-slate-200 bg-canvas hover:border-slate-300"
       ].join(" ")}
     >
       <div className={selected ? "text-white" : "text-slate-600 mb-4"}>{icon}</div>
@@ -460,6 +742,8 @@ function BusinessStep1({
   onChange: (data: Partial<BusinessSignupData>) => void;
   copy: any;
 }) {
+  const { language } = useLanguage();
+  const phoneRegion = defaultPhoneCountry(language);
   return (
     <div className="space-y-4">
       <div className="grid gap-4 md:grid-cols-2">
@@ -517,7 +801,7 @@ function BusinessStep1({
           <Input
             type="tel"
             value={data.phone || ""}
-            onChange={(e) => onChange({ ...data, phone: e.target.value })}
+            onChange={(e) => onChange({ ...data, phone: maskPhoneInput(e.target.value, phoneRegion) })}
             placeholder={copy.phonePlaceholder}
           />
         </div>
@@ -555,7 +839,7 @@ function BusinessStep2({
           className={[
             "p-6 rounded-xl border-2 text-left transition-all",
             data.organizationType === "new"
-              ? "border-slate-900 bg-slate-50"
+              ? "border-action bg-slate-50"
               : "border-slate-200 hover:border-slate-300"
           ].join(" ")}
         >
@@ -568,7 +852,7 @@ function BusinessStep2({
           className={[
             "p-6 rounded-xl border-2 text-left transition-all",
             data.organizationType === "existing"
-              ? "border-slate-900 bg-slate-50"
+              ? "border-action bg-slate-50"
               : "border-slate-200 hover:border-slate-300"
           ].join(" ")}
         >
@@ -581,15 +865,92 @@ function BusinessStep2({
 }
 
 // Business Step 3: Company Information (if new) or Organization Search (if existing)
+/** Google address suggestions via the platform (starts after 3 characters, up to 5 results). */
+function AddressAutocomplete({
+  value,
+  onChange,
+  placeholder
+}: {
+  value: string;
+  onChange: (value: string) => void;
+  placeholder?: string;
+}) {
+  const { language } = useLanguage();
+  const [suggestions, setSuggestions] = useState<{ placeId: string; description: string }[]>([]);
+  const [open, setOpen] = useState(false);
+  const skipNextFetch = useRef(false);
+
+  useEffect(() => {
+    if (skipNextFetch.current) {
+      skipNextFetch.current = false;
+      return;
+    }
+    const query = value.trim();
+    if (query.length < 3) {
+      setSuggestions([]);
+      return;
+    }
+    const timer = setTimeout(async () => {
+      try {
+        const res = await http.get(endpoints.auth.placesAutocomplete, {
+          params: { input: query, lang: language }
+        });
+        setSuggestions(res.data?.data ?? []);
+        setOpen(true);
+      } catch {
+        setSuggestions([]);
+      }
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [value, language]);
+
+  return (
+    <div className="relative">
+      <Input
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        onFocus={() => setOpen(true)}
+        onBlur={() => setTimeout(() => setOpen(false), 150)}
+        placeholder={placeholder}
+        autoComplete="off"
+      />
+      {open && suggestions.length > 0 && (
+        <ul className="absolute z-20 mt-1 w-full overflow-hidden rounded-xl border border-slate-200 bg-canvas shadow-panel">
+          {suggestions.slice(0, 5).map((item) => (
+            <li key={item.placeId}>
+              <button
+                type="button"
+                className="w-full px-3 py-2 text-left text-sm text-slate-800 hover:bg-slate-50"
+                onMouseDown={(e) => {
+                  e.preventDefault();
+                  skipNextFetch.current = true;
+                  onChange(item.description);
+                  setSuggestions([]);
+                  setOpen(false);
+                }}
+              >
+                {item.description}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 function BusinessStep3({
   data,
   onChange,
-  copy
+  copy,
+  errors = {}
 }: {
   data: Partial<BusinessSignupData>;
   onChange: (data: Partial<BusinessSignupData>) => void;
   copy: any;
+  errors?: CompanyInfoErrors;
 }) {
+  const { language } = useLanguage();
   const { data: orgs = [] } = useOrgs();
   const [searchQuery, setSearchQuery] = useState("");
   const [useDifferentBilling, setUseDifferentBilling] = useState(false);
@@ -627,7 +988,7 @@ function BusinessStep3({
                 className={[
                   "w-full p-4 rounded-xl border-2 text-left transition-all",
                   data.existingOrgId === org.id
-                    ? "border-slate-900 bg-slate-50"
+                    ? "border-action bg-slate-50"
                     : "border-slate-200 hover:border-slate-300"
                 ].join(" ")}
               >
@@ -675,7 +1036,9 @@ function BusinessStep3({
             value={data.companyTaxId || ""}
             onChange={(e) => onChange({ ...data, companyTaxId: e.target.value })}
             placeholder={copy.companyTaxIdPlaceholder}
+            className={cn(errors.companyTaxId && "border-red-500")}
           />
+          {errors.companyTaxId && <p className="text-xs text-red-500">{errors.companyTaxId}</p>}
         </div>
         <div className="space-y-1">
           <label className="text-xs font-semibold text-slate-600">{copy.itin}</label>
@@ -683,13 +1046,15 @@ function BusinessStep3({
             value={data.itin || ""}
             onChange={(e) => onChange({ ...data, itin: e.target.value })}
             placeholder={copy.itinPlaceholder}
+            className={cn(errors.itin && "border-red-500")}
           />
+          {errors.itin && <p className="text-xs text-red-500">{errors.itin}</p>}
         </div>
         <div className="space-y-1 md:col-span-2">
           <label className="text-xs font-semibold text-slate-600">{copy.officialAddress}</label>
-          <Input
+          <AddressAutocomplete
             value={data.officialAddress || ""}
-            onChange={(e) => onChange({ ...data, officialAddress: e.target.value })}
+            onChange={(v) => onChange({ ...data, officialAddress: v })}
             placeholder={copy.officialAddressPlaceholder}
           />
         </div>
@@ -699,7 +1064,9 @@ function BusinessStep3({
             value={data.vatNumber || ""}
             onChange={(e) => onChange({ ...data, vatNumber: e.target.value })}
             placeholder={copy.vatNumberPlaceholder}
+            className={cn(errors.vatNumber && "border-red-500")}
           />
+          {errors.vatNumber && <p className="text-xs text-red-500">{errors.vatNumber}</p>}
         </div>
         <div className="space-y-1">
           <label className="text-xs font-semibold text-slate-600">{copy.registrationNumber}</label>
@@ -707,7 +1074,9 @@ function BusinessStep3({
             value={data.registrationNumber || ""}
             onChange={(e) => onChange({ ...data, registrationNumber: e.target.value })}
             placeholder={copy.registrationNumberPlaceholder}
+            className={cn(errors.registrationNumber && "border-red-500")}
           />
+          {errors.registrationNumber && <p className="text-xs text-red-500">{errors.registrationNumber}</p>}
         </div>
         <div className="md:col-span-2">
           <label className="flex items-center gap-2 text-xs font-semibold text-slate-600">
@@ -723,14 +1092,17 @@ function BusinessStep3({
         {useDifferentBilling && (
           <div className="space-y-1 md:col-span-2">
             <label className="text-xs font-semibold text-slate-600">{copy.billingAddress}</label>
-            <Input
+            <AddressAutocomplete
               value={data.billingAddress || ""}
-              onChange={(e) => onChange({ ...data, billingAddress: e.target.value })}
+              onChange={(v) => onChange({ ...data, billingAddress: v })}
               placeholder={copy.billingAddressPlaceholder}
             />
           </div>
         )}
       </div>
+      <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900">
+        {VERIFICATION_NOTICE[language] ?? VERIFICATION_NOTICE.en}
+      </p>
     </div>
   );
 }
@@ -754,7 +1126,7 @@ function BusinessStep4({
       <div className="space-y-1">
         <label className="text-xs font-semibold text-slate-600">{copy.industry}</label>
         <select
-          className="w-full rounded-2xl border border-slate-200 bg-white px-3 py-2 text-sm"
+          className="w-full rounded-2xl border border-slate-200 bg-canvas px-3 py-2 text-sm"
           value={data.industry || ""}
           onChange={(e) => onChange({ ...data, industry: e.target.value })}
         >
@@ -772,7 +1144,7 @@ function BusinessStep4({
           {jobRoles.map((role) => (
             <label
               key={role.id}
-              className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs cursor-pointer hover:bg-slate-50"
+              className="flex items-center gap-2 rounded-xl border border-slate-200 bg-canvas px-3 py-2 text-xs cursor-pointer hover:bg-slate-50"
             >
               <input
                 type="checkbox"
@@ -788,7 +1160,7 @@ function BusinessStep4({
                 }}
                 className="rounded border-slate-300"
               />
-              <span>{role.nameKey}</span>
+              <span><RoleName nameKey={role.nameKey} /></span>
             </label>
           ))}
         </div>
@@ -815,6 +1187,8 @@ function AdminStep1({
   onChange: (data: Partial<AdminSignupData>) => void;
   copy: any;
 }) {
+  const { language } = useLanguage();
+  const phoneRegion = defaultPhoneCountry(language);
   return (
     <div className="space-y-4">
       <div className="grid gap-4 md:grid-cols-2">
@@ -872,7 +1246,7 @@ function AdminStep1({
           <Input
             type="tel"
             value={data.phone || ""}
-            onChange={(e) => onChange({ ...data, phone: e.target.value })}
+            onChange={(e) => onChange({ ...data, phone: maskPhoneInput(e.target.value, phoneRegion) })}
             placeholder={copy.phonePlaceholder}
           />
         </div>
@@ -896,8 +1270,10 @@ function EmployerStep1({
   onChange,
   copy,
   onValidationChange,
-  language
+  language,
+  serverErrors
 }: {
+  serverErrors?: Record<string, string>;
   data: Partial<EmployerSignupData>;
   onChange: (data: Partial<EmployerSignupData>) => void;
   copy: any;
@@ -905,94 +1281,9 @@ function EmployerStep1({
   language: Language;
 }) {
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [validating, setValidating] = useState<{ email?: boolean; phone?: boolean }>({});
+  const phoneRegion = defaultPhoneCountry(language);
 
-  // Generate correlation ID
-  const generateCorrelationId = () => {
-    return `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
-  };
-
-  // Validate email/phone existence API call
-  const checkEmailExists = async (email: string) => {
-    if (!email || !validateEmail(email)) return;
-    
-    setValidating(prev => ({ ...prev, email: true }));
-    try {
-      const correlationId = generateCorrelationId();
-      const response = await authHttp.get(endpoints.auth.validation, {
-        params: { email },
-        headers: {
-          'X-Correlation-ID': correlationId
-        }
-      });
-      
-      // API returns true if email is valid (available), false if it exists
-      if (response.data?.data === false) {
-        setErrors(prev => ({ ...prev, email: "Email already exists" }));
-      } else {
-        setErrors(prev => {
-          const newErrors = { ...prev };
-          delete newErrors.email;
-          return newErrors;
-        });
-      }
-    } catch (error: any) {
-      // If API returns error or false, email might exist
-      if (error.response?.status === 400 || error.response?.data?.data === false) {
-        setErrors(prev => ({ ...prev, email: "Email already exists" }));
-      } else {
-        // If API fails, don't block user (optional validation)
-        setErrors(prev => {
-          const newErrors = { ...prev };
-          delete newErrors.email;
-          return newErrors;
-        });
-      }
-    } finally {
-      setValidating(prev => ({ ...prev, email: false }));
-    }
-  };
-
-  const checkPhoneExists = async (phone: string) => {
-    const formattedPhone = formatPhone(phone);
-    if (!formattedPhone || !validatePhone(phone)) return;
-    
-    setValidating(prev => ({ ...prev, phone: true }));
-    try {
-      const correlationId = generateCorrelationId();
-      const response = await authHttp.get(endpoints.auth.validation, {
-        params: { mobile: formattedPhone },
-        headers: {
-          'X-Correlation-ID': correlationId
-        }
-      });
-      
-      // API returns true if phone is valid (available), false if it exists
-      if (response.data?.data === false) {
-        setErrors(prev => ({ ...prev, phone: "Phone number already exists" }));
-      } else {
-        setErrors(prev => {
-          const newErrors = { ...prev };
-          delete newErrors.phone;
-          return newErrors;
-        });
-      }
-    } catch (error: any) {
-      // If API returns error or false, phone might exist
-      if (error.response?.status === 400 || error.response?.data?.data === false) {
-        setErrors(prev => ({ ...prev, phone: "Phone number already exists" }));
-      } else {
-        // If API fails, don't block user (optional validation)
-        setErrors(prev => {
-          const newErrors = { ...prev };
-          delete newErrors.phone;
-          return newErrors;
-        });
-      }
-    } finally {
-      setValidating(prev => ({ ...prev, phone: false }));
-    }
-  };
+  const errCopy = copy.errors ?? {};
 
   // Validate individual fields
   const validateField = (field: string, value: string) => {
@@ -1000,69 +1291,74 @@ function EmployerStep1({
     
     switch (field) {
       case 'firstName':
-        if (!value) {
-          newErrors.firstName = "First name is required";
+        if (!value?.trim()) {
+          newErrors.firstName = errCopy.firstNameRequired;
         } else if (!validateName(value)) {
-          newErrors.firstName = "First name must be at least 2 characters";
+          newErrors.firstName = errCopy.firstNameInvalid;
         } else {
           delete newErrors.firstName;
         }
         break;
       case 'lastName':
-        if (!value) {
-          newErrors.lastName = "Last name is required";
+        if (!value?.trim()) {
+          newErrors.lastName = errCopy.lastNameRequired;
         } else if (!validateName(value)) {
-          newErrors.lastName = "Last name must be at least 2 characters";
+          newErrors.lastName = errCopy.lastNameInvalid;
         } else {
           delete newErrors.lastName;
         }
         break;
       case 'email':
-        if (!value) {
-          newErrors.email = "Email is required";
+        if (!value?.trim()) {
+          newErrors.email = errCopy.emailRequired;
         } else if (!validateEmail(value)) {
-          newErrors.email = "Invalid email format";
+          newErrors.email = errCopy.emailInvalid;
         } else {
           delete newErrors.email;
         }
         break;
       case 'phone':
-        if (!value) {
-          newErrors.phone = "Phone is required";
-        } else if (!validatePhone(value)) {
-          newErrors.phone = "Invalid phone number";
+        if (!value?.trim()) {
+          newErrors.phone = errCopy.phoneRequired;
+        } else if (!validatePhone(value, phoneRegion)) {
+          newErrors.phone = errCopy.phoneInvalid;
         } else {
           delete newErrors.phone;
         }
         break;
       case 'ssn':
-        if (!value) {
-          newErrors.ssn = "SSN is required";
+        if (!value?.trim()) {
+          newErrors.ssn = errCopy.ssnRequired;
         } else if (!validateSSN(value)) {
-          newErrors.ssn = "SSN must be 9 digits";
+          newErrors.ssn = errCopy.ssnInvalid;
         } else {
           delete newErrors.ssn;
         }
         break;
       case 'itin':
         if (value && !validateITIN(value)) {
-          newErrors.itin = "ITIN must be 9 digits starting with 9";
+          newErrors.itin = errCopy.itinInvalid;
         } else {
           delete newErrors.itin;
         }
         break;
       case 'password':
         if (!value) {
-          newErrors.password = "Password is required";
+          newErrors.password = errCopy.passwordRequired;
         } else if (!validatePassword(value)) {
-          newErrors.password = "Password must contain uppercase, lowercase, number, and special character";
+          newErrors.password = errCopy.passwordInvalid;
         } else {
           delete newErrors.password;
         }
         break;
       case 'birthday':
         if (!value) {
-          newErrors.birthday = "Birthday is required";
+          newErrors.birthday = errCopy.birthdayRequired;
+        } else if (!isAtLeastAge(value)) {
+          newErrors.birthday = (errCopy.birthdayTooYoung as string).replace(
+            "{age}",
+            String(MIN_AGE_YEARS)
+          );
         } else {
           delete newErrors.birthday;
         }
@@ -1088,10 +1384,11 @@ function EmployerStep1({
       data.ssn &&
       data.password &&
       data.birthday &&
+      isAtLeastAge(data.birthday) &&
       validateName(data.firstName) &&
       validateName(data.lastName) &&
       validateEmail(data.email) &&
-      validatePhone(data.phone) &&
+      validatePhone(data.phone, phoneRegion) &&
       validateSSN(data.ssn) &&
       validatePassword(data.password) &&
       (!data.itin || validateITIN(data.itin)) &&
@@ -1104,6 +1401,8 @@ function EmployerStep1({
       onValidationChange(isFormValid());
     }
   }, [data, errors]);
+
+  const shownErrors = { ...(serverErrors || {}), ...errors };
 
   return (
     <div className="space-y-4">
@@ -1118,10 +1417,10 @@ function EmployerStep1({
             }}
             onBlur={() => validateField('firstName', data.firstName || '')}
             placeholder={copy.firstNamePlaceholder}
-            className={cn(errors.firstName && "border-red-500")}
+            className={cn(shownErrors.firstName && "border-red-500")}
           />
-          {errors.firstName && (
-            <p className="text-xs text-red-500">{errors.firstName}</p>
+          {shownErrors.firstName && (
+            <p className="text-xs font-medium text-red-600">{shownErrors.firstName}</p>
           )}
         </div>
         <div className="space-y-1">
@@ -1134,26 +1433,27 @@ function EmployerStep1({
             }}
             onBlur={() => validateField('lastName', data.lastName || '')}
             placeholder={copy.lastNamePlaceholder}
-            className={cn(errors.lastName && "border-red-500")}
+            className={cn(shownErrors.lastName && "border-red-500")}
           />
-          {errors.lastName && (
-            <p className="text-xs text-red-500">{errors.lastName}</p>
+          {shownErrors.lastName && (
+            <p className="text-xs font-medium text-red-600">{shownErrors.lastName}</p>
           )}
         </div>
         <div className="space-y-1">
           <label className="text-xs font-semibold text-slate-600">{copy.birthday}</label>
           <Input
             type="date"
+            max={maxBirthdayDate()}
             value={data.birthday || ""}
             onChange={(e) => {
               onChange({ ...data, birthday: e.target.value });
               validateField('birthday', e.target.value);
             }}
             onBlur={() => validateField('birthday', data.birthday || '')}
-            className={cn(errors.birthday && "border-red-500")}
+            className={cn(shownErrors.birthday && "border-red-500")}
           />
-          {errors.birthday && (
-            <p className="text-xs text-red-500">{errors.birthday}</p>
+          {shownErrors.birthday && (
+            <p className="text-xs font-medium text-red-600">{shownErrors.birthday}</p>
           )}
         </div>
         <div className="space-y-1">
@@ -1168,10 +1468,10 @@ function EmployerStep1({
             onBlur={() => validateField('ssn', data.ssn || '')}
             placeholder={copy.ssnPlaceholder}
             maxLength={9}
-            className={cn(errors.ssn && "border-red-500")}
+            className={cn(shownErrors.ssn && "border-red-500")}
           />
-          {errors.ssn && (
-            <p className="text-xs text-red-500">{errors.ssn}</p>
+          {shownErrors.ssn && (
+            <p className="text-xs font-medium text-red-600">{shownErrors.ssn}</p>
           )}
         </div>
         <div className="space-y-1">
@@ -1186,10 +1486,10 @@ function EmployerStep1({
             onBlur={() => validateField('itin', data.itin || '')}
             placeholder={copy.itinPlaceholder}
             maxLength={9}
-            className={cn(errors.itin && "border-red-500")}
+            className={cn(shownErrors.itin && "border-red-500")}
           />
-          {errors.itin && (
-            <p className="text-xs text-red-500">{errors.itin}</p>
+          {shownErrors.itin && (
+            <p className="text-xs font-medium text-red-600">{shownErrors.itin}</p>
           )}
         </div>
         <div className="space-y-1">
@@ -1201,20 +1501,12 @@ function EmployerStep1({
               onChange({ ...data, email: e.target.value });
               validateField('email', e.target.value);
             }}
-            onBlur={() => {
-              validateField('email', data.email || '');
-              if (data.email && validateEmail(data.email)) {
-                checkEmailExists(data.email);
-              }
-            }}
+            onBlur={() => validateField('email', data.email || '')}
             placeholder={copy.emailPlaceholder}
-            className={cn(errors.email && "border-red-500")}
+            className={cn(shownErrors.email && "border-red-500")}
           />
-          {validating.email && (
-            <p className="text-xs text-slate-500">Checking email...</p>
-          )}
-          {errors.email && !validating.email && (
-            <p className="text-xs text-red-500">{errors.email}</p>
+          {shownErrors.email && (
+            <p className="text-xs font-medium text-red-600">{shownErrors.email}</p>
           )}
         </div>
         <div className="space-y-1">
@@ -1223,23 +1515,16 @@ function EmployerStep1({
             type="tel"
             value={data.phone || ""}
             onChange={(e) => {
-              onChange({ ...data, phone: e.target.value });
-              validateField('phone', e.target.value);
+              const masked = maskPhoneInput(e.target.value, phoneRegion);
+              onChange({ ...data, phone: masked });
+              validateField('phone', masked);
             }}
-            onBlur={() => {
-              validateField('phone', data.phone || '');
-              if (data.phone && validatePhone(data.phone)) {
-                checkPhoneExists(data.phone);
-              }
-            }}
+            onBlur={() => validateField('phone', data.phone || '')}
             placeholder={copy.phonePlaceholder}
-            className={cn(errors.phone && "border-red-500")}
+            className={cn(shownErrors.phone && "border-red-500")}
           />
-          {validating.phone && (
-            <p className="text-xs text-slate-500">Checking phone...</p>
-          )}
-          {errors.phone && !validating.phone && (
-            <p className="text-xs text-red-500">{errors.phone}</p>
+          {shownErrors.phone && (
+            <p className="text-xs font-medium text-red-600">{shownErrors.phone}</p>
           )}
         </div>
         <div className="space-y-1">
@@ -1253,10 +1538,10 @@ function EmployerStep1({
             }}
             onBlur={() => validateField('password', data.password || '')}
             placeholder={copy.passwordPlaceholder}
-            className={cn(errors.password && "border-red-500")}
+            className={cn(shownErrors.password && "border-red-500")}
           />
-          {errors.password && (
-            <p className="text-xs text-red-500">{errors.password}</p>
+          {shownErrors.password && (
+            <p className="text-xs font-medium text-red-600">{shownErrors.password}</p>
           )}
         </div>
       </div>
@@ -1283,7 +1568,7 @@ function EmployerStep2({
       <div className="space-y-1">
         <label className="text-xs font-semibold text-slate-600">{copy.industry}</label>
         <select
-          className="w-full rounded-2xl border border-slate-200 bg-white px-3 py-2 text-sm"
+          className="w-full rounded-2xl border border-slate-200 bg-canvas px-3 py-2 text-sm"
           value={data.industry || ""}
           onChange={(e) => onChange({ ...data, industry: e.target.value })}
         >
@@ -1301,7 +1586,7 @@ function EmployerStep2({
           {jobRoles.map((role) => (
             <label
               key={role.id}
-              className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs cursor-pointer hover:bg-slate-50"
+              className="flex items-center gap-2 rounded-xl border border-slate-200 bg-canvas px-3 py-2 text-xs cursor-pointer hover:bg-slate-50"
             >
               <input
                 type="checkbox"
@@ -1317,7 +1602,7 @@ function EmployerStep2({
                 }}
                 className="rounded border-slate-300"
               />
-              <span>{role.nameKey}</span>
+              <span><RoleName nameKey={role.nameKey} /></span>
             </label>
           ))}
         </div>
@@ -1344,6 +1629,8 @@ function WorkerStep1({
   onChange: (data: Partial<WorkerSignupData>) => void;
   copy: any;
 }) {
+  const { language } = useLanguage();
+  const phoneRegion = defaultPhoneCountry(language);
   return (
     <div className="space-y-4">
       <div className="grid gap-4 md:grid-cols-2">
@@ -1401,7 +1688,7 @@ function WorkerStep1({
           <Input
             type="tel"
             value={data.phone || ""}
-            onChange={(e) => onChange({ ...data, phone: e.target.value })}
+            onChange={(e) => onChange({ ...data, phone: maskPhoneInput(e.target.value, phoneRegion) })}
             placeholder={copy.phonePlaceholder}
           />
         </div>
@@ -1423,16 +1710,15 @@ function WorkerStep1({
 function WorkerStep2({
   data,
   onChange,
-  jobRoles,
-  jobRoleCategories,
   copy
 }: {
   data: Partial<WorkerSignupData>;
   onChange: (data: Partial<WorkerSignupData>) => void;
-  jobRoles: any[];
-  jobRoleCategories: any[];
   copy: any;
 }) {
+  // Industries and the job roles of the selected industry come from the job catalog API (public, language-aware).
+  const { data: industries = [] } = useJobIndustries();
+  const { data: rolesInIndustry = [], isLoading: rolesLoading } = useJobRolesByCategory(data.industry || null);
   const addExperience = () => {
     const experiences = data.experiences || [];
     onChange({
@@ -1457,12 +1743,12 @@ function WorkerStep2({
       <div className="space-y-1">
         <label className="text-xs font-semibold text-slate-600">{copy.industry}</label>
         <select
-          className="w-full rounded-2xl border border-slate-200 bg-white px-3 py-2 text-sm"
+          className="w-full rounded-2xl border border-slate-200 bg-canvas px-3 py-2 text-sm"
           value={data.industry || ""}
           onChange={(e) => onChange({ ...data, industry: e.target.value })}
         >
           <option value="">{copy.selectIndustry}</option>
-          {jobRoleCategories.map((cat) => (
+          {industries.map((cat) => (
             <option key={cat.id} value={cat.id}>
               {cat.name}
             </option>
@@ -1472,10 +1758,16 @@ function WorkerStep2({
       <div className="space-y-2">
         <label className="text-xs font-semibold text-slate-600">{copy.jobRoles}</label>
         <div className="grid gap-2 md:grid-cols-3">
-          {jobRoles.map((role) => (
+          {!data.industry && (
+            <p className="text-xs text-slate-500 md:col-span-3">{copy.selectIndustryHint}</p>
+          )}
+          {data.industry && rolesLoading && (
+            <p className="text-xs text-slate-500 md:col-span-3">{copy.loadingRoles}</p>
+          )}
+          {rolesInIndustry.map((role) => (
             <label
               key={role.id}
-              className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs cursor-pointer hover:bg-slate-50"
+              className="flex items-center gap-2 rounded-xl border border-slate-200 bg-canvas px-3 py-2 text-xs cursor-pointer hover:bg-slate-50"
             >
               <input
                 type="checkbox"
@@ -1491,10 +1783,13 @@ function WorkerStep2({
                 }}
                 className="rounded border-slate-300"
               />
-              <span>{role.nameKey}</span>
+              <span>{role.name}</span>
             </label>
           ))}
         </div>
+        {(data.jobRoles?.length ?? 0) < 1 && data.industry && (
+          <p className="text-xs font-medium text-red-600">{copy.minJobRoles}</p>
+        )}
       </div>
       <div className="space-y-3">
         <div className="flex items-center justify-between">
@@ -1506,14 +1801,14 @@ function WorkerStep2({
         {(data.experiences || []).map((exp, idx) => (
           <div key={idx} className="grid gap-3 md:grid-cols-5 p-3 border border-slate-200 rounded-xl">
             <select
-              className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm"
+              className="rounded-xl border border-slate-200 bg-canvas px-3 py-2 text-sm"
               value={exp.jobRoleId}
               onChange={(e) => updateExperience(idx, "jobRoleId", e.target.value)}
             >
               <option value="">{copy.selectJobRole}</option>
-              {jobRoles.map((role) => (
+              {rolesInIndustry.map((role) => (
                 <option key={role.id} value={role.id}>
-                  {role.nameKey}
+                  {role.name}
                 </option>
               ))}
             </select>
@@ -1742,7 +2037,7 @@ function WorkerStep4({
 
       {/* Add Certificate Modal */}
       {showAddModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-overlay/40 p-4">
           <Card className="w-full max-w-md">
             <CardHeader className="flex flex-row items-center justify-between">
               <CardTitle>{copy.modal.title}</CardTitle>
@@ -1754,7 +2049,7 @@ function WorkerStep4({
               <div className="space-y-2">
                 <label className="text-xs font-semibold text-slate-600">{copy.modal.selectCertificate}</label>
                 <select
-                  className="w-full rounded-2xl border border-slate-200 bg-white px-3 py-2 text-sm"
+                  className="w-full rounded-2xl border border-slate-200 bg-canvas px-3 py-2 text-sm"
                   value={selectedCertId}
                   onChange={(e) => {
                     setSelectedCertId(e.target.value);
@@ -1930,7 +2225,7 @@ function WorkerStep5({
 
       {/* Add Document Modal */}
       {showAddModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-overlay/40 p-4">
           <Card className="w-full max-w-md max-h-[90vh] overflow-y-auto">
             <CardHeader className="flex flex-row items-center justify-between">
               <CardTitle>{copy.modal.title}</CardTitle>
@@ -1942,7 +2237,7 @@ function WorkerStep5({
               <div className="space-y-2">
                 <label className="text-xs font-semibold text-slate-600">{copy.modal.selectDocument}</label>
                 <select
-                  className="w-full rounded-2xl border border-slate-200 bg-white px-3 py-2 text-sm"
+                  className="w-full rounded-2xl border border-slate-200 bg-canvas px-3 py-2 text-sm"
                   value={selectedDocId}
                   onChange={(e) => {
                     setSelectedDocId(e.target.value);
@@ -2179,8 +2474,8 @@ function WorkerStep7({
               className={[
                 "flex items-center justify-center rounded-xl border px-3 py-2 text-xs cursor-pointer",
                 (data.generalAvailability?.days || []).includes(day)
-                  ? "border-slate-900 bg-slate-900 text-white"
-                  : "border-slate-200 bg-white hover:bg-slate-50"
+                  ? "border-action bg-action text-white"
+                  : "border-slate-200 bg-canvas hover:bg-slate-50"
               ].join(" ")}
             >
               <input
@@ -2204,7 +2499,7 @@ function WorkerStep7({
         {(data.generalAvailability?.timeWindows || []).map((window, idx) => (
           <div key={idx} className="grid gap-3 md:grid-cols-4 p-3 border border-slate-200 rounded-xl">
             <select
-              className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm"
+              className="rounded-xl border border-slate-200 bg-canvas px-3 py-2 text-sm"
               value={window.day}
               onChange={(e) => {
                 const windows = [...(data.generalAvailability?.timeWindows || [])];

@@ -10,7 +10,7 @@ import { clearAuth, getToken, getUser, setToken, setUser as persistUser } from "
 type AuthCtx = {
   user: User | null;
   isAuthed: boolean;
-  login: (email: string, password: string) => Promise<void>;
+  login: (email: string, password: string) => Promise<User>;
   logout: () => void;
   impersonate: (email: string) => Promise<void>;
 };
@@ -25,11 +25,12 @@ function restoreUser(): User | null {
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUserState] = useState<User | null>(restoreUser);
 
-  const login = useCallback(async (email: string, password: string) => {
+  const login = useCallback(async (email: string, password: string): Promise<User> => {
     const session = MOCK_ONLY ? await mockLogin(email, password) : await apiLogin(email, password);
     setToken(session.accessToken);
     persistUser(session.user);
     setUserState(session.user);
+    return session.user;
   }, []);
 
   const impersonate = useCallback(

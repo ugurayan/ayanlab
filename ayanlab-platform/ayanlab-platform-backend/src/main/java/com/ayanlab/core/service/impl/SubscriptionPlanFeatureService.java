@@ -84,7 +84,9 @@ public class SubscriptionPlanFeatureService implements ISubscriptionPlanFeatureS
     private void assertPlanAccessible(UUID planId, CoreContext context) {
         SubscriptionPlan plan = planRepository.findById(planId)
             .orElseThrow(() -> new CoreException("NOT_FOUND", "Subscription plan not found"));
-        if (context.getAppId() != null && !context.getAppId().equals(plan.getAppId())) {
+        if (!com.ayanlab.core.provider.AppSecurityContext.isSuperAdmin()
+            && context.getAppId() != null
+            && !context.getAppId().equals(plan.getAppId())) {
             throw new CoreException("FORBIDDEN", "Plan does not belong to the current app");
         }
     }

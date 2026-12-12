@@ -38,7 +38,7 @@ class HelpPage extends StatelessWidget {
           FilledButton.icon(
             onPressed: () {
               ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text('${loc.contactSupport} (mock)')),
+                SnackBar(content: Text(loc.mockTagged(loc.contactSupport))),
               );
             },
             icon: const Icon(Icons.support_agent_rounded),

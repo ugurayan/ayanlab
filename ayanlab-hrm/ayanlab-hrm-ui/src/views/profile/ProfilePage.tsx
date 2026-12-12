@@ -32,8 +32,9 @@ import {
 import { useJobProfiles } from "../../data/hooks";
 import { ProfileStrength } from "./ProfileStrength";
 import { ProfileSectionCard } from "./ProfileSectionCard";
+import { ProfilePhotosPanel } from "./ProfilePhotosPanel";
 import { useActiveShell } from "../../security/shell";
-import { AdminProfile, EmployerProfile } from "./ShellProfiles";
+import { AdminProfile, EmployerProfile, UserProfile, WorkerProfile } from "./ShellProfiles";
 
 const mockProfile: Profile = {
   id: "u1",
@@ -233,6 +234,8 @@ export function ProfilePage() {
 
   if (constrained && shell === "employer") return <EmployerProfile />;
   if (constrained && shell === "admin") return <AdminProfile />;
+  if (constrained && shell === "user") return <UserProfile />;
+  if (constrained && shell === "worker") return <WorkerProfile />;
 
   const target = isEdit ? draft : profile;
 
@@ -596,6 +599,8 @@ export function ProfilePage() {
             </CardContent>
           </Card>
 
+          <ProfilePhotosPanel />
+
           {/* Documents, references, education & certificates */}
           <div className="grid gap-4 md:grid-cols-2">
             <Card>
@@ -617,7 +622,7 @@ export function ProfilePage() {
                           placeholder="Document name"
                         />
                         <select
-                          className="rounded-xl border border-slate-200 px-2 py-1 text-xs bg-white"
+                          className="rounded-xl border border-slate-200 px-2 py-1 text-xs bg-canvas"
                           value={doc.type}
                           onChange={(e) => updateDocument(doc.id, "type", e.target.value as any)}
                         >
@@ -903,7 +908,7 @@ export function ProfilePage() {
       </div>
 
       {isProfilePickerOpen && (
-        <div className="fixed inset-0 z-40 flex items-center justify-center bg-slate-900/40">
+        <div className="fixed inset-0 z-40 flex items-center justify-center bg-overlay/40">
           <div className="w-full max-w-md">
             <Card>
               <CardHeader className="flex flex-row items-center justify-between">
@@ -925,8 +930,8 @@ export function ProfilePage() {
                     type="button"
                     className={`w-full flex items-center justify-between rounded-2xl border px-3 py-2 text-left ${
                       p.id === currentJobProfile?.id
-                        ? "border-slate-900 bg-slate-900 text-white"
-                        : "border-slate-200 bg-white hover:bg-slate-50"
+                        ? "border-action bg-action text-white"
+                        : "border-slate-200 bg-canvas hover:bg-slate-50"
                     }`}
                     onClick={() => {
                       setSelectedJobProfileId(p.id);

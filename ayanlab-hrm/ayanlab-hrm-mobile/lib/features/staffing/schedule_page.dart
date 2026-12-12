@@ -6,12 +6,14 @@ import 'job_detail_page.dart';
 import 'staffing_chrome.dart';
 import 'staffing_store.dart';
 import 'staffing_theme.dart';
+import 'package:ayanlab_hrm_mobile/core/l10n/app_localizations.dart';
 
 class SchedulePage extends StatelessWidget {
   const SchedulePage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final store = context.watch<StaffingStore>();
     final start = startOfWeek(store.selectedDay);
     final days = [for (var i = 0; i < 7; i++) start.add(Duration(days: i))];
@@ -32,7 +34,7 @@ class SchedulePage extends StatelessWidget {
               children: [
                 TextButton(
                   onPressed: () => store.selectDay(DateTime.now()),
-                  child: const Text('Today'),
+                  child: Text(loc.uiToday),
                 ),
                 Expanded(
                   child: Text(
@@ -50,7 +52,7 @@ class SchedulePage extends StatelessWidget {
                   onPressed: () => showStaffSheet(
                     context,
                     SheetAction(
-                      label: 'Post a job',
+                      label: loc.uiPostAJob,
                       onTap: () {
                         Navigator.pop(context);
                         openJobComposer(context);
@@ -106,12 +108,11 @@ class _DayChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const letters = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
     return InkWell(
       onTap: onTap,
       child: Column(
         children: [
-          Text(letters[day.weekday % 7], style: S.caption(context)),
+          Text(weekdayNarrow(day), style: S.caption(context)),
           const SizedBox(height: 6),
           Container(
             width: 36,
@@ -153,9 +154,9 @@ class _DayHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final today = dateOnly(DateTime.now());
     final suffix = sameDay(day, today)
-        ? ' · Today'
+        ? ' · ${AppLocalizations.of(context)!.uiToday}'
         : sameDay(day, today.add(const Duration(days: 1)))
-            ? ' · Tomorrow'
+            ? ' · ${AppLocalizations.of(context)!.tomorrow}'
             : '';
     return Row(
       children: [
@@ -183,6 +184,7 @@ class _DayBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     if (jobs.isEmpty) {
       return Container(
         width: double.infinity,
@@ -192,7 +194,18 @@ class _DayBody extends StatelessWidget {
           color: S.surface(context),
           border: Border.all(color: S.line(context)),
         ),
-        child: Text('No shifts', style: S.caption(context)),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(loc.uiNoShiftsThisDay, style: S.caption(context)),
+            const SizedBox(height: 8),
+            TextButton.icon(
+              onPressed: () => openJobComposer(context),
+              icon: const Icon(Icons.add, size: 18),
+              label: Text(loc.uiAddShift),
+            ),
+          ],
+        ),
       );
     }
     return Column(
@@ -246,7 +259,7 @@ class _ShiftCard extends StatelessWidget {
                   Icon(Icons.person_outline, size: 16, color: S.muted(context)),
                   const SizedBox(width: 4),
                   Text(
-                    '${job.hired} of ${shift.workers} hired',
+                    AppLocalizations.of(context)!.hiredOf(job.hired, shift.workers),
                     style: S.caption(context),
                   ),
                 ],

@@ -108,6 +108,9 @@ public class InvoiceService implements IInvoiceService {
     }
 
     private void assertAppScope(UUID invoiceAppId, CoreContext context) {
+        if (com.ayanlab.core.provider.AppSecurityContext.isSuperAdmin()) {
+            return;
+        }
         if (context.getAppId() != null && invoiceAppId != null && !context.getAppId().equals(invoiceAppId)) {
             throw new CoreException("FORBIDDEN", "Invoice does not belong to the current app");
         }

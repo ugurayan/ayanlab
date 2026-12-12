@@ -198,5 +198,5 @@ The aspects currently live in `ayanlab-platform-backend`. App backends only depe
 - **App-owned catalogs.** CRM, Vault, Booking and Comm keep `src/main/resources/authz/{code}.json` and publish it on startup (`AUTHZ_CATALOG_PUBLISH`, default `true`). PMS is still pending: see the status above.
 - **`authzVersion`.**
   - `App.authzVersion` and `UserProfile.authzVersion` are bumped after commit, whenever a role, policy group, permission or profile grant changes (`AuthzChangeListener` → `AuthzVersionService`).
-  - The token carries `av = "{app}.{profile}"`. When it no longer matches, the request runs unauthenticated and the response has `X-Authz-Stale: true`. Both UIs then call `/auth/api/refresh` once and retry.
+  - The token carries `av = "{app}.{profile}"`. When it no longer matches, the request runs unauthenticated and the response has `X-Authz-Stale: true`. Both UIs then call `/core/api/refresh` once and retry.
   - Apps check through `GET /core/api/internal/authz-versions` with `X-Internal-Token` (`AUTHZ_VERSION_CHECK_MODE=remote`, 30 s cache). If the platform is unreachable, the check fails open. Tokens without `av` are accepted.

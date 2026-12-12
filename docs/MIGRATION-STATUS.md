@@ -7,7 +7,7 @@
 | `org.ugurayan.auth.data.dto.*` | `ayanlab-platform-core` / backend `entity.*` (`schema = core`) |
 | `org.ugurayan.auth.service.*` | `ayanlab-platform-core` + `ayanlab-platform-backend` |
 | `org.ugurayan.auth.controller.*` | `AuthController` / domain `@AuthPlatformApi` controllers |
-| MySQL / `/api/v1/*` | PostgreSQL / `/auth/api/*`, `/core/api/*` |
+| MySQL / `/api/v1/*` | PostgreSQL / `/core/api/*`, `/core/api/*` |
 
 ## Entity mapping (tmp DTO → platform)
 
@@ -42,8 +42,8 @@
 
 ## API parity
 
-- Old: `PUT /api/v1/login/sign-in` → New: `POST /auth/api/login`
-- Old CRUD controllers → `/auth/api/users`, `/roles`, `/departments`, `/translations`, …
+- Old: `PUT /api/v1/login/sign-in` → New: `POST /core/api/login`
+- Old CRUD controllers → `/core/api/users`, `/roles`, `/departments`, `/translations`, …
 - Legacy wrapper: `AuthLegacyV1Controller` (platform backend)
 
 ## Cleanup checklist
@@ -60,6 +60,6 @@
 ```bash
 ./scripts/validate-env-local.sh
 ENV=local ./scripts/up-platform.sh
-curl -s -o /dev/null -w "%{http_code}\n" -X POST http://localhost:8102/auth/api/login -H 'Content-Type: application/json' -d '{}'
+curl -s -o /dev/null -w "%{http_code}\n" -X POST http://localhost:8102/core/api/login -H 'Content-Type: application/json' -d '{}'
 # expect 400 (validation), not connection refused
 ```

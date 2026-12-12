@@ -2,24 +2,50 @@
   "schemaVersion": 2,
   "appCode": "hrm",
   "organizations": [
-    { "code": "ACME_RETAIL", "name": "Acme Retail GmbH", "description": "Mock org_acme (CH)" },
-    { "code": "ZEN_LOGISTICS", "name": "Zen Logistics AG", "description": "Mock org_zen (DE)" },
-    { "code": "HARBOR_CATERING", "name": "Harbor Catering Ltd", "description": "Food and beverage employer (London)" },
-    { "code": "NORTHLINE_LOGISTICS", "name": "Northline Logistics GmbH", "description": "Warehouse employer (Berlin)" },
-    { "code": "CITYLINE_RETAIL", "name": "Cityline Retail AG", "description": "Retail employer (Zurich)" }
+    {
+      "code": "ACME_RETAIL",
+      "name": "Acme Retail GmbH",
+      "description": "Mock org_acme (CH)"
+    },
+    {
+      "code": "ZEN_LOGISTICS",
+      "name": "Zen Logistics AG",
+      "description": "Mock org_zen (DE)"
+    },
+    {
+      "code": "HARBOR_CATERING",
+      "name": "Harbor Catering Ltd",
+      "description": "Food and beverage employer (London)"
+    },
+    {
+      "code": "NORTHLINE_LOGISTICS",
+      "name": "Northline Logistics GmbH",
+      "description": "Warehouse employer (Berlin)"
+    },
+    {
+      "code": "CITYLINE_RETAIL",
+      "name": "Cityline Retail AG",
+      "description": "Retail employer (Zurich)"
+    }
   ],
   "users": [
     {
-      "email": "admin@hrm.local",
-      "password": "Admin123!",
-      "firstName": "HRM",
-      "lastName": "Admin",
-      "mobile": "+10000000005",
-      "birthDate": "1980-01-05",
-      "profileSlug": "hrm-admin",
+      "id": "45134d93-4af9-306f-a4b5-9c89a9166d4a",
+      "profileId": "87182ff0-ae9a-376c-bc7d-7084c93c9cdc",
+      "email": "system@hrm.local",
+      "password": "password",
+      "firstName": "System",
+      "lastName": "Actor",
+      "mobile": "+10000000000",
+      "birthDate": "1970-01-01",
+      "profileSlug": "system",
+      "profileName": "System",
       "tenancy": "PERSONAL",
       "registrationStatus": "Approved",
-      "roles": ["PLATFORM_ADMIN", "SYSTEM_ADMIN"]
+      "systemActor": true,
+      "roles": [
+        "SYSTEM_ADMIN"
+      ]
     },
     {
       "email": "next.is.future@icloud.com",
@@ -31,10 +57,42 @@
       "profileSlug": "platform-admin",
       "tenancy": "PERSONAL",
       "registrationStatus": "Approved",
-      "roles": ["PLATFORM_ADMIN", "SYSTEM_ADMIN"]
+      "roles": [
+        "PLATFORM_ADMIN",
+        "SYSTEM_ADMIN"
+      ]
     },
     {
-      "email": "admin@acme.test",
+      "email": "superuser@platform.test",
+      "password": "password",
+      "firstName": "Super",
+      "lastName": "User",
+      "mobile": "+10000009001",
+      "birthDate": "1980-01-01",
+      "profileSlug": "super-user",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "email": "platform.admin@platform.test",
+      "password": "password",
+      "firstName": "Platform",
+      "lastName": "Admin",
+      "mobile": "+10000009002",
+      "birthDate": "1980-02-01",
+      "profileSlug": "platform-admin-demo",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "PLATFORM_ADMIN",
+        "SYSTEM_ADMIN"
+      ]
+    },
+    {
+      "email": "org.admin@acme.test",
       "password": "password",
       "firstName": "Acme",
       "lastName": "Admin",
@@ -43,10 +101,13 @@
       "profileSlug": "org-admin",
       "organizationCode": "ACME_RETAIL",
       "registrationStatus": "Approved",
-      "roles": ["ORG_ADMIN", "BUSINESS_ADMIN"]
+      "roles": [
+        "ORG_ADMIN",
+        "BUSINESS_ADMIN"
+      ]
     },
     {
-      "email": "manager@acme.test",
+      "email": "org.manager@acme.test",
       "password": "password",
       "firstName": "Site",
       "lastName": "Manager",
@@ -55,10 +116,13 @@
       "profileSlug": "location-manager",
       "organizationCode": "ACME_RETAIL",
       "registrationStatus": "Approved",
-      "roles": ["LOCATION_MANAGER", "BUSINESS_MEMBER"]
+      "roles": [
+        "LOCATION_MANAGER",
+        "BUSINESS_MEMBER"
+      ]
     },
     {
-      "email": "finance@acme.test",
+      "email": "org.finance@acme.test",
       "password": "password",
       "firstName": "Acme",
       "lastName": "Finance",
@@ -67,10 +131,13 @@
       "profileSlug": "org-finance",
       "organizationCode": "ACME_RETAIL",
       "registrationStatus": "Approved",
-      "roles": ["ORG_FINANCE", "BUSINESS_ADMIN"]
+      "roles": [
+        "ORG_FINANCE",
+        "BUSINESS_ADMIN"
+      ]
     },
     {
-      "email": "agent@staffing.test",
+      "email": "agent.approved@staffing.test",
       "password": "password",
       "firstName": "Staffing",
       "lastName": "Agent",
@@ -79,10 +146,28 @@
       "profileSlug": "agent-user",
       "organizationCode": "ACME_RETAIL",
       "registrationStatus": "Approved",
-      "roles": ["AGENT_USER", "STAFF"]
+      "roles": [
+        "AGENT_USER",
+        "STAFF"
+      ]
     },
     {
-      "email": "notApproved@platform.test",
+      "email": "agent.not-approved@staffing.test",
+      "password": "password",
+      "firstName": "Staffing",
+      "lastName": "Pending Agent",
+      "mobile": "+10000002007",
+      "birthDate": "1985-07-01",
+      "profileSlug": "agent-user-pending",
+      "organizationCode": "ACME_RETAIL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "AGENT_USER",
+        "STAFF"
+      ]
+    },
+    {
+      "email": "worker.not-approved@hrm.test",
       "password": "password",
       "firstName": "Not",
       "lastName": "Approved",
@@ -90,14 +175,54 @@
       "birthDate": "1985-06-01",
       "profileSlug": "worker-pending",
       "tenancy": "PERSONAL",
-      "registrationStatus": "Pending",
-      "roles": ["WORKER"],
+      "registrationStatus": "Approved",
+      "roles": [
+        "WORKER"
+      ],
       "permissionOverrides": [
-        { "code": "hrm:workers:read", "effect": "GRANT" }
+        {
+          "code": "hrm:workers:read",
+          "effect": "GRANT"
+        }
       ]
     },
     {
-      "email": "harbor.admin@hrm.test",
+      "email": "not-approved.agent@staffing.test",
+      "password": "password",
+      "firstName": "Staffing",
+      "lastName": "Not Approved Agent",
+      "mobile": "+10000002009",
+      "birthDate": "1985-07-02",
+      "profileSlug": "not-approved-agent",
+      "organizationCode": "ACME_RETAIL",
+      "registrationStatus": "Pending",
+      "roles": [
+        "AGENT_USER",
+        "STAFF"
+      ]
+    },
+    {
+      "email": "not-approved.worker@hrm.test",
+      "password": "password",
+      "firstName": "Not",
+      "lastName": "Approved Worker",
+      "mobile": "+10000002008",
+      "birthDate": "1985-06-02",
+      "profileSlug": "not-approved-worker",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Pending",
+      "roles": [
+        "WORKER"
+      ],
+      "permissionOverrides": [
+        {
+          "code": "hrm:workers:read",
+          "effect": "GRANT"
+        }
+      ]
+    },
+    {
+      "email": "org.harbor@hrm.test",
       "password": "password",
       "firstName": "Harbor",
       "lastName": "Admin",
@@ -106,10 +231,13 @@
       "profileSlug": "harbor-admin",
       "organizationCode": "HARBOR_CATERING",
       "registrationStatus": "Approved",
-      "roles": ["ORG_ADMIN", "BUSINESS_ADMIN"]
+      "roles": [
+        "ORG_ADMIN",
+        "BUSINESS_ADMIN"
+      ]
     },
     {
-      "email": "northline.admin@hrm.test",
+      "email": "org.northline@hrm.test",
       "password": "password",
       "firstName": "Northline",
       "lastName": "Admin",
@@ -118,10 +246,13 @@
       "profileSlug": "northline-admin",
       "organizationCode": "NORTHLINE_LOGISTICS",
       "registrationStatus": "Approved",
-      "roles": ["ORG_ADMIN", "BUSINESS_ADMIN"]
+      "roles": [
+        "ORG_ADMIN",
+        "BUSINESS_ADMIN"
+      ]
     },
     {
-      "email": "cityline.admin@hrm.test",
+      "email": "org.cityline@hrm.test",
       "password": "password",
       "firstName": "Cityline",
       "lastName": "Admin",
@@ -130,10 +261,13 @@
       "profileSlug": "cityline-admin",
       "organizationCode": "CITYLINE_RETAIL",
       "registrationStatus": "Approved",
-      "roles": ["ORG_ADMIN", "BUSINESS_ADMIN"]
+      "roles": [
+        "ORG_ADMIN",
+        "BUSINESS_ADMIN"
+      ]
     },
     {
-      "email": "maya.chen@hrm.test",
+      "email": "worker.approved@hrm.test",
       "password": "password",
       "firstName": "Maya",
       "lastName": "Chen",
@@ -142,10 +276,12 @@
       "profileSlug": "maya-chen",
       "tenancy": "PERSONAL",
       "registrationStatus": "Approved",
-      "roles": ["WORKER"]
+      "roles": [
+        "WORKER"
+      ]
     },
     {
-      "email": "jonah.ellis@hrm.test",
+      "email": "worker.kitchen@hrm.test",
       "password": "password",
       "firstName": "Jonah",
       "lastName": "Ellis",
@@ -154,10 +290,12 @@
       "profileSlug": "jonah-ellis",
       "tenancy": "PERSONAL",
       "registrationStatus": "Approved",
-      "roles": ["WORKER"]
+      "roles": [
+        "WORKER"
+      ]
     },
     {
-      "email": "priya.shah@hrm.test",
+      "email": "worker.front-of-house@hrm.test",
       "password": "password",
       "firstName": "Priya",
       "lastName": "Shah",
@@ -166,10 +304,12 @@
       "profileSlug": "priya-shah",
       "tenancy": "PERSONAL",
       "registrationStatus": "Approved",
-      "roles": ["WORKER"]
+      "roles": [
+        "WORKER"
+      ]
     },
     {
-      "email": "lukas.meier@hrm.test",
+      "email": "worker.warehouse@hrm.test",
       "password": "password",
       "firstName": "Lukas",
       "lastName": "Meier",
@@ -178,10 +318,12 @@
       "profileSlug": "lukas-meier",
       "tenancy": "PERSONAL",
       "registrationStatus": "Approved",
-      "roles": ["WORKER"]
+      "roles": [
+        "WORKER"
+      ]
     },
     {
-      "email": "elena.rossi@hrm.test",
+      "email": "worker.facilities@hrm.test",
       "password": "password",
       "firstName": "Elena",
       "lastName": "Rossi",
@@ -190,10 +332,12 @@
       "profileSlug": "elena-rossi",
       "tenancy": "PERSONAL",
       "registrationStatus": "Approved",
-      "roles": ["WORKER"]
+      "roles": [
+        "WORKER"
+      ]
     },
     {
-      "email": "users.admin@hrm.test",
+      "email": "admin.users-only@hrm.test",
       "password": "password",
       "firstName": "Users",
       "lastName": "Admin",
@@ -202,11 +346,15 @@
       "profileSlug": "users-admin",
       "tenancy": "PERSONAL",
       "registrationStatus": "Approved",
-      "roles": ["SYSTEM_ADMIN"],
-      "policyGroups": ["HRM_MODULE_USERS"]
+      "roles": [
+        "SYSTEM_ADMIN"
+      ],
+      "policyGroups": [
+        "HRM_MODULE_USERS"
+      ]
     },
     {
-      "email": "orgs.admin@hrm.test",
+      "email": "admin.orgs-only@hrm.test",
       "password": "password",
       "firstName": "Orgs",
       "lastName": "Admin",
@@ -215,11 +363,15 @@
       "profileSlug": "orgs-admin",
       "tenancy": "PERSONAL",
       "registrationStatus": "Approved",
-      "roles": ["SYSTEM_ADMIN"],
-      "policyGroups": ["HRM_MODULE_ORGS"]
+      "roles": [
+        "SYSTEM_ADMIN"
+      ],
+      "policyGroups": [
+        "HRM_MODULE_ORGS"
+      ]
     },
     {
-      "email": "full.admin@hrm.test",
+      "email": "admin.full@hrm.test",
       "password": "password",
       "firstName": "Full",
       "lastName": "Admin",
@@ -228,8 +380,281 @@
       "profileSlug": "full-admin",
       "tenancy": "PERSONAL",
       "registrationStatus": "Approved",
-      "roles": ["SYSTEM_ADMIN", "PLATFORM_ADMIN"],
-      "policyGroups": ["HRM_PLATFORM_ALL"]
+      "roles": [
+        "SYSTEM_ADMIN",
+        "PLATFORM_ADMIN"
+      ],
+      "policyGroups": [
+        "HRM_PLATFORM_ALL"
+      ]
+    },
+    {
+      "email": "admin.app-owner@hrm.test",
+      "password": "password",
+      "firstName": "App",
+      "lastName": "Owner",
+      "mobile": "+10000004001",
+      "birthDate": "1975-01-10",
+      "profileSlug": "app-owner",
+      "profileName": "App Owner",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "APP_OWNER"
+      ]
+    },
+    {
+      "email": "admin.sysadmin@hrm.test",
+      "password": "password",
+      "firstName": "System",
+      "lastName": "Sysadmin",
+      "mobile": "+10000004002",
+      "birthDate": "1977-04-18",
+      "profileSlug": "sysadmin",
+      "profileName": "Sysadmin",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "SYSADMIN"
+      ]
+    },
+    {
+      "email": "admin.senior-reviewer@hrm.test",
+      "password": "password",
+      "firstName": "Senior",
+      "lastName": "Reviewer",
+      "mobile": "+10000004003",
+      "birthDate": "1984-06-22",
+      "profileSlug": "senior-reviewer",
+      "profileName": "Senior Reviewer",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "SENIOR_REVIEWER"
+      ]
+    },
+    {
+      "email": "admin.reviewer@hrm.test",
+      "password": "password",
+      "firstName": "Queue",
+      "lastName": "Reviewer",
+      "mobile": "+10000004004",
+      "birthDate": "1988-09-03",
+      "profileSlug": "reviewer",
+      "profileName": "Reviewer",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "REVIEWER"
+      ]
+    },
+    {
+      "email": "admin.employer-verifier@hrm.test",
+      "password": "password",
+      "firstName": "Employer",
+      "lastName": "Verifier",
+      "mobile": "+10000004005",
+      "birthDate": "1983-12-14",
+      "profileSlug": "employer-verifier",
+      "profileName": "Employer Verifier",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "EMPLOYER_VERIFIER"
+      ]
+    },
+    {
+      "email": "admin.auditor@hrm.test",
+      "password": "password",
+      "firstName": "Audit",
+      "lastName": "Trail",
+      "mobile": "+10000004006",
+      "birthDate": "1979-08-27",
+      "profileSlug": "auditor",
+      "profileName": "Auditor",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "AUDITOR"
+      ]
+    },
+    {
+      "email": "admin.support@hrm.test",
+      "password": "password",
+      "firstName": "Help",
+      "lastName": "Desk",
+      "mobile": "+10000004007",
+      "birthDate": "1991-02-11",
+      "profileSlug": "support",
+      "profileName": "Support",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "SUPPORT"
+      ]
+    },
+    {
+      "email": "org.hiring@acme.test",
+      "password": "password",
+      "firstName": "Hiring",
+      "lastName": "Manager",
+      "mobile": "+10000004008",
+      "birthDate": "1986-05-19",
+      "profileSlug": "hiring-manager",
+      "profileName": "Hiring Manager",
+      "organizationCode": "ACME_RETAIL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "HIRING_MANAGER",
+        "BUSINESS_MEMBER"
+      ]
+    },
+    {
+      "email": "multi.user-only@hrm.test",
+      "password": "password",
+      "firstName": "User",
+      "lastName": "Only",
+      "mobile": "+10000004009",
+      "birthDate": "1990-01-01",
+      "profileSlug": "user-only",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "STAFF"
+      ]
+    },
+    {
+      "email": "multi.worker-org@hrm.test",
+      "password": "password",
+      "firstName": "Worker",
+      "lastName": "Org",
+      "mobile": "+10000004010",
+      "birthDate": "1990-01-01",
+      "profileSlug": "worker-org",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "WORKER",
+        "ORG_ADMIN"
+      ]
+    },
+    {
+      "email": "multi.worker-system@hrm.test",
+      "password": "password",
+      "firstName": "Worker",
+      "lastName": "System",
+      "mobile": "+10000004011",
+      "birthDate": "1990-01-01",
+      "profileSlug": "worker-system",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "WORKER",
+        "SYSTEM_ADMIN"
+      ]
+    },
+    {
+      "email": "multi.org-system@hrm.test",
+      "password": "password",
+      "firstName": "Org",
+      "lastName": "System",
+      "mobile": "+10000004012",
+      "birthDate": "1990-01-01",
+      "profileSlug": "org-system",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "ORG_ADMIN",
+        "SYSTEM_ADMIN"
+      ]
+    },
+    {
+      "email": "multi.all-profiles@hrm.test",
+      "password": "password",
+      "firstName": "All",
+      "lastName": "Profiles",
+      "mobile": "+10000004013",
+      "birthDate": "1990-01-01",
+      "profileSlug": "all-profiles",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "WORKER",
+        "ORG_ADMIN",
+        "SYSTEM_ADMIN",
+        "STAFF"
+      ]
+    },
+    {
+      "email": "admin.system@hrm.test",
+      "password": "password",
+      "firstName": "HRM",
+      "lastName": "SysAdmin",
+      "mobile": "+10000004014",
+      "birthDate": "1990-01-01",
+      "profileSlug": "hrm-sysadmin",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "DEMO_SYSTEM_ADMIN"
+      ]
+    },
+    {
+      "email": "admin.system-user@hrm.test",
+      "password": "password",
+      "firstName": "HRM",
+      "lastName": "SystemUser",
+      "mobile": "+10000004015",
+      "birthDate": "1990-01-01",
+      "profileSlug": "hrm-systemuser",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "DEMO_SYSTEM_USER"
+      ]
+    },
+    {
+      "email": "org.auth-read@acme.test",
+      "password": "password",
+      "firstName": "Auth",
+      "lastName": "UserOrg",
+      "mobile": "+10000004016",
+      "birthDate": "1990-01-01",
+      "profileSlug": "auth-user-org",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "DEMO_AUTH_USER_ORG",
+        "STAFF"
+      ]
+    },
+    {
+      "email": "org.finance-only@acme.test",
+      "password": "password",
+      "firstName": "Finance",
+      "lastName": "Only",
+      "mobile": "+10000004017",
+      "birthDate": "1990-01-01",
+      "profileSlug": "finance-only",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "ORG_FINANCE"
+      ]
+    },
+    {
+      "email": "org.screens@acme.test",
+      "password": "password",
+      "firstName": "Org",
+      "lastName": "Screens",
+      "mobile": "+10000004018",
+      "birthDate": "1990-01-01",
+      "profileSlug": "org-screens",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "DEMO_ORG_SCREENS"
+      ]
     }
   ]
 }

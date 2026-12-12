@@ -135,7 +135,7 @@ export function Step2LocationContact({
         </div>
       )}
 
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-6">
+      <div className="bg-canvas rounded-2xl border border-slate-200 p-6 space-y-6">
         {/* Select Location */}
         <div>
           <label className="block text-sm font-medium text-slate-700 mb-2">
@@ -143,7 +143,7 @@ export function Step2LocationContact({
           </label>
           <div className="flex items-center gap-2">
             <select
-              className={`flex-1 rounded-xl border bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 ${
+              className={`flex-1 rounded-xl border bg-canvas px-3 py-2 text-sm focus:outline-none focus:ring-2 ${
                 errors.selectedAddressId ? 'border-red-400 focus:ring-red-500' : 'border-slate-200 focus:ring-blue-500'
               }`}
               value={formData.selectedAddressId}
@@ -170,7 +170,7 @@ export function Step2LocationContact({
 
         {/* Location Details - card-style when selected */}
         {(selectedAddress || (formData.workLocationName && formData.workLocationStreet)) && (
-          <div className="rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-4 shadow-sm">
+          <div className="rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-canvas p-4 shadow-sm">
             <div className="flex gap-3">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-100 text-blue-600">
                 <Building2 size={20} />
@@ -201,7 +201,7 @@ export function Step2LocationContact({
             {s.locationNotes}
           </label>
           <textarea
-            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 min-h-[100px]"
+            className="w-full rounded-xl border border-slate-200 bg-canvas px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 min-h-[100px]"
             value={formData.workLocationNotes}
             onChange={(e) => updateFormData({ workLocationNotes: e.target.value })}
             placeholder={s.locationNotesPlaceholder}
@@ -321,7 +321,7 @@ export function Step2LocationContact({
           {/* Contact Selection Dropdown - opens upward so content below stays visible */}
           <div className="relative" ref={contactDropdownRef}>
             {showContactDropdown && contacts && (
-              <div className="absolute bottom-full left-0 right-0 z-10 mb-1 max-h-56 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-lg">
+              <div className="absolute bottom-full left-0 right-0 z-10 mb-1 max-h-56 overflow-y-auto rounded-xl border border-slate-200 bg-canvas shadow-lg">
                 {contacts.map((contact) => {
                   const isSelected = formData.selectedContactIds.includes(contact.id);
                   return (
@@ -356,7 +356,7 @@ export function Step2LocationContact({
             <button
               type="button"
               onClick={() => setShowContactDropdown(!showContactDropdown)}
-              className={`w-full rounded-xl border bg-white px-3 py-2 text-left text-sm focus:outline-none focus:ring-2 ${
+              className={`w-full rounded-xl border bg-canvas px-3 py-2 text-left text-sm focus:outline-none focus:ring-2 ${
                 errors.selectedContactIds ? 'border-red-400 focus:ring-red-500' : 'border-slate-200 focus:ring-blue-500'
               }`}
               disabled={isLoadingContacts}

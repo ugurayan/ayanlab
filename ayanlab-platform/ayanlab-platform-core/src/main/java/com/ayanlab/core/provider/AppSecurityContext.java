@@ -8,6 +8,8 @@ public class AppSecurityContext {
 
     private static final ThreadLocal<AppContext> CONTEXT = new ThreadLocal<>();
 
+    public static final String SUPER_ADMIN_ROLE = "SUPER_ADMIN";
+
     @Data @Builder
     public static class AppContext {
         private UUID userId;
@@ -20,8 +22,28 @@ public class AppSecurityContext {
         private String authzVersion;
         private java.util.List<com.ayanlab.core.dto.ResourceScopeDto> resourceScopes;
 
-        public boolean hasRole(String role) { return roles != null && roles.contains(role); }
-        public boolean hasPermission(String perm) { return PermissionCodes.anyImplies(permissions, perm); }
+        /** Platform Core god mode — JWT role {@code SUPER_ADMIN}. */
+        public boolean isSuperAdmin() {
+            if (roles == null || roles.isEmpty()) {
+                return false;
+            }
+            return roles.stream().anyMatch(r -> r != null && SUPER_ADMIN_ROLE.equalsIgnoreCase(r));
+        }
+
+        public boolean hasRole(String role) {
+            if (isSuperAdmin()) {
+                return true;
+            }
+            return roles != null && roles.contains(role);
+        }
+
+        public boolean hasPermission(String perm) {
+            if (isSuperAdmin()) {
+                return true;
+            }
+            return PermissionCodes.anyImplies(permissions, perm);
+        }
+
         public boolean hasAnyRole(String... r) { return Arrays.stream(r).anyMatch(this::hasRole); }
         public boolean hasAnyPermission(String... p) { return Arrays.stream(p).anyMatch(this::hasPermission); }
         public boolean hasPolicyGroup(String group) { return policyGroups != null && policyGroups.contains(group); }
@@ -33,4 +55,10 @@ public class AppSecurityContext {
     public static UUID currentUserId() { return get() != null ? get().getUserId() : null; }
     public static String currentAppKey() { return get() != null ? get().getAppKey() : null; }
     public static UUID currentProfileId() { return get() != null ? get().getProfileId() : null; }
+
+    /** True when the current request JWT carries {@link #SUPER_ADMIN_ROLE}. */
+    public static boolean isSuperAdmin() {
+        AppContext ctx = get();
+        return ctx != null && ctx.isSuperAdmin();
+    }
 }

@@ -13,5 +13,5 @@ fi
 export VITE_PROXY_TARGET="${VITE_PROXY_TARGET:-http://localhost:8102}"
 echo "Running ayanlab-platform-ui (Vite)"
 echo "  UI:    http://localhost:3102"
-echo "  proxy: ${VITE_PROXY_TARGET} (/auth, /core)"
+echo "  proxy: ${VITE_PROXY_TARGET} (/core)"
 exec npm run dev "$@"

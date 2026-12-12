@@ -115,7 +115,7 @@ class _MainShellState extends State<MainShell> {
                 style: Theme.of(context).textTheme.titleSmall),
           ),
           for (final m in pmsModules.where(
-            (x) => x.personas.contains(session.persona),
+            (x) => x.personas.contains(session.persona.family),
           ))
             ListTile(
               dense: true,
@@ -189,20 +189,20 @@ class _MainShellState extends State<MainShell> {
 
   Widget? _fab(BuildContext context, SessionNotifier session) {
     if (_index != 0) return null;
-    switch (session.persona) {
-      case PmsPersona.resident:
+    switch (session.persona.family) {
+      case PmsFamily.resident:
         return FloatingActionButton.extended(
           onPressed: () => Navigator.of(context).pushNamed('/pms/maintenance'),
           icon: const Icon(Icons.build_rounded),
           label: const Text('Talep aç'),
         );
-      case PmsPersona.field:
+      case PmsFamily.field:
         return FloatingActionButton.extended(
           onPressed: () => Navigator.of(context).pushNamed('/pms/patrol'),
           icon: const Icon(Icons.qr_code_scanner_rounded),
           label: const Text('Tur'),
         );
-      case PmsPersona.manager:
+      case PmsFamily.manager:
         return FloatingActionButton.extended(
           onPressed: () => Navigator.of(context).pushNamed('/pms/approvals'),
           icon: const Icon(Icons.fact_check_rounded),

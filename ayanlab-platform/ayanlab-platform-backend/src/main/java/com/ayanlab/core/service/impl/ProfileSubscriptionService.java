@@ -137,7 +137,9 @@ public class ProfileSubscriptionService implements IProfileSubscriptionService {
     private void assertProfileAccessible(UUID profileId, CoreContext context) {
         UserProfile profile = userProfileRepository.findById(profileId)
             .orElseThrow(() -> new CoreException("NOT_FOUND", "Profile not found"));
-        if (context.getAppId() != null && !context.getAppId().equals(profile.getAppId())) {
+        if (!com.ayanlab.core.provider.AppSecurityContext.isSuperAdmin()
+            && context.getAppId() != null
+            && !context.getAppId().equals(profile.getAppId())) {
             throw new CoreException("FORBIDDEN", "Profile does not belong to the current app");
         }
     }

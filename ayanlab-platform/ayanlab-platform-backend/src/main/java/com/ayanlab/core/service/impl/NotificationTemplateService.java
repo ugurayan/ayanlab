@@ -6,6 +6,7 @@ import com.ayanlab.core.enums.NotificationTypeEnum;
 import com.ayanlab.core.dto.response.PagedResponse;
 import com.ayanlab.core.entity.NotificationTemplate;
 import com.ayanlab.core.exception.CoreException;
+import com.ayanlab.core.provider.AppSecurityContext;
 import com.ayanlab.core.repository.NotificationTemplateRepository;
 import com.ayanlab.core.service.INotificationTemplateService;
 import lombok.RequiredArgsConstructor;
@@ -42,9 +43,12 @@ public class NotificationTemplateService implements INotificationTemplateService
         if (item.getId() == null) throw new CoreException("INVALID_ARGUMENT", "Template id required");
         NotificationTemplate current = repository.findById(item.getId()).orElse(null);
         if (current == null) throw new CoreException("NOT_FOUND", "Template not found");
-        if (current.getAppId() != null && !current.getAppId().equals(context.getAppId()))
+        if (!AppSecurityContext.isSuperAdmin()
+            && current.getAppId() != null
+            && !current.getAppId().equals(context.getAppId())) {
             throw new CoreException("FORBIDDEN", "Cannot modify template of a different app");
-        item.setAppId(context.getAppId());
+        }
+        item.setAppId(current.getAppId() != null ? current.getAppId() : context.getAppId());
         if (item.getTemplateVersion() == null) {
             item.setTemplateVersion(current.getTemplateVersion());
         }
@@ -79,8 +83,11 @@ public class NotificationTemplateService implements INotificationTemplateService
         try {
             NotificationTemplate t = repository.findById(id).orElse(null);
             if (t == null) return null;
-            if (t.getAppId() != null && !t.getAppId().equals(context.getAppId()))
+            if (!AppSecurityContext.isSuperAdmin()
+                && t.getAppId() != null
+                && !t.getAppId().equals(context.getAppId())) {
                 throw new CoreException("FORBIDDEN", "Template does not belong to the current app");
+            }
             return t;
         } catch (Exception ex) {
             throw CoreException.wrap(ex);

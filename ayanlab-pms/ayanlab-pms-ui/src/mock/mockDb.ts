@@ -1,4 +1,5 @@
-import type { User } from "../types/auth";
+import type { PmsPersona, User } from "../types/auth";
+import type { ModuleId } from "../config/modules";
 import type {
   ActivityEvent,
   Association,
@@ -19,63 +20,56 @@ const daysFromNow = (n: number) => new Date(Date.now() + n * 24 * 60 * 60 * 1000
 
 export const mockOrg: Org = { id: "org_demo", name: "AyanLab Demo PM" };
 
+/**
+ * Modules the demo organization has purchased. IPMS_ANALYTICS is intentionally not purchased so the
+ * per-module upsell path is visible in the demo (Accountant / Administrator see it locked).
+ */
+export const MOCK_ORG_ENTITLED_MODULES: ModuleId[] = [
+  "IPMS_CORE",
+  "IPMS_RENTALS",
+  "IPMS_LEASING",
+  "IPMS_ASSOCIATIONS",
+  "IPMS_ACCOUNTING",
+  "IPMS_MAINTENANCE",
+  "IPMS_COMMUNICATION",
+  "IPMS_PORTALS",
+  "IPMS_TR_COMPLIANCE"
+];
+
+function demoUser(id: string, email: string, displayName: string, roles: PmsPersona[]): { password: string; user: User } {
+  return {
+    password: "password",
+    user: {
+      id,
+      email,
+      displayName,
+      roles,
+      orgId: mockOrg.id,
+      orgName: mockOrg.name,
+      entitledModules: [...MOCK_ORG_ENTITLED_MODULES]
+    }
+  };
+}
+
+/** One demo account per Buildium persona. Emails match platform `db/authz/ipms.json` demo users. */
 export const mockUsers: Record<string, { password: string; user: User }> = {
-  "pm@demo.ayanlab": {
-    password: "password",
-    user: {
-      id: "u_pm",
-      email: "pm@demo.ayanlab",
-      displayName: "Dana Property Manager",
-      roles: ["PROPERTY_MANAGER"],
-      orgId: mockOrg.id,
-      orgName: mockOrg.name
-    }
-  },
-  "accountant@demo.ayanlab": {
-    password: "password",
-    user: {
-      id: "u_acc",
-      email: "accountant@demo.ayanlab",
-      displayName: "Alex Accountant",
-      roles: ["ACCOUNTANT"],
-      orgId: mockOrg.id,
-      orgName: mockOrg.name
-    }
-  },
-  "leasing@demo.ayanlab": {
-    password: "password",
-    user: {
-      id: "u_lease",
-      email: "leasing@demo.ayanlab",
-      displayName: "Lina Leasing",
-      roles: ["LEASING_AGENT"],
-      orgId: mockOrg.id,
-      orgName: mockOrg.name
-    }
-  },
-  "owner@demo.ayanlab": {
-    password: "password",
-    user: {
-      id: "u_owner",
-      email: "owner@demo.ayanlab",
-      displayName: "Omar Homeowner",
-      roles: ["HOME_OWNER"],
-      orgId: mockOrg.id,
-      orgName: mockOrg.name
-    }
-  },
-  "field@demo.ayanlab": {
-    password: "password",
-    user: {
-      id: "u_field",
-      email: "field@demo.ayanlab",
-      displayName: "Selim Field",
-      roles: ["FIELD_STAFF"],
-      orgId: mockOrg.id,
-      orgName: mockOrg.name
-    }
-  }
+  "orgadmin@demo.ayanlab": demoUser("u_orgadmin", "orgadmin@demo.ayanlab", "Ola Administrator", ["ORGANIZATION_ADMINISTRATOR"]),
+  "pm@demo.ayanlab": demoUser("u_pm", "pm@demo.ayanlab", "Dana Property Manager", ["PROPERTY_MANAGER"]),
+  "leasing@demo.ayanlab": demoUser("u_lease", "leasing@demo.ayanlab", "Lina Leasing", ["LEASING_AGENT"]),
+  "accountant@demo.ayanlab": demoUser("u_acc", "accountant@demo.ayanlab", "Alex Accountant", ["ACCOUNTANT"]),
+  "association@demo.ayanlab": demoUser("u_assoc", "association@demo.ayanlab", "Ayla Association Manager", ["COMMUNITY_ASSOCIATION_MANAGER"]),
+  "maintenance@demo.ayanlab": demoUser("u_maint", "maintenance@demo.ayanlab", "Mert Maintenance Manager", ["MAINTENANCE_ORGANIZATION"]),
+  "worker@demo.ayanlab": demoUser("u_worker", "worker@demo.ayanlab", "Selin Maintenance Worker", ["MAINTENANCE_STAFF"]),
+  "vendor@demo.ayanlab": demoUser("u_vendor", "vendor@demo.ayanlab", "Veli Vendor", ["VENDOR"]),
+  "owner@demo.ayanlab": demoUser("u_owner", "owner@demo.ayanlab", "Omar Rental Owner", ["PROPERTY_OWNER"]),
+  "tenant@demo.ayanlab": demoUser("u_tenant", "tenant@demo.ayanlab", "Tuna Resident", ["TENANT"]),
+  "field@demo.ayanlab": demoUser("u_field", "field@demo.ayanlab", "Selim Field", ["FIELD_STAFF"])
 };
+
+/** Adds an account created through the signup wizard (mock mode only). */
+export function registerMockUser(user: User, password: string) {
+  mockUsers[user.email.toLowerCase()] = { password, user };
+}
 
 export const db = {
   properties: [

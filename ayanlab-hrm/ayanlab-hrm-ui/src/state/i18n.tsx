@@ -1,5 +1,6 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { type AppLanguage, APP_LANGUAGE_CODES, isAppLanguage } from "../i18n/localeCatalog";
+import { persistLocale, readLocale } from "../i18n/localePersistence";
 
 export type Language = AppLanguage;
 
@@ -10,29 +11,29 @@ type I18nContextValue = {
 
 const I18nContext = createContext<I18nContextValue | undefined>(undefined);
 
-const STORAGE_KEY = "language";
-
 function resolveInitialLanguage(): Language {
-  if (typeof window === "undefined") {
-    return "en";
-  }
-  const stored = window.localStorage.getItem(STORAGE_KEY);
-  if (stored && isAppLanguage(stored)) {
-    return stored;
-  }
-  return "en";
+  return readLocale(isAppLanguage, "en") as Language;
 }
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguage] = useState<Language>(() => resolveInitialLanguage());
+  const [language, setLanguageState] = useState<Language>(() => resolveInitialLanguage());
 
   useEffect(() => {
     if (typeof window === "undefined") {
       return;
     }
-    window.localStorage.setItem(STORAGE_KEY, language);
+    persistLocale(language);
     document.documentElement.lang = language;
   }, [language]);
+
+  const setLanguage = useCallback((lang: Language) => {
+    if (!isAppLanguage(lang)) return;
+    setLanguageState(lang);
+    persistLocale(lang);
+    if (typeof document !== "undefined") {
+      document.documentElement.lang = lang;
+    }
+  }, []);
 
   return (
     <I18nContext.Provider value={{ language, setLanguage }}>
@@ -49,25 +50,18 @@ export function useLanguage() {
   return ctx;
 }
 
-/** Locales with full UI translation bundles (others fall back to English). */
-export type UiTranslationLanguage = "en" | "de" | "tr";
-
-export function resolveTranslationLanguage(language: Language): UiTranslationLanguage {
-  if (language === "de" || language === "tr") return language;
-  return "en";
+/** UI copy bundles: missing locales fall back to English. */
+export function useTranslations<T>(variants: Partial<Record<Language, T>> & { en: T }): T {
+  const { language } = useLanguage();
+  return variants[language] ?? variants.en;
 }
 
-/** UI copy bundles: only `en` / `de` / `tr` are translated; picker locales otherwise fall back to English. */
-export function useTranslations<T>(variants: {
-  en: T;
-  de?: unknown;
-  tr?: unknown;
-}): T {
-  const { language } = useLanguage();
-  const key = resolveTranslationLanguage(language);
-  if (key === "de" && variants.de !== undefined) return variants.de as T;
-  if (key === "tr" && variants.tr !== undefined) return variants.tr as T;
-  return variants.en;
+/** @deprecated Prefer AppLanguage / Language — kept for older call sites. */
+export type UiTranslationLanguage = Language;
+
+/** Resolve UI language for translation packs (all catalog locales supported). */
+export function resolveTranslationLanguage(language: Language): Language {
+  return language;
 }
 
 export { APP_LANGUAGE_CODES };

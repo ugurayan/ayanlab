@@ -15,7 +15,7 @@ Bkz. [`PORTS.md`](PORTS.md), [`API-PATHS.md`](API-PATHS.md).
 
 ## Auth akışı
 
-1. **Login:** `POST http://localhost:8102/auth/api/login` (app `ipms`, kullanıcı `pm@demo.ayanlab` / `password`).
+1. **Login:** `POST http://localhost:8102/core/api/login` (app `ipms`, kullanıcı `pm@demo.ayanlab` / `password`).
 2. JWT içinde `ipms:*` permission kodları (AuthZ v2 kataloğu: `ayanlab-platform-backend/src/main/resources/db/authz/ipms.json`).
 3. PMS API çağrıları: `Authorization: Bearer …` + `X-App-Id` + `X-Client-Type` + `X-Correlation-Id`.
 
@@ -24,7 +24,7 @@ Bkz. [`PORTS.md`](PORTS.md), [`API-PATHS.md`](API-PATHS.md).
 `vite.config.ts`:
 
 - `/pms/api` → `http://localhost:8105`
-- `/auth` → `http://localhost:8102`
+- `/core` → `http://localhost:8102`
 
 `.env` (B2):
 

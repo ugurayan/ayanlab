@@ -85,6 +85,18 @@ class RequirePermissionAspectTest {
         assertThat(api.admin()).isEqualTo("admin");
     }
 
+    @Test
+    void superAdminBypassesPermissionAndRoleGuards() {
+        MixedApi api = proxy(new MixedApi());
+        RoleApi roles = proxy(new RoleApi());
+        login(Set.of(), Set.of(AppSecurityContext.SUPER_ADMIN_ROLE));
+
+        assertThat(api.save()).isEqualTo("save");
+        assertThat(api.admin()).isEqualTo("admin");
+        assertThat(roles.list()).isEqualTo("list");
+        assertThat(roles.create()).isEqualTo("create");
+    }
+
     private static <T> T proxy(T target) {
         AspectJProxyFactory factory = new AspectJProxyFactory(target);
         factory.setProxyTargetClass(true);

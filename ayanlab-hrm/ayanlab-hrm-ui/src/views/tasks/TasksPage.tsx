@@ -99,7 +99,7 @@ export function TasksPage() {
 
   return (
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] h-[calc(100vh-140px)]">
-      <div className="flex flex-col rounded-2xl border border-slate-200 bg-white overflow-hidden">
+      <div className="flex flex-col rounded-2xl border border-slate-200 bg-canvas overflow-hidden">
         <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
           <div>
             <div className="text-xs text-slate-500 uppercase tracking-wide">{copy.list.title}</div>
@@ -139,7 +139,7 @@ export function TasksPage() {
                     setPageSize(Number(e.target.value));
                     setPage(0);
                   }}
-                  className="rounded border border-slate-200 px-1.5 py-0.5 text-[11px] bg-white"
+                  className="rounded border border-slate-200 px-1.5 py-0.5 text-[11px] bg-canvas"
                 >
                   <option value={10}>10</option>
                   <option value={25}>25</option>
@@ -170,7 +170,7 @@ export function TasksPage() {
                     className={cn(
                       "h-5 w-5 rounded-full border flex items-center justify-center",
                       task.status === "completed"
-                        ? "border-blue-500 bg-blue-500 text-white"
+                        ? "border-blue-500 bg-action text-white"
                         : "border-slate-300"
                     )}
                   >
@@ -228,7 +228,7 @@ export function TasksPage() {
         </div>
       </div>
 
-      <div className="flex flex-col rounded-2xl border border-slate-200 bg-white overflow-hidden">
+      <div className="flex flex-col rounded-2xl border border-slate-200 bg-canvas overflow-hidden">
         <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
           <div className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
             {selectedTask?.status === "completed" ? copy.detail.completed : copy.detail.markComplete}
@@ -311,7 +311,7 @@ export function TasksPage() {
             <div>
               <div className="text-xs text-slate-500 mb-1">{copy.detail.notes}</div>
               <textarea
-                className="w-full min-h-[120px] rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/5"
+                className="w-full min-h-[120px] rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-action/5"
                 value={selectedTask.notes ?? ""}
                 readOnly
               />

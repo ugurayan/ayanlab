@@ -54,7 +54,7 @@ export function JobsExplorePage() {
 
   return (
     <div className="grid gap-4 lg:grid-cols-[360px_minmax(0,1fr)] h-[calc(100vh-140px)]">
-      <div className="flex flex-col rounded-2xl border border-slate-200 bg-white overflow-hidden">
+      <div className="flex flex-col rounded-2xl border border-slate-200 bg-canvas overflow-hidden">
         <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
           <div>
             <div className="text-xs text-slate-500 uppercase tracking-wide">{copy.list.title}</div>
@@ -84,7 +84,7 @@ export function JobsExplorePage() {
               <select
                 value={pageSize}
                 onChange={handlePageSizeChange}
-                className="rounded border border-slate-200 px-1.5 py-0.5 text-[11px] bg-white"
+                className="rounded border border-slate-200 px-1.5 py-0.5 text-[11px] bg-canvas"
               >
                 {PAGE_SIZE_OPTIONS.map((n) => (
                   <option key={n} value={n}>{n}</option>
@@ -151,7 +151,7 @@ export function JobsExplorePage() {
         )}
       </div>
 
-      <div className="flex flex-col rounded-2xl border border-slate-200 bg-white overflow-hidden">
+      <div className="flex flex-col rounded-2xl border border-slate-200 bg-canvas overflow-hidden">
         <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
           <div className="flex flex-col">
             <div className="text-xs text-slate-500 uppercase tracking-wide">
@@ -221,6 +221,8 @@ export function JobsExplorePage() {
                 </div>
               </div>
             )}
+
+            <HiringActionsPanel jobTitle={selected.title} />
           </div>
         ) : (
           <div className="flex-1 flex items-center justify-center text-xs text-slate-500">
@@ -228,6 +230,113 @@ export function JobsExplorePage() {
           </div>
         )}
       </div>
+    </div>
+  );
+}
+
+const STOP_REASONS = [
+  "Internal staff found",
+  "External staff found",
+  "Job postponed",
+  "Job cancelled",
+  "Need fewer workers",
+  "Insufficient applicants",
+  "Lack of qualified applicants",
+  "Bad weather",
+  "Mistake during posting",
+  "Posting was a test",
+] as const;
+
+function HiringActionsPanel({ jobTitle }: { jobTitle: string }) {
+  const [autoHire, setAutoHire] = useState(false);
+  const [stopOpen, setStopOpen] = useState(false);
+  const [reason, setReason] = useState<string | null>(null);
+  const [message, setMessage] = useState<string | null>(null);
+
+  return (
+    <div className="space-y-4 border-t border-slate-100 pt-4">
+      <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 px-4 py-5 text-center">
+        <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full border border-slate-300">
+          <span className="text-lg">⚡</span>
+        </div>
+        <div className="text-sm font-semibold text-slate-900">No applicants yet</div>
+        <p className="mt-1 text-xs text-slate-500">
+          We&apos;ll let you know when there are applications to review. To increase your chances of
+          filling this job, try using auto-hire.
+        </p>
+        <div className="mt-3 flex flex-col items-center gap-1">
+          <button
+            type="button"
+            className="text-sm font-bold uppercase tracking-wide text-fuchsia-700 disabled:text-slate-400"
+            disabled={autoHire}
+            onClick={() => {
+              setAutoHire(true);
+              setMessage("Auto-hire enabled for matching workers.");
+            }}
+          >
+            {autoHire ? "Auto-hire is on" : "Enable auto-hire"}
+          </button>
+          <button
+            type="button"
+            className="text-xs text-fuchsia-700 hover:underline"
+            onClick={() =>
+              setMessage(
+                "Auto-hire offers open slots to workers who already match the role and your hiring preferences."
+              )
+            }
+          >
+            About auto-hire
+          </button>
+        </div>
+      </div>
+
+      <div className="flex flex-wrap gap-2">
+        <Button variant="secondary" type="button" onClick={() => setStopOpen((v) => !v)}>
+          Stop hiring
+        </Button>
+      </div>
+
+      {stopOpen && (
+        <div className="rounded-2xl border border-slate-200 p-4 space-y-3">
+          <div>
+            <div className="text-sm font-semibold text-slate-900">Stop hiring</div>
+            <p className="text-xs text-slate-500">
+              After you stop hiring, candidates will no longer see {jobTitle} and open applications
+              will be declined.
+            </p>
+          </div>
+          <div className="text-xs font-semibold text-slate-600">Why do you want to stop hiring?</div>
+          <div className="space-y-1">
+            {STOP_REASONS.map((item) => (
+              <label
+                key={item}
+                className="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-2 hover:bg-slate-50"
+              >
+                <input
+                  type="radio"
+                  name="stop-reason"
+                  checked={reason === item}
+                  onChange={() => setReason(item)}
+                />
+                <span className="text-sm text-slate-800">{item}</span>
+              </label>
+            ))}
+          </div>
+          <Button
+            type="button"
+            disabled={!reason}
+            onClick={() => {
+              setMessage(`Hiring stopped (${reason}).`);
+              setStopOpen(false);
+              setReason(null);
+            }}
+          >
+            Confirm stop hiring
+          </Button>
+        </div>
+      )}
+
+      {message && <div className="text-xs text-emerald-700">{message}</div>}
     </div>
   );
 }

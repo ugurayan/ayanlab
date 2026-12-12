@@ -1,6 +1,7 @@
 package com.ayanlab.security.filter;
 
 import com.ayanlab.core.constant.ApiClientHeaders;
+import com.ayanlab.core.session.DeviceSessionPort;
 import com.ayanlab.security.service.JwtTokenParser;
 import com.ayanlab.core.provider.AppSecurityContext;
 import com.ayanlab.core.provider.ResourceScopeClaims;
@@ -24,6 +25,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private final JwtTokenParser jwtService;
     private final ObjectProvider<AuthzVersionChecker> authzVersionChecker;
+    private final ObjectProvider<DeviceSessionPort> deviceSessionPort;
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response,
@@ -39,6 +41,17 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         }
 
         Claims claims = jwtService.parseToken(token);
+        DeviceSessionPort sessions = deviceSessionPort.getIfAvailable();
+        if (sessions != null) {
+            String jti = claims.getId();
+            Object sid = claims.get("sid");
+            if ((jti != null && sessions.isAccessBlacklisted(jti))
+                    || (sid != null && sessions.isAccessBlacklisted(sid.toString()))) {
+                chain.doFilter(request, response);
+                return;
+            }
+        }
+
         String userId = claims.getSubject();
         String profileId = firstNonBlank(
             claims.get("profileId", String.class),
@@ -120,6 +133,19 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                     && "GET".equalsIgnoreCase(request.getMethod())) return true;
             if ("/pms/api/signup/step-1/check-phone".equals(path)
                     && "GET".equalsIgnoreCase(request.getMethod())) return true;
+            // HRM identity (product UI/mobile → HRM, no JWT yet)
+            if ("/hrm/api/user/register".equals(path) && "POST".equalsIgnoreCase(request.getMethod())) {
+                return true;
+            }
+            if ("/hrm/api/login".equals(path) && "POST".equalsIgnoreCase(request.getMethod())) {
+                return true;
+            }
+            if ("/hrm/api/refresh".equals(path) && "POST".equalsIgnoreCase(request.getMethod())) {
+                return true;
+            }
+            if ("/hrm/api/places/autocomplete".equals(path) && "GET".equalsIgnoreCase(request.getMethod())) {
+                return true;
+            }
         }
         return false;
     }

@@ -4,12 +4,12 @@ import { cn } from "../../lib/cn";
 type Tone = "gray" | "green" | "amber" | "red" | "blue" | "yellow" | "brand";
 
 const tones: Record<Tone, string> = {
-  gray: "bg-surface text-ink-muted ring-1 ring-line",
-  green: "bg-emerald-50 text-emerald-800 ring-1 ring-emerald-100",
-  amber: "bg-amber-50 text-amber-900 ring-1 ring-amber-100",
-  red: "bg-rose-50 text-rose-800 ring-1 ring-rose-100",
-  blue: "bg-sky-50 text-sky-800 ring-1 ring-sky-100",
-  yellow: "bg-yellow-50 text-yellow-900 ring-1 ring-yellow-100",
+  gray: "bg-surface-container-low text-on-surface-variant ring-1 ring-line",
+  green: "bg-success-container text-success-on-container ring-1 ring-success/20",
+  amber: "bg-warning-container text-warning-on-container ring-1 ring-warning/20",
+  red: "bg-error-container text-error-on-container ring-1 ring-error/20",
+  blue: "bg-secondary-container text-secondary-on-container ring-1 ring-secondary/20",
+  yellow: "bg-warning-container text-warning-on-container ring-1 ring-warning/20",
   brand: "bg-brand-soft text-brand ring-1 ring-brand-ring"
 };
 
@@ -21,7 +21,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-md px-2 py-0.5 text-xs font-semibold",
+        "inline-flex items-center rounded-lg px-2 py-0.5 text-xs font-semibold",
         tones[tone],
         className
       )}

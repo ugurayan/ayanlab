@@ -15,7 +15,7 @@ class PlatformAuthorizationCatalogFilesTest {
     @Test
     void everyPlatformCatalogIsValid() throws Exception {
         Resource[] files = new PathMatchingResourcePatternResolver().getResources("classpath:db/authz/*.json");
-        assertThat(files).extracting(Resource::getFilename).containsExactlyInAnyOrder("core.json", "ipms.json");
+        assertThat(files).extracting(Resource::getFilename).containsExactlyInAnyOrder("core.json", "hrm.json", "ipms.json");
         ObjectMapper mapper = new ObjectMapper();
         for (Resource file : files) {
             try (InputStream is = file.getInputStream()) {

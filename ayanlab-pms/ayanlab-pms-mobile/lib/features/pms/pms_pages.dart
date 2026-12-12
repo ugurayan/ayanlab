@@ -76,7 +76,7 @@ class MaintenancePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final persona = context.watch<SessionNotifier>().persona;
-    final items = persona == PmsPersona.field
+    final items = persona.family == PmsFamily.field
         ? PmsMock.instance.workOrders
             .where((w) => w.id == 'WO-1038' || w.id == 'WO-1031')
             .toList()
@@ -97,7 +97,7 @@ class MaintenancePage extends StatelessWidget {
                 onTap: () => _snack(context, '${w.id} detay (mock)'),
               ),
             ),
-          if (persona == PmsPersona.resident)
+          if (persona.family == PmsFamily.resident)
             OutlinedButton.icon(
               onPressed: () => _snack(context, 'Yeni talep oluşturuldu (mock)'),
               icon: const Icon(Icons.add_rounded),

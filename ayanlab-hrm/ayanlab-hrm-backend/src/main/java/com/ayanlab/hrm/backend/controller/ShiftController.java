@@ -20,12 +20,12 @@ import java.util.UUID;
 
 @Slf4j
 @RestController
-@RequestMapping("/hrm/api/shifts")
+@RequestMapping("/hrm/api/staffing/shifts")
 @RequiredArgsConstructor
-@Tag(name = "HRM · Shift", description = "Shift CRUD")
+@Tag(name = "HRM · Staffing Shift", description = "Legacy staffing Shift CRUD")
 public class ShiftController extends BaseController {
 
-    private static final String BASE = "/hrm/api/shifts";
+    private static final String BASE = "/hrm/api/staffing/shifts";
     private final ShiftService service;
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)

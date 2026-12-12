@@ -2,6 +2,12 @@
 
 Tüm ürünlerin paylaştığı **platform**: uygulama kataloğu, RBAC, abonelik, fatura/ödeme, bildirim ve entegrasyonlar.
 
+## UI language preference (all apps)
+
+- Key: **`ayanlab.language`** (`localStorage` + cookie on web; SharedPreferences on mobile).
+- Login screens include a language picker; choice survives reload / app restart.
+- See [`docs/Flows.md`](docs/Flows.md) (“Cross-app language preference”).
+
 ## Sorumluluklar
 
 ### Platform & tenancy
@@ -22,7 +28,7 @@ Tüm ürünlerin paylaştığı **platform**: uygulama kataloğu, RBAC, abonelik
 - Rol → PolicyGroup → Permission tek yol; doğrudan rol izni (`RolePermission`) ve `ApplicationRole` kaldırıldı. Eski tablolar açılış migrasyonunda `*_legacy` olarak yeniden adlandırılır (silinmez).
 - Seed: `db/authz/{core,ipms}.json` (catalog v2), `apps-catalog.json`
 - App-owned catalog: HRM, CRM, Vault, Booking, Comm `src/main/resources/authz/*.json` dosyalarını açılışta `POST /core/api/internal/authorization-catalogs` ile yayınlar (header `X-Internal-Token` = `PLATFORM_INTERNAL_TOKEN`; kapatmak için `AUTHZ_CATALOG_PUBLISH=false`)
-- Token iptali: `App.authzVersion` / `UserProfile.authzVersion` yetki değişiminde artar; token `av` claim'i eskiyse istek yetkisiz işlenir ve yanıtta `X-Authz-Stale: true` döner (istemci `/auth/api/refresh` çağırır). App backend'leri `GET /core/api/internal/authz-versions` ile kontrol eder (`AUTHZ_VERSION_CHECK_MODE=remote`)
+- Token iptali: `App.authzVersion` / `UserProfile.authzVersion` yetki değişiminde artar; token `av` claim'i eskiyse istek yetkisiz işlenir ve yanıtta `X-Authz-Stale: true` döner (istemci `/core/api/refresh` çağırır). App backend'leri `GET /core/api/internal/authz-versions` ile kontrol eder (`AUTHZ_VERSION_CHECK_MODE=remote`)
 
 ### Subscription & billing
 
@@ -53,7 +59,7 @@ Tüm ürünlerin paylaştığı **platform**: uygulama kataloğu, RBAC, abonelik
 
 ## API
 
-- Tek JVM: `ayanlab-platform-backend` — `http://localhost:8102/auth/api/**` (kimlik + RBAC) ve `http://localhost:8102/core/api/**` (iş verisi, `X-Profile-Id`)
+- Tek JVM: `ayanlab-platform-backend` — `http://localhost:8102/core/api/**` (kimlik + RBAC + iş verisi; `X-Profile-Id` where needed)
 - UI: `ayanlab-platform-ui` → `http://localhost:3102`
 - DB: `ayanlab_platform` / şema `core` (`PLATFORM_DB_*`)
 

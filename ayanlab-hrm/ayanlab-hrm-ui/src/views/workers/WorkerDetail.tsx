@@ -183,28 +183,28 @@ export function WorkerDetail({ worker, isOpen, onClose, initialTab = 'overview' 
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
-            className={`px-3 py-1.5 rounded-full text-sm border ${tab === 'overview' ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}`}
+            className={`px-3 py-1.5 rounded-full text-sm border ${tab === 'overview' ? 'bg-action text-white border-action' : 'bg-canvas text-slate-700 border-slate-200 hover:bg-slate-50'}`}
             onClick={() => setTab('overview')}
           >
             Overview
           </button>
           <button
             type="button"
-            className={`px-3 py-1.5 rounded-full text-sm border ${tab === 'punctuality' ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}`}
+            className={`px-3 py-1.5 rounded-full text-sm border ${tab === 'punctuality' ? 'bg-action text-white border-action' : 'bg-canvas text-slate-700 border-slate-200 hover:bg-slate-50'}`}
             onClick={() => setTab('punctuality')}
           >
             Punctuality
           </button>
           <button
             type="button"
-            className={`px-3 py-1.5 rounded-full text-sm border ${tab === 'earnings' ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}`}
+            className={`px-3 py-1.5 rounded-full text-sm border ${tab === 'earnings' ? 'bg-action text-white border-action' : 'bg-canvas text-slate-700 border-slate-200 hover:bg-slate-50'}`}
             onClick={() => setTab('earnings')}
           >
             Earnings
           </button>
           <button
             type="button"
-            className={`px-3 py-1.5 rounded-full text-sm border ${tab === 'incidents' ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}`}
+            className={`px-3 py-1.5 rounded-full text-sm border ${tab === 'incidents' ? 'bg-action text-white border-action' : 'bg-canvas text-slate-700 border-slate-200 hover:bg-slate-50'}`}
             onClick={() => setTab('incidents')}
           >
             Incidents
@@ -226,7 +226,7 @@ export function WorkerDetail({ worker, isOpen, onClose, initialTab = 'overview' 
                 <input
                   type="text"
                   {...register('displayName', { required: 'Name is required' })}
-                  className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-slate-900 focus:ring-slate-900 sm:text-sm"
+                  className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-action focus:ring-action sm:text-sm"
                 />
                 {errors.displayName && <p className="mt-1 text-sm text-red-600">{errors.displayName.message}</p>}
               </div>
@@ -235,7 +235,7 @@ export function WorkerDetail({ worker, isOpen, onClose, initialTab = 'overview' 
                 <input
                   type="text"
                   {...register('jobProfiles')}
-                  className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-slate-900 focus:ring-slate-900 sm:text-sm"
+                  className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-action focus:ring-action sm:text-sm"
                 />
               </div>
               <div className="md:col-span-2">
@@ -243,7 +243,7 @@ export function WorkerDetail({ worker, isOpen, onClose, initialTab = 'overview' 
                 <input
                   type="text"
                   {...register('skills')}
-                  className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-slate-900 focus:ring-slate-900 sm:text-sm"
+                  className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-action focus:ring-action sm:text-sm"
                 />
               </div>
 
@@ -255,7 +255,7 @@ export function WorkerDetail({ worker, isOpen, onClose, initialTab = 'overview' 
                   min={0}
                   max={5}
                   {...register('rating', { valueAsNumber: true })}
-                  className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-slate-900 focus:ring-slate-900 sm:text-sm"
+                  className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-action focus:ring-action sm:text-sm"
                 />
               </div>
               <div>
@@ -264,7 +264,7 @@ export function WorkerDetail({ worker, isOpen, onClose, initialTab = 'overview' 
                   type="number"
                   min={0}
                   {...register('ratingCount', { valueAsNumber: true })}
-                  className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-slate-900 focus:ring-slate-900 sm:text-sm"
+                  className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-action focus:ring-action sm:text-sm"
                 />
               </div>
 
@@ -276,7 +276,7 @@ export function WorkerDetail({ worker, isOpen, onClose, initialTab = 'overview' 
                   min={0}
                   max={1}
                   {...register('reliability', { valueAsNumber: true })}
-                  className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-slate-900 focus:ring-slate-900 sm:text-sm"
+                  className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-action focus:ring-action sm:text-sm"
                 />
                 <p className="mt-1 text-xs text-slate-500">Shown as {toPercent(watch('reliability'))}</p>
               </div>
@@ -288,7 +288,7 @@ export function WorkerDetail({ worker, isOpen, onClose, initialTab = 'overview' 
                   min={0}
                   max={1}
                   {...register('acceptanceRate', { valueAsNumber: true })}
-                  className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-slate-900 focus:ring-slate-900 sm:text-sm"
+                  className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-action focus:ring-action sm:text-sm"
                 />
                 <p className="mt-1 text-xs text-slate-500">Shown as {toPercent(watch('acceptanceRate'))}</p>
               </div>
@@ -298,7 +298,7 @@ export function WorkerDetail({ worker, isOpen, onClose, initialTab = 'overview' 
                 <textarea
                   rows={3}
                   {...register('notes')}
-                  className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-slate-900 focus:ring-slate-900 sm:text-sm"
+                  className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-action focus:ring-action sm:text-sm"
                 />
               </div>
             </div>
@@ -312,7 +312,7 @@ export function WorkerDetail({ worker, isOpen, onClose, initialTab = 'overview' 
                   type="number"
                   min={0}
                   {...register('onTimeStarts', { valueAsNumber: true })}
-                  className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-slate-900 focus:ring-slate-900 sm:text-sm"
+                  className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-action focus:ring-action sm:text-sm"
                 />
               </div>
               <div>
@@ -321,7 +321,7 @@ export function WorkerDetail({ worker, isOpen, onClose, initialTab = 'overview' 
                   type="number"
                   min={0}
                   {...register('lateStarts', { valueAsNumber: true })}
-                  className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-slate-900 focus:ring-slate-900 sm:text-sm"
+                  className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-action focus:ring-action sm:text-sm"
                 />
               </div>
 
@@ -331,7 +331,7 @@ export function WorkerDetail({ worker, isOpen, onClose, initialTab = 'overview' 
                   type="number"
                   min={0}
                   {...register('jobsCompleted', { valueAsNumber: true })}
-                  className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-slate-900 focus:ring-slate-900 sm:text-sm"
+                  className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-action focus:ring-action sm:text-sm"
                 />
               </div>
               <div>
@@ -340,7 +340,7 @@ export function WorkerDetail({ worker, isOpen, onClose, initialTab = 'overview' 
                   type="number"
                   min={0}
                   {...register('jobsNotCompleted', { valueAsNumber: true })}
-                  className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-slate-900 focus:ring-slate-900 sm:text-sm"
+                  className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-action focus:ring-action sm:text-sm"
                 />
               </div>
               <div>
@@ -349,7 +349,7 @@ export function WorkerDetail({ worker, isOpen, onClose, initialTab = 'overview' 
                   type="number"
                   min={0}
                   {...register('noShows', { valueAsNumber: true })}
-                  className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-slate-900 focus:ring-slate-900 sm:text-sm"
+                  className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-action focus:ring-action sm:text-sm"
                 />
               </div>
             </div>
@@ -363,7 +363,7 @@ export function WorkerDetail({ worker, isOpen, onClose, initialTab = 'overview' 
                   <input
                     type="text"
                     {...register('currency')}
-                    className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-slate-900 focus:ring-slate-900 sm:text-sm"
+                    className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-action focus:ring-action sm:text-sm"
                   />
                 </div>
                 <div>
@@ -372,7 +372,7 @@ export function WorkerDetail({ worker, isOpen, onClose, initialTab = 'overview' 
                     type="number"
                     min={0}
                     {...register('avgHourlyRateCents', { valueAsNumber: true })}
-                    className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-slate-900 focus:ring-slate-900 sm:text-sm"
+                    className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-action focus:ring-action sm:text-sm"
                   />
                   <p className="mt-1 text-xs text-slate-500">
                     Shown as {money(watch('avgHourlyRateCents'), currency || 'CHF')} / hour
@@ -387,7 +387,7 @@ export function WorkerDetail({ worker, isOpen, onClose, initialTab = 'overview' 
                     type="number"
                     min={0}
                     {...register('lastMonthCents', { valueAsNumber: true })}
-                    className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-slate-900 focus:ring-slate-900 sm:text-sm"
+                    className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-action focus:ring-action sm:text-sm"
                   />
                 </div>
                 <div>
@@ -396,7 +396,7 @@ export function WorkerDetail({ worker, isOpen, onClose, initialTab = 'overview' 
                     type="number"
                     min={0}
                     {...register('last3MonthsCents', { valueAsNumber: true })}
-                    className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-slate-900 focus:ring-slate-900 sm:text-sm"
+                    className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-action focus:ring-action sm:text-sm"
                   />
                 </div>
                 <div>
@@ -405,7 +405,7 @@ export function WorkerDetail({ worker, isOpen, onClose, initialTab = 'overview' 
                     type="number"
                     min={0}
                     {...register('last6MonthsCents', { valueAsNumber: true })}
-                    className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-slate-900 focus:ring-slate-900 sm:text-sm"
+                    className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-action focus:ring-action sm:text-sm"
                   />
                 </div>
                 <div>
@@ -414,7 +414,7 @@ export function WorkerDetail({ worker, isOpen, onClose, initialTab = 'overview' 
                     type="number"
                     min={0}
                     {...register('last12MonthsCents', { valueAsNumber: true })}
-                    className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-slate-900 focus:ring-slate-900 sm:text-sm"
+                    className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-action focus:ring-action sm:text-sm"
                   />
                 </div>
               </div>
@@ -439,7 +439,7 @@ export function WorkerDetail({ worker, isOpen, onClose, initialTab = 'overview' 
                   <select
                     value={newIncidentType}
                     onChange={(e) => setNewIncidentType(e.target.value as WorkerIncidentType)}
-                    className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-slate-900 focus:ring-slate-900 sm:text-sm"
+                    className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-action focus:ring-action sm:text-sm"
                   >
                     <option value="late_start">Late start</option>
                     <option value="no_show">No show</option>
@@ -454,7 +454,7 @@ export function WorkerDetail({ worker, isOpen, onClose, initialTab = 'overview' 
                   <select
                     value={newIncidentSeverity}
                     onChange={(e) => setNewIncidentSeverity(e.target.value as WorkerIncidentSeverity)}
-                    className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-slate-900 focus:ring-slate-900 sm:text-sm"
+                    className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-action focus:ring-action sm:text-sm"
                   >
                     <option value="low">Low</option>
                     <option value="medium">Medium</option>
@@ -470,7 +470,7 @@ export function WorkerDetail({ worker, isOpen, onClose, initialTab = 'overview' 
                       value={newIncidentSummary}
                       onChange={(e) => setNewIncidentSummary(e.target.value)}
                       placeholder="e.g. Arrived 15 minutes late (no notice)"
-                      className="flex-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-slate-900 focus:ring-slate-900 sm:text-sm"
+                      className="flex-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-action focus:ring-action sm:text-sm"
                     />
                     <Button type="button" onClick={addIncident} disabled={updateMutation.isPending || !newIncidentSummary.trim()}>
                       Add incident

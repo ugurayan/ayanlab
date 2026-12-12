@@ -27,7 +27,7 @@ export function RegisterPage() {
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
     setError(null);
-    const res = await fetch("/auth/api/register", {
+    const res = await fetch("/core/api/register", {
       method: "POST",
       headers: clientHeaders({ appId: selected?.id, requireTokens: false }),
       body: JSON.stringify({ email, password, firstName, lastName, phone }),

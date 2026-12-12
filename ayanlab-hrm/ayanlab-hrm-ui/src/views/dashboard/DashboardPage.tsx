@@ -1,10 +1,12 @@
-import React from "react";
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "../../ui/components/Card";
 import { Badge } from "../../ui/components/Badge";
+import { Button } from "../../ui/components/Button";
 import { useApplications, useDocuments, useInvoices, useShifts, useWorkers } from "../../data/hooks";
 import { useTranslations } from "../../state/i18n";
 import { useAuth } from "../../state/auth";
-import { TEXTS } from "./i18n";
+import { PENDING_APPROVAL_TEXTS, TEXTS } from "./i18n";
 import { LoadingSpinner } from "../../ui/components/LoadingSpinner";
 import { MAIN_ROLE_BY_ID, type MainRoleId } from "../../data/constants/mainRoles";
 import { getWidgetsForRole } from "../../data/constants/dashboardWidgets";
@@ -17,6 +19,7 @@ export function DashboardPage() {
   const workers = useWorkers();
   const docs = useDocuments();
   const invoices = useInvoices();
+  const [verifyModalOpen, setVerifyModalOpen] = useState(true);
 
   useRegisterGuide({
     title: "HRM Operational Hub",
@@ -33,6 +36,7 @@ export function DashboardPage() {
   const featureProposals = (apps.data ?? []).length;
 
   const copy = useTranslations(TEXTS);
+  const pending = useTranslations(PENDING_APPROVAL_TEXTS);
   
   // Safely get user - context should be available but handle edge cases
   let user = null;
@@ -43,7 +47,57 @@ export function DashboardPage() {
     // Context not available - return loading state
     return (
       <div className="relative min-h-[400px]">
-        <LoadingSpinner type="ring" size={50} text="Loading dashboard..." />
+        <LoadingSpinner type="ring" size={50} text={pending.loading} />
+      </div>
+    );
+  }
+
+  if (user && user.profileApproved !== true) {
+    return (
+      <div className="relative min-h-[60vh] grid place-items-center p-6">
+        <div className="max-w-lg w-full space-y-4 text-center">
+          <h1 className="text-2xl font-bold text-slate-900">{pending.title}</h1>
+          <p className="text-slate-600 text-sm">{pending.body}</p>
+          <div className="flex flex-wrap gap-2 justify-center">
+            <Link to="/verify/email">
+              <Button type="button">{pending.verifyEmail}</Button>
+            </Link>
+            <Link to="/verify/mobile">
+              <Button type="button" variant="secondary">{pending.verifySms}</Button>
+            </Link>
+            <Link to="/app/settings">
+              <Button type="button" variant="ghost">{pending.settings}</Button>
+            </Link>
+          </div>
+        </div>
+
+        {verifyModalOpen && (
+          <div className="fixed inset-0 z-50 grid place-items-center bg-overlay/40 p-4">
+            <div className="w-full max-w-md rounded-2xl bg-canvas p-6 shadow-xl space-y-4">
+              <h2 className="text-lg font-semibold text-slate-900">{pending.modalTitle}</h2>
+              <p className="text-sm text-slate-600">{pending.modalBody}</p>
+              <div className="flex flex-col gap-2">
+                <Link
+                  to="/verify/email"
+                  className="rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-900 hover:bg-slate-50"
+                  onClick={() => setVerifyModalOpen(false)}
+                >
+                  {pending.verifyEmailArrow}
+                </Link>
+                <Link
+                  to="/verify/mobile"
+                  className="rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-900 hover:bg-slate-50"
+                  onClick={() => setVerifyModalOpen(false)}
+                >
+                  {pending.verifySmsArrow}
+                </Link>
+              </div>
+              <Button type="button" variant="secondary" className="w-full" onClick={() => setVerifyModalOpen(false)}>
+                {pending.continue}
+              </Button>
+            </div>
+          </div>
+        )}
       </div>
     );
   }
@@ -612,7 +666,7 @@ function AdminOverview({ copy, chartDays, workersCount, shiftsCount, appsCount }
             </p>
           </div>
           <div className="inline-flex items-center rounded-full bg-slate-100 p-1 text-xs font-semibold">
-            <button className="rounded-full bg-white px-3 py-1 shadow-sm text-slate-900">
+            <button className="rounded-full bg-canvas px-3 py-1 shadow-sm text-slate-900">
               {copy.github.thisWeek}
             </button>
             <button className="rounded-full px-3 py-1 text-slate-500">
@@ -650,19 +704,19 @@ function AdminOverview({ copy, chartDays, workersCount, shiftsCount, appsCount }
                         <div className="relative w-full h-20">
                           <div className="absolute left-1/2 -translate-x-1/2 bottom-0 w-[1px] h-full bg-slate-100" />
                           <div
-                            className="absolute -top-2 px-1 rounded bg-slate-900 text-[10px] text-white"
+                            className="absolute -top-2 px-1 rounded bg-action text-[10px] text-white"
                             style={{ left: "50%", transform: "translateX(-50%)" }}
                           >
                             {d.closed}
                           </div>
                           <div
-                            className="absolute w-2 h-2 rounded-full bg-slate-900"
+                            className="absolute w-2 h-2 rounded-full bg-action"
                             style={{ left: "50%", transform: "translate(-50%, 0)" }}
                           />
                         </div>
                         {/* bar */}
                         <div
-                          className="w-6 rounded-md bg-blue-500/80"
+                          className="w-6 rounded-md bg-action/80"
                           style={{ height: `${(d.value / 50) * 100}%` }}
                         />
                         <div className="text-[10px] text-slate-500 mt-1">{d.label}</div>

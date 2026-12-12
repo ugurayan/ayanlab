@@ -1,0 +1,543 @@
+import 'package:flutter/material.dart';
+
+import '../../app/api/api_client.dart';
+import '../../app/data/crm_repo.dart';
+import '../../app/models/models.dart';
+import '../../app/nav/transitions.dart';
+import '../../app/session/session.dart';
+import '../../app/theme/app_theme.dart';
+import '../../app/widgets/app_scaffold.dart';
+import '../../app/widgets/kit.dart';
+import '../../app/widgets/line_editor.dart';
+import '../../app/widgets/pickers.dart';
+import '../access/access_rights_page.dart';
+import '../companies/companies_page.dart' show companyNameMap;
+
+const _quoteStatus = {
+  'DRAFT': 'Draft',
+  'SENT': 'Sent',
+  'ACCEPTED': 'Accepted',
+  'REJECTED': 'Rejected',
+  'EXPIRED': 'Expired',
+};
+
+class QuotesPage extends StatefulWidget {
+  const QuotesPage({super.key});
+
+  @override
+  State<QuotesPage> createState() => _QuotesPageState();
+}
+
+class _QuotesPageState extends State<QuotesPage> {
+  List<Quote> _quotes = [];
+  Map<String, String> _companies = {};
+  bool _loading = true;
+  String? _error;
+  String _filter = 'ALL';
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    try {
+      final results = await Future.wait([CrmRepo.quotes(), companyNameMap()]);
+      if (!mounted) return;
+      setState(() {
+        _quotes = results[0] as List<Quote>;
+        _companies = results[1] as Map<String, String>;
+      });
+    } on ApiException catch (e) {
+      if (mounted) setState(() => _error = e.message);
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
+  }
+
+  Future<void> _open({Quote? quote}) async {
+    final saved = await Navigator.of(context).push<bool>(formRoute(QuoteFormPage(existing: quote)));
+    if (saved == true) _load();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final visible = _filter == 'ALL' ? _quotes : _quotes.where((q) => q.status == _filter).toList();
+    final total = visible.fold<double>(0, (s, q) => s + q.total);
+    final canCreate = AppSession.instance.can('crm:quotes:create');
+    return ModuleScaffold(
+      moduleKey: 'quotes',
+      title: 'Quotes',
+      accent: AppColors.quotes,
+      actions: [
+        if (canCreate) IconButton(tooltip: 'New quote', icon: const Icon(Icons.add), onPressed: () => _open()),
+      ],
+      body: _loading && _quotes.isEmpty
+          ? const Center(child: CircularProgressIndicator())
+          : _error != null
+              ? ErrorState(message: _error!, onRetry: _load)
+              : RefreshIndicator(
+                  onRefresh: _load,
+                  child: ListView(
+                    children: [
+                      _FilterBar(
+                        selected: _filter,
+                        counts: {for (final s in ['ALL', ..._quoteStatus.keys]) s: s == 'ALL' ? _quotes.length : _quotes.where((q) => q.status == s).length},
+                        onSelect: (s) => setState(() => _filter = s),
+                      ),
+                      Container(
+                        color: const Color(0xFFD9D9DE),
+                        padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(_filter == 'ALL' ? 'ALL' : _quoteStatus[_filter]!.toUpperCase(),
+                                style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.muted)),
+                            Text(money(total), style: const TextStyle(fontWeight: FontWeight.w700)),
+                          ],
+                        ),
+                      ),
+                      if (visible.isEmpty)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 60),
+                          child: EmptyState(
+                            icon: Icons.verified_outlined,
+                            title: 'No quotes found.',
+                            actionLabel: canCreate ? 'Add new quote' : null,
+                            onAction: () => _open(),
+                          ),
+                        ),
+                      for (var i = 0; i < visible.length; i++)
+                        StaggeredFadeIn(
+                          index: i,
+                          child: RecordTile(
+                            leading: Container(
+                              width: 40,
+                              height: 40,
+                              decoration: BoxDecoration(color: AppColors.quotes.withValues(alpha: 0.18), shape: BoxShape.circle),
+                              child: const Icon(Icons.verified_outlined, color: AppColors.quotes),
+                            ),
+                            title: visible[i].subject?.isNotEmpty == true ? visible[i].subject! : (visible[i].quoteNumber ?? 'Quote'),
+                            subtitle: [
+                              _companies[visible[i].companyId],
+                              _quoteStatus[visible[i].status],
+                            ].where((s) => s != null && s.isNotEmpty).join(' · '),
+                            trailing: Text(money(visible[i].total, visible[i].currency),
+                                style: const TextStyle(fontWeight: FontWeight.w700)),
+                            onTap: () => _open(quote: visible[i]),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+    );
+  }
+}
+
+class _FilterBar extends StatelessWidget {
+  final String selected;
+  final Map<String, int> counts;
+  final ValueChanged<String> onSelect;
+  const _FilterBar({required this.selected, required this.counts, required this.onSelect});
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 52,
+      child: ListView(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        children: [
+          for (final key in counts.keys)
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: ChoiceChip(
+                selected: selected == key,
+                selectedColor: AppColors.quotes.withValues(alpha: 0.25),
+                label: Text('${key == 'ALL' ? 'All' : _quoteStatus[key]} (${counts[key]})'),
+                onSelected: (_) => onSelect(key),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Create or edit a quote: related opportunity, customer, lines, discount and totals.
+class QuoteFormPage extends StatefulWidget {
+  final Quote? existing;
+  const QuoteFormPage({super.key, this.existing});
+
+  @override
+  State<QuoteFormPage> createState() => _QuoteFormPageState();
+}
+
+class _QuoteFormPageState extends State<QuoteFormPage> {
+  final _form = GlobalKey<FormState>();
+  final _subject = TextEditingController();
+  final _discount = TextEditingController(text: '0');
+  final _lines = <DocLine>[];
+  List<Opportunity> _opportunities = [];
+  List<Product> _products = [];
+  String? _opportunityId;
+  String? _opportunityName;
+  String? _companyId;
+  String? _companyName;
+  String? _contactId;
+  String? _contactName;
+  bool _pricesIncludeTax = false;
+  String _discountType = 'PERCENT';
+  bool _loading = true;
+  bool _saving = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _bootstrap();
+  }
+
+  Future<void> _bootstrap() async {
+    try {
+      final opps = await CrmRepo.opportunities();
+      final products = await CrmRepo.products();
+      final companies = await CrmRepo.companies();
+      final contacts = await CrmRepo.contacts();
+      Json? detail;
+      if (widget.existing != null) detail = await CrmRepo.quoteDetail(widget.existing!.id);
+      if (!mounted) return;
+      setState(() {
+        _opportunities = opps;
+        _products = products.where((p) => p.active).toList();
+        if (detail != null) {
+          final doc = detail['document'] as Json;
+          _subject.text = doc['subject']?.toString() ?? '';
+          _opportunityId = doc['opportunityId']?.toString();
+          _companyId = doc['companyId']?.toString();
+          _contactId = doc['contactId']?.toString();
+          _pricesIncludeTax = doc['pricesIncludeTax'] == true;
+          _discountType = doc['discountType']?.toString() ?? 'PERCENT';
+          _discount.text = '${doc['discountValue'] ?? 0}';
+          _lines
+            ..clear()
+            ..addAll((detail['lines'] as List? ?? const []).whereType<Json>().map(DocLine.fromJson));
+        }
+        _opportunityName = opps.where((o) => o.id == _opportunityId).map((o) => o.name).firstOrNull;
+        _companyName = companies.where((c) => c.id == _companyId).map((c) => c.name).firstOrNull;
+        _contactName = contacts.where((c) => c.id == _contactId).map((c) => c.fullName).firstOrNull;
+        _loading = false;
+      });
+    } on ApiException catch (e) {
+      if (mounted) {
+        setState(() => _loading = false);
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _subject.dispose();
+    _discount.dispose();
+    super.dispose();
+  }
+
+  double get _subtotal => _lines.fold(0, (s, l) => s + l.lineTotal);
+
+  double get _discountAmount {
+    final v = double.tryParse(_discount.text) ?? 0;
+    return _discountType == 'PERCENT' ? _subtotal * v / 100 : v;
+  }
+
+  Future<void> _save() async {
+    if (!_form.currentState!.validate()) return;
+    if (_opportunityId == null || _companyId == null) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('A quote needs a related opportunity and a customer')));
+      return;
+    }
+    setState(() => _saving = true);
+    final body = <String, dynamic>{
+      'subject': _subject.text.trim().isEmpty ? null : _subject.text.trim(),
+      'opportunityId': _opportunityId,
+      'companyId': _companyId,
+      'contactId': _contactId,
+      'status': widget.existing?.status ?? 'DRAFT',
+      'pricesIncludeTax': _pricesIncludeTax,
+      'discountType': _discountType,
+      'discountValue': double.tryParse(_discount.text) ?? 0,
+      'lines': [for (var i = 0; i < _lines.length; i++) _lines[i].toJson(i)],
+    };
+    try {
+      await CrmRepo.saveQuote(widget.existing?.id, body);
+      if (mounted) Navigator.pop(context, true);
+    } on ApiException catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final editing = widget.existing != null;
+    return Scaffold(
+      appBar: AppBar(
+        leading: TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Cancel', style: TextStyle(color: AppColors.quotes)),
+        ),
+        leadingWidth: 96,
+        title: Text(editing ? 'Edit quote' : 'Create quote'),
+        actions: [
+          TextButton(
+            onPressed: _saving || _loading ? null : _save,
+            child: _saving
+                ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                : const Text('Save', style: TextStyle(color: AppColors.quotes, fontWeight: FontWeight.w700)),
+          ),
+        ],
+      ),
+      body: _loading
+          ? const Center(child: CircularProgressIndicator())
+          : Form(
+              key: _form,
+              child: ListView(
+                padding: const EdgeInsets.only(bottom: 40),
+                children: [
+                  FormRow(
+                    label: 'Related opportunity',
+                    value: _opportunityName,
+                    required: true,
+                    showChevron: true,
+                    onTap: () async {
+                      final picked = await pickFromList<Opportunity>(context,
+                          title: 'Related opportunity', items: _opportunities, labelOf: (o) => o.name,
+                          idOf: (o) => o.id, selectedId: _opportunityId);
+                      if (picked != null) {
+                        setState(() {
+                          _opportunityId = picked.id;
+                          _opportunityName = picked.name;
+                          _companyId ??= picked.companyId;
+                        });
+                      }
+                    },
+                  ),
+                  FormRow(
+                    label: 'Customer',
+                    value: _companyName,
+                    required: true,
+                    showChevron: true,
+                    onTap: () async {
+                      final list = await CrmRepo.companies();
+                      if (!context.mounted) return;
+                      final picked = await pickFromList<Company>(context,
+                          title: 'Customer', items: list, labelOf: (c) => c.name, idOf: (c) => c.id, selectedId: _companyId);
+                      if (picked != null) {
+                        setState(() {
+                          _companyId = picked.id;
+                          _companyName = picked.name;
+                        });
+                      }
+                    },
+                  ),
+                  FormRow(
+                    label: 'Primary contact',
+                    value: _contactName,
+                    showChevron: true,
+                    onTap: () async {
+                      final list = await CrmRepo.contacts();
+                      if (!context.mounted) return;
+                      final picked = await pickFromList<Contact>(context,
+                          title: 'Primary contact', items: list, labelOf: (c) => c.fullName, idOf: (c) => c.id,
+                          selectedId: _contactId, allowClear: true);
+                      setState(() {
+                        _contactId = picked?.id;
+                        _contactName = picked?.fullName;
+                      });
+                    },
+                  ),
+                  FieldRow(controller: _subject, label: 'Subject'),
+                  const SectionLabel('Order items'),
+                  FormRow(
+                    label: 'Prices are',
+                    value: _pricesIncludeTax ? 'Incl. tax' : 'Excl. tax',
+                    showChevron: true,
+                    onTap: () async {
+                      final v = await pickOption(context, title: 'Prices are',
+                          options: {'EXCL': 'Excl. tax', 'INCL': 'Incl. tax'},
+                          selected: _pricesIncludeTax ? 'INCL' : 'EXCL');
+                      if (v != null) setState(() => _pricesIncludeTax = v == 'INCL');
+                    },
+                  ),
+                  LineEditor(
+                    lines: _lines,
+                    products: _products,
+                    accent: AppColors.quotes,
+                    onChanged: () => setState(() {}),
+                    onAddItem: (ctx, products) => _addItem(ctx, products),
+                  ),
+                  const SectionLabel('Total price'),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
+                    child: Row(
+                      children: [
+                        const Expanded(child: Text('Discount type')),
+                        SegmentedButton<String>(
+                          segments: const [
+                            ButtonSegment(value: 'PERCENT', label: Text('%')),
+                            ButtonSegment(value: 'AMOUNT', label: Text('Amount')),
+                          ],
+                          selected: {_discountType},
+                          onSelectionChanged: (s) => setState(() => _discountType = s.first),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: TextFormField(
+                      controller: _discount,
+                      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                      decoration: const InputDecoration(labelText: 'Discount'),
+                      onChanged: (_) => setState(() {}),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  _TotalsRow(label: 'Subtotal', value: money(_subtotal)),
+                  _TotalsRow(label: 'Discount', value: '−${money(_discountAmount)}'),
+                  _TotalsRow(label: 'Estimated total', value: money(_subtotal - _discountAmount), strong: true),
+                  const Padding(
+                    padding: EdgeInsets.fromLTRB(16, 4, 16, 0),
+                    child: Text('Tax and the final total are recalculated by the server when you save.',
+                        style: TextStyle(color: AppColors.muted, fontSize: 12)),
+                  ),
+                  if (editing) ...[
+                    const SectionLabel('Access rights'),
+                    ListTile(
+                      leading: const Icon(Icons.lock_outline, color: AppColors.access),
+                      title: const Text('Who may access this record?'),
+                      trailing: const Icon(Icons.chevron_right, color: AppColors.muted),
+                      onTap: () => Navigator.of(context).push(slideRoute(
+                        AccessRightsPage(recordType: 'quote', recordId: widget.existing!.id,
+                            title: widget.existing!.subject ?? 'Quote'),
+                      )),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+    );
+  }
+
+  Future<DocLine?> _addItem(BuildContext context, List<Product> products) {
+    return showModalBottomSheet<DocLine>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (ctx) => _NewItemSheet(products: products),
+    );
+  }
+}
+
+class _TotalsRow extends StatelessWidget {
+  final String label;
+  final String value;
+  final bool strong;
+  const _TotalsRow({required this.label, required this.value, this.strong = false});
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(label, style: TextStyle(fontWeight: strong ? FontWeight.w800 : FontWeight.w400)),
+            Text(value, style: TextStyle(fontWeight: strong ? FontWeight.w800 : FontWeight.w600)),
+          ],
+        ),
+      );
+}
+
+/// Pick a product (or type a custom line) and set quantity and price, for a new line.
+class _NewItemSheet extends StatefulWidget {
+  final List<Product> products;
+  const _NewItemSheet({required this.products});
+
+  @override
+  State<_NewItemSheet> createState() => _NewItemSheetState();
+}
+
+class _NewItemSheetState extends State<_NewItemSheet> {
+  String? _productId;
+  final _title = TextEditingController();
+  final _qty = TextEditingController(text: '1');
+  final _price = TextEditingController(text: '0');
+
+  @override
+  void dispose() {
+    _title.dispose();
+    _qty.dispose();
+    _price.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final product = widget.products.where((p) => p.id == _productId).firstOrNull;
+    return Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      child: SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            ListTile(
+              title: Text(product?.name ?? 'Choose a product'),
+              subtitle: Text(product == null ? 'Optional — or type a custom item below' : (product.sku ?? '')),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () async {
+                final picked = await pickFromList<Product>(context,
+                    title: 'Product', items: widget.products, labelOf: (p) => p.name, idOf: (p) => p.id,
+                    selectedId: _productId, subtitleOf: (p) => money(p.unitPrice, p.currency));
+                if (picked != null) {
+                  setState(() {
+                    _productId = picked.id;
+                    _title.text = picked.name;
+                    _price.text = picked.unitPrice.toString();
+                  });
+                }
+              },
+            ),
+            FieldRow(controller: _title, label: 'Description'),
+            FieldRow(controller: _qty, label: 'Quantity', keyboard: const TextInputType.numberWithOptions(decimal: true)),
+            FieldRow(controller: _price, label: 'Unit price', keyboard: const TextInputType.numberWithOptions(decimal: true)),
+            const SizedBox(height: 12),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: FilledButton(
+                style: FilledButton.styleFrom(backgroundColor: AppColors.quotes),
+                onPressed: () => Navigator.pop(
+                  context,
+                  DocLine(
+                    lineType: 'ITEM',
+                    productId: _productId,
+                    title: _title.text.trim(),
+                    quantity: double.tryParse(_qty.text) ?? 1,
+                    unitPrice: double.tryParse(_price.text) ?? 0,
+                  ),
+                ),
+                child: const Text('Add item'),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

@@ -904,7 +904,9 @@
         "ipms:debt_inquiry:read",
         "ipms:portals:read",
         "ipms:architectural_requests:read",
-        "ipms:architectural_requests:create"
+        "ipms:architectural_requests:create",
+        "ipms:cooperative_shares:read",
+        "ipms:coop_board_packets:read"
       ]
     },
     {
@@ -943,6 +945,49 @@
         "ipms:reports:read",
         "ipms:analytics:read",
         "ipms:files:read",
+        "ipms:settings:read"
+      ]
+    },
+    {
+      "code": "IPMS_ROLE_COMMUNITY_ASSOCIATION_MANAGER",
+      "name": "Community Association Manager Permissions",
+      "description": "IPMS permission matrix for role COMMUNITY_ASSOCIATION_MANAGER (Buildium: Community Association Manager)",
+      "permissions": [
+        "ipms:dashboard:read",
+        "ipms:properties:read",
+        "ipms:rental_owners:read",
+        "ipms:associations:read",
+        "ipms:associations:create",
+        "ipms:associations:update",
+        "ipms:associations:export",
+        "ipms:occupants:read",
+        "ipms:occupants:create",
+        "ipms:occupants:update",
+        "ipms:assessments:read",
+        "ipms:assessments:create",
+        "ipms:assessments:update",
+        "ipms:violations:read",
+        "ipms:violations:create",
+        "ipms:violations:update",
+        "ipms:violations:approve",
+        "ipms:architectural_requests:read",
+        "ipms:architectural_requests:create",
+        "ipms:architectural_requests:update",
+        "ipms:architectural_requests:approve",
+        "ipms:accounting:read",
+        "ipms:accounting:export",
+        "ipms:communication:read",
+        "ipms:communication:create",
+        "ipms:tasks:read",
+        "ipms:tasks:create",
+        "ipms:tasks:update",
+        "ipms:files:read",
+        "ipms:files:create",
+        "ipms:files:export",
+        "ipms:reports:read",
+        "ipms:reports:export",
+        "ipms:analytics:read",
+        "ipms:portals:read",
         "ipms:settings:read"
       ]
     }
@@ -986,6 +1031,14 @@
       "description": "Manage properties, tenants, leases, and maintenance",
       "policyGroups": [
         "IPMS_ROLE_PROPERTY_MANAGER"
+      ]
+    },
+    {
+      "code": "COMMUNITY_ASSOCIATION_MANAGER",
+      "name": "Community Association Manager",
+      "description": "Manage associations, owners, violations, architectural requests and association accounts",
+      "policyGroups": [
+        "IPMS_ROLE_COMMUNITY_ASSOCIATION_MANAGER"
       ]
     },
     {
@@ -1062,6 +1115,24 @@
     }
   ],
   "users": [
+    {
+      "id": "13737c05-139e-3707-884a-04674cd562e4",
+      "profileId": "bfa81c86-a4df-3c91-9f0c-69a3d3668bcb",
+      "email": "system@ipms.local",
+      "password": "password",
+      "firstName": "System",
+      "lastName": "Actor",
+      "mobile": "+10000000000",
+      "birthDate": "1970-01-01",
+      "profileSlug": "system",
+      "profileName": "System",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "systemActor": true,
+      "roles": [
+        "SYSTEM_ADMINISTRATOR"
+      ]
+    },
     {
       "email": "admin@ipm-app.com",
       "password": "Admin123!",
@@ -1248,6 +1319,90 @@
       "registrationStatus": "Created",
       "roles": [
         "FIELD_STAFF"
+      ]
+    },
+    {
+      "email": "orgadmin@demo.ayanlab",
+      "password": "password",
+      "firstName": "Ola",
+      "lastName": "Admin",
+      "mobile": "+905551001010",
+      "profileSlug": "orgadmin-demo",
+      "organizationCode": "demo_ayanlab",
+      "tenancy": "ORGANIZATION",
+      "registrationStatus": "Created",
+      "roles": [
+        "ORGANIZATION_ADMINISTRATOR"
+      ]
+    },
+    {
+      "email": "association@demo.ayanlab",
+      "password": "password",
+      "firstName": "Ayla",
+      "lastName": "Komite",
+      "mobile": "+905551001011",
+      "profileSlug": "association-demo",
+      "organizationCode": "demo_ayanlab",
+      "tenancy": "ORGANIZATION",
+      "registrationStatus": "Created",
+      "roles": [
+        "COMMUNITY_ASSOCIATION_MANAGER"
+      ]
+    },
+    {
+      "email": "maintenance@demo.ayanlab",
+      "password": "password",
+      "firstName": "Mert",
+      "lastName": "Bakim",
+      "mobile": "+905551001012",
+      "profileSlug": "maintenance-demo",
+      "organizationCode": "demo_ayanlab",
+      "tenancy": "ORGANIZATION",
+      "registrationStatus": "Created",
+      "roles": [
+        "MAINTENANCE_ORGANIZATION"
+      ]
+    },
+    {
+      "email": "worker@demo.ayanlab",
+      "password": "password",
+      "firstName": "Selin",
+      "lastName": "Usta",
+      "mobile": "+905551001013",
+      "profileSlug": "worker-demo",
+      "organizationCode": "demo_ayanlab",
+      "tenancy": "ORGANIZATION",
+      "registrationStatus": "Created",
+      "roles": [
+        "MAINTENANCE_STAFF"
+      ]
+    },
+    {
+      "email": "vendor@demo.ayanlab",
+      "password": "password",
+      "firstName": "Veli",
+      "lastName": "Tedarik",
+      "mobile": "+905551001014",
+      "profileSlug": "vendor-demo",
+      "organizationCode": "demo_ayanlab",
+      "tenancy": "ORGANIZATION",
+      "registrationStatus": "Created",
+      "roles": [
+        "VENDOR"
+      ]
+    },
+    {
+      "email": "tenant@demo.ayanlab",
+      "password": "password",
+      "firstName": "Tuna",
+      "lastName": "Kiraci",
+      "mobile": "+905551001015",
+      "profileSlug": "tenant-demo",
+      "organizationCode": "demo_ayanlab",
+      "tenancy": "ORGANIZATION",
+      "registrationStatus": "Created",
+      "roles": [
+        "TENANT"
       ]
     }
   ]

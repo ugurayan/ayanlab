@@ -205,7 +205,7 @@ function DocumentVerificationInner() {
                   <select
                     value={pageSize}
                     onChange={handlePageSizeChange}
-                    className="rounded-lg border border-slate-200 px-2 py-1 text-sm bg-white"
+                    className="rounded-lg border border-slate-200 px-2 py-1 text-sm bg-canvas"
                   >
                     <option value={10}>10</option>
                     <option value={25}>25</option>
@@ -273,7 +273,7 @@ function DocumentVerificationInner() {
 
       {/* Review Modal */}
       {showReviewModal && selectedTask && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-overlay/40 p-4">
           <Card className="w-full max-w-3xl max-h-[90vh] overflow-y-auto">
             <CardHeader className="flex flex-row items-center justify-between">
               <CardTitle>{copy.document.modal.title}</CardTitle>

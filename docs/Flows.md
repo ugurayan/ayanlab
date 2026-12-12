@@ -1,101 +1,144 @@
-# AYANLAB PLATFORM
+# AYANLAB PLATFORM BACKEND
 
-## Social login / signup (OAuth Authorization Code)
+## Cross-cutting: client headers (all Core + product APIs)
 
-Applies to all apps that use platform identity (`User` + `UserProfile` in `core`). Providers: **Google**, **Facebook**, **GitHub**, **LinkedIn**.
+Every request carries (see `.cursor/skills/ayanlabs-controller-headers/SKILL.md`):
 
-### Flow
+| Header | Required |
+|--------|----------|
+| `X-Correlation-Id` | Always (request). Same value echoed as `correlationId` on `ApiResponse` (+ `timestamp`). |
+| `X-App-Id` | Always |
+| `X-Client-Type` | Always (`Web` / `Mobile` / …) |
+| `X-Client-Token` | Unless `requireTokens=false` (register/login/public catalog) |
+| `X-Client-Refresh-Token` | Unless `requireTokens=false` |
+| `X-Client-Language` | Optional |
 
-1. UI (login or signup) starts OAuth: `GET /core/api/oauth/{provider}/start?appKey={app}&returnUrl={frontendCallback}`.
-2. Platform stores a signed `state` (appId, returnUrl, nonce) and redirects to the provider consent screen.
-3. Provider redirects back: `GET /core/api/oauth/{provider}/callback?code=&state=`.
-4. Platform exchanges `code` for tokens, loads profile (email, name, avatar, provider user id).
-5. **User resolution (compatible with existing `User` table):**
-   - Look up `UserOauthIdentity` by `(appId, provider, providerUserId)`.
-   - Else if email present: find `User` by `(email, appId)` and **link** a new identity row (no duplicate user).
-   - Else create `User` + default `UserProfile` (same semantics as register: user `isApproved=false`; profile `isApproved=true`, approved by self).
-   - Social-only users get a random unusable password hash (`password` remains NOT NULL).
-   - If the provider asserts a verified email → set `isEmailVerified=true` (and verification timestamp).
-6. Upsert `UserOauthIdentity` (`userId`, `appId`, `provider`, `providerUserId`, optional access/refresh metadata).
-7. Issue platform JWT access + refresh (same shape as `/core/api/login` / register).
-8. Redirect browser to `returnUrl` with tokens (fragment or one-time exchange code) so the SPA can store session and continue (signup wizard cookie / home).
+**Rule:** Product UIs (HRM, PMS, …) **never call Core directly**. They call their product backend (`/{app}/api/...`). Product backends call Core as service-to-service and forward the same headers (including `X-Correlation-Id`) for end-to-end log correlation.
 
-### Data model
+**OAuth exception:** Browser/deep-link Authorization Code redirects may land on Core `/core/api/oauth/**` (IdP callback). Password register/login and day-to-day APIs still go through the product backend.
 
-- **`User`**: unchanged uniqueness `(email, appId)` / `(mobile, appId)`; no provider columns on the user row.
-- **`UserOauthIdentity`** (new): `(appId, provider, providerUserId)` unique → `userId`; supports multiple providers per user.
-- Config (env): client id/secret + redirect URI per provider.
+## Core identity paths
 
-### Security
+| Concern | Path |
+|---------|------|
+| Register | `POST /core/api/user/register` (alias: `POST /core/api/register`) |
+| Login | `POST /core/api/login` |
+| Refresh | `POST /core/api/refresh` |
+| Me / session | `GET /core/api/me` |
+| AuthZ effective | `GET /core/api/authorization/effective` |
+| Email / SMS confirm | `POST /core/api/confirm-email`, `POST /core/api/confirm-sms` |
+| Infra OTP | `POST /core/api/infra/otp/request`, `.../verify` |
+| OAuth | `GET /core/api/oauth/{provider}/start\|callback` |
 
-- `state` validated and single-use; CSRF-safe.
-- Secrets only on platform backend; UI never holds client secrets.
-- Public endpoints: `/core/api/oauth/**/start` and `/callback` (permitAll); all other auth remains JWT-protected.
+---
 
-# AYANLAB HRM
+# AYANLAB PLATFORM UI
+
+Platform admin UI may call `/core/api/**` (same deploy unit as Core). Product apps do not.
+
+**SUPER_ADMIN** (seed: `ugur.ayan@gmail.com` / `superadmin` on app `core`) is Platform/Core god mode only — not HRM/IPMS product bypass. See [`docs/superpowers/specs/2026-12-09-platform-super-admin-design.md`](superpowers/specs/2026-12-09-platform-super-admin-design.md).
+
+---
+
+# AYANLAB HRM BACKEND
 
 ## 0. Cross-app language preference
 
 - Canonical key: **`ayanlab.language`** (codes from `locales/ayanlab-locales.json`).
-- **Web:** persist to `localStorage` and cookie (`path=/`, `SameSite=Lax`, 1 year).
+- **Web:** `localStorage` + cookie (`path=/`, `SameSite=Lax`, 1 year).
 - **Mobile:** SharedPreferences `ayanlab.language` (migrates legacy `app.language`).
-- Legacy web keys still read once then rewritten: `ayanlab.locale`, `language`, `pms.locale`.
-- Login screens (web + mobile) expose a language picker so users can choose before sign-in.
+- Legacy web keys rewritten once: `ayanlab.locale`, `language`, `pms.locale`.
+- Login screens expose a language picker before sign-in.
 
-## 1. Sign Up
+## 1. Sign up (password)
 
-### Path convention
+### Paths
 
-- Platform endpoints (identity + entities) live under **`/core/api/{entity}`**.
-- Signup create: `POST /core/api/register` (app id via header).
+| Actor | Path |
+|-------|------|
+| HRM UI → HRM | `POST /hrm/api/user/register` |
+| HRM → Core | `POST /core/api/user/register` |
 
-### Social buttons (login + signup)
-
-- HRM login/signup screens expose Google, Facebook, GitHub, LinkedIn.
-- Each button opens the platform Authorization Code flow (see **AYANLAB PLATFORM → Social login / signup**):  
-  `GET /core/api/oauth/{provider}/start?appKey=hrm&returnUrl=...`
-- After callback, the SPA stores JWT and either resumes the signup wizard (if profile type / org steps incomplete) or goes to Home.
-- Password signup wizard below remains the email/password path; social and password accounts share the same `User` row when email+appId match (identity linked).
+Same path shape on every product backend: `POST /{app}/api/user/register`.
 
 ### Wizard (HRM UI)
 
-Draft state is stored in a browser cookie (`hrm_signup_v1`) after each successful step.  
-**Create/register runs only on Finish.** Each step has its own client-side validation before Next.
+Draft in cookie `hrm_signup_v1`. **Create runs only on Finish.** Per-step client validation before Next.
 
 #### Step 1 — Account
 
-- User enters: Ad, Soyad, Birthday, Email, Mobile, Password.
-- Validate locally (email, phone, age, password).
-- On Next → save to cookie. No backend create yet.
+Ad, Soyad, Birthday, Email, Mobile, Password → cookie. No backend create yet.
 
 #### Step 2 — Profile type
 
-- Choose **Business** or **Worker** (Employee).
-- On Next → save to cookie.
+Business | Worker → cookie.
 
 #### Step 3a — Business
 
-- Choose **New** or **Existing** organization.
-- **Existing:** search after 3+ characters; show first 10 matching companies; select one; CTA **Finish & Go to Home**.
-- **New:** organization fields required and validated; then **Finish & Go to Home**.
-- On Next / Finish path → save org choice to cookie.
+New vs Existing org. Existing: search ≥3 chars, top 10, Finish. New: org fields, Finish.
 
 #### Step 3b — Worker
 
-- Industry & Job Role screen.
-- Always allow **Skip**.
-- Then **Finish & Go to Home**.
-- Save selections (or skip) to cookie.
+Industry & Job Role (Skip allowed) → Finish.
 
-#### Finish — Create
+#### Finish — Create (HRM orchestration)
 
-1. Read full draft from cookie.
-2. HRM UI calls platform `POST /core/api/register` with account fields + `profileType` (`BUSINESS` | `WORKER`).
-3. **[platform-backend `/core/api/register`]:**
-   - Validate application id from header.
-   - Insert **User**: if `(email, appId)` or `(mobile, appId)` already exists → error.
-   - User flags: `isApproved=false`, `isEmailVerified=false`, `isMobileVerified=false`.
-   - Insert **Profile**: `profileId`, `userId`, `orgId` if any; `isApproved=true`, approved by the new `userId`.
-   - Return JWT access + refresh + user info (`userId`, `profileId`, `orgId`, …).
-4. Using the token, call platform email-validation-send and mobile-validation-send APIs under `/core/api`.
-5. Complete org attach / new-org follow-up if needed; clear signup cookie; go to Home (dashboard).
+1. UI → `POST /hrm/api/user/register` (headers: `X-Correlation-Id`, `X-App-Id`, `X-Client-Type`; no tokens) with account + `profileType` + optional `jobRoleIds` / `experiences` / `industryId`.
+2. **HRM backend:**
+   1. Call Core `POST /core/api/user/register` → User + Profile (`registrationStatus=Pending`, `isApproved=false`) + default `ProfileRole` (`WORKER` or `EMPLOYER`).
+   2. Persist HRM `ProfileJobRole` / `ProfileExperience` for `profileId`.
+   3. Seed `ProfileNotification` (registered + pending approval).
+   4. **Async (soft-fail):** Core OTP email + SMS verification send.
+3. Return tokens + ids; clear signup cookie; navigate Home (menus gated until admin `isApproved=true`).
+4. Email/SMS verify updates User flags only — does **not** unlock menus. See spec `2026-12-09-signup-profile-approval-notifications-design.md`.
+
+### Social buttons
+
+- UI starts OAuth via Core redirect flow (see Platform OAuth). Prefer `appKey=hrm` + return URL into HRM SPA/deep link.
+- After tokens exist, continue wizard or Home like password signup.
+
+## 2. Login
+
+| Actor | Path |
+|-------|------|
+| HRM UI → HRM | `POST /hrm/api/login` |
+| HRM → Core | `POST /core/api/login` |
+
+Response `data` (plus envelope `correlationId`, `timestamp`):
+
+- `accessToken`, `refreshToken`
+- `userId`, `profileId`, `orgId` (if any)
+- `firstName`, `lastName`
+- roles/permissions summary when available
+
+Then forward to Home.
+
+## 3. Home — AuthZ load + Redis
+
+1. Home loads effective authz via HRM: `GET /hrm/api/authorization/snapshot` (cached).
+2. HRM resolves permissions, roles, policy groups:
+   - **Cache hit (Redis, TTL 1 day):** serve without Core.
+   - **Miss / stale `av`:** Core `GET /core/api/authorization/effective`, then write Redis.
+3. Same pattern for other product backends: local Redis authz cache, Core only on miss/stale.
+
+Refresh: UI → `POST /hrm/api/refresh` → Core `/core/api/refresh` (not Core from browser).
+
+---
+
+# AYANLAB HRM UI / MOBILE
+
+- Login/register/refresh/me/authz/places go to **HRM backend** only (`/hrm/api/**`).
+- Always send `X-Correlation-Id`; display/store response `correlationId` when debugging E2E flows.
+- Mobile: same paths against HRM API base; OAuth via system browser → Core start URL → deep link return.
+
+## Mobile signup wizard
+
+Same phases as web (`RegisterPage`):
+
+1. Account — first/last name, birthday (≥18), email, mobile, password, terms. Draft → SharedPreferences `hrm_signup_v1`.
+2. Profile type — Business | Worker.
+3a. Business — New (org name) or Existing (search ≥3 chars); Finish.
+3b. Worker — industry & job role (Skip allowed); Finish.
+4. Finish → `POST /hrm/api/user/register` when `HRM_USE_REMOTE=true`; otherwise demo tokens. Then shell/home.
+
+Create runs only on Finish (no mid-wizard Core/HRM create).

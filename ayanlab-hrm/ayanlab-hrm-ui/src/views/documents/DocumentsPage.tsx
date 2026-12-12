@@ -94,7 +94,7 @@ function DocumentsInner() {
                     return (
                     <div
                       key={file.id}
-                      className="w-36 h-24 rounded-2xl border border-slate-200 bg-white px-3 py-2 flex flex-col justify-between text-left hover:bg-slate-50"
+                      className="w-36 h-24 rounded-2xl border border-slate-200 bg-canvas px-3 py-2 flex flex-col justify-between text-left hover:bg-slate-50"
                       title={copy.files.tooltip
                         .replace("{type}", file.type ?? copy.defaults.document)
                         .replace("{worker}", workerName)

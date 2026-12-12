@@ -338,7 +338,7 @@ export function JobCreationWizard() {
   return (
     <div className="h-screen bg-slate-50 flex overflow-hidden">
       {/* Left Sidebar - Step Navigation */}
-      <aside className="w-64 bg-white border-r border-slate-200 p-6 flex flex-col h-full overflow-hidden">
+      <aside className="w-64 bg-canvas border-r border-slate-200 p-6 flex flex-col h-full overflow-hidden">
         <div className="mb-8">
           <h2 className="text-lg font-semibold text-slate-900">{w.shell.title}</h2>
           <p className="text-sm text-slate-500 mt-1">{w.shell.subtitle}</p>
@@ -410,7 +410,7 @@ export function JobCreationWizard() {
       </main>
 
       {/* Right Sidebar - Help & Support */}
-      <aside className="w-80 bg-white border-l border-slate-200 p-6 hidden xl:block h-full overflow-y-auto">
+      <aside className="w-80 bg-canvas border-l border-slate-200 p-6 hidden xl:block h-full overflow-y-auto">
         <div className="space-y-6">
           <div>
             <h3 className="text-sm font-semibold text-slate-900 mb-2">{w.shell.helpTitle}</h3>

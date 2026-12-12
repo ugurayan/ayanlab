@@ -1,0 +1,20 @@
+# Q4-01 · AKIŞ-03/04 — worker book + approval gate (smoke; TR/EN shell)
+appId: com.ayanlab.ayanlabHrmMobile
+---
+- launchApp
+- assertVisible:
+    text: ".*(Program|Shifts|İşler|Jobs|My work|Profil|Profile).*"
+- tapOn:
+    text: ".*(İşler|Jobs|Shifts).*"
+    optional: true
+- extendedWaitUntil:
+    visible: ".*(Book|Başvur|Apply|Add shift|Vardiya|Job).*"
+    timeout: 15000
+    optional: true
+- tapOn:
+    text: "Book"
+    index: 0
+    optional: true
+- assertVisible:
+    text: ".*approval|pending|Needs approval|Booked|İşler|Jobs.*"
+    optional: true

@@ -110,7 +110,7 @@ export function ColumnsPanel<ColumnId extends string>({
                 onDragStart={(e) => handleDragStart(e, index)}
                 onDragOver={handleDragOver}
                 onDrop={(e) => handleDrop(e, index)}
-                className="flex items-center gap-2 px-3 py-2 bg-white hover:bg-slate-50 transition-colors cursor-grab active:cursor-grabbing"
+                className="flex items-center gap-2 px-3 py-2 bg-canvas hover:bg-slate-50 transition-colors cursor-grab active:cursor-grabbing"
               >
                 <span
                   className="text-slate-400 hover:text-slate-600 touch-none"

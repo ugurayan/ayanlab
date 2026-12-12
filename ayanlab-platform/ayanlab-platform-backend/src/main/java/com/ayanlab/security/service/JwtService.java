@@ -12,6 +12,7 @@ import com.ayanlab.security.util.JwtSigningKeys;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import javax.crypto.SecretKey;
+import java.time.Duration;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -76,14 +77,52 @@ public class JwtService {
         claims.put("roles", roleCodes != null ? new ArrayList<>(roleCodes) : List.of());
         claims.put("permissions", permissionCodes != null ? new ArrayList<>(permissionCodes) : List.of());
         claims.put("policyGroups", policyGroupCodes != null ? new ArrayList<>(policyGroupCodes) : List.of());
+        Object sid = claims.get("sid");
+        String jti = sid != null && !sid.toString().isBlank()
+                ? sid.toString()
+                : UUID.randomUUID().toString();
+        claims.putIfAbsent("sid", jti);
 
         return Jwts.builder()
             .setClaims(claims)
+            .setId(jti)
             .setSubject(user.getId().toString())
             .setIssuedAt(new Date())
             .setExpiration(new Date(System.currentTimeMillis() + accessTokenExpiryMillis(context)))
             .signWith(getSigningKey())
             .compact();
+    }
+
+    public String generateAccessToken(
+            User user,
+            CoreContext context,
+            EffectiveAuthorization authorization,
+            String sessionId
+    ) {
+        if (authorization == null) {
+            Map<String, Object> extra = new HashMap<>();
+            if (sessionId != null) {
+                extra.put("sid", sessionId);
+            }
+            return buildAccessToken(user, context, Set.of(), Set.of(), Set.of(), extra);
+        }
+        Map<String, Object> extraClaims = new HashMap<>();
+        extraClaims.put("appKey", authorization.getAppCode());
+        extraClaims.put(ResourceScopeClaims.CLAIM, ResourceScopeClaims.toClaim(authorization.getResourceScopes()));
+        if (authorization.getAuthzVersion() != null) {
+            extraClaims.put(AuthzVersionChecker.CLAIM, authorization.getAuthzVersion());
+        }
+        if (sessionId != null && !sessionId.isBlank()) {
+            extraClaims.put("sid", sessionId);
+        }
+        return buildAccessToken(
+            user,
+            context,
+            authorization.getRoleCodes() != null ? authorization.getRoleCodes() : Set.of(),
+            authorization.getPermissionCodes() != null ? authorization.getPermissionCodes() : Set.of(),
+            authorization.getPolicyGroupCodes() != null ? authorization.getPolicyGroupCodes() : Set.of(),
+            extraClaims
+        );
     }
 
     /** @deprecated use {@link #generateAccessToken(User, CoreContext, Set, Set, Set)} with permission codes */
@@ -112,19 +151,49 @@ public class JwtService {
             .compact();
     }
 
-    public String generateRefreshToken(User user,  CoreContext context) {
+    public String generateRefreshToken(User user, CoreContext context) {
+        return generateRefreshToken(user, context, UUID.randomUUID().toString());
+    }
+
+    public String generateRefreshToken(User user, CoreContext context, String sessionId) {
+        String sid = sessionId != null && !sessionId.isBlank() ? sessionId : UUID.randomUUID().toString();
         return Jwts.builder()
+                .setId(sid)
                 .setSubject(user.getId().toString())
                 .claim("aid", context.getAppId() != null ? context.getAppId().toString() : null)
                 .claim("uid", user.getId().toString())
                 .claim("pid", context.getProfileId() != null ? context.getProfileId().toString() : null)
                 .claim("oid", context.getOrgId() != null ? context.getOrgId().toString() : null)
                 .claim("type", "refresh")
+                .claim("sid", sid)
                 .claim("platform", context.getClientType() != null ? context.getClientType().name() : ClientTypeEnum.Web.name())
                 .setIssuedAt(new Date())
                 .setExpiration(new Date(System.currentTimeMillis() + secondsToMillis(jwtConfig.getRefreshTokenExpiry())))
                 .signWith(getSigningKey())
                 .compact();
+    }
+
+    public String sessionIdFromToken(String token) {
+        Claims claims = parseToken(token);
+        Object sid = claims.get("sid");
+        if (sid != null && !sid.toString().isBlank()) {
+            return sid.toString();
+        }
+        return claims.getId();
+    }
+
+    public Duration remainingTtl(String token) {
+        Claims claims = parseToken(token);
+        Date exp = claims.getExpiration();
+        if (exp == null) {
+            return Duration.ofHours(1);
+        }
+        long ms = exp.getTime() - System.currentTimeMillis();
+        return ms > 0 ? Duration.ofMillis(ms) : Duration.ofSeconds(1);
+    }
+
+    public Duration refreshTokenTtl() {
+        return Duration.ofSeconds(jwtConfig.getRefreshTokenExpiry());
     }
 
     /** Config values are seconds; {@link Date} expiry offset must be milliseconds. */
@@ -178,11 +247,14 @@ public class JwtService {
             throw new JwtException("Refresh token app id does not match context");
         }
 
+        String sessionId = sessionIdFromToken(refreshToken);
         String newAccess = generateAccessToken(user, context, roles, permissions);
-        String newRefresh = generateRefreshToken(user, context);
+        // Re-bind access jti/sid via refresh path in AuthService; keep map for compatibility.
+        String newRefresh = generateRefreshToken(user, context, sessionId);
         Map<String, String> out = new HashMap<>();
         out.put("accessToken", newAccess);
         out.put("refreshToken", newRefresh);
+        out.put("sessionId", sessionId);
         return out;
     }
 }

@@ -17,7 +17,7 @@ import java.util.Map;
 
 @Slf4j
 @RestController
-@RequestMapping("${ayanlabs.authz-cache.api-base:/auth/api}/authorization")
+@RequestMapping("${ayanlabs.authz-cache.api-base:/core/api}/authorization")
 @RequiredArgsConstructor
 public class ProfileAuthzSnapshotController extends BaseController {
 
@@ -25,7 +25,7 @@ public class ProfileAuthzSnapshotController extends BaseController {
 
     @GetMapping(value = "/snapshot", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<ApiResponse<ProfileAuthzSnapshot>> snapshot(@ClientHeaders ClientHeadersPayload headers) {
-        String path = "${ayanlabs.authz-cache.api-base:/auth/api}/authorization/snapshot";
+        String path = "${ayanlabs.authz-cache.api-base:/core/api}/authorization/snapshot";
         TracedCall call = tracedCall(log, "authorization-snapshot", "GET", path, headers, null, null);
         try {
             AppSecurityContext.AppContext security = AppSecurityContext.get();

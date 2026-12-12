@@ -109,6 +109,7 @@ public class IpmsSignupService implements IIpmsSignupService {
                 false,
                 false,
                 null,
+                null,
                 null
         );
         TokenResponse tokens = authService.register(registerRequest, context);
@@ -592,7 +593,6 @@ public class IpmsSignupService implements IIpmsSignupService {
                 .orgId(profile.getOrganizationId())
                 .userId(user.getId())
                 .clientType(context.getClientType())
-                .clientPlatform(context.getClientPlatform())
                 .correlationId(context.getCorrelationId())
                 .language(context.getLanguage())
                 .build();

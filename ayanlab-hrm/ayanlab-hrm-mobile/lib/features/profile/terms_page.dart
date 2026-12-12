@@ -20,11 +20,11 @@ class TermsPage extends StatelessWidget {
           _link(context, loc.privacyTitle, loc.termsBody),
           _link(
             context,
-            'Third-party services',
-            'Maps, payments, and messaging providers process data under their own terms when those features are connected.',
+            loc.termsThirdPartyTitle,
+            loc.termsThirdPartyBody,
           ),
           const SizedBox(height: 16),
-          Text('© AyanLab. All rights reserved.', style: S.caption(context)),
+          Text(loc.uiAyanlabAllRightsReserved, style: S.caption(context)),
         ],
       ),
     );

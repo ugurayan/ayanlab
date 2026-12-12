@@ -3,11 +3,11 @@ import { columnMessages } from "./columnMessages";
 import { localeDisplayName, orderedLocales } from "./localeCatalog";
 import { LOCALES, LOCALE_META, type Locale } from "./localeCatalog";
 import { messages } from "./messages";
+import { persistLocale, readLocale as readPersistedLocale } from "./localePersistence";
 
 export type Theme = "light" | "dark";
 
 const THEME_KEY = "ayanlab.theme";
-const LOCALE_KEY = "ayanlab.locale";
 
 type Ctx = {
   theme: Theme;
@@ -25,9 +25,12 @@ function readTheme(): Theme {
   return v === "dark" ? "dark" : "light";
 }
 
-function readLocale(): Locale {
-  const v = localStorage.getItem(LOCALE_KEY);
-  return LOCALES.includes(v as Locale) ? (v as Locale) : "en";
+function isLocale(code: string): code is Locale {
+  return LOCALES.includes(code as Locale);
+}
+
+function resolveLocale(): Locale {
+  return readPersistedLocale(isLocale, "en") as Locale;
 }
 
 function applyDoc(theme: Theme, locale: Locale) {
@@ -38,10 +41,11 @@ function applyDoc(theme: Theme, locale: Locale) {
 
 export function PreferencesProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(() => (typeof document === "undefined" ? "light" : readTheme()));
-  const [locale, setLocaleState] = useState<Locale>(() => (typeof document === "undefined" ? "en" : readLocale()));
+  const [locale, setLocaleState] = useState<Locale>(() => (typeof document === "undefined" ? "en" : resolveLocale()));
 
   useEffect(() => {
     applyDoc(theme, locale);
+    persistLocale(locale);
   }, [theme, locale]);
 
   const setTheme = useCallback((next: Theme) => {
@@ -50,8 +54,9 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const setLocale = useCallback((next: Locale) => {
+    if (!isLocale(next)) return;
     setLocaleState(next);
-    localStorage.setItem(LOCALE_KEY, next);
+    persistLocale(next);
   }, []);
 
   const t = useCallback(

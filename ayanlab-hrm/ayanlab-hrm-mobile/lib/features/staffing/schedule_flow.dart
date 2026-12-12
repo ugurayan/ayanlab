@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'staffing_chrome.dart';
 import 'staffing_store.dart';
 import 'staffing_theme.dart';
+import 'package:ayanlab_hrm_mobile/core/l10n/app_localizations.dart';
 
 class ShiftsPage extends StatelessWidget {
   const ShiftsPage({super.key, this.finishPops = false});
@@ -12,16 +13,17 @@ class ShiftsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final store = context.watch<StaffingStore>();
     final shifts = store.draft.shifts;
-    final countLabel = shifts.length == 1 ? '1 shift' : '${shifts.length} shifts';
+    final countLabel = AppLocalizations.of(context)!.shiftsCountLabel(shifts.length);
     return FlowPage(
-      title: 'Shifts',
+      title: loc.findShifts,
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
         children: [
           AddRow(
-            label: 'Add shift',
+            label: loc.uiAddShift,
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute<void>(builder: (_) => const NewShiftPage()),
             ),
@@ -42,7 +44,7 @@ class ShiftsPage extends StatelessWidget {
                           style: S.body(context),
                         ),
                         Text(
-                          '${hhmm(shift.startMin)} – ${hhmm(shift.endMin)}, ${breakLabel(shift.breakMin)}',
+                          '${hhmm(shift.startMin)} – ${hhmm(shift.endMin)}, ${breakLabel(AppLocalizations.of(context)!, shift.breakMin)}',
                           style: S.caption(context),
                         ),
                         const SizedBox(height: 4),
@@ -51,7 +53,7 @@ class ShiftsPage extends StatelessWidget {
                             Icon(Icons.person_outline, size: 16, color: S.muted(context)),
                             const SizedBox(width: 4),
                             Text(
-                              '${shift.workers} workers needed',
+                              AppLocalizations.of(context)!.workersNeeded(shift.workers),
                               style: S.caption(context),
                             ),
                           ],
@@ -71,7 +73,7 @@ class ShiftsPage extends StatelessWidget {
         ],
       ),
       footer: StaffFooter(
-        label: 'CONTINUE',
+        label: loc.uiContinue2,
         caption: shifts.isEmpty ? null : countLabel,
         onPressed: shifts.isEmpty
             ? null
@@ -127,16 +129,17 @@ class _NewShiftPageState extends State<NewShiftPage> {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final store = context.read<StaffingStore>();
     final valid = _work > 0 && _workers > 0;
     final hours = _work <= 0 ? 0 : _work / 60;
     return FlowPage(
-      title: 'New shift',
+      title: loc.uiNewShift,
       closeIcon: true,
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
-          Text('Date', style: S.body(context)),
+          Text(loc.uiDate, style: S.body(context)),
           const SizedBox(height: 8),
           InkWell(
             onTap: () async {
@@ -162,19 +165,19 @@ class _NewShiftPageState extends State<NewShiftPage> {
           Row(
             children: [
               _Spinner(
-                label: 'Start',
+                label: loc.uiStart,
                 value: hhmm(_start),
                 onUp: () => _step(() => _start = (_start + 15).clamp(0, 23 * 60 + 45)),
                 onDown: () => _step(() => _start = (_start - 15).clamp(0, 23 * 60 + 45)),
               ),
               _Spinner(
-                label: 'Finish',
+                label: loc.uiFinish,
                 value: hhmm(_end),
                 onUp: () => _step(() => _end = (_end + 15).clamp(15, 24 * 60)),
                 onDown: () => _step(() => _end = (_end - 15).clamp(15, 24 * 60)),
               ),
               _Spinner(
-                label: 'Break',
+                label: loc.uiBreak,
                 value: hhmm(_break),
                 onUp: () => _step(() => _break = (_break + 15).clamp(0, 180)),
                 onDown: () => _step(() => _break = (_break - 15).clamp(0, 180)),
@@ -182,7 +185,7 @@ class _NewShiftPageState extends State<NewShiftPage> {
             ],
           ),
           const SizedBox(height: 20),
-          Text('Workers', style: S.body(context)),
+          Text(loc.workers, style: S.body(context)),
           const SizedBox(height: 8),
           Row(
             children: [
@@ -209,7 +212,7 @@ class _NewShiftPageState extends State<NewShiftPage> {
           const SizedBox(height: 12),
           Row(
             children: [
-              Expanded(child: Text('Add a purchase order number', style: S.body(context))),
+              Expanded(child: Text(loc.uiAddAPurchaseOrderNumber, style: S.body(context))),
               StaffSwitch(value: _poOn, onChanged: (value) => setState(() => _poOn = value)),
             ],
           ),
@@ -217,17 +220,17 @@ class _NewShiftPageState extends State<NewShiftPage> {
             const SizedBox(height: 8),
             TextField(
               controller: _po,
-              decoration: staffField(context, hint: 'PO number'),
+              decoration: staffField(context, hint: loc.uiPoNumber),
             ),
           ],
         ],
       ),
       footer: StaffFooter(
-        label: 'CREATE SHIFT',
+        label: loc.uiCreateShift,
         filled: true,
         caption: valid
-            ? '${hours.toStringAsFixed(hours == hours.roundToDouble() ? 0 : 1)} h total work time'
-            : 'Finish must be after the break',
+            ? AppLocalizations.of(context)!.totalWorkTime(hours.toStringAsFixed(hours == hours.roundToDouble() ? 0 : 1))
+            : AppLocalizations.of(context)!.finishAfterBreak,
         onPressed: valid
             ? () {
                 store.addShift(
@@ -295,9 +298,10 @@ class ContactsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final store = context.watch<StaffingStore>();
     return FlowPage(
-      title: 'Contact person',
+      title: loc.uiContactPerson,
       actions: [
         IconButton(
           onPressed: () => _add(context),
@@ -334,7 +338,7 @@ class ContactsPage extends StatelessWidget {
         ],
       ),
       footer: StaffFooter(
-        label: 'CONTINUE',
+        label: loc.uiContinue2,
         onPressed: store.draft.contactId.isEmpty
             ? null
             : () => Navigator.of(context).push(
@@ -345,29 +349,30 @@ class ContactsPage extends StatelessWidget {
   }
 
   Future<void> _add(BuildContext context) async {
+    final loc = AppLocalizations.of(context)!;
     final name = TextEditingController();
     final email = TextEditingController();
     final store = context.read<StaffingStore>();
     await showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('New contact'),
+        title: Text(loc.uiNewContact),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            TextField(controller: name, decoration: const InputDecoration(labelText: 'Name')),
-            TextField(controller: email, decoration: const InputDecoration(labelText: 'Email')),
+            TextField(controller: name, decoration: InputDecoration(labelText: loc.uiName)),
+            TextField(controller: email, decoration: InputDecoration(labelText: loc.emailHint)),
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(loc.cancel)),
           TextButton(
             onPressed: () {
               if (name.text.trim().isEmpty || !email.text.contains('@')) return;
               store.addContact(name.text.trim(), email.text.trim());
               Navigator.pop(context);
             },
-            child: const Text('Add'),
+            child: Text(loc.uiAdd),
           ),
         ],
       ),
@@ -412,13 +417,14 @@ class _AboutPageState extends State<AboutPage> {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final store = context.watch<StaffingStore>();
     return FlowPage(
-      title: 'Tell us about the job',
+      title: loc.uiTellUsAboutTheJob,
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
-          Text('Job name', style: S.body(context)),
+          Text(loc.uiJobName, style: S.body(context)),
           const SizedBox(height: 8),
           TextField(
             controller: _name,
@@ -431,8 +437,8 @@ class _AboutPageState extends State<AboutPage> {
           const SizedBox(height: 16),
           Row(
             children: [
-              Expanded(child: Text('Job description', style: S.body(context))),
-              Text('Optional', style: S.caption(context)),
+              Expanded(child: Text(loc.uiJobDescription, style: S.body(context))),
+              Text(loc.uiOptional, style: S.caption(context)),
             ],
           ),
           const SizedBox(height: 8),
@@ -444,7 +450,7 @@ class _AboutPageState extends State<AboutPage> {
             onChanged: (value) => store.draft.summary = value,
           ),
           const SizedBox(height: 16),
-          Text('Health & safety risks', style: S.body(context)),
+          Text(loc.uiHealthSafetyRisks, style: S.body(context)),
           const SizedBox(height: 8),
           TextField(
             controller: _safety,
@@ -457,20 +463,20 @@ class _AboutPageState extends State<AboutPage> {
             },
           ),
           AddRow(
-            label: store.draft.pdfAttached ? 'Brief attached' : 'Attach PDF instructions',
+            label: store.draft.pdfAttached ? loc.uiBriefAttached : loc.uiAttachPdfInstructions,
             onTap: () {
               store.draft.pdfAttached = !store.draft.pdfAttached;
               store.touch();
             },
           ),
           Text(
-            'A short brief helps hired people prepare. This demo stores the attachment flag only.',
+            loc.uiAShortBriefHelpsHired,
             style: S.caption(context),
           ),
         ],
       ),
       footer: StaffFooter(
-        label: 'CONTINUE',
+        label: loc.uiContinue2,
         onPressed: _ready
             ? () {
                 store.draft
@@ -499,13 +505,114 @@ class AutoHirePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final store = context.watch<StaffingStore>();
     final draft = store.draft;
+    final allMatching = draft.hiringVisibility != 'selected_only';
     return FlowPage(
-      title: 'Auto-hire',
+      title: loc.uiHiringOptions,
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
         children: [
+          Row(
+            children: [
+              Icon(Icons.work_outline, color: S.ink(context)),
+              const SizedBox(width: 8),
+              Text(loc.uiHiringOptions, style: S.section(context)),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            loc.uiOpenYourJobToAll,
+            style: S.caption(context),
+          ),
+          const SizedBox(height: 16),
+          Text(loc.uiShowJobTo, style: S.body(context).copyWith(fontWeight: FontWeight.w700)),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              Expanded(
+                child: _VisibilityCard(
+                  icon: Icons.public,
+                  title: loc.uiAllMatchingWorkers,
+                  detail: AppLocalizations.of(context)!.notifyFavouritesNow,
+                  recommended: true,
+                  selected: allMatching,
+                  onTap: () {
+                    draft.hiringVisibility = 'all_matching';
+                    store.touch();
+                  },
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: _VisibilityCard(
+                  icon: Icons.lock_outline,
+                  title: loc.uiSelectedWorkersOnly,
+                  detail: AppLocalizations.of(context)!.inviteWorkersPools,
+                  selected: !allMatching,
+                  onTap: () {
+                    draft.hiringVisibility = 'selected_only';
+                    store.touch();
+                  },
+                ),
+              ),
+            ],
+          ),
+          if (!allMatching) ...[
+            const SizedBox(height: 16),
+            Text(loc.uiPrivatePool, style: S.caption(context)),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final pool in ['Favourites (11)', 'Previously hired (534)'])
+                  FilterChip(
+                    label: Text(pool.startsWith('Favourites') ? AppLocalizations.of(context)!.poolFavourites : AppLocalizations.of(context)!.poolPreviouslyHired),
+                    selected: draft.selectedWorkerPools.any((p) => pool.startsWith(p)),
+                    onSelected: (on) {
+                      final key = pool.split(' ').first;
+                      if (on) {
+                        draft.selectedWorkerPools.add(key);
+                      } else {
+                        draft.selectedWorkerPools.remove(key);
+                      }
+                      store.touch();
+                    },
+                  ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Text(loc.uiWorker, style: S.caption(context)),
+            const SizedBox(height: 8),
+            FilterChip(
+              label: const Text('Mark Bark'),
+              selected: draft.selectedWorkerNames.contains('Mark Bark'),
+              onSelected: (on) {
+                if (on) {
+                  draft.selectedWorkerNames.add('Mark Bark');
+                } else {
+                  draft.selectedWorkerNames.remove('Mark Bark');
+                }
+                store.touch();
+              },
+            ),
+            const SizedBox(height: 12),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: const Color(0xFFE8F1FB),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Text(
+                loc.ui5OfTheseWorkersAre,
+                style: S.caption(context).copyWith(color: const Color(0xFF0037B0)),
+              ),
+            ),
+          ],
+          const SizedBox(height: 20),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -517,23 +624,27 @@ class AutoHirePage extends StatelessWidget {
                       crossAxisAlignment: WrapCrossAlignment.center,
                       spacing: 8,
                       children: [
-                        Text('Auto-hire', style: S.body(context).copyWith(fontWeight: FontWeight.w700)),
+                        Text(loc.uiAutoHire, style: S.body(context).copyWith(fontWeight: FontWeight.w700)),
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                           decoration: BoxDecoration(
-                            border: Border.all(color: const Color(0xFF2563EB)),
+                            border: Border.all(color: const Color(0xFF0037B0)),
                             borderRadius: BorderRadius.circular(4),
                           ),
-                          child: const Text(
-                            'RECOMMENDED',
-                            style: TextStyle(color: Color(0xFF2563EB), fontSize: 11, fontWeight: FontWeight.w700),
+                          child: Text(
+                            loc.uiRecommended,
+                            style: TextStyle(
+                              color: Color(0xFF0037B0),
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
                         ),
                       ],
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'Hire suitable people automatically so the shift fills without a manual review.',
+                      loc.uiHireSuitablePeopleAutomaticallySo,
                       style: S.caption(context),
                     ),
                   ],
@@ -548,11 +659,11 @@ class AutoHirePage extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 16),
           _PoolTile(
             icon: Icons.verified_user_outlined,
-            title: 'Trusted workers',
-            detail: 'Favourites and people with strong ratings for this role.',
+            title: loc.uiTrustedWorkers,
+            detail: AppLocalizations.of(context)!.favouritesRatingsDetail,
             selected: draft.pool == 'trusted',
             onTap: draft.autoHire
                 ? () {
@@ -563,8 +674,8 @@ class AutoHirePage extends StatelessWidget {
           ),
           _PoolTile(
             icon: Icons.work_outline,
-            title: 'Selected workers only',
-            detail: 'Only people you have worked with before can be auto-hired.',
+            title: loc.uiSelectedWorkersOnly,
+            detail: AppLocalizations.of(context)!.autoHireRestrictionDetail,
             selected: draft.pool == 'selected',
             onTap: draft.autoHire
                 ? () {
@@ -576,7 +687,7 @@ class AutoHirePage extends StatelessWidget {
         ],
       ),
       footer: StaffFooter(
-        label: 'CONTINUE',
+        label: loc.uiContinue2,
         onPressed: () {
           if (finishPops) {
             if (store.editingJobId != null) {
@@ -593,6 +704,79 @@ class AutoHirePage extends StatelessWidget {
             );
           }
         },
+      ),
+    );
+  }
+}
+
+class _VisibilityCard extends StatelessWidget {
+  const _VisibilityCard({
+    required this.icon,
+    required this.title,
+    required this.detail,
+    required this.selected,
+    required this.onTap,
+    this.recommended = false,
+  });
+
+  final IconData icon;
+  final String title;
+  final String detail;
+  final bool selected;
+  final bool recommended;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+    return Material(
+      color: selected ? S.accent.withValues(alpha: 0.06) : S.bg(context),
+      borderRadius: BorderRadius.circular(12),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(12),
+        child: Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+              color: selected ? S.accent : S.line(context),
+              width: selected ? 2 : 1,
+            ),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(icon, size: 18, color: selected ? S.accent : S.ink(context)),
+                  const Spacer(),
+                  Icon(
+                    selected ? Icons.radio_button_checked : Icons.radio_button_off,
+                    color: selected ? S.accent : S.muted(context),
+                    size: 20,
+                  ),
+                ],
+              ),
+              if (recommended) ...[
+                const SizedBox(height: 6),
+                Text(
+                  loc.uiRecommended,
+                  style: TextStyle(
+                    color: S.accent,
+                    fontSize: 10,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0.4,
+                  ),
+                ),
+              ],
+              const SizedBox(height: 6),
+              Text(title, style: S.body(context).copyWith(fontWeight: FontWeight.w700, fontSize: 13)),
+              const SizedBox(height: 4),
+              Text(detail, style: S.caption(context).copyWith(fontSize: 11)),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -648,19 +832,20 @@ class OverviewPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final store = context.watch<StaffingStore>();
     final draft = store.draft;
     final dress = store.dressById(draft.dressId);
     final site = store.worksiteById(draft.locationId);
     return FlowPage(
-      title: 'Overview',
+      title: loc.uiOverview,
       closeIcon: true,
       onClose: () => _close(context),
       actions: [
         if (!readOnly)
           TextButton(
             onPressed: () => _close(context),
-            child: const Text('Discard'),
+            child: Text(loc.uiDiscard),
           ),
       ],
       body: ListView(
@@ -679,27 +864,48 @@ class OverviewPage extends StatelessWidget {
             Text(draft.clothingNote.trim(), style: S.body(context)),
           ],
           const SizedBox(height: 16),
-          Text(draft.name.isEmpty ? draft.roles.join(', ') : draft.name, style: S.section(context).copyWith(fontSize: 22)),
+          Text(loc.uiJobTitle, style: S.caption(context)),
+          Text(
+            draft.name.isEmpty ? draft.roles.join(', ') : draft.name,
+            style: S.section(context).copyWith(fontSize: 22),
+          ),
           const SizedBox(height: 4),
           Text(draft.roles.join(' · '), style: S.body(context)),
-          Text('${money(draft.wage)}/h wage · ${money(draft.cost)}/h cost', style: S.caption(context)),
+          const SizedBox(height: 14),
+          Text(loc.uiHourlyRate, style: S.caption(context)),
+          Text(
+            AppLocalizations.of(context)!.perHourWage(money(draft.wage)),
+            style: S.body(context).copyWith(fontWeight: FontWeight.w700, fontSize: 18),
+          ),
+          Text(AppLocalizations.of(context)!.perHourCost(money(draft.cost)), style: S.caption(context)),
+          const SizedBox(height: 14),
+          Text(loc.uiLocation, style: S.caption(context)),
           if (site != null) ...[
-            const SizedBox(height: 8),
-            Text(site.name, style: S.body(context).copyWith(fontWeight: FontWeight.w600)),
+            Text(site.name, style: S.body(context).copyWith(fontWeight: FontWeight.w700)),
             Text(site.address, style: S.caption(context)),
-          ],
+          ] else
+            Text(loc.uiNoWorksiteSelected, style: S.caption(context).copyWith(color: S.danger)),
           if (draft.locationNotes.trim().isNotEmpty)
             Text(draft.locationNotes.trim(), style: S.caption(context)),
+          const SizedBox(height: 8),
+          Text(
+            draft.hiringVisibility == 'selected_only'
+                ? AppLocalizations.of(context)!.uiVisibilitySelectedWorkersOnly
+                : AppLocalizations.of(context)!.uiVisibilityAllMatchingWorkers,
+            style: S.caption(context),
+          ),
+          if (draft.autoHire)
+            Text(AppLocalizations.of(context)!.autoHireEnabledPool(draft.pool), style: S.caption(context)),
           if (draft.certificates.isNotEmpty) ...[
             const SizedBox(height: 8),
-            Text('Certificates: ${draft.certificates.join(', ')}', style: S.caption(context)),
+            Text(AppLocalizations.of(context)!.certificatesList(draft.certificates.join(', ')), style: S.caption(context)),
           ],
           const SizedBox(height: 18),
           Row(
             children: [
               Expanded(
                 child: Text(
-                  'Schedule (${draft.shifts.length} ${draft.shifts.length == 1 ? 'shift' : 'shifts'})',
+                  AppLocalizations.of(context)!.scheduleWithShifts(AppLocalizations.of(context)!.shiftsCountLabel(draft.shifts.length)),
                   style: S.section(context),
                 ),
               ),
@@ -709,7 +915,7 @@ class OverviewPage extends StatelessWidget {
                     builder: (_) => const ShiftsPage(finishPops: true),
                   ),
                 ),
-                child: const Text('Edit'),
+                child: Text(loc.uiEdit),
               ),
             ],
           ),
@@ -724,10 +930,10 @@ class OverviewPage extends StatelessWidget {
                     style: S.body(context),
                   ),
                   Text(
-                    '${hhmm(shift.startMin)} – ${hhmm(shift.endMin)}, ${breakLabel(shift.breakMin)}',
+                    '${hhmm(shift.startMin)} – ${hhmm(shift.endMin)}, ${breakLabel(AppLocalizations.of(context)!, shift.breakMin)}',
                     style: S.caption(context),
                   ),
-                  Text('${shift.workers} workers needed', style: S.caption(context)),
+                  Text(AppLocalizations.of(context)!.workersNeeded(shift.workers), style: S.caption(context)),
                 ],
               ),
             ),
@@ -736,11 +942,11 @@ class OverviewPage extends StatelessWidget {
       footer: readOnly
           ? null
           : StaffFooter(
-              label: 'PUBLISH JOB',
+              label: loc.uiPublishJob,
               filled: true,
               caption: money(draft.estimatedTotal),
               secondary: Text(
-                draft.estimatedTotal == 0 ? 'Add a shift to estimate the cost' : 'Estimated total cost',
+                draft.estimatedTotal == 0 ? AppLocalizations.of(context)!.addShiftToEstimate : AppLocalizations.of(context)!.estimatedTotalCost,
                 style: S.caption(context),
               ),
               onPressed: draft.shifts.isEmpty || draft.roles.isEmpty

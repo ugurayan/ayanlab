@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
 
-import 'staffing_theme.dart';
+import '../../core/api/api_config.dart';
+import '../../core/api/hrm_api_client.dart';
+import '../../core/api/hrm_api_clients.dart';
+import '../../core/events/app_event_bus.dart';
+import 'staffing_api.dart';
+import '../../core/format/money.dart';
 
 const kJobRoute = '/job';
 const kCompanyName = 'Ayan Kitchen';
@@ -172,6 +177,8 @@ class StaffJob {
     required this.contactName,
     required this.contactEmail,
     this.status = 'open',
+    this.remoteId,
+    this.hiringVisibility = 'all_matching',
   });
 
   final String id;
@@ -192,6 +199,143 @@ class StaffJob {
   String contactName;
   String contactEmail;
   String status;
+  /// Backend Job UUID when synced via StaffingApi.
+  String? remoteId;
+  /// `all_matching` | `selected_only`
+  String hiringVisibility;
+
+  Map<String, dynamic> toRemotePayload() => {
+        'id': id,
+        'publicId': publicId,
+        'name': name,
+        'roles': roles,
+        'summary': summary,
+        'safety': safety,
+        'wage': wage,
+        'locationName': locationName,
+        'locationAddress': locationAddress,
+        'dressId': dressId,
+        'clothingNote': clothingNote,
+        'autoHire': autoHire,
+        'pool': pool,
+        'hiringVisibility': hiringVisibility,
+        'contactName': contactName,
+        'contactEmail': contactEmail,
+        'status': status,
+        'shifts': [
+          for (final s in shifts)
+            {
+              'id': s.id,
+              'date': s.date.toIso8601String(),
+              'startMin': s.startMin,
+              'endMin': s.endMin,
+              'breakMin': s.breakMin,
+              'workers': s.workers,
+              'po': s.po,
+            },
+        ],
+        'applicants': [
+          for (final a in applicants)
+            {
+              'id': a.id,
+              'name': a.name,
+              'role': a.role,
+              'rating': a.rating,
+              'reviews': a.reviews,
+              'wageLabel': a.wageLabel,
+              'favouriteOf': a.favouriteOf,
+              'travel': a.travel,
+              'email': a.email,
+              'phone': a.phone,
+              'area': a.area,
+              'about': a.about,
+              'status': a.status,
+              'saved': a.saved,
+            },
+        ],
+      };
+
+  static StaffJob? fromRemotePayload(Map<String, dynamic> json) {
+    final id = json['id']?.toString();
+    if (id == null) return null;
+    final shiftsRaw = json['shifts'];
+    final shifts = <ShiftSlot>[];
+    if (shiftsRaw is List) {
+      for (final row in shiftsRaw) {
+        if (row is! Map) continue;
+        final date = DateTime.tryParse(row['date']?.toString() ?? '');
+        if (date == null) continue;
+        shifts.add(
+          ShiftSlot(
+            id: row['id']?.toString() ??
+                'shift-${date.millisecondsSinceEpoch}-${shifts.length}',
+            date: dateOnly(date),
+            startMin: (row['startMin'] as num?)?.toInt() ?? 540,
+            endMin: (row['endMin'] as num?)?.toInt() ?? 1080,
+            breakMin: (row['breakMin'] as num?)?.toInt() ?? 60,
+            workers: (row['workers'] as num?)?.toInt() ?? 1,
+            po: row['po']?.toString() ?? '',
+          ),
+        );
+      }
+    }
+    return StaffJob(
+      id: id,
+      publicId: json['publicId']?.toString() ?? id,
+      name: json['name']?.toString() ?? 'Job',
+      roles: [
+        for (final r in (json['roles'] as List? ?? const [])) r.toString(),
+      ],
+      summary: json['summary']?.toString() ?? '',
+      safety: json['safety']?.toString() ?? '',
+      wage: (json['wage'] as num?)?.toDouble() ?? 0,
+      locationName: json['locationName']?.toString() ?? '',
+      locationAddress: json['locationAddress']?.toString() ?? '',
+      dressId: json['dressId']?.toString() ?? 'smart-casual',
+      clothingNote: json['clothingNote']?.toString() ?? '',
+      shifts: shifts,
+      applicants: _applicantsFromRemote(json['applicants']),
+      autoHire: json['autoHire'] == true,
+      pool: json['pool']?.toString() ?? 'trusted',
+      contactName: json['contactName']?.toString() ?? '',
+      contactEmail: json['contactEmail']?.toString() ?? '',
+      status: json['status']?.toString() ?? 'open',
+      remoteId: json['remoteId']?.toString(),
+      hiringVisibility: json['hiringVisibility']?.toString() ?? 'all_matching',
+    );
+  }
+
+  static List<Applicant> _applicantsFromRemote(Object? raw) {
+    if (raw is! List) return const [];
+    final out = <Applicant>[];
+    for (final row in raw) {
+      if (row is! Map) continue;
+      out.add(
+        Applicant(
+          id: row['id']?.toString() ?? 'app-${out.length}',
+          name: row['name']?.toString() ?? 'Applicant',
+          role: row['role']?.toString() ?? '',
+          rating: (row['rating'] as num?)?.toDouble() ?? 0,
+          reviews: (row['reviews'] as num?)?.toInt() ?? 0,
+          wageLabel: row['wageLabel']?.toString() ?? '',
+          favouriteOf: (row['favouriteOf'] as num?)?.toInt() ?? 0,
+          travel: row['travel']?.toString() ?? '',
+          email: row['email']?.toString() ?? '',
+          phone: row['phone']?.toString() ?? '',
+          area: row['area']?.toString() ?? '',
+          about: row['about']?.toString() ?? '',
+          softSkills: const [],
+          skills: const [],
+          languages: const [],
+          history: const [],
+          documents: const [],
+          status: row['status']?.toString() ?? 'applied',
+          saved: row['saved'] == true,
+        ),
+      );
+    }
+    return out;
+  }
 
   double get cost => (wage * 1.43 * 100).roundToDouble() / 100;
 
@@ -236,6 +380,11 @@ class JobDraft {
   String name = '';
   String summary = '';
   String safety = '';
+  String industry = '';
+  String description = '';
+  String contractType = 'hourly';
+  /// Mirrors HRM UI Step 7 staffSelectionType.
+  String staffSelectionType = 'smart-assign';
   List<String> roles = [];
   double wage = 32;
   String locationId = '';
@@ -251,6 +400,10 @@ class JobDraft {
   String contactId = '';
   bool autoHire = true;
   String pool = 'trusted';
+  /// `all_matching` | `selected_only`
+  String hiringVisibility = 'all_matching';
+  final Set<String> selectedWorkerPools = {'Favourites', 'Previously hired'};
+  final Set<String> selectedWorkerNames = {};
   bool pdfAttached = false;
 
   double get cost => (wage * 1.43 * 100).roundToDouble() / 100;
@@ -268,17 +421,17 @@ const worksites = <Worksite>[
   Worksite(
     id: 'loc-limmat',
     name: 'Ayan Kitchen',
-    address: 'Limmatquai 80, 8001 Zurich',
+    address: '350 5th Ave, New York, NY 10118',
   ),
   Worksite(
     id: 'loc-bahnhof',
     name: 'Ayan Brasserie',
-    address: 'Bahnhofstrasse 14, 8001 Zurich',
+    address: '1 Market St, San Francisco, CA 94105',
   ),
   Worksite(
     id: 'loc-sihl',
-    name: 'Sihl Events',
-    address: 'Sihlstrasse 22, 8001 Zurich',
+    name: 'Hudson Events',
+    address: '233 S Wacker Dr, Chicago, IL 60606',
   ),
 ];
 
@@ -548,21 +701,128 @@ const stopReasons = [
 ];
 
 class StaffingStore extends ChangeNotifier {
-  StaffingStore() {
+  StaffingStore({HrmApiClient? client}) {
+    _api = StaffingApi(client ?? HrmApiClients.shared);
     _seed();
+    if (ApiConfig.useRemote) {
+      // ignore: discarded_futures
+      refreshFromApi();
+    }
   }
 
+  late final StaffingApi _api;
   final jobs = <StaffJob>[];
   final hours = <HourEntry>[];
   final contacts = <SiteContact>[];
   final draft = JobDraft();
   DateTime selectedDay = dateOnly(DateTime.now());
   String? editingJobId;
+  String? lastSyncError;
+  bool syncing = false;
 
   int _seq = 1;
   String _id(String prefix) => '$prefix-${_seq++}';
 
   void touch() => notifyListeners();
+
+  /// Pulls staffing jobs wrapped in Job.details (no-op when remote off).
+  Future<void> refreshFromApi() async {
+    if (!_api.enabled) return;
+    syncing = true;
+    lastSyncError = null;
+    notifyListeners();
+    try {
+      final remote = await _api.listStaffingJobs();
+      for (final row in remote) {
+        final parsed = StaffJob.fromRemotePayload(row);
+        if (parsed == null) continue;
+        final existing = jobById(parsed.id);
+        if (existing == null) {
+          jobs.insert(0, parsed);
+        } else {
+          existing
+            ..name = parsed.name
+            ..roles = parsed.roles
+            ..summary = parsed.summary
+            ..wage = parsed.wage
+            ..locationName = parsed.locationName
+            ..locationAddress = parsed.locationAddress
+            ..status = parsed.status
+            ..autoHire = parsed.autoHire
+            ..pool = parsed.pool
+            ..hiringVisibility = parsed.hiringVisibility
+            ..remoteId = parsed.remoteId ?? existing.remoteId
+            ..shifts = parsed.shifts
+            ..applicants = parsed.applicants;
+        }
+      }
+      final remoteHours = await _api.listHourEntries();
+      if (remoteHours.isNotEmpty) {
+        final parsedHours = <HourEntry>[];
+        for (final row in remoteHours) {
+          final date = DateTime.tryParse(row['date']?.toString() ?? '');
+          if (date == null) continue;
+          parsedHours.add(
+            HourEntry(
+              id: row['id']?.toString() ?? 'hour-${parsedHours.length}',
+              worker: row['worker']?.toString() ?? '',
+              role: row['role']?.toString() ?? '',
+              date: date,
+              time: row['time']?.toString() ?? '',
+              hours: (row['hours'] as num?)?.toDouble() ?? 0,
+              approved: row['approved'] == true,
+            ),
+          );
+        }
+        if (parsedHours.isNotEmpty) {
+          hours
+            ..clear()
+            ..addAll(parsedHours);
+        }
+      }
+    } catch (e) {
+      lastSyncError = e.toString();
+    } finally {
+      syncing = false;
+      notifyListeners();
+    }
+  }
+
+  Future<void> _pushJob(StaffJob job) async {
+    if (!_api.enabled) return;
+    try {
+      final payload = job.toRemotePayload();
+      if (job.remoteId == null) {
+        job.remoteId = await _api.createStaffingJob(payload);
+      } else {
+        await _api.updateStaffingJob(job.remoteId!, payload);
+      }
+      lastSyncError = null;
+    } catch (e) {
+      lastSyncError = e.toString();
+    }
+  }
+
+  Future<void> _pushHours() async {
+    if (!_api.enabled) return;
+    try {
+      await _api.replaceHourEntries([
+        for (final h in hours)
+          {
+            'id': h.id,
+            'worker': h.worker,
+            'role': h.role,
+            'date': h.date.toIso8601String(),
+            'time': h.time,
+            'hours': h.hours,
+            'approved': h.approved,
+          },
+      ]);
+      lastSyncError = null;
+    } catch (e) {
+      lastSyncError = e.toString();
+    }
+  }
 
   StaffJob? jobById(String id) {
     for (final job in jobs) {
@@ -603,6 +863,10 @@ class StaffingStore extends ChangeNotifier {
       ..name = ''
       ..summary = ''
       ..safety = ''
+      ..industry = ''
+      ..description = ''
+      ..contractType = 'hourly'
+      ..staffSelectionType = 'smart-assign'
       ..roles = []
       ..wage = 32
       ..locationId = worksites.first.id
@@ -810,24 +1074,36 @@ class StaffingStore extends ChangeNotifier {
       applicants: [],
       autoHire: draft.autoHire,
       pool: draft.pool,
+      hiringVisibility: draft.hiringVisibility,
       contactName: contact.name,
       contactEmail: contact.email,
     );
     jobs.insert(0, job);
     editingJobId = null;
     notifyListeners();
+    // ignore: discarded_futures
+    _pushJob(job);
     return job.id;
   }
 
   void hire(String jobId, String applicantId) {
     final job = jobById(jobId);
     if (job == null || job.hired >= job.needed) return;
+    String? hiredName;
     for (final applicant in job.applicants) {
       if (applicant.id == applicantId && applicant.status == 'applied') {
         applicant.status = 'hired';
+        hiredName = applicant.name;
       }
     }
     notifyListeners();
+    if (hiredName != null) {
+      AppEventBus.instance.publish(
+        HireEvent(jobId: jobId, applicantName: hiredName, at: DateTime.now()),
+      );
+      // ignore: discarded_futures
+      _pushJob(job);
+    }
   }
 
   void decline(String jobId, String applicantId) {
@@ -839,6 +1115,8 @@ class StaffingStore extends ChangeNotifier {
       }
     }
     notifyListeners();
+    // ignore: discarded_futures
+    _pushJob(job);
   }
 
   void toggleSaved(String jobId, String applicantId) {
@@ -859,7 +1137,7 @@ class StaffingStore extends ChangeNotifier {
     notifyListeners();
   }
 
-  void stopHiring(String jobId) {
+  void stopHiring(String jobId, {String reason = ''}) {
     final job = jobById(jobId);
     if (job == null) return;
     job.status = 'stopped';
@@ -867,6 +1145,16 @@ class StaffingStore extends ChangeNotifier {
       if (applicant.status == 'applied') applicant.status = 'declined';
     }
     notifyListeners();
+    AppEventBus.instance.publish(
+      StopHiringEvent(
+        jobId: jobId,
+        jobName: job.name,
+        reason: reason,
+        at: DateTime.now(),
+      ),
+    );
+    // ignore: discarded_futures
+    _pushJob(job);
   }
 
   void approveHour(String id) {
@@ -874,6 +1162,8 @@ class StaffingStore extends ChangeNotifier {
       if (entry.id == id) entry.approved = true;
     }
     notifyListeners();
+    // ignore: discarded_futures
+    _pushHours();
   }
 
   void approvePending() {
@@ -881,6 +1171,8 @@ class StaffingStore extends ChangeNotifier {
       entry.approved = true;
     }
     notifyListeners();
+    // ignore: discarded_futures
+    _pushHours();
   }
 
   List<StaffJob> shiftsOn(DateTime day) {
@@ -1096,8 +1388,8 @@ class StaffingStore extends ChangeNotifier {
       favouriteOf: 6 + reviews % 9,
       travel: '${20 + reviews % 25} min away',
       email: '$slug@example.com',
-      phone: '+41 79 000 00 0${reviews % 9}',
-      area: '8005 Zurich',
+      phone: '+1 (212) 555-010${reviews % 9}',
+      area: '10118 New York, NY',
       about:
           'Hospitality professional used to busy rooms. Punctual, tidy, and comfortable on a team that calls the service out loud.',
       softSkills: const [
@@ -1118,7 +1410,7 @@ class StaffingStore extends ChangeNotifier {
       ],
       history: const [
         ('12 Nov 2026', 'Ayan Brasserie', 'Waiter / Waitress'),
-        ('4 Nov 2026', 'Sihl Events', 'Banquet server'),
+        ('4 Nov 2026', 'Hudson Events', 'Banquet server'),
         ('28 Oct 2026', 'Limmat Kitchen', 'Runner'),
         ('19 Oct 2026', 'Ayan Kitchen', 'Barback'),
       ],

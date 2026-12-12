@@ -4,6 +4,7 @@ import com.ayanlab.core.dto.CoreContext;
 import com.ayanlab.core.enums.ActionEnum;
 import com.ayanlab.core.entity.UserProfile;
 import com.ayanlab.core.exception.CoreException;
+import com.ayanlab.core.provider.AppSecurityContext;
 import com.ayanlab.core.repository.UserProfileRepository;
 import com.ayanlab.core.service.IProfileService;
 import lombok.RequiredArgsConstructor;
@@ -37,9 +38,12 @@ public class ProfileService implements IProfileService {
         if (item.getId() == null) throw new CoreException("INVALID_ARGUMENT", "Profile id required");
         UserProfile current = userProfileRepository.findById(item.getId()).orElse(null);
         if (current == null) throw new CoreException("NOT_FOUND", "Profile not found");
-        if (current.getAppId() != null && !current.getAppId().equals(context.getAppId()))
+        if (!AppSecurityContext.isSuperAdmin()
+            && current.getAppId() != null
+            && !current.getAppId().equals(context.getAppId())) {
             throw new CoreException("FORBIDDEN", "Cannot modify profile of a different app");
-        item.setAppId(context.getAppId());
+        }
+        item.setAppId(current.getAppId() != null ? current.getAppId() : context.getAppId());
         item = map(item, context.getUserId(), ActionEnum.UPDATE);
         return userProfileRepository.save(item);
     }
@@ -68,7 +72,9 @@ public class ProfileService implements IProfileService {
             throw CoreException.wrap(ex);
         }
         if (p == null) return null;
-        if (p.getAppId() != null && !p.getAppId().equals(context.getAppId())) {
+        if (!AppSecurityContext.isSuperAdmin()
+            && p.getAppId() != null
+            && !p.getAppId().equals(context.getAppId())) {
             throw new CoreException("FORBIDDEN", "Profile does not belong to the current app");
         }
         return p;

@@ -20,7 +20,7 @@ echo "Loaded env: ${ENV_FILE}"
 docker restart ayanlab-platform-backend 2>/dev/null || true
 
 echo ""
-echo "Platform API:  http://localhost:8102/auth/api/login  (auth)"
+echo "Platform API:  http://localhost:8102/core/api/login  (auth)"
 echo "               http://localhost:8102/core/api/...     (business)"
 echo "Swagger:       http://localhost:8102/swagger-ui/index.html"
 echo "UI:            http://localhost:3102"

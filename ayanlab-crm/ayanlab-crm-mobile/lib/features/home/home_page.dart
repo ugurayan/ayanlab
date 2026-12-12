@@ -1,99 +1,194 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
-import '../../core/l10n/app_localizations.dart';
-import '../../core/mock/mock_data.dart';
-import '../../core/state/app_state.dart';
+import '../../app/api/api_client.dart';
+import '../../app/data/crm_repo.dart';
+import '../../app/models/models.dart';
+import '../../app/nav/app_drawer.dart';
+import '../../app/nav/modules.dart';
+import '../../app/nav/transitions.dart';
+import '../../app/session/session.dart';
+import '../../app/theme/app_theme.dart';
+import '../../app/widgets/kit.dart';
 
-/// Home tab: greeting, quick actions, recent items, FAB target.
-class HomePage extends StatelessWidget {
+/// Landing page after sign-in: headline figures the profile may see, and launcher tiles for its modules.
+class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
   @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  Json? _dashboard;
+  String? _error;
+  bool _loading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final session = AppSession.instance;
+    if (!session.can('crm:dashboard:read')) {
+      setState(() => _loading = false);
+      return;
+    }
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    try {
+      final data = await _dashboardFetch();
+      if (mounted) setState(() => _dashboard = data);
+    } on ApiException catch (e) {
+      if (mounted) setState(() => _error = e.message);
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final loc = AppLocalizations.of(context)!;
-    final session = context.watch<SessionNotifier>();
-
-    final quickActions = [
-      (Icons.add_circle_rounded, loc.fabLabel),
-      (Icons.search_rounded, loc.tabSearch),
-      (Icons.notifications_rounded, loc.tabNotifications),
-      (Icons.settings_rounded, loc.settingsTitle),
-    ];
-
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+    final session = AppSession.instance;
+    final tiles = appModules.where((m) => m.key != 'dashboard' && session.canOpen(m.key)).toList();
+    return Scaffold(
+      drawer: const AppDrawer(currentKey: 'dashboard'),
+      appBar: AppBar(
+        iconTheme: const IconThemeData(color: AppColors.brand),
+        title: const Text('Home'),
+        actions: [
+          IconButton(onPressed: _load, icon: const Icon(Icons.refresh)),
+        ],
+      ),
+      body: RefreshIndicator(
+        onRefresh: _load,
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+          children: [
+            Text('Hello, ${(session.displayName ?? session.email ?? '').split(' ').first}',
+                style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
+            const SizedBox(height: 4),
+            Text(_profileSummary(session), style: const TextStyle(color: AppColors.muted)),
+            const SizedBox(height: 18),
+            if (_loading) const Center(child: Padding(padding: EdgeInsets.all(24), child: CircularProgressIndicator())),
+            if (_error != null) Text(_error!, style: const TextStyle(color: AppColors.danger)),
+            if (_dashboard != null) _Kpis(data: _dashboard!),
+            const SizedBox(height: 22),
+            const Text('Your modules', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+            const SizedBox(height: 12),
+            GridView.count(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              crossAxisCount: 3,
+              mainAxisSpacing: 12,
+              crossAxisSpacing: 12,
+              childAspectRatio: 0.95,
               children: [
-                Text(
-                  loc.homeGreeting(session.name),
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
-                const SizedBox(height: 4),
-                Text(loc.mockNotice,
-                    style: Theme.of(context).textTheme.bodySmall),
+                for (var i = 0; i < tiles.length; i++)
+                  StaggeredFadeIn(
+                    index: i,
+                    child: _Tile(module: tiles[i]),
+                  ),
               ],
             ),
-          ),
-        ),
-        const SizedBox(height: 16),
-        Text(loc.homeQuickActions,
-            style: Theme.of(context).textTheme.titleMedium),
-        const SizedBox(height: 8),
-        GridView.count(
-          crossAxisCount: 2,
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          mainAxisSpacing: 8,
-          crossAxisSpacing: 8,
-          childAspectRatio: 2.4,
-          children: [
-            for (final (icon, label) in quickActions)
-              Card(
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(12),
-                  onTap: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text('$label (mock)')),
-                    );
-                  },
-                  child: Center(
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(icon),
-                        const SizedBox(width: 8),
-                        Flexible(child: Text(label)),
-                      ],
-                    ),
-                  ),
-                ),
+            if (tiles.isEmpty)
+              const Padding(
+                padding: EdgeInsets.only(top: 24),
+                child: Text('Your access profile does not include any modules yet. Ask your company administrator.',
+                    style: TextStyle(color: AppColors.muted)),
               ),
           ],
         ),
-        const SizedBox(height: 16),
-        Text(loc.homeRecent, style: Theme.of(context).textTheme.titleMedium),
-        const SizedBox(height: 8),
-        for (final item in mockRecentItems)
-          Card(
-            child: ListTile(
-              leading: Icon(item.icon),
-              title: Text(item.title),
-              subtitle: Text(item.subtitle),
-              trailing: const Icon(Icons.chevron_right_rounded),
-              onTap: () {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text('${item.title} (mock)')),
-                );
-              },
+      ),
+    );
+  }
+
+  String _profileSummary(AppSession session) {
+    if (!session.restricted) return 'Full access · ${session.roles.isEmpty ? 'Member' : session.roles.first.toLowerCase().replaceAll('_', ' ')}';
+    return '${session.modules.length} modules in your access profile';
+  }
+
+  Future<Json> _dashboardFetch() => CrmRepo.dashboard();
+}
+
+class _Kpis extends StatelessWidget {
+  final Json data;
+  const _Kpis({required this.data});
+
+  @override
+  Widget build(BuildContext context) {
+    final items = <(String, String, Color)>[
+      ('Open pipeline', money(_n(data['openPipelineValue'])), AppColors.opportunities),
+      ('Weighted pipeline', money(_n(data['weightedPipelineValue'])), AppColors.brand),
+      ('Won value', money(_n(data['wonValue'])), AppColors.success),
+      ('Open quotes', '${_n(data['openQuotes']).toInt()}', AppColors.quotes),
+      ('Orders this month', '${_n(data['ordersThisMonth']).toInt()}', AppColors.orders),
+      ('Contacts', '${_n(data['contacts']).toInt()}', AppColors.contacts),
+    ];
+    return GridView.count(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      crossAxisCount: 2,
+      mainAxisSpacing: 10,
+      crossAxisSpacing: 10,
+      childAspectRatio: 1.7,
+      children: [
+        for (var i = 0; i < items.length; i++)
+          StaggeredFadeIn(
+            index: i,
+            child: Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: AppColors.surface,
+                borderRadius: BorderRadius.circular(16),
+                border: Border(left: BorderSide(color: items[i].$3, width: 4)),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(items[i].$1, style: const TextStyle(color: AppColors.muted, fontSize: 13)),
+                  const SizedBox(height: 6),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Text(items[i].$2, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
+                  ),
+                ],
+              ),
             ),
           ),
       ],
+    );
+  }
+
+  static num _n(Object? v) => v is num ? v : num.tryParse('$v') ?? 0;
+}
+
+class _Tile extends StatelessWidget {
+  final AppModule module;
+  const _Tile({required this.module});
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      borderRadius: BorderRadius.circular(16),
+      onTap: () => Navigator.of(context).push(slideRoute(module.page())),
+      child: Container(
+        padding: const EdgeInsets.all(10),
+        decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(16)),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            IconBubble(icon: module.icon, color: module.color, size: 44),
+            const SizedBox(height: 10),
+            Text(module.label, textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis,
+                style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
+          ],
+        ),
+      ),
     );
   }
 }

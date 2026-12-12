@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'staffing_theme.dart';
+import '../../core/l10n/app_localizations.dart';
 
 class FlowPage extends StatelessWidget {
   const FlowPage({
@@ -160,10 +161,10 @@ class Hairline extends StatelessWidget {
 }
 
 class SearchBox extends StatelessWidget {
-  const SearchBox({super.key, required this.onChanged, this.hint = 'Search'});
+  const SearchBox({super.key, required this.onChanged, this.hint});
 
   final ValueChanged<String> onChanged;
-  final String hint;
+  final String? hint;
 
   @override
   Widget build(BuildContext context) {
@@ -171,7 +172,7 @@ class SearchBox extends StatelessWidget {
       onChanged: onChanged,
       style: S.body(context),
       decoration: InputDecoration(
-        hintText: hint,
+        hintText: hint ?? AppLocalizations.of(context)!.uiSearch,
         hintStyle: TextStyle(color: S.muted(context)),
         prefixIcon: Icon(Icons.search, color: S.muted(context)),
         filled: true,
@@ -390,11 +391,18 @@ class Initials extends StatelessWidget {
   Widget build(BuildContext context) {
     final parts = name.split(' ').where((part) => part.isNotEmpty).toList();
     final letters = parts.take(2).map((part) => part[0]).join().toUpperCase();
-    final hues = [S.accent, const Color(0xFF2563EB), const Color(0xFF0F766E), const Color(0xFFB45309)];
-    final color = hues[name.codeUnits.fold<int>(0, (a, b) => a + b) % hues.length];
+    // Cool neutrals only — avoid warm/amber tints on staffing lists.
+    final hues = [
+      S.accent,
+      const Color(0xFF0037B0),
+      const Color(0xFF0F766E),
+      const Color(0xFF4B5563),
+    ];
+    final color =
+        hues[name.codeUnits.fold<int>(0, (a, b) => a + b) % hues.length];
     return CircleAvatar(
       radius: radius,
-      backgroundColor: color.withValues(alpha: 0.15),
+      backgroundColor: color.withValues(alpha: 0.12),
       child: Text(
         letters,
         style: TextStyle(

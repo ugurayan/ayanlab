@@ -44,22 +44,22 @@ export function Modal({
       <div className="flex min-h-screen items-center justify-center p-4 text-center sm:block sm:p-0">
         {/* Background overlay */}
         <div 
-          className="fixed inset-0 bg-black bg-opacity-50 transition-opacity" 
+          className="fixed inset-0 bg-overlay/50 backdrop-blur-[2px] animate-fade-in" 
           aria-hidden="true" 
           onClick={onClose}
         />
         
         {/* Modal panel */}
-        <div className={`inline-block w-full transform overflow-hidden rounded-xl border border-line bg-white text-left align-bottom shadow-panel transition-all sm:my-8 sm:w-full sm:align-middle ${sizeClasses[size] || sizeClasses.md}`}>
+        <div className={`inline-block w-full transform overflow-hidden rounded-2xl border border-line bg-canvas text-left align-bottom shadow-panel animate-pop-in sm:my-8 sm:w-full sm:align-middle ${sizeClasses[size] || sizeClasses.md}`}>
           {/* Header */}
-          <div className="bg-white px-4 pb-4 pt-5 sm:p-6 sm:pb-4">
+          <div className="bg-canvas px-4 pb-4 pt-5 sm:p-6 sm:pb-4">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-semibold leading-6 tracking-tight text-ink">
                 {title}
               </h3>
               <button
                 type="button"
-                className="text-gray-400 hover:text-gray-500 focus:outline-none"
+                className="text-ink-subtle hover:text-ink focus:outline-none"
                 onClick={onClose}
               >
                 <span className="sr-only">Close</span>
@@ -87,7 +87,7 @@ export function Modal({
           </div>
           
           {/* Footer - You can customize this part based on your needs */}
-          <div className="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
+          <div className="bg-surface px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
             {/* Add action buttons here if needed */}
           </div>
         </div>

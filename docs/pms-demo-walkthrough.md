@@ -19,11 +19,19 @@ Login ekranının **üstünde** demo hesapları listelenir — **1 tıkla giriş
 
 | Hesap | Rol | İnceleme notu |
 |-------|-----|----------------|
-| `pm@demo.ayanlab` | Property Manager | Dashboard + tüm menü |
-| `accountant@demo.ayanlab` | Accountant | Accounting bölümü |
-| `leasing@demo.ayanlab` | Leasing | Leasing / listings |
-| `owner@demo.ayanlab` | Homeowner | Portals önizleme, HOA |
+| `orgadmin@demo.ayanlab` | Administrator | Tüm satın alınmış modüller |
+| `pm@demo.ayanlab` | Property Manager | Dashboard + Rentals, Leasing, Maintenance |
+| `leasing@demo.ayanlab` | Leasing Agent | Leasing / listings |
+| `accountant@demo.ayanlab` | Accountant | Accounting bölümü; Analytics satın alınmamış (upsell) |
+| `association@demo.ayanlab` | Community Association Manager | Associations |
+| `maintenance@demo.ayanlab` | Maintenance Manager | Maintenance (iş emirleri) |
+| `worker@demo.ayanlab` | Maintenance Worker | Görevler (`/app/tasks`) |
+| `vendor@demo.ayanlab` | Vendor | İş emirleri (`/app/maintenance/work-orders`) |
+| `owner@demo.ayanlab` | Rental Owner | Owner portal (`/app/portals/owner`) |
+| `tenant@demo.ayanlab` | Resident | Tenant portal (`/app/portals/tenant`) |
 | `field@demo.ayanlab` | Field staff | TR tur (web) + mobil saha |
+
+Her persona kendi landing sayfasına girer. Satın alınmamış modüller menüde kilitli görünür. Ayrıntı: `docs/superpowers/specs/2026-12-10-pms-buildium-module-suite-design.md`.
 
 Üst çubukta (mock modda) persona switch ile hesap değiştirilebilir.
 

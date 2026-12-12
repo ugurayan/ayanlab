@@ -130,11 +130,11 @@ export function Step3Schedule({
             aria-checked={formData.recurringSchedule}
             onClick={() => updateFormData({ recurringSchedule: !formData.recurringSchedule })}
             className={`relative inline-flex h-6 w-11 shrink-0 rounded-full border-2 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ${
-              formData.recurringSchedule ? 'border-blue-500 bg-blue-500' : 'border-slate-200 bg-slate-200'
+              formData.recurringSchedule ? 'border-blue-500 bg-action' : 'border-slate-200 bg-slate-200'
             }`}
           >
             <span
-              className={`pointer-events-none inline-block h-5 w-5 rounded-full bg-white shadow transition-transform ${
+              className={`pointer-events-none inline-block h-5 w-5 rounded-full bg-canvas shadow transition-transform ${
                 formData.recurringSchedule ? 'translate-x-5' : 'translate-x-0.5'
               }`}
               style={{ marginTop: 2 }}
@@ -154,7 +154,7 @@ export function Step3Schedule({
         </div>
       )}
 
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-6">
+      <div className="bg-canvas rounded-2xl border border-slate-200 p-6 space-y-6">
         <div className="flex items-center justify-between">
           <h3 className="rounded-lg border border-slate-200/60 bg-slate-50/80 px-3 py-2 text-sm font-semibold text-slate-800 shrink-0">
             {s.dateAndTimes}
@@ -207,7 +207,7 @@ export function Step3Schedule({
                     onClick={() => toggleShiftDay(id)}
                     className={`min-w-[44px] rounded-full px-3 py-2 text-sm font-medium transition-colors ${
                       (formData.shiftDays ?? []).includes(id)
-                        ? 'bg-blue-600 text-white'
+                        ? 'bg-action text-white'
                         : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                     }`}
                   >
@@ -284,7 +284,7 @@ export function Step3Schedule({
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-1">{s.unpaidBreak} *</label>
             <select
-              className={`w-full rounded-xl border bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 ${
+              className={`w-full rounded-xl border bg-canvas px-3 py-2 text-sm focus:outline-none focus:ring-2 ${
                 errors.totalUnpaidBreak ? 'border-red-400 focus:ring-red-500' : 'border-slate-200 focus:ring-blue-500'
               }`}
               value={formData.totalUnpaidBreak}
@@ -333,7 +333,7 @@ export function Step3Schedule({
             <div className="flex gap-2 items-center">
               <span className="text-slate-600 font-medium shrink-0">{currency === 'USD' ? '$' : currency}</span>
               <select
-                className="w-24 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-24 rounded-xl border border-slate-200 bg-canvas px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                 value={formData.wageType}
                 onChange={(e) => updateFormData({ wageType: e.target.value as 'hourly' | 'daily' })}
               >

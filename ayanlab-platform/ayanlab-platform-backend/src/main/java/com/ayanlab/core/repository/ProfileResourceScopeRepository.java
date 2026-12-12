@@ -9,4 +9,5 @@ import java.util.UUID;
 public interface ProfileResourceScopeRepository extends JpaRepository<ProfileResourceScope, UUID> {
 
     List<ProfileResourceScope> findByProfileIdAndIsActiveTrue(UUID profileId);
+    void deleteByProfileId(UUID profileId);
 }

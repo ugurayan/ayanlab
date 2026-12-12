@@ -131,8 +131,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const value: AuthCtx = useMemo(() => ({
     user,
-    userApproved: user?.profileApproved !== false, // Default to true if not set
-    profileApproved: user?.profileApproved !== false, // Default to true if not set
+    userApproved: user?.profileApproved === true,
+    profileApproved: user?.profileApproved === true,
     permissions,
     isAuthed: !!user,
     login,

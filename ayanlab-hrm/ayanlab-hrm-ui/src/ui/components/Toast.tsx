@@ -22,12 +22,12 @@ export function Toast({ message, isVisible, onClose, duration = 3000 }: ToastPro
 
   return (
     <div className="fixed bottom-4 right-4 z-50">
-      <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-lg">
-        <CheckCircle2 size={20} className="text-green-600" />
-        <span className="text-sm font-medium text-slate-900">{message}</span>
+      <div className="flex items-center gap-3 rounded-2xl border border-line bg-canvas px-4 py-3 shadow-panel animate-pop-in">
+        <CheckCircle2 size={20} className="text-success" />
+        <span className="text-sm font-medium text-ink">{message}</span>
         <button
           onClick={onClose}
-          className="ml-2 text-slate-400 hover:text-slate-600"
+          className="ml-2 text-ink-subtle hover:text-ink"
         >
           <X size={16} />
         </button>

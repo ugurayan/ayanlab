@@ -52,15 +52,15 @@ class HomePage extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 12),
-        ...switch (persona) {
-          PmsPersona.manager => _managerCards(context),
-          PmsPersona.resident => _residentCards(context),
-          PmsPersona.field => _fieldCards(context),
+        ...switch (persona.family) {
+          PmsFamily.manager => _managerCards(context),
+          PmsFamily.resident => _residentCards(context),
+          PmsFamily.field => _fieldCards(context),
         },
         const SizedBox(height: 8),
         Text('Modüller', style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 8),
-        for (final m in pmsModules.where((x) => x.personas.contains(persona)))
+        for (final m in pmsModules.where((x) => x.personas.contains(persona.family)))
           Card(
             child: ListTile(
               leading: Icon(m.icon),

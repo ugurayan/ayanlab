@@ -1,5 +1,6 @@
 package com.ayanlab.security.config;
 
+import com.ayanlab.security.filter.CorrelationIdMdcFilter;
 import com.ayanlab.security.filter.JwtAuthenticationFilter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.*;
@@ -26,6 +27,7 @@ import java.util.List;
 public class SecurityConfig {
 
     private final JwtAuthenticationFilter jwtFilter;
+    private final CorrelationIdMdcFilter correlationIdMdcFilter;
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
@@ -34,16 +36,21 @@ public class SecurityConfig {
             .cors(Customizer.withDefaults())
             .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers(HttpMethod.GET, "/auth/api/apps/catalog").permitAll()
+                .requestMatchers(HttpMethod.GET, "/core/api/apps/catalog").permitAll()
+                .requestMatchers(HttpMethod.GET, "/core/api/places/autocomplete").permitAll()
                 .requestMatchers(HttpMethod.POST,
-                        "/auth/api/register",
-                        "/auth/api/login",
-                        "/auth/api/refresh",
-                        "/auth/api/confirm-email",
-                        "/auth/api/confirm-sms",
-                        "/auth/api/forgot-password",
-                        "/auth/api/reset-password",
-                        "/auth/api/forgot-username").permitAll()
+                        "/core/api/register",
+                        "/core/api/user/register",
+                        "/core/api/login",
+                        "/core/api/refresh",
+                        "/core/api/confirm-email",
+                        "/core/api/confirm-sms",
+                        "/core/api/forgot-password",
+                        "/core/api/reset-password",
+                        "/core/api/forgot-username",
+                        "/core/api/infra/otp/request",
+                        "/core/api/infra/otp/verify").permitAll()
+                .requestMatchers(HttpMethod.GET, "/core/api/oauth/**").permitAll()
                 .requestMatchers(
                         "/*/api/auth/**",
                         "/swagger-ui.html",
@@ -52,6 +59,20 @@ public class SecurityConfig {
                         "/v3/api-docs/**",
                         "/webjars/**",
                         "/actuator/**").permitAll()
+                // HRM identity (product UI never hits Core directly)
+                .requestMatchers(HttpMethod.POST,
+                        "/hrm/api/user/register",
+                        "/hrm/api/login",
+                        "/hrm/api/refresh").permitAll()
+                .requestMatchers(HttpMethod.GET, "/hrm/api/places/autocomplete").permitAll()
+                // Signup wizard catalog (anonymous read before login)
+                .requestMatchers(HttpMethod.GET,
+                        "/hrm/api/job-role-categories",
+                        "/hrm/api/job-role-categories/**",
+                        "/hrm/api/job-roles",
+                        "/hrm/api/job-roles/**").permitAll()
+                // HRM ops (min version / feature flags) — public read
+                .requestMatchers(HttpMethod.GET, "/hrm/api/ops/**").permitAll()
                 // IPMS public signup + health
                 .requestMatchers(HttpMethod.POST, "/pms/api/signup/step-1/register").permitAll()
                 .requestMatchers(HttpMethod.GET, "/pms/api/signup/step-1/check-email").permitAll()
@@ -67,6 +88,7 @@ public class SecurityConfig {
                 // allow CORS preflight
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                 .anyRequest().authenticated())
+            .addFilterBefore(correlationIdMdcFilter, UsernamePasswordAuthenticationFilter.class)
             .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
             .build();
     }
@@ -95,7 +117,8 @@ public class SecurityConfig {
                 "X-Client-Token",
                 "X-Client-Refresh-Token",
                 "X-Correlation-Id",
-                "X-Correlation-ID"
+                "X-Correlation-ID",
+                "X-Profile-Id"
         ));
         config.setExposedHeaders(List.of("Authorization", "X-Correlation-Id", "X-Authz-Stale"));
         config.setAllowCredentials(true);

@@ -200,7 +200,7 @@ const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 export const useJobIndustries = () => {
   const { language } = useLanguage();
   return useQuery({
-    queryKey: ["jobIndustries", "v3", language],
+    queryKey: ["jobIndustries", "v4", language],
     queryFn: () => apiGetIndustries(language),
     staleTime: ONE_DAY_MS,
     gcTime: ONE_DAY_MS,
@@ -209,7 +209,7 @@ export const useJobIndustries = () => {
 
 export const useJobRolesByCategory = (categoryId: string | null) => {
   return useQuery({
-    queryKey: ["jobRolesByCategory", "v3", categoryId],
+    queryKey: ["jobRolesByCategory", "v4", categoryId],
     queryFn: () => {
       if (!categoryId) {
         throw new Error("Category ID is required");

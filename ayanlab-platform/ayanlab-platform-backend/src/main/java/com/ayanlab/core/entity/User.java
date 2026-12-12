@@ -10,7 +10,15 @@ import java.time.Instant;
 import java.util.UUID;
 
 @Entity
-@Table(name = "User", schema = "core")
+@Table(
+        name = "User",
+        schema = "core",
+        // email and mobile are unique per application, not globally
+        uniqueConstraints = {
+                @UniqueConstraint(name = "UK_User_email_appId", columnNames = {"email", "appId"}),
+                @UniqueConstraint(name = "UK_User_mobile_appId", columnNames = {"mobile", "appId"})
+        }
+)
 @Getter
 @Setter
 @NoArgsConstructor

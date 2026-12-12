@@ -90,7 +90,7 @@ export function Step8Review({ formData, onSubmit, onBack, canGoBack = false, isS
 
       <div className="space-y-4">
         {/* Job Definition */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6">
+        <div className="bg-canvas rounded-2xl border border-slate-200 p-6">
           <div className={`flex items-center justify-between mb-4 ${WIZARD_TITLE_SURFACE}`}>
             <h3 className="font-semibold text-slate-900 flex items-center gap-2">
               <FileText size={18} />
@@ -105,7 +105,7 @@ export function Step8Review({ formData, onSubmit, onBack, canGoBack = false, isS
         </div>
 
         {/* Location */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6">
+        <div className="bg-canvas rounded-2xl border border-slate-200 p-6">
           <div className={`flex items-center justify-between mb-4 ${WIZARD_TITLE_SURFACE}`}>
             <h3 className="font-semibold text-slate-900 flex items-center gap-2">
               <MapPin size={18} />
@@ -121,7 +121,7 @@ export function Step8Review({ formData, onSubmit, onBack, canGoBack = false, isS
         </div>
 
         {/* Schedule */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6">
+        <div className="bg-canvas rounded-2xl border border-slate-200 p-6">
           <div className={`flex items-center justify-between mb-4 ${WIZARD_TITLE_SURFACE}`}>
             <h3 className="font-semibold text-slate-900 flex items-center gap-2">
               <Calendar size={18} />
@@ -147,7 +147,7 @@ export function Step8Review({ formData, onSubmit, onBack, canGoBack = false, isS
         </div>
 
         {/* Requirements */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6">
+        <div className="bg-canvas rounded-2xl border border-slate-200 p-6">
           <div className={`flex items-center justify-between mb-4 ${WIZARD_TITLE_SURFACE}`}>
             <h3 className="font-semibold text-slate-900 flex items-center gap-2">
               <FileText size={18} />
@@ -162,7 +162,7 @@ export function Step8Review({ formData, onSubmit, onBack, canGoBack = false, isS
         </div>
 
         {/* Certificates & Documents */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6">
+        <div className="bg-canvas rounded-2xl border border-slate-200 p-6">
           <div className={`flex items-center justify-between mb-4 ${WIZARD_TITLE_SURFACE}`}>
             <h3 className="font-semibold text-slate-900 flex items-center gap-2">
               <FileText size={18} />
@@ -181,7 +181,7 @@ export function Step8Review({ formData, onSubmit, onBack, canGoBack = false, isS
         </div>
 
         {/* Dress Requirements */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6">
+        <div className="bg-canvas rounded-2xl border border-slate-200 p-6">
           <div className={`flex items-center justify-between mb-4 ${WIZARD_TITLE_SURFACE}`}>
             <h3 className="font-semibold text-slate-900 flex items-center gap-2">
               <Shirt size={18} />
@@ -213,7 +213,7 @@ export function Step8Review({ formData, onSubmit, onBack, canGoBack = false, isS
         </div>
 
         {/* Staff Selection */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6">
+        <div className="bg-canvas rounded-2xl border border-slate-200 p-6">
           <div className={`flex items-center justify-between mb-4 ${WIZARD_TITLE_SURFACE}`}>
             <h3 className="font-semibold text-slate-900 flex items-center gap-2">
               <Users size={18} />
@@ -230,7 +230,7 @@ export function Step8Review({ formData, onSubmit, onBack, canGoBack = false, isS
         </div>
 
         {/* Billing Information */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6">
+        <div className="bg-canvas rounded-2xl border border-slate-200 p-6">
           <h3 className={`font-semibold text-slate-900 mb-4 ${WIZARD_TITLE_SURFACE}`}>Billing Information</h3>
           <div className="space-y-1 text-sm mb-3">
             <div className="flex justify-between">
@@ -268,7 +268,7 @@ export function Step8Review({ formData, onSubmit, onBack, canGoBack = false, isS
         </div>
 
         {/* Save as Template */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6">
+        <div className="bg-canvas rounded-2xl border border-slate-200 p-6">
           <label className="flex items-center gap-2">
             <input
               type="checkbox"
@@ -282,7 +282,7 @@ export function Step8Review({ formData, onSubmit, onBack, canGoBack = false, isS
       </div>
 
       {/* Navigation Buttons - Always visible */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 mt-6">
+      <div className="bg-canvas rounded-2xl border border-slate-200 p-6 mt-6">
         <div className="flex justify-between items-center">
           <Button
             variant="secondary"

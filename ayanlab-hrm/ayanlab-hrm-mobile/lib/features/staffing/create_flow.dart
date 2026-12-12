@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'dress_flow.dart';
+import 'job_wizard.dart';
 import 'schedule_flow.dart';
 import 'staffing_chrome.dart';
 import 'staffing_store.dart';
 import 'staffing_theme.dart';
+import 'package:ayanlab_hrm_mobile/core/l10n/app_localizations.dart';
 
 void openJobComposer(BuildContext context) {
   context.read<StaffingStore>().startBlank();
@@ -28,6 +30,7 @@ class _CreateJobPageState extends State<CreateJobPage> {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final store = context.watch<StaffingStore>();
     final query = _query.trim().toLowerCase();
     final templates = [
@@ -40,21 +43,21 @@ class _CreateJobPageState extends State<CreateJobPage> {
     ];
 
     return FlowPage(
-      title: 'Create job',
+      title: loc.createJob,
       closeIcon: true,
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
           SearchBox(onChanged: (value) => setState(() => _query = value)),
           AddRow(
-            label: 'Create new job',
+            label: loc.uiCreateNewJob,
             onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(builder: (_) => const JobProfilesPage()),
+              MaterialPageRoute<void>(builder: (_) => const JobWizardPage()),
             ),
           ),
           const Hairline(),
           _Fold(
-            title: 'Job templates',
+            title: loc.uiJobTemplates,
             open: _templatesOpen,
             onTap: () => setState(() => _templatesOpen = !_templatesOpen),
           ),
@@ -71,14 +74,24 @@ class _CreateJobPageState extends State<CreateJobPage> {
                 ),
                 onTap: () {
                   store.applyTemplate(profile.name);
+                  final draft = store.draft;
+                  draft.industry = draft.industry.isEmpty
+                      ? 'Hospitality & Food Service'
+                      : draft.industry;
+                  draft.description =
+                      draft.description.isEmpty ? draft.summary : draft.description;
+                  if (draft.roles.isNotEmpty && draft.name.trim().isEmpty) {
+                    draft.name = draft.roles.first;
+                  }
+                  store.touch();
                   Navigator.of(context).push(
-                    MaterialPageRoute<void>(builder: (_) => const ShiftsPage()),
+                    MaterialPageRoute<void>(builder: (_) => const JobWizardPage()),
                   );
                 },
               ),
           const Hairline(),
           _Fold(
-            title: 'Recently created jobs',
+            title: loc.uiRecentlyCreatedJobs,
             open: _recentOpen,
             onTap: () => setState(() => _recentOpen = !_recentOpen),
           ),
@@ -139,6 +152,7 @@ class _JobProfilesPageState extends State<JobProfilesPage> {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final store = context.read<StaffingStore>();
     final query = _query.trim().toLowerCase();
     final profiles = [
@@ -150,7 +164,7 @@ class _JobProfilesPageState extends State<JobProfilesPage> {
     ];
 
     return FlowPage(
-      title: 'Job profiles',
+      title: loc.uiJobProfiles,
       closeIcon: true,
       body: Column(
         children: [
@@ -160,12 +174,23 @@ class _JobProfilesPageState extends State<JobProfilesPage> {
           ),
           const Hairline(),
           Expanded(
-            child: ListView(
+            child: profiles.isEmpty
+                ? Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(24),
+                      child: Text(
+                        'No job profiles match “$_query”.',
+                        textAlign: TextAlign.center,
+                        style: S.caption(context),
+                      ),
+                    ),
+                  )
+                : ListView(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
               children: [
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 8),
-                  child: Text('All (${profiles.length})', style: S.body(context).copyWith(fontWeight: FontWeight.w700)),
+                  child: Text(AppLocalizations.of(context)!.allCount(profiles.length), style: S.body(context).copyWith(fontWeight: FontWeight.w700)),
                 ),
                 for (final profile in profiles) ...[
                   InkWell(
@@ -190,10 +215,18 @@ class _JobProfilesPageState extends State<JobProfilesPage> {
                               children: [
                                 Text(profile.name, style: S.body(context).copyWith(fontWeight: FontWeight.w700)),
                                 const SizedBox(height: 4),
-                                Text(profile.summary, style: S.caption(context)),
+                                Text(
+                                  profile.summary.trim().isEmpty ? profile.name : profile.summary,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: S.caption(context).copyWith(
+                                    color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.72),
+                                  ),
+                                ),
                               ],
                             ),
                           ),
+                          const SizedBox(width: 8),
                           Icon(Icons.chevron_right, color: S.muted(context)),
                         ],
                       ),
@@ -236,18 +269,19 @@ class _RoleWagePageState extends State<RoleWagePage> {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final store = context.watch<StaffingStore>();
     final draft = store.draft;
     return FlowPage(
-      title: 'Who do you need?',
+      title: loc.uiWhoDoYouNeed,
       closeIcon: true,
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
           Row(
             children: [
-              Expanded(child: Text('Wage (CHF/h)', style: S.body(context).copyWith(fontWeight: FontWeight.w700))),
-              Expanded(child: Text('Cost (CHF/h)', style: S.body(context).copyWith(fontWeight: FontWeight.w700))),
+              Expanded(child: Text(loc.uiWageUsdH, style: S.body(context).copyWith(fontWeight: FontWeight.w700))),
+              Expanded(child: Text(loc.uiCostUsdH, style: S.body(context).copyWith(fontWeight: FontWeight.w700))),
             ],
           ),
           const SizedBox(height: 8),
@@ -282,7 +316,7 @@ class _RoleWagePageState extends State<RoleWagePage> {
           ),
           const SizedBox(height: 8),
           Text(
-            'Cost includes the staffing fee on top of the wage.',
+            loc.uiCostIncludesTheStaffingFee,
             style: S.caption(context),
           ),
           const SizedBox(height: 16),
@@ -300,7 +334,7 @@ class _RoleWagePageState extends State<RoleWagePage> {
               ],
             ),
           AddRow(
-            label: 'Add job role',
+            label: loc.uiAddJobRole,
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
                 builder: (_) => const JobProfilesPage(pickOnly: true),
@@ -310,7 +344,7 @@ class _RoleWagePageState extends State<RoleWagePage> {
         ],
       ),
       footer: StaffFooter(
-        label: 'CONTINUE',
+        label: loc.uiContinue2,
         onPressed: draft.roles.isEmpty
             ? null
             : () => Navigator.of(context).push(
@@ -345,14 +379,15 @@ class _LocationPageState extends State<LocationPage> {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final store = context.watch<StaffingStore>();
     return FlowPage(
-      title: 'Worksite',
+      title: loc.uiWorksite,
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
           Text(
-            'Where should people meet?',
+            loc.uiWhereShouldPeopleMeet,
             style: S.caption(context),
           ),
           const SizedBox(height: 8),
@@ -383,8 +418,8 @@ class _LocationPageState extends State<LocationPage> {
           const SizedBox(height: 12),
           Row(
             children: [
-              Expanded(child: Text('Arrival notes', style: S.body(context))),
-              Text('Optional', style: S.caption(context)),
+              Expanded(child: Text(loc.uiArrivalNotes, style: S.body(context))),
+              Text(loc.uiOptional, style: S.caption(context)),
             ],
           ),
           const SizedBox(height: 8),
@@ -392,13 +427,13 @@ class _LocationPageState extends State<LocationPage> {
             controller: _notes,
             minLines: 2,
             maxLines: 4,
-            decoration: staffField(context, hint: 'Door, parking, who to ask for'),
+            decoration: staffField(context, hint: AppLocalizations.of(context)!.contactHint),
             onChanged: (value) => store.draft.locationNotes = value,
           ),
         ],
       ),
       footer: StaffFooter(
-        label: 'CONTINUE',
+        label: loc.uiContinue2,
         onPressed: store.draft.locationId.isEmpty
             ? null
             : () => Navigator.of(context).push(
@@ -414,14 +449,15 @@ class SkillsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final store = context.watch<StaffingStore>();
     final draft = store.draft;
     return FlowPage(
-      title: 'Required skills',
+      title: loc.uiRequiredSkills,
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
-          Text('Expertise', style: S.section(context)),
+          Text(loc.uiExpertise, style: S.section(context)),
           const SizedBox(height: 10),
           Wrap(
             spacing: 8,
@@ -441,7 +477,7 @@ class SkillsPage extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 22),
-          Text('Skills', style: S.section(context)),
+          Text(loc.skills, style: S.section(context)),
           const SizedBox(height: 10),
           Wrap(
             spacing: 8,
@@ -463,7 +499,7 @@ class SkillsPage extends StatelessWidget {
         ],
       ),
       footer: StaffFooter(
-        label: 'CONTINUE',
+        label: loc.uiContinue2,
         onPressed: () => Navigator.of(context).push(
           MaterialPageRoute<void>(builder: (_) => const CertificatesPage()),
         ),
@@ -477,14 +513,15 @@ class CertificatesPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final store = context.watch<StaffingStore>();
     return FlowPage(
-      title: 'Certificates',
+      title: loc.dashQueueCertificates,
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
           Text(
-            'Optional. People without these can still apply, and you will see who holds them.',
+            loc.uiOptionalPeopleWithoutTheseCan,
             style: S.caption(context),
           ),
           const SizedBox(height: 16),
@@ -509,7 +546,7 @@ class CertificatesPage extends StatelessWidget {
         ],
       ),
       footer: StaffFooter(
-        label: 'CONTINUE',
+        label: loc.uiContinue2,
         onPressed: () => Navigator.of(context).push(
           MaterialPageRoute<void>(builder: (_) => const DressPage()),
         ),

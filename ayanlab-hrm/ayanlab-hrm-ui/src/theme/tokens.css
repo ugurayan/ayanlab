@@ -1,0 +1,133 @@
+/*
+ * Semantic theme tokens. Every Tailwind semantic color (canvas, surface, ink,
+ * line, brand, action, status tones, surface tiers) resolves through these
+ * variables, so switching data-theme on <html> re-skins the whole app.
+ * Values are hex here; tailwind.config.cjs wraps them as rgb(var(--x) / a).
+ */
+:root {
+  --c-canvas: 255 255 255;
+  --c-surface: 245 247 251;
+  --c-ink: 27 32 48;
+  --c-ink-muted: 80 90 110;
+  --c-ink-subtle: 122 131 152;
+  --c-line: 227 232 240;
+
+  --c-brand: 49 87 213;
+  --c-brand-hover: 39 72 184;
+  --c-brand-soft: 234 240 255;
+  --c-brand-ring: 185 203 255;
+  --c-action: 49 87 213;
+  --c-action-hover: 39 72 184;
+  --c-accent: 14 165 233;
+
+  --c-primary: 49 87 213;
+  --c-primary-container: 39 72 184;
+  --c-primary-fixed: 234 240 255;
+  --c-primary-inverse: 185 203 255;
+  --c-on-primary: 255 255 255;
+
+  --c-secondary: 77 91 148;
+  --c-secondary-container: 230 234 251;
+  --c-secondary-on-container: 30 58 138;
+
+  --c-tertiary: 127 37 0;
+  --c-tertiary-container: 255 219 207;
+  --c-tertiary-on-container: 92 25 0;
+
+  --c-success: 21 128 61;
+  --c-success-container: 220 252 231;
+  --c-success-on-container: 20 83 45;
+  --c-on-success: 255 255 255;
+
+  --c-warning: 180 83 9;
+  --c-warning-container: 254 243 199;
+  --c-warning-on-container: 120 53 15;
+  --c-on-warning: 255 255 255;
+
+  --c-error: 186 26 26;
+  --c-error-container: 255 218 214;
+  --c-error-on-container: 147 0 10;
+  --c-on-error: 255 255 255;
+
+  --c-surface-bright: 255 255 255;
+  --c-surface-dim: 226 232 240;
+  --c-surface-container-lowest: 255 255 255;
+  --c-surface-container-low: 241 244 249;
+  --c-surface-container: 235 239 246;
+  --c-surface-container-high: 227 232 240;
+  --c-surface-container-highest: 214 221 232;
+  --c-on-surface-variant: 80 90 110;
+  --c-outline: 122 131 152;
+  --c-outline-variant: 214 221 232;
+  --c-inverse-surface: 30 41 59;
+  --c-inverse-on-surface: 248 250 252;
+
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow-soft: 0 10px 30px rgba(15, 23, 42, 0.07);
+  --shadow-panel: 0 12px 32px rgba(15, 23, 42, 0.10);
+  --c-overlay: 15 23 42;
+}
+
+:root[data-theme="dark"] {
+  --c-canvas: 22 27 39;
+  --c-surface: 13 17 25;
+  --c-ink: 230 234 242;
+  --c-ink-muted: 162 171 189;
+  --c-ink-subtle: 125 135 153;
+  --c-line: 39 47 63;
+
+  --c-brand: 141 176 255;
+  --c-brand-hover: 169 196 255;
+  --c-brand-soft: 27 39 69;
+  --c-brand-ring: 51 73 138;
+  --c-action: 74 116 230;
+  --c-action-hover: 92 133 240;
+  --c-accent: 56 189 248;
+
+  --c-primary: 74 116 230;
+  --c-primary-container: 92 133 240;
+  --c-primary-fixed: 27 39 69;
+  --c-primary-inverse: 51 73 138;
+  --c-on-primary: 255 255 255;
+
+  --c-secondary: 165 177 224;
+  --c-secondary-container: 31 41 68;
+  --c-secondary-on-container: 201 211 245;
+
+  --c-tertiary: 243 185 163;
+  --c-tertiary-container: 58 31 22;
+  --c-tertiary-on-container: 255 219 207;
+
+  --c-success: 74 222 128;
+  --c-success-container: 19 48 31;
+  --c-success-on-container: 187 247 208;
+  --c-on-success: 5 46 22;
+
+  --c-warning: 251 191 36;
+  --c-warning-container: 58 42 16;
+  --c-warning-on-container: 253 230 138;
+  --c-on-warning: 42 24 0;
+
+  --c-error: 248 113 113;
+  --c-error-container: 61 23 25;
+  --c-error-on-container: 254 202 202;
+  --c-on-error: 26 10 10;
+
+  --c-surface-bright: 30 37 53;
+  --c-surface-dim: 13 17 25;
+  --c-surface-container-lowest: 15 19 28;
+  --c-surface-container-low: 18 23 34;
+  --c-surface-container: 26 32 48;
+  --c-surface-container-high: 32 40 58;
+  --c-surface-container-highest: 42 51 72;
+  --c-on-surface-variant: 162 171 189;
+  --c-outline: 111 122 144;
+  --c-outline-variant: 42 51 72;
+  --c-inverse-surface: 230 234 242;
+  --c-inverse-on-surface: 22 27 39;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.01);
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --shadow-panel: 0 16px 40px rgba(0, 0, 0, 0.5);
+  --c-overlay: 3 6 14;
+}

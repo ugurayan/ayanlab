@@ -13,7 +13,7 @@ import java.util.Set;
 public final class HrmShells {
 
     private static final Set<String> EMPLOYER_ROLES = Set.of(
-            "ORG_ADMIN", "ORG_FINANCE", "LOCATION_MANAGER", "RECRUITER",
+            "ORG_ADMIN", "ORG_FINANCE", "LOCATION_MANAGER", "HIRING_MANAGER", "RECRUITER",
             "BUSINESS_ADMIN", "BUSINESS_MEMBER", "EMPLOYER", "AGENT_ADMIN", "AGENT_USER",
             "4b029d24-e658-4a65-8d76-ddbc2627a05c",
             "055978b5-7e39-494d-9725-a0dca32dda6c",
@@ -24,6 +24,8 @@ public final class HrmShells {
 
     private static final Set<String> ADMIN_ROLES = Set.of(
             "PLATFORM_ADMIN", "ADMIN", "SYSTEM_ADMIN", "STAFF",
+            "APP_OWNER", "SYSADMIN", "SENIOR_REVIEWER", "REVIEWER",
+            "EMPLOYER_VERIFIER", "AUDITOR", "SUPPORT",
             "4a3207bf-cc00-46db-8db7-42e8d9568b8b",
             "a0fdb0b8-a079-4315-ae21-31e68cd80778");
 

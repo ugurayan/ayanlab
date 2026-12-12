@@ -20,12 +20,12 @@ import java.util.UUID;
 
 @Slf4j
 @RestController
-@RequestMapping("/hrm/api/skills")
+@RequestMapping("/hrm/api/catalog/skills")
 @RequiredArgsConstructor
 @Tag(name = "HRM · Skill", description = "Skill CRUD")
 public class SkillController extends BaseController {
 
-    private static final String BASE = "/hrm/api/skills";
+    private static final String BASE = "/hrm/api/catalog/skills";
     private final SkillService service;
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)

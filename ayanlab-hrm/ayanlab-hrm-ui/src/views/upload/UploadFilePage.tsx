@@ -131,7 +131,7 @@ export function UploadFilePage() {
                 </label>
                 <select
                   className={cn(
-                    "w-full rounded-xl border bg-white px-3 py-2.5 text-sm shadow-sm",
+                    "w-full rounded-xl border bg-canvas px-3 py-2.5 text-sm shadow-sm",
                     "border-slate-200 text-slate-900 focus:border-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-400"
                   )}
                   value={documentTypeId}
@@ -156,7 +156,7 @@ export function UploadFilePage() {
                 </label>
                 <select
                   className={cn(
-                    "w-full rounded-xl border bg-white px-3 py-2.5 text-sm shadow-sm",
+                    "w-full rounded-xl border bg-canvas px-3 py-2.5 text-sm shadow-sm",
                     "border-slate-200 text-slate-900 focus:border-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-400"
                   )}
                   value={categoryId}
@@ -224,7 +224,7 @@ export function UploadFilePage() {
                       {files.map((f, i) => (
                         <li
                           key={`${f.name}-${i}`}
-                          className="flex items-center justify-between gap-2 rounded-lg bg-white px-3 py-2 text-sm text-slate-700 border border-slate-200"
+                          className="flex items-center justify-between gap-2 rounded-lg bg-canvas px-3 py-2 text-sm text-slate-700 border border-slate-200"
                         >
                           <span className="truncate flex-1" title={f.name}>
                             {f.name}

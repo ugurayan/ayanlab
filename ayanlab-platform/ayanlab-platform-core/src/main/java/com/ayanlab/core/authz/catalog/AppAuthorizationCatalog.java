@@ -25,8 +25,9 @@ public record AppAuthorizationCatalog(
 
     public static final int SCHEMA_VERSION = 2;
 
+    /** {@code id} optional fixed Organization.id; falls back to the stable id derived from code. */
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public record OrganizationSpec(String code, String name, String description) {}
+    public record OrganizationSpec(String code, String name, String description, String id) {}
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record ResourceSpec(String code, String module, String name, List<String> actions) {}
@@ -43,7 +44,15 @@ public record AppAuthorizationCatalog(
                            String birthDate, String profileSlug, String profileName, String tenancy,
                            String organizationCode, String registrationStatus,
                            List<String> roles, List<String> policyGroups,
-                           List<PermissionOverrideSpec> permissionOverrides) {}
+                           List<PermissionOverrideSpec> permissionOverrides,
+                           /** When true, seeded first; its profileId is used as approvedBy for other demo users. */
+                           Boolean systemActor,
+                           /** Optional fixed User.id (required for systemActor for stable approvedBy chains). */
+                           String id,
+                           /** Optional fixed UserProfile.id (approvedBy target for the app). */
+                           String profileId,
+                           /** Demo account: deleted and recreated on every platform start (see AuthorizationCatalogImportService). */
+                           Boolean demo) {}
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record PermissionOverrideSpec(String code, String effect) {}

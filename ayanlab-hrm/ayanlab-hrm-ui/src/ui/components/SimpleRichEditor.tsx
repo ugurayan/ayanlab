@@ -80,7 +80,7 @@ export function SimpleRichEditor({
   );
 
   return (
-    <div className={`rounded-xl border border-slate-200 overflow-hidden bg-white ${className}`}>
+    <div className={`rounded-xl border border-slate-200 overflow-hidden bg-canvas ${className}`}>
       <div className="flex flex-wrap items-center gap-1 p-2 border-b border-slate-200 bg-slate-50">
         <button type="button" onClick={() => exec('bold')} className="p-2 rounded hover:bg-slate-200" title="Bold">
           <Bold className="w-4 h-4 text-slate-700" />

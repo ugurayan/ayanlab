@@ -376,7 +376,13 @@ seed_demo_users() {
   echo ""
   echo "  HRM (hrm) — şifre: password"
   echo "    next.is.future@icloud.com   PLATFORM_ADMIN"
-  echo "    admin@acme.test             ORG_ADMIN"
+  echo "    org.admin@acme.test             ORG_ADMIN"
+  echo ""
+  echo "  PMS (ipms) — şifre: password (11 Buildium persona hesabı)"
+  echo "    orgadmin / pm / leasing / accountant / association / maintenance"
+  echo "    worker / vendor / owner / tenant / field  @demo.ayanlab"
+  echo "  Not: ipms hesapları platform authz kataloğundan (db/authz/ipms.json)"
+  echo "  her başlangıçta yeniden oluşturulur; silinseler bile geri gelir."
   echo ""
   run_backend platform
 }

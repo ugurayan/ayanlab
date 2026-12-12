@@ -57,7 +57,7 @@ export function Step7Staff({ formData, updateFormData, onNext, onBack, canGoBack
           <div
             key={id}
             className={`p-5 rounded-2xl border-2 cursor-pointer transition-all ${
-              selected === id ? 'border-blue-500 bg-blue-50' : 'border-slate-200 bg-white hover:border-slate-300'
+              selected === id ? 'border-blue-500 bg-blue-50' : 'border-slate-200 bg-canvas hover:border-slate-300'
             }`}
             onClick={() => updateFormData({ staffSelectionType: id })}
           >
@@ -96,7 +96,7 @@ export function Step7Staff({ formData, updateFormData, onNext, onBack, canGoBack
 
       {/* Navigation Buttons */}
       {(onNext || onBack) && (
-        <div className="bg-white rounded-2xl border border-slate-200 p-6">
+        <div className="bg-canvas rounded-2xl border border-slate-200 p-6">
           <div className="flex justify-between items-center">
             <Button
               variant="secondary"

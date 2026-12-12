@@ -5,8 +5,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
-import org.springframework.boot.context.event.ApplicationReadyEvent;
-import org.springframework.context.event.EventListener;
+import org.springframework.boot.ApplicationArguments;
+import org.springframework.boot.ApplicationRunner;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
@@ -26,7 +26,7 @@ import com.ayanlab.core.constant.InternalApiHeaders;
 @Slf4j
 @Component
 @ConditionalOnProperty(prefix = "platform.authz.catalog.publish", name = "enabled", havingValue = "true")
-public class AuthorizationCatalogPublisher {
+public class AuthorizationCatalogPublisher implements ApplicationRunner {
 
     private final ObjectMapper objectMapper;
     private final HttpClient httpClient = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
@@ -53,8 +53,14 @@ public class AuthorizationCatalogPublisher {
         this.objectMapper = objectMapper;
     }
 
-    @EventListener(ApplicationReadyEvent.class)
-    public void onApplicationReady() {
+    /**
+     * Runs once the context is refreshed (ApplicationRunner, not an ApplicationReadyEvent listener,
+     * so publishing does not depend on event delivery). Publishing happens on a virtual thread.
+     */
+    @Override
+    public void run(ApplicationArguments args) {
+        log.info("[AuthorizationCatalogPublisher] Application ready; publishing catalog to {} (app-id={}, locations={})",
+                platformApiUrl, appId, locations);
         Thread.ofVirtual().name("authz-catalog-publisher").start(this::publishWithRetry);
     }
 

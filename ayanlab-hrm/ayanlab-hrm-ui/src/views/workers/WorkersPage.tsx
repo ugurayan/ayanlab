@@ -111,7 +111,7 @@ function WorkersInner() {
 
               {/* Hover details */}
               <div className="hidden group-hover:block absolute left-0 top-full mt-2 w-[420px] z-20">
-                <div className="rounded-2xl border border-slate-200 bg-white shadow-lg p-4">
+                <div className="rounded-2xl border border-slate-200 bg-canvas shadow-lg p-4">
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <div className="text-sm font-semibold text-slate-900">{w.displayName}</div>
@@ -305,7 +305,7 @@ function WorkersInner() {
             {q.isLoading ? (
               <div className="text-slate-500">{copy.table.loading}</div>
             ) : (
-              <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden h-full flex flex-col">
+              <div className="bg-canvas rounded-2xl border border-slate-200 shadow-sm overflow-hidden h-full flex flex-col">
                 {totalRows > 0 && (
                   <div className="flex items-center justify-between text-sm text-slate-600 px-4 py-2 border-b border-slate-100 flex-shrink-0">
                     <span>
@@ -317,7 +317,7 @@ function WorkersInner() {
                       <select
                         value={pageSize}
                         onChange={handlePageSizeChange}
-                        className="rounded-lg border border-slate-200 px-2 py-1 text-sm bg-white"
+                        className="rounded-lg border border-slate-200 px-2 py-1 text-sm bg-canvas"
                       >
                         <option value={10}>10</option>
                         <option value={25}>25</option>
@@ -354,7 +354,7 @@ function WorkersInner() {
                               …
                             </button>
                             {openMenuId === w.id && (
-                              <div className="absolute right-0 mt-2 w-52 rounded-xl border border-slate-200 bg-white shadow-md z-20 overflow-hidden">
+                              <div className="absolute right-0 mt-2 w-52 rounded-xl border border-slate-200 bg-canvas shadow-md z-20 overflow-hidden">
                                 <button
                                   type="button"
                                   className="w-full px-3 py-2 text-left text-sm hover:bg-slate-50"

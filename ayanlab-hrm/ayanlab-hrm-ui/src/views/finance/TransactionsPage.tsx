@@ -100,7 +100,7 @@ export function TransactionsPage() {
         </div>
         <div className="flex items-center gap-3">
           <select
-            className="rounded-2xl border border-slate-200 px-3 py-1.5 text-sm bg-white"
+            className="rounded-2xl border border-slate-200 px-3 py-1.5 text-sm bg-canvas"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
           >
@@ -142,7 +142,7 @@ export function TransactionsPage() {
                   <select
                     value={pageSize}
                     onChange={handlePageSizeChange}
-                    className="rounded-lg border border-slate-200 px-2 py-1 text-sm bg-white"
+                    className="rounded-lg border border-slate-200 px-2 py-1 text-sm bg-canvas"
                   >
                     {PAGE_SIZE_OPTIONS.map((n) => (
                       <option key={n} value={n}>

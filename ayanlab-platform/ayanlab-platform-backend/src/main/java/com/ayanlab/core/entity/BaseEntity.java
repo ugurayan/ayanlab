@@ -53,6 +53,22 @@ public abstract class BaseEntity implements Persistable<UUID> {
     @Column(name = "isActive")
     private Boolean isActive = true;
 
+    @JsonProperty("isDeleted")
+    @Column(name = "isDeleted")
+    private Boolean isDeleted = false;
+
+    @JsonProperty("isApproved")
+    @Column(name = "isApproved")
+    private Boolean isApproved = false;
+
+    @JsonProperty("approvedBy")
+    @Column(name = "approvedBy")
+    private UUID approvedBy;
+
+    @JsonProperty("approvedAt")
+    @Column(name = "approvedAt")
+    private Instant approvedAt;
+
     /**
      * True until first persist/load. Required because ids are assigned in-app before save.
      */

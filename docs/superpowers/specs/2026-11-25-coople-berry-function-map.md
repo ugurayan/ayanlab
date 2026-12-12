@@ -51,7 +51,7 @@ Kabuk, JWT’deki rol kodundan ve izinlerden gelir. `GET /hrm/api/navigation/she
 | Fonksiyon | Durum | Kod |
 | --- | --- | --- |
 | İletişim bilgisi | kısmi | Oturumdaki ad ve e-posta gösterilir. Ayrı iletişim formu yok |
-| Şifre değiştir | var | `POST /auth/api/change-password` |
+| Şifre değiştir | var | `POST /core/api/change-password` |
 | Koşullar | yok | Coople (UK) Ltd metni bu ürüne ait değil |
 | Hesabı sil, `DELETE` yazarak onay | kısmi | Ekran var. Platformda silme ucu yok; istek gönderilmez |
 | Yenilikler: görünürlük havuzları | yok | Kabuk seçiminin kendisi profilde anlatılır |

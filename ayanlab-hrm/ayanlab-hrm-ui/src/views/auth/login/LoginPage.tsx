@@ -6,12 +6,17 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Card, CardContent, CardHeader, CardTitle } from "../../../ui/components/Card";
 import { Input } from "../../../ui/components/Input";
 import { Button } from "../../../ui/components/Button";
-import { Github, Facebook, Linkedin } from "lucide-react";
+import { Globe2 } from "lucide-react";
 import { useAuth } from "../../../state/auth";
-import { useTranslations } from "../../../state/i18n";
+import { useLanguage, useTranslations, type Language } from "../../../state/i18n";
 import { TEXTS } from "./i18n";
-import { demoAccounts } from "../../../data/constants/demoAccounts";
+import {
+  DEMO_PASSWORD,
+  demoAccountsByGroup
+} from "../../../data/constants/demoAccounts";
 import { KEYS } from "../../../data/constants/storageKeys";
+import { APP_LANGUAGE_CODES, localeOptionLabel } from "../../../i18n/localeCatalog";
+import { startOauth, type OauthProvider } from "../../../api/services/oauth";
 
 // Lazy load icons to reduce initial bundle size
 const FaGoogle = React.lazy(() => import("react-icons/fa").then(m => ({ default: m.FaGoogle })));
@@ -36,10 +41,11 @@ export function LoginPage() {
   const nav = useNavigate();
   const [err, setErr] = useState<string | null>(null);
   const copy = useTranslations(TEXTS);
+  const { language, setLanguage } = useLanguage();
 
-  const { register, handleSubmit, formState: { isSubmitting } , setValue } = useForm<Form>({
+  const { register, handleSubmit, formState: { isSubmitting }, setValue } = useForm<Form>({
     resolver: zodResolver(schema),
-    defaultValues: { email: "", password: "password" }
+    defaultValues: { email: "", password: DEMO_PASSWORD }
   });
 
   async function onSubmit(values: Form) {
@@ -83,7 +89,24 @@ export function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen grid place-items-center p-6">
+    <div className="min-h-screen grid place-items-center p-6 relative">
+      <div className="absolute top-4 right-4 md:top-6 md:right-6">
+        <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-canvas px-3 py-2 shadow-sm">
+          <Globe2 size={16} className="text-slate-500" />
+          <select
+            value={language}
+            onChange={(e) => setLanguage(e.target.value as Language)}
+            className="bg-transparent text-sm text-slate-700 outline-none"
+            aria-label="Language"
+          >
+            {APP_LANGUAGE_CODES.map((code) => (
+              <option key={code} value={code}>
+                {localeOptionLabel(code, language)}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
       <div className="w-full max-w-md">
         <div className="mb-6">
           <div className="text-2xl font-bold text-slate-900">{copy.hero.title}</div>
@@ -117,39 +140,25 @@ export function LoginPage() {
               <span>Or continue with</span>
               <span className="h-px flex-1 bg-slate-200" />
             </div>
-            <div className="mt-2 grid grid-cols-3 gap-2">
-              <Button
-                type="button"
-                variant="secondary"
-                className="w-full justify-center text-xs"
-                onClick={() => nav("/app/dashboard")}
-              >
-                <IconWrapper><FaGoogle size={14} className="mr-1" /></IconWrapper> Google
-              </Button>
-              <Button
-                type="button"
-                variant="secondary"
-                className="w-full justify-center text-xs"
-                onClick={() => nav("/app/dashboard")}
-              >
-                <IconWrapper><FaFacebook size={14} className="mr-1" /></IconWrapper> Facebook
-              </Button>
-              <Button
-                type="button"
-                variant="secondary"
-                className="w-full justify-center text-xs"
-                onClick={() => nav("/app/dashboard")}
-              >
-                <IconWrapper><FaGithub size={14} className="mr-1" /></IconWrapper> Github
-              </Button>
-              <Button
-                type="button"
-                variant="secondary"
-                className="w-full justify-center text-xs"
-                onClick={() => nav("/app/dashboard")}
-              >
-                <IconWrapper><FaLinkedin size={14} className="mr-1" /></IconWrapper> LinkedIn
-              </Button>
+            <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {(
+                [
+                  { provider: "google" as OauthProvider, label: "Google", Icon: FaGoogle },
+                  { provider: "facebook" as OauthProvider, label: "Facebook", Icon: FaFacebook },
+                  { provider: "github" as OauthProvider, label: "Github", Icon: FaGithub },
+                  { provider: "linkedin" as OauthProvider, label: "LinkedIn", Icon: FaLinkedin }
+                ] as const
+              ).map(({ provider, label, Icon }) => (
+                <Button
+                  key={provider}
+                  type="button"
+                  variant="secondary"
+                  className="w-full justify-center text-xs"
+                  onClick={() => startOauth(provider)}
+                >
+                  <IconWrapper><Icon size={14} className="mr-1" /></IconWrapper> {label}
+                </Button>
+              ))}
             </div>
 
             <div className="mt-4 text-xs text-slate-500">
@@ -165,23 +174,34 @@ export function LoginPage() {
 
             <div className="mt-6">
               <div className="text-xs font-semibold text-slate-500 mb-2">
-                {copy.demo.notePrefix} <span className="font-mono">password</span>{copy.demo.noteSuffix}
+                {copy.demo.notePrefix}{" "}
+                <span className="font-mono">{DEMO_PASSWORD}</span>
+                {copy.demo.noteSuffix}
               </div>
-              <div className="flex flex-col gap-2">
-                {demoAccounts.map((a) => (
-                  <button
-                    key={a.email}
-                    className="w-full text-left rounded-2xl border border-slate-100 bg-slate-50 hover:bg-slate-100 px-3 py-2"
-                    onClick={() => {
-                      setValue("email", a.email);
-                      setValue("password", "password");
-                    }}
-                  >
-                    <div className="text-sm font-semibold">{a.email}</div>
-                    <div className="text-xs text-slate-500">{a.role}</div>
-                  </button>
+              <label className="block text-xs font-semibold text-slate-600 mb-1">
+                {copy.demo.pickerLabel}
+              </label>
+              <select
+                className="w-full rounded-2xl border border-slate-200 bg-canvas px-3 py-2 text-sm"
+                defaultValue=""
+                onChange={(e) => {
+                  const email = e.target.value;
+                  if (!email) return;
+                  setValue("email", email);
+                  setValue("password", DEMO_PASSWORD);
+                }}
+              >
+                <option value="">{copy.demo.pickerPlaceholder}</option>
+                {demoAccountsByGroup.map((g) => (
+                  <optgroup key={g.group} label={g.label}>
+                    {g.accounts.map((a) => (
+                      <option key={a.email} value={a.email}>
+                        {a.mainRole} — {a.email}
+                      </option>
+                    ))}
+                  </optgroup>
                 ))}
-              </div>
+              </select>
             </div>
           </CardContent>
         </Card>

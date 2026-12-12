@@ -1,8 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/api/api_config.dart';
+import '../../core/api/hrm_api_clients.dart';
+import '../../core/i18n/locale_catalog.dart';
 import '../../core/l10n/app_localizations.dart';
+import '../../core/security/profile_store.dart';
 import '../../core/state/app_state.dart';
+import '../../core/widgets/language_sheet.dart';
+import '../staffing/staffing_store.dart';
+import '../worker/worker_store.dart';
+import 'oauth.dart';
 
 /// Mock login: any input signs in and opens the main shell.
 class LoginPage extends StatefulWidget {
@@ -26,13 +34,37 @@ class _LoginPageState extends State<LoginPage> {
 
   void _submit() {
     if (!_formKey.currentState!.validate()) return;
-    context.read<SessionNotifier>().login(email: _email.text.trim());
+    final email = _email.text.trim();
+    final session = context.read<SessionNotifier>();
+    session.login(email: email);
+    context.read<ProfileStore>().bootstrapForUser(
+          email: session.email,
+          name: session.name,
+        );
+    // Demo: stamp local tokens for HRM headers; platform OTP JWT when available.
+    HrmApiClients.setTokens(
+      access: 'demo-access-${email.hashCode}',
+      refresh: 'demo-refresh-${email.hashCode}',
+    );
+    if (ApiConfig.useRemote) {
+      // ignore: discarded_futures
+      context.read<WorkerStore>().refreshFromApi();
+      // ignore: discarded_futures
+      context.read<StaffingStore>().refreshFromApi();
+    }
     Navigator.of(context).pushNamedAndRemoveUntil('/shell', (_) => false);
   }
 
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
+    final localeNotifier = context.watch<LocaleNotifier>();
+    final uiLang = localeNotifier.tag ??
+        Localizations.localeOf(context).languageCode;
+    final languageLabel = localeNotifier.tag == null
+        ? loc.systemDefault
+        : localeOptionLabel(localeNotifier.tag!, uiLang);
+
     return Scaffold(
       body: SafeArea(
         child: Center(
@@ -43,6 +75,14 @@ class _LoginPageState extends State<LoginPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: TextButton.icon(
+                      onPressed: () => showLanguageSheet(context),
+                      icon: const Icon(Icons.language),
+                      label: Text(languageLabel),
+                    ),
+                  ),
                   Icon(
                     Icons.lock_rounded,
                     size: 72,
@@ -60,7 +100,13 @@ class _LoginPageState extends State<LoginPage> {
                     style: Theme.of(context).textTheme.bodyMedium,
                     textAlign: TextAlign.center,
                   ),
-                  const SizedBox(height: 32),
+                  const SizedBox(height: 12),
+                  TextButton(
+                    onPressed: () =>
+                        Navigator.of(context).pushNamed('/auth/otp'),
+                    child: Text(loc.uiSignInWithOtpPhone),
+                  ),
+                  const SizedBox(height: 20),
                   TextFormField(
                     controller: _email,
                     decoration: InputDecoration(
@@ -95,6 +141,46 @@ class _LoginPageState extends State<LoginPage> {
                   FilledButton(
                     onPressed: _submit,
                     child: Text(loc.signIn),
+                  ),
+                  const SizedBox(height: 20),
+                  Row(
+                    children: [
+                      const Expanded(child: Divider()),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        child: Text(
+                          loc.uiOrContinueWith,
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      ),
+                      const Expanded(child: Divider()),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    alignment: WrapAlignment.center,
+                    children: [
+                      for (final provider in oauthProviders)
+                        OutlinedButton(
+                          onPressed: () async {
+                            final ok = await launchOauth(provider);
+                            if (!ok && context.mounted) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                    loc.oauthCouldNotOpen(provider),
+                                  ),
+                                ),
+                              );
+                            }
+                          },
+                          child: Text(
+                            provider[0].toUpperCase() + provider.substring(1),
+                          ),
+                        ),
+                    ],
                   ),
                   const SizedBox(height: 16),
                   Row(

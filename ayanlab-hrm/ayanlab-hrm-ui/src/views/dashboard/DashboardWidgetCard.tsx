@@ -46,7 +46,7 @@ function WidgetContent({ widgetId, data }: { widgetId: string; data: Record<stri
   if (data.status && data.label) {
     return (
       <div className="flex items-center gap-2">
-        <span className="inline-block w-2 h-2 rounded-full bg-emerald-500" />
+        <span className="inline-block w-2 h-2 rounded-full bg-success" />
         <span className="text-sm font-medium">{String(data.status)}</span>
       </div>
     );
@@ -83,7 +83,7 @@ function WidgetContent({ widgetId, data }: { widgetId: string; data: Record<stri
           {series.slice(-14).map((d, i) => (
             <div
               key={d.date}
-              className="flex-1 min-w-0 rounded-t bg-blue-500/70 hover:bg-blue-500"
+              className="flex-1 min-w-0 rounded-t bg-action/70 hover:bg-action-hover"
               style={{ height: `${(d.value / max) * 100}%` }}
               title={`${d.label ?? d.date}: ${d.value}`}
             />

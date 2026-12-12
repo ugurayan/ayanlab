@@ -45,7 +45,7 @@ export function SupportPage() {
         <div className="text-2xl font-semibold text-slate-900">Contact support</div>
       </div>
 
-      <div className="rounded-3xl border border-slate-200 bg-white p-6 md:p-8">
+      <div className="rounded-3xl border border-slate-200 bg-canvas p-6 md:p-8">
         <div className="mb-4">
           <div className="text-sm font-semibold text-slate-900">Submit your request</div>
           <div className="text-xs text-slate-500 mt-1">
@@ -67,7 +67,7 @@ export function SupportPage() {
             <div>
               <div className="text-xs text-slate-500 mb-1">Department</div>
               <select
-                className="w-full rounded-2xl border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/5"
+                className="w-full rounded-2xl border border-slate-200 bg-canvas px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-action/5"
                 value={departmentId}
                 onChange={(e) => {
                   setDepartmentId(e.target.value);
@@ -85,7 +85,7 @@ export function SupportPage() {
             <div>
               <div className="text-xs text-slate-500 mb-1">Issue type</div>
               <select
-                className="w-full rounded-2xl border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/5"
+                className="w-full rounded-2xl border border-slate-200 bg-canvas px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-action/5"
                 value={type}
                 onChange={(e) => setType(e.target.value)}
               >
@@ -111,7 +111,7 @@ export function SupportPage() {
           <div>
             <div className="text-xs text-slate-500 mb-1">Message</div>
             <textarea
-              className="w-full min-h-[160px] rounded-2xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/5"
+              className="w-full min-h-[160px] rounded-2xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-action/5"
               placeholder="Describe the issue, including any relevant shifts, workers or invoices..."
               value={message}
               onChange={(e) => setMessage(e.target.value)}

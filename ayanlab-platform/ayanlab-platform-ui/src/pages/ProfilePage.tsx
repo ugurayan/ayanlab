@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "../auth/AuthContext";
+import { isSuperAdmin } from "../auth/permissions";
 import { PageLoader, useMinimumLoading } from "../components/PageLoader";
 import { useI18n } from "../i18n/Preferences";
 
@@ -70,7 +71,11 @@ export function ProfilePage() {
         </article>
         <article className="card">
           <h2>{t("profile.roles")}</h2>
-          <p className="muted">{t("home.subtitle")}</p>
+          {isSuperAdmin(me) ? (
+            <p className="muted">Platform SUPER_ADMIN (god mode) — full Core access.</p>
+          ) : (
+            <p className="muted">{t("home.subtitle")}</p>
+          )}
           <div className="chip-row">
             {(me?.authorization?.roleCodes ?? []).map((r) => (
               <span key={r} className="chip">

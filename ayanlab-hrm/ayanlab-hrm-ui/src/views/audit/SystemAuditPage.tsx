@@ -139,7 +139,7 @@ function SystemAuditInner() {
                   <select
                     value={pageSize}
                     onChange={handlePageSizeChange}
-                    className="rounded-lg border border-slate-200 px-2 py-1 text-sm bg-white"
+                    className="rounded-lg border border-slate-200 px-2 py-1 text-sm bg-canvas"
                   >
                     <option value={10}>10</option>
                     <option value={25}>25</option>

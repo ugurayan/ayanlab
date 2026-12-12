@@ -275,6 +275,14 @@
   ],
   "policyGroups": [
     {
+      "code": "CORE_ROLE_SUPER_ADMIN",
+      "name": "Super Administrator Permissions",
+      "description": "CORE god-mode grants for role SUPER_ADMIN (display; bypass is role-based)",
+      "permissions": [
+        "core:*:*"
+      ]
+    },
+    {
       "code": "CORE_ROLE_ADMIN",
       "name": "Administrator Permissions",
       "description": "CORE full access for role ADMIN",
@@ -299,6 +307,15 @@
   ],
   "roles": [
     {
+      "code": "SUPER_ADMIN",
+      "name": "Super Administrator",
+      "description": "Platform god mode — full Core access across apps",
+      "policyGroups": [
+        "CORE_ROLE_SUPER_ADMIN",
+        "CORE_ADMIN_FULL"
+      ]
+    },
+    {
       "code": "ADMIN",
       "name": "Administrator",
       "description": "Full access",
@@ -312,6 +329,36 @@
       "name": "User",
       "description": "Regular user",
       "policyGroups": []
+    }
+  ],
+  "users": [
+    {
+      "email": "superuser@platform.test",
+      "password": "password",
+      "firstName": "Super",
+      "lastName": "User",
+      "mobile": "+10000009101",
+      "birthDate": "1980-01-01",
+      "profileSlug": "super-user",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "SUPER_ADMIN"
+      ]
+    },
+    {
+      "email": "platform.admin@platform.test",
+      "password": "password",
+      "firstName": "Platform",
+      "lastName": "Admin",
+      "mobile": "+10000009102",
+      "birthDate": "1980-02-01",
+      "profileSlug": "platform-admin-demo",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "ADMIN"
+      ]
     }
   ]
 }

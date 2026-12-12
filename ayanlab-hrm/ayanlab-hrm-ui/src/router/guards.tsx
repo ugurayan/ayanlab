@@ -3,17 +3,31 @@ import { Navigate, useLocation } from "react-router-dom";
 import type { Permission } from "../types/auth";
 import { useAuth } from "../state/auth";
 
+/** Routes allowed while profile is not admin-approved. */
+const UNAPPROVED_ALLOW_PREFIXES = [
+  "/app/dashboard",
+  "/app/settings",
+  "/app/profile",
+  "/app/support",
+  "/verify"
+];
+
+function isAllowedWhileUnapproved(pathname: string): boolean {
+  return UNAPPROVED_ALLOW_PREFIXES.some(
+    (p) => pathname === p || pathname.startsWith(p + "/")
+  );
+}
+
 export function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { isAuthed, user } = useAuth();
   const loc = useLocation();
   if (!isAuthed) return <Navigate to="/login" replace state={{ from: loc.pathname }} />;
-  
-  // If profile is not approved, only allow access to settings page
-  const isProfileApproved = user?.profileApproved !== false; // Default to true if not set
-  if (!isProfileApproved && !loc.pathname.startsWith("/app/settings")) {
-    return <Navigate to="/app/settings" replace />;
+
+  const isProfileApproved = user?.profileApproved === true;
+  if (!isProfileApproved && !isAllowedWhileUnapproved(loc.pathname)) {
+    return <Navigate to="/app/dashboard" replace />;
   }
-  
+
   return <>{children}</>;
 }
 

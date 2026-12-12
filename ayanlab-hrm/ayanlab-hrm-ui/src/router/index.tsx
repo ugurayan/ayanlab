@@ -3,6 +3,7 @@ import { ProtectedRoute } from "./guards";
 import { AppShell } from "../ui/layout/AppShell";
 import { LoginPage } from "../views/auth/login/LoginPage";
 import { SignupPage } from "../views/auth/signup/SignupPage";
+import { OauthCallbackPage } from "../views/auth/oauth/OauthCallbackPage";
 import { ForbiddenPage } from "../views/ForbiddenPage";
 import { NotFoundPage } from "../views/NotFoundPage";
 import { DashboardPage } from "../views/dashboard/DashboardPage";
@@ -39,10 +40,16 @@ import { SkillsPage } from "../views/skills/SkillsPage";
 import { CertificatesPage } from "../views/certificates/CertificatesPage";
 import { DocumentTypesPage } from "../views/document-types/DocumentTypesPage";
 import { UploadFilePage } from "../views/upload/UploadFilePage";
+import { ReviewQueuesPage } from "../views/reviews/ReviewQueuesPage";
+import { AdminConfigPage } from "../views/admin/AdminConfigPage";
+import { EmployerVerificationPage } from "../views/admin/EmployerVerificationPage";
+import { ShiftOpsPage } from "../views/shifts/ShiftOpsPage";
+import { FavoritesPage } from "../views/workers/FavoritesPage";
 
 export const router = createBrowserRouter([
   { path: "/login", element: <LoginPage /> },
   { path: "/signup", element: <SignupPage /> },
+  { path: "/oauth/callback", element: <OauthCallbackPage /> },
   { path: "/forbidden", element: <ForbiddenPage /> },
   { path: "/verify/mobile", element: <MobileVerificationPage /> },
   { path: "/verify/email", element: <EmailVerificationPage /> },
@@ -66,9 +73,11 @@ export const router = createBrowserRouter([
       { path: "brands", element: <BrandsPage /> },
       { path: "locations", element: <LocationsPage /> },
       { path: "shifts", element: <ShiftsPage /> },
+      { path: "shifts/ops", element: <ShiftOpsPage /> },
       { path: "shifts/new", element: <Navigate to="/app/shifts" replace /> },
       { path: "applications", element: <ApplicationsPage /> },
       { path: "workers", element: <WorkersPage /> },
+      { path: "workers/favorites", element: <FavoritesPage /> },
       { path: "documents", element: <DocumentsPage /> },
       { path: "documents/upload", element: <UploadDocumentPage /> },
       { path: "upload", element: <UploadFilePage /> },
@@ -78,6 +87,9 @@ export const router = createBrowserRouter([
       { path: "audit/user", element: <UserAuditPage /> },
       { path: "audit/system", element: <SystemAuditPage /> },
       { path: "verification", element: <DocumentVerificationPage /> },
+      { path: "reviews", element: <ReviewQueuesPage /> },
+      { path: "admin/config", element: <AdminConfigPage /> },
+      { path: "admin/employer-verification", element: <EmployerVerificationPage /> },
       {
         path: "support",
         element: <SupportLayout />,
