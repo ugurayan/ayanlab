@@ -26,6 +26,7 @@ export const TEXTS = {
         message: "Your mobile number has been successfully verified."
       },
       errors: {
+        invalidMobile: "Enter a valid mobile number",
         title: "Verification Failed",
         required: "Mobile number is required",
         codeRequired: "Verification code is required",
@@ -67,6 +68,7 @@ export const TEXTS = {
       }
     },
     document: {
+      unassigned: "Unassigned",
       title: "Document Verification",
       subtitle: "Review and verify submitted documents",
       empty: "No verification tasks available.",
@@ -168,6 +170,7 @@ export const TEXTS = {
         message: "Your mobile number has been successfully verified."
       },
       errors: {
+        invalidMobile: "请输入有效的手机号码",
         title: "Verification Failed",
         required: "Mobile number is required",
         codeRequired: "Verification code is required",
@@ -209,6 +212,7 @@ export const TEXTS = {
       }
     },
     document: {
+      unassigned: "未分配",
       title: "文件验证",
       subtitle: "Review and verify submitted documents",
       empty: "No verification tasks available.",
@@ -310,6 +314,7 @@ export const TEXTS = {
         message: "Your mobile number has been successfully verified."
       },
       errors: {
+        invalidMobile: "कृपया मान्य मोबाइल नंबर दर्ज करें",
         title: "Verification Failed",
         required: "Mobile number is required",
         codeRequired: "Verification code is required",
@@ -351,6 +356,7 @@ export const TEXTS = {
       }
     },
     document: {
+      unassigned: "असाइन नहीं",
       title: "दस्तावेज़ सत्यापन",
       subtitle: "Review and verify submitted documents",
       empty: "No verification tasks available.",
@@ -452,6 +458,7 @@ export const TEXTS = {
         message: "Your mobile number has been successfully verified."
       },
       errors: {
+        invalidMobile: "Introduce un número de móvil válido",
         title: "Verification Failed",
         required: "Mobile number is required",
         codeRequired: "Verification code is required",
@@ -493,6 +500,7 @@ export const TEXTS = {
       }
     },
     document: {
+      unassigned: "Sin asignar",
       title: "Verificación de documentos",
       subtitle: "Review and verify submitted documents",
       empty: "No verification tasks available.",
@@ -594,6 +602,7 @@ export const TEXTS = {
         message: "Your mobile number has been successfully verified."
       },
       errors: {
+        invalidMobile: "أدخل رقم جوال صالحاً",
         title: "Verification Failed",
         required: "Mobile number is required",
         codeRequired: "Verification code is required",
@@ -635,6 +644,7 @@ export const TEXTS = {
       }
     },
     document: {
+      unassigned: "غير مُعيَّن",
       title: "التحقق من الوثيقة",
       subtitle: "Review and verify submitted documents",
       empty: "No verification tasks available.",
@@ -736,6 +746,7 @@ export const TEXTS = {
         message: "Your mobile number has been successfully verified."
       },
       errors: {
+        invalidMobile: "Saisissez un numéro de mobile valide",
         title: "Verification Failed",
         required: "Mobile number is required",
         codeRequired: "Verification code is required",
@@ -777,6 +788,7 @@ export const TEXTS = {
       }
     },
     document: {
+      unassigned: "Non attribué",
       title: "Vérification des documents",
       subtitle: "Review and verify submitted documents",
       empty: "No verification tasks available.",
@@ -878,6 +890,7 @@ export const TEXTS = {
         message: "Your mobile number has been successfully verified."
       },
       errors: {
+        invalidMobile: "একটি বৈধ মোবাইল নম্বর লিখুন",
         title: "Verification Failed",
         required: "Mobile number is required",
         codeRequired: "Verification code is required",
@@ -919,6 +932,7 @@ export const TEXTS = {
       }
     },
     document: {
+      unassigned: "অনির্ধারিত",
       title: "ডকুমেন্ট ভেরিফিকেশন",
       subtitle: "Review and verify submitted documents",
       empty: "No verification tasks available.",
@@ -1020,6 +1034,7 @@ export const TEXTS = {
         message: "Seu número de celular foi verificado com sucesso."
       },
       errors: {
+        invalidMobile: "Insira um número de celular válido",
         title: "Falha na verificação",
         required: "O número do celular é obrigatório",
         codeRequired: "O código de verificação é obrigatório",
@@ -1061,6 +1076,7 @@ export const TEXTS = {
       }
     },
     document: {
+      unassigned: "Não atribuído",
       title: "Verificação de documentos",
       subtitle: "Revise e verifique os documentos enviados",
       empty: "Nenhuma tarefa de verificação disponível.",
@@ -1162,6 +1178,7 @@ export const TEXTS = {
         message: "Nomor ponsel Anda telah berhasil diverifikasi."
       },
       errors: {
+        invalidMobile: "Masukkan nomor ponsel yang valid",
         title: "Verifikasi Gagal",
         required: "Nomor ponsel diperlukan",
         codeRequired: "Kode verifikasi diperlukan",
@@ -1203,6 +1220,7 @@ export const TEXTS = {
       }
     },
     document: {
+      unassigned: "Belum ditugaskan",
       title: "Verifikasi Dokumen",
       subtitle: "Tinjau dan verifikasi dokumen yang diserahkan",
       empty: "Tidak ada tugas verifikasi yang tersedia.",
@@ -1304,6 +1322,7 @@ export const TEXTS = {
         message: "آپ کے موبائل نمبر کی کامیابی سے تصدیق ہو گئی ہے۔"
       },
       errors: {
+        invalidMobile: "درست موبائل نمبر درج کریں",
         title: "توثیق ناکام ہو گئی۔",
         required: "موبائل نمبر درکار ہے۔",
         codeRequired: "توثیقی کوڈ درکار ہے۔",
@@ -1345,6 +1364,7 @@ export const TEXTS = {
       }
     },
     document: {
+      unassigned: "تفویض نہیں ہوا",
       title: "دستاویز کی تصدیق",
       subtitle: "جمع کرائے گئے دستاویزات کا جائزہ لیں اور ان کی تصدیق کریں۔",
       empty: "کوئی تصدیقی کام دستیاب نہیں ہے۔",
@@ -1446,6 +1466,7 @@ export const TEXTS = {
         message: "Ваш номер мобильного телефона успешно подтвержден."
       },
       errors: {
+        invalidMobile: "Введите корректный номер телефона",
         title: "Проверка не удалась",
         required: "Требуется номер мобильного телефона.",
         codeRequired: "Требуется код подтверждения.",
@@ -1487,6 +1508,7 @@ export const TEXTS = {
       }
     },
     document: {
+      unassigned: "Не назначено",
       title: "Проверка документов",
       subtitle: "Просмотр и проверка представленных документов.",
       empty: "Нет доступных задач проверки.",
@@ -1588,6 +1610,7 @@ export const TEXTS = {
         message: "Ihre Handynummer wurde erfolgreich bestätigt."
       },
       errors: {
+        invalidMobile: "Bitte gültige Mobilnummer eingeben",
         title: "Bestätigung fehlgeschlagen",
         required: "Handynummer ist erforderlich",
         codeRequired: "Bestätigungscode ist erforderlich",
@@ -1629,6 +1652,7 @@ export const TEXTS = {
       }
     },
     document: {
+      unassigned: "Nicht zugewiesen",
       title: "Dokumentenprüfung",
       subtitle: "Eingereichte Dokumente prüfen und bestätigen",
       empty: "Keine Prüfaufgaben verfügbar.",
@@ -1730,6 +1754,7 @@ export const TEXTS = {
         message: "あなたの携帯電話番号は正常に認証されました。"
       },
       errors: {
+        invalidMobile: "有効な携帯番号を入力してください",
         title: "検証に失敗しました",
         required: "携帯電話番号は必須です",
         codeRequired: "認証コードが必要です",
@@ -1771,6 +1796,7 @@ export const TEXTS = {
       }
     },
     document: {
+      unassigned: "未割り当て",
       title: "書類の検証",
       subtitle: "提出された書類を確認して確認します",
       empty: "利用可能な検証タスクはありません。",
@@ -1872,6 +1898,7 @@ export const TEXTS = {
         message: "Your mobile number has been successfully verified."
       },
       errors: {
+        invalidMobile: "Put correct mobile number",
         title: "Verification Failed",
         required: "Mobile number is required",
         codeRequired: "Verification code is required",
@@ -1913,6 +1940,7 @@ export const TEXTS = {
       }
     },
     document: {
+      unassigned: "Nobody no dey assign am",
       title: "Document Verification",
       subtitle: "Review and verify submitted documents",
       empty: "No verification tasks available.",
@@ -2014,6 +2042,7 @@ export const TEXTS = {
         message: "तुमचा मोबाईल नंबर यशस्वीरित्या सत्यापित झाला आहे."
       },
       errors: {
+        invalidMobile: "वैध मोबाइल नंबर टाका",
         title: "पडताळणी अयशस्वी",
         required: "मोबाईल नंबर आवश्यक आहे",
         codeRequired: "सत्यापन कोड आवश्यक आहे",
@@ -2055,6 +2084,7 @@ export const TEXTS = {
       }
     },
     document: {
+      unassigned: "नियुक्त नाही",
       title: "दस्तऐवज पडताळणी",
       subtitle: "पुनरावलोकन करा आणि सबमिट केलेल्या कागदपत्रांची पडताळणी करा",
       empty: "कोणतेही सत्यापन कार्य उपलब्ध नाहीत.",
@@ -2156,6 +2186,7 @@ export const TEXTS = {
         message: "Số điện thoại di động của bạn đã được xác minh thành công."
       },
       errors: {
+        invalidMobile: "Nhập số điện thoại hợp lệ",
         title: "Xác minh không thành công",
         required: "Cần có số điện thoại di động",
         codeRequired: "Cần có mã xác minh",
@@ -2197,6 +2228,7 @@ export const TEXTS = {
       }
     },
     document: {
+      unassigned: "Chưa phân công",
       title: "Xác minh tài liệu",
       subtitle: "Xem xét và xác minh các tài liệu đã gửi",
       empty: "Không có nhiệm vụ xác minh nào.",
@@ -2298,6 +2330,7 @@ export const TEXTS = {
         message: "మీ మొబైల్ నంబర్ విజయవంతంగా ధృవీకరించబడింది."
       },
       errors: {
+        invalidMobile: "చెల్లుబాటు అయ్యే మొబైల్ నంబర్ నమోదు చేయండి",
         title: "ధృవీకరణ విఫలమైంది",
         required: "మొబైల్ నంబర్ అవసరం",
         codeRequired: "ధృవీకరణ కోడ్ అవసరం",
@@ -2339,6 +2372,7 @@ export const TEXTS = {
       }
     },
     document: {
+      unassigned: "కేటాయించబడలేదు",
       title: "డాక్యుమెంట్ వెరిఫికేషన్",
       subtitle: "సమర్పించబడిన పత్రాలను సమీక్షించండి మరియు ధృవీకరించండి",
       empty: "ధృవీకరణ పనులు అందుబాటులో లేవు.",
@@ -2440,6 +2474,7 @@ export const TEXTS = {
         message: "Nambari yako ya simu imethibitishwa."
       },
       errors: {
+        invalidMobile: "Weka nambari halali ya simu",
         title: "Uthibitishaji Umeshindwa",
         required: "Nambari ya simu inahitajika",
         codeRequired: "Msimbo wa uthibitishaji unahitajika",
@@ -2481,6 +2516,7 @@ export const TEXTS = {
       }
     },
     document: {
+      unassigned: "Haijapewa",
       title: "Uthibitishaji wa Hati",
       subtitle: "Kagua na uthibitishe hati zilizowasilishwa",
       empty: "Hakuna kazi za uthibitishaji zinazopatikana.",
@@ -2582,6 +2618,7 @@ export const TEXTS = {
         message: "An yi nasarar tantance lambar wayar ku."
       },
       errors: {
+        invalidMobile: "Shigar da ingantacciyar lambar waya",
         title: "Tabbaci ya kasa\nAna buƙatar lambar wayar hannu ⟦19\nAna buƙatar lambar tabbatarwa ⟦20",
         required: "Ana buƙatar lambar wayar hannu",
         codeRequired: "Ana buƙatar lambar tabbatarwa",
@@ -2623,6 +2660,7 @@ export const TEXTS = {
       }
     },
     document: {
+      unassigned: "Ba a sanya ba",
       title: "Tabbatar da Takardu",
       subtitle: "Bita da tabbatar da takaddun da aka ƙaddamar",
       empty: "Babu ayyukan tabbatarwa.",
@@ -2724,6 +2762,7 @@ export const TEXTS = {
         message: "Il tuo numero di cellulare è stato verificato con successo."
       },
       errors: {
+        invalidMobile: "Inserisci un numero di cellulare valido",
         title: "Verifica non riuscita",
         required: "È richiesto il numero di cellulare",
         codeRequired: "È richiesto il codice di verifica",
@@ -2765,6 +2804,7 @@ export const TEXTS = {
       }
     },
     document: {
+      unassigned: "Non assegnato",
       title: "Verifica del documento",
       subtitle: "Esamina e verifica i documenti presentati",
       empty: "Nessuna attività di verifica disponibile.",
@@ -2866,6 +2906,7 @@ export const TEXTS = {
         message: "Twój numer telefonu komórkowego został pomyślnie zweryfikowany."
       },
       errors: {
+        invalidMobile: "Podaj prawidłowy numer telefonu",
         title: "Weryfikacja nie powiodła się",
         required: "Wymagany jest numer telefonu komórkowego",
         codeRequired: "Wymagany jest kod weryfikacyjny",
@@ -2907,6 +2948,7 @@ export const TEXTS = {
       }
     },
     document: {
+      unassigned: "Nieprzypisane",
       title: "Weryfikacja dokumentu",
       subtitle: "Przejrzyj i zweryfikuj przesłane dokumenty",
       empty: "Brak dostępnych zadań weryfikacyjnych.",
@@ -3008,6 +3050,7 @@ export const TEXTS = {
         message: "Ваш номер мобільного телефону успішно перевірено."
       },
       errors: {
+        invalidMobile: "Введіть дійсний номер телефону",
         title: "Помилка перевірки",
         required: "Потрібен номер мобільного телефону",
         codeRequired: "Потрібен код підтвердження",
@@ -3049,6 +3092,7 @@ export const TEXTS = {
       }
     },
     document: {
+      unassigned: "Не призначено",
       title: "Перевірка документів",
       subtitle: "Перегляньте та перевірте подані документи",
       empty: "Немає завдань перевірки.",
@@ -3150,6 +3194,7 @@ export const TEXTS = {
         message: "Numărul dvs. de mobil a fost verificat cu succes."
       },
       errors: {
+        invalidMobile: "Introduceți un număr de telefon valid",
         title: "Verificarea eșuată",
         required: "Numărul de mobil este necesar",
         codeRequired: "Codul de verificare este necesar",
@@ -3191,6 +3236,7 @@ export const TEXTS = {
       }
     },
     document: {
+      unassigned: "Neatribuit",
       title: "Verificarea documentelor",
       subtitle: "Examinați și verificați documentele trimise",
       empty: "Nu sunt disponibile sarcini de verificare.",
@@ -3292,6 +3338,7 @@ export const TEXTS = {
         message: "Je mobiele nummer is succesvol geverifieerd."
       },
       errors: {
+        invalidMobile: "Voer een geldig mobielnummer in",
         title: "Verificatie mislukt",
         required: "Mobiel nummer is vereist",
         codeRequired: "Verificatiecode is vereist",
@@ -3333,6 +3380,7 @@ export const TEXTS = {
       }
     },
     document: {
+      unassigned: "Niet toegewezen",
       title: "Documentverificatie",
       subtitle: "Bekijk en verifieer ingediende documenten",
       empty: "Geen verificatietaken beschikbaar.",
@@ -3434,6 +3482,7 @@ export const TEXTS = {
         message: "Cep telefonu numaranız başarıyla doğrulandı."
       },
       errors: {
+        invalidMobile: "Geçerli bir cep telefonu numarası girin",
         title: "Doğrulama Başarısız",
         required: "Cep telefonu numarası gereklidir",
         codeRequired: "Doğrulama kodu gereklidir",
@@ -3475,6 +3524,7 @@ export const TEXTS = {
       }
     },
     document: {
+      unassigned: "Atanmamış",
       title: "Belge Doğrulama",
       subtitle: "Gönderilen belgeleri incele ve doğrula",
       empty: "Doğrulama görevi bulunmuyor.",

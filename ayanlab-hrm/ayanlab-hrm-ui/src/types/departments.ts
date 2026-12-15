@@ -1,15 +1,8 @@
 export type Department = {
   department_id: string;
-  title: {
-    en: string;
-    de: string;
-    tr: string;
-  };
-  issues: {
-    en: string[];
-    de: string[];
-    tr: string[];
-  };
+  // en/de/tr are provided; other UI languages fall back to en at the call sites.
+  title: { en: string; [lang: string]: string };
+  issues: { en: string[]; [lang: string]: string[] };
 };
 
 export type DepartmentIssue = {

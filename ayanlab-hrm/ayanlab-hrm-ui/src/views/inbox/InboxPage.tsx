@@ -187,7 +187,7 @@ export function InboxPage() {
       type: getFileType(file)
     }));
 
-    const departmentName = selectedDepartment?.title[language] || composeDepartmentId;
+    const departmentName = (selectedDepartment?.title[language] ?? selectedDepartment?.title.en) || composeDepartmentId;
     const subjectParts = [departmentName, composeIssue];
     if (composeJobId) {
       subjectParts.push(`[Job ID: ${composeJobId}]`);
@@ -492,7 +492,7 @@ export function InboxPage() {
                     <option value="">{copy.compose.selectDepartment}</option>
                     {departments.map((dept) => (
                       <option key={dept.department_id} value={dept.department_id}>
-                        {dept.title[language]}
+                        {dept.title[language] ?? dept.title.en}
                       </option>
                     ))}
                   </select>

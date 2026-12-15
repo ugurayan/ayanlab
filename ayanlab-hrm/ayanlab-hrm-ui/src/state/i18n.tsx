@@ -50,10 +50,22 @@ export function useLanguage() {
   return ctx;
 }
 
+/**
+ * Widens literal string types so every locale's copy can be checked against the English shape
+ * (`as const` in English would otherwise make other locales fail to type-check).
+ */
+type LooseText<T> = T extends string
+  ? string
+  : T extends ReadonlyArray<infer U>
+    ? LooseText<U>[]
+    : T extends object
+      ? { [K in keyof T]: LooseText<T[K]> }
+      : T;
+
 /** UI copy bundles: missing locales fall back to English. */
-export function useTranslations<T>(variants: Partial<Record<Language, T>> & { en: T }): T {
+export function useTranslations<T>(variants: { [L in Language]?: LooseText<T> } & { en: T }): LooseText<T> {
   const { language } = useLanguage();
-  return variants[language] ?? variants.en;
+  return (variants[language] ?? variants.en) as LooseText<T>;
 }
 
 /** @deprecated Prefer AppLanguage / Language — kept for older call sites. */

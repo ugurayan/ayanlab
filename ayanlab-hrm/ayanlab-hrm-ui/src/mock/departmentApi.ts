@@ -13,9 +13,12 @@ export async function getDepartmentById(departmentId: string): Promise<Departmen
   return departments.find((d) => d.department_id === departmentId) || null;
 }
 
-export async function getIssuesByDepartment(departmentId: string, language: "en" | "de" | "tr" = "en"): Promise<string[]> {
+export async function getIssuesByDepartment(departmentId: string, language: string = "en"): Promise<string[]> {
   await delay(150);
   const dept = departments.find((d) => d.department_id === departmentId);
-  return dept ? dept.issues[language] : [];
+  if (!dept) return [];
+  // Issue lists exist only for en/de/tr; other UI languages fall back to English.
+  const byLang = dept.issues as Partial<Record<string, string[]>>;
+  return byLang[language] ?? dept.issues.en ?? [];
 }
 

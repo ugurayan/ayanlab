@@ -666,11 +666,15 @@ export function JobsCreatePage() {
                   onChange={(e) => handleInputChange('selectedContactTypeId', e.target.value)}
                 >
                   <option value="">Select contact type</option>
-                  {contactTypes?.map((type) => (
-                    <option key={type.id} value={type.id}>
-                      {copy.contact[type.id as keyof typeof copy.contact]}
-                    </option>
-                  ))}
+                  {contactTypes?.map((type) => {
+                    // copy.contact also holds non-label groups (e.g. "definition"); only render strings.
+                    const label = copy.contact[type.id as keyof typeof copy.contact];
+                    return (
+                      <option key={type.id} value={type.id}>
+                        {typeof label === "string" ? label : type.id}
+                      </option>
+                    );
+                  })}
                 </select>
                 {formData.selectedContactTypeId && (
                   <div className="mt-2 rounded-xl bg-slate-50 p-2 text-[11px] text-slate-600 space-y-1">

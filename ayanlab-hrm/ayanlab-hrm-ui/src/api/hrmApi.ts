@@ -5,7 +5,8 @@ export type HrmApiEnvelope<T> = {
   message?: string;
 };
 
-export function unwrapHrmData<T>(payload: unknown): T {
+// Backend payload shapes are not typed on the client; callers that need a shape pass T explicitly.
+export function unwrapHrmData<T = any>(payload: unknown): T {
   if (payload == null) {
     return [] as T;
   }

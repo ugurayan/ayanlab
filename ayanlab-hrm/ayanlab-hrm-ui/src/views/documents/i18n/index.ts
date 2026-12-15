@@ -158,60 +158,60 @@ export const TEXTS = {
       submit: "Upload (mock)",
       subtypes: {
         identity: {
-          items: {
-            0: "drivingLicence",
-            1: "studentId",
-            2: "governmentId",
-            3: "ssnDocument",
-            4: "nationalId",
-            5: "birthCertificate",
-            6: "other"
-          },
+          items: [
+            "drivingLicence",
+            "studentId",
+            "governmentId",
+            "ssnDocument",
+            "nationalId",
+            "birthCertificate",
+            "other"
+          ],
           hint: "Typically upload front and back of the selected ID document."
         },
         address: {
-          items: {
-            0: "utilityBill",
-            1: "bankStatement",
-            2: "leaseContract",
-            3: "other"
-          },
+          items: [
+            "utilityBill",
+            "bankStatement",
+            "leaseContract",
+            "other"
+          ],
           hint: "Documents should be from the last 60–90 days where possible."
         },
         workEligibility: {
-          items: {
-            0: "greenCard",
-            1: "workPermit",
-            2: "itin",
-            3: "taxDocument",
-            4: "other"
-          },
+          items: [
+            "greenCard",
+            "workPermit",
+            "itin",
+            "taxDocument",
+            "other"
+          ],
           hint: "Upload whichever proves your right to work (country specific)."
         },
         certificate: {
-          items: {
-            0: "trainingCertificate",
-            1: "educationDiploma",
-            2: "safetyCertificate",
-            3: "other"
-          },
+          items: [
+            "trainingCertificate",
+            "educationDiploma",
+            "safetyCertificate",
+            "other"
+          ],
           hint: "Job related certificates and training proofs."
         },
         photo: {
-          items: {
-            0: "selfie",
-            1: "facePhoto",
-            2: "profilePhoto",
-            3: "other"
-          },
+          items: [
+            "selfie",
+            "facePhoto",
+            "profilePhoto",
+            "other"
+          ],
           hint: "Clear photo of your face matching your ID."
         },
         background: {
-          items: {
-            0: "criminalRecord",
-            1: "referenceLetter",
-            2: "other"
-          },
+          items: [
+            "criminalRecord",
+            "referenceLetter",
+            "other"
+          ],
           hint: "Only if required by the job or organization."
         }
       }
@@ -292,60 +292,60 @@ export const TEXTS = {
       submit: "Upload (mock)",
       subtypes: {
         identity: {
-          items: {
-            0: "drivingLicence",
-            1: "studentId",
-            2: "governmentId",
-            3: "ssnDocument",
-            4: "nationalId",
-            5: "birthCertificate",
-            6: "other"
-          },
+          items: [
+            "drivingLicence",
+            "studentId",
+            "governmentId",
+            "ssnDocument",
+            "nationalId",
+            "birthCertificate",
+            "other"
+          ],
           hint: "Typically upload front and back of the selected ID document."
         },
         address: {
-          items: {
-            0: "utilityBill",
-            1: "bankStatement",
-            2: "leaseContract",
-            3: "other"
-          },
+          items: [
+            "utilityBill",
+            "bankStatement",
+            "leaseContract",
+            "other"
+          ],
           hint: "Documents should be from the last 60–90 days where possible."
         },
         workEligibility: {
-          items: {
-            0: "greenCard",
-            1: "workPermit",
-            2: "itin",
-            3: "taxDocument",
-            4: "other"
-          },
+          items: [
+            "greenCard",
+            "workPermit",
+            "itin",
+            "taxDocument",
+            "other"
+          ],
           hint: "Upload whichever proves your right to work (country specific)."
         },
         certificate: {
-          items: {
-            0: "trainingCertificate",
-            1: "educationDiploma",
-            2: "safetyCertificate",
-            3: "other"
-          },
+          items: [
+            "trainingCertificate",
+            "educationDiploma",
+            "safetyCertificate",
+            "other"
+          ],
           hint: "Job related certificates and training proofs."
         },
         photo: {
-          items: {
-            0: "selfie",
-            1: "facePhoto",
-            2: "profilePhoto",
-            3: "other"
-          },
+          items: [
+            "selfie",
+            "facePhoto",
+            "profilePhoto",
+            "other"
+          ],
           hint: "Clear photo of your face matching your ID."
         },
         background: {
-          items: {
-            0: "criminalRecord",
-            1: "referenceLetter",
-            2: "other"
-          },
+          items: [
+            "criminalRecord",
+            "referenceLetter",
+            "other"
+          ],
           hint: "Only if required by the job or organization."
         }
       }
@@ -426,60 +426,60 @@ export const TEXTS = {
       submit: "Upload (mock)",
       subtypes: {
         identity: {
-          items: {
-            0: "drivingLicence",
-            1: "studentId",
-            2: "governmentId",
-            3: "ssnDocument",
-            4: "nationalId",
-            5: "birthCertificate",
-            6: "other"
-          },
+          items: [
+            "drivingLicence",
+            "studentId",
+            "governmentId",
+            "ssnDocument",
+            "nationalId",
+            "birthCertificate",
+            "other"
+          ],
           hint: "Typically upload front and back of the selected ID document."
         },
         address: {
-          items: {
-            0: "utilityBill",
-            1: "bankStatement",
-            2: "leaseContract",
-            3: "other"
-          },
+          items: [
+            "utilityBill",
+            "bankStatement",
+            "leaseContract",
+            "other"
+          ],
           hint: "Documents should be from the last 60–90 days where possible."
         },
         workEligibility: {
-          items: {
-            0: "greenCard",
-            1: "workPermit",
-            2: "itin",
-            3: "taxDocument",
-            4: "other"
-          },
+          items: [
+            "greenCard",
+            "workPermit",
+            "itin",
+            "taxDocument",
+            "other"
+          ],
           hint: "Upload whichever proves your right to work (country specific)."
         },
         certificate: {
-          items: {
-            0: "trainingCertificate",
-            1: "educationDiploma",
-            2: "safetyCertificate",
-            3: "other"
-          },
+          items: [
+            "trainingCertificate",
+            "educationDiploma",
+            "safetyCertificate",
+            "other"
+          ],
           hint: "Job related certificates and training proofs."
         },
         photo: {
-          items: {
-            0: "selfie",
-            1: "facePhoto",
-            2: "profilePhoto",
-            3: "other"
-          },
+          items: [
+            "selfie",
+            "facePhoto",
+            "profilePhoto",
+            "other"
+          ],
           hint: "Clear photo of your face matching your ID."
         },
         background: {
-          items: {
-            0: "criminalRecord",
-            1: "referenceLetter",
-            2: "other"
-          },
+          items: [
+            "criminalRecord",
+            "referenceLetter",
+            "other"
+          ],
           hint: "Only if required by the job or organization."
         }
       }
@@ -560,60 +560,60 @@ export const TEXTS = {
       submit: "Upload (mock)",
       subtypes: {
         identity: {
-          items: {
-            0: "drivingLicence",
-            1: "studentId",
-            2: "governmentId",
-            3: "ssnDocument",
-            4: "nationalId",
-            5: "birthCertificate",
-            6: "other"
-          },
+          items: [
+            "drivingLicence",
+            "studentId",
+            "governmentId",
+            "ssnDocument",
+            "nationalId",
+            "birthCertificate",
+            "other"
+          ],
           hint: "Typically upload front and back of the selected ID document."
         },
         address: {
-          items: {
-            0: "utilityBill",
-            1: "bankStatement",
-            2: "leaseContract",
-            3: "other"
-          },
+          items: [
+            "utilityBill",
+            "bankStatement",
+            "leaseContract",
+            "other"
+          ],
           hint: "Documents should be from the last 60–90 days where possible."
         },
         workEligibility: {
-          items: {
-            0: "greenCard",
-            1: "workPermit",
-            2: "itin",
-            3: "taxDocument",
-            4: "other"
-          },
+          items: [
+            "greenCard",
+            "workPermit",
+            "itin",
+            "taxDocument",
+            "other"
+          ],
           hint: "Upload whichever proves your right to work (country specific)."
         },
         certificate: {
-          items: {
-            0: "trainingCertificate",
-            1: "educationDiploma",
-            2: "safetyCertificate",
-            3: "other"
-          },
+          items: [
+            "trainingCertificate",
+            "educationDiploma",
+            "safetyCertificate",
+            "other"
+          ],
           hint: "Job related certificates and training proofs."
         },
         photo: {
-          items: {
-            0: "selfie",
-            1: "facePhoto",
-            2: "profilePhoto",
-            3: "other"
-          },
+          items: [
+            "selfie",
+            "facePhoto",
+            "profilePhoto",
+            "other"
+          ],
           hint: "Clear photo of your face matching your ID."
         },
         background: {
-          items: {
-            0: "criminalRecord",
-            1: "referenceLetter",
-            2: "other"
-          },
+          items: [
+            "criminalRecord",
+            "referenceLetter",
+            "other"
+          ],
           hint: "Only if required by the job or organization."
         }
       }
@@ -694,60 +694,60 @@ export const TEXTS = {
       submit: "Upload (mock)",
       subtypes: {
         identity: {
-          items: {
-            0: "drivingLicence",
-            1: "studentId",
-            2: "governmentId",
-            3: "ssnDocument",
-            4: "nationalId",
-            5: "birthCertificate",
-            6: "other"
-          },
+          items: [
+            "drivingLicence",
+            "studentId",
+            "governmentId",
+            "ssnDocument",
+            "nationalId",
+            "birthCertificate",
+            "other"
+          ],
           hint: "Typically upload front and back of the selected ID document."
         },
         address: {
-          items: {
-            0: "utilityBill",
-            1: "bankStatement",
-            2: "leaseContract",
-            3: "other"
-          },
+          items: [
+            "utilityBill",
+            "bankStatement",
+            "leaseContract",
+            "other"
+          ],
           hint: "Documents should be from the last 60–90 days where possible."
         },
         workEligibility: {
-          items: {
-            0: "greenCard",
-            1: "workPermit",
-            2: "itin",
-            3: "taxDocument",
-            4: "other"
-          },
+          items: [
+            "greenCard",
+            "workPermit",
+            "itin",
+            "taxDocument",
+            "other"
+          ],
           hint: "Upload whichever proves your right to work (country specific)."
         },
         certificate: {
-          items: {
-            0: "trainingCertificate",
-            1: "educationDiploma",
-            2: "safetyCertificate",
-            3: "other"
-          },
+          items: [
+            "trainingCertificate",
+            "educationDiploma",
+            "safetyCertificate",
+            "other"
+          ],
           hint: "Job related certificates and training proofs."
         },
         photo: {
-          items: {
-            0: "selfie",
-            1: "facePhoto",
-            2: "profilePhoto",
-            3: "other"
-          },
+          items: [
+            "selfie",
+            "facePhoto",
+            "profilePhoto",
+            "other"
+          ],
           hint: "Clear photo of your face matching your ID."
         },
         background: {
-          items: {
-            0: "criminalRecord",
-            1: "referenceLetter",
-            2: "other"
-          },
+          items: [
+            "criminalRecord",
+            "referenceLetter",
+            "other"
+          ],
           hint: "Only if required by the job or organization."
         }
       }
@@ -828,60 +828,60 @@ export const TEXTS = {
       submit: "Upload (mock)",
       subtypes: {
         identity: {
-          items: {
-            0: "drivingLicence",
-            1: "studentId",
-            2: "governmentId",
-            3: "ssnDocument",
-            4: "nationalId",
-            5: "birthCertificate",
-            6: "other"
-          },
+          items: [
+            "drivingLicence",
+            "studentId",
+            "governmentId",
+            "ssnDocument",
+            "nationalId",
+            "birthCertificate",
+            "other"
+          ],
           hint: "Typically upload front and back of the selected ID document."
         },
         address: {
-          items: {
-            0: "utilityBill",
-            1: "bankStatement",
-            2: "leaseContract",
-            3: "other"
-          },
+          items: [
+            "utilityBill",
+            "bankStatement",
+            "leaseContract",
+            "other"
+          ],
           hint: "Documents should be from the last 60–90 days where possible."
         },
         workEligibility: {
-          items: {
-            0: "greenCard",
-            1: "workPermit",
-            2: "itin",
-            3: "taxDocument",
-            4: "other"
-          },
+          items: [
+            "greenCard",
+            "workPermit",
+            "itin",
+            "taxDocument",
+            "other"
+          ],
           hint: "Upload whichever proves your right to work (country specific)."
         },
         certificate: {
-          items: {
-            0: "trainingCertificate",
-            1: "educationDiploma",
-            2: "safetyCertificate",
-            3: "other"
-          },
+          items: [
+            "trainingCertificate",
+            "educationDiploma",
+            "safetyCertificate",
+            "other"
+          ],
           hint: "Job related certificates and training proofs."
         },
         photo: {
-          items: {
-            0: "selfie",
-            1: "facePhoto",
-            2: "profilePhoto",
-            3: "other"
-          },
+          items: [
+            "selfie",
+            "facePhoto",
+            "profilePhoto",
+            "other"
+          ],
           hint: "Clear photo of your face matching your ID."
         },
         background: {
-          items: {
-            0: "criminalRecord",
-            1: "referenceLetter",
-            2: "other"
-          },
+          items: [
+            "criminalRecord",
+            "referenceLetter",
+            "other"
+          ],
           hint: "Only if required by the job or organization."
         }
       }
@@ -962,60 +962,60 @@ export const TEXTS = {
       submit: "Upload (mock)",
       subtypes: {
         identity: {
-          items: {
-            0: "drivingLicence",
-            1: "studentId",
-            2: "governmentId",
-            3: "ssnDocument",
-            4: "nationalId",
-            5: "birthCertificate",
-            6: "other"
-          },
+          items: [
+            "drivingLicence",
+            "studentId",
+            "governmentId",
+            "ssnDocument",
+            "nationalId",
+            "birthCertificate",
+            "other"
+          ],
           hint: "Typically upload front and back of the selected ID document."
         },
         address: {
-          items: {
-            0: "utilityBill",
-            1: "bankStatement",
-            2: "leaseContract",
-            3: "other"
-          },
+          items: [
+            "utilityBill",
+            "bankStatement",
+            "leaseContract",
+            "other"
+          ],
           hint: "Documents should be from the last 60–90 days where possible."
         },
         workEligibility: {
-          items: {
-            0: "greenCard",
-            1: "workPermit",
-            2: "itin",
-            3: "taxDocument",
-            4: "other"
-          },
+          items: [
+            "greenCard",
+            "workPermit",
+            "itin",
+            "taxDocument",
+            "other"
+          ],
           hint: "Upload whichever proves your right to work (country specific)."
         },
         certificate: {
-          items: {
-            0: "trainingCertificate",
-            1: "educationDiploma",
-            2: "safetyCertificate",
-            3: "other"
-          },
+          items: [
+            "trainingCertificate",
+            "educationDiploma",
+            "safetyCertificate",
+            "other"
+          ],
           hint: "Job related certificates and training proofs."
         },
         photo: {
-          items: {
-            0: "selfie",
-            1: "facePhoto",
-            2: "profilePhoto",
-            3: "other"
-          },
+          items: [
+            "selfie",
+            "facePhoto",
+            "profilePhoto",
+            "other"
+          ],
           hint: "Clear photo of your face matching your ID."
         },
         background: {
-          items: {
-            0: "criminalRecord",
-            1: "referenceLetter",
-            2: "other"
-          },
+          items: [
+            "criminalRecord",
+            "referenceLetter",
+            "other"
+          ],
           hint: "Only if required by the job or organization."
         }
       }
@@ -1096,60 +1096,60 @@ export const TEXTS = {
       submit: "Upload (mock)",
       subtypes: {
         identity: {
-          items: {
-            0: "drivingLicence",
-            1: "studentId",
-            2: "governmentId",
-            3: "ssnDocument",
-            4: "nationalId",
-            5: "birthCertificate",
-            6: "other"
-          },
+          items: [
+            "drivingLicence",
+            "studentId",
+            "governmentId",
+            "ssnDocument",
+            "nationalId",
+            "birthCertificate",
+            "other"
+          ],
           hint: "Typically upload front and back of the selected ID document."
         },
         address: {
-          items: {
-            0: "utilityBill",
-            1: "bankStatement",
-            2: "leaseContract",
-            3: "other"
-          },
+          items: [
+            "utilityBill",
+            "bankStatement",
+            "leaseContract",
+            "other"
+          ],
           hint: "Documents should be from the last 60–90 days where possible."
         },
         workEligibility: {
-          items: {
-            0: "greenCard",
-            1: "workPermit",
-            2: "itin",
-            3: "taxDocument",
-            4: "other"
-          },
+          items: [
+            "greenCard",
+            "workPermit",
+            "itin",
+            "taxDocument",
+            "other"
+          ],
           hint: "Upload whichever proves your right to work (country specific)."
         },
         certificate: {
-          items: {
-            0: "trainingCertificate",
-            1: "educationDiploma",
-            2: "safetyCertificate",
-            3: "other"
-          },
+          items: [
+            "trainingCertificate",
+            "educationDiploma",
+            "safetyCertificate",
+            "other"
+          ],
           hint: "Job related certificates and training proofs."
         },
         photo: {
-          items: {
-            0: "selfie",
-            1: "facePhoto",
-            2: "profilePhoto",
-            3: "other"
-          },
+          items: [
+            "selfie",
+            "facePhoto",
+            "profilePhoto",
+            "other"
+          ],
           hint: "Clear photo of your face matching your ID."
         },
         background: {
-          items: {
-            0: "criminalRecord",
-            1: "referenceLetter",
-            2: "other"
-          },
+          items: [
+            "criminalRecord",
+            "referenceLetter",
+            "other"
+          ],
           hint: "Only if required by the job or organization."
         }
       }
@@ -1230,60 +1230,60 @@ export const TEXTS = {
       submit: "Upload (mock)",
       subtypes: {
         identity: {
-          items: {
-            0: "drivingLicence",
-            1: "studentId",
-            2: "governmentId",
-            3: "ssnDocument",
-            4: "nationalId",
-            5: "birthCertificate",
-            6: "other"
-          },
+          items: [
+            "drivingLicence",
+            "studentId",
+            "governmentId",
+            "ssnDocument",
+            "nationalId",
+            "birthCertificate",
+            "other"
+          ],
           hint: "Typically upload front and back of the selected ID document."
         },
         address: {
-          items: {
-            0: "utilityBill",
-            1: "bankStatement",
-            2: "leaseContract",
-            3: "other"
-          },
+          items: [
+            "utilityBill",
+            "bankStatement",
+            "leaseContract",
+            "other"
+          ],
           hint: "Documents should be from the last 60–90 days where possible."
         },
         workEligibility: {
-          items: {
-            0: "greenCard",
-            1: "workPermit",
-            2: "itin",
-            3: "taxDocument",
-            4: "other"
-          },
+          items: [
+            "greenCard",
+            "workPermit",
+            "itin",
+            "taxDocument",
+            "other"
+          ],
           hint: "Upload whichever proves your right to work (country specific)."
         },
         certificate: {
-          items: {
-            0: "trainingCertificate",
-            1: "educationDiploma",
-            2: "safetyCertificate",
-            3: "other"
-          },
+          items: [
+            "trainingCertificate",
+            "educationDiploma",
+            "safetyCertificate",
+            "other"
+          ],
           hint: "Job related certificates and training proofs."
         },
         photo: {
-          items: {
-            0: "selfie",
-            1: "facePhoto",
-            2: "profilePhoto",
-            3: "other"
-          },
+          items: [
+            "selfie",
+            "facePhoto",
+            "profilePhoto",
+            "other"
+          ],
           hint: "Clear photo of your face matching your ID."
         },
         background: {
-          items: {
-            0: "criminalRecord",
-            1: "referenceLetter",
-            2: "other"
-          },
+          items: [
+            "criminalRecord",
+            "referenceLetter",
+            "other"
+          ],
           hint: "Only if required by the job or organization."
         }
       }
@@ -1364,60 +1364,60 @@ export const TEXTS = {
       submit: "Upload (mock)",
       subtypes: {
         identity: {
-          items: {
-            0: "drivingLicence",
-            1: "studentId",
-            2: "governmentId",
-            3: "ssnDocument",
-            4: "nationalId",
-            5: "birthCertificate",
-            6: "other"
-          },
+          items: [
+            "drivingLicence",
+            "studentId",
+            "governmentId",
+            "ssnDocument",
+            "nationalId",
+            "birthCertificate",
+            "other"
+          ],
           hint: "Typically upload front and back of the selected ID document."
         },
         address: {
-          items: {
-            0: "utilityBill",
-            1: "bankStatement",
-            2: "leaseContract",
-            3: "other"
-          },
+          items: [
+            "utilityBill",
+            "bankStatement",
+            "leaseContract",
+            "other"
+          ],
           hint: "Documents should be from the last 60–90 days where possible."
         },
         workEligibility: {
-          items: {
-            0: "greenCard",
-            1: "workPermit",
-            2: "itin",
-            3: "taxDocument",
-            4: "other"
-          },
+          items: [
+            "greenCard",
+            "workPermit",
+            "itin",
+            "taxDocument",
+            "other"
+          ],
           hint: "Upload whichever proves your right to work (country specific)."
         },
         certificate: {
-          items: {
-            0: "trainingCertificate",
-            1: "educationDiploma",
-            2: "safetyCertificate",
-            3: "other"
-          },
+          items: [
+            "trainingCertificate",
+            "educationDiploma",
+            "safetyCertificate",
+            "other"
+          ],
           hint: "Job related certificates and training proofs."
         },
         photo: {
-          items: {
-            0: "selfie",
-            1: "facePhoto",
-            2: "profilePhoto",
-            3: "other"
-          },
+          items: [
+            "selfie",
+            "facePhoto",
+            "profilePhoto",
+            "other"
+          ],
           hint: "Clear photo of your face matching your ID."
         },
         background: {
-          items: {
-            0: "criminalRecord",
-            1: "referenceLetter",
-            2: "other"
-          },
+          items: [
+            "criminalRecord",
+            "referenceLetter",
+            "other"
+          ],
           hint: "Only if required by the job or organization."
         }
       }
@@ -1599,60 +1599,60 @@ export const TEXTS = {
       submit: "Upload (mock)",
       subtypes: {
         identity: {
-          items: {
-            0: "drivingLicence",
-            1: "studentId",
-            2: "governmentId",
-            3: "ssnDocument",
-            4: "nationalId",
-            5: "birthCertificate",
-            6: "other"
-          },
+          items: [
+            "drivingLicence",
+            "studentId",
+            "governmentId",
+            "ssnDocument",
+            "nationalId",
+            "birthCertificate",
+            "other"
+          ],
           hint: "Typically upload front and back of the selected ID document."
         },
         address: {
-          items: {
-            0: "utilityBill",
-            1: "bankStatement",
-            2: "leaseContract",
-            3: "other"
-          },
+          items: [
+            "utilityBill",
+            "bankStatement",
+            "leaseContract",
+            "other"
+          ],
           hint: "Documents should be from the last 60–90 days where possible."
         },
         workEligibility: {
-          items: {
-            0: "greenCard",
-            1: "workPermit",
-            2: "itin",
-            3: "taxDocument",
-            4: "other"
-          },
+          items: [
+            "greenCard",
+            "workPermit",
+            "itin",
+            "taxDocument",
+            "other"
+          ],
           hint: "Upload whichever proves your right to work (country specific)."
         },
         certificate: {
-          items: {
-            0: "trainingCertificate",
-            1: "educationDiploma",
-            2: "safetyCertificate",
-            3: "other"
-          },
+          items: [
+            "trainingCertificate",
+            "educationDiploma",
+            "safetyCertificate",
+            "other"
+          ],
           hint: "Job related certificates and training proofs."
         },
         photo: {
-          items: {
-            0: "selfie",
-            1: "facePhoto",
-            2: "profilePhoto",
-            3: "other"
-          },
+          items: [
+            "selfie",
+            "facePhoto",
+            "profilePhoto",
+            "other"
+          ],
           hint: "Clear photo of your face matching your ID."
         },
         background: {
-          items: {
-            0: "criminalRecord",
-            1: "referenceLetter",
-            2: "other"
-          },
+          items: [
+            "criminalRecord",
+            "referenceLetter",
+            "other"
+          ],
           hint: "Only if required by the job or organization."
         }
       }
@@ -1726,60 +1726,60 @@ export const TEXTS = {
       },
       subtypes: {
         identity: {
-          items: {
-            0: "drivingLicence",
-            1: "studentId",
-            2: "governmentId",
-            3: "ssnDocument",
-            4: "nationalId",
-            5: "birthCertificate",
-            6: "other"
-          },
+          items: [
+            "drivingLicence",
+            "studentId",
+            "governmentId",
+            "ssnDocument",
+            "nationalId",
+            "birthCertificate",
+            "other"
+          ],
           hint: "Typically upload front and back of the selected ID document."
         },
         address: {
-          items: {
-            0: "utilityBill",
-            1: "bankStatement",
-            2: "leaseContract",
-            3: "other"
-          },
+          items: [
+            "utilityBill",
+            "bankStatement",
+            "leaseContract",
+            "other"
+          ],
           hint: "Documents should be from the last 60–90 days where possible."
         },
         workEligibility: {
-          items: {
-            0: "greenCard",
-            1: "workPermit",
-            2: "itin",
-            3: "taxDocument",
-            4: "other"
-          },
+          items: [
+            "greenCard",
+            "workPermit",
+            "itin",
+            "taxDocument",
+            "other"
+          ],
           hint: "Upload whichever proves your right to work (country specific)."
         },
         certificate: {
-          items: {
-            0: "trainingCertificate",
-            1: "educationDiploma",
-            2: "safetyCertificate",
-            3: "other"
-          },
+          items: [
+            "trainingCertificate",
+            "educationDiploma",
+            "safetyCertificate",
+            "other"
+          ],
           hint: "Job related certificates and training proofs."
         },
         photo: {
-          items: {
-            0: "selfie",
-            1: "facePhoto",
-            2: "profilePhoto",
-            3: "other"
-          },
+          items: [
+            "selfie",
+            "facePhoto",
+            "profilePhoto",
+            "other"
+          ],
           hint: "Clear photo of your face matching your ID."
         },
         background: {
-          items: {
-            0: "criminalRecord",
-            1: "referenceLetter",
-            2: "other"
-          },
+          items: [
+            "criminalRecord",
+            "referenceLetter",
+            "other"
+          ],
           hint: "Only if required by the job or organization."
         }
       },
@@ -1867,60 +1867,60 @@ export const TEXTS = {
       submit: "Upload (mock)",
       subtypes: {
         identity: {
-          items: {
-            0: "drivingLicence",
-            1: "studentId",
-            2: "governmentId",
-            3: "ssnDocument",
-            4: "nationalId",
-            5: "birthCertificate",
-            6: "other"
-          },
+          items: [
+            "drivingLicence",
+            "studentId",
+            "governmentId",
+            "ssnDocument",
+            "nationalId",
+            "birthCertificate",
+            "other"
+          ],
           hint: "Typically upload front and back of the selected ID document."
         },
         address: {
-          items: {
-            0: "utilityBill",
-            1: "bankStatement",
-            2: "leaseContract",
-            3: "other"
-          },
+          items: [
+            "utilityBill",
+            "bankStatement",
+            "leaseContract",
+            "other"
+          ],
           hint: "Documents should be from the last 60–90 days where possible."
         },
         workEligibility: {
-          items: {
-            0: "greenCard",
-            1: "workPermit",
-            2: "itin",
-            3: "taxDocument",
-            4: "other"
-          },
+          items: [
+            "greenCard",
+            "workPermit",
+            "itin",
+            "taxDocument",
+            "other"
+          ],
           hint: "Upload whichever proves your right to work (country specific)."
         },
         certificate: {
-          items: {
-            0: "trainingCertificate",
-            1: "educationDiploma",
-            2: "safetyCertificate",
-            3: "other"
-          },
+          items: [
+            "trainingCertificate",
+            "educationDiploma",
+            "safetyCertificate",
+            "other"
+          ],
           hint: "Job related certificates and training proofs."
         },
         photo: {
-          items: {
-            0: "selfie",
-            1: "facePhoto",
-            2: "profilePhoto",
-            3: "other"
-          },
+          items: [
+            "selfie",
+            "facePhoto",
+            "profilePhoto",
+            "other"
+          ],
           hint: "Clear photo of your face matching your ID."
         },
         background: {
-          items: {
-            0: "criminalRecord",
-            1: "referenceLetter",
-            2: "other"
-          },
+          items: [
+            "criminalRecord",
+            "referenceLetter",
+            "other"
+          ],
           hint: "Only if required by the job or organization."
         }
       }
@@ -2001,60 +2001,60 @@ export const TEXTS = {
       submit: "Upload (mock)",
       subtypes: {
         identity: {
-          items: {
-            0: "drivingLicence",
-            1: "studentId",
-            2: "governmentId",
-            3: "ssnDocument",
-            4: "nationalId",
-            5: "birthCertificate",
-            6: "other"
-          },
+          items: [
+            "drivingLicence",
+            "studentId",
+            "governmentId",
+            "ssnDocument",
+            "nationalId",
+            "birthCertificate",
+            "other"
+          ],
           hint: "Typically upload front and back of the selected ID document."
         },
         address: {
-          items: {
-            0: "utilityBill",
-            1: "bankStatement",
-            2: "leaseContract",
-            3: "other"
-          },
+          items: [
+            "utilityBill",
+            "bankStatement",
+            "leaseContract",
+            "other"
+          ],
           hint: "Documents should be from the last 60–90 days where possible."
         },
         workEligibility: {
-          items: {
-            0: "greenCard",
-            1: "workPermit",
-            2: "itin",
-            3: "taxDocument",
-            4: "other"
-          },
+          items: [
+            "greenCard",
+            "workPermit",
+            "itin",
+            "taxDocument",
+            "other"
+          ],
           hint: "Upload whichever proves your right to work (country specific)."
         },
         certificate: {
-          items: {
-            0: "trainingCertificate",
-            1: "educationDiploma",
-            2: "safetyCertificate",
-            3: "other"
-          },
+          items: [
+            "trainingCertificate",
+            "educationDiploma",
+            "safetyCertificate",
+            "other"
+          ],
           hint: "Job related certificates and training proofs."
         },
         photo: {
-          items: {
-            0: "selfie",
-            1: "facePhoto",
-            2: "profilePhoto",
-            3: "other"
-          },
+          items: [
+            "selfie",
+            "facePhoto",
+            "profilePhoto",
+            "other"
+          ],
           hint: "Clear photo of your face matching your ID."
         },
         background: {
-          items: {
-            0: "criminalRecord",
-            1: "referenceLetter",
-            2: "other"
-          },
+          items: [
+            "criminalRecord",
+            "referenceLetter",
+            "other"
+          ],
           hint: "Only if required by the job or organization."
         }
       }
@@ -2135,60 +2135,60 @@ export const TEXTS = {
       submit: "Upload (mock)",
       subtypes: {
         identity: {
-          items: {
-            0: "drivingLicence",
-            1: "studentId",
-            2: "governmentId",
-            3: "ssnDocument",
-            4: "nationalId",
-            5: "birthCertificate",
-            6: "other"
-          },
+          items: [
+            "drivingLicence",
+            "studentId",
+            "governmentId",
+            "ssnDocument",
+            "nationalId",
+            "birthCertificate",
+            "other"
+          ],
           hint: "Typically upload front and back of the selected ID document."
         },
         address: {
-          items: {
-            0: "utilityBill",
-            1: "bankStatement",
-            2: "leaseContract",
-            3: "other"
-          },
+          items: [
+            "utilityBill",
+            "bankStatement",
+            "leaseContract",
+            "other"
+          ],
           hint: "Documents should be from the last 60–90 days where possible."
         },
         workEligibility: {
-          items: {
-            0: "greenCard",
-            1: "workPermit",
-            2: "itin",
-            3: "taxDocument",
-            4: "other"
-          },
+          items: [
+            "greenCard",
+            "workPermit",
+            "itin",
+            "taxDocument",
+            "other"
+          ],
           hint: "Upload whichever proves your right to work (country specific)."
         },
         certificate: {
-          items: {
-            0: "trainingCertificate",
-            1: "educationDiploma",
-            2: "safetyCertificate",
-            3: "other"
-          },
+          items: [
+            "trainingCertificate",
+            "educationDiploma",
+            "safetyCertificate",
+            "other"
+          ],
           hint: "Job related certificates and training proofs."
         },
         photo: {
-          items: {
-            0: "selfie",
-            1: "facePhoto",
-            2: "profilePhoto",
-            3: "other"
-          },
+          items: [
+            "selfie",
+            "facePhoto",
+            "profilePhoto",
+            "other"
+          ],
           hint: "Clear photo of your face matching your ID."
         },
         background: {
-          items: {
-            0: "criminalRecord",
-            1: "referenceLetter",
-            2: "other"
-          },
+          items: [
+            "criminalRecord",
+            "referenceLetter",
+            "other"
+          ],
           hint: "Only if required by the job or organization."
         }
       }
@@ -2269,60 +2269,60 @@ export const TEXTS = {
       submit: "Upload (mock)",
       subtypes: {
         identity: {
-          items: {
-            0: "drivingLicence",
-            1: "studentId",
-            2: "governmentId",
-            3: "ssnDocument",
-            4: "nationalId",
-            5: "birthCertificate",
-            6: "other"
-          },
+          items: [
+            "drivingLicence",
+            "studentId",
+            "governmentId",
+            "ssnDocument",
+            "nationalId",
+            "birthCertificate",
+            "other"
+          ],
           hint: "Typically upload front and back of the selected ID document."
         },
         address: {
-          items: {
-            0: "utilityBill",
-            1: "bankStatement",
-            2: "leaseContract",
-            3: "other"
-          },
+          items: [
+            "utilityBill",
+            "bankStatement",
+            "leaseContract",
+            "other"
+          ],
           hint: "Documents should be from the last 60–90 days where possible."
         },
         workEligibility: {
-          items: {
-            0: "greenCard",
-            1: "workPermit",
-            2: "itin",
-            3: "taxDocument",
-            4: "other"
-          },
+          items: [
+            "greenCard",
+            "workPermit",
+            "itin",
+            "taxDocument",
+            "other"
+          ],
           hint: "Upload whichever proves your right to work (country specific)."
         },
         certificate: {
-          items: {
-            0: "trainingCertificate",
-            1: "educationDiploma",
-            2: "safetyCertificate",
-            3: "other"
-          },
+          items: [
+            "trainingCertificate",
+            "educationDiploma",
+            "safetyCertificate",
+            "other"
+          ],
           hint: "Job related certificates and training proofs."
         },
         photo: {
-          items: {
-            0: "selfie",
-            1: "facePhoto",
-            2: "profilePhoto",
-            3: "other"
-          },
+          items: [
+            "selfie",
+            "facePhoto",
+            "profilePhoto",
+            "other"
+          ],
           hint: "Clear photo of your face matching your ID."
         },
         background: {
-          items: {
-            0: "criminalRecord",
-            1: "referenceLetter",
-            2: "other"
-          },
+          items: [
+            "criminalRecord",
+            "referenceLetter",
+            "other"
+          ],
           hint: "Only if required by the job or organization."
         }
       }
@@ -2403,60 +2403,60 @@ export const TEXTS = {
       submit: "Upload (mock)",
       subtypes: {
         identity: {
-          items: {
-            0: "drivingLicence",
-            1: "studentId",
-            2: "governmentId",
-            3: "ssnDocument",
-            4: "nationalId",
-            5: "birthCertificate",
-            6: "other"
-          },
+          items: [
+            "drivingLicence",
+            "studentId",
+            "governmentId",
+            "ssnDocument",
+            "nationalId",
+            "birthCertificate",
+            "other"
+          ],
           hint: "Typically upload front and back of the selected ID document."
         },
         address: {
-          items: {
-            0: "utilityBill",
-            1: "bankStatement",
-            2: "leaseContract",
-            3: "other"
-          },
+          items: [
+            "utilityBill",
+            "bankStatement",
+            "leaseContract",
+            "other"
+          ],
           hint: "Documents should be from the last 60–90 days where possible."
         },
         workEligibility: {
-          items: {
-            0: "greenCard",
-            1: "workPermit",
-            2: "itin",
-            3: "taxDocument",
-            4: "other"
-          },
+          items: [
+            "greenCard",
+            "workPermit",
+            "itin",
+            "taxDocument",
+            "other"
+          ],
           hint: "Upload whichever proves your right to work (country specific)."
         },
         certificate: {
-          items: {
-            0: "trainingCertificate",
-            1: "educationDiploma",
-            2: "safetyCertificate",
-            3: "other"
-          },
+          items: [
+            "trainingCertificate",
+            "educationDiploma",
+            "safetyCertificate",
+            "other"
+          ],
           hint: "Job related certificates and training proofs."
         },
         photo: {
-          items: {
-            0: "selfie",
-            1: "facePhoto",
-            2: "profilePhoto",
-            3: "other"
-          },
+          items: [
+            "selfie",
+            "facePhoto",
+            "profilePhoto",
+            "other"
+          ],
           hint: "Clear photo of your face matching your ID."
         },
         background: {
-          items: {
-            0: "criminalRecord",
-            1: "referenceLetter",
-            2: "other"
-          },
+          items: [
+            "criminalRecord",
+            "referenceLetter",
+            "other"
+          ],
           hint: "Only if required by the job or organization."
         }
       }
@@ -2537,60 +2537,60 @@ export const TEXTS = {
       submit: "Upload (mock)",
       subtypes: {
         identity: {
-          items: {
-            0: "drivingLicence",
-            1: "studentId",
-            2: "governmentId",
-            3: "ssnDocument",
-            4: "nationalId",
-            5: "birthCertificate",
-            6: "other"
-          },
+          items: [
+            "drivingLicence",
+            "studentId",
+            "governmentId",
+            "ssnDocument",
+            "nationalId",
+            "birthCertificate",
+            "other"
+          ],
           hint: "Typically upload front and back of the selected ID document."
         },
         address: {
-          items: {
-            0: "utilityBill",
-            1: "bankStatement",
-            2: "leaseContract",
-            3: "other"
-          },
+          items: [
+            "utilityBill",
+            "bankStatement",
+            "leaseContract",
+            "other"
+          ],
           hint: "Documents should be from the last 60–90 days where possible."
         },
         workEligibility: {
-          items: {
-            0: "greenCard",
-            1: "workPermit",
-            2: "itin",
-            3: "taxDocument",
-            4: "other"
-          },
+          items: [
+            "greenCard",
+            "workPermit",
+            "itin",
+            "taxDocument",
+            "other"
+          ],
           hint: "Upload whichever proves your right to work (country specific)."
         },
         certificate: {
-          items: {
-            0: "trainingCertificate",
-            1: "educationDiploma",
-            2: "safetyCertificate",
-            3: "other"
-          },
+          items: [
+            "trainingCertificate",
+            "educationDiploma",
+            "safetyCertificate",
+            "other"
+          ],
           hint: "Job related certificates and training proofs."
         },
         photo: {
-          items: {
-            0: "selfie",
-            1: "facePhoto",
-            2: "profilePhoto",
-            3: "other"
-          },
+          items: [
+            "selfie",
+            "facePhoto",
+            "profilePhoto",
+            "other"
+          ],
           hint: "Clear photo of your face matching your ID."
         },
         background: {
-          items: {
-            0: "criminalRecord",
-            1: "referenceLetter",
-            2: "other"
-          },
+          items: [
+            "criminalRecord",
+            "referenceLetter",
+            "other"
+          ],
           hint: "Only if required by the job or organization."
         }
       }
@@ -2671,60 +2671,60 @@ export const TEXTS = {
       submit: "Upload (mock)",
       subtypes: {
         identity: {
-          items: {
-            0: "drivingLicence",
-            1: "studentId",
-            2: "governmentId",
-            3: "ssnDocument",
-            4: "nationalId",
-            5: "birthCertificate",
-            6: "other"
-          },
+          items: [
+            "drivingLicence",
+            "studentId",
+            "governmentId",
+            "ssnDocument",
+            "nationalId",
+            "birthCertificate",
+            "other"
+          ],
           hint: "Typically upload front and back of the selected ID document."
         },
         address: {
-          items: {
-            0: "utilityBill",
-            1: "bankStatement",
-            2: "leaseContract",
-            3: "other"
-          },
+          items: [
+            "utilityBill",
+            "bankStatement",
+            "leaseContract",
+            "other"
+          ],
           hint: "Documents should be from the last 60–90 days where possible."
         },
         workEligibility: {
-          items: {
-            0: "greenCard",
-            1: "workPermit",
-            2: "itin",
-            3: "taxDocument",
-            4: "other"
-          },
+          items: [
+            "greenCard",
+            "workPermit",
+            "itin",
+            "taxDocument",
+            "other"
+          ],
           hint: "Upload whichever proves your right to work (country specific)."
         },
         certificate: {
-          items: {
-            0: "trainingCertificate",
-            1: "educationDiploma",
-            2: "safetyCertificate",
-            3: "other"
-          },
+          items: [
+            "trainingCertificate",
+            "educationDiploma",
+            "safetyCertificate",
+            "other"
+          ],
           hint: "Job related certificates and training proofs."
         },
         photo: {
-          items: {
-            0: "selfie",
-            1: "facePhoto",
-            2: "profilePhoto",
-            3: "other"
-          },
+          items: [
+            "selfie",
+            "facePhoto",
+            "profilePhoto",
+            "other"
+          ],
           hint: "Clear photo of your face matching your ID."
         },
         background: {
-          items: {
-            0: "criminalRecord",
-            1: "referenceLetter",
-            2: "other"
-          },
+          items: [
+            "criminalRecord",
+            "referenceLetter",
+            "other"
+          ],
           hint: "Only if required by the job or organization."
         }
       }
@@ -2805,60 +2805,60 @@ export const TEXTS = {
       submit: "Upload (mock)",
       subtypes: {
         identity: {
-          items: {
-            0: "drivingLicence",
-            1: "studentId",
-            2: "governmentId",
-            3: "ssnDocument",
-            4: "nationalId",
-            5: "birthCertificate",
-            6: "other"
-          },
+          items: [
+            "drivingLicence",
+            "studentId",
+            "governmentId",
+            "ssnDocument",
+            "nationalId",
+            "birthCertificate",
+            "other"
+          ],
           hint: "Typically upload front and back of the selected ID document."
         },
         address: {
-          items: {
-            0: "utilityBill",
-            1: "bankStatement",
-            2: "leaseContract",
-            3: "other"
-          },
+          items: [
+            "utilityBill",
+            "bankStatement",
+            "leaseContract",
+            "other"
+          ],
           hint: "Documents should be from the last 60–90 days where possible."
         },
         workEligibility: {
-          items: {
-            0: "greenCard",
-            1: "workPermit",
-            2: "itin",
-            3: "taxDocument",
-            4: "other"
-          },
+          items: [
+            "greenCard",
+            "workPermit",
+            "itin",
+            "taxDocument",
+            "other"
+          ],
           hint: "Upload whichever proves your right to work (country specific)."
         },
         certificate: {
-          items: {
-            0: "trainingCertificate",
-            1: "educationDiploma",
-            2: "safetyCertificate",
-            3: "other"
-          },
+          items: [
+            "trainingCertificate",
+            "educationDiploma",
+            "safetyCertificate",
+            "other"
+          ],
           hint: "Job related certificates and training proofs."
         },
         photo: {
-          items: {
-            0: "selfie",
-            1: "facePhoto",
-            2: "profilePhoto",
-            3: "other"
-          },
+          items: [
+            "selfie",
+            "facePhoto",
+            "profilePhoto",
+            "other"
+          ],
           hint: "Clear photo of your face matching your ID."
         },
         background: {
-          items: {
-            0: "criminalRecord",
-            1: "referenceLetter",
-            2: "other"
-          },
+          items: [
+            "criminalRecord",
+            "referenceLetter",
+            "other"
+          ],
           hint: "Only if required by the job or organization."
         }
       }
@@ -2939,60 +2939,60 @@ export const TEXTS = {
       submit: "Upload (mock)",
       subtypes: {
         identity: {
-          items: {
-            0: "drivingLicence",
-            1: "studentId",
-            2: "governmentId",
-            3: "ssnDocument",
-            4: "nationalId",
-            5: "birthCertificate",
-            6: "other"
-          },
+          items: [
+            "drivingLicence",
+            "studentId",
+            "governmentId",
+            "ssnDocument",
+            "nationalId",
+            "birthCertificate",
+            "other"
+          ],
           hint: "Typically upload front and back of the selected ID document."
         },
         address: {
-          items: {
-            0: "utilityBill",
-            1: "bankStatement",
-            2: "leaseContract",
-            3: "other"
-          },
+          items: [
+            "utilityBill",
+            "bankStatement",
+            "leaseContract",
+            "other"
+          ],
           hint: "Documents should be from the last 60–90 days where possible."
         },
         workEligibility: {
-          items: {
-            0: "greenCard",
-            1: "workPermit",
-            2: "itin",
-            3: "taxDocument",
-            4: "other"
-          },
+          items: [
+            "greenCard",
+            "workPermit",
+            "itin",
+            "taxDocument",
+            "other"
+          ],
           hint: "Upload whichever proves your right to work (country specific)."
         },
         certificate: {
-          items: {
-            0: "trainingCertificate",
-            1: "educationDiploma",
-            2: "safetyCertificate",
-            3: "other"
-          },
+          items: [
+            "trainingCertificate",
+            "educationDiploma",
+            "safetyCertificate",
+            "other"
+          ],
           hint: "Job related certificates and training proofs."
         },
         photo: {
-          items: {
-            0: "selfie",
-            1: "facePhoto",
-            2: "profilePhoto",
-            3: "other"
-          },
+          items: [
+            "selfie",
+            "facePhoto",
+            "profilePhoto",
+            "other"
+          ],
           hint: "Clear photo of your face matching your ID."
         },
         background: {
-          items: {
-            0: "criminalRecord",
-            1: "referenceLetter",
-            2: "other"
-          },
+          items: [
+            "criminalRecord",
+            "referenceLetter",
+            "other"
+          ],
           hint: "Only if required by the job or organization."
         }
       }
@@ -3073,60 +3073,60 @@ export const TEXTS = {
       submit: "Upload (mock)",
       subtypes: {
         identity: {
-          items: {
-            0: "drivingLicence",
-            1: "studentId",
-            2: "governmentId",
-            3: "ssnDocument",
-            4: "nationalId",
-            5: "birthCertificate",
-            6: "other"
-          },
+          items: [
+            "drivingLicence",
+            "studentId",
+            "governmentId",
+            "ssnDocument",
+            "nationalId",
+            "birthCertificate",
+            "other"
+          ],
           hint: "Typically upload front and back of the selected ID document."
         },
         address: {
-          items: {
-            0: "utilityBill",
-            1: "bankStatement",
-            2: "leaseContract",
-            3: "other"
-          },
+          items: [
+            "utilityBill",
+            "bankStatement",
+            "leaseContract",
+            "other"
+          ],
           hint: "Documents should be from the last 60–90 days where possible."
         },
         workEligibility: {
-          items: {
-            0: "greenCard",
-            1: "workPermit",
-            2: "itin",
-            3: "taxDocument",
-            4: "other"
-          },
+          items: [
+            "greenCard",
+            "workPermit",
+            "itin",
+            "taxDocument",
+            "other"
+          ],
           hint: "Upload whichever proves your right to work (country specific)."
         },
         certificate: {
-          items: {
-            0: "trainingCertificate",
-            1: "educationDiploma",
-            2: "safetyCertificate",
-            3: "other"
-          },
+          items: [
+            "trainingCertificate",
+            "educationDiploma",
+            "safetyCertificate",
+            "other"
+          ],
           hint: "Job related certificates and training proofs."
         },
         photo: {
-          items: {
-            0: "selfie",
-            1: "facePhoto",
-            2: "profilePhoto",
-            3: "other"
-          },
+          items: [
+            "selfie",
+            "facePhoto",
+            "profilePhoto",
+            "other"
+          ],
           hint: "Clear photo of your face matching your ID."
         },
         background: {
-          items: {
-            0: "criminalRecord",
-            1: "referenceLetter",
-            2: "other"
-          },
+          items: [
+            "criminalRecord",
+            "referenceLetter",
+            "other"
+          ],
           hint: "Only if required by the job or organization."
         }
       }

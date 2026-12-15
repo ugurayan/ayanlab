@@ -597,44 +597,44 @@ const ZH: JobWizardCopy = {
     selectLanguage: "Select language",
     jobDuties: "Job duties",
     additionalInstructions: "Additional instructions",
-    experienceOptions: {
-      1: {
+    experienceOptions: [
+      {
         label: "3 months",
         value: "3m"
       },
-      2: {
+      {
         label: "6 months",
         value: "6m"
       },
-      3: {
+      {
         label: "1 year",
         value: "1年"
       },
-      4: {
+      {
         label: "2 years",
         value: "2年"
       },
-      5: {
+      {
         label: "3 years",
         value: "3年"
       },
-      7: {
+      {
         label: "5 years",
         value: "5年"
       },
-      8: {
+      {
         label: "Custom",
         value: "定制"
       },
-      0: {
+      {
         value: "无",
         label: "没有经验"
       },
-      6: {
+      {
         value: "4 年",
         label: "4年"
       }
-    },
+    ],
     expertiseColumn: "Expertise level",
     title: "要求、技能和语言",
     subtitle: "具体说明该工作需要哪些技能、经验和语言。",
@@ -651,28 +651,28 @@ const ZH: JobWizardCopy = {
     languagesHint: "语言工作者必须在这项工作中使用语言。",
     jobDutiesPlaceholder: "列出具体任务和职责...",
     additionalInstructionsPlaceholder: "对工人的任何其他说明...",
-    expertiseOptions: {
-      0: {
+    expertiseOptions: [
+      {
         value: "相同职位",
         label: "以前工作过相同的职位"
       },
-      1: {
+      {
         value: "相似角色",
         label: "曾担任过类似角色"
       },
-      2: {
+      {
         value: "接受过正规培训",
         label: "正规培训"
       },
-      3: {
+      {
         value: "一些经验",
         label: "一些经验"
       },
-      4: {
+      {
         value: "无经验",
         label: "没有经验/愿意学习"
       }
-    },
+    ],
     skillColumn: "技能",
     experienceColumn: "经验",
     months: "个月",
@@ -911,44 +911,44 @@ const HI: JobWizardCopy = {
     selectLanguage: "Select language",
     jobDuties: "Job duties",
     additionalInstructions: "Additional instructions",
-    experienceOptions: {
-      1: {
+    experienceOptions: [
+      {
         label: "3 months",
         value: "3मी"
       },
-      2: {
+      {
         label: "6 months",
         value: "6मी"
       },
-      3: {
+      {
         label: "1 year",
         value: "1वर्ष"
       },
-      4: {
+      {
         label: "2 years",
         value: "2वर्ष"
       },
-      5: {
+      {
         label: "3 years",
         value: "3वर्ष"
       },
-      7: {
+      {
         label: "5 years",
         value: "5वर्ष"
       },
-      8: {
+      {
         label: "Custom",
         value: "कस्टम"
       },
-      0: {
+      {
         value: "कोई नहीं",
         label: "कोई अनुभव नहीं"
       },
-      6: {
+      {
         value: "4वर्ष",
         label: "4 वर्ष"
       }
-    },
+    ],
     expertiseColumn: "Expertise level",
     title: "आवश्यकताएँ, कौशल और भाषा",
     subtitle: "निर्दिष्ट करें कि इस नौकरी के लिए कौन से कौशल, अनुभव और भाषाएं आवश्यक हैं।",
@@ -965,28 +965,28 @@ const HI: JobWizardCopy = {
     languagesHint: "भाषा कार्यकर्ताओं को इस कार्य पर अवश्य बोलना चाहिए।",
     jobDutiesPlaceholder: "विशिष्ट कार्यों और जिम्मेदारियों की सूची बनाएं...",
     additionalInstructionsPlaceholder: "श्रमिकों के लिए कोई अतिरिक्त निर्देश...",
-    expertiseOptions: {
-      0: {
+    expertiseOptions: [
+      {
         value: "समान-कार्य-शीर्षक",
         label: "पहले भी इसी पदनाम पर काम किया"
       },
-      1: {
+      {
         value: "समान-भूमिका",
         label: "समान भूमिका में काम किया"
       },
-      2: {
+      {
         value: "औपचारिक रूप से प्रशिक्षित",
         label: "औपचारिक रूप से प्रशिक्षित"
       },
-      3: {
+      {
         value: "कुछ-अनुभव",
         label: "कुछ अनुभव"
       },
-      4: {
+      {
         value: "कोई अनुभव नहीं",
         label: "कोई अनुभव नहीं / सीखने की इच्छा नहीं"
       }
-    },
+    ],
     skillColumn: "कौशल",
     experienceColumn: "अनुभव",
     months: "माह",
@@ -1225,44 +1225,44 @@ const ES: JobWizardCopy = {
     selectLanguage: "Select language",
     jobDuties: "Job duties",
     additionalInstructions: "Additional instructions",
-    experienceOptions: {
-      1: {
+    experienceOptions: [
+      {
         label: "3 months",
         value: "3m"
       },
-      2: {
+      {
         label: "6 months",
         value: "6m"
       },
-      3: {
+      {
         label: "1 year",
         value: "1año"
       },
-      4: {
+      {
         label: "2 years",
         value: "2años"
       },
-      5: {
+      {
         label: "3 years",
         value: "3años"
       },
-      7: {
+      {
         label: "5 years",
         value: "5 años"
       },
-      8: {
+      {
         label: "Custom",
         value: "personalizado"
       },
-      0: {
+      {
         value: "ninguno",
         label: "Sin experiencia"
       },
-      6: {
+      {
         value: "4años",
         label: "4 años"
       }
-    },
+    ],
     expertiseColumn: "Expertise level",
     title: "Requisitos, habilidades e idioma",
     subtitle: "Especifique qué habilidades, experiencia e idiomas se requieren para este trabajo.",
@@ -1279,28 +1279,28 @@ const ES: JobWizardCopy = {
     languagesHint: "Idiomas que los trabajadores deben hablar en este trabajo.",
     jobDutiesPlaceholder: "Enumere tareas y responsabilidades específicas...",
     additionalInstructionsPlaceholder: "Algunas instrucciones adicionales para los trabajadores...",
-    expertiseOptions: {
-      0: {
+    expertiseOptions: [
+      {
         value: "mismo puesto de trabajo",
         label: "Trabajó antes con el mismo puesto de trabajo"
       },
-      1: {
+      {
         value: "rol similar",
         label: "Trabajó en un rol similar"
       },
-      2: {
+      {
         value: "con formación formal",
         label: "Capacitación formal"
       },
-      3: {
+      {
         value: "alguna-experiencia",
         label: "Alguna experiencia"
       },
-      4: {
+      {
         value: "sin experiencia",
         label: "Sin experiencia / Dispuesto a aprender"
       }
-    },
+    ],
     skillColumn: "Habilidad",
     experienceColumn: "Experiencia",
     months: "meses",
@@ -1539,44 +1539,44 @@ const AR: JobWizardCopy = {
     selectLanguage: "Select language",
     jobDuties: "Job duties",
     additionalInstructions: "Additional instructions",
-    experienceOptions: {
-      1: {
+    experienceOptions: [
+      {
         label: "3 months",
         value: "3 م"
       },
-      2: {
+      {
         label: "6 months",
         value: "6 م"
       },
-      3: {
+      {
         label: "1 year",
         value: "1 سنة"
       },
-      4: {
+      {
         label: "2 years",
         value: "2 سنة"
       },
-      5: {
+      {
         label: "3 years",
         value: "3 سنوات"
       },
-      7: {
+      {
         label: "5 years",
         value: "5 سنوات"
       },
-      8: {
+      {
         label: "Custom",
         value: "مخصص"
       },
-      0: {
+      {
         value: "لا شيء",
         label: "لا يوجد خبرة"
       },
-      6: {
+      {
         value: "4 سنوات",
         label: "4 سنوات"
       }
-    },
+    ],
     expertiseColumn: "Expertise level",
     title: "المتطلبات والمهارات واللغة",
     subtitle: "حدد المهارات والخبرة واللغات المطلوبة لهذه الوظيفة.",
@@ -1593,28 +1593,28 @@ const AR: JobWizardCopy = {
     languagesHint: "يجب على العاملين باللغات التحدث في هذه الوظيفة.",
     jobDutiesPlaceholder: "قائمة المهام والمسؤوليات المحددة...",
     additionalInstructionsPlaceholder: "أي تعليمات إضافية للعاملين...",
-    expertiseOptions: {
-      0: {
+    expertiseOptions: [
+      {
         value: "نفس المسمى الوظيفي",
         label: "عملت من قبل بنفس المسمى الوظيفي"
       },
-      1: {
+      {
         value: "دور مماثل",
         label: "عملت في دور مماثل"
       },
-      2: {
+      {
         value: "متدرب رسميًا",
         label: "مدرب رسميًا"
       },
-      3: {
+      {
         value: "بعض الخبرة",
         label: "بعض الخبرة"
       },
-      4: {
+      {
         value: "بدون خبرة",
         label: "لا يوجد خبرة / على استعداد للتعلم"
       }
-    },
+    ],
     skillColumn: "مهارة",
     experienceColumn: "خبرة",
     months: "أشهر",
@@ -1853,44 +1853,44 @@ const FR: JobWizardCopy = {
     selectLanguage: "Select language",
     jobDuties: "Job duties",
     additionalInstructions: "Additional instructions",
-    experienceOptions: {
-      1: {
+    experienceOptions: [
+      {
         label: "3 months",
         value: "3m"
       },
-      2: {
+      {
         label: "6 months",
         value: "6m"
       },
-      3: {
+      {
         label: "1 year",
         value: "1 an"
       },
-      4: {
+      {
         label: "2 years",
         value: "2 ans"
       },
-      5: {
+      {
         label: "3 years",
         value: "3 ans"
       },
-      7: {
+      {
         label: "5 years",
         value: "5 ans"
       },
-      8: {
+      {
         label: "Custom",
         value: "personnalisé"
       },
-      0: {
+      {
         value: "aucun",
         label: "Aucune expérience"
       },
-      6: {
+      {
         value: "4 ans",
         label: "4 ans"
       }
-    },
+    ],
     expertiseColumn: "Expertise level",
     title: "Exigences, compétences et langue",
     subtitle: "Spécifiez les compétences, l'expérience et les langues requises pour ce poste.",
@@ -1907,28 +1907,28 @@ const FR: JobWizardCopy = {
     languagesHint: "Langues que les travailleurs doivent parler dans le cadre de ce travail.",
     jobDutiesPlaceholder: "Énumérer les tâches et responsabilités spécifiques...",
     additionalInstructionsPlaceholder: "Toutes instructions supplémentaires pour les travailleurs...",
-    expertiseOptions: {
-      0: {
+    expertiseOptions: [
+      {
         value: "même titre d'emploi",
         label: "A travaillé auparavant avec le même titre de poste"
       },
-      1: {
+      {
         value: "rôle similaire",
         label: "A travaillé dans un rôle similaire"
       },
-      2: {
+      {
         value: "formellement formé",
         label: "Formation formelle"
       },
-      3: {
+      {
         value: "une-expérience",
         label: "Un peu d'expérience"
       },
-      4: {
+      {
         value: "sans expérience",
         label: "Aucune expérience / Désireux d'apprendre"
       }
-    },
+    ],
     skillColumn: "Compétence",
     experienceColumn: "Expérience",
     months: "mois",
@@ -2167,44 +2167,44 @@ const BN: JobWizardCopy = {
     selectLanguage: "Select language",
     jobDuties: "Job duties",
     additionalInstructions: "Additional instructions",
-    experienceOptions: {
-      1: {
+    experienceOptions: [
+      {
         label: "3 months",
         value: "3মি"
       },
-      2: {
+      {
         label: "6 months",
         value: "6মি"
       },
-      3: {
+      {
         label: "1 year",
         value: "1 বছর"
       },
-      4: {
+      {
         label: "2 years",
         value: "2বছর"
       },
-      5: {
+      {
         label: "3 years",
         value: "3 বছর"
       },
-      7: {
+      {
         label: "5 years",
         value: "5 বছর"
       },
-      8: {
+      {
         label: "Custom",
         value: "কাস্টম"
       },
-      0: {
+      {
         value: "কোনোটিই নয়",
         label: "কোন অভিজ্ঞতা নেই"
       },
-      6: {
+      {
         value: "4 বছর",
         label: "4 বছর"
       }
-    },
+    ],
     expertiseColumn: "Expertise level",
     title: "প্রয়োজনীয়তা, দক্ষতা এবং ভাষা",
     subtitle: "এই কাজের জন্য কী কী দক্ষতা, অভিজ্ঞতা এবং ভাষা প্রয়োজন তা উল্লেখ করুন।",
@@ -2221,28 +2221,28 @@ const BN: JobWizardCopy = {
     languagesHint: "ভাষা কর্মীদের এই কাজের বিষয়ে কথা বলতে হবে।",
     jobDutiesPlaceholder: "নির্দিষ্ট কাজ এবং দায়িত্বের তালিকা করুন...",
     additionalInstructionsPlaceholder: "কর্মীদের জন্য যেকোনো অতিরিক্ত নির্দেশনা...",
-    expertiseOptions: {
-      0: {
+    expertiseOptions: [
+      {
         value: "একই-চাকরি-শিরোনাম",
         label: "একই চাকরির শিরোনামে আগে কাজ করেছেন"
       },
-      1: {
+      {
         value: "অনুরূপ-ভূমিকা",
         label: "অনুরূপ ভূমিকায় কাজ করেছেন"
       },
-      2: {
+      {
         value: "আনুষ্ঠানিকভাবে প্রশিক্ষিত",
         label: "আনুষ্ঠানিকভাবে প্রশিক্ষিত"
       },
-      3: {
+      {
         value: "কিছু-অভিজ্ঞতা",
         label: "কিছু অভিজ্ঞতা"
       },
-      4: {
+      {
         value: "কোন অভিজ্ঞতা নেই",
         label: "কোন অভিজ্ঞতা নেই / শিখতে ইচ্ছুক"
       }
-    },
+    ],
     skillColumn: "দক্ষতা",
     experienceColumn: "অভিজ্ঞতা",
     months: "মাস",
@@ -2481,44 +2481,44 @@ const PT: JobWizardCopy = {
     selectLanguage: "Select language",
     jobDuties: "Job duties",
     additionalInstructions: "Additional instructions",
-    experienceOptions: {
-      1: {
+    experienceOptions: [
+      {
         label: "3 months",
         value: "3m"
       },
-      2: {
+      {
         label: "6 months",
         value: "6m"
       },
-      3: {
+      {
         label: "1 year",
         value: "1 ano"
       },
-      4: {
+      {
         label: "2 years",
         value: "2 anos"
       },
-      5: {
+      {
         label: "3 years",
         value: "3 anos"
       },
-      7: {
+      {
         label: "5 years",
         value: "5 anos"
       },
-      8: {
+      {
         label: "Custom",
         value: "personalizado"
       },
-      0: {
+      {
         value: "nenhum",
         label: "Sem experiência"
       },
-      6: {
+      {
         value: "4 anos",
         label: "4 anos"
       }
-    },
+    ],
     expertiseColumn: "Expertise level",
     title: "Requisitos, habilidades e idioma",
     subtitle: "Especifique quais habilidades, experiência e idiomas são necessários para este trabalho.",
@@ -2535,28 +2535,28 @@ const PT: JobWizardCopy = {
     languagesHint: "Os trabalhadores linguísticos devem falar neste trabalho.",
     jobDutiesPlaceholder: "Liste tarefas e responsabilidades específicas...",
     additionalInstructionsPlaceholder: "Quaisquer instruções adicionais para trabalhadores...",
-    expertiseOptions: {
-      0: {
+    expertiseOptions: [
+      {
         value: "mesmo cargo",
         label: "Trabalhou antes com o mesmo cargo"
       },
-      1: {
+      {
         value: "função semelhante",
         label: "Trabalhou em função semelhante"
       },
-      2: {
+      {
         value: "formalmente treinado",
         label: "Formalmente treinado"
       },
-      3: {
+      {
         value: "alguma experiência",
         label: "Alguma experiência"
       },
-      4: {
+      {
         value: "sem experiência",
         label: "Sem experiência / Disposto a aprender"
       }
-    },
+    ],
     skillColumn: "Habilidade",
     experienceColumn: "Experiência",
     months: "meses",
@@ -2795,44 +2795,44 @@ const ID: JobWizardCopy = {
     selectLanguage: "Select language",
     jobDuties: "Job duties",
     additionalInstructions: "Additional instructions",
-    experienceOptions: {
-      1: {
+    experienceOptions: [
+      {
         label: "3 months",
         value: "3m"
       },
-      2: {
+      {
         label: "6 months",
         value: "6m"
       },
-      3: {
+      {
         label: "1 year",
         value: "1 tahun"
       },
-      4: {
+      {
         label: "2 years",
         value: "2 tahun"
       },
-      5: {
+      {
         label: "3 years",
         value: "3 tahun"
       },
-      7: {
+      {
         label: "5 years",
         value: "5 tahun"
       },
-      8: {
+      {
         label: "Custom",
         value: "adat"
       },
-      0: {
+      {
         value: "tidak ada",
         label: "Tidak ada pengalaman"
       },
-      6: {
+      {
         value: "4 tahun",
         label: "4 tahun"
       }
-    },
+    ],
     expertiseColumn: "Expertise level",
     title: "Persyaratan, keterampilan & bahasa",
     subtitle: "Tentukan keterampilan, pengalaman, dan bahasa apa yang diperlukan untuk pekerjaan ini.",
@@ -2849,28 +2849,28 @@ const ID: JobWizardCopy = {
     languagesHint: "Pekerja bahasa harus berbicara dalam pekerjaan ini.",
     jobDutiesPlaceholder: "Tuliskan tugas dan tanggung jawab spesifik...",
     additionalInstructionsPlaceholder: "Instruksi tambahan apa pun untuk pekerja...",
-    expertiseOptions: {
-      0: {
+    expertiseOptions: [
+      {
         value: "jabatan yang sama",
         label: "Bekerja sebelumnya dengan jabatan yang sama"
       },
-      1: {
+      {
         value: "peran serupa",
         label: "Bekerja dalam peran serupa"
       },
-      2: {
+      {
         value: "dilatih secara formal",
         label: "Dilatih secara formal"
       },
-      3: {
+      {
         value: "beberapa pengalaman",
         label: "Beberapa pengalaman"
       },
-      4: {
+      {
         value: "tanpa pengalaman",
         label: "Tidak ada pengalaman / Mau belajar"
       }
-    },
+    ],
     skillColumn: "Keterampilan",
     experienceColumn: "Pengalaman",
     months: "bulan",
@@ -3109,44 +3109,44 @@ const UR: JobWizardCopy = {
     selectLanguage: "زبان منتخب کریں۔",
     jobDuties: "ملازمت کے فرائض",
     additionalInstructions: "اضافی ہدایات",
-    experienceOptions: {
-      1: {
+    experienceOptions: [
+      {
         label: "3 ماہ",
         value: "3m"
       },
-      2: {
+      {
         label: "6 ماہ",
         value: "6m"
       },
-      3: {
+      {
         label: "1 سال",
         value: "1 سال"
       },
-      4: {
+      {
         label: "2 سال",
         value: "2 سال"
       },
-      5: {
+      {
         label: "3 سال",
         value: "3 سال"
       },
-      7: {
+      {
         label: "5 سال",
         value: "5 سال"
       },
-      8: {
+      {
         label: "حسب ضرورت",
         value: "حسب ضرورت"
       },
-      0: {
+      {
         value: "کوئی نہیں۔",
         label: "کوئی تجربہ نہیں۔"
       },
-      6: {
+      {
         value: "4 سال",
         label: "4 سال"
       }
-    },
+    ],
     expertiseColumn: "مہارت کی سطح",
     title: "تقاضے، ہنر اور زبان",
     subtitle: "اس کام کے لیے کون سی مہارت، تجربہ، اور زبانیں درکار ہیں۔",
@@ -3163,28 +3163,28 @@ const UR: JobWizardCopy = {
     languagesHint: "زبانوں کے کارکنوں کو اس کام پر بات کرنی چاہیے۔",
     jobDutiesPlaceholder: "مخصوص کاموں اور ذمہ داریوں کی فہرست بنائیں...",
     additionalInstructionsPlaceholder: "کارکنوں کے لیے کوئی اضافی ہدایات...",
-    expertiseOptions: {
-      0: {
+    expertiseOptions: [
+      {
         value: "ایک جیسی نوکری کا عنوان",
         label: "اسی نوکری کے عنوان کے ساتھ پہلے کام کیا۔"
       },
-      1: {
+      {
         value: "ملتے جلتے کردار",
         label: "ملتے جلتے کردار میں کام کیا۔"
       },
-      2: {
+      {
         value: "رسمی طور پر تربیت یافتہ",
         label: "رسمی طور پر تربیت یافتہ"
       },
-      3: {
+      {
         value: "کچھ تجربہ",
         label: "کچھ تجربہ"
       },
-      4: {
+      {
         value: "کوئی تجربہ نہیں۔",
         label: "کوئی تجربہ نہیں / سیکھنے کو تیار نہیں۔"
       }
-    },
+    ],
     skillColumn: "ہنر",
     experienceColumn: "تجربہ",
     months: "ماہ",
@@ -3423,44 +3423,44 @@ const RU: JobWizardCopy = {
     selectLanguage: "Выберите язык",
     jobDuties: "Должностные обязанности",
     additionalInstructions: "Дополнительные инструкции",
-    experienceOptions: {
-      1: {
+    experienceOptions: [
+      {
         label: "3 месяца",
         value: "3м"
       },
-      2: {
+      {
         label: "6 месяцев",
         value: "6м"
       },
-      3: {
+      {
         label: "1 год",
         value: "1 год"
       },
-      4: {
+      {
         label: "2 года",
         value: "2 года"
       },
-      5: {
+      {
         label: "3 года",
         value: "3 года"
       },
-      7: {
+      {
         label: "5 лет",
         value: "5лет"
       },
-      8: {
+      {
         label: "Пользовательский",
         value: "на заказ"
       },
-      0: {
+      {
         value: "нет",
         label: "Нет опыта"
       },
-      6: {
+      {
         value: "4 года",
         label: "4 года"
       }
-    },
+    ],
     expertiseColumn: "Уровень экспертности",
     title: "Требования, навыки и язык",
     subtitle: "Укажите, какие навыки, опыт и языки необходимы для этой работы.",
@@ -3477,28 +3477,28 @@ const RU: JobWizardCopy = {
     languagesHint: "На этой работе работники должны говорить на разных языках.",
     jobDutiesPlaceholder: "Перечислите конкретные задачи и обязанности...",
     additionalInstructionsPlaceholder: "Любые дополнительные инструкции для работников...",
-    expertiseOptions: {
-      0: {
+    expertiseOptions: [
+      {
         value: "та же должность",
         label: "Работал ранее на той же должности"
       },
-      1: {
+      {
         value: "похожая роль",
         label: "Работал на аналогичной должности"
       },
-      2: {
+      {
         value: "формально обученный",
         label: "Официально обученный"
       },
-      3: {
+      {
         value: "некоторый опыт",
         label: "Некоторый опыт"
       },
-      4: {
+      {
         value: "без опыта",
         label: "Без опыта/Желание учиться"
       }
-    },
+    ],
     skillColumn: "Навык",
     experienceColumn: "Опыт",
     months: "месяцев",
@@ -3737,44 +3737,44 @@ const DE: JobWizardCopy = {
     selectLanguage: "Sprache auswählen",
     jobDuties: "Arbeitspflichten",
     additionalInstructions: "Zusätzliche Anweisungen",
-    experienceOptions: {
-      1: {
+    experienceOptions: [
+      {
         label: "3 Monate",
         value: "3m"
       },
-      2: {
+      {
         label: "6 Monate",
         value: "6m"
       },
-      3: {
+      {
         label: "1 Jahr",
         value: "1 Jahr"
       },
-      4: {
+      {
         label: "2 Jahre",
         value: "2 Jahre"
       },
-      5: {
+      {
         label: "3 Jahre",
         value: "3Jahre"
       },
-      7: {
+      {
         label: "5 Jahre",
         value: "5 Jahre"
       },
-      8: {
+      {
         label: "Benutzerdefiniert",
         value: "Benutzerdefiniert"
       },
-      0: {
+      {
         value: "keine",
         label: "Keine Erfahrung"
       },
-      6: {
+      {
         value: "4 Jahre",
         label: "4 Jahre"
       }
-    },
+    ],
     expertiseColumn: "Expertise-Level",
     title: "Anforderungen, Fähigkeiten & Sprache",
     subtitle: "Geben Sie an, welche Fähigkeiten, Erfahrungen und Sprachen für diese Stelle erforderlich sind.",
@@ -3791,28 +3791,28 @@ const DE: JobWizardCopy = {
     languagesHint: "Spracharbeiter müssen bei diesem Job sprechen.",
     jobDutiesPlaceholder: "Spezifische Aufgaben und Verantwortlichkeiten auflisten...",
     additionalInstructionsPlaceholder: "Alle zusätzlichen Anweisungen für Arbeitnehmer...",
-    expertiseOptions: {
-      0: {
+    expertiseOptions: [
+      {
         value: "gleiche Berufsbezeichnung",
         label: "Habe zuvor mit derselben Berufsbezeichnung gearbeitet"
       },
-      1: {
+      {
         value: "ähnliche Rolle",
         label: "Habe in einer ähnlichen Funktion gearbeitet"
       },
-      2: {
+      {
         value: "offiziell ausgebildet",
         label: "Formelle Ausbildung"
       },
-      3: {
+      {
         value: "etwas Erfahrung",
         label: "Einige Erfahrung"
       },
-      4: {
+      {
         value: "keine Erfahrung",
         label: "Keine Erfahrung / Lernbereitschaft"
       }
-    },
+    ],
     skillColumn: "Fähigkeit",
     experienceColumn: "Erfahrung",
     months: "Monate",
@@ -4051,44 +4051,44 @@ const JA: JobWizardCopy = {
     selectLanguage: "言語を選択してください",
     jobDuties: "職務内容",
     additionalInstructions: "追加の指示",
-    experienceOptions: {
-      1: {
+    experienceOptions: [
+      {
         label: "3ヶ月",
         value: "3m"
       },
-      2: {
+      {
         label: "6ヶ月",
         value: "6m"
       },
-      3: {
+      {
         label: "1年",
         value: "1歳"
       },
-      4: {
+      {
         label: "2年",
         value: "2歳"
       },
-      5: {
+      {
         label: "3年",
         value: "3歳"
       },
-      7: {
+      {
         label: "5年",
         value: "5歳"
       },
-      8: {
+      {
         label: "Custom",
         value: "カスタム"
       },
-      0: {
+      {
         value: "なし",
         label: "未経験"
       },
-      6: {
+      {
         value: "4歳",
         label: "4年"
       }
-    },
+    ],
     expertiseColumn: "専門レベル",
     title: "要件、スキル、言語",
     subtitle: "この仕事に必要なスキル、経験、言語を指定します。",
@@ -4105,28 +4105,28 @@ const JA: JobWizardCopy = {
     languagesHint: "言語従事者はこの仕事に関して話さなければなりません。",
     jobDutiesPlaceholder: "具体的なタスクと責任をリストアップします...",
     additionalInstructionsPlaceholder: "作業者への追加指示...",
-    expertiseOptions: {
-      0: {
+    expertiseOptions: [
+      {
         value: "同じ役職",
         label: "以前同じ役職で働いていたことがある"
       },
-      1: {
+      {
         value: "類似の役割",
         label: "同様の役割で働いていた"
       },
-      2: {
+      {
         value: "正式な訓練を受けた",
         label: "正式な訓練を受けた"
       },
-      3: {
+      {
         value: "ある経験",
         label: "経験あり"
       },
-      4: {
+      {
         value: "未経験",
         label: "未経験・学びたい方"
       }
-    },
+    ],
     skillColumn: "スキル",
     experienceColumn: "体験",
     months: "ヶ月",
@@ -4415,66 +4415,66 @@ const PCM: JobWizardCopy = {
     jobDutiesPlaceholder: "List specific tasks and responsibilities...",
     additionalInstructions: "Additional instructions",
     additionalInstructionsPlaceholder: "Any additional instructions for workers...",
-    expertiseOptions: {
-      0: {
+    expertiseOptions: [
+      {
         value: "same-job-title",
         label: "Worked before with same job title"
       },
-      1: {
+      {
         value: "similar-role",
         label: "Worked in similar role"
       },
-      2: {
+      {
         value: "formally-trained",
         label: "Formally trained"
       },
-      3: {
+      {
         value: "some-experience",
         label: "Some experience"
       },
-      4: {
+      {
         value: "no-experience",
         label: "No experience / Willing to learn"
       }
-    },
-    experienceOptions: {
-      0: {
+    ],
+    experienceOptions: [
+      {
         value: "none",
         label: "No experience"
       },
-      1: {
+      {
         value: "3m",
         label: "3 months"
       },
-      2: {
+      {
         value: "6m",
         label: "6 months"
       },
-      3: {
+      {
         value: "1yr",
         label: "1 year"
       },
-      4: {
+      {
         value: "2yr",
         label: "2 years"
       },
-      5: {
+      {
         value: "3yr",
         label: "3 years"
       },
-      6: {
+      {
         value: "4yr",
         label: "4 years"
       },
-      7: {
+      {
         value: "5yr",
         label: "5 years"
       },
-      8: {
+      {
         value: "custom",
         label: "Custom"
       }
-    },
+    ],
     skillColumn: "Skill",
     expertiseColumn: "Expertise level",
     experienceColumn: "Experience",
@@ -4679,44 +4679,44 @@ const MR: JobWizardCopy = {
     selectLanguage: "भाषा निवडा",
     jobDuties: "नोकरी कर्तव्ये",
     additionalInstructions: "अतिरिक्त सूचना",
-    experienceOptions: {
-      1: {
+    experienceOptions: [
+      {
         label: "3 महिने",
         value: "3मी"
       },
-      2: {
+      {
         label: "6 महिने",
         value: "6मी"
       },
-      3: {
+      {
         label: "1 वर्ष",
         value: "1वर्ष"
       },
-      4: {
+      {
         label: "2 वर्षे",
         value: "2वर्ष"
       },
-      5: {
+      {
         label: "3 वर्षे",
         value: "3वर्ष"
       },
-      7: {
+      {
         label: "5 वर्षे",
         value: "5 वर्ष"
       },
-      8: {
+      {
         label: "सानुकूल",
         value: "सानुकूल"
       },
-      0: {
+      {
         value: "काहीही नाही",
         label: "अनुभव नाही"
       },
-      6: {
+      {
         value: "4वर्ष",
         label: "4 वर्षे"
       }
-    },
+    ],
     expertiseColumn: "तज्ञ पातळी",
     title: "आवश्यकता, कौशल्ये आणि भाषा",
     subtitle: "या नोकरीसाठी कोणती कौशल्ये, अनुभव आणि भाषा आवश्यक आहेत ते निर्दिष्ट करा.",
@@ -4733,28 +4733,28 @@ const MR: JobWizardCopy = {
     languagesHint: "भाषा कामगारांनी या कामावर बोलणे आवश्यक आहे.",
     jobDutiesPlaceholder: "विशिष्ट कार्ये आणि जबाबदाऱ्यांची यादी करा...",
     additionalInstructionsPlaceholder: "कामगारांसाठी कोणत्याही अतिरिक्त सूचना...",
-    expertiseOptions: {
-      0: {
+    expertiseOptions: [
+      {
         value: "समान-नोकरी-शीर्षक",
         label: "पूर्वी समान नोकरी शीर्षकासह काम केले"
       },
-      1: {
+      {
         value: "समान-भूमिका",
         label: "समान भूमिकेत काम केले"
       },
-      2: {
+      {
         value: "औपचारिकपणे प्रशिक्षित",
         label: "औपचारिक प्रशिक्षित"
       },
-      3: {
+      {
         value: "काही-अनुभव",
         label: "काही अनुभव"
       },
-      4: {
+      {
         value: "अनुभव नाही",
         label: "अनुभव नाही / शिकण्याची इच्छा नाही"
       }
-    },
+    ],
     skillColumn: "कौशल्य",
     experienceColumn: "अनुभव",
     months: "महिने",
@@ -4993,44 +4993,44 @@ const VI: JobWizardCopy = {
     selectLanguage: "Chọn ngôn ngữ",
     jobDuties: "Nhiệm vụ công việc",
     additionalInstructions: "Hướng dẫn bổ sung",
-    experienceOptions: {
-      1: {
+    experienceOptions: [
+      {
         label: "3 tháng",
         value: "3m"
       },
-      2: {
+      {
         label: "6 tháng",
         value: "6m"
       },
-      3: {
+      {
         label: "1 năm",
         value: "1 năm"
       },
-      4: {
+      {
         label: "2 năm",
         value: "2năm"
       },
-      5: {
+      {
         label: "3 năm",
         value: "3 năm"
       },
-      7: {
+      {
         label: "5 năm",
         value: "5 năm"
       },
-      8: {
+      {
         label: "Tùy chỉnh",
         value: "tùy chỉnh"
       },
-      0: {
+      {
         value: "không có",
         label: "Không có kinh nghiệm"
       },
-      6: {
+      {
         value: "4năm",
         label: "4 năm"
       }
-    },
+    ],
     expertiseColumn: "Trình độ chuyên môn",
     title: "Yêu cầu, kỹ năng & ngoại ngữ",
     subtitle: "Chỉ định những kỹ năng, kinh nghiệm và ngôn ngữ cần thiết cho công việc này.",
@@ -5047,28 +5047,28 @@ const VI: JobWizardCopy = {
     languagesHint: "Người lao động ngôn ngữ phải nói trong công việc này.",
     jobDutiesPlaceholder: "Liệt kê nhiệm vụ, trách nhiệm cụ thể...",
     additionalInstructionsPlaceholder: "Bất kỳ hướng dẫn bổ sung nào dành cho người lao động...",
-    expertiseOptions: {
-      0: {
+    expertiseOptions: [
+      {
         value: "same-job-title",
         label: "Đã từng làm việc với cùng chức danh"
       },
-      1: {
+      {
         value: "vai trò tương tự",
         label: "Đã làm ở vai trò tương tự"
       },
-      2: {
+      {
         value: "được đào tạo chính quy",
         label: "Được đào tạo chính quy"
       },
-      3: {
+      {
         value: "một số kinh nghiệm",
         label: "Một số kinh nghiệm"
       },
-      4: {
+      {
         value: "không có kinh nghiệm",
         label: "Chưa có kinh nghiệm / Sẵn sàng học hỏi"
       }
-    },
+    ],
     skillColumn: "Kỹ năng",
     experienceColumn: "Trải nghiệm",
     months: "tháng",
@@ -5307,44 +5307,44 @@ const TE: JobWizardCopy = {
     selectLanguage: "భాషను ఎంచుకోండి",
     jobDuties: "ఉద్యోగ విధులు",
     additionalInstructions: "అదనపు సూచనలు",
-    experienceOptions: {
-      1: {
+    experienceOptions: [
+      {
         label: "3 నెలలు",
         value: "3మీ"
       },
-      2: {
+      {
         label: "6 నెలలు",
         value: "6మీ"
       },
-      3: {
+      {
         label: "1 సంవత్సరం",
         value: "1సం"
       },
-      4: {
+      {
         label: "2 సంవత్సరాలు",
         value: "2సం"
       },
-      5: {
+      {
         label: "3 సంవత్సరాలు",
         value: "3సం"
       },
-      7: {
+      {
         label: "5 సంవత్సరాలు",
         value: "5సం"
       },
-      8: {
+      {
         label: "అనుకూలమైనది",
         value: "కస్టమ్"
       },
-      0: {
+      {
         value: "ఏదీ లేదు",
         label: "అనుభవం లేదు"
       },
-      6: {
+      {
         value: "4సం",
         label: "4 సంవత్సరాలు"
       }
-    },
+    ],
     expertiseColumn: "నైపుణ్యం స్థాయి",
     title: "అవసరాలు, నైపుణ్యాలు & భాష",
     subtitle: "ఈ ఉద్యోగానికి ఏ నైపుణ్యాలు, అనుభవం మరియు భాషలు అవసరమో పేర్కొనండి.",
@@ -5361,28 +5361,28 @@ const TE: JobWizardCopy = {
     languagesHint: "భాషా కార్మికులు తప్పనిసరిగా ఈ ఉద్యోగంపై మాట్లాడాలి.",
     jobDutiesPlaceholder: "నిర్దిష్ట పనులు మరియు బాధ్యతలను జాబితా చేయండి...",
     additionalInstructionsPlaceholder: "కార్మికులకు ఏవైనా అదనపు సూచనలు...",
-    expertiseOptions: {
-      0: {
+    expertiseOptions: [
+      {
         value: "అదే-ఉద్యోగం-శీర్షిక",
         label: "ఇంతకు ముందు ఇదే ఉద్యోగ శీర్షికతో పని చేసారు"
       },
-      1: {
+      {
         value: "ఇలాంటి-పాత్ర",
         label: "ఇలాంటి పాత్రలో పనిచేశారు"
       },
-      2: {
+      {
         value: "అధికారికంగా-శిక్షణ పొందినవారు",
         label: "అధికారికంగా శిక్షణ పొందారు"
       },
-      3: {
+      {
         value: "కొంత-అనుభవం",
         label: "కొంత అనుభవం"
       },
-      4: {
+      {
         value: "అనుభవం లేదు",
         label: "అనుభవం లేదు / నేర్చుకోవడానికి ఇష్టపడరు"
       }
-    },
+    ],
     skillColumn: "నైపుణ్యం",
     experienceColumn: "అనుభవం",
     months: "నెలలు",
@@ -5621,44 +5621,44 @@ const SW: JobWizardCopy = {
     selectLanguage: "Chagua lugha",
     jobDuties: "Kazi za kazi",
     additionalInstructions: "Maelekezo ya ziada",
-    experienceOptions: {
-      1: {
+    experienceOptions: [
+      {
         label: "miezi 3",
         value: "3m"
       },
-      2: {
+      {
         label: "miezi 6",
         value: "6m"
       },
-      3: {
+      {
         label: "1 mwaka",
         value: "1 mwaka"
       },
-      4: {
+      {
         label: "miaka 2",
         value: "2 miaka"
       },
-      5: {
+      {
         label: "miaka 3",
         value: "miaka 3"
       },
-      7: {
+      {
         label: "miaka 5",
         value: "miaka 5"
       },
-      8: {
+      {
         label: "Custom",
         value: "desturi"
       },
-      0: {
+      {
         value: "hakuna",
         label: "Hakuna uzoefu"
       },
-      6: {
+      {
         value: "4 miaka",
         label: "miaka 4"
       }
-    },
+    ],
     expertiseColumn: "Kiwango cha utaalamu",
     title: "Mahitaji, ujuzi na lugha",
     subtitle: "Bainisha ujuzi, uzoefu na lugha zipi zinazohitajika kwa kazi hii.",
@@ -5675,28 +5675,28 @@ const SW: JobWizardCopy = {
     languagesHint: "Wafanyikazi wa lugha lazima wazungumzie kazi hii.",
     jobDutiesPlaceholder: "Orodhesha kazi na majukumu mahususi...",
     additionalInstructionsPlaceholder: "Maelekezo yoyote ya ziada kwa wafanyakazi...",
-    expertiseOptions: {
-      0: {
+    expertiseOptions: [
+      {
         value: "cheo-sawa-kazi",
         label: "Nilifanya kazi hapo awali na jina sawa la kazi"
       },
-      1: {
+      {
         value: "jukumu-sawa",
         label: "Alifanya kazi katika jukumu sawa"
       },
-      2: {
+      {
         value: "umefunzwa rasmi",
         label: "Kufunzwa rasmi"
       },
-      3: {
+      {
         value: "uzoefu fulani",
         label: "Tajriba fulani"
       },
-      4: {
+      {
         value: "kutokuwa na uzoefu",
         label: "Hakuna uzoefu / Nia ya kujifunza"
       }
-    },
+    ],
     skillColumn: "Ujuzi",
     experienceColumn: "Uzoefu",
     months: "miezi",
@@ -5935,44 +5935,44 @@ const HA: JobWizardCopy = {
     selectLanguage: "Zaɓi harshe",
     jobDuties: "Ayyukan aiki",
     additionalInstructions: "Ƙarin umarni",
-    experienceOptions: {
-      1: {
+    experienceOptions: [
+      {
         label: "3 watanni",
         value: "3m"
       },
-      2: {
+      {
         label: "6 watanni",
         value: "6m"
       },
-      3: {
+      {
         label: "1 shekara",
         value: "1 shekara"
       },
-      4: {
+      {
         label: "2 shekaru",
         value: "2 shekara\n7 shekaru 3\n8 shekaru 4"
       },
-      5: {
+      {
         label: "3 shekaru",
         value: "shekara 3"
       },
-      7: {
+      {
         label: "5 shekaru",
         value: "5 shekara\n⟦11"
       },
-      8: {
+      {
         label: "Custom",
         value: "al'ada"
       },
-      0: {
+      {
         value: "babu",
         label: "Babu kwarewa"
       },
-      6: {
+      {
         value: "shekara 4",
         label: "4 shekaru"
       }
-    },
+    ],
     expertiseColumn: "Matsayin gwaninta",
     title: "Bukatu, basira & harshe",
     subtitle: "Tafiye waɗanne ƙwarewa, ƙwarewa, da harsuna ake buƙata don wannan aikin.",
@@ -5989,28 +5989,28 @@ const HA: JobWizardCopy = {
     languagesHint: "Ma'aikatan yare dole ne suyi magana akan wannan aikin.",
     jobDutiesPlaceholder: "Lissafi takamaiman ayyuka da nauyi...",
     additionalInstructionsPlaceholder: "Duk wani ƙarin umarni ga ma'aikata...",
-    expertiseOptions: {
-      0: {
+    expertiseOptions: [
+      {
         value: "wa-lakabin aiki-daya",
         label: "Ya yi aiki kafin da taken aiki iri daya"
       },
-      1: {
+      {
         value: "mi makamancin rawar",
         label: "Yayi aiki a irin wannan rawar"
       },
-      2: {
+      {
         value: "ma horarwa",
         label: "Tsarin horarwa"
       },
-      3: {
+      {
         value: "wa-kwarewa",
         label: "Wasu kwarewa\n⟦24 ⟧no-kwarewa"
       },
-      4: {
+      {
         value: "babu-kwarewa",
         label: "Babu gogewa / Son koyo"
       }
-    },
+    ],
     skillColumn: "Kware",
     experienceColumn: "Kwarewa\n⟦14 watanni\n⟦15 shekaru",
     months: "watanni",
@@ -6249,44 +6249,44 @@ const IT: JobWizardCopy = {
     selectLanguage: "Seleziona la lingua",
     jobDuties: "Mansioni lavorative",
     additionalInstructions: "Istruzioni aggiuntive",
-    experienceOptions: {
-      1: {
+    experienceOptions: [
+      {
         label: "3 mesi",
         value: "3m"
       },
-      2: {
+      {
         label: "6 mesi",
         value: "6m"
       },
-      3: {
+      {
         label: "1 anno",
         value: "1 anno"
       },
-      4: {
+      {
         label: "2 anni",
         value: "2 anni"
       },
-      5: {
+      {
         label: "3 anni",
         value: "3 anni"
       },
-      7: {
+      {
         label: "5 anni",
         value: "5 anni"
       },
-      8: {
+      {
         label: "Personalizzato",
         value: "personalizzato"
       },
-      0: {
+      {
         value: "nessuno",
         label: "Nessuna esperienza"
       },
-      6: {
+      {
         value: "4 anni",
         label: "4 anni"
       }
-    },
+    ],
     expertiseColumn: "Livello di competenza",
     title: "Requisiti, competenze e lingua",
     subtitle: "Specificare quali competenze, esperienza e lingue sono richieste per questo lavoro.",
@@ -6303,28 +6303,28 @@ const IT: JobWizardCopy = {
     languagesHint: "I lavoratori delle lingue devono parlare in questo lavoro.",
     jobDutiesPlaceholder: "Elencare compiti e responsabilità specifici...",
     additionalInstructionsPlaceholder: "Eventuali istruzioni aggiuntive per i lavoratori...",
-    expertiseOptions: {
-      0: {
+    expertiseOptions: [
+      {
         value: "stesso titolo professionale",
         label: "Ho lavorato in precedenza con lo stesso titolo lavorativo"
       },
-      1: {
+      {
         value: "ruolo simile",
         label: "Ha lavorato in un ruolo simile"
       },
-      2: {
+      {
         value: "formalmente formato",
         label: "Formalmente addestrato"
       },
-      3: {
+      {
         value: "qualche-esperienza",
         label: "Un po' di esperienza"
       },
-      4: {
+      {
         value: "nessuna esperienza",
         label: "Nessuna esperienza/Disponibilità ad imparare"
       }
-    },
+    ],
     skillColumn: "Abilità",
     experienceColumn: "Esperienza",
     months: "mesi",
@@ -6563,44 +6563,44 @@ const PL: JobWizardCopy = {
     selectLanguage: "Wybierz język",
     jobDuties: "Obowiązki zawodowe",
     additionalInstructions: "Dodatkowe instrukcje",
-    experienceOptions: {
-      1: {
+    experienceOptions: [
+      {
         label: "3 miesiące",
         value: "3m"
       },
-      2: {
+      {
         label: "6 miesięcy",
         value: "6m"
       },
-      3: {
+      {
         label: "1 rok",
         value: "1 rok"
       },
-      4: {
+      {
         label: "2 lata",
         value: "2 lata"
       },
-      5: {
+      {
         label: "3 lata",
         value: "3 lata"
       },
-      7: {
+      {
         label: "5 lat",
         value: "5 lat"
       },
-      8: {
+      {
         label: "Niestandardowe",
         value: "niestandardowe"
       },
-      0: {
+      {
         value: "żaden",
         label: "Brak doświadczenia"
       },
-      6: {
+      {
         value: "4 lata",
         label: "4 lata"
       }
-    },
+    ],
     expertiseColumn: "Poziom wiedzy",
     title: "Wymagania, umiejętności i język",
     subtitle: "Określ, jakie umiejętności, doświadczenie i języki są wymagane na tym stanowisku.",
@@ -6617,28 +6617,28 @@ const PL: JobWizardCopy = {
     languagesHint: "Języki, którymi pracownicy muszą posługiwać się na tym stanowisku.",
     jobDutiesPlaceholder: "Wymień konkretne zadania i obowiązki...",
     additionalInstructionsPlaceholder: "Wszelkie dodatkowe instrukcje dla pracowników...",
-    expertiseOptions: {
-      0: {
+    expertiseOptions: [
+      {
         value: "to samo stanowisko",
         label: "Pracowałeś wcześniej na tym samym stanowisku"
       },
-      1: {
+      {
         value: "podobna rola",
         label: "Pracowałem na podobnym stanowisku"
       },
-      2: {
+      {
         value: "formalnie przeszkolony",
         label: "Formalnie przeszkolony"
       },
-      3: {
+      {
         value: "trochę doświadczenia",
         label: "Trochę doświadczenia"
       },
-      4: {
+      {
         value: "brak doświadczenia",
         label: "Brak doświadczenia / Chęć nauki"
       }
-    },
+    ],
     skillColumn: "Umiejętność",
     experienceColumn: "Doświadczenie",
     months: "miesięcy",
@@ -6877,44 +6877,44 @@ const UK: JobWizardCopy = {
     selectLanguage: "Виберіть мову",
     jobDuties: "Посадові обов'язки",
     additionalInstructions: "Додаткові інструкції",
-    experienceOptions: {
-      1: {
+    experienceOptions: [
+      {
         label: "3 місяці",
         value: "3м"
       },
-      2: {
+      {
         label: "6 місяців",
         value: "6м"
       },
-      3: {
+      {
         label: "1 рік",
         value: "1 рік"
       },
-      4: {
+      {
         label: "2 роки",
         value: "2р"
       },
-      5: {
+      {
         label: "3 роки",
         value: "3р"
       },
-      7: {
+      {
         label: "5 років",
         value: "5р"
       },
-      8: {
+      {
         label: "Custom",
         value: "користувацький"
       },
-      0: {
+      {
         value: "жоден",
         label: "Без досвіду"
       },
-      6: {
+      {
         value: "4р",
         label: "4 роки"
       }
-    },
+    ],
     expertiseColumn: "Рівень знань",
     title: "Вимоги, навички та мова",
     subtitle: "Вкажіть, які навички, досвід і мови потрібні для цієї роботи.",
@@ -6931,28 +6931,28 @@ const UK: JobWizardCopy = {
     languagesHint: "На цій посаді працівники повинні володіти мовами.",
     jobDutiesPlaceholder: "Складіть конкретні завдання та обов’язки...",
     additionalInstructionsPlaceholder: "Будь-які додаткові інструкції для працівників...",
-    expertiseOptions: {
-      0: {
+    expertiseOptions: [
+      {
         value: "та сама робота",
         label: "Раніше працював на тій же посаді"
       },
-      1: {
+      {
         value: "подібна роль",
         label: "Працював на схожій посаді"
       },
-      2: {
+      {
         value: "формально підготовлений",
         label: "Офіційне навчання"
       },
-      3: {
+      {
         value: "деякий-досвід",
         label: "Деякий досвід"
       },
-      4: {
+      {
         value: "без досвіду",
         label: "Без досвіду / Бажаю вчитися"
       }
-    },
+    ],
     skillColumn: "Навик",
     experienceColumn: "Досвід",
     months: "місяців",
@@ -7191,44 +7191,44 @@ const RO: JobWizardCopy = {
     selectLanguage: "Selectați limba",
     jobDuties: "Îndatoririle de serviciu",
     additionalInstructions: "Instrucțiuni suplimentare",
-    experienceOptions: {
-      1: {
+    experienceOptions: [
+      {
         label: "3 luni",
         value: "3m"
       },
-      2: {
+      {
         label: "6 luni",
         value: "6m"
       },
-      3: {
+      {
         label: "1 an",
         value: "1 an"
       },
-      4: {
+      {
         label: "2 ani",
         value: "2 ani"
       },
-      5: {
+      {
         label: "3 ani",
         value: "3 ani"
       },
-      7: {
+      {
         label: "5 ani",
         value: "5 ani"
       },
-      8: {
+      {
         label: "Personalizat",
         value: "personalizat"
       },
-      0: {
+      {
         value: "niciuna",
         label: "Fără experiență"
       },
-      6: {
+      {
         value: "4 ani",
         label: "4 ani"
       }
-    },
+    ],
     expertiseColumn: "Nivel de expertiză",
     title: "Cerințe, abilități și limbă",
     subtitle: "Specificați ce aptitudini, experiență și limbi sunt necesare pentru acest loc de muncă.",
@@ -7245,28 +7245,28 @@ const RO: JobWizardCopy = {
     languagesHint: "Lucrătorii în limbi străine trebuie să vorbească la acest loc de muncă.",
     jobDutiesPlaceholder: "Enumera sarcinile și responsabilitățile specifice...",
     additionalInstructionsPlaceholder: "Orice instrucțiuni suplimentare pentru lucrători...",
-    expertiseOptions: {
-      0: {
+    expertiseOptions: [
+      {
         value: "același titlu de post",
         label: "A mai lucrat cu același titlu de post"
       },
-      1: {
+      {
         value: "rol-similar",
         label: "A lucrat într-un rol similar"
       },
-      2: {
+      {
         value: "format formal",
         label: "Pregat formal"
       },
-      3: {
+      {
         value: "ceva-experienta",
         label: "Ceva experiență"
       },
-      4: {
+      {
         value: "fără experiență",
         label: "Fără experiență / Doresc să învețe"
       }
-    },
+    ],
     skillColumn: "Abilitate",
     experienceColumn: "Experiență",
     months: "luni",
@@ -7505,44 +7505,44 @@ const NL: JobWizardCopy = {
     selectLanguage: "Selecteer taal",
     jobDuties: "Functies",
     additionalInstructions: "Aanvullende instructies",
-    experienceOptions: {
-      1: {
+    experienceOptions: [
+      {
         label: "3 maanden",
         value: "3m"
       },
-      2: {
+      {
         label: "6 maanden",
         value: "6m"
       },
-      3: {
+      {
         label: "1 jaar",
         value: "1jr"
       },
-      4: {
+      {
         label: "2 jaar",
         value: "2jr"
       },
-      5: {
+      {
         label: "3 jaar",
         value: "3jr"
       },
-      7: {
+      {
         label: "5 jaar",
         value: "5jr"
       },
-      8: {
+      {
         label: "Aangepast",
         value: "aangepast"
       },
-      0: {
+      {
         value: "geen",
         label: "Geen ervaring"
       },
-      6: {
+      {
         value: "4jr",
         label: "4 jaar"
       }
-    },
+    ],
     expertiseColumn: "Expertiseniveau",
     title: "Vereisten, vaardigheden en taal",
     subtitle: "Specificeer welke vaardigheden, ervaring en talen vereist zijn voor deze baan.",
@@ -7559,28 +7559,28 @@ const NL: JobWizardCopy = {
     languagesHint: "Taalwerkers moeten in deze functie spreken.",
     jobDutiesPlaceholder: "Maak een lijst van specifieke taken en verantwoordelijkheden...",
     additionalInstructionsPlaceholder: "Eventuele aanvullende instructies voor werknemers...",
-    expertiseOptions: {
-      0: {
+    expertiseOptions: [
+      {
         value: "dezelfde functietitel",
         label: "Heeft eerder gewerkt met dezelfde functietitel"
       },
-      1: {
+      {
         value: "soortgelijke rol",
         label: "Heeft in een soortgelijke rol gewerkt"
       },
-      2: {
+      {
         value: "formeel opgeleid",
         label: "Formeel opgeleid"
       },
-      3: {
+      {
         value: "enige ervaring",
         label: "Enige ervaring"
       },
-      4: {
+      {
         value: "geen ervaring",
         label: "Geen ervaring / Bereid om te leren"
       }
-    },
+    ],
     skillColumn: "Vaardigheid",
     experienceColumn: "Ervaring",
     months: "maanden",
@@ -7819,44 +7819,44 @@ const TR: JobWizardCopy = {
     selectLanguage: "Dil seçin",
     jobDuties: "İş görevleri",
     additionalInstructions: "Ek talimatlar",
-    experienceOptions: {
-      1: {
+    experienceOptions: [
+      {
         label: "3 ay",
         value: "3 dk"
       },
-      2: {
+      {
         label: "6 ay",
         value: "6 dk"
       },
-      3: {
+      {
         label: "1 yıl",
         value: "1 yıl"
       },
-      4: {
+      {
         label: "2 yıl",
         value: "2 yıl"
       },
-      5: {
+      {
         label: "3 yıl",
         value: "3 yıl"
       },
-      7: {
+      {
         label: "5 yıl",
         value: "5 yıl"
       },
-      8: {
+      {
         label: "Özel",
         value: "özel"
       },
-      0: {
+      {
         value: "yok",
         label: "Tecrübe yok"
       },
-      6: {
+      {
         value: "4 yıl",
         label: "4 yıl"
       }
-    },
+    ],
     expertiseColumn: "Uzmanlık seviyesi",
     title: "Gereksinimler, beceriler ve dil",
     subtitle: "Bu iş için hangi becerilerin, deneyimlerin ve dillerin gerekli olduğunu belirtin.",
@@ -7873,28 +7873,28 @@ const TR: JobWizardCopy = {
     languagesHint: "Dil çalışanları bu işte konuşmalıdır.",
     jobDutiesPlaceholder: "Belirli görevleri ve sorumlulukları listeleyin...",
     additionalInstructionsPlaceholder: "İşçiler için ek talimatlar...",
-    expertiseOptions: {
-      0: {
+    expertiseOptions: [
+      {
         value: "aynı iş unvanı",
         label: "Daha önce aynı iş unvanıyla çalışmış"
       },
-      1: {
+      {
         value: "benzer rol",
         label: "Benzer görevde çalıştı"
       },
-      2: {
+      {
         value: "resmi eğitim almış",
         label: "Resmi eğitim almış"
       },
-      3: {
+      {
         value: "bazı deneyimler",
         label: "Bir miktar deneyim"
       },
-      4: {
+      {
         value: "tecrübe yok",
         label: "Tecrübem yok / Öğrenmeye istekliyim"
       }
-    },
+    ],
     skillColumn: "Beceri",
     experienceColumn: "Tecrübe",
     months: "ay",

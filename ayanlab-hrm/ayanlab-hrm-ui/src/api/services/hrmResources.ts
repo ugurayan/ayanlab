@@ -1,3 +1,4 @@
+import type { Department } from "../../types/departments";
 import { http } from "../client";
 import { endpoints } from "../endpoints";
 import { unwrapHrmData } from "../hrmApi";
@@ -93,9 +94,9 @@ export async function apiListSystemAudits(): Promise<AuditRow[]> {
   return unwrapHrmData<AuditRow[]>(res.data);
 }
 
-export async function apiListDepartments(): Promise<unknown[]> {
+export async function apiListDepartments(): Promise<Department[]> {
   const res = await http.get(endpoints.resources.departments);
-  return unwrapHrmData<unknown[]>(res.data);
+  return unwrapHrmData<Department[]>(res.data);
 }
 
 export async function apiListProfiles(workerId?: string): Promise<unknown[]> {

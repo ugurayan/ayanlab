@@ -251,7 +251,7 @@ export function useDepartments() {
   }});
 }
 
-export function useDepartmentIssues(departmentId: string | null, language: "en" | "de" | "tr" = "en") {
+export function useDepartmentIssues(departmentId: string | null, language: string = "en") {
   return useQuery({ 
     queryKey: ["departmentIssues", departmentId, language], 
     queryFn: async () => {
