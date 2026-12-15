@@ -1,6 +1,482 @@
 {
   "@@locale": "nl",
-  "appName": "AyanLab CRM",
+  "appName": "ayanlab CRM",
+  "loginTagline": "Verkoop, contacten en offertes op één plek",
+  "fieldEmail": "E-mail",
+  "fieldPassword": "Wachtwoord",
+  "enterValidEmail": "Voer een geldig e-mailadres in",
+  "enterPassword": "Voer uw wachtwoord in",
+  "signIn": "Log in",
+  "demoAccounts": "Demo-accounts",
+  "language": "Taal",
+  "systemDefault": "Systeemstandaard",
+  "logout": "Uitloggen",
+  "fieldRequired": "{label} is vereist",
+  "@fieldRequired": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "drawerSearch": "Zoeken",
+  "roleMember": "Lid",
+  "navHome": "Thuis",
+  "navQuotes": "Citaten",
+  "navOrders": "Klantbestellingen",
+  "navOpportunities": "Mogelijkheden",
+  "navLeads": "Leiden",
+  "navContracts": "Contracten",
+  "navContacts": "Contacten",
+  "navCompanies": "Bedrijven",
+  "navProducts": "Producten",
+  "navTags": "Tags",
+  "navActivities": "Activiteiten",
+  "navFeed": "Nieuwsfeed",
+  "navGoals": "Doelen",
+  "navTickets": "Helpdesk",
+  "navForms": "Formulieren",
+  "navUsers": "Gebruikers",
+  "navDepartments": "Afdelingen",
+  "navAccessProfiles": "Toegang tot profielen",
+  "navSettings": "Instellingen",
+  "groupOverview": "Overzicht",
+  "groupSales": "Verkoop",
+  "groupDatabase": "Databank",
+  "groupWorkspace": "Werkruimte",
+  "groupService": "Service",
+  "groupGeneral": "Algemeen",
+  "groupOther": "Other",
+  "homeHello": "Hallo, {name}",
+  "@homeHello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeFullAccess": "Volledige toegang · {role}",
+  "@homeFullAccess": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "homeRestricted": "{count} modules in uw toegangsprofiel",
+  "@homeRestricted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeYourModules": "Uw modules",
+  "homeNoModules": "Uw toegangsprofiel bevat nog geen modules. Vraag ernaar bij uw bedrijfsbeheerder.",
+  "refresh": "Vernieuwen",
+  "kpiOpenPipeline": "Open pijpleiding",
+  "kpiWeighted": "Gewogen pijpleiding",
+  "kpiWon": "Gewonnen waarde",
+  "kpiOpenQuotes": "Aanhalingstekens openen",
+  "kpiOrdersMonth": "Bestellingen deze maand",
+  "kpiContacts": "Contacten",
+  "errorGeneric": "Er is iets misgegaan",
+  "tryAgain": "Probeer het opnieuw",
+  "errorNoServer": "Kan de server niet bereiken. Controleer of de backend actief is.",
+  "errorNoPermission": "Uw toegangsprofiel staat deze actie niet toe.",
+  "errorRequestFailed": "Verzoek mislukt ({code}).",
+  "@errorRequestFailed": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingHere": "Er is nog niets hier",
+  "noMatches": "Geen overeenkomsten",
+  "untitled": "(zonder titel)",
+  "noName": "(geen naam)",
+  "all": "Alles",
+  "search": "Zoeken",
+  "save": "Opslaan",
+  "cancel": "Annuleer",
+  "delete": "Verwijderen",
+  "edit": "Bewerken",
+  "add": "Add",
+  "done": "Gereed",
+  "none": "Geen",
+  "nothingFound": "Niets gevonden",
+  "yes": "Ja",
+  "no": "Nee",
+  "inactive": "Inactief",
+  "published": "Gepubliceerd",
+  "draft": "Concept",
+  "star": "Ster",
+  "unstar": "Ontspan",
+  "starred": "Met ster",
+  "starredOnly": "Alleen met ster",
+  "send": "Verzenden",
+  "manageTags": "Beheer tags",
+  "settingsTitle": "Instellingen",
+  "settingsAccess": "Toegang",
+  "settingsAccessFull": "Volledige toegang voor uw rol",
+  "settingsAccessProfile": "{count} modules via uw toegangsprofiel",
+  "@settingsAccessProfile": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sectionAccounts": "Rekeningen",
+  "sectionNotes": "Notities",
+  "sectionOther": "Other",
+  "addLocationToNotes": "Locatie toevoegen aan notities",
+  "sendFeedback": "Feedback verzenden",
+  "notificationSettings": "Meldingsinstellingen",
+  "notificationSettingsHint": "Om meldingen te ontvangen, staat u meldingen voor ayanlab CRM toe in de app iOS-instellingen.",
+  "feedbackTitle": "Feedback",
+  "feedbackHint": "Voer hier uw opmerkingen in.",
+  "feedbackSent": "Bedankt — feedback verzonden",
+  "sectionAccessRights": "Toegangsrechten",
+  "whoMayAccess": "Wie heeft toegang tot dit record?",
+  "sectionOtherInfo": "Overige informatie",
+  "sectionAddress": "Address",
+  "sectionLocation": "Locatie",
+  "sectionCustomer": "Klant",
+  "sectionName": "Naam",
+  "sectionContact": "Contact opnemen",
+  "sectionContactDetails": "Contactgegevens",
+  "sectionBusinessAddress": "Bedrijfsadres",
+  "sectionCompany": "Bedrijf",
+  "sectionProduct": "Product",
+  "sectionProfile": "Profiel",
+  "sectionPeople": "Mensen",
+  "sectionOrders": "Bestellingen",
+  "sectionOrderItems": "Artikelen bestellen",
+  "sectionOpportunity": "Kans",
+  "sectionTotalPrice": "Totale prijs",
+  "fieldName": "Naam",
+  "fieldDescription": "Beschrijving",
+  "fieldNotes": "Notities",
+  "fieldSubject": "Onderwerp",
+  "fieldQuantity": "Aantal",
+  "fieldUnitPrice": "Eenheidsprijs",
+  "fieldProduct": "Product",
+  "fieldCompany": "Bedrijf",
+  "fieldCustomer": "Klant",
+  "fieldPrimaryContact": "Primair contact",
+  "fieldCurrency": "Valuta",
+  "fieldStatus": "Status",
+  "fieldStage": "Podium",
+  "fieldDetails": "Details",
+  "fieldProbability": "Waarschuwing",
+  "fieldCity": "City",
+  "fieldCountry": "Country",
+  "fieldPostalCode": "Postcode",
+  "fieldStateRegion": "State/regio",
+  "fieldWebsite": "Website",
+  "fieldWorkPhone": "Werktelefoon",
+  "fieldMobilePhone": "Mobiele telefoon",
+  "fieldFax": "Faxen",
+  "fieldAddress": "Address",
+  "fieldAddressLine": "Adresregel",
+  "fieldBusinessAddress": "Bedrijfsadres",
+  "fieldBusinessEmail": "Zakelijke e-mail",
+  "fieldPaymentDueDays": "Betalingsdagen",
+  "fieldCodeOptional": "Code (optioneel)",
+  "fieldActive": "Actief",
+  "fieldSku": "SKU",
+  "fieldTaxRate": "Belastingtarief %",
+  "fieldTaxNo": "Belastingnr",
+  "fieldTradingName": "Handelsnaam",
+  "fieldCompanyName": "Bedrijfsnaam",
+  "fieldWhatsapp": "WhatsApp",
+  "fieldWorkFax": "Werkfax",
+  "fieldFirstName": "Voornaam",
+  "fieldLastName": "Achternaam",
+  "fieldJobTitle": "Functietitel",
+  "fieldDueDate": "Vervaldatum",
+  "fieldOrderDate": "Besteldatum",
+  "fieldExpectedAmount": "Verwacht bedrag",
+  "fieldExpectedClosingDate": "Verwachte sluitingsdatum",
+  "fieldOpportunityName": "Naam van mogelijkheid",
+  "fieldRelatedOpportunity": "Gerelateerde mogelijkheid",
+  "fieldDiscount": "Korting",
+  "fieldDiscountType": "Kortingstype",
+  "fieldPricesAre": "Prijzen zijn",
+  "priceExclTax": "Excl. belasting",
+  "priceInclTax": "Incl. belasting",
+  "discountPercent": "%",
+  "discountAmount": "Bedrag",
+  "labelSubtotal": "Subtotaal",
+  "labelEstimatedTotal": "Geschat totaal",
+  "taxNotice": "Belasting en het uiteindelijke totaal worden door de server opnieuw berekend wanneer u opslaat.",
+  "statOpen": "Open",
+  "statOpenValue": "Openwaarde",
+  "fullAccess": "Volledige toegang",
+  "fullAccessHint": "Elke module die de rol toestaat",
+  "profileFallback": "Profiel",
+  "ownerLabel": "Eigenaar",
+  "recordLabel": "Opnemen",
+  "accessRightsTitle": "Toegangsrechten",
+  "editors": "Redacteurs",
+  "readers": "Lezers",
+  "allUsers": "Alle gebruikers",
+  "chooseCustomerFirst": "Kies eerst een klant",
+  "chooseProduct": "Kies een product",
+  "chooseProductOptional": "Optioneel — of typ hieronder een aangepast item",
+  "addItem": "Item toevoegen",
+  "itemLabel": "Artikel",
+  "addNewItem": "Nieuw item toevoegen",
+  "addNewTitle": "Nieuwe titel toevoegen",
+  "sectionTitle": "Sectietitel",
+  "sectionTitleHint": "bijv. Installatie",
+  "detailContact": "Contact opnemen",
+  "detailEmail": "E-mail",
+  "detailPhone": "Telefoon",
+  "detailSource": "Bron",
+  "detailRating": "Beoordeling",
+  "detailEstimatedValue": "Geschatte waarde",
+  "detailStatus": "Status",
+  "detailType": "Typ",
+  "detailDue": "Verschuldigd",
+  "detailDurationMinutes": "Duur (min)",
+  "detailNotes": "Notities",
+  "detailPriority": "Prioriteit",
+  "detailCategory": "Categorie",
+  "detailDescription": "Beschrijving",
+  "detailStart": "Begin",
+  "detailEnd": "Einde",
+  "detailValue": "Waarde",
+  "detailMetric": "Metrisch",
+  "detailPeriod": "Periode",
+  "detailTarget": "Doel",
+  "detailActive": "Actief",
+  "detailPublished": "Gepubliceerd",
+  "detailPosted": "Geplaatst",
+  "detailMessage": "Bericht",
+  "likesCount": "{count} vind-ik-leuks",
+  "@likesCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "commentsCount": "{count} opmerkingen",
+  "@commentsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "newCompany": "Nieuw bedrijf",
+  "editCompany": "Bewerk bedrijf",
+  "noCompanies": "Nog geen bedrijven",
+  "searchCompanies": "Zoek bedrijven",
+  "deleteCompanyTitle": "Bedrijf verwijderen?",
+  "companyWillBeRemoved": "{name} wordt verwijderd.",
+  "@companyWillBeRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companyLogo": "Bedrijfslogo",
+  "publishToFeed": "Publiceer dit op de nieuwsfeed",
+  "newContact": "Nieuw contact",
+  "editContact": "Contactpersoon bewerken",
+  "addContact": "Contactpersoon toevoegen",
+  "noContacts": "Nog geen contacten",
+  "addFirstContact": "Voeg uw eerste contact toe om mensen te volgen.",
+  "searchContactsHint": "Naam, titel, bedrijf of e-mailadres",
+  "contactTitle": "Contact opnemen",
+  "deleteContactTitle": "Contactpersoon verwijderen?",
+  "contactWillBeRemoved": "{name} wordt verwijderd uit het CRM.",
+  "@contactWillBeRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "newQuote": "Nieuwe offerte",
+  "addNewQuote": "Nieuwe offerte toevoegen",
+  "noQuotesFound": "Geen citaten gevonden.",
+  "quoteFallback": "Citaat",
+  "editQuote": "Citaat bewerken",
+  "createQuote": "Creëer een offerte",
+  "quoteNeedsRelated": "Een offerte heeft een gerelateerde kans en een klant nodig",
+  "statusAll": "Alles",
+  "statusDraft": "Concept",
+  "statusSent": "Verzonden",
+  "statusAccepted": "Geaccepteerd",
+  "statusRejected": "Afgewezen",
+  "statusExpired": "Verlopen",
+  "newOrder": "Nieuwe bestelling",
+  "openOrders": "Openstaande bestellingen",
+  "allOrders": "Alle bestellingen",
+  "noOrdersHere": "Geen bestellingen hier",
+  "ordersEmptyHint": "Bestellingen verschijnen hier zodra een offerte is geaccepteerd of direct is gemaakt.",
+  "orderFallback": "Bestellen",
+  "newCustomerOrder": "Nieuwe klantbestelling",
+  "statusNew": "Nieuw",
+  "statusConfirmed": "Bevestigd",
+  "statusShipped": "Verzonden",
+  "statusClosed": "Closed",
+  "statusCancelled": "Geannuleerd",
+  "newOpportunity": "Nieuwe kans",
+  "noOpportunities": "Nog geen mogelijkheden",
+  "opportunitiesEmptyHint": "Opportunities volgen deals tijdens uw verkoopfasen.",
+  "editOpportunity": "Mogelijkheid bewerken",
+  "createOpportunity": "Creëer kansen",
+  "currencyUsd": "Amerikaanse dollar",
+  "currencyEur": "Euro",
+  "currencyGbp": "Brits pond",
+  "currencyTry": "Turkse lira",
+  "newProduct": "Nieuw product",
+  "editProduct": "Product bewerken",
+  "noProducts": "Nog geen producten",
+  "productSearchHint": "Naam of SKU",
+  "tagInputHint": "Typ hier een tag en tik op Return",
+  "noTags": "Nog geen tags",
+  "tagsEmptyHint": "Tags helpen u contacten, bedrijven en deals te groeperen.",
+  "newProfile": "Nieuw profiel",
+  "editProfile": "Profiel bewerken",
+  "noAccessProfiles": "Geen toegangsprofielen",
+  "accessProfilesEmptyHint": "Zonder profiel ziet een gebruiker elke module die zijn rol toestaat.",
+  "chooseAtLeastOneModule": "Kies minstens één module",
+  "profileSummary": "{modules} modules · {members} leden",
+  "@profileSummary": {
+    "placeholders": {
+      "modules": {
+        "type": "String"
+      },
+      "members": {
+        "type": "String"
+      }
+    }
+  },
+  "newDepartment": "Nieuwe afdeling",
+  "editDepartment": "Afdeling bewerken",
+  "noDepartments": "Nog geen afdelingen",
+  "noUsers": "Nog geen gebruikers",
+  "usersEmptyHint": "Gebruikers worden lid via de platformaanmelding en verschijnen hier.",
+  "usersTapHint": "Tik op een gebruiker om het toegangsprofiel te wijzigen dat zijn of haar modules beperkt.",
+  "accessProfileFor": "Toegangsprofiel voor {name}",
+  "@accessProfileFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "actNewActivity": "Nieuwe activiteit",
+  "actType": "Activiteitstype",
+  "actKindTask": "Taak",
+  "actKindCall": "Bel",
+  "actKindMeeting": "Vergadering",
+  "actKindVisit": "Bezoek",
+  "actKindEvent": "Evenement",
+  "actKindOther": "Other",
+  "actSubject": "Onderwerp",
+  "actSubjectRequired": "Onderwerp is verplicht.",
+  "actDetails": "Details",
+  "actAssignedTo": "Toegewezen aan",
+  "actAssigneeRequired": "Kies ten minste één verantwoordelijke.",
+  "actNoMembers": "Geen teamleden beschikbaar. De activiteit wordt aan u toegewezen.",
+  "actScheduledStart": "Geplande start",
+  "actShowTime": "Toon de tijd van de dag",
+  "actDueDate": "Vervaldatum",
+  "actRepeat": "Herhalen",
+  "actRepeatNone": "Niet herhalen",
+  "actRepeatDaily": "Dagelijks",
+  "actRepeatWeekly": "Wekelijks",
+  "actRepeatMonthly": "Maandelijks",
+  "actRepeatYearly": "Jaarlijks",
+  "actPrimaryRelation": "Primaire relatie (klant)",
+  "actCompanyBadge": "Bedrijf",
+  "actContactBadge": "Contact opnemen",
+  "actSeparatePerRelation": "Maak afzonderlijke activiteiten voor elke primaire relatie",
+  "actChecklist": "Checklist",
+  "actChecklistHint": "Voeg een checklistitem toe",
+  "actAddItem": "Add",
+  "actRelations": "Relaties",
+  "actRelationCount": "{count} gekoppeld",
+  "@actRelationCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "actSaved": "Activiteit opgeslagen.",
+  "prodBrand": "Merk",
+  "prodModel": "Model",
+  "prodMeasurementUnit": "Meeteenheid",
+  "prodCategory": "Productcategorie",
+  "prodNoCategory": "Geen categorie",
+  "prodCreateCategory": "Maak een nieuwe productcategorie",
+  "prodNewCategoryName": "Categorienaam",
+  "prodImageNote": "Productafbeeldingen worden toegevoegd aan de webapp.",
+  "presenceAvailable": "Beschikbaar",
+  "presenceBusy": "Bezet",
+  "presenceInMeeting": "Tijdens vergadering",
+  "presenceNotAvailable": "Niet beschikbaar",
+  "presenceSetStatus": "Stel uw status in",
+  "presenceSoundHint": "Chatgeluid wordt alleen afgespeeld als uw status Beschikbaar is.",
+  "inboxNotifications": "Meldingen",
+  "inboxNoNotifications": "Geen nieuwe meldingen.",
+  "inboxMarkRead": "Markeren als gelezen",
+  "inboxMarkAllRead": "Markeer alles als gelezen",
+  "inboxExpiresOn": "Getoond tot {date}",
+  "@inboxExpiresOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxChat": "Chatten",
+  "inboxTeam": "Team",
+  "inboxMailbox": "Postbus",
+  "inboxOnline": "Online",
+  "inboxOffline": "Offline",
+  "inboxNoColleagues": "Nog geen collega's om mee te chatten.",
+  "inboxChatHint": "Schrijf een bericht…",
+  "inboxSend": "Verzenden",
+  "inboxNoMessages": "Nog geen berichten.",
+  "inboxFolderInbox": "Inbox",
+  "inboxFolderSent": "Verzonden",
+  "inboxCompose": "Nieuw bericht",
+  "inboxReply": "Antwoord",
+  "inboxDelete": "Verwijderen",
+  "inboxSubject": "Onderwerp",
+  "inboxBody": "Bericht",
+  "inboxRecipients": "Aan",
+  "inboxRecipientRequired": "Kies minstens één ontvanger.",
+  "inboxBodyRequired": "Schrijf een bericht.",
+  "inboxNoSubject": "(geen onderwerp)",
+  "inboxFrom": "Van",
+  "inboxTo": "Aan",
+  "inboxUnknown": "Onbekend lid",
+  "inboxNew": "Nieuw",
+  "retentionTitle": "Duur van meldingen in de app",
+  "retentionSubtitle": "Hoe lang nieuwe meldingen in het paneel rechtsboven blijven staan",
+  "retentionHint": "Een nieuwe melding blijft zoveel dagen in het paneel staan, tenzij iemand deze eerst leest. Geldt vanaf nu voor meldingen die worden aangemaakt.",
+  "retentionDays": "Dagen in het paneel",
+  "retentionRange": "Voer een geheel aantal dagen in, van 1 tot {max}.",
+  "@retentionRange": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "retentionSaved": "Opgeslagen.",
   "tabHome": "Thuis",
   "tabSearch": "Verkennen",
   "tabNotifications": "Meldingen",
@@ -12,7 +488,6 @@
   "confirmPasswordHint": "Bevestig wachtwoord",
   "phoneHint": "Telefoon",
   "nameHint": "Volledige naam",
-  "signIn": "Log in",
   "signUp": "Aanmelden",
   "forgotPassword": "Wachtwoord vergeten?",
   "noAccountPrompt": "Heeft u geen account?",
@@ -36,7 +511,9 @@
   "homeGreeting": "Welkom terug, {name}",
   "@homeGreeting": {
     "placeholders": {
-      "name": {}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "homeQuickActions": "Snelle acties",
@@ -50,11 +527,7 @@
   "profileEdit": "Profiel bewerken",
   "profileMemberSince": "Lid sinds",
   "editProfileTitle": "Profiel bewerken",
-  "save": "Opslaan",
   "changePhoto": "Foto wijzigen",
-  "settingsTitle": "Instellingen",
-  "language": "Taal",
-  "systemDefault": "Systeemstandaard",
   "theme": "Thema",
   "themeLight": "Licht",
   "themeDark": "Donker",
@@ -72,6 +545,5 @@
   "termsTitle": "Servicevoorwaarden",
   "termsBody": "Dit is een neptekst met servicevoorwaarden. Echte inhoud zal later worden toegevoegd.",
   "privacyTitle": "Privacybeleid",
-  "logout": "Uitloggen",
   "mockNotice": "Mockgegevens — geen API-verbinding"
 }

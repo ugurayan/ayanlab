@@ -25,6 +25,7 @@ public class TicketService {
     static final Set<String> PRIORITIES = Set.of("LOW", "NORMAL", "HIGH", "URGENT");
 
     private final TicketRepository tickets;
+    private final NotificationService notifications;
 
     @Transactional(readOnly = true)
     public List<Ticket> list(CrmScope s, String status, String q) {
@@ -48,15 +49,20 @@ public class TicketService {
         t.setCreatedBy(s.profileId());
         t.setUpdatedBy(s.profileId());
         apply(t, r);
-        return tickets.save(t);
+        Ticket saved = tickets.save(t);
+        notifyAssignee(s, saved, null);
+        return saved;
     }
 
     @Transactional
     public Ticket update(CrmScope s, UUID id, TicketRequest r) {
         Ticket t = load(s, id);
+        UUID previous = t.getAssigneeProfileId();
         apply(t, r);
         t.setUpdatedBy(s.profileId());
-        return tickets.save(t);
+        Ticket saved = tickets.save(t);
+        notifyAssignee(s, saved, previous);
+        return saved;
     }
 
     @Transactional
@@ -95,5 +101,13 @@ public class TicketService {
         t.setCompanyId(r.companyId());
         t.setContactId(r.contactId());
         t.setAssigneeProfileId(r.assigneeProfileId());
+    }
+
+    /** Notifies a newly assigned member (not the caller, and not when the assignee did not change). */
+    private void notifyAssignee(CrmScope s, Ticket t, UUID previous) {
+        UUID assignee = t.getAssigneeProfileId();
+        if (assignee == null || assignee.equals(s.profileId()) || assignee.equals(previous)) return;
+        notifications.notify(s.orgId(), java.util.List.of(assignee), "TICKET",
+                "Ticket assigned: " + t.getSubject(), t.getPriority() + " priority", "tickets");
     }
 }

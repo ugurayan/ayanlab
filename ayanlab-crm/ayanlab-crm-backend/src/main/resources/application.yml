@@ -51,6 +51,13 @@ spring:
       - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
       - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
 
+# Company mailbox (IMAP) sync. The key encrypts stored mailbox passwords: base64 of 32 random bytes.
+crm:
+  mail:
+    encryption-key: ${CRM_MAIL_ENCRYPTION_KEY:}
+    sync-interval-ms: ${CRM_MAIL_SYNC_INTERVAL_MS:300000}
+    sync-initial-delay-ms: ${CRM_MAIL_SYNC_INITIAL_DELAY_MS:60000}
+
 # Document Postgres/PostGIS environment variables and defaults for the platform
 postgis:
   host: ${POSTGIS_HOST:localhost}

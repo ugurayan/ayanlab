@@ -7,6 +7,7 @@ import '../../app/session/session.dart';
 import '../../app/theme/app_theme.dart';
 import '../../app/widgets/app_scaffold.dart';
 import '../../app/widgets/kit.dart';
+import '../../core/i18n/l10n_context.dart';
 
 /// People in the company and the access profile each one works under.
 class UsersPage extends StatefulWidget {
@@ -62,13 +63,13 @@ class _UsersPageState extends State<UsersPage> {
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-              child: Text('Access profile for ${m.displayName}',
+              child: Text(context.l10n.accessProfileFor(m.displayName),
                   style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
             ),
             ListTile(
               leading: const Icon(Icons.all_inclusive, color: AppColors.success),
-              title: const Text('Full access'),
-              subtitle: const Text('Every module the role allows'),
+              title: Text(context.l10n.fullAccess),
+              subtitle: Text(context.l10n.fullAccessHint),
               trailing: m.accessProfileId == null ? const Icon(Icons.check, color: AppColors.success) : null,
               onTap: () => Navigator.pop(ctx, const _Choice(null)),
             ),
@@ -76,7 +77,7 @@ class _UsersPageState extends State<UsersPage> {
               ListTile(
                 leading: const Icon(Icons.badge_outlined),
                 title: Text(p.name),
-                subtitle: Text('${p.modules.length} modules · ${p.memberCount} members'),
+                subtitle: Text(context.l10n.profileSummary('${p.modules.length}', '${p.memberCount}')),
                 trailing: m.accessProfileId == p.id ? const Icon(Icons.check, color: AppColors.success) : null,
                 onTap: () => Navigator.pop(ctx, _Choice(p.id)),
               ),
@@ -99,7 +100,7 @@ class _UsersPageState extends State<UsersPage> {
     final canAssign = AppSession.instance.can('crm:access:manage');
     return ModuleScaffold(
       moduleKey: 'members',
-      title: 'Users',
+      title: context.l10n.navUsers,
       accent: AppColors.admin,
       body: _loading && _members.isEmpty
           ? const Center(child: CircularProgressIndicator())
@@ -109,10 +110,10 @@ class _UsersPageState extends State<UsersPage> {
                   onRefresh: _load,
                   child: ListView(
                     children: [
-                      const SectionLabel('People'),
+                      SectionLabel(context.l10n.sectionPeople),
                       if (_members.isEmpty)
-                        const EmptyState(icon: Icons.group_outlined, title: 'No users yet',
-                            message: 'Users join through the platform sign-up and appear here.'),
+                        EmptyState(icon: Icons.group_outlined, title: context.l10n.noUsers,
+                            message: context.l10n.usersEmptyHint),
                       for (var i = 0; i < _members.length; i++)
                         StaggeredFadeIn(
                           index: i,
@@ -122,21 +123,21 @@ class _UsersPageState extends State<UsersPage> {
                             subtitle: [
                               _members[i].jobTitle,
                               _departments[_members[i].departmentId],
-                              _members[i].active ? null : 'Inactive',
+                              _members[i].active ? null : context.l10n.inactive,
                             ].where((s) => s != null && s.isNotEmpty).join(' · '),
                             trailing: _ProfileChip(
                               label: _members[i].accessProfileId == null
-                                  ? 'Full access'
-                                  : (_profiles[_members[i].accessProfileId]?.name ?? 'Profile'),
+                                  ? context.l10n.fullAccess
+                                  : (_profiles[_members[i].accessProfileId]?.name ?? context.l10n.profileFallback),
                               restricted: _members[i].accessProfileId != null,
                             ),
                             onTap: canAssign ? () => _assign(_members[i]) : null,
                           ),
                         ),
                       if (canAssign)
-                        const Padding(
-                          padding: EdgeInsets.all(16),
-                          child: Text('Tap a user to change the access profile that limits their modules.',
+                        Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Text(context.l10n.usersTapHint,
                               style: TextStyle(color: AppColors.muted)),
                         ),
                     ],

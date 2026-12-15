@@ -42,6 +42,10 @@ class CrmRepo {
   static Future<List<Product>> products() async => _list(await _api.get('/crm/api/products'), Product.fromJson);
   static Future<Product> saveProduct(String? id, Json body) async => Product.fromJson(
       (id == null ? await _api.post('/crm/api/products', body: body) : await _api.put('/crm/api/products/$id', body: body)) as Json);
+  static Future<List<ProductCategory>> productCategories() async =>
+      _list(await _api.get('/crm/api/product-categories'), ProductCategory.fromJson);
+  static Future<ProductCategory> createProductCategory(String name) async =>
+      ProductCategory.fromJson(await _api.post('/crm/api/product-categories', body: {'name': name}) as Json);
   static Future<void> deleteProduct(String id) async => _api.delete('/crm/api/products/$id');
 
   // ----- tags -----
@@ -58,6 +62,54 @@ class CrmRepo {
     return Department.fromJson(data as Json);
   }
   static Future<void> deleteDepartment(String id) async => _api.delete('/crm/api/departments/$id');
+
+  /// Creates activities. Returns one entry per created activity (several when split per relation).
+  static Future<List<Json>> createActivities(Json body) async =>
+      _list(await _api.post('/crm/api/activities', body: body), (j) => j);
+
+  // ----- in-app notifications -----
+  static Future<List<AppNotification>> notifications() async =>
+      _list(await _api.get('/crm/api/notifications'), AppNotification.fromJson);
+  static Future<void> markNotificationRead(String id) async => _api.post('/crm/api/notifications/$id/read');
+  static Future<void> markAllNotificationsRead() async => _api.post('/crm/api/notifications/read-all');
+  static Future<int> notificationRetentionDays() async {
+    final j = await _api.get('/crm/api/notification-settings') as Json;
+    return (j['retentionDays'] as num?)?.toInt() ?? 7;
+  }
+  static Future<void> saveNotificationRetentionDays(int days) async =>
+      _api.put('/crm/api/notification-settings', body: {'retentionDays': days});
+
+  // ----- internal messages and presence -----
+  static Future<List<InternalMessage>> messages(String folder) async =>
+      _list(await _api.get('/crm/api/messages?folder=$folder'), InternalMessage.fromJson);
+  static Future<int> unreadMessages() async {
+    final j = await _api.get('/crm/api/messages/unread-count') as Json;
+    return (j['unread'] as num?)?.toInt() ?? 0;
+  }
+  static Future<List<InternalMessage>> conversation(String peerId) async =>
+      _list(await _api.get('/crm/api/messages/conversation/$peerId'), InternalMessage.fromJson);
+  static Future<void> sendMessage(List<String> recipients, String? subject, String body, String? parentId) async =>
+      _api.post('/crm/api/messages', body: {
+        'recipientProfileIds': recipients,
+        'subject': subject,
+        'body': body,
+        'parentId': parentId,
+      });
+  static Future<void> markMessageRead(String id) async => _api.post('/crm/api/messages/$id/read');
+  static Future<void> hideMessage(String id) async => _api.delete('/crm/api/messages/$id');
+  static Future<void> heartbeat() async => _api.post('/crm/api/presence/heartbeat');
+  static Future<String> myPresenceStatus() async {
+    final j = await _api.get('/crm/api/presence/me') as Json;
+    return j['status']?.toString() ?? 'AVAILABLE';
+  }
+  static Future<void> setMyPresenceStatus(String status) async =>
+      _api.put('/crm/api/presence/me', body: {'status': status});
+  static Future<List<PresenceEntry>> presenceRoster() async =>
+      _list(await _api.get('/crm/api/presence/roster'), PresenceEntry.fromJson);
+  static Future<Set<String>> onlineProfileIds() async {
+    final list = await _api.get('/crm/api/presence') as List<dynamic>;
+    return list.map((e) => e.toString()).toSet();
+  }
 
   static Future<List<Member>> members() async => _list(await _api.get('/crm/api/members'), Member.fromJson);
   static Future<Member> assignAccessProfile(String memberId, String? profileId) async => Member.fromJson(

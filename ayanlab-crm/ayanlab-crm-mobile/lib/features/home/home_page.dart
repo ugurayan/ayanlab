@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../inbox/inbox_widgets.dart';
 import '../../app/api/api_client.dart';
 import '../../app/data/crm_repo.dart';
 import '../../app/models/models.dart';
@@ -9,6 +10,7 @@ import '../../app/nav/transitions.dart';
 import '../../app/session/session.dart';
 import '../../app/theme/app_theme.dart';
 import '../../app/widgets/kit.dart';
+import '../../core/i18n/l10n_context.dart';
 
 /// Landing page after sign-in: headline figures the profile may see, and launcher tiles for its modules.
 class HomePage extends StatefulWidget {
@@ -40,7 +42,7 @@ class _HomePageState extends State<HomePage> {
       _error = null;
     });
     try {
-      final data = await _dashboardFetch();
+      final data = await CrmRepo.dashboard();
       if (mounted) setState(() => _dashboard = data);
     } on ApiException catch (e) {
       if (mounted) setState(() => _error = e.message);
@@ -51,15 +53,18 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     final session = AppSession.instance;
     final tiles = appModules.where((m) => m.key != 'dashboard' && session.canOpen(m.key)).toList();
+    final fullName = session.displayName ?? session.email ?? '';
+    final firstName = fullName.split(' ').first;
     return Scaffold(
       drawer: const AppDrawer(currentKey: 'dashboard'),
       appBar: AppBar(
-        iconTheme: const IconThemeData(color: AppColors.brand),
-        title: const Text('Home'),
+        title: Text(l.navHome),
         actions: [
-          IconButton(onPressed: _load, icon: const Icon(Icons.refresh)),
+          const InboxActions(),
+          IconButton(tooltip: l.refresh, onPressed: _load, icon: const Icon(Icons.refresh)),
         ],
       ),
       body: RefreshIndicator(
@@ -67,16 +72,16 @@ class _HomePageState extends State<HomePage> {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
           children: [
-            Text('Hello, ${(session.displayName ?? session.email ?? '').split(' ').first}',
+            Text(l.homeHello(firstName),
                 style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
             const SizedBox(height: 4),
-            Text(_profileSummary(session), style: const TextStyle(color: AppColors.muted)),
+            Text(_profileSummary(context, session), style: const TextStyle(color: AppColors.muted)),
             const SizedBox(height: 18),
             if (_loading) const Center(child: Padding(padding: EdgeInsets.all(24), child: CircularProgressIndicator())),
             if (_error != null) Text(_error!, style: const TextStyle(color: AppColors.danger)),
             if (_dashboard != null) _Kpis(data: _dashboard!),
             const SizedBox(height: 22),
-            const Text('Your modules', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+            Text(l.homeYourModules, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
             const SizedBox(height: 12),
             GridView.count(
               shrinkWrap: true,
@@ -94,10 +99,9 @@ class _HomePageState extends State<HomePage> {
               ],
             ),
             if (tiles.isEmpty)
-              const Padding(
-                padding: EdgeInsets.only(top: 24),
-                child: Text('Your access profile does not include any modules yet. Ask your company administrator.',
-                    style: TextStyle(color: AppColors.muted)),
+              Padding(
+                padding: const EdgeInsets.only(top: 24),
+                child: Text(l.homeNoModules, style: const TextStyle(color: AppColors.muted)),
               ),
           ],
         ),
@@ -105,12 +109,14 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  String _profileSummary(AppSession session) {
-    if (!session.restricted) return 'Full access · ${session.roles.isEmpty ? 'Member' : session.roles.first.toLowerCase().replaceAll('_', ' ')}';
-    return '${session.modules.length} modules in your access profile';
+  String _profileSummary(BuildContext context, AppSession session) {
+    final l = context.l10n;
+    final role = session.roles.isEmpty
+        ? l.roleMember
+        : session.roles.first.toLowerCase().replaceAll('_', ' ');
+    if (!session.restricted) return l.homeFullAccess(role);
+    return l.homeRestricted(session.modules.length);
   }
-
-  Future<Json> _dashboardFetch() => CrmRepo.dashboard();
 }
 
 class _Kpis extends StatelessWidget {
@@ -119,13 +125,14 @@ class _Kpis extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     final items = <(String, String, Color)>[
-      ('Open pipeline', money(_n(data['openPipelineValue'])), AppColors.opportunities),
-      ('Weighted pipeline', money(_n(data['weightedPipelineValue'])), AppColors.brand),
-      ('Won value', money(_n(data['wonValue'])), AppColors.success),
-      ('Open quotes', '${_n(data['openQuotes']).toInt()}', AppColors.quotes),
-      ('Orders this month', '${_n(data['ordersThisMonth']).toInt()}', AppColors.orders),
-      ('Contacts', '${_n(data['contacts']).toInt()}', AppColors.contacts),
+      (l.kpiOpenPipeline, money(_n(data['openPipelineValue'])), AppColors.opportunities),
+      (l.kpiWeighted, money(_n(data['weightedPipelineValue'])), AppColors.brand),
+      (l.kpiWon, money(_n(data['wonValue'])), AppColors.success),
+      (l.kpiOpenQuotes, '${_n(data['openQuotes']).toInt()}', AppColors.quotes),
+      (l.kpiOrdersMonth, '${_n(data['ordersThisMonth']).toInt()}', AppColors.orders),
+      (l.kpiContacts, '${_n(data['contacts']).toInt()}', AppColors.contacts),
     ];
     return GridView.count(
       shrinkWrap: true,
@@ -182,9 +189,9 @@ class _Tile extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            IconBubble(icon: module.icon, color: module.color, size: 44),
+            Icon(module.icon, color: AppColors.brand, size: 30),
             const SizedBox(height: 10),
-            Text(module.label, textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis,
+            Text(module.label(context.l10n), textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis,
                 style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
           ],
         ),

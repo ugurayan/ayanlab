@@ -9,6 +9,7 @@ import '../../app/session/session.dart';
 import '../../app/theme/app_theme.dart';
 import '../../app/widgets/app_scaffold.dart';
 import '../../app/widgets/kit.dart';
+import '../../core/i18n/l10n_context.dart';
 
 /// Access profiles: each one is a set of modules. Assign them to users on the Users screen.
 class AccessProfilesPage extends StatefulWidget {
@@ -54,10 +55,10 @@ class _AccessProfilesPageState extends State<AccessProfilesPage> {
     final canManage = AppSession.instance.can('crm:access:manage');
     return ModuleScaffold(
       moduleKey: 'access',
-      title: 'Access profiles',
+      title: context.l10n.navAccessProfiles,
       accent: AppColors.access,
       actions: [
-        if (canManage) IconButton(icon: const Icon(Icons.add), tooltip: 'New profile', onPressed: () => _open(null)),
+        if (canManage) IconButton(icon: const Icon(Icons.add), tooltip: context.l10n.newProfile, onPressed: () => _open(null)),
       ],
       body: _loading && _items.isEmpty
           ? const Center(child: CircularProgressIndicator())
@@ -66,9 +67,9 @@ class _AccessProfilesPageState extends State<AccessProfilesPage> {
               : _items.isEmpty
                   ? EmptyState(
                       icon: Icons.admin_panel_settings_outlined,
-                      title: 'No access profiles',
-                      message: 'Without a profile a user sees every module their role allows.',
-                      actionLabel: canManage ? 'New profile' : null,
+                      title: context.l10n.noAccessProfiles,
+                      message: context.l10n.accessProfilesEmptyHint,
+                      actionLabel: canManage ? context.l10n.newProfile : null,
                       onAction: () => _open(null),
                     )
                   : RefreshIndicator(
@@ -82,7 +83,7 @@ class _AccessProfilesPageState extends State<AccessProfilesPage> {
                             child: RecordTile(
                               leading: IconBubble(icon: Icons.badge_outlined, color: AppColors.access),
                               title: p.name,
-                              subtitle: '${p.modules.length} modules · ${p.memberCount} members',
+                              subtitle: context.l10n.profileSummary('${p.modules.length}', '${p.memberCount}'),
                               trailing: const Icon(Icons.chevron_right, color: AppColors.muted),
                               onTap: canManage ? () => _open(p) : null,
                             ),
@@ -113,7 +114,8 @@ class _AccessProfileFormPageState extends State<AccessProfileFormPage> {
   List<ModuleInfo> get _catalog {
     final server = AppSession.instance.catalog;
     if (server.isNotEmpty) return server;
-    return [for (final m in appModules) ModuleInfo(m.key, m.label, m.group)];
+    final l = context.l10n;
+    return [for (final m in appModules) ModuleInfo(m.key, m.label(l), groupLabel(l, m.group))];
   }
 
   @override
@@ -126,7 +128,7 @@ class _AccessProfileFormPageState extends State<AccessProfileFormPage> {
   Future<void> _save() async {
     if (!_form.currentState!.validate()) return;
     if (_selected.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Choose at least one module')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.chooseAtLeastOneModule)));
       return;
     }
     setState(() => _saving = true);
@@ -159,21 +161,21 @@ class _AccessProfileFormPageState extends State<AccessProfileFormPage> {
     final editing = widget.existing != null;
     final groups = <String, List<ModuleInfo>>{};
     for (final m in _catalog) {
-      groups.putIfAbsent(m.group.isEmpty ? 'Other' : m.group, () => []).add(m);
+      groups.putIfAbsent(m.group.isEmpty ? context.l10n.groupOther : m.group, () => []).add(m);
     }
     return Scaffold(
       appBar: AppBar(
         leading: TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel', style: TextStyle(color: AppColors.access)),
+          child: Text(context.l10n.cancel, style: const TextStyle(color: AppColors.access)),
         ),
         leadingWidth: 96,
-        title: Text(editing ? 'Edit profile' : 'New profile'),
+        title: Text(editing ? context.l10n.editProfile : context.l10n.newProfile),
         actions: [
           if (editing) IconButton(icon: const Icon(Icons.delete_outline), onPressed: _delete),
           TextButton(
             onPressed: _saving ? null : _save,
-            child: const Text('Save', style: TextStyle(color: AppColors.access, fontWeight: FontWeight.w700)),
+            child: Text(context.l10n.save, style: const TextStyle(color: AppColors.access, fontWeight: FontWeight.w700)),
           ),
         ],
       ),
@@ -182,9 +184,9 @@ class _AccessProfileFormPageState extends State<AccessProfileFormPage> {
         child: ListView(
           padding: const EdgeInsets.only(bottom: 40),
           children: [
-            const SectionLabel('Profile'),
-            FieldRow(controller: _name, label: 'Name', required: true),
-            FieldRow(controller: _description, label: 'Description', maxLines: 2),
+            SectionLabel(context.l10n.sectionProfile),
+            FieldRow(controller: _name, label: context.l10n.fieldName, required: true),
+            FieldRow(controller: _description, label: context.l10n.fieldDescription, maxLines: 2),
             for (final entry in groups.entries) ...[
               SectionLabel(entry.key),
               for (final m in entry.value)

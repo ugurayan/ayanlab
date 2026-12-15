@@ -7,6 +7,7 @@ import '../../app/session/session.dart';
 import '../../app/theme/app_theme.dart';
 import '../../app/widgets/app_scaffold.dart';
 import '../../app/widgets/kit.dart';
+import '../../core/i18n/l10n_context.dart';
 
 class DepartmentsPage extends StatefulWidget {
   const DepartmentsPage({super.key});
@@ -47,14 +48,14 @@ class _DepartmentsPageState extends State<DepartmentsPage> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(existing == null ? 'New department' : 'Edit department'),
+        title: Text(existing == null ? context.l10n.newDepartment : context.l10n.editDepartment),
         content: Column(mainAxisSize: MainAxisSize.min, children: [
-          TextField(controller: name, autofocus: true, decoration: const InputDecoration(labelText: 'Name')),
-          TextField(controller: code, decoration: const InputDecoration(labelText: 'Code (optional)')),
+          TextField(controller: name, autofocus: true, decoration: InputDecoration(labelText: context.l10n.fieldName)),
+          TextField(controller: code, decoration: InputDecoration(labelText: context.l10n.fieldCodeOptional)),
         ]),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Save')),
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(context.l10n.cancel)),
+          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(context.l10n.save)),
         ],
       ),
     );
@@ -85,10 +86,10 @@ class _DepartmentsPageState extends State<DepartmentsPage> {
     final canManage = AppSession.instance.can('crm:departments:create');
     return ModuleScaffold(
       moduleKey: 'departments',
-      title: 'Departments',
+      title: context.l10n.navDepartments,
       accent: AppColors.admin,
       actions: [
-        if (canManage) IconButton(icon: const Icon(Icons.add), tooltip: 'New department', onPressed: () => _edit()),
+        if (canManage) IconButton(icon: const Icon(Icons.add), tooltip: context.l10n.newDepartment, onPressed: () => _edit()),
       ],
       body: _loading && _items.isEmpty
           ? const Center(child: CircularProgressIndicator())
@@ -97,8 +98,8 @@ class _DepartmentsPageState extends State<DepartmentsPage> {
               : _items.isEmpty
                   ? EmptyState(
                       icon: Icons.account_tree_outlined,
-                      title: 'No departments yet',
-                      actionLabel: canManage ? 'New department' : null,
+                      title: context.l10n.noDepartments,
+                      actionLabel: canManage ? context.l10n.newDepartment : null,
                       onAction: () => _edit(),
                     )
                   : RefreshIndicator(

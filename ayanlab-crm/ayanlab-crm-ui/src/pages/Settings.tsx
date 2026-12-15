@@ -3,8 +3,10 @@ import { api } from "../api";
 import { useData, useCan } from "../useData";
 import type { Session } from "../types";
 import { Button, Card, ErrorBox, PageHeader } from "../components/ui";
+import { useT } from "../i18n/locale";
 
 export function Settings({ session }: { session: Session }) {
+  const { t } = useT();
   const can = useCan(session);
   const prefs = useData<Record<string, string>>("/crm/api/settings/preferences", session, {});
   const [timezone, setTimezone] = useState<string | null>(null);
@@ -41,20 +43,20 @@ export function Settings({ session }: { session: Session }) {
 
   return (
     <>
-      <PageHeader title="Settings" subtitle="Personal preferences and feedback" />
+      <PageHeader title={t("settings.title")} subtitle={t("settings.subtitle")} />
       <ErrorBox message={error ?? prefs.error} />
       <div className="grid-2">
-        <Card title="Preferences" actions={can("crm:settings:update") && <Button onClick={save}>Save</Button>}>
+        <Card title={t("settings.preferences")} actions={can("crm:settings:update") && <Button onClick={save}>{t("common.save")}</Button>}>
           <div className="form-grid">
-            <label className="field"><span>Timezone</span><input value={tz} onChange={(e) => { setTimezone(e.target.value); setSaved(false); }} /></label>
-            <label className="field"><span>Default currency</span><input value={cur} onChange={(e) => { setCurrency(e.target.value); setSaved(false); }} /></label>
+            <label className="field"><span>{t("settings.timezone")}</span><input value={tz} onChange={(e) => { setTimezone(e.target.value); setSaved(false); }} /></label>
+            <label className="field"><span>{t("settings.currency")}</span><input value={cur} onChange={(e) => { setCurrency(e.target.value); setSaved(false); }} /></label>
           </div>
-          {saved && <p className="small good-text">Preferences saved.</p>}
+          {saved && <p className="small good-text">{t("settings.saved")}</p>}
         </Card>
-        <Card title="Send feedback">
-          <textarea rows={5} value={feedback} onChange={(e) => { setFeedback(e.target.value); setFeedbackSent(false); }} placeholder="Tell us what would make the CRM better" />
-          <div className="actions-right"><Button onClick={sendFeedback} disabled={!feedback.trim()}>Send</Button></div>
-          {feedbackSent && <p className="small good-text">Thank you, feedback received.</p>}
+        <Card title={t("settings.sendFeedback")}>
+          <textarea rows={5} value={feedback} onChange={(e) => { setFeedback(e.target.value); setFeedbackSent(false); }} placeholder={t("settings.feedbackPlaceholder")} />
+          <div className="actions-right"><Button onClick={sendFeedback} disabled={!feedback.trim()}>{t("common.send")}</Button></div>
+          {feedbackSent && <p className="small good-text">{t("settings.feedbackThanks")}</p>}
         </Card>
       </div>
     </>

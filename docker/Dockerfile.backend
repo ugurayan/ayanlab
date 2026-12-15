@@ -9,17 +9,23 @@ FROM maven:3.9.9-eclipse-temurin-21-alpine AS build
 ARG BACKEND_DIR
 WORKDIR /workspace
 COPY ayanlab-platform/pom.xml ayanlab-platform/pom.xml
+# parent pom lists ayanlab-platform-backend as a module; its pom must exist even though only core is built here
+COPY ayanlab-platform/ayanlab-platform-backend/pom.xml ayanlab-platform/ayanlab-platform-backend/pom.xml
 COPY ayanlab-platform/ayanlab-platform-core ayanlab-platform/ayanlab-platform-core
 RUN mvn -f ayanlab-platform/pom.xml install -pl ayanlab-platform-core -am -DskipTests -q
 COPY ${BACKEND_DIR}/pom.xml ${BACKEND_DIR}/pom.xml
 RUN mvn -f ${BACKEND_DIR}/pom.xml dependency:go-offline -B -q || true
 COPY ${BACKEND_DIR}/src ${BACKEND_DIR}/src
 RUN mvn -f ${BACKEND_DIR}/pom.xml package -DskipTests -q
+# Pick the runnable jar: apps that set the spring-boot "exec" classifier produce *-exec.jar
+# (the plain *.jar is a library jar with no Main-Class); other apps produce a single runnable *.jar.
+RUN f=$(ls /workspace/${BACKEND_DIR}/target/*-exec.jar 2>/dev/null || ls /workspace/${BACKEND_DIR}/target/*.jar | grep -v -e original -e sources | head -1) \
+ && cp "$f" /workspace/app.jar
 
 FROM eclipse-temurin:21-jre-alpine
 ARG BACKEND_DIR
 WORKDIR /app
-COPY --from=build /workspace/${BACKEND_DIR}/target/*.jar app.jar
+COPY --from=build /workspace/app.jar app.jar
 ENV SERVER_PORT=8080
 EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "app.jar"]

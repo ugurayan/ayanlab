@@ -1,0 +1,8 @@
+# name	ui_host	api_host	ui_dir	backend_dir	api_prefix
+platform	core.ayanlab.com	core-api.ayanlab.com	ayanlab-platform/ayanlab-platform-ui	ayanlab-platform/ayanlab-platform-backend	/core/api/
+hrm	hrm.ayanlab.com	hrm-api.ayanlab.com	ayanlab-hrm/ayanlab-hrm-ui	ayanlab-hrm/ayanlab-hrm-backend	/hrm/api/
+vault	vault.ayanlab.com	vault-api.ayanlab.com	ayanlab-vault/ayanlab-vault-ui	ayanlab-vault/ayanlab-vault-backend	/vault/api/
+pms	pms.ayanlab.com	pms-api.ayanlab.com	ayanlab-pms/ayanlab-pms-ui	ayanlab-pms/ayanlab-pms-backend	/pms/api/
+crm	crm.ayanlab.com	crm-api.ayanlab.com	ayanlab-crm/ayanlab-crm-ui	ayanlab-crm/ayanlab-crm-backend	/crm/api/
+booking	booking.ayanlab.com	booking-api.ayanlab.com	ayanlab-booking/ayanlab-booking-ui	ayanlab-booking/ayanlab-booking-backend	/booking/api/
+comm	comm.ayanlab.com	comm-api.ayanlab.com	ayanlab-comm/ayanlab-comm-ui	ayanlab-comm/ayanlab-comm-backend	/api/comm/

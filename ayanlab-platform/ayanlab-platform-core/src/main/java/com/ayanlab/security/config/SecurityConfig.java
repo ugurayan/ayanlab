@@ -3,6 +3,7 @@ package com.ayanlab.security.config;
 import com.ayanlab.security.filter.CorrelationIdMdcFilter;
 import com.ayanlab.security.filter.JwtAuthenticationFilter;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.*;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.Customizer;
@@ -18,6 +19,7 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
+import java.util.Arrays;
 import java.util.List;
 
 @Configuration
@@ -36,6 +38,8 @@ public class SecurityConfig {
             .cors(Customizer.withDefaults())
             .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
+                // Spring's error dispatch (e.g. 400 missing header, 404, 415) must render, not become a silent 403
+                .requestMatchers("/error").permitAll()
                 .requestMatchers(HttpMethod.GET, "/core/api/apps/catalog").permitAll()
                 .requestMatchers(HttpMethod.GET, "/core/api/places/autocomplete").permitAll()
                 .requestMatchers(HttpMethod.POST,
@@ -98,13 +102,12 @@ public class SecurityConfig {
      * Host port 8080 is never used for UIs.
      */
     @Bean
-    public CorsConfigurationSource corsConfigurationSource() {
+    public CorsConfigurationSource corsConfigurationSource(
+            @Value("${AYANLAB_CORS_ALLOWED_ORIGINS:http://localhost:*,http://127.0.0.1:*,http://[::1]:*}") String allowedOrigins) {
+        // Comma-separated origin patterns. Deployed apps set AYANLAB_CORS_ALLOWED_ORIGINS to their public UI origin.
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOriginPatterns(List.of(
-                "http://localhost:*",
-                "http://127.0.0.1:*",
-                "http://[::1]:*"
-        ));
+        config.setAllowedOriginPatterns(Arrays.stream(allowedOrigins.split(","))
+                .map(String::trim).filter(s -> !s.isEmpty()).toList());
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of(
                 "Authorization",

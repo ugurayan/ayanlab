@@ -1,7 +1,7 @@
 export const endpoints = {
   auth: {
-    login: "/core/api/login",
-    me: "/core/api/me"
+    login: "/pms/api/auth/login",
+    me: "/pms/api/auth/me"
   },
   pms: {
     properties: "/properties",

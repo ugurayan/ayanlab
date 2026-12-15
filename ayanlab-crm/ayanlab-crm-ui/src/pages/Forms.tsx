@@ -4,18 +4,21 @@ import { useData, useCan } from "../useData";
 import type { FormTemplate, Goal, Session } from "../types";
 import { Badge, Button, Card, ErrorBox, Field, Modal, PageHeader, Table, Empty } from "../components/ui";
 import { RecordForm } from "./Sales";
+import { useT } from "../i18n/locale";
 
+// Field definitions are stored as JSON on the backend; they stay as authored. Only the gallery copy is translated.
 const GALLERY = [
-  { name: "Blank form", description: "Start from an empty form.", fieldsJson: "[]" },
-  { name: "Incoming calls", description: "See all the incoming calls to your company in one place.", fieldsJson: "[{\"name\":\"caller\",\"label\":\"Caller\",\"type\":\"text\"},{\"name\":\"reason\",\"label\":\"Reason\",\"type\":\"textarea\"}]" },
-  { name: "Customer visits", description: "Monitor the customers you visit and had a meeting with.", fieldsJson: "[{\"name\":\"customer\",\"label\":\"Customer\",\"type\":\"text\",\"required\":true},{\"name\":\"visitDate\",\"label\":\"Visit date\",\"type\":\"date\",\"required\":true},{\"name\":\"notes\",\"label\":\"Notes\",\"type\":\"textarea\"}]" },
-  { name: "Vacation request", description: "Keep better track of vacation requests.", fieldsJson: "[{\"name\":\"from\",\"label\":\"From\",\"type\":\"date\",\"required\":true},{\"name\":\"to\",\"label\":\"To\",\"type\":\"date\",\"required\":true},{\"name\":\"reason\",\"label\":\"Reason\",\"type\":\"textarea\"}]" },
-  { name: "Sales reports", description: "Get daily sales reports from multiple points of sale.", fieldsJson: "[{\"name\":\"store\",\"label\":\"Store\",\"type\":\"text\"},{\"name\":\"revenue\",\"label\":\"Revenue\",\"type\":\"number\"}]" },
-  { name: "Time sheets", description: "How much time are you spending for each client?", fieldsJson: "[{\"name\":\"client\",\"label\":\"Client\",\"type\":\"text\"},{\"name\":\"hours\",\"label\":\"Hours\",\"type\":\"number\"}]" },
-  { name: "Shift reports", description: "Keep a log of every work shift.", fieldsJson: "[{\"name\":\"shift\",\"label\":\"Shift\",\"type\":\"text\"},{\"name\":\"summary\",\"label\":\"Summary\",\"type\":\"textarea\"}]" }
-];
+  { id: "blank", fieldsJson: "[]" },
+  { id: "calls", fieldsJson: "[{\"name\":\"caller\",\"label\":\"Caller\",\"type\":\"text\"},{\"name\":\"reason\",\"label\":\"Reason\",\"type\":\"textarea\"}]" },
+  { id: "visits", fieldsJson: "[{\"name\":\"customer\",\"label\":\"Customer\",\"type\":\"text\",\"required\":true},{\"name\":\"visitDate\",\"label\":\"Visit date\",\"type\":\"date\",\"required\":true},{\"name\":\"notes\",\"label\":\"Notes\",\"type\":\"textarea\"}]" },
+  { id: "vacation", fieldsJson: "[{\"name\":\"from\",\"label\":\"From\",\"type\":\"date\",\"required\":true},{\"name\":\"to\",\"label\":\"To\",\"type\":\"date\",\"required\":true},{\"name\":\"reason\",\"label\":\"Reason\",\"type\":\"textarea\"}]" },
+  { id: "sales", fieldsJson: "[{\"name\":\"store\",\"label\":\"Store\",\"type\":\"text\"},{\"name\":\"revenue\",\"label\":\"Revenue\",\"type\":\"number\"}]" },
+  { id: "timesheets", fieldsJson: "[{\"name\":\"client\",\"label\":\"Client\",\"type\":\"text\"},{\"name\":\"hours\",\"label\":\"Hours\",\"type\":\"number\"}]" },
+  { id: "shifts", fieldsJson: "[{\"name\":\"shift\",\"label\":\"Shift\",\"type\":\"text\"},{\"name\":\"summary\",\"label\":\"Summary\",\"type\":\"textarea\"}]" }
+] as const;
 
 export function Forms({ session }: { session: Session }) {
+  const { t } = useT();
   const can = useCan(session);
   const [q, setQ] = useState("");
   const [editing, setEditing] = useState<Partial<FormTemplate> | null>(null);
@@ -23,52 +26,53 @@ export function Forms({ session }: { session: Session }) {
   const [error, setError] = useState<string | null>(null);
   const forms = useData<FormTemplate[]>(`/crm/api/forms${q ? `?q=${encodeURIComponent(q)}` : ""}`, session, []);
 
-  async function createFromGallery(t: typeof GALLERY[number]) {
+  async function createFromGallery(g: typeof GALLERY[number]) {
     setError(null);
+    const name = t(`gallery.${g.id}.name`);
     try {
-      await api("/crm/api/forms", { method: "POST", json: { name: t.name, description: t.description, category: "GALLERY", fieldsJson: t.fieldsJson, published: true } }, session);
+      await api("/crm/api/forms", { method: "POST", json: { name, description: t(`gallery.${g.id}.description`), category: "GALLERY", fieldsJson: g.fieldsJson, published: true } }, session);
       forms.reload();
     } catch (e) { setError((e as Error).message); }
   }
 
   return (
     <>
-      <PageHeader title="Forms" subtitle="Collect structured information from your team and customers" actions={
+      <PageHeader title={t("forms.title")} subtitle={t("forms.subtitle")} actions={
         <>
-          <input className="search" placeholder="Filter forms" value={q} onChange={(e) => setQ(e.target.value)} />
-          {can("crm:forms:create") && <Button onClick={() => setEditing({ fieldsJson: "[]", published: true } as Partial<FormTemplate>)}>New form</Button>}
+          <input className="search" placeholder={t("forms.filter")} value={q} onChange={(e) => setQ(e.target.value)} />
+          {can("crm:forms:create") && <Button onClick={() => setEditing({ fieldsJson: "[]", published: true } as Partial<FormTemplate>)}>{t("forms.new")}</Button>}
         </>
       } />
       <ErrorBox message={forms.error ?? error} />
       {can("crm:forms:create") && (
-        <Card title="Choose from our gallery">
+        <Card title={t("forms.gallery")}>
           <div className="gallery">
-            {GALLERY.map((t) => (
-              <div key={t.name} className="gallery-card">
-                <strong>{t.name}</strong>
-                <span className="muted small">{t.description}</span>
-                <Button variant="ghost" onClick={() => createFromGallery(t)}>Add form</Button>
+            {GALLERY.map((g) => (
+              <div key={g.id} className="gallery-card">
+                <strong>{t(`gallery.${g.id}.name`)}</strong>
+                <span className="muted small">{t(`gallery.${g.id}.description`)}</span>
+                <Button variant="ghost" onClick={() => createFromGallery(g)}>{t("action.addForm")}</Button>
               </div>
             ))}
           </div>
         </Card>
       )}
-      <Card title="Your forms">
-        {forms.data.length === 0 && !forms.loading ? <Empty text="No forms yet." /> : (
-          <Table headers={["Form", "Category", "Fields", "Status", "Updated", ""]}>
+      <Card title={t("forms.yours")}>
+        {forms.data.length === 0 && !forms.loading ? <Empty text={t("forms.empty")} /> : (
+          <Table headers={[t("col.form"), t("col.category"), t("col.fields"), t("col.status"), t("col.updated"), ""]}>
             {forms.data.map((f) => {
               let fieldCount = 0;
               try { fieldCount = (JSON.parse(f.fieldsJson) as unknown[]).length; } catch { fieldCount = 0; }
               return (
                 <tr key={f.id}>
                   <td><strong>{f.name}</strong><div className="muted small">{f.description}</div></td>
-                  <td>{f.category ?? "—"}</td>
+                  <td>{f.category ?? t("common.dash")}</td>
                   <td>{fieldCount}</td>
-                  <td>{f.published ? <Badge tone="good">Published</Badge> : <Badge>Draft</Badge>}</td>
+                  <td>{f.published ? <Badge tone="good">{t("status.PUBLISHED")}</Badge> : <Badge>{t("status.DRAFT")}</Badge>}</td>
                   <td>{shortDate((f as any).updatedAt)}</td>
                   <td className="right actions-cell">
-                    {f.published && <Button variant="ghost" onClick={() => setFill(f)}>Fill in</Button>}
-                    {can("crm:forms:update") && <Button variant="ghost" onClick={() => setEditing(f)}>Edit</Button>}
+                    {f.published && <Button variant="ghost" onClick={() => setFill(f)}>{t("action.fillIn")}</Button>}
+                    {can("crm:forms:update") && <Button variant="ghost" onClick={() => setEditing(f)}>{t("common.edit")}</Button>}
                   </td>
                 </tr>
               );
@@ -78,13 +82,13 @@ export function Forms({ session }: { session: Session }) {
       </Card>
       {editing && (
         <RecordForm
-          title={editing.id ? "Edit form" : "New form"}
+          title={editing.id ? t("forms.editTitle") : t("forms.newTitle")}
           fields={[
-            { key: "name", label: "Form name", required: true },
-            { key: "description", label: "Description" },
-            { key: "category", label: "Category" },
-            { key: "fieldsJson", label: "Fields (JSON array)" },
-            { key: "published", label: "Published", options: [{ value: "true", label: "Yes" }, { value: "false", label: "No" }] }
+            { key: "name", label: t("field.formName"), required: true },
+            { key: "description", label: t("field.description") },
+            { key: "category", label: t("col.category") },
+            { key: "fieldsJson", label: t("field.fieldsJson") },
+            { key: "published", label: t("field.published"), options: [{ value: "true", label: t("common.yes") }, { value: "false", label: t("common.no") }] }
           ]}
           initial={{ name: editing.name ?? "", description: editing.description ?? "", category: editing.category ?? "", fieldsJson: editing.fieldsJson ?? "[]", published: String(editing.published ?? true) }}
           session={session}
@@ -100,6 +104,7 @@ export function Forms({ session }: { session: Session }) {
 }
 
 function FillForm({ form, session, onClose }: { form: FormTemplate; session: Session; onClose: () => void }) {
+  const { t } = useT();
   let fields: { name: string; label: string; type: string; required?: boolean }[] = [];
   try { fields = JSON.parse(form.fieldsJson); } catch { fields = []; }
   const [values, setValues] = useState<Record<string, string>>({});
@@ -114,11 +119,11 @@ function FillForm({ form, session, onClose }: { form: FormTemplate; session: Ses
   }
   return (
     <Modal title={form.name} onClose={onClose} footer={done
-      ? <Button onClick={onClose}>Close</Button>
-      : <><Button variant="ghost" onClick={onClose}>Cancel</Button><Button onClick={submit}>Submit</Button></>}>
-      {done ? <p className="good-text">Thanks, your response was submitted.</p> : (
+      ? <Button onClick={onClose}>{t("common.close")}</Button>
+      : <><Button variant="ghost" onClick={onClose}>{t("common.cancel")}</Button><Button onClick={submit}>{t("common.submit")}</Button></>}>
+      {done ? <p className="good-text">{t("forms.thanks")}</p> : (
         <div className="form-grid">
-          {fields.length === 0 && <p className="muted">This form has no fields yet.</p>}
+          {fields.length === 0 && <p className="muted">{t("forms.noFields")}</p>}
           {fields.map((f) => (
             <Field key={f.name} label={f.label + (f.required ? " *" : "")} full={f.type === "textarea"}>
               {f.type === "textarea" ? (
@@ -135,26 +140,30 @@ function FillForm({ form, session, onClose }: { form: FormTemplate; session: Ses
   );
 }
 
+const METRICS = ["WON_VALUE", "WON_COUNT", "ACTIVITIES_DONE", "LEADS_CONVERTED"];
+const PERIODS = ["MONTHLY", "QUARTERLY", "YEARLY"];
+
 export function Goals({ session }: { session: Session }) {
+  const { t, tOr } = useT();
   const can = useCan(session);
   const [editing, setEditing] = useState(false);
   const goals = useData<Goal[]>("/crm/api/goals", session, []);
   return (
     <>
-      <PageHeader title="Goals" subtitle="Targets for revenue, deals and activity" actions={
-        can("crm:goals:create") && <Button onClick={() => setEditing(true)}>New goal</Button>
+      <PageHeader title={t("goals.title")} subtitle={t("goals.subtitle")} actions={
+        can("crm:goals:create") && <Button onClick={() => setEditing(true)}>{t("goals.new")}</Button>
       } />
       <ErrorBox message={goals.error} />
       <Card>
-        {goals.data.length === 0 && !goals.loading ? <Empty text="No goals yet." /> : (
-          <Table headers={["Goal", "Metric", "Target", "Period", "Active"]}>
+        {goals.data.length === 0 && !goals.loading ? <Empty text={t("goals.empty")} /> : (
+          <Table headers={[t("col.goal"), t("col.metric"), t("col.target"), t("col.period"), t("col.active")]}>
             {goals.data.map((g) => (
               <tr key={g.id}>
                 <td><strong>{g.name}</strong></td>
-                <td>{g.metric.replace(/_/g, " ").toLowerCase()}</td>
+                <td>{tOr(`metric.${g.metric}`, g.metric.replace(/_/g, " ").toLowerCase())}</td>
                 <td>{g.target}</td>
-                <td>{g.period.toLowerCase()}</td>
-                <td>{g.active ? <Badge tone="good">Yes</Badge> : <Badge>No</Badge>}</td>
+                <td>{tOr(`period.${g.period}`, g.period.toLowerCase())}</td>
+                <td>{g.active ? <Badge tone="good">{t("common.yes")}</Badge> : <Badge>{t("common.no")}</Badge>}</td>
               </tr>
             ))}
           </Table>
@@ -162,12 +171,12 @@ export function Goals({ session }: { session: Session }) {
       </Card>
       {editing && (
         <RecordForm
-          title="New goal"
+          title={t("goals.newTitle")}
           fields={[
-            { key: "name", label: "Goal name", required: true },
-            { key: "metric", label: "Metric", options: [{ value: "WON_VALUE", label: "Won value" }, { value: "WON_COUNT", label: "Deals won" }, { value: "ACTIVITIES_DONE", label: "Activities completed" }, { value: "LEADS_CONVERTED", label: "Leads converted" }] },
-            { key: "target", label: "Target", type: "number", required: true },
-            { key: "period", label: "Period", options: [{ value: "MONTHLY", label: "Monthly" }, { value: "QUARTERLY", label: "Quarterly" }, { value: "YEARLY", label: "Yearly" }] }
+            { key: "name", label: t("field.goalName"), required: true },
+            { key: "metric", label: t("field.metric"), options: METRICS.map((m) => ({ value: m, label: t(`metric.${m}`) })) },
+            { key: "target", label: t("field.target"), type: "number", required: true },
+            { key: "period", label: t("field.period"), options: PERIODS.map((p) => ({ value: p, label: t(`period.${p}`) })) }
           ]}
           initial={{ name: "", metric: "WON_VALUE", target: "", period: "MONTHLY" }}
           session={session}

@@ -1,0 +1,12 @@
+.git
+**/node_modules
+**/target
+**/dist
+**/build
+**/.dart_tool
+**/__pycache__
+logs
+.playwright-mcp
+scripts/i18n/.cache
+.env*
+**/*.log

@@ -10,16 +10,21 @@ import '../../app/widgets/app_scaffold.dart';
 import '../../app/widgets/kit.dart';
 import '../../app/widgets/line_editor.dart';
 import '../../app/widgets/pickers.dart';
+import '../../core/i18n/l10n_context.dart';
+import '../../core/l10n/app_localizations.dart';
 import '../access/access_rights_page.dart';
 import '../companies/companies_page.dart' show companyNameMap;
 
-const _quoteStatus = {
-  'DRAFT': 'Draft',
-  'SENT': 'Sent',
-  'ACCEPTED': 'Accepted',
-  'REJECTED': 'Rejected',
-  'EXPIRED': 'Expired',
-};
+const _quoteStatusKeys = ['DRAFT', 'SENT', 'ACCEPTED', 'REJECTED', 'EXPIRED'];
+
+String _quoteStatusLabel(AppLocalizations l, String s) => switch (s) {
+      'DRAFT' => l.statusDraft,
+      'SENT' => l.statusSent,
+      'ACCEPTED' => l.statusAccepted,
+      'REJECTED' => l.statusRejected,
+      'EXPIRED' => l.statusExpired,
+      _ => s,
+    };
 
 class QuotesPage extends StatefulWidget {
   const QuotesPage({super.key});
@@ -67,15 +72,16 @@ class _QuotesPageState extends State<QuotesPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     final visible = _filter == 'ALL' ? _quotes : _quotes.where((q) => q.status == _filter).toList();
     final total = visible.fold<double>(0, (s, q) => s + q.total);
     final canCreate = AppSession.instance.can('crm:quotes:create');
     return ModuleScaffold(
       moduleKey: 'quotes',
-      title: 'Quotes',
+      title: l.navQuotes,
       accent: AppColors.quotes,
       actions: [
-        if (canCreate) IconButton(tooltip: 'New quote', icon: const Icon(Icons.add), onPressed: () => _open()),
+        if (canCreate) IconButton(tooltip: l.newQuote, icon: const Icon(Icons.add), onPressed: () => _open()),
       ],
       body: _loading && _quotes.isEmpty
           ? const Center(child: CircularProgressIndicator())
@@ -87,16 +93,22 @@ class _QuotesPageState extends State<QuotesPage> {
                     children: [
                       _FilterBar(
                         selected: _filter,
-                        counts: {for (final s in ['ALL', ..._quoteStatus.keys]) s: s == 'ALL' ? _quotes.length : _quotes.where((q) => q.status == s).length},
+                        counts: {
+                          'ALL': _quotes.length,
+                          for (final s in _quoteStatusKeys) s: _quotes.where((q) => q.status == s).length,
+                        },
                         onSelect: (s) => setState(() => _filter = s),
                       ),
                       Container(
-                        color: const Color(0xFFD9D9DE),
+                        color: AppColors.surface,
                         padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(_filter == 'ALL' ? 'ALL' : _quoteStatus[_filter]!.toUpperCase(),
+                            Text(
+                                _filter == 'ALL'
+                                    ? l.statusAll.toUpperCase()
+                                    : _quoteStatusLabel(l, _filter).toUpperCase(),
                                 style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.muted)),
                             Text(money(total), style: const TextStyle(fontWeight: FontWeight.w700)),
                           ],
@@ -107,8 +119,8 @@ class _QuotesPageState extends State<QuotesPage> {
                           padding: const EdgeInsets.only(top: 60),
                           child: EmptyState(
                             icon: Icons.verified_outlined,
-                            title: 'No quotes found.',
-                            actionLabel: canCreate ? 'Add new quote' : null,
+                            title: l.noQuotesFound,
+                            actionLabel: canCreate ? l.addNewQuote : null,
                             onAction: () => _open(),
                           ),
                         ),
@@ -119,13 +131,15 @@ class _QuotesPageState extends State<QuotesPage> {
                             leading: Container(
                               width: 40,
                               height: 40,
-                              decoration: BoxDecoration(color: AppColors.quotes.withValues(alpha: 0.18), shape: BoxShape.circle),
-                              child: const Icon(Icons.verified_outlined, color: AppColors.quotes),
+                              decoration: BoxDecoration(color: AppColors.brandSoft, shape: BoxShape.circle),
+                              child: const Icon(Icons.verified_outlined, color: AppColors.brand),
                             ),
-                            title: visible[i].subject?.isNotEmpty == true ? visible[i].subject! : (visible[i].quoteNumber ?? 'Quote'),
+                            title: visible[i].subject?.isNotEmpty == true
+                                ? visible[i].subject!
+                                : (visible[i].quoteNumber ?? l.quoteFallback),
                             subtitle: [
                               _companies[visible[i].companyId],
-                              _quoteStatus[visible[i].status],
+                              _quoteStatusLabel(l, visible[i].status),
                             ].where((s) => s != null && s.isNotEmpty).join(' · '),
                             trailing: Text(money(visible[i].total, visible[i].currency),
                                 style: const TextStyle(fontWeight: FontWeight.w700)),
@@ -147,6 +161,7 @@ class _FilterBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     return SizedBox(
       height: 52,
       child: ListView(
@@ -158,8 +173,8 @@ class _FilterBar extends StatelessWidget {
               padding: const EdgeInsets.only(right: 8),
               child: ChoiceChip(
                 selected: selected == key,
-                selectedColor: AppColors.quotes.withValues(alpha: 0.25),
-                label: Text('${key == 'ALL' ? 'All' : _quoteStatus[key]} (${counts[key]})'),
+                selectedColor: AppColors.brandSoft,
+                label: Text('${key == 'ALL' ? l.statusAll : _quoteStatusLabel(l, key)} (${counts[key]})'),
                 onSelected: (_) => onSelect(key),
               ),
             ),
@@ -257,8 +272,7 @@ class _QuoteFormPageState extends State<QuoteFormPage> {
   Future<void> _save() async {
     if (!_form.currentState!.validate()) return;
     if (_opportunityId == null || _companyId == null) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('A quote needs a related opportunity and a customer')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.quoteNeedsRelated)));
       return;
     }
     setState(() => _saving = true);
@@ -285,21 +299,22 @@ class _QuoteFormPageState extends State<QuoteFormPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     final editing = widget.existing != null;
     return Scaffold(
       appBar: AppBar(
         leading: TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel', style: TextStyle(color: AppColors.quotes)),
+          child: Text(l.cancel, style: const TextStyle(color: AppColors.brand)),
         ),
         leadingWidth: 96,
-        title: Text(editing ? 'Edit quote' : 'Create quote'),
+        title: Text(editing ? l.editQuote : l.createQuote),
         actions: [
           TextButton(
             onPressed: _saving || _loading ? null : _save,
             child: _saving
                 ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                : const Text('Save', style: TextStyle(color: AppColors.quotes, fontWeight: FontWeight.w700)),
+                : Text(l.save, style: const TextStyle(color: AppColors.brand, fontWeight: FontWeight.w700)),
           ),
         ],
       ),
@@ -311,13 +326,13 @@ class _QuoteFormPageState extends State<QuoteFormPage> {
                 padding: const EdgeInsets.only(bottom: 40),
                 children: [
                   FormRow(
-                    label: 'Related opportunity',
+                    label: l.fieldRelatedOpportunity,
                     value: _opportunityName,
                     required: true,
                     showChevron: true,
                     onTap: () async {
                       final picked = await pickFromList<Opportunity>(context,
-                          title: 'Related opportunity', items: _opportunities, labelOf: (o) => o.name,
+                          title: l.fieldRelatedOpportunity, items: _opportunities, labelOf: (o) => o.name,
                           idOf: (o) => o.id, selectedId: _opportunityId);
                       if (picked != null) {
                         setState(() {
@@ -329,7 +344,7 @@ class _QuoteFormPageState extends State<QuoteFormPage> {
                     },
                   ),
                   FormRow(
-                    label: 'Customer',
+                    label: l.fieldCustomer,
                     value: _companyName,
                     required: true,
                     showChevron: true,
@@ -337,7 +352,8 @@ class _QuoteFormPageState extends State<QuoteFormPage> {
                       final list = await CrmRepo.companies();
                       if (!context.mounted) return;
                       final picked = await pickFromList<Company>(context,
-                          title: 'Customer', items: list, labelOf: (c) => c.name, idOf: (c) => c.id, selectedId: _companyId);
+                          title: l.fieldCustomer, items: list, labelOf: (c) => c.name, idOf: (c) => c.id,
+                          selectedId: _companyId);
                       if (picked != null) {
                         setState(() {
                           _companyId = picked.id;
@@ -347,14 +363,14 @@ class _QuoteFormPageState extends State<QuoteFormPage> {
                     },
                   ),
                   FormRow(
-                    label: 'Primary contact',
+                    label: l.fieldPrimaryContact,
                     value: _contactName,
                     showChevron: true,
                     onTap: () async {
                       final list = await CrmRepo.contacts();
                       if (!context.mounted) return;
                       final picked = await pickFromList<Contact>(context,
-                          title: 'Primary contact', items: list, labelOf: (c) => c.fullName, idOf: (c) => c.id,
+                          title: l.fieldPrimaryContact, items: list, labelOf: (c) => c.fullName, idOf: (c) => c.id,
                           selectedId: _contactId, allowClear: true);
                       setState(() {
                         _contactId = picked?.id;
@@ -362,15 +378,15 @@ class _QuoteFormPageState extends State<QuoteFormPage> {
                       });
                     },
                   ),
-                  FieldRow(controller: _subject, label: 'Subject'),
-                  const SectionLabel('Order items'),
+                  FieldRow(controller: _subject, label: l.fieldSubject),
+                  SectionLabel(l.sectionOrderItems),
                   FormRow(
-                    label: 'Prices are',
-                    value: _pricesIncludeTax ? 'Incl. tax' : 'Excl. tax',
+                    label: l.fieldPricesAre,
+                    value: _pricesIncludeTax ? l.priceInclTax : l.priceExclTax,
                     showChevron: true,
                     onTap: () async {
-                      final v = await pickOption(context, title: 'Prices are',
-                          options: {'EXCL': 'Excl. tax', 'INCL': 'Incl. tax'},
+                      final v = await pickOption(context, title: l.fieldPricesAre,
+                          options: {'EXCL': l.priceExclTax, 'INCL': l.priceInclTax},
                           selected: _pricesIncludeTax ? 'INCL' : 'EXCL');
                       if (v != null) setState(() => _pricesIncludeTax = v == 'INCL');
                     },
@@ -378,20 +394,20 @@ class _QuoteFormPageState extends State<QuoteFormPage> {
                   LineEditor(
                     lines: _lines,
                     products: _products,
-                    accent: AppColors.quotes,
+                    accent: AppColors.brand,
                     onChanged: () => setState(() {}),
                     onAddItem: (ctx, products) => _addItem(ctx, products),
                   ),
-                  const SectionLabel('Total price'),
+                  SectionLabel(l.sectionTotalPrice),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
                     child: Row(
                       children: [
-                        const Expanded(child: Text('Discount type')),
+                        Expanded(child: Text(l.fieldDiscountType)),
                         SegmentedButton<String>(
-                          segments: const [
-                            ButtonSegment(value: 'PERCENT', label: Text('%')),
-                            ButtonSegment(value: 'AMOUNT', label: Text('Amount')),
+                          segments: [
+                            ButtonSegment(value: 'PERCENT', label: Text(l.discountPercent)),
+                            ButtonSegment(value: 'AMOUNT', label: Text(l.discountAmount)),
                           ],
                           selected: {_discountType},
                           onSelectionChanged: (s) => setState(() => _discountType = s.first),
@@ -404,28 +420,27 @@ class _QuoteFormPageState extends State<QuoteFormPage> {
                     child: TextFormField(
                       controller: _discount,
                       keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                      decoration: const InputDecoration(labelText: 'Discount'),
+                      decoration: InputDecoration(labelText: l.fieldDiscount),
                       onChanged: (_) => setState(() {}),
                     ),
                   ),
                   const SizedBox(height: 8),
-                  _TotalsRow(label: 'Subtotal', value: money(_subtotal)),
-                  _TotalsRow(label: 'Discount', value: '−${money(_discountAmount)}'),
-                  _TotalsRow(label: 'Estimated total', value: money(_subtotal - _discountAmount), strong: true),
-                  const Padding(
-                    padding: EdgeInsets.fromLTRB(16, 4, 16, 0),
-                    child: Text('Tax and the final total are recalculated by the server when you save.',
-                        style: TextStyle(color: AppColors.muted, fontSize: 12)),
+                  _TotalsRow(label: l.labelSubtotal, value: money(_subtotal)),
+                  _TotalsRow(label: l.fieldDiscount, value: '−${money(_discountAmount)}'),
+                  _TotalsRow(label: l.labelEstimatedTotal, value: money(_subtotal - _discountAmount), strong: true),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+                    child: Text(l.taxNotice, style: const TextStyle(color: AppColors.muted, fontSize: 12)),
                   ),
                   if (editing) ...[
-                    const SectionLabel('Access rights'),
+                    SectionLabel(l.sectionAccessRights),
                     ListTile(
                       leading: const Icon(Icons.lock_outline, color: AppColors.access),
-                      title: const Text('Who may access this record?'),
+                      title: Text(l.whoMayAccess),
                       trailing: const Icon(Icons.chevron_right, color: AppColors.muted),
                       onTap: () => Navigator.of(context).push(slideRoute(
                         AccessRightsPage(recordType: 'quote', recordId: widget.existing!.id,
-                            title: widget.existing!.subject ?? 'Quote'),
+                            title: widget.existing!.subject ?? l.quoteFallback),
                       )),
                     ),
                   ],
@@ -489,6 +504,7 @@ class _NewItemSheetState extends State<_NewItemSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     final product = widget.products.where((p) => p.id == _productId).firstOrNull;
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
@@ -498,12 +514,12 @@ class _NewItemSheetState extends State<_NewItemSheet> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             ListTile(
-              title: Text(product?.name ?? 'Choose a product'),
-              subtitle: Text(product == null ? 'Optional — or type a custom item below' : (product.sku ?? '')),
+              title: Text(product?.name ?? l.chooseProduct),
+              subtitle: Text(product == null ? l.chooseProductOptional : (product.sku ?? '')),
               trailing: const Icon(Icons.chevron_right),
               onTap: () async {
                 final picked = await pickFromList<Product>(context,
-                    title: 'Product', items: widget.products, labelOf: (p) => p.name, idOf: (p) => p.id,
+                    title: l.fieldProduct, items: widget.products, labelOf: (p) => p.name, idOf: (p) => p.id,
                     selectedId: _productId, subtitleOf: (p) => money(p.unitPrice, p.currency));
                 if (picked != null) {
                   setState(() {
@@ -514,14 +530,14 @@ class _NewItemSheetState extends State<_NewItemSheet> {
                 }
               },
             ),
-            FieldRow(controller: _title, label: 'Description'),
-            FieldRow(controller: _qty, label: 'Quantity', keyboard: const TextInputType.numberWithOptions(decimal: true)),
-            FieldRow(controller: _price, label: 'Unit price', keyboard: const TextInputType.numberWithOptions(decimal: true)),
+            FieldRow(controller: _title, label: l.fieldDescription),
+            FieldRow(controller: _qty, label: l.fieldQuantity, keyboard: const TextInputType.numberWithOptions(decimal: true)),
+            FieldRow(controller: _price, label: l.fieldUnitPrice, keyboard: const TextInputType.numberWithOptions(decimal: true)),
             const SizedBox(height: 12),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: FilledButton(
-                style: FilledButton.styleFrom(backgroundColor: AppColors.quotes),
+                style: FilledButton.styleFrom(backgroundColor: AppColors.brand),
                 onPressed: () => Navigator.pop(
                   context,
                   DocLine(
@@ -532,7 +548,7 @@ class _NewItemSheetState extends State<_NewItemSheet> {
                     unitPrice: double.tryParse(_price.text) ?? 0,
                   ),
                 ),
-                child: const Text('Add item'),
+                child: Text(l.addItem),
               ),
             ),
           ],

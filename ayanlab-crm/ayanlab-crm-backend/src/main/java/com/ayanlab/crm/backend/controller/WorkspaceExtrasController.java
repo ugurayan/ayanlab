@@ -97,7 +97,7 @@ public class WorkspaceExtrasController extends CrmController {
 
     @PostMapping("/activities")
     @RequirePermission("crm:activities:create")
-    public ResponseEntity<ApiResponse<Activity>> createActivity(@ClientHeaders ClientHeadersPayload headers, @RequestBody ActivityRequest body) {
+    public ResponseEntity<ApiResponse<List<Activity>>> createActivity(@ClientHeaders ClientHeadersPayload headers, @RequestBody ActivityRequest body) {
         return exec("create-activity", "POST", "/crm/api/activities", headers, body, s -> tasks.create(s, body));
     }
 

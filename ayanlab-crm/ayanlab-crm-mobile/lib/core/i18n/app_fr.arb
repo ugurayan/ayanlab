@@ -1,6 +1,482 @@
 {
   "@@locale": "fr",
-  "appName": "AyanLab CRM",
+  "appName": "ayanlab CRM",
+  "loginTagline": "Ventes, contacts et devis en un seul endroit",
+  "fieldEmail": "E-mail",
+  "fieldPassword": "Mot de passe",
+  "enterValidEmail": "Entrez un email valide",
+  "enterPassword": "Entrez votre mot de passe",
+  "signIn": "Se connecter",
+  "demoAccounts": "Comptes démo",
+  "language": "Language",
+  "systemDefault": "Défaut du système",
+  "logout": "Déconnexion",
+  "fieldRequired": "{label} est requis",
+  "@fieldRequired": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "drawerSearch": "Search",
+  "roleMember": "Membre",
+  "navHome": "Accueil",
+  "navQuotes": "Citations",
+  "navOrders": "Commandes clients",
+  "navOpportunities": "Opportunités",
+  "navLeads": "Prospects",
+  "navContracts": "Contrats",
+  "navContacts": "Contacts",
+  "navCompanies": "Entreprises",
+  "navProducts": "Produits",
+  "navTags": "Balises",
+  "navActivities": "Activités",
+  "navFeed": "Fil d'actualité",
+  "navGoals": "Objectifs",
+  "navTickets": "Service d'assistance",
+  "navForms": "Formulaires",
+  "navUsers": "Utilisateurs",
+  "navDepartments": "Départements",
+  "navAccessProfiles": "Accès aux profils",
+  "navSettings": "Paramètres",
+  "groupOverview": "Aperçu",
+  "groupSales": "Sales",
+  "groupDatabase": "Base de données",
+  "groupWorkspace": "Espace de travail",
+  "groupService": "Service",
+  "groupGeneral": "Général",
+  "groupOther": "Autre",
+  "homeHello": "Bonjour, {name}",
+  "@homeHello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeFullAccess": "Accès complet · {role}",
+  "@homeFullAccess": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "homeRestricted": "{count} modules dans votre profil d'accès",
+  "@homeRestricted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeYourModules": "Vos modules",
+  "homeNoModules": "Votre profil d'accès ne comprend pas encore de modules. Demandez à l'administrateur de votre entreprise.",
+  "refresh": "Rafraîchir",
+  "kpiOpenPipeline": "Pipeline ouvert",
+  "kpiWeighted": "Pipeline pondéré",
+  "kpiWon": "Valeur gagnée",
+  "kpiOpenQuotes": "Ouvrir les citations",
+  "kpiOrdersMonth": "Commandes ce mois-ci",
+  "kpiContacts": "Contacts",
+  "errorGeneric": "Quelque chose s'est mal passé",
+  "tryAgain": "Réessayez",
+  "errorNoServer": "Impossible d'atteindre le serveur. Vérifiez que le backend est en cours d'exécution.",
+  "errorNoPermission": "Votre profil d'accès ne permet pas cette action.",
+  "errorRequestFailed": "La demande a échoué ({code}).",
+  "@errorRequestFailed": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingHere": "Rien ici pour l'instant",
+  "noMatches": "No matches",
+  "untitled": "(sans titre)",
+  "noName": "(pas de nom)",
+  "all": "Tous",
+  "search": "Search",
+  "save": "Sauvegarder",
+  "cancel": "Annuler",
+  "delete": "Supprimer",
+  "edit": "Modifier",
+  "add": "Ajouter",
+  "done": "Done",
+  "none": "Aucun",
+  "nothingFound": "Rien trouvé",
+  "yes": "Oui",
+  "no": "Non",
+  "inactive": "Inactif",
+  "published": "Publié",
+  "draft": "Brouillon",
+  "star": "Étoile",
+  "unstar": "Désactiver",
+  "starred": "Starred",
+  "starredOnly": "Étoilé uniquement",
+  "send": "Send",
+  "manageTags": "Gérer les balises",
+  "settingsTitle": "Paramètres",
+  "settingsAccess": "Accès",
+  "settingsAccessFull": "Accès complet pour votre rôle",
+  "settingsAccessProfile": "{count} modules via votre profil d'accès",
+  "@settingsAccessProfile": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sectionAccounts": "Comptes",
+  "sectionNotes": "Notes",
+  "sectionOther": "Autre",
+  "addLocationToNotes": "Ajouter un emplacement aux notes",
+  "sendFeedback": "Envoyer des commentaires",
+  "notificationSettings": "Paramètres de notification",
+  "notificationSettingsHint": "Pour recevoir des notifications, autorisez les notifications pour ayanlab CRM dans l'application Paramètres iOS.",
+  "feedbackTitle": "Commentaires",
+  "feedbackHint": "Entrez vos commentaires ici.",
+  "feedbackSent": "Merci — commentaires envoyés",
+  "sectionAccessRights": "Droits d'accès",
+  "whoMayAccess": "Qui peut accéder à ce dossier ?",
+  "sectionOtherInfo": "Autres informations",
+  "sectionAddress": "Adresse",
+  "sectionLocation": "Location",
+  "sectionCustomer": "Client",
+  "sectionName": "Nom",
+  "sectionContact": "Contact",
+  "sectionContactDetails": "Coordonnées",
+  "sectionBusinessAddress": "Adresse professionnelle",
+  "sectionCompany": "Company",
+  "sectionProduct": "Produit",
+  "sectionProfile": "Profil",
+  "sectionPeople": "Personnes",
+  "sectionOrders": "Commandes",
+  "sectionOrderItems": "Commander des articles",
+  "sectionOpportunity": "Opportunité",
+  "sectionTotalPrice": "Prix total",
+  "fieldName": "Nom",
+  "fieldDescription": "Descriptif",
+  "fieldNotes": "Notes",
+  "fieldSubject": "Subject",
+  "fieldQuantity": "Quantité",
+  "fieldUnitPrice": "Prix unitaire",
+  "fieldProduct": "Produit",
+  "fieldCompany": "Company",
+  "fieldCustomer": "Client",
+  "fieldPrimaryContact": "Contact principal",
+  "fieldCurrency": "Currency",
+  "fieldStatus": "Statut",
+  "fieldStage": "Étape",
+  "fieldDetails": "Détails",
+  "fieldProbability": "Probabilité",
+  "fieldCity": "Ville",
+  "fieldCountry": "Pays",
+  "fieldPostalCode": "Code postal",
+  "fieldStateRegion": "État/région",
+  "fieldWebsite": "Site Internet",
+  "fieldWorkPhone": "Téléphone professionnel",
+  "fieldMobilePhone": "Téléphone portable",
+  "fieldFax": "Fax",
+  "fieldAddress": "Adresse",
+  "fieldAddressLine": "Ligne d'adresse",
+  "fieldBusinessAddress": "Adresse professionnelle",
+  "fieldBusinessEmail": "E-mail professionnel",
+  "fieldPaymentDueDays": "Jours d'échéance des paiements",
+  "fieldCodeOptional": "Code (facultatif)",
+  "fieldActive": "Actif",
+  "fieldSku": "SKU",
+  "fieldTaxRate": "Taux d'imposition %",
+  "fieldTaxNo": "N° de taxe",
+  "fieldTradingName": "Nom commercial",
+  "fieldCompanyName": "Company name",
+  "fieldWhatsapp": "WhatsApp",
+  "fieldWorkFax": "Fax professionnel",
+  "fieldFirstName": "Prénom",
+  "fieldLastName": "Nom de famille",
+  "fieldJobTitle": "Job title",
+  "fieldDueDate": "Due date",
+  "fieldOrderDate": "Date de commande",
+  "fieldExpectedAmount": "Montant attendu",
+  "fieldExpectedClosingDate": "Date de clôture prévue",
+  "fieldOpportunityName": "Nom de l'opportunité",
+  "fieldRelatedOpportunity": "Opportunité connexe",
+  "fieldDiscount": "Remise",
+  "fieldDiscountType": "Type de remise",
+  "fieldPricesAre": "Les prix sont",
+  "priceExclTax": "Sauf HT. impôt",
+  "priceInclTax": "Incl. impôt",
+  "discountPercent": "%",
+  "discountAmount": "Amount",
+  "labelSubtotal": "Sous-total",
+  "labelEstimatedTotal": "Total estimé",
+  "taxNotice": "La taxe et le total final sont recalculés par le serveur lors de la sauvegarde.",
+  "statOpen": "Open",
+  "statOpenValue": "Valeur ouverte",
+  "fullAccess": "Accès complet",
+  "fullAccessHint": "Chaque module autorisé par le rôle",
+  "profileFallback": "Profil",
+  "ownerLabel": "Propriétaire",
+  "recordLabel": "Enregistrer",
+  "accessRightsTitle": "Droits d'accès",
+  "editors": "Éditeurs",
+  "readers": "Lecteurs",
+  "allUsers": "Tous les utilisateurs",
+  "chooseCustomerFirst": "Choisissez d'abord un client",
+  "chooseProduct": "Choisissez un produit",
+  "chooseProductOptional": "Facultatif — ou saisissez un élément personnalisé ci-dessous",
+  "addItem": "Ajouter un article",
+  "itemLabel": "Article",
+  "addNewItem": "Ajouter un nouvel élément",
+  "addNewTitle": "Ajouter un nouveau titre",
+  "sectionTitle": "Titre de la section",
+  "sectionTitleHint": "par ex. Mise en place",
+  "detailContact": "Contact",
+  "detailEmail": "E-mail",
+  "detailPhone": "Téléphone",
+  "detailSource": "Source",
+  "detailRating": "Rating",
+  "detailEstimatedValue": "Valeur estimée",
+  "detailStatus": "Statut",
+  "detailType": "Type",
+  "detailDue": "Éché",
+  "detailDurationMinutes": "Durée (min)",
+  "detailNotes": "Notes",
+  "detailPriority": "Priority",
+  "detailCategory": "Category",
+  "detailDescription": "Descriptif",
+  "detailStart": "Start",
+  "detailEnd": "End",
+  "detailValue": "Valeur",
+  "detailMetric": "Métrique",
+  "detailPeriod": "Période",
+  "detailTarget": "Cible",
+  "detailActive": "Actif",
+  "detailPublished": "Publié",
+  "detailPosted": "Publié",
+  "detailMessage": "Message",
+  "likesCount": "{count} j'aime",
+  "@likesCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "commentsCount": "{count} commentaires",
+  "@commentsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "newCompany": "Nouvelle entreprise",
+  "editCompany": "Modifier l'entreprise",
+  "noCompanies": "Aucune entreprise pour l'instant",
+  "searchCompanies": "Rechercher des entreprises",
+  "deleteCompanyTitle": "Supprimer l'entreprise ?",
+  "companyWillBeRemoved": "{name} sera supprimé.",
+  "@companyWillBeRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companyLogo": "Logo de l'entreprise",
+  "publishToFeed": "Publiez ceci sur le fil d'actualité",
+  "newContact": "Nouveau contact",
+  "editContact": "Modifier le contact",
+  "addContact": "Ajouter un contact",
+  "noContacts": "Aucun contact pour l'instant",
+  "addFirstContact": "Ajoutez votre premier contact pour commencer à suivre les personnes.",
+  "searchContactsHint": "Nom, titre, entreprise ou email",
+  "contactTitle": "Contact",
+  "deleteContactTitle": "Supprimer le contact ?",
+  "contactWillBeRemoved": "{name} sera supprimé du CRM.",
+  "@contactWillBeRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "newQuote": "Nouvelle citation",
+  "addNewQuote": "Ajouter un nouveau devis",
+  "noQuotesFound": "Aucune citation trouvée.",
+  "quoteFallback": "Citation",
+  "editQuote": "Modifier le devis",
+  "createQuote": "Créer un devis",
+  "quoteNeedsRelated": "Un devis nécessite une opportunité associée et un client",
+  "statusAll": "Tous",
+  "statusDraft": "Brouillon",
+  "statusSent": "Sent",
+  "statusAccepted": "Accepted",
+  "statusRejected": "Rejected",
+  "statusExpired": "Expiré",
+  "newOrder": "Nouvelle commande",
+  "openOrders": "Commandes ouvertes",
+  "allOrders": "Toutes les commandes",
+  "noOrdersHere": "Aucune commande ici",
+  "ordersEmptyHint": "Les commandes apparaissent ici une fois qu'un devis est accepté ou créé directement.",
+  "orderFallback": "Commander",
+  "newCustomerOrder": "Nouvelle commande client",
+  "statusNew": "Nouveau",
+  "statusConfirmed": "Confirmé",
+  "statusShipped": "Expédié",
+  "statusClosed": "Closed",
+  "statusCancelled": "Annulé",
+  "newOpportunity": "Nouvelle opportunité",
+  "noOpportunities": "Aucune opportunité pour l'instant",
+  "opportunitiesEmptyHint": "Les opportunités suivent les transactions tout au long de vos étapes de vente.",
+  "editOpportunity": "Modifier l'opportunité",
+  "createOpportunity": "Créer une opportunité",
+  "currencyUsd": "Dollar américain",
+  "currencyEur": "Euros",
+  "currencyGbp": "Livre sterling",
+  "currencyTry": "Lire turque",
+  "newProduct": "Nouveau produit",
+  "editProduct": "Modifier le produit",
+  "noProducts": "Aucun produit pour l'instant",
+  "productSearchHint": "Nom ou SKU",
+  "tagInputHint": "Tapez un tag ici et appuyez sur retour",
+  "noTags": "Aucun tag pour l'instant",
+  "tagsEmptyHint": "Les balises vous aident à regrouper des contacts, des entreprises et des offres.",
+  "newProfile": "Nouveau profil",
+  "editProfile": "Modifier le profil",
+  "noAccessProfiles": "Aucun profil d'accès",
+  "accessProfilesEmptyHint": "Sans profil, un utilisateur voit tous les modules que son rôle autorise.",
+  "chooseAtLeastOneModule": "Choisissez au moins un module",
+  "profileSummary": "{modules} modules · {members} membres",
+  "@profileSummary": {
+    "placeholders": {
+      "modules": {
+        "type": "String"
+      },
+      "members": {
+        "type": "String"
+      }
+    }
+  },
+  "newDepartment": "Nouveau département",
+  "editDepartment": "Modifier le département",
+  "noDepartments": "Aucun département pour l'instant",
+  "noUsers": "Aucun utilisateur pour l'instant",
+  "usersEmptyHint": "Les utilisateurs rejoignent via l'inscription à la plateforme et apparaissent ici.",
+  "usersTapHint": "Appuyez sur un utilisateur pour modifier le profil d'accès qui limite ses modules.",
+  "accessProfileFor": "Accéder au profil pour {name}",
+  "@accessProfileFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "actNewActivity": "Nouvelle activité",
+  "actType": "Type d'activité",
+  "actKindTask": "Tâche",
+  "actKindCall": "Appeler",
+  "actKindMeeting": "Réunion",
+  "actKindVisit": "Visite",
+  "actKindEvent": "Event",
+  "actKindOther": "Autre",
+  "actSubject": "Subject",
+  "actSubjectRequired": "Le sujet est obligatoire.",
+  "actDetails": "Détails",
+  "actAssignedTo": "Attribué à",
+  "actAssigneeRequired": "Choisissez au moins un responsable.",
+  "actNoMembers": "Aucun membre de l'équipe disponible. L'activité vous sera assignée.",
+  "actScheduledStart": "Début programmé",
+  "actShowTime": "Afficher l'heure de la journée",
+  "actDueDate": "Due date",
+  "actRepeat": "Répéter",
+  "actRepeatNone": "Ne répétez pas",
+  "actRepeatDaily": "Quotidiennement",
+  "actRepeatWeekly": "Hebdomadaire",
+  "actRepeatMonthly": "Mensuel",
+  "actRepeatYearly": "Annuelle",
+  "actPrimaryRelation": "Relation principale (client)",
+  "actCompanyBadge": "Company",
+  "actContactBadge": "Contact",
+  "actSeparatePerRelation": "Créer des activités distinctes pour chaque relation principale",
+  "actChecklist": "Liste de contrôle",
+  "actChecklistHint": "Ajouter un élément de liste de contrôle",
+  "actAddItem": "Ajouter",
+  "actRelations": "Relations",
+  "actRelationCount": "{count} lié",
+  "@actRelationCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "actSaved": "Activité enregistrée.",
+  "prodBrand": "Marque",
+  "prodModel": "Modèle",
+  "prodMeasurementUnit": "Unité de mesure",
+  "prodCategory": "Catégorie de produit",
+  "prodNoCategory": "Aucune catégorie",
+  "prodCreateCategory": "Créer une nouvelle catégorie de produits",
+  "prodNewCategoryName": "Nom de la catégorie",
+  "prodImageNote": "Les images des produits sont ajoutées sur l'application Web.",
+  "presenceAvailable": "Disponible",
+  "presenceBusy": "Occupé",
+  "presenceInMeeting": "En réunion",
+  "presenceNotAvailable": "Non disponible",
+  "presenceSetStatus": "Définissez votre statut",
+  "presenceSoundHint": "Le son du chat n'est joué que lorsque votre statut est Disponible.",
+  "inboxNotifications": "Notifications",
+  "inboxNoNotifications": "Aucune nouvelle notification.",
+  "inboxMarkRead": "Marquer comme lu",
+  "inboxMarkAllRead": "Marquer tout comme lu",
+  "inboxExpiresOn": "Affiché jusqu'à {date}",
+  "@inboxExpiresOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxChat": "Discuter",
+  "inboxTeam": "Team",
+  "inboxMailbox": "Mailbox",
+  "inboxOnline": "En ligne",
+  "inboxOffline": "Hors ligne",
+  "inboxNoColleagues": "Aucun collègue avec qui discuter pour l'instant.",
+  "inboxChatHint": "Écrivez un message…",
+  "inboxSend": "Send",
+  "inboxNoMessages": "Aucun message pour l'instant.",
+  "inboxFolderInbox": "Boîte de réception",
+  "inboxFolderSent": "Sent",
+  "inboxCompose": "New message",
+  "inboxReply": "Reply",
+  "inboxDelete": "Supprimer",
+  "inboxSubject": "Subject",
+  "inboxBody": "Message",
+  "inboxRecipients": "To",
+  "inboxRecipientRequired": "Choisissez au moins un destinataire.",
+  "inboxBodyRequired": "Écrivez un message.",
+  "inboxNoSubject": "(sans sujet)",
+  "inboxFrom": "From",
+  "inboxTo": "To",
+  "inboxUnknown": "Membre inconnu",
+  "inboxNew": "Nouveau",
+  "retentionTitle": "Durée des notifications dans l'application",
+  "retentionSubtitle": "Combien de temps les nouvelles notifications restent dans le panneau supérieur droit",
+  "retentionHint": "Une nouvelle notification reste dans le panneau pendant ce nombre de jours à moins que quelqu'un ne la lise en premier. S'applique aux notifications créées à partir de maintenant.",
+  "retentionDays": "Jours dans le panneau",
+  "retentionRange": "Enter a whole number of days from 1 to {max}.",
+  "@retentionRange": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "retentionSaved": "Enregistré.",
   "tabHome": "Accueil",
   "tabSearch": "Explorer",
   "tabNotifications": "Notifications",
@@ -12,7 +488,6 @@
   "confirmPasswordHint": "Confirmer le mot de passe",
   "phoneHint": "Téléphone",
   "nameHint": "Nom complet",
-  "signIn": "Se connecter",
   "signUp": "Inscrivez-vous",
   "forgotPassword": "Forgot password?",
   "noAccountPrompt": "Vous n'avez pas de compte ?",
@@ -36,7 +511,9 @@
   "homeGreeting": "Bienvenue, {name}",
   "@homeGreeting": {
     "placeholders": {
-      "name": {}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "homeQuickActions": "Actions rapides",
@@ -50,11 +527,7 @@
   "profileEdit": "Modifier le profil",
   "profileMemberSince": "Membre depuis",
   "editProfileTitle": "Modifier le profil",
-  "save": "Sauvegarder",
   "changePhoto": "Changer de photo",
-  "settingsTitle": "Paramètres",
-  "language": "Language",
-  "systemDefault": "Défaut du système",
   "theme": "Thème",
   "themeLight": "Lumière",
   "themeDark": "Sombre",
@@ -72,6 +545,5 @@
   "termsTitle": "Conditions d'utilisation",
   "termsBody": "Ceci est un faux texte de conditions d'utilisation. Le vrai contenu sera ajouté plus tard.",
   "privacyTitle": "Politique de confidentialité",
-  "logout": "Déconnexion",
   "mockNotice": "Données simulées — pas de connexion API"
 }

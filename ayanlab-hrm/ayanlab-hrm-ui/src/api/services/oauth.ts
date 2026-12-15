@@ -2,7 +2,7 @@ import { authApiBaseUrl, appKey } from "../client";
 
 export type OauthProvider = "google" | "facebook" | "github" | "linkedin";
 
-/** Absolute platform OAuth start URL (browser navigates here). */
+/** HRM backend OAuth start URL (browser navigates here; HRM redirects to the provider). */
 export function buildOauthStartUrl(
   provider: OauthProvider,
   options?: { profileType?: string; returnPath?: string }
@@ -10,7 +10,6 @@ export function buildOauthStartUrl(
   const origin = typeof window !== "undefined" ? window.location.origin : "";
   const returnPath = options?.returnPath ?? "/oauth/callback";
   const returnUrl = `${origin}${returnPath}`;
-  const base = authApiBaseUrl || "";
   const params = new URLSearchParams({
     appKey,
     returnUrl
@@ -18,7 +17,7 @@ export function buildOauthStartUrl(
   if (options?.profileType) {
     params.set("profileType", options.profileType);
   }
-  return `${base}/core/api/oauth/${provider}/start?${params.toString()}`;
+  return `${authApiBaseUrl}/auth/oauth/${provider}/start?${params.toString()}`;
 }
 
 export function startOauth(provider: OauthProvider, options?: { profileType?: string }) {

@@ -8,13 +8,6 @@ class ApiConfig {
     defaultValue: 'http://localhost:8104/hrm/api',
   );
 
-  /// Platform identity API host (no trailing path). Refresh/login live under `/core/api`.
-  /// `--dart-define=PLATFORM_API_BASE=http://10.0.2.2:8102`
-  static const platformBaseUrl = String.fromEnvironment(
-    'PLATFORM_API_BASE',
-    defaultValue: 'http://localhost:8102',
-  );
-
   /// `--dart-define=HRM_USE_REMOTE=true` for demo/dev against HRM backend.
   /// Offline seed remains the default when unset.
   static const useRemote = bool.fromEnvironment(

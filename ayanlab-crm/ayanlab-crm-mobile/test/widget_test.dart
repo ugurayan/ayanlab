@@ -1,30 +1,44 @@
-import 'package:flutter_test/flutter_test.dart';
-import 'package:ayanlab_crm_mobile/features/auth/onboarding_page.dart';
+import 'package:ayanlab_crm_mobile/core/l10n/app_localizations.dart';
+import 'package:flutter/material.dart';
+import 'package:ayanlab_crm_mobile/core/state/app_state.dart';
+import 'package:ayanlab_crm_mobile/features/auth/login_page.dart';
 import 'package:ayanlab_crm_mobile/main.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:ayanlab_crm_mobile/core/state/app_state.dart';
-
 void main() {
-  testWidgets('splash routes to onboarding on first run', (tester) async {
-    SharedPreferences.setMockInitialValues(<String, Object>{});
+  testWidgets('sign-in screen follows the saved language', (tester) async {
+    SharedPreferences.setMockInitialValues(<String, Object>{'ayanlab.language': 'tr'});
     final prefs = await SharedPreferences.getInstance();
+    final locale = LocaleNotifier(prefs)..restore();
 
     await tester.pumpWidget(
-      MultiProvider(
-        providers: [
-          ChangeNotifierProvider.value(value: SessionNotifier(prefs)),
-          ChangeNotifierProvider.value(value: LocaleNotifier(prefs)),
-          ChangeNotifierProvider.value(value: ThemeNotifier(prefs)),
-        ],
-        child: const AyanLabApp(),
+      ChangeNotifierProvider.value(
+        value: locale,
+        child: const CrmApp(),
       ),
     );
+    await tester.pumpAndSettle();
 
-    // Fire the splash timer (1.2s) and let it route to onboarding.
-    await tester.pumpAndSettle(const Duration(seconds: 2));
+    final tr = lookupAppLocalizations(const Locale('tr'));
+    expect(find.byType(LoginPage), findsOneWidget);
+    expect(find.text(tr.signIn), findsWidgets);
+  });
 
-    expect(find.byType(OnboardingPage), findsOneWidget);
+  testWidgets('languages without Material strings still render', (tester) async {
+    SharedPreferences.setMockInitialValues(<String, Object>{'ayanlab.language': 'pcm'});
+    final prefs = await SharedPreferences.getInstance();
+    final locale = LocaleNotifier(prefs)..restore();
+
+    await tester.pumpWidget(
+      ChangeNotifierProvider.value(value: locale, child: const CrmApp()),
+    );
+    await tester.pumpAndSettle();
+
+    final pcm = lookupAppLocalizations(const Locale('pcm'));
+    expect(find.byType(LoginPage), findsOneWidget);
+    expect(find.text(pcm.signIn), findsWidgets);
+    expect(tester.takeException(), isNull);
   });
 }

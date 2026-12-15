@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 
+import '../../core/i18n/l10n_context.dart';
 import '../session/session.dart';
 import '../theme/app_theme.dart';
-import '../widgets/kit.dart';
 import 'modules.dart';
 import 'transitions.dart';
 
 /// Dark navigation drawer. Only modules the signed-in profile may open are listed.
+/// Every icon uses the same tone; the current module is the only one highlighted.
 class AppDrawer extends StatefulWidget {
   final String? currentKey;
   const AppDrawer({super.key, this.currentKey});
@@ -20,16 +21,22 @@ class _AppDrawerState extends State<AppDrawer> {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     final session = AppSession.instance;
-    final visible = appModules.where((m) => session.canOpen(m.key)).where(
-          (m) => _query.isEmpty || m.label.toLowerCase().contains(_query.toLowerCase()),
-        );
-    final groups = <String, List<AppModule>>{};
+    final q = _query.trim().toLowerCase();
+    final visible = appModules
+        .where((m) => session.canOpen(m.key))
+        .where((m) => q.isEmpty || m.label(l).toLowerCase().contains(q))
+        .toList();
+    final groups = <ModuleGroup, List<AppModule>>{};
     for (final m in visible) {
       groups.putIfAbsent(m.group, () => []).add(m);
     }
+    final roleText = session.roles.isEmpty
+        ? l.roleMember
+        : session.roles.first.replaceAll('_', ' ').toLowerCase();
     return Drawer(
-      backgroundColor: const Color(0xFF262A31),
+      backgroundColor: AppColors.navBackground,
       child: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -38,14 +45,14 @@ class _AppDrawerState extends State<AppDrawer> {
               padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
               child: TextField(
                 onChanged: (v) => setState(() => _query = v),
-                style: const TextStyle(color: Colors.white),
+                style: const TextStyle(color: AppColors.navText),
                 decoration: InputDecoration(
                   isDense: true,
-                  hintText: 'Search',
-                  hintStyle: const TextStyle(color: Colors.white54),
-                  prefixIcon: const Icon(Icons.search, color: Colors.white54),
+                  hintText: l.drawerSearch,
+                  hintStyle: const TextStyle(color: AppColors.navIcon),
+                  prefixIcon: const Icon(Icons.search, color: AppColors.navIcon),
                   filled: true,
-                  fillColor: Colors.white10,
+                  fillColor: Colors.white.withValues(alpha: 0.06),
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
                   contentPadding: const EdgeInsets.symmetric(vertical: 10),
                 ),
@@ -56,22 +63,24 @@ class _AppDrawerState extends State<AppDrawer> {
                 padding: EdgeInsets.zero,
                 children: [
                   for (final entry in groups.entries) ...[
-                    if (entry.key != 'Overview' && entry.key != 'Sales') _GroupLabel(entry.key),
-                    for (final m in entry.value) _DrawerItem(module: m, selected: m.key == widget.currentKey),
+                    if (entry.key != ModuleGroup.overview && entry.key != ModuleGroup.sales)
+                      _GroupLabel(groupLabel(l, entry.key)),
+                    for (final m in entry.value)
+                      _DrawerItem(module: m, label: m.label(l), selected: m.key == widget.currentKey),
                   ],
                 ],
               ),
             ),
-            const Divider(color: Colors.white12, height: 1),
+            const Divider(color: AppColors.navDivider, height: 1),
             ListTile(
               leading: CircleAvatar(
                 backgroundColor: AppColors.brand,
-                child: Text(session.initials, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
+                child: Text(session.initials,
+                    style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
               ),
               title: Text(session.displayName ?? session.email ?? '',
-                  style: const TextStyle(color: Colors.white), overflow: TextOverflow.ellipsis),
-              subtitle: Text(session.roles.isEmpty ? 'Member' : session.roles.first.replaceAll('_', ' ').toLowerCase(),
-                  style: const TextStyle(color: Colors.white60)),
+                  style: const TextStyle(color: AppColors.navText), overflow: TextOverflow.ellipsis),
+              subtitle: Text(roleText, style: const TextStyle(color: AppColors.navIcon)),
             ),
           ],
         ),
@@ -86,24 +95,25 @@ class _GroupLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      color: Colors.white10,
+    return Padding(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
       child: Text(text.toUpperCase(),
-          style: const TextStyle(color: Colors.white60, fontSize: 12, letterSpacing: 0.5)),
+          style: const TextStyle(color: AppColors.navIcon, fontSize: 11, letterSpacing: 0.6, fontWeight: FontWeight.w600)),
     );
   }
 }
 
 class _DrawerItem extends StatelessWidget {
   final AppModule module;
+  final String label;
   final bool selected;
-  const _DrawerItem({required this.module, required this.selected});
+  const _DrawerItem({required this.module, required this.label, required this.selected});
 
   @override
   Widget build(BuildContext context) {
+    final tone = selected ? AppColors.navSelected : AppColors.navIcon;
     return Material(
-      color: selected ? Colors.white12 : Colors.transparent,
+      color: selected ? AppColors.navSelectedFill : Colors.transparent,
       child: InkWell(
         onTap: () {
           Navigator.of(context).pop();
@@ -111,14 +121,18 @@ class _DrawerItem extends StatelessWidget {
           Navigator.of(context).pushReplacement(slideRoute(module.page()));
         },
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 11),
           child: Row(
             children: [
-              IconBubble(icon: module.icon, color: module.color, size: 34),
+              Icon(module.icon, color: tone, size: 22),
               const SizedBox(width: 14),
               Expanded(
-                child: Text(module.label,
-                    style: const TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.w500)),
+                child: Text(label,
+                    style: TextStyle(
+                      color: selected ? Colors.white : AppColors.navText,
+                      fontSize: 15,
+                      fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                    )),
               ),
             ],
           ),

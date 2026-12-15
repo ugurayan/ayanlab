@@ -7,6 +7,7 @@ import '../../app/session/session.dart';
 import '../../app/theme/app_theme.dart';
 import '../../app/widgets/app_scaffold.dart';
 import '../../app/widgets/kit.dart';
+import '../../core/i18n/l10n_context.dart';
 
 /// Manage the tag catalogue: type a tag and press return to add it.
 class TagsPage extends StatefulWidget {
@@ -79,7 +80,7 @@ class _TagsPageState extends State<TagsPage> {
     final canEdit = AppSession.instance.can('crm:tags:create');
     return ModuleScaffold(
       moduleKey: 'tags',
-      title: 'Manage tags',
+      title: context.l10n.manageTags,
       accent: AppColors.tags,
       body: Column(
         children: [
@@ -90,7 +91,7 @@ class _TagsPageState extends State<TagsPage> {
               controller: _input,
               enabled: canEdit,
               textInputAction: TextInputAction.done,
-              decoration: const InputDecoration(hintText: 'Type a tag here and tap return'),
+              decoration: InputDecoration(hintText: context.l10n.tagInputHint),
               onSubmitted: _add,
             ),
           ),
@@ -100,8 +101,8 @@ class _TagsPageState extends State<TagsPage> {
                 : _error != null
                     ? ErrorState(message: _error!, onRetry: _load)
                     : _tags.isEmpty
-                        ? const EmptyState(icon: Icons.sell_outlined, title: 'No tags yet',
-                            message: 'Tags help you group contacts, companies and deals.')
+                        ? EmptyState(icon: Icons.sell_outlined, title: context.l10n.noTags,
+                            message: context.l10n.tagsEmptyHint)
                         : RefreshIndicator(
                             onRefresh: _load,
                             child: ListView.builder(

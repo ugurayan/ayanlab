@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/i18n/l10n_context.dart';
 import '../theme/app_theme.dart';
 
 /// Bottom sheet with a search field that returns the chosen item, or null when dismissed.
@@ -38,7 +39,7 @@ Future<T?> pickFromList<T>(
                   child: TextField(
                     onChanged: (v) => setState(() => query = v),
                     decoration: InputDecoration(
-                      hintText: 'Search',
+                      hintText: ctx.l10n.search,
                       prefixIcon: const Icon(Icons.search),
                       filled: true,
                       fillColor: AppColors.surface,
@@ -53,7 +54,7 @@ Future<T?> pickFromList<T>(
                       if (allowClear)
                         ListTile(
                           leading: const Icon(Icons.clear, color: AppColors.muted),
-                          title: const Text('None', style: TextStyle(color: AppColors.muted)),
+                          title: Text(ctx.l10n.none, style: const TextStyle(color: AppColors.muted)),
                           onTap: () => Navigator.pop(ctx, null),
                         ),
                       for (final item in shown)
@@ -66,9 +67,9 @@ Future<T?> pickFromList<T>(
                           onTap: () => Navigator.pop(ctx, item),
                         ),
                       if (shown.isEmpty)
-                        const Padding(
-                          padding: EdgeInsets.all(24),
-                          child: Center(child: Text('Nothing found', style: TextStyle(color: AppColors.muted))),
+                        Padding(
+                          padding: const EdgeInsets.all(24),
+                          child: Center(child: Text(ctx.l10n.nothingFound, style: const TextStyle(color: AppColors.muted))),
                         ),
                     ],
                   ),

@@ -226,8 +226,8 @@ public class DemoDataSeeder implements ApplicationRunner {
     }
 
     private Product product(CrmScope s, String sku, String name, String price, String tax) {
-        return productService.create(s, new ProductRequest(sku, name, new BigDecimal(price), "USD",
-                new BigDecimal(tax), null, true));
+        return productService.create(s, new ProductRequest(sku, name, null, null, "pcs", null, null,
+                new BigDecimal(price), "USD", new BigDecimal(tax), null, true));
     }
 
     private Company company(CrmScope s, String name, String city, String state, String zip, String phone,

@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../../app/api/api_client.dart';
-import '../../app/config.dart';
 import '../../app/nav/transitions.dart';
 import '../../app/session/session.dart';
 import '../../app/theme/app_theme.dart';
+import '../../core/i18n/l10n_context.dart';
+import '../../core/widgets/language_sheet.dart';
 import '../home/home_page.dart';
 
 class LoginPage extends StatefulWidget {
@@ -16,8 +17,8 @@ class LoginPage extends StatefulWidget {
 
 class _LoginPageState extends State<LoginPage> {
   final _form = GlobalKey<FormState>();
-  final _email = TextEditingController(text: AppConfig.demoAccounts.first.email);
-  final _password = TextEditingController(text: AppConfig.demoPassword);
+  final _email = TextEditingController();
+  final _password = TextEditingController();
   bool _busy = false;
   bool _hidePassword = true;
   String? _error;
@@ -48,32 +49,37 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(24, 28, 24, 24),
+          padding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              Align(
+                alignment: Alignment.centerRight,
+                child: IconButton(
+                  tooltip: l.language,
+                  icon: const Icon(Icons.language, color: AppColors.brand),
+                  onPressed: () => showLanguageSheet(context),
+                ),
+              ),
               Container(
-                height: 150,
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(24),
-                  gradient: const LinearGradient(
-                    colors: [AppColors.brand, Color(0xFF5B8BFF)],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
+                  borderRadius: BorderRadius.circular(20),
+                  color: AppColors.brand,
                 ),
                 padding: const EdgeInsets.all(22),
-                child: const Column(
+                child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
-                    Icon(Icons.hub_outlined, color: Colors.white, size: 34),
-                    SizedBox(height: 10),
-                    Text('ayanlab CRM', style: TextStyle(color: Colors.white, fontSize: 26, fontWeight: FontWeight.w800)),
-                    Text('Sales, contacts and quotes in one place', style: TextStyle(color: Colors.white70)),
+                    const Icon(Icons.hub_outlined, color: Colors.white, size: 34),
+                    const SizedBox(height: 10),
+                    Text(l.appName,
+                        style: const TextStyle(color: Colors.white, fontSize: 26, fontWeight: FontWeight.w800)),
+                    Text(l.loginTagline, style: const TextStyle(color: Colors.white70)),
                   ],
                 ),
               ),
@@ -86,20 +92,20 @@ class _LoginPageState extends State<LoginPage> {
                       controller: _email,
                       keyboardType: TextInputType.emailAddress,
                       autocorrect: false,
-                      decoration: const InputDecoration(
-                        labelText: 'Email',
-                        prefixIcon: Icon(Icons.mail_outline),
+                      decoration: InputDecoration(
+                        labelText: l.fieldEmail,
+                        prefixIcon: const Icon(Icons.mail_outline),
                         filled: true,
                         fillColor: AppColors.surface,
                       ),
-                      validator: (v) => (v == null || !v.contains('@')) ? 'Enter a valid email' : null,
+                      validator: (v) => (v == null || !v.contains('@')) ? l.enterValidEmail : null,
                     ),
                     const SizedBox(height: 12),
                     TextFormField(
                       controller: _password,
                       obscureText: _hidePassword,
                       decoration: InputDecoration(
-                        labelText: 'Password',
+                        labelText: l.fieldPassword,
                         prefixIcon: const Icon(Icons.lock_outline),
                         filled: true,
                         fillColor: AppColors.surface,
@@ -108,7 +114,7 @@ class _LoginPageState extends State<LoginPage> {
                           onPressed: () => setState(() => _hidePassword = !_hidePassword),
                         ),
                       ),
-                      validator: (v) => (v == null || v.isEmpty) ? 'Enter your password' : null,
+                      validator: (v) => (v == null || v.isEmpty) ? l.enterPassword : null,
                       onFieldSubmitted: (_) => _submit(),
                     ),
                   ],
@@ -124,26 +130,7 @@ class _LoginPageState extends State<LoginPage> {
                 style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(50), backgroundColor: AppColors.brand),
                 child: _busy
                     ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-                    : const Text('Sign in', style: TextStyle(fontWeight: FontWeight.w700)),
-              ),
-              const SizedBox(height: 28),
-              const Text('Demo accounts', style: TextStyle(color: AppColors.muted, fontWeight: FontWeight.w600)),
-              const SizedBox(height: 10),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  for (final a in AppConfig.demoAccounts)
-                    ActionChip(
-                      avatar: const Icon(Icons.person_outline, size: 18),
-                      label: Text(a.label),
-                      tooltip: a.role,
-                      onPressed: () => setState(() {
-                        _email.text = a.email;
-                        _password.text = AppConfig.demoPassword;
-                      }),
-                    ),
-                ],
+                    : Text(l.signIn, style: const TextStyle(fontWeight: FontWeight.w700)),
               ),
             ],
           ),

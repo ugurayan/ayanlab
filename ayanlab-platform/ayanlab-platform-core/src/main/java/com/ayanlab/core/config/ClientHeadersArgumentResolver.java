@@ -37,18 +37,18 @@ public class ClientHeadersArgumentResolver implements HandlerMethodArgumentResol
             throw new IllegalStateException("HttpServletRequest is required to resolve client headers");
         }
 
-        String correlationId = requireHeader(request, ApiClientHeaders.CORRELATION_ID);
+        String correlationId = requireHeader(parameter, request, ApiClientHeaders.CORRELATION_ID);
         String appId = requireAppId
-                ? requireHeader(request, ApiClientHeaders.APP_ID)
+                ? requireHeader(parameter, request, ApiClientHeaders.APP_ID)
                 : optionalHeader(request, ApiClientHeaders.APP_ID);
-        String clientType = requireHeader(request, ApiClientHeaders.CLIENT_TYPE);
+        String clientType = requireHeader(parameter, request, ApiClientHeaders.CLIENT_TYPE);
         String language = request.getHeader(ApiClientHeaders.CLIENT_LANGUAGE);
 
         String refreshToken = requireTokens
-                ? requireHeader(request, ApiClientHeaders.CLIENT_REFRESH_TOKEN)
+                ? requireHeader(parameter, request, ApiClientHeaders.CLIENT_REFRESH_TOKEN)
                 : request.getHeader(ApiClientHeaders.CLIENT_REFRESH_TOKEN);
         String token = requireTokens
-                ? requireHeader(request, ApiClientHeaders.CLIENT_TOKEN)
+                ? requireHeader(parameter, request, ApiClientHeaders.CLIENT_TOKEN)
                 : request.getHeader(ApiClientHeaders.CLIENT_TOKEN);
 
         String profileId = request.getHeader(ApiClientHeaders.PROFILE_ID);
@@ -57,10 +57,15 @@ public class ClientHeadersArgumentResolver implements HandlerMethodArgumentResol
         return new ClientHeadersPayload(correlationId, appId, clientType, refreshToken, token, language, profileId, orgId);
     }
 
-    private static String requireHeader(HttpServletRequest request, String name) throws MissingRequestHeaderException {
+    /**
+     * Missing required headers must carry the parameter: a null {@link MethodParameter} makes
+     * {@code MissingRequestHeaderException} fail while building its message, which surfaces as a 403.
+     */
+    private static String requireHeader(MethodParameter parameter, HttpServletRequest request, String name)
+            throws MissingRequestHeaderException {
         String value = request.getHeader(name);
         if (!StringUtils.hasText(value)) {
-            throw new MissingRequestHeaderException(name, null);
+            throw new MissingRequestHeaderException(name, parameter);
         }
         return value;
     }

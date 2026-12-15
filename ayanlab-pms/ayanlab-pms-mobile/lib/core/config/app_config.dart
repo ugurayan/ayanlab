@@ -5,4 +5,4 @@ const String kPmsApiBase =
     String.fromEnvironment('PMS_API_BASE', defaultValue: 'http://localhost:8105/pms/api');
 
 const String kAuthApiBase =
-    String.fromEnvironment('AUTH_API_BASE', defaultValue: 'http://localhost:8102/core/api');
+    String.fromEnvironment('AUTH_API_BASE', defaultValue: 'http://localhost:8105/pms/api/auth');

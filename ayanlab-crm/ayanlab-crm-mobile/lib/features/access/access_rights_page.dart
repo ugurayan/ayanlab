@@ -5,6 +5,7 @@ import '../../app/data/crm_repo.dart';
 import '../../app/models/models.dart';
 import '../../app/theme/app_theme.dart';
 import '../../app/widgets/kit.dart';
+import '../../core/i18n/l10n_context.dart';
 
 /// Who may access one record: owner, then editors and readers chosen from all users, departments and users.
 class AccessRightsPage extends StatefulWidget {
@@ -121,13 +122,13 @@ class _AccessRightsPageState extends State<AccessRightsPage> with SingleTickerPr
     return Scaffold(
       appBar: AppBar(
         iconTheme: const IconThemeData(color: AppColors.access),
-        title: const Text('Access Rights'),
+        title: Text(context.l10n.accessRightsTitle),
         actions: [
           TextButton(
             onPressed: _loading || _saving ? null : _save,
             child: _saving
                 ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                : const Text('Save', style: TextStyle(color: AppColors.access, fontWeight: FontWeight.w700)),
+                : Text(context.l10n.save, style: const TextStyle(color: AppColors.access, fontWeight: FontWeight.w700)),
           ),
         ],
       ),
@@ -139,11 +140,11 @@ class _AccessRightsPageState extends State<AccessRightsPage> with SingleTickerPr
                   children: [
                     ListTile(
                       title: Text(widget.title, style: const TextStyle(color: AppColors.muted)),
-                      subtitle: const Text('Record'),
+                      subtitle: Text(context.l10n.recordLabel),
                     ),
                     ListTile(
                       leading: const Icon(Icons.badge_outlined, color: AppColors.muted),
-                      title: const Text('Owner'),
+                      title: Text(context.l10n.ownerLabel),
                       trailing: Text(_owner, style: const TextStyle(color: AppColors.muted)),
                     ),
                     Container(height: 10, color: AppColors.surface),
@@ -153,21 +154,21 @@ class _AccessRightsPageState extends State<AccessRightsPage> with SingleTickerPr
                       labelColor: AppColors.access,
                       unselectedLabelColor: AppColors.muted,
                       indicatorColor: AppColors.access,
-                      tabs: const [Tab(text: 'Editors'), Tab(text: 'Readers')],
+                      tabs: [Tab(text: context.l10n.editors), Tab(text: context.l10n.readers)],
                     ),
                     _GrantRow(
-                      label: 'All users',
+                      label: context.l10n.allUsers,
                       checked: _active.contains(const _Grant('ALL', null)),
                       onChanged: (v) => _toggle(const _Grant('ALL', null), v),
                     ),
-                    const SectionLabel('Departments'),
+                    SectionLabel(context.l10n.navDepartments),
                     for (final d in _departments)
                       _GrantRow(
                         label: d.name,
                         checked: _active.contains(_Grant('DEPARTMENT', d.id)),
                         onChanged: (v) => _toggle(_Grant('DEPARTMENT', d.id), v),
                       ),
-                    const SectionLabel('Users'),
+                    SectionLabel(context.l10n.navUsers),
                     for (final m in _members)
                       _GrantRow(
                         label: m.displayName,

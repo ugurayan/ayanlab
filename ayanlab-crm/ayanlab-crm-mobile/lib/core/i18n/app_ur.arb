@@ -1,6 +1,482 @@
 {
   "@@locale": "ur",
-  "appName": "AyanLab CRM",
+  "appName": "ayanlab CRM",
+  "loginTagline": "سیلز، رابطے اور قیمتیں ایک جگہ پر",
+  "fieldEmail": "ای میل",
+  "fieldPassword": "پاس ورڈ",
+  "enterValidEmail": "ایک درست ای میل درج کریں۔",
+  "enterPassword": "اپنا پاس ورڈ درج کریں۔",
+  "signIn": "سائن ان کریں۔",
+  "demoAccounts": "ڈیمو اکاؤنٹس",
+  "language": "زبان",
+  "systemDefault": "سسٹم ڈیفالٹ",
+  "logout": "لاگ آؤٹ کریں۔",
+  "fieldRequired": "{label} درکار ہے۔",
+  "@fieldRequired": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "drawerSearch": "تلاش کریں۔",
+  "roleMember": "ممبر",
+  "navHome": "گھر",
+  "navQuotes": "اقتباسات",
+  "navOrders": "کسٹمر آرڈرز",
+  "navOpportunities": "مواقع",
+  "navLeads": "لیڈز",
+  "navContracts": "معاہدے",
+  "navContacts": "رابطے۔",
+  "navCompanies": "کمپنیاں",
+  "navProducts": "مصنوعات",
+  "navTags": "ٹیگز",
+  "navActivities": "سرگرمیاں",
+  "navFeed": "نیوز فیڈ",
+  "navGoals": "گولز",
+  "navTickets": "ہیلپ ڈیسک",
+  "navForms": "فارم",
+  "navUsers": "صارفین",
+  "navDepartments": "محکمے",
+  "navAccessProfiles": "پروفائلز تک رسائی حاصل کریں۔",
+  "navSettings": "ترتیبات",
+  "groupOverview": "جائزہ",
+  "groupSales": "سیلز",
+  "groupDatabase": "ڈیٹا بیس",
+  "groupWorkspace": "ورک اسپیس",
+  "groupService": "سروس",
+  "groupGeneral": "جنرل",
+  "groupOther": "دیگر",
+  "homeHello": "ہیلو، {name}",
+  "@homeHello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeFullAccess": "Full access · {role}",
+  "@homeFullAccess": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "homeRestricted": "آپ کے رسائی پروفائل میں {count} ماڈیولز",
+  "@homeRestricted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeYourModules": "آپ کے ماڈیولز",
+  "homeNoModules": "آپ کی رسائی پروفائل میں ابھی تک کوئی ماڈیول شامل نہیں ہے۔ اپنی کمپنی کے منتظم سے پوچھیں۔",
+  "refresh": "ریفریش کریں۔",
+  "kpiOpenPipeline": "کھلی پائپ لائن",
+  "kpiWeighted": "وزنی پائپ لائن",
+  "kpiWon": "وون ویلیو",
+  "kpiOpenQuotes": "کوٹس کھولیں۔",
+  "kpiOrdersMonth": "اس مہینے کے آرڈرز",
+  "kpiContacts": "رابطے۔",
+  "errorGeneric": "کچھ غلط ہو گیا۔",
+  "tryAgain": "دوبارہ کوشش کریں۔",
+  "errorNoServer": "سرور تک نہیں پہنچ سکتا۔ چیک کریں کہ بیک اینڈ چل رہا ہے۔",
+  "errorNoPermission": "آپ کی رسائی کا پروفائل اس کارروائی کی اجازت نہیں دیتا ہے۔",
+  "errorRequestFailed": "درخواست ناکام ہوگئی ({code})۔",
+  "@errorRequestFailed": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingHere": "یہاں ابھی تک کچھ نہیں ہے۔",
+  "noMatches": "کوئی مماثلت نہیں۔",
+  "untitled": "(بلا عنوان)",
+  "noName": "(کوئی نام نہیں)",
+  "all": "تمام",
+  "search": "تلاش کریں۔",
+  "save": "محفوظ کریں۔",
+  "cancel": "منسوخ کریں۔",
+  "delete": "حذف کریں۔",
+  "edit": "ترمیم کریں۔",
+  "add": "شامل کریں۔",
+  "done": "ہو گیا۔",
+  "none": "کوئی نہیں۔",
+  "nothingFound": "کچھ نہیں ملا",
+  "yes": "ہاں",
+  "no": "نمبر",
+  "inactive": "غیر فعال",
+  "published": "شائع ہوا۔",
+  "draft": "ڈرافٹ",
+  "star": "ستارہ",
+  "unstar": "ستارہ ہٹا دیں۔",
+  "starred": "ستارے والا",
+  "starredOnly": "صرف ستارے والے",
+  "send": "بھیجیں۔",
+  "manageTags": "ٹیگز کا نظم کریں۔",
+  "settingsTitle": "ترتیبات",
+  "settingsAccess": "رسائی",
+  "settingsAccessFull": "اپنے کردار کے لیے مکمل رسائی\nآپ کے رسائی پروفائل کے ذریعے ⟦7⟧⟪0⟫ ماڈیولز",
+  "settingsAccessProfile": "آپ کے رسائی پروفائل کے ذریعے {count} ماڈیولز",
+  "@settingsAccessProfile": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sectionAccounts": "اکاؤنٹس",
+  "sectionNotes": "نوٹس",
+  "sectionOther": "دیگر",
+  "addLocationToNotes": "نوٹس میں مقام شامل کریں۔",
+  "sendFeedback": "تاثرات بھیجیں۔",
+  "notificationSettings": "اطلاع کی ترتیبات",
+  "notificationSettingsHint": "اطلاعات موصول کرنے کے لیے، iOS ترتیبات ایپ میں ayanlab CRM کے لیے اطلاعات کی اجازت دیں۔",
+  "feedbackTitle": "تاثرات",
+  "feedbackHint": "یہاں اپنے تبصرے درج کریں۔",
+  "feedbackSent": "شکریہ — تاثرات بھیجے گئے۔",
+  "sectionAccessRights": "رسائی کے حقوق",
+  "whoMayAccess": "اس ریکارڈ تک کون رسائی حاصل کر سکتا ہے؟",
+  "sectionOtherInfo": "دیگر معلومات",
+  "sectionAddress": "پتہ",
+  "sectionLocation": "مقام",
+  "sectionCustomer": "کسٹمر",
+  "sectionName": "نام",
+  "sectionContact": "رابطہ کریں۔",
+  "sectionContactDetails": "رابطہ کی تفصیلات",
+  "sectionBusinessAddress": "کاروباری پتہ",
+  "sectionCompany": "کمپنی",
+  "sectionProduct": "پروڈکٹ",
+  "sectionProfile": "پروفائل",
+  "sectionPeople": "لوگ",
+  "sectionOrders": "آرڈرز",
+  "sectionOrderItems": "آئٹمز آرڈر کریں۔",
+  "sectionOpportunity": "موقع",
+  "sectionTotalPrice": "کل قیمت",
+  "fieldName": "نام",
+  "fieldDescription": "تفصیل",
+  "fieldNotes": "نوٹس",
+  "fieldSubject": "موضوع",
+  "fieldQuantity": "مقدار",
+  "fieldUnitPrice": "یونٹ کی قیمت",
+  "fieldProduct": "پروڈکٹ",
+  "fieldCompany": "کمپنی",
+  "fieldCustomer": "کسٹمر",
+  "fieldPrimaryContact": "بنیادی رابطہ",
+  "fieldCurrency": "کرنسی",
+  "fieldStatus": "حیثیت",
+  "fieldStage": "مرحلہ",
+  "fieldDetails": "تفصیلات",
+  "fieldProbability": "امکان",
+  "fieldCity": "شہر",
+  "fieldCountry": "ملک",
+  "fieldPostalCode": "پوسٹل کوڈ",
+  "fieldStateRegion": "ریاست/علاقہ",
+  "fieldWebsite": "ویب سائٹ",
+  "fieldWorkPhone": "ورک فون",
+  "fieldMobilePhone": "موبائل فون",
+  "fieldFax": "فیکس",
+  "fieldAddress": "پتہ",
+  "fieldAddressLine": "ایڈریس لائن",
+  "fieldBusinessAddress": "کاروباری پتہ",
+  "fieldBusinessEmail": "کاروباری ای میل",
+  "fieldPaymentDueDays": "ادائیگی کے واجب الادا دن",
+  "fieldCodeOptional": "کوڈ (اختیاری)",
+  "fieldActive": "فعال",
+  "fieldSku": "SKU",
+  "fieldTaxRate": "ٹیکس کی شرح %",
+  "fieldTaxNo": "ٹیکس نمبر",
+  "fieldTradingName": "تجارتی نام",
+  "fieldCompanyName": "کمپنی کا نام",
+  "fieldWhatsapp": "WhatsApp",
+  "fieldWorkFax": "ورک فیکس",
+  "fieldFirstName": "پہلا نام",
+  "fieldLastName": "آخری نام",
+  "fieldJobTitle": "ملازمت کا عنوان",
+  "fieldDueDate": "مقررہ تاریخ",
+  "fieldOrderDate": "آرڈر کی تاریخ",
+  "fieldExpectedAmount": "متوقع رقم",
+  "fieldExpectedClosingDate": "متوقع اختتامی تاریخ",
+  "fieldOpportunityName": "موقع کا نام",
+  "fieldRelatedOpportunity": "متعلقہ موقع",
+  "fieldDiscount": "ڈسکاؤنٹ",
+  "fieldDiscountType": "ڈسکاؤنٹ کی قسم",
+  "fieldPricesAre": "قیمتیں ہیں۔",
+  "priceExclTax": "Excl ٹیکس",
+  "priceInclTax": "بشمول ٹیکس",
+  "discountPercent": "%",
+  "discountAmount": "Amount",
+  "labelSubtotal": "ذیلی کل",
+  "labelEstimatedTotal": "تخمینی کل\nجب آپ بچت کرتے ہیں تو ⟦5⟧ ٹیکس اور حتمی کل کا حساب سرور کے ذریعے دوبارہ لگایا جاتا ہے۔",
+  "taxNotice": "جب آپ بچت کرتے ہیں تو سرور کے ذریعہ ٹیکس اور حتمی کل کا دوبارہ حساب لگایا جاتا ہے۔",
+  "statOpen": "Open",
+  "statOpenValue": "اوپن ویلیو",
+  "fullAccess": "مکمل رسائی",
+  "fullAccessHint": "ہر ماڈیول جس کی کردار اجازت دیتا ہے۔",
+  "profileFallback": "پروفائل",
+  "ownerLabel": "مالک",
+  "recordLabel": "ریکارڈ",
+  "accessRightsTitle": "رسائی کے حقوق",
+  "editors": "ایڈیٹرز",
+  "readers": "قارئین",
+  "allUsers": "تمام صارفین",
+  "chooseCustomerFirst": "پہلے ایک گاہک کا انتخاب کریں۔",
+  "chooseProduct": "ایک پروڈکٹ کا انتخاب کریں۔",
+  "chooseProductOptional": "اختیاری — یا نیچے اپنی مرضی کے مطابق آئٹم ٹائپ کریں۔",
+  "addItem": "آئٹم شامل کریں۔",
+  "itemLabel": "آئٹم",
+  "addNewItem": "نیا آئٹم شامل کریں۔",
+  "addNewTitle": "نیا عنوان شامل کریں۔",
+  "sectionTitle": "سیکشن کا عنوان",
+  "sectionTitleHint": "e.g. تنصیب",
+  "detailContact": "رابطہ کریں۔",
+  "detailEmail": "ای میل",
+  "detailPhone": "فون",
+  "detailSource": "ماخذ",
+  "detailRating": "درجہ بندی",
+  "detailEstimatedValue": "تخمینی قدر",
+  "detailStatus": "حیثیت",
+  "detailType": "قسم",
+  "detailDue": "واجب الادا",
+  "detailDurationMinutes": "دورانیہ (منٹ)",
+  "detailNotes": "نوٹس",
+  "detailPriority": "ترجیح",
+  "detailCategory": "زمرہ",
+  "detailDescription": "تفصیل",
+  "detailStart": "شروع کریں۔",
+  "detailEnd": "اختتام",
+  "detailValue": "قدر",
+  "detailMetric": "میٹرک",
+  "detailPeriod": "دورانیہ",
+  "detailTarget": "ہدف",
+  "detailActive": "فعال",
+  "detailPublished": "شائع ہوا۔",
+  "detailPosted": "پوسٹ کیا گیا۔",
+  "detailMessage": "پیغام",
+  "likesCount": "{count} پسند کرتا ہے۔",
+  "@likesCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "commentsCount": "{count} تبصرے۔",
+  "@commentsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "newCompany": "نئی کمپنی",
+  "editCompany": "کمپنی میں ترمیم کریں۔",
+  "noCompanies": "ابھی تک کوئی کمپنی نہیں ہے۔",
+  "searchCompanies": "کمپنیاں تلاش کریں۔",
+  "deleteCompanyTitle": "کمپنی کو حذف کریں؟",
+  "companyWillBeRemoved": "{name} ہٹا دیا جائے گا۔",
+  "@companyWillBeRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companyLogo": "کمپنی کا لوگو",
+  "publishToFeed": "اسے نیوز فیڈ پر شائع کریں۔",
+  "newContact": "نیا رابطہ",
+  "editContact": "رابطے میں ترمیم کریں۔",
+  "addContact": "رابطہ شامل کریں۔",
+  "noContacts": "ابھی تک کوئی رابطہ نہیں ہے۔",
+  "addFirstContact": "لوگوں کو ٹریک کرنا شروع کرنے کے لیے اپنا پہلا رابطہ شامل کریں۔",
+  "searchContactsHint": "نام، عنوان، کمپنی یا ای میل",
+  "contactTitle": "رابطہ کریں۔",
+  "deleteContactTitle": "رابطہ حذف کریں؟",
+  "contactWillBeRemoved": "{name} CRM سے ہٹا دیا جائے گا۔",
+  "@contactWillBeRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "newQuote": "نیا اقتباس",
+  "addNewQuote": "نیا اقتباس شامل کریں۔",
+  "noQuotesFound": "کوئی اقتباسات نہیں ملے۔",
+  "quoteFallback": "اقتباس",
+  "editQuote": "اقتباس میں ترمیم کریں۔",
+  "createQuote": "اقتباس بنائیں",
+  "quoteNeedsRelated": "ایک اقتباس کے لیے متعلقہ موقع اور صارف کی ضرورت ہے۔",
+  "statusAll": "تمام",
+  "statusDraft": "ڈرافٹ",
+  "statusSent": "بھیجا گیا۔",
+  "statusAccepted": "قبول کر لیا گیا۔",
+  "statusRejected": "مسترد کر دیا گیا۔",
+  "statusExpired": "میعاد ختم ہو گئی۔",
+  "newOrder": "نیا آرڈر",
+  "openOrders": "اوپن آرڈرز",
+  "allOrders": "تمام آرڈرز",
+  "noOrdersHere": "یہاں کوئی آرڈر نہیں ہے۔",
+  "ordersEmptyHint": "اقتباس قبول یا براہ راست تخلیق ہونے کے بعد آرڈرز یہاں ظاہر ہوتے ہیں۔",
+  "orderFallback": "آرڈر",
+  "newCustomerOrder": "نیا کسٹمر آرڈر",
+  "statusNew": "نیا",
+  "statusConfirmed": "تصدیق شدہ",
+  "statusShipped": "بھیج دیا گیا۔",
+  "statusClosed": "Closed",
+  "statusCancelled": "منسوخ ہو گیا۔",
+  "newOpportunity": "نیا موقع",
+  "noOpportunities": "ابھی تک کوئی مواقع نہیں ہیں۔",
+  "opportunitiesEmptyHint": "مواقع آپ کی فروخت کے مراحل کے ذریعے سودوں کو ٹریک کرتے ہیں۔",
+  "editOpportunity": "ترمیم کا موقع",
+  "createOpportunity": "موقع پیدا کریں۔",
+  "currencyUsd": "US ڈالر",
+  "currencyEur": "یورو",
+  "currencyGbp": "برطانوی پاؤنڈ",
+  "currencyTry": "ترکش لیرا",
+  "newProduct": "نئی پروڈکٹ",
+  "editProduct": "پروڈکٹ میں ترمیم کریں۔",
+  "noProducts": "ابھی تک کوئی پروڈکٹ نہیں ہے۔",
+  "productSearchHint": "نام یا SKU",
+  "tagInputHint": "یہاں ایک ٹیگ ٹائپ کریں اور واپسی پر ٹیپ کریں۔",
+  "noTags": "ابھی تک کوئی ٹیگ نہیں ہیں۔",
+  "tagsEmptyHint": "ٹیگز آپ کو رابطوں، کمپنیوں اور سودے گروپ کرنے میں مدد کرتے ہیں۔",
+  "newProfile": "نیا پروفائل",
+  "editProfile": "پروفائل میں ترمیم کریں۔",
+  "noAccessProfiles": "پروفائلز تک رسائی نہیں ہے۔",
+  "accessProfilesEmptyHint": "پروفائل کے بغیر صارف ہر ماڈیول کو دیکھتا ہے جس کی ان کے کردار کی اجازت ہوتی ہے۔",
+  "chooseAtLeastOneModule": "کم از کم ایک ماڈیول منتخب کریں۔",
+  "profileSummary": "{modules} ماڈیولز · {members} اراکین",
+  "@profileSummary": {
+    "placeholders": {
+      "modules": {
+        "type": "String"
+      },
+      "members": {
+        "type": "String"
+      }
+    }
+  },
+  "newDepartment": "نیا شعبہ",
+  "editDepartment": "محکمہ میں ترمیم کریں۔",
+  "noDepartments": "ابھی تک کوئی شعبہ نہیں ہے۔",
+  "noUsers": "ابھی تک کوئی صارف نہیں ہے۔",
+  "usersEmptyHint": "صارفین پلیٹ فارم سائن اپ کے ذریعے شامل ہوتے ہیں اور یہاں ظاہر ہوتے ہیں۔",
+  "usersTapHint": "کسی صارف کو ایکسیس پروفائل تبدیل کرنے کے لیے تھپتھپائیں جو ان کے ماڈیولز کو محدود کرتا ہے۔\n⟪0⟫ کے لیے ⟦24⟧ رسائی پروفائل",
+  "accessProfileFor": "{name} کے لیے پروفائل تک رسائی حاصل کریں",
+  "@accessProfileFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "actNewActivity": "نئی سرگرمی",
+  "actType": "سرگرمی کی قسم",
+  "actKindTask": "ٹاسک",
+  "actKindCall": "کال کریں۔",
+  "actKindMeeting": "ملاقات",
+  "actKindVisit": "ملاحظہ کریں۔",
+  "actKindEvent": "ایونٹ",
+  "actKindOther": "دیگر",
+  "actSubject": "موضوع",
+  "actSubjectRequired": "موضوع درکار ہے۔",
+  "actDetails": "تفصیلات",
+  "actAssignedTo": "تفویض کردہ",
+  "actAssigneeRequired": "کم از کم ایک تفویض کا انتخاب کریں۔",
+  "actNoMembers": "کوئی ٹیم ممبر دستیاب نہیں ہے۔ سرگرمی آپ کو تفویض کی جائے گی۔",
+  "actScheduledStart": "طے شدہ آغاز",
+  "actShowTime": "دن کا وقت دکھائیں۔",
+  "actDueDate": "مقررہ تاریخ",
+  "actRepeat": "دہرائیں۔",
+  "actRepeatNone": "نہ دہرائیں۔",
+  "actRepeatDaily": "روزانہ",
+  "actRepeatWeekly": "ہفتہ وار",
+  "actRepeatMonthly": "ماہانہ",
+  "actRepeatYearly": "سالانہ",
+  "actPrimaryRelation": "بنیادی رشتہ (گاہک)",
+  "actCompanyBadge": "کمپنی",
+  "actContactBadge": "رابطہ کریں۔",
+  "actSeparatePerRelation": "ہر بنیادی رشتے کے لیے الگ الگ سرگرمیاں بنائیں",
+  "actChecklist": "چیک لسٹ",
+  "actChecklistHint": "ایک چیک لسٹ آئٹم شامل کریں۔",
+  "actAddItem": "شامل کریں۔",
+  "actRelations": "تعلقات",
+  "actRelationCount": "{count} منسلک",
+  "@actRelationCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "actSaved": "سرگرمی محفوظ ہو گئی۔",
+  "prodBrand": "برانڈ",
+  "prodModel": "ماڈل",
+  "prodMeasurementUnit": "پیمائش کی اکائی",
+  "prodCategory": "مصنوعات کا زمرہ",
+  "prodNoCategory": "کوئی زمرہ نہیں۔",
+  "prodCreateCategory": "ایک نئی پروڈکٹ کیٹیگری بنائیں",
+  "prodNewCategoryName": "زمرہ کا نام",
+  "prodImageNote": "مصنوعات کی تصاویر ویب ایپ پر شامل کی جاتی ہیں۔",
+  "presenceAvailable": "دستیاب",
+  "presenceBusy": "مصروف",
+  "presenceInMeeting": "میٹنگ میں",
+  "presenceNotAvailable": "دستیاب نہیں ہے۔",
+  "presenceSetStatus": "اپنا سٹیٹس سیٹ کریں۔",
+  "presenceSoundHint": "چیٹ کی آواز صرف اس وقت چلتی ہے جب آپ کی حیثیت دستیاب ہو۔",
+  "inboxNotifications": "اطلاعات",
+  "inboxNoNotifications": "کوئی نئی اطلاعات نہیں ہیں۔",
+  "inboxMarkRead": "بطور پڑھا ہوا نشان زد کریں۔",
+  "inboxMarkAllRead": "سبھی کو پڑھا ہوا نشان زد کریں۔",
+  "inboxExpiresOn": "{date} تک دکھایا گیا",
+  "@inboxExpiresOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxChat": "چیٹ",
+  "inboxTeam": "ٹیم",
+  "inboxMailbox": "میل باکس",
+  "inboxOnline": "آن لائن",
+  "inboxOffline": "آف لائن",
+  "inboxNoColleagues": "ابھی تک بات کرنے کے لیے کوئی ساتھی نہیں ہے۔",
+  "inboxChatHint": "ایک پیغام لکھیں…",
+  "inboxSend": "بھیجیں۔",
+  "inboxNoMessages": "ابھی تک کوئی پیغامات نہیں ہیں۔",
+  "inboxFolderInbox": "ان باکس",
+  "inboxFolderSent": "بھیجا گیا۔",
+  "inboxCompose": "نیا پیغام",
+  "inboxReply": "جواب دیں۔",
+  "inboxDelete": "حذف کریں۔",
+  "inboxSubject": "موضوع",
+  "inboxBody": "پیغام",
+  "inboxRecipients": "To",
+  "inboxRecipientRequired": "کم از کم ایک وصول کنندہ کا انتخاب کریں۔",
+  "inboxBodyRequired": "ایک پیغام لکھیں۔",
+  "inboxNoSubject": "(کوئی موضوع نہیں)",
+  "inboxFrom": "From",
+  "inboxTo": "To",
+  "inboxUnknown": "نامعلوم ممبر",
+  "inboxNew": "نیا",
+  "retentionTitle": "درون ایپ اطلاع کا دورانیہ",
+  "retentionSubtitle": "اوپر دائیں پینل میں نئی اطلاعات کتنی دیر تک رہتی ہیں۔",
+  "retentionHint": "ایک نیا نوٹیفکیشن پینل میں کئی دنوں تک رہتا ہے جب تک کہ کوئی اسے پہلے نہ پڑھے۔ اب سے تخلیق کردہ اطلاعات پر لاگو ہوتا ہے۔",
+  "retentionDays": "پینل میں دن",
+  "retentionRange": "1 سے {max} تک دنوں کی پوری تعداد درج کریں۔",
+  "@retentionRange": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "retentionSaved": "محفوظ ہو گیا۔",
   "tabHome": "گھر",
   "tabSearch": "دریافت کریں۔",
   "tabNotifications": "اطلاعات",
@@ -12,7 +488,6 @@
   "confirmPasswordHint": "پاس ورڈ کی تصدیق کریں۔",
   "phoneHint": "فون",
   "nameHint": "پورا نام",
-  "signIn": "سائن ان کریں۔",
   "signUp": "سائن اپ کریں۔",
   "forgotPassword": "پاس ورڈ بھول گئے؟",
   "noAccountPrompt": "کیا آپ کا اکاؤنٹ نہیں ہے؟",
@@ -36,7 +511,9 @@
   "homeGreeting": "واپس خوش آمدید، {name}",
   "@homeGreeting": {
     "placeholders": {
-      "name": {}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "homeQuickActions": "فوری کارروائیاں",
@@ -50,11 +527,7 @@
   "profileEdit": "پروفائل میں ترمیم کریں۔",
   "profileMemberSince": "تب سے ممبر",
   "editProfileTitle": "پروفائل میں ترمیم کریں۔",
-  "save": "محفوظ کریں۔",
   "changePhoto": "تصویر تبدیل کریں۔",
-  "settingsTitle": "ترتیبات",
-  "language": "زبان",
-  "systemDefault": "سسٹم ڈیفالٹ",
   "theme": "تھیم",
   "themeLight": "روشنی",
   "themeDark": "اندھیرا",
@@ -72,6 +545,5 @@
   "termsTitle": "سروس کی شرائط",
   "termsBody": "یہ سروس ٹیکسٹ کی فرضی شرائط ہے۔ اصلی مواد بعد میں شامل کیا جائے گا۔",
   "privacyTitle": "رازداری کی پالیسی",
-  "logout": "لاگ آؤٹ کریں۔",
   "mockNotice": "فرضی ڈیٹا — کوئی API کنکشن نہیں۔"
 }

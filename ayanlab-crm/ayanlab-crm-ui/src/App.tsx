@@ -1,9 +1,13 @@
-import { useState, type ReactNode } from "react";
-import { loadSession, saveSession } from "./api";
+import { useEffect, useState, type ReactNode } from "react";
+import { api, loadSession, saveSession } from "./api";
 import type { Session } from "./types";
+import { useT } from "./i18n/locale";
+import { NAV, LABEL_KEY, type PageKey } from "./nav";
+import { Topbar } from "./components/Topbar";
 import { Login } from "./pages/Login";
 import { Dashboard } from "./pages/Dashboard";
-import { Companies, Contacts, Products } from "./pages/Sales";
+import { Companies, Contacts } from "./pages/Sales";
+import { Products } from "./pages/Products";
 import { Opportunities } from "./pages/Pipeline";
 import { Quotes, Orders } from "./pages/Documents";
 import { Team, Reminders } from "./pages/Team";
@@ -13,48 +17,36 @@ import { Leads, Activities, Contracts } from "./pages/Leads";
 import { Helpdesk, Feed } from "./pages/Helpdesk";
 import { Forms, Goals } from "./pages/Forms";
 import { ControlPanel } from "./pages/ControlPanel";
-
-type PageKey = "dashboard" | "feed" | "companies" | "contacts" | "leads" | "opportunities" | "quotes" | "orders" | "contracts" | "products" | "activities" | "reports" | "reminders" | "tickets" | "forms" | "goals" | "team" | "control" | "settings";
-
-interface NavItem { key: PageKey; label: string; icon: string; read?: string }
-
-const NAV: { section: string; items: NavItem[] }[] = [
-  { section: "Overview", items: [
-    { key: "dashboard", label: "Dashboard", icon: "◎", read: "crm:dashboard:read" },
-    { key: "feed", label: "News feed", icon: "✉", read: "crm:feed:read" },
-    { key: "reports", label: "Reports", icon: "▥", read: "crm:reports:read" },
-    { key: "reminders", label: "Reminders", icon: "◷", read: "crm:reminders:read" }
-  ] },
-  { section: "Sales", items: [
-    { key: "leads", label: "Leads", icon: "◌", read: "crm:leads:read" },
-    { key: "opportunities", label: "Opportunities", icon: "◈", read: "crm:opportunities:read" },
-    { key: "quotes", label: "Quotes", icon: "▤", read: "crm:quotes:read" },
-    { key: "orders", label: "Orders", icon: "▦", read: "crm:orders:read" },
-    { key: "contracts", label: "Contracts", icon: "▧", read: "crm:contracts:read" },
-    { key: "activities", label: "Activities", icon: "☑", read: "crm:activities:read" },
-    { key: "products", label: "Products", icon: "▢", read: "crm:products:read" }
-  ] },
-  { section: "Database", items: [
-    { key: "companies", label: "Companies", icon: "▣", read: "crm:companies:read" },
-    { key: "contacts", label: "Contacts", icon: "◉", read: "crm:contacts:read" }
-  ] },
-  { section: "Service & tools", items: [
-    { key: "tickets", label: "Helpdesk", icon: "⚑", read: "crm:tickets:read" },
-    { key: "forms", label: "Forms", icon: "≡", read: "crm:forms:read" },
-    { key: "goals", label: "Goals", icon: "◎", read: "crm:goals:read" }
-  ] },
-  { section: "Workspace", items: [
-    { key: "team", label: "Team", icon: "◐", read: "crm:members:read" },
-    { key: "control", label: "Control panel", icon: "⚙", read: "crm:settings:read" },
-    { key: "settings", label: "My settings", icon: "◦" }
-  ] }
-];
+import { Messages } from "./pages/Messages";
+import { Notes } from "./pages/Notes";
+import { Icon } from "./components/Icon";
+import { useChatSound } from "./presence";
 
 export default function App() {
+  const { t } = useT();
   const [session, setSession] = useState<Session | null>(() => loadSession());
   const [page, setPage] = useState<PageKey>("dashboard");
+  const [navOpen, setNavOpen] = useState(false);
+
+  // Presence: this signed-in tab is online while it sends a heartbeat (every 30 seconds).
+  useEffect(() => {
+    if (!session) return;
+    const beat = () => api("/crm/api/presence/heartbeat", { method: "POST" }, session).catch(() => undefined);
+    beat();
+    const id = window.setInterval(beat, 30_000);
+    return () => window.clearInterval(id);
+  }, [session]);
+
+  // Chat alert: plays a sound for new messages only while the member's status is Available.
+  useChatSound(session);
 
   if (!session) return <Login onLogin={setSession} />;
+
+  // On small screens the sidebar is a drawer; picking a page closes it.
+  const navigate = (p: PageKey) => {
+    setPage(p);
+    setNavOpen(false);
+  };
 
   const can = (perm?: string) => !perm || session.permissions.includes(perm);
   const logout = () => {
@@ -81,18 +73,21 @@ export default function App() {
     case "forms": content = <Forms session={session} />; break;
     case "goals": content = <Goals session={session} />; break;
     case "control": content = <ControlPanel session={session} />; break;
+    case "messages": content = <Messages session={session} />; break;
+    case "notes": content = <Notes session={session} />; break;
     case "team": content = <Team session={session} />; break;
     case "settings": content = <Settings session={session} />; break;
   }
 
   return (
     <div className="app">
-      <aside className="sidebar">
+      <div className={`nav-backdrop${navOpen ? " open" : ""}`} onClick={() => setNavOpen(false)} aria-hidden="true" />
+      <aside className={`sidebar${navOpen ? " open" : ""}`}>
         <div className="brand">
           <div className="brand-mark">AY</div>
           <div>
-            <strong>AyanLab CRM</strong>
-            <span className="muted small">US market</span>
+            <strong>{t("app.name")}</strong>
+            <span className="muted small">{t("app.region")}</span>
           </div>
         </div>
         {NAV.map((group) => {
@@ -100,11 +95,11 @@ export default function App() {
           if (items.length === 0) return null;
           return (
             <nav key={group.section}>
-              <span className="nav-section">{group.section}</span>
+              <span className="nav-section">{t(group.section)}</span>
               {items.map((item) => (
-                <button key={item.key} className={`nav-item${page === item.key ? " active" : ""}`} onClick={() => setPage(item.key)}>
-                  <span className="nav-icon">{item.icon}</span>
-                  {item.label}
+                <button key={item.key} className={`nav-item${page === item.key ? " active" : ""}`} onClick={() => navigate(item.key)}>
+                  <span className="nav-icon"><Icon name={item.icon} size={18} /></span>
+                  {t(LABEL_KEY[item.key])}
                 </button>
               ))}
             </nav>
@@ -116,10 +111,13 @@ export default function App() {
             <strong>{session.name}</strong>
             <span className="muted small">{session.roles.join(", ").replace(/_/g, " ").toLowerCase() || session.email}</span>
           </div>
-          <button className="icon-btn" onClick={logout} title="Sign out">⎋</button>
+          <button className="icon-btn" onClick={logout} title={t("common.signOut")} aria-label={t("common.signOut")}><Icon name="logout" /></button>
         </div>
       </aside>
-      <main className="content">{content}</main>
+      <div className="main-col">
+        <Topbar session={session} can={can} onNavigate={navigate} onMenu={() => setNavOpen((o) => !o)} />
+        <main className="content">{content}</main>
+      </div>
     </div>
   );
 }

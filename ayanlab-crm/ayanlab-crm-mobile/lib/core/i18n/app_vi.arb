@@ -1,6 +1,482 @@
 {
   "@@locale": "vi",
-  "appName": "AyanLab CRM",
+  "appName": "ayanlab CRM",
+  "loginTagline": "Bán hàng, liên hệ và báo giá ở một nơi",
+  "fieldEmail": "Email",
+  "fieldPassword": "Mật khẩu",
+  "enterValidEmail": "Nhập email hợp lệ",
+  "enterPassword": "Nhập mật khẩu của bạn",
+  "signIn": "Đăng nhập",
+  "demoAccounts": "Tài khoản demo",
+  "language": "Ngôn ngữ",
+  "systemDefault": "Mặc định hệ thống",
+  "logout": "Đăng xuất",
+  "fieldRequired": "{label} là bắt buộc",
+  "@fieldRequired": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "drawerSearch": "Tìm kiếm",
+  "roleMember": "Thành viên",
+  "navHome": "Trang chủ",
+  "navQuotes": "Trích dẫn",
+  "navOrders": "Đơn đặt hàng của khách hàng",
+  "navOpportunities": "Cơ hội",
+  "navLeads": "Dẫn đầu",
+  "navContracts": "Hợp đồng",
+  "navContacts": "Liên hệ",
+  "navCompanies": "Công ty",
+  "navProducts": "Sản phẩm",
+  "navTags": "Thẻ",
+  "navActivities": "Hoạt động",
+  "navFeed": "Bản tin",
+  "navGoals": "Mục tiêu",
+  "navTickets": "Bàn trợ giúp",
+  "navForms": "Biểu mẫu",
+  "navUsers": "Người dùng",
+  "navDepartments": "Các phòng ban",
+  "navAccessProfiles": "Truy cập hồ sơ",
+  "navSettings": "Cài đặt",
+  "groupOverview": "Tổng quan",
+  "groupSales": "Bán hàng",
+  "groupDatabase": "Cơ sở dữ liệu",
+  "groupWorkspace": "Không gian làm việc",
+  "groupService": "Dịch vụ",
+  "groupGeneral": "Chung",
+  "groupOther": "Khác",
+  "homeHello": "Xin chào, {name}",
+  "@homeHello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeFullAccess": "Truy cập đầy đủ · {role}",
+  "@homeFullAccess": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "homeRestricted": "{count} mô-đun trong hồ sơ truy cập của bạn",
+  "@homeRestricted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeYourModules": "Mô-đun của bạn",
+  "homeNoModules": "Hồ sơ truy cập của bạn chưa bao gồm bất kỳ mô-đun nào. Hãy hỏi quản trị viên công ty của bạn.",
+  "refresh": "Làm mới",
+  "kpiOpenPipeline": "Mở đường ống",
+  "kpiWeighted": "Đường ống có trọng số",
+  "kpiWon": "Giá trị thắng",
+  "kpiOpenQuotes": "Báo giá mở",
+  "kpiOrdersMonth": "Đơn hàng trong tháng này",
+  "kpiContacts": "Liên hệ",
+  "errorGeneric": "Đã xảy ra lỗi",
+  "tryAgain": "Thử lại",
+  "errorNoServer": "Không thể truy cập máy chủ. Kiểm tra xem phần phụ trợ có đang chạy không.",
+  "errorNoPermission": "Hồ sơ truy cập của bạn không cho phép hành động này.",
+  "errorRequestFailed": "Yêu cầu không thành công ({code}).",
+  "@errorRequestFailed": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingHere": "Chưa có gì ở đây",
+  "noMatches": "Không có trận đấu nào",
+  "untitled": "(không có tiêu đề)",
+  "noName": "(không có tên)",
+  "all": "Tất cả",
+  "search": "Tìm kiếm",
+  "save": "Lưu",
+  "cancel": "Hủy bỏ",
+  "delete": "Xóa",
+  "edit": "Chỉnh sửa",
+  "add": "Thêm",
+  "done": "Xong",
+  "none": "Không có",
+  "nothingFound": "Không tìm thấy gì",
+  "yes": "Có",
+  "no": "Không",
+  "inactive": "Không hoạt động",
+  "published": "Đã xuất bản",
+  "draft": "Bản nháp",
+  "star": "Sao",
+  "unstar": "Bỏ dấu sao",
+  "starred": "Được gắn dấu sao",
+  "starredOnly": "Chỉ được gắn dấu sao",
+  "send": "Gửi",
+  "manageTags": "Quản lý thẻ",
+  "settingsTitle": "Cài đặt",
+  "settingsAccess": "Truy cập",
+  "settingsAccessFull": "Toàn quyền truy cập vào vai trò của bạn",
+  "settingsAccessProfile": "{count} mô-đun thông qua hồ sơ truy cập của bạn",
+  "@settingsAccessProfile": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sectionAccounts": "Tài khoản",
+  "sectionNotes": "Ghi chú",
+  "sectionOther": "Khác",
+  "addLocationToNotes": "Thêm vị trí vào ghi chú",
+  "sendFeedback": "Gửi phản hồi",
+  "notificationSettings": "Cài đặt thông báo",
+  "notificationSettingsHint": "Để nhận thông báo, hãy cho phép thông báo đối với ayanlab CRM trong ứng dụng Cài đặt iOS.",
+  "feedbackTitle": "Phản hồi",
+  "feedbackHint": "Nhập ý kiến của bạn vào đây.",
+  "feedbackSent": "Cảm ơn - đã gửi phản hồi",
+  "sectionAccessRights": "Quyền truy cập",
+  "whoMayAccess": "Ai có thể truy cập hồ sơ này?",
+  "sectionOtherInfo": "Thông tin khác",
+  "sectionAddress": "Địa chỉ",
+  "sectionLocation": "Vị trí",
+  "sectionCustomer": "Khách hàng",
+  "sectionName": "Tên",
+  "sectionContact": "Liên hệ",
+  "sectionContactDetails": "Chi tiết liên hệ",
+  "sectionBusinessAddress": "Địa chỉ kinh doanh",
+  "sectionCompany": "Công ty",
+  "sectionProduct": "Sản phẩm",
+  "sectionProfile": "Hồ sơ",
+  "sectionPeople": "Mọi người",
+  "sectionOrders": "Đơn hàng",
+  "sectionOrderItems": "Đặt hàng",
+  "sectionOpportunity": "Cơ hội",
+  "sectionTotalPrice": "Tổng giá",
+  "fieldName": "Tên",
+  "fieldDescription": "Mô tả",
+  "fieldNotes": "Ghi chú",
+  "fieldSubject": "chủ đề",
+  "fieldQuantity": "Số lượng",
+  "fieldUnitPrice": "Đơn giá",
+  "fieldProduct": "Sản phẩm",
+  "fieldCompany": "Công ty",
+  "fieldCustomer": "Khách hàng",
+  "fieldPrimaryContact": "Liên hệ chính",
+  "fieldCurrency": "Tiền tệ",
+  "fieldStatus": "Trạng thái",
+  "fieldStage": "Sân khấu",
+  "fieldDetails": "Chi tiết",
+  "fieldProbability": "Xác suất",
+  "fieldCity": "Thành phố",
+  "fieldCountry": "Quốc gia",
+  "fieldPostalCode": "Mã bưu chính",
+  "fieldStateRegion": "Tiểu bang / vùng",
+  "fieldWebsite": "Trang web",
+  "fieldWorkPhone": "Điện thoại nơi làm việc",
+  "fieldMobilePhone": "Điện thoại di động",
+  "fieldFax": "Fax",
+  "fieldAddress": "Địa chỉ",
+  "fieldAddressLine": "Dòng địa chỉ",
+  "fieldBusinessAddress": "Địa chỉ kinh doanh",
+  "fieldBusinessEmail": "Email doanh nghiệp",
+  "fieldPaymentDueDays": "Ngày đến hạn thanh toán",
+  "fieldCodeOptional": "Mã (tùy chọn)",
+  "fieldActive": "Đang hoạt động",
+  "fieldSku": "SKU",
+  "fieldTaxRate": "Thuế suất %",
+  "fieldTaxNo": "Không có thuế",
+  "fieldTradingName": "Tên giao dịch",
+  "fieldCompanyName": "Tên công ty",
+  "fieldWhatsapp": "WhatsApp",
+  "fieldWorkFax": "Fax công việc",
+  "fieldFirstName": "Tên",
+  "fieldLastName": "Họ",
+  "fieldJobTitle": "Chức danh",
+  "fieldDueDate": "Ngày đến hạn",
+  "fieldOrderDate": "Ngày đặt hàng",
+  "fieldExpectedAmount": "Số tiền dự kiến",
+  "fieldExpectedClosingDate": "Ngày kết thúc dự kiến",
+  "fieldOpportunityName": "Tên cơ hội",
+  "fieldRelatedOpportunity": "Cơ hội liên quan",
+  "fieldDiscount": "Giảm giá",
+  "fieldDiscountType": "Loại giảm giá",
+  "fieldPricesAre": "Giá là",
+  "priceExclTax": "Không bao gồm. thuế",
+  "priceInclTax": "Bao gồm. thuế",
+  "discountPercent": "%",
+  "discountAmount": "Amount",
+  "labelSubtotal": "Tổng phụ",
+  "labelEstimatedTotal": "Tổng số ước tính",
+  "taxNotice": "Thuế và tổng cuối cùng được máy chủ tính toán lại khi bạn lưu.",
+  "statOpen": "Open",
+  "statOpenValue": "Giá trị mở",
+  "fullAccess": "Quyền truy cập đầy đủ",
+  "fullAccessHint": "Mọi mô-đun mà vai trò cho phép",
+  "profileFallback": "Hồ sơ",
+  "ownerLabel": "Chủ sở hữu",
+  "recordLabel": "Ghi lại",
+  "accessRightsTitle": "Quyền truy cập",
+  "editors": "Biên tập viên",
+  "readers": "Người đọc",
+  "allUsers": "Tất cả người dùng",
+  "chooseCustomerFirst": "Chọn khách hàng trước",
+  "chooseProduct": "Chọn sản phẩm",
+  "chooseProductOptional": "Tùy chọn — hoặc nhập một mục tùy chỉnh bên dưới",
+  "addItem": "Thêm mục",
+  "itemLabel": "Sản phẩm",
+  "addNewItem": "Thêm mục mới",
+  "addNewTitle": "Thêm tiêu đề mới",
+  "sectionTitle": "Tiêu đề phần",
+  "sectionTitleHint": "e.g. Cài đặt",
+  "detailContact": "Liên hệ",
+  "detailEmail": "Email",
+  "detailPhone": "Điện thoại",
+  "detailSource": "Nguồn",
+  "detailRating": "Xếp hạng",
+  "detailEstimatedValue": "Giá trị ước tính",
+  "detailStatus": "Trạng thái",
+  "detailType": "Loại",
+  "detailDue": "Hạn chót",
+  "detailDurationMinutes": "Thời lượng (phút)",
+  "detailNotes": "Ghi chú",
+  "detailPriority": "Ưu tiên",
+  "detailCategory": "Danh mục",
+  "detailDescription": "Mô tả",
+  "detailStart": "Bắt đầu",
+  "detailEnd": "Kết thúc",
+  "detailValue": "Giá trị",
+  "detailMetric": "Số liệu",
+  "detailPeriod": "Thời gian",
+  "detailTarget": "Mục tiêu",
+  "detailActive": "Đang hoạt động",
+  "detailPublished": "Đã xuất bản",
+  "detailPosted": "Đã đăng",
+  "detailMessage": "Tin nhắn",
+  "likesCount": "{count} lượt thích",
+  "@likesCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "commentsCount": "{count} bình luận",
+  "@commentsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "newCompany": "Công ty mới",
+  "editCompany": "Chỉnh sửa công ty",
+  "noCompanies": "Chưa có công ty nào",
+  "searchCompanies": "Tìm kiếm công ty",
+  "deleteCompanyTitle": "Xóa công ty?",
+  "companyWillBeRemoved": "{name} sẽ bị xóa.",
+  "@companyWillBeRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companyLogo": "Logo công ty",
+  "publishToFeed": "Đăng nội dung này lên nguồn cấp tin tức",
+  "newContact": "Liên hệ mới",
+  "editContact": "Chỉnh sửa liên hệ",
+  "addContact": "Thêm liên hệ",
+  "noContacts": "Chưa có liên hệ nào",
+  "addFirstContact": "Thêm liên hệ đầu tiên của bạn để bắt đầu theo dõi mọi người.",
+  "searchContactsHint": "Tên, chức danh, công ty hoặc email",
+  "contactTitle": "Liên hệ",
+  "deleteContactTitle": "Xóa liên hệ?",
+  "contactWillBeRemoved": "{name} sẽ bị xóa khỏi CRM.",
+  "@contactWillBeRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "newQuote": "Báo giá mới",
+  "addNewQuote": "Thêm báo giá mới",
+  "noQuotesFound": "Không tìm thấy trích dẫn nào.",
+  "quoteFallback": "Trích dẫn",
+  "editQuote": "Chỉnh sửa báo giá",
+  "createQuote": "Tạo báo giá",
+  "quoteNeedsRelated": "Một báo giá cần có cơ hội liên quan và khách hàng",
+  "statusAll": "Tất cả",
+  "statusDraft": "Bản nháp",
+  "statusSent": "Đã gửi",
+  "statusAccepted": "Được chấp nhận",
+  "statusRejected": "Bị từ chối",
+  "statusExpired": "Đã hết hạn",
+  "newOrder": "Đơn hàng mới",
+  "openOrders": "Mở lệnh",
+  "allOrders": "Tất cả đơn hàng",
+  "noOrdersHere": "Không có đơn đặt hàng nào ở đây",
+  "ordersEmptyHint": "Đơn đặt hàng xuất hiện ở đây sau khi báo giá được chấp nhận hoặc được tạo trực tiếp.",
+  "orderFallback": "Đặt hàng",
+  "newCustomerOrder": "Đơn hàng mới của khách hàng",
+  "statusNew": "Mới",
+  "statusConfirmed": "Đã xác nhận",
+  "statusShipped": "Đã giao hàng",
+  "statusClosed": "Closed",
+  "statusCancelled": "Đã hủy",
+  "newOpportunity": "Cơ hội mới",
+  "noOpportunities": "Chưa có cơ hội nào",
+  "opportunitiesEmptyHint": "Cơ hội theo dõi các giao dịch qua các giai đoạn bán hàng của bạn.",
+  "editOpportunity": "Chỉnh sửa cơ hội",
+  "createOpportunity": "Tạo cơ hội",
+  "currencyUsd": "Đô la Mỹ",
+  "currencyEur": "Euro",
+  "currencyGbp": "Bảng Anh",
+  "currencyTry": "Lira Thổ Nhĩ Kỳ",
+  "newProduct": "Sản phẩm mới",
+  "editProduct": "Chỉnh sửa sản phẩm",
+  "noProducts": "Chưa có sản phẩm nào",
+  "productSearchHint": "Tên hoặc SKU",
+  "tagInputHint": "Nhập thẻ vào đây và nhấn quay lại",
+  "noTags": "Chưa có thẻ nào",
+  "tagsEmptyHint": "Tags giúp bạn nhóm các liên hệ, công ty và giao dịch.",
+  "newProfile": "Hồ sơ mới",
+  "editProfile": "Chỉnh sửa hồ sơ",
+  "noAccessProfiles": "Không có hồ sơ truy cập",
+  "accessProfilesEmptyHint": "Không có hồ sơ, người dùng sẽ thấy mọi mô-đun mà vai trò của họ cho phép.",
+  "chooseAtLeastOneModule": "Chọn ít nhất một học phần",
+  "profileSummary": "{modules} mô-đun · {members} thành viên",
+  "@profileSummary": {
+    "placeholders": {
+      "modules": {
+        "type": "String"
+      },
+      "members": {
+        "type": "String"
+      }
+    }
+  },
+  "newDepartment": "Bộ phận mới",
+  "editDepartment": "Bộ phận chỉnh sửa",
+  "noDepartments": "Chưa có khoa nào",
+  "noUsers": "Chưa có người dùng",
+  "usersEmptyHint": "Người dùng tham gia thông qua đăng ký nền tảng và xuất hiện tại đây.",
+  "usersTapHint": "Nhấn vào người dùng để thay đổi hồ sơ truy cập giới hạn các mô-đun của họ.",
+  "accessProfileFor": "Truy cập hồ sơ cho {name}",
+  "@accessProfileFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "actNewActivity": "Hoạt động mới",
+  "actType": "Loại hoạt động",
+  "actKindTask": "Nhiệm vụ",
+  "actKindCall": "Gọi",
+  "actKindMeeting": "Cuộc họp",
+  "actKindVisit": "Ghé thăm",
+  "actKindEvent": "Sự kiện",
+  "actKindOther": "Khác",
+  "actSubject": "chủ đề",
+  "actSubjectRequired": "Chủ đề là bắt buộc.",
+  "actDetails": "Chi tiết",
+  "actAssignedTo": "Được giao cho",
+  "actAssigneeRequired": "Chọn ít nhất một người được giao.",
+  "actNoMembers": "Không có thành viên nào trong nhóm. Hoạt động này sẽ được giao cho bạn.",
+  "actScheduledStart": "Dự kiến bắt đầu",
+  "actShowTime": "Hiển thị thời gian trong ngày",
+  "actDueDate": "Ngày đến hạn",
+  "actRepeat": "Lặp lại",
+  "actRepeatNone": "Không lặp lại",
+  "actRepeatDaily": "Hàng ngày",
+  "actRepeatWeekly": "Hàng tuần",
+  "actRepeatMonthly": "Hàng tháng",
+  "actRepeatYearly": "Hàng năm",
+  "actPrimaryRelation": "Mối quan hệ chính (khách hàng)",
+  "actCompanyBadge": "Công ty",
+  "actContactBadge": "Liên hệ",
+  "actSeparatePerRelation": "Tạo các hoạt động riêng biệt cho từng mối quan hệ chính",
+  "actChecklist": "Danh sách kiểm tra",
+  "actChecklistHint": "Thêm mục danh sách kiểm tra",
+  "actAddItem": "Thêm",
+  "actRelations": "Quan hệ",
+  "actRelationCount": "{count} đã liên kết",
+  "@actRelationCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "actSaved": "Đã lưu hoạt động.",
+  "prodBrand": "Thương hiệu",
+  "prodModel": "Mẫu",
+  "prodMeasurementUnit": "Đơn vị đo lường",
+  "prodCategory": "Danh mục sản phẩm",
+  "prodNoCategory": "Không có danh mục",
+  "prodCreateCategory": "Tạo danh mục sản phẩm mới",
+  "prodNewCategoryName": "Tên danh mục",
+  "prodImageNote": "Hình ảnh sản phẩm được thêm vào ứng dụng web.",
+  "presenceAvailable": "Có sẵn",
+  "presenceBusy": "Bận",
+  "presenceInMeeting": "Tại cuộc họp",
+  "presenceNotAvailable": "Không có sẵn",
+  "presenceSetStatus": "Đặt trạng thái của bạn",
+  "presenceSoundHint": "Âm thanh trò chuyện chỉ phát khi trạng thái của bạn là Sẵn sàng.",
+  "inboxNotifications": "Thông báo",
+  "inboxNoNotifications": "Không có thông báo mới.",
+  "inboxMarkRead": "Đánh dấu là đã đọc",
+  "inboxMarkAllRead": "Đánh dấu tất cả là đã đọc",
+  "inboxExpiresOn": "Hiển thị cho đến {date}",
+  "@inboxExpiresOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxChat": "Trò chuyện",
+  "inboxTeam": "Đội",
+  "inboxMailbox": "Hộp thư",
+  "inboxOnline": "Trực tuyến",
+  "inboxOffline": "Ngoại tuyến",
+  "inboxNoColleagues": "Chưa có đồng nghiệp nào để trò chuyện.",
+  "inboxChatHint": "Viết tin nhắn…",
+  "inboxSend": "Gửi",
+  "inboxNoMessages": "Chưa có tin nhắn nào.",
+  "inboxFolderInbox": "Hộp thư đến",
+  "inboxFolderSent": "Đã gửi",
+  "inboxCompose": "Tin nhắn mới",
+  "inboxReply": "trả lời",
+  "inboxDelete": "Xóa",
+  "inboxSubject": "chủ đề",
+  "inboxBody": "Tin nhắn",
+  "inboxRecipients": "To",
+  "inboxRecipientRequired": "Chọn ít nhất một người nhận.",
+  "inboxBodyRequired": "Viết tin nhắn.",
+  "inboxNoSubject": "(không có môn)",
+  "inboxFrom": "From",
+  "inboxTo": "To",
+  "inboxUnknown": "Thành viên vô danh",
+  "inboxNew": "Mới",
+  "retentionTitle": "Thời lượng thông báo trong ứng dụng",
+  "retentionSubtitle": "Thời gian thông báo mới tồn tại ở bảng trên cùng bên phải",
+  "retentionHint": "Một thông báo mới vẫn ở trong bảng điều khiển trong nhiều ngày trừ khi có ai đó đọc nó trước. Áp dụng cho các thông báo được tạo từ bây giờ.",
+  "retentionDays": "Số ngày trong bảng điều khiển",
+  "retentionRange": "Nhập toàn bộ số ngày từ 1 đến {max}.",
+  "@retentionRange": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "retentionSaved": "Đã lưu.",
   "tabHome": "Trang chủ",
   "tabSearch": "Khám phá",
   "tabNotifications": "Thông báo",
@@ -12,7 +488,6 @@
   "confirmPasswordHint": "Xác nhận mật khẩu",
   "phoneHint": "Điện thoại",
   "nameHint": "Họ tên đầy đủ",
-  "signIn": "Đăng nhập",
   "signUp": "Đăng ký",
   "forgotPassword": "Quên mật khẩu?",
   "noAccountPrompt": "Bạn chưa có tài khoản?",
@@ -36,7 +511,9 @@
   "homeGreeting": "Chào mừng trở lại, {name}",
   "@homeGreeting": {
     "placeholders": {
-      "name": {}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "homeQuickActions": "Thao tác nhanh",
@@ -50,11 +527,7 @@
   "profileEdit": "Chỉnh sửa hồ sơ",
   "profileMemberSince": "Thành viên kể từ",
   "editProfileTitle": "Chỉnh sửa hồ sơ",
-  "save": "Lưu",
   "changePhoto": "Đổi ảnh",
-  "settingsTitle": "Cài đặt",
-  "language": "Ngôn ngữ",
-  "systemDefault": "Mặc định hệ thống",
   "theme": "Chủ đề",
   "themeLight": "Ánh sáng",
   "themeDark": "Tối",
@@ -72,6 +545,5 @@
   "termsTitle": "Điều khoản dịch vụ",
   "termsBody": "Đây là văn bản mô phỏng điều khoản dịch vụ. Nội dung thực sự sẽ được bổ sung sau.",
   "privacyTitle": "Chính sách bảo mật",
-  "logout": "Đăng xuất",
   "mockNotice": "Dữ liệu giả - không có kết nối API"
 }

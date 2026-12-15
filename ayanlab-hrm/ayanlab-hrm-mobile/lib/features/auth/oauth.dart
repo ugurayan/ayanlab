@@ -10,8 +10,8 @@ typedef OauthProvider = String;
 const oauthProviders = <OauthProvider>['google', 'facebook', 'github', 'linkedin'];
 
 Uri buildOauthStartUri(OauthProvider provider, {String appKey = 'hrm'}) {
-  final base = ApiConfig.platformBaseUrl.replaceAll(RegExp(r'/$'), '');
-  return Uri.parse('$base/core/api/oauth/$provider/start').replace(
+  final base = ApiConfig.baseUrl.replaceAll(RegExp(r'/$'), '');
+  return Uri.parse('$base/auth/oauth/$provider/start').replace(
     queryParameters: {
       'appKey': appKey,
       'returnUrl': oauthCallbackDeepLink,

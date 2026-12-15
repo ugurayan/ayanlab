@@ -1,6 +1,482 @@
 {
   "@@locale": "sw",
-  "appName": "CRM ya AyanLab",
+  "appName": "ayanlab CRM",
+  "loginTagline": "Mauzo, anwani na bei katika sehemu moja",
+  "fieldEmail": "Barua pepe",
+  "fieldPassword": "Nenosiri",
+  "enterValidEmail": "Weka barua pepe halali",
+  "enterPassword": "Ingiza nenosiri lako",
+  "signIn": "Ingia",
+  "demoAccounts": "Akaunti za onyesho",
+  "language": "Lugha",
+  "systemDefault": "Chaguomsingi ya mfumo",
+  "logout": "Toka nje",
+  "fieldRequired": "{label} inahitajika",
+  "@fieldRequired": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "drawerSearch": "Tafuta",
+  "roleMember": "Mwanachama",
+  "navHome": "Nyumbani",
+  "navQuotes": "Manukuu",
+  "navOrders": "Maagizo ya wateja",
+  "navOpportunities": "Fursa",
+  "navLeads": "Viongozi",
+  "navContracts": "Mikataba",
+  "navContacts": "Anwani",
+  "navCompanies": "Makampuni",
+  "navProducts": "Bidhaa",
+  "navTags": "Lebo",
+  "navActivities": "Shughuli",
+  "navFeed": "Mpasho wa habari",
+  "navGoals": "Malengo",
+  "navTickets": "Dawati la msaada",
+  "navForms": "Fomu",
+  "navUsers": "Watumiaji",
+  "navDepartments": "Idara",
+  "navAccessProfiles": "Fikia wasifu",
+  "navSettings": "Mipangilio",
+  "groupOverview": "Muhtasari",
+  "groupSales": "Mauzo",
+  "groupDatabase": "Hifadhidata",
+  "groupWorkspace": "Nafasi ya kazi",
+  "groupService": "Huduma",
+  "groupGeneral": "Kwa ujumla",
+  "groupOther": "Nyingine",
+  "homeHello": "Hujambo, {name}",
+  "@homeHello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeFullAccess": "Idhini kamili · {role}",
+  "@homeFullAccess": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "homeRestricted": "{count} moduli katika wasifu wako wa ufikiaji",
+  "@homeRestricted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeYourModules": "Moduli zako",
+  "homeNoModules": "Wasifu wako wa ufikiaji bado haujumuishi moduli zozote. Muulize msimamizi wa kampuni yako.",
+  "refresh": "Onyesha upya",
+  "kpiOpenPipeline": "Bomba wazi",
+  "kpiWeighted": "Bomba lenye uzani",
+  "kpiWon": "Thamani iliyoshinda",
+  "kpiOpenQuotes": "Fungua nukuu",
+  "kpiOrdersMonth": "Maagizo mwezi huu",
+  "kpiContacts": "Anwani",
+  "errorGeneric": "Hitilafu fulani imetokea",
+  "tryAgain": "Jaribu tena",
+  "errorNoServer": "Haiwezi kufikia seva. Angalia kuwa sehemu ya nyuma inaendeshwa.",
+  "errorNoPermission": "Wasifu wako wa ufikiaji hauruhusu kitendo hiki.",
+  "errorRequestFailed": "Ombi halijafaulu ({code}).",
+  "@errorRequestFailed": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingHere": "Hakuna kitu hapa bado",
+  "noMatches": "Hakuna zinazolingana",
+  "untitled": "(bila jina)",
+  "noName": "(hakuna jina)",
+  "all": "Yote",
+  "search": "Tafuta",
+  "save": "Hifadhi",
+  "cancel": "Ghairi",
+  "delete": "Futa",
+  "edit": "Hariri",
+  "add": "Ongeza",
+  "done": "Imekamilika",
+  "none": "Hakuna",
+  "nothingFound": "Hakuna kitu kilichopatikana",
+  "yes": "Ndiyo",
+  "no": "Hapana",
+  "inactive": "Isiyotumika",
+  "published": "Imechapishwa",
+  "draft": "Rasimu",
+  "star": "Nyota",
+  "unstar": "Ondoa nyota",
+  "starred": "Yenye nyota",
+  "starredOnly": "Ina nyota pekee",
+  "send": "Tuma",
+  "manageTags": "Dhibiti lebo",
+  "settingsTitle": "Mipangilio",
+  "settingsAccess": "Ufikiaji",
+  "settingsAccessFull": "Ufikiaji kamili wa jukumu lako",
+  "settingsAccessProfile": "{count} moduli kupitia wasifu wako wa ufikiaji",
+  "@settingsAccessProfile": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sectionAccounts": "Akaunti",
+  "sectionNotes": "Vidokezo",
+  "sectionOther": "Nyingine",
+  "addLocationToNotes": "Ongeza eneo kwenye vidokezo",
+  "sendFeedback": "Tuma maoni",
+  "notificationSettings": "Mipangilio ya arifa",
+  "notificationSettingsHint": "Ili kupokea arifa, ruhusu arifa za CRM ya ayanlab katika programu ya Mipangilio ya iOS.",
+  "feedbackTitle": "Maoni",
+  "feedbackHint": "Weka maoni yako hapa.",
+  "feedbackSent": "Asante - maoni yametumwa",
+  "sectionAccessRights": "Haki za ufikiaji",
+  "whoMayAccess": "Nani anaweza kufikia rekodi hii?",
+  "sectionOtherInfo": "Maelezo mengine",
+  "sectionAddress": "Anwani",
+  "sectionLocation": "Eneo",
+  "sectionCustomer": "Mteja",
+  "sectionName": "Jina",
+  "sectionContact": "Wasiliana",
+  "sectionContactDetails": "Maelezo ya mawasiliano",
+  "sectionBusinessAddress": "Anwani ya biashara",
+  "sectionCompany": "Kampuni",
+  "sectionProduct": "Bidhaa",
+  "sectionProfile": "Wasifu",
+  "sectionPeople": "Watu",
+  "sectionOrders": "Maagizo",
+  "sectionOrderItems": "Agiza vitu",
+  "sectionOpportunity": "Fursa",
+  "sectionTotalPrice": "Bei jumla",
+  "fieldName": "Jina",
+  "fieldDescription": "Maelezo",
+  "fieldNotes": "Vidokezo",
+  "fieldSubject": "Somo",
+  "fieldQuantity": "Wingi",
+  "fieldUnitPrice": "Bei ya kitengo",
+  "fieldProduct": "Bidhaa",
+  "fieldCompany": "Kampuni",
+  "fieldCustomer": "Mteja",
+  "fieldPrimaryContact": "Anwani ya msingi",
+  "fieldCurrency": "Sarafu",
+  "fieldStatus": "Hali",
+  "fieldStage": "Hatua",
+  "fieldDetails": "Maelezo",
+  "fieldProbability": "Uwezekano",
+  "fieldCity": "Jiji",
+  "fieldCountry": "Nchi",
+  "fieldPostalCode": "Msimbo wa posta",
+  "fieldStateRegion": "Jimbo / eneo",
+  "fieldWebsite": "Tovuti",
+  "fieldWorkPhone": "Simu ya kazi",
+  "fieldMobilePhone": "Simu ya rununu",
+  "fieldFax": "Faksi",
+  "fieldAddress": "Anwani",
+  "fieldAddressLine": "Laini ya anwani",
+  "fieldBusinessAddress": "Anwani ya biashara",
+  "fieldBusinessEmail": "Barua pepe ya biashara",
+  "fieldPaymentDueDays": "Siku za malipo",
+  "fieldCodeOptional": "Msimbo (si lazima)",
+  "fieldActive": "Inayotumika",
+  "fieldSku": "SKU",
+  "fieldTaxRate": "Kiwango cha kodi %",
+  "fieldTaxNo": "Nambari ya kodi",
+  "fieldTradingName": "Jina la biashara",
+  "fieldCompanyName": "Jina la kampuni",
+  "fieldWhatsapp": "WhatsApp",
+  "fieldWorkFax": "Faksi ya kazini",
+  "fieldFirstName": "Jina la kwanza",
+  "fieldLastName": "Jina la mwisho",
+  "fieldJobTitle": "Jina la kazi",
+  "fieldDueDate": "Tarehe ya kukamilisha",
+  "fieldOrderDate": "Tarehe ya kuagiza",
+  "fieldExpectedAmount": "Kiasi kinachotarajiwa",
+  "fieldExpectedClosingDate": "Tarehe ya kufunga inayotarajiwa",
+  "fieldOpportunityName": "Jina la fursa",
+  "fieldRelatedOpportunity": "Fursa inayohusiana",
+  "fieldDiscount": "Punguzo",
+  "fieldDiscountType": "Aina ya punguzo",
+  "fieldPricesAre": "Bei ni",
+  "priceExclTax": "Usijali. kodi",
+  "priceInclTax": "Ikiwemo. kodi",
+  "discountPercent": "%",
+  "discountAmount": "Amount",
+  "labelSubtotal": "Jumla ndogo",
+  "labelEstimatedTotal": "Kadirio la jumla",
+  "taxNotice": "Kodi na jumla ya mwisho huhesabiwa upya na seva unapohifadhi.",
+  "statOpen": "Open",
+  "statOpenValue": "Thamani iliyo wazi",
+  "fullAccess": "Ufikiaji kamili",
+  "fullAccessHint": "Kila sehemu jukumu linaruhusu",
+  "profileFallback": "Wasifu",
+  "ownerLabel": "Mmiliki",
+  "recordLabel": "Rekodi",
+  "accessRightsTitle": "Haki za ufikiaji",
+  "editors": "Wahariri",
+  "readers": "Wasomaji",
+  "allUsers": "Watumiaji wote",
+  "chooseCustomerFirst": "Chagua mteja kwanza",
+  "chooseProduct": "Chagua bidhaa",
+  "chooseProductOptional": "Si lazima — au charaza kipengee maalum hapa chini",
+  "addItem": "Ongeza kipengee",
+  "itemLabel": "Kipengee",
+  "addNewItem": "Ongeza kipengee kipya",
+  "addNewTitle": "Ongeza kichwa kipya",
+  "sectionTitle": "Kichwa cha sehemu",
+  "sectionTitleHint": "k.m. Ufungaji",
+  "detailContact": "Wasiliana",
+  "detailEmail": "Barua pepe",
+  "detailPhone": "Simu",
+  "detailSource": "Chanzo",
+  "detailRating": "Ukadiriaji",
+  "detailEstimatedValue": "Thamani iliyokadiriwa",
+  "detailStatus": "Hali",
+  "detailType": "Aina",
+  "detailDue": "Malipo",
+  "detailDurationMinutes": "Muda (dakika)",
+  "detailNotes": "Vidokezo",
+  "detailPriority": "Kipaumbele",
+  "detailCategory": "Kitengo",
+  "detailDescription": "Maelezo",
+  "detailStart": "Anza",
+  "detailEnd": "Mwisho",
+  "detailValue": "Thamani",
+  "detailMetric": "Kipimo",
+  "detailPeriod": "Kipindi",
+  "detailTarget": "Lengo",
+  "detailActive": "Inayotumika",
+  "detailPublished": "Imechapishwa",
+  "detailPosted": "Imetumwa",
+  "detailMessage": "Ujumbe",
+  "likesCount": "{count} vipendwa",
+  "@likesCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "commentsCount": "{count} maoni",
+  "@commentsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "newCompany": "Kampuni mpya",
+  "editCompany": "Hariri kampuni",
+  "noCompanies": "Bado hakuna kampuni",
+  "searchCompanies": "Tafuta makampuni",
+  "deleteCompanyTitle": "Ungependa kufuta kampuni?",
+  "companyWillBeRemoved": "{name} itaondolewa.",
+  "@companyWillBeRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companyLogo": "Nembo ya kampuni",
+  "publishToFeed": "Chapisha hii kwenye mpasho wa habari",
+  "newContact": "Anwani mpya",
+  "editContact": "Hariri anwani",
+  "addContact": "Ongeza anwani",
+  "noContacts": "Bado hakuna anwani",
+  "addFirstContact": "Ongeza anwani yako ya kwanza ili kuanza kufuatilia watu.",
+  "searchContactsHint": "Jina, cheo, kampuni au barua pepe",
+  "contactTitle": "Wasiliana",
+  "deleteContactTitle": "Ungependa kufuta anwani?",
+  "contactWillBeRemoved": "{name} itaondolewa kwenye CRM.",
+  "@contactWillBeRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "newQuote": "Nukuu mpya",
+  "addNewQuote": "Ongeza nukuu mpya",
+  "noQuotesFound": "Hakuna nukuu zilizopatikana.",
+  "quoteFallback": "Nukuu",
+  "editQuote": "Hariri nukuu",
+  "createQuote": "Unda nukuu",
+  "quoteNeedsRelated": "Bei inahitaji fursa inayohusiana na mteja",
+  "statusAll": "Yote",
+  "statusDraft": "Rasimu",
+  "statusSent": "Imetumwa",
+  "statusAccepted": "Imekubaliwa",
+  "statusRejected": "Imekataliwa",
+  "statusExpired": "Imeisha",
+  "newOrder": "Agizo jipya",
+  "openOrders": "Fungua maagizo",
+  "allOrders": "Maagizo yote",
+  "noOrdersHere": "Hakuna maagizo hapa",
+  "ordersEmptyHint": "Maagizo huonekana hapa mara tu nukuu inapokubaliwa au kuundwa moja kwa moja.",
+  "orderFallback": "Agizo",
+  "newCustomerOrder": "Agizo jipya la mteja",
+  "statusNew": "Mpya",
+  "statusConfirmed": "Imethibitishwa",
+  "statusShipped": "Imesafirishwa",
+  "statusClosed": "Closed",
+  "statusCancelled": "Imeghairiwa",
+  "newOpportunity": "Fursa mpya",
+  "noOpportunities": "Bado hakuna fursa",
+  "opportunitiesEmptyHint": "Fursa hufuatilia ofa kupitia hatua zako za mauzo.",
+  "editOpportunity": "Badilisha fursa",
+  "createOpportunity": "Unda fursa",
+  "currencyUsd": "Dola ya Marekani",
+  "currencyEur": "Ero",
+  "currencyGbp": "Pauni ya Uingereza",
+  "currencyTry": "Lira ya Kituruki",
+  "newProduct": "Bidhaa mpya",
+  "editProduct": "Hariri bidhaa",
+  "noProducts": "Bado hakuna bidhaa",
+  "productSearchHint": "Jina au SKU",
+  "tagInputHint": "Chapa lebo hapa na ugonge rudisha",
+  "noTags": "Bado hakuna lebo",
+  "tagsEmptyHint": "Lebo hukusaidia kupanga anwani, kampuni na ofa.",
+  "newProfile": "Wasifu mpya",
+  "editProfile": "Hariri wasifu",
+  "noAccessProfiles": "Hakuna wasifu wa ufikiaji",
+  "accessProfilesEmptyHint": "Bila wasifu mtumiaji huona kila sehemu ambayo jukumu lake linaruhusu.",
+  "chooseAtLeastOneModule": "Chagua angalau moduli moja",
+  "profileSummary": "{modules} moduli · {members} wanachama",
+  "@profileSummary": {
+    "placeholders": {
+      "modules": {
+        "type": "String"
+      },
+      "members": {
+        "type": "String"
+      }
+    }
+  },
+  "newDepartment": "Idara mpya",
+  "editDepartment": "Idara ya kuhariri",
+  "noDepartments": "Bado hakuna idara",
+  "noUsers": "Bado hakuna watumiaji",
+  "usersEmptyHint": "Watumiaji hujiunga kupitia kujisajili kwa mfumo na kuonekana hapa.",
+  "usersTapHint": "Gonga mtumiaji ili kubadilisha wasifu wa ufikiaji unaoweka kikomo moduli zake.",
+  "accessProfileFor": "Fikia wasifu wa {name}",
+  "@accessProfileFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "actNewActivity": "Shughuli mpya",
+  "actType": "Aina ya shughuli",
+  "actKindTask": "Kazi",
+  "actKindCall": "Piga simu",
+  "actKindMeeting": "Mkutano",
+  "actKindVisit": "Tembelea",
+  "actKindEvent": "Tukio",
+  "actKindOther": "Nyingine",
+  "actSubject": "Somo",
+  "actSubjectRequired": "Somo linahitajika.",
+  "actDetails": "Maelezo",
+  "actAssignedTo": "Imekabidhiwa",
+  "actAssigneeRequired": "Chagua angalau mgawiwa mmoja.",
+  "actNoMembers": "Hakuna washiriki wa timu wanaopatikana. Shughuli itakabidhiwa kwako.",
+  "actScheduledStart": "Mwanzo ulioratibiwa",
+  "actShowTime": "Onyesha saa za siku",
+  "actDueDate": "Tarehe ya kukamilisha",
+  "actRepeat": "Rudia",
+  "actRepeatNone": "Usirudie tena",
+  "actRepeatDaily": "Kila siku",
+  "actRepeatWeekly": "Kila wiki",
+  "actRepeatMonthly": "Kila mwezi",
+  "actRepeatYearly": "Kila mwaka",
+  "actPrimaryRelation": "Uhusiano wa kimsingi (mteja)",
+  "actCompanyBadge": "Kampuni",
+  "actContactBadge": "Wasiliana",
+  "actSeparatePerRelation": "Unda shughuli tofauti kwa kila uhusiano msingi",
+  "actChecklist": "Orodha tiki",
+  "actChecklistHint": "Ongeza kipengee cha orodha tiki",
+  "actAddItem": "Ongeza",
+  "actRelations": "Mahusiano",
+  "actRelationCount": "{count} zimeunganishwa",
+  "@actRelationCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "actSaved": "Shughuli imehifadhiwa.",
+  "prodBrand": "Chapa",
+  "prodModel": "Mfano",
+  "prodMeasurementUnit": "Kipimo cha kipimo",
+  "prodCategory": "Aina ya bidhaa",
+  "prodNoCategory": "Hakuna aina",
+  "prodCreateCategory": "Unda aina mpya ya bidhaa",
+  "prodNewCategoryName": "Jina la kitengo",
+  "prodImageNote": "Picha za bidhaa huongezwa kwenye programu ya wavuti.",
+  "presenceAvailable": "Inapatikana",
+  "presenceBusy": "Ana shughuli nyingi",
+  "presenceInMeeting": "Kwenye mkutano",
+  "presenceNotAvailable": "Haipatikani",
+  "presenceSetStatus": "Weka hali yako",
+  "presenceSoundHint": "Sauti ya gumzo hucheza tu wakati hali yako Inapatikana.",
+  "inboxNotifications": "Arifa",
+  "inboxNoNotifications": "Hakuna arifa mpya.",
+  "inboxMarkRead": "Tia alama kuwa imesomwa",
+  "inboxMarkAllRead": "Tia alama zote kuwa zimesomwa",
+  "inboxExpiresOn": "Imeonyeshwa hadi {date}",
+  "@inboxExpiresOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxChat": "Soga",
+  "inboxTeam": "Timu",
+  "inboxMailbox": "Sanduku la barua",
+  "inboxOnline": "Mtandaoni",
+  "inboxOffline": "Nje ya mtandao",
+  "inboxNoColleagues": "Bado hakuna wenzako wa kupiga gumzo nao.",
+  "inboxChatHint": "Andika ujumbe...",
+  "inboxSend": "Tuma",
+  "inboxNoMessages": "Bado hakuna ujumbe.",
+  "inboxFolderInbox": "Kikasha",
+  "inboxFolderSent": "Imetumwa",
+  "inboxCompose": "Ujumbe mpya",
+  "inboxReply": "Jibu",
+  "inboxDelete": "Futa",
+  "inboxSubject": "Somo",
+  "inboxBody": "Ujumbe",
+  "inboxRecipients": "To",
+  "inboxRecipientRequired": "Chagua angalau mpokeaji mmoja.",
+  "inboxBodyRequired": "Andika ujumbe.",
+  "inboxNoSubject": "(hakuna somo)",
+  "inboxFrom": "From",
+  "inboxTo": "To",
+  "inboxUnknown": "Mwanachama asiyejulikana",
+  "inboxNew": "Mpya",
+  "retentionTitle": "Muda wa arifa za ndani ya programu",
+  "retentionSubtitle": "Muda gani arifa mpya hukaa kwenye paneli ya juu kulia",
+  "retentionHint": "Arifa mpya itasalia kwenye kidirisha kwa siku nyingi hii isipokuwa mtu aisome kwanza. Inatumika kwa arifa zilizoundwa kuanzia sasa na kuendelea.",
+  "retentionDays": "Siku kwenye paneli",
+  "retentionRange": "Ingiza idadi nzima ya siku kuanzia 1 hadi {max}.",
+  "@retentionRange": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "retentionSaved": "Imehifadhiwa.",
   "tabHome": "Nyumbani",
   "tabSearch": "Gundua",
   "tabNotifications": "Arifa",
@@ -12,7 +488,6 @@
   "confirmPasswordHint": "Thibitisha nenosiri",
   "phoneHint": "Simu",
   "nameHint": "Jina kamili",
-  "signIn": "Ingia",
   "signUp": "Jisajili",
   "forgotPassword": "Umesahau nenosiri?",
   "noAccountPrompt": "Je, huna akaunti?",
@@ -36,7 +511,9 @@
   "homeGreeting": "Karibu tena, {name}",
   "@homeGreeting": {
     "placeholders": {
-      "name": {}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "homeQuickActions": "Vitendo vya haraka",
@@ -50,11 +527,7 @@
   "profileEdit": "Hariri wasifu",
   "profileMemberSince": "Mwanachama tangu",
   "editProfileTitle": "Hariri wasifu",
-  "save": "Hifadhi",
   "changePhoto": "Badilisha picha",
-  "settingsTitle": "Mipangilio",
-  "language": "Lugha",
-  "systemDefault": "Chaguomsingi ya mfumo",
   "theme": "Mandhari",
   "themeLight": "Mwanga",
   "themeDark": "Giza",
@@ -72,6 +545,5 @@
   "termsTitle": "Sheria na Masharti",
   "termsBody": "Haya ni maandishi ya kejeli ya sheria na masharti. Maudhui halisi yataongezwa baadaye.",
   "privacyTitle": "Sera ya faragha",
-  "logout": "Toka nje",
   "mockNotice": "Data ya dhihaka — hakuna muunganisho wa API"
 }

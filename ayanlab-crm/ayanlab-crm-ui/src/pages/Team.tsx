@@ -1,23 +1,25 @@
 import { useState } from "react";
-import { api } from "../api";
+import { api, dateTime } from "../api";
 import { useData, useCan } from "../useData";
 import type { Department, Member, Reminder, Session } from "../types";
 import { Badge, Button, Card, ErrorBox, Field, Modal, PageHeader, Table, Empty } from "../components/ui";
+import { useT } from "../i18n/locale";
 
 export function Team({ session }: { session: Session }) {
+  const { t } = useT();
   const can = useCan(session);
   const [error, setError] = useState<string | null>(null);
   const members = useData<Member[]>("/crm/api/members", session, []);
   const departments = useData<Department[]>("/crm/api/departments", session, []);
   const deptName = new Map(departments.data.map((d) => [d.id, d.name]));
-  const [deptName2, setDeptName2] = useState("");
+  const [newDepartment, setNewDepartment] = useState("");
   const [editing, setEditing] = useState<Member | null>(null);
 
   async function addDepartment() {
     setError(null);
     try {
-      await api("/crm/api/departments", { method: "POST", json: { name: deptName2, code: null } }, session);
-      setDeptName2("");
+      await api("/crm/api/departments", { method: "POST", json: { name: newDepartment, code: null } }, session);
+      setNewDepartment("");
       departments.reload();
     } catch (e) {
       setError((e as Error).message);
@@ -36,22 +38,22 @@ export function Team({ session }: { session: Session }) {
 
   return (
     <>
-      <PageHeader title="Team" subtitle="Members and departments that share access rights" />
+      <PageHeader title={t("team.title")} subtitle={t("team.subtitle")} />
       <ErrorBox message={error ?? members.error} />
       <div className="grid-2">
-        <Card title="Members">
-          {members.data.length === 0 && !members.loading ? <Empty text="No members." /> : (
-            <Table headers={["Name", "Title", "Department", "Status", ""]}>
+        <Card title={t("team.members")}>
+          {members.data.length === 0 && !members.loading ? <Empty text={t("team.empty")} /> : (
+            <Table headers={[t("col.name"), t("col.title"), t("col.department"), t("col.status"), ""]}>
               {members.data.map((m) => (
                 <tr key={m.id}>
                   <td><strong>{m.displayName}</strong></td>
-                  <td>{m.jobTitle ?? "—"}</td>
-                  <td>{m.departmentId ? deptName.get(m.departmentId) ?? "—" : "—"}</td>
-                  <td>{m.active ? <Badge tone="good">Active</Badge> : <Badge>Inactive</Badge>}</td>
+                  <td>{m.jobTitle ?? t("common.dash")}</td>
+                  <td>{m.departmentId ? deptName.get(m.departmentId) ?? t("common.dash") : t("common.dash")}</td>
+                  <td>{m.active ? <Badge tone="good">{t("common.active")}</Badge> : <Badge>{t("common.inactive")}</Badge>}</td>
                   <td className="right actions-cell">
                     {can("crm:members:update") && <>
-                      <Button variant="ghost" onClick={() => setEditing(m)}>Edit</Button>
-                      <Button variant="ghost" onClick={() => toggleActive(m)}>{m.active ? "Deactivate" : "Activate"}</Button>
+                      <Button variant="ghost" onClick={() => setEditing(m)}>{t("common.edit")}</Button>
+                      <Button variant="ghost" onClick={() => toggleActive(m)}>{m.active ? t("action.deactivate") : t("action.activate")}</Button>
                     </>}
                   </td>
                 </tr>
@@ -59,14 +61,14 @@ export function Team({ session }: { session: Session }) {
             </Table>
           )}
         </Card>
-        <Card title="Departments">
+        <Card title={t("team.departments")}>
           <ul className="list">
             {departments.data.map((d) => <li key={d.id}><strong>{d.name}</strong><span className="muted small">{d.code ?? ""}</span></li>)}
           </ul>
           {can("crm:departments:create") && (
             <div className="inline-form">
-              <input placeholder="New department name" value={deptName2} onChange={(e) => setDeptName2(e.target.value)} />
-              <Button onClick={addDepartment} disabled={!deptName2.trim()}>Add</Button>
+              <input placeholder={t("team.newDepartment")} value={newDepartment} onChange={(e) => setNewDepartment(e.target.value)} />
+              <Button onClick={addDepartment} disabled={!newDepartment.trim()}>{t("common.add")}</Button>
             </div>
           )}
         </Card>
@@ -77,6 +79,7 @@ export function Team({ session }: { session: Session }) {
 }
 
 function EditMember({ member, departments, session, onClose, onSaved }: { member: Member; departments: Department[]; session: Session; onClose: () => void; onSaved: () => void }) {
+  const { t } = useT();
   const [displayName, setDisplayName] = useState(member.displayName);
   const [jobTitle, setJobTitle] = useState(member.jobTitle ?? "");
   const [departmentId, setDepartmentId] = useState(member.departmentId ?? "");
@@ -90,13 +93,13 @@ function EditMember({ member, departments, session, onClose, onSaved }: { member
     }
   }
   return (
-    <Modal title="Edit member" onClose={onClose} footer={<><Button variant="ghost" onClick={onClose}>Cancel</Button><Button onClick={save}>Save</Button></>}>
+    <Modal title={t("team.editMember")} onClose={onClose} footer={<><Button variant="ghost" onClick={onClose}>{t("common.cancel")}</Button><Button onClick={save}>{t("common.save")}</Button></>}>
       <div className="form-grid">
-        <Field label="Display name"><input value={displayName} onChange={(e) => setDisplayName(e.target.value)} /></Field>
-        <Field label="Job title"><input value={jobTitle} onChange={(e) => setJobTitle(e.target.value)} /></Field>
-        <Field label="Department" full>
+        <Field label={t("field.displayName")}><input value={displayName} onChange={(e) => setDisplayName(e.target.value)} /></Field>
+        <Field label={t("field.jobTitle")}><input value={jobTitle} onChange={(e) => setJobTitle(e.target.value)} /></Field>
+        <Field label={t("col.department")} full>
           <select value={departmentId} onChange={(e) => setDepartmentId(e.target.value)}>
-            <option value="">—</option>
+            <option value="">{t("common.dash")}</option>
             {departments.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
           </select>
         </Field>
@@ -107,6 +110,7 @@ function EditMember({ member, departments, session, onClose, onSaved }: { member
 }
 
 export function Reminders({ session }: { session: Session }) {
+  const { t } = useT();
   const can = useCan(session);
   const [title, setTitle] = useState("");
   const [dueAt, setDueAt] = useState("");
@@ -136,23 +140,23 @@ export function Reminders({ session }: { session: Session }) {
 
   return (
     <>
-      <PageHeader title="Reminders" subtitle="Follow-ups. Only the owner can change a reminder." />
+      <PageHeader title={t("reminders.title")} subtitle={t("reminders.subtitle")} />
       <ErrorBox message={error ?? reminders.error} />
       <Card>
         {can("crm:reminders:create") && (
           <div className="inline-form">
-            <input placeholder="What do you need to do?" value={title} onChange={(e) => setTitle(e.target.value)} />
+            <input placeholder={t("reminders.placeholder")} value={title} onChange={(e) => setTitle(e.target.value)} />
             <input type="datetime-local" value={dueAt} onChange={(e) => setDueAt(e.target.value)} />
-            <Button onClick={add} disabled={!title || !dueAt}>Add reminder</Button>
+            <Button onClick={add} disabled={!title || !dueAt}>{t("reminders.add")}</Button>
           </div>
         )}
-        {reminders.data.length === 0 && !reminders.loading ? <Empty text="No reminders." /> : (
+        {reminders.data.length === 0 && !reminders.loading ? <Empty text={t("reminders.empty")} /> : (
           <ul className="list">
             {reminders.data.map((r) => (
               <li key={r.id}>
                 <span className={r.done ? "done" : ""}>{r.title}</span>
-                <span className="muted small">{new Date(r.dueAt).toLocaleString("en-US")}</span>
-                {can("crm:reminders:update") && <Button variant="ghost" onClick={() => toggle(r)}>{r.done ? "Reopen" : "Done"}</Button>}
+                <span className="muted small">{dateTime(r.dueAt)}</span>
+                {can("crm:reminders:update") && <Button variant="ghost" onClick={() => toggle(r)}>{r.done ? t("action.reopen") : t("action.done")}</Button>}
               </li>
             ))}
           </ul>

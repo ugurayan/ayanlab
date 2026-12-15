@@ -8,6 +8,8 @@ import '../../app/session/session.dart';
 import '../../app/theme/app_theme.dart';
 import '../../app/widgets/app_scaffold.dart';
 import '../../app/widgets/kit.dart';
+import '../../core/i18n/l10n_context.dart';
+import '../../core/l10n/app_localizations.dart';
 import '../access/access_rights_page.dart';
 
 /// Id to display name for companies, used by contacts and opportunities.
@@ -58,16 +60,17 @@ class _CompaniesPageState extends State<CompaniesPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     final visible = _companies
         .where((c) => _query.isEmpty || c.name.toLowerCase().contains(_query.toLowerCase()))
         .toList();
     final canCreate = AppSession.instance.can('crm:companies:create');
     return ModuleScaffold(
       moduleKey: 'companies',
-      title: 'Companies',
+      title: l.navCompanies,
       accent: AppColors.companies,
       actions: [
-        if (canCreate) IconButton(tooltip: 'New company', icon: const Icon(Icons.add), onPressed: () => _open(null)),
+        if (canCreate) IconButton(tooltip: l.newCompany, icon: const Icon(Icons.add), onPressed: () => _open(null)),
       ],
       body: Column(
         children: [
@@ -76,7 +79,7 @@ class _CompaniesPageState extends State<CompaniesPage> {
             child: TextField(
               onChanged: (v) => setState(() => _query = v),
               decoration: InputDecoration(
-                hintText: 'Search companies',
+                hintText: l.searchCompanies,
                 prefixIcon: const Icon(Icons.search),
                 filled: true,
                 fillColor: AppColors.surface,
@@ -84,7 +87,7 @@ class _CompaniesPageState extends State<CompaniesPage> {
               ),
             ),
           ),
-          const SectionLabel('All'),
+          SectionLabel(l.all),
           Expanded(
             child: _loading && _companies.isEmpty
                 ? const Center(child: CircularProgressIndicator())
@@ -93,8 +96,8 @@ class _CompaniesPageState extends State<CompaniesPage> {
                     : visible.isEmpty
                         ? EmptyState(
                             icon: Icons.apartment_outlined,
-                            title: _companies.isEmpty ? 'No companies yet' : 'No matches',
-                            actionLabel: _companies.isEmpty && canCreate ? 'New company' : null,
+                            title: _companies.isEmpty ? l.noCompanies : l.noMatches,
+                            actionLabel: _companies.isEmpty && canCreate ? l.newCompany : null,
                             onAction: () => _open(null),
                           )
                         : RefreshIndicator(
@@ -124,7 +127,7 @@ class _CompaniesPageState extends State<CompaniesPage> {
   }
 }
 
-/// Create or edit a company, in the field order of the reference "New Company" form.
+/// Create or edit a company. Sections: company details, location, other information.
 class CompanyFormPage extends StatefulWidget {
   final Company? existing;
   const CompanyFormPage({super.key, this.existing});
@@ -139,23 +142,30 @@ class _CompanyFormPageState extends State<CompanyFormPage> {
   late bool _publish = widget.existing?.publishToFeed ?? false;
   bool _saving = false;
 
-  static const _fields = {
-    'name': ('Company name', true),
-    'tradingName': ('Trading name', false),
-    'phone': ('Work phone', false),
-    'mobile': ('Mobile phone', false),
-    'fax': ('Fax', false),
-    'addressLine1': ('Address', false),
-    'city': ('City', false),
-    'state': ('State / region', false),
-    'postalCode': ('Postal code', false),
-    'country': ('Country', false),
-    'website': ('Website', false),
-    'email': ('Business e-mail', false),
-    'description': ('Description', false),
-    'taxId': ('Tax no', false),
-    'paymentDueDays': ('Payment due days', false),
-  };
+  static const _companyFields = ['name', 'tradingName', 'phone', 'mobile', 'fax', 'website', 'email', 'taxId', 'paymentDueDays'];
+  static const _locationFields = ['addressLine1', 'city', 'state', 'postalCode', 'country'];
+  static const _otherFields = ['description'];
+
+  static const _allFields = [..._companyFields, ..._locationFields, ..._otherFields];
+
+  static String _label(AppLocalizations l, String k) => switch (k) {
+        'name' => l.fieldCompanyName,
+        'tradingName' => l.fieldTradingName,
+        'phone' => l.fieldWorkPhone,
+        'mobile' => l.fieldMobilePhone,
+        'fax' => l.fieldFax,
+        'addressLine1' => l.fieldAddress,
+        'city' => l.fieldCity,
+        'state' => l.fieldStateRegion,
+        'postalCode' => l.fieldPostalCode,
+        'country' => l.fieldCountry,
+        'website' => l.fieldWebsite,
+        'email' => l.fieldBusinessEmail,
+        'description' => l.fieldDescription,
+        'taxId' => l.fieldTaxNo,
+        'paymentDueDays' => l.fieldPaymentDueDays,
+        _ => k,
+      };
 
   @override
   void initState() {
@@ -178,7 +188,7 @@ class _CompanyFormPageState extends State<CompanyFormPage> {
       'taxId': e?.taxId,
       'paymentDueDays': e?.paymentDueDays?.toString(),
     };
-    for (final k in _fields.keys) {
+    for (final k in _allFields) {
       _c[k] = TextEditingController(text: values[k] ?? '');
     }
   }
@@ -197,7 +207,7 @@ class _CompanyFormPageState extends State<CompanyFormPage> {
     if (!_form.currentState!.validate()) return;
     setState(() => _saving = true);
     final body = <String, dynamic>{
-      for (final k in _fields.keys) k: k == 'paymentDueDays' ? int.tryParse(_c[k]!.text.trim()) : _opt(k),
+      for (final k in _allFields) k: k == 'paymentDueDays' ? int.tryParse(_c[k]!.text.trim()) : _opt(k),
       'publishToFeed': _publish,
     };
     try {
@@ -211,15 +221,16 @@ class _CompanyFormPageState extends State<CompanyFormPage> {
   }
 
   Future<void> _delete() async {
+    final l = context.l10n;
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Delete company?'),
-        content: Text('${widget.existing!.name} will be removed.'),
+        title: Text(l.deleteCompanyTitle),
+        content: Text(l.companyWillBeRemoved(widget.existing!.name)),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
           FilledButton(style: FilledButton.styleFrom(backgroundColor: AppColors.danger),
-              onPressed: () => Navigator.pop(ctx, true), child: const Text('Delete')),
+              onPressed: () => Navigator.pop(ctx, true), child: Text(l.delete)),
         ],
       ),
     );
@@ -234,25 +245,25 @@ class _CompanyFormPageState extends State<CompanyFormPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     final editing = widget.existing != null;
     final session = AppSession.instance;
-    final rows = _fields.entries.toList();
     return Scaffold(
       appBar: AppBar(
         leading: TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel', style: TextStyle(color: AppColors.companies)),
+          child: Text(l.cancel, style: const TextStyle(color: AppColors.companies)),
         ),
         leadingWidth: 96,
-        title: Text(editing ? 'Edit company' : 'New company'),
+        title: Text(editing ? l.editCompany : l.newCompany),
         actions: [
           if (editing && session.can('crm:companies:delete'))
-            IconButton(icon: const Icon(Icons.delete_outline), onPressed: _delete),
+            IconButton(tooltip: l.delete, icon: const Icon(Icons.delete_outline), onPressed: _delete),
           TextButton(
             onPressed: _saving ? null : _save,
             child: _saving
                 ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                : const Text('Save', style: TextStyle(color: AppColors.companies, fontWeight: FontWeight.w700)),
+                : Text(l.save, style: const TextStyle(color: AppColors.companies, fontWeight: FontWeight.w700)),
           ),
         ],
       ),
@@ -267,21 +278,21 @@ class _CompanyFormPageState extends State<CompanyFormPage> {
                 Avatar(text: Avatar.initialsOf(_c['name']!.text.isEmpty ? '?' : _c['name']!.text), color: AppColors.companies,
                     radius: 34),
                 const SizedBox(width: 16),
-                const Text('Company logo', style: TextStyle(color: AppColors.muted)),
+                Text(l.companyLogo, style: const TextStyle(color: AppColors.muted)),
               ]),
             ),
-            const SectionLabel('Company'),
-            for (final r in rows.take(7)) _field(r),
-            const SectionLabel('Location'),
-            for (final r in rows.skip(7).take(5)) _field(r),
-            const SectionLabel('Other information'),
-            for (final r in rows.skip(12)) _field(r),
-            SwitchRow(label: 'Publish this on news feed', value: _publish, onChanged: (v) => setState(() => _publish = v)),
+            SectionLabel(l.sectionCompany),
+            for (final k in _companyFields) _field(l, k),
+            SectionLabel(l.sectionLocation),
+            for (final k in _locationFields) _field(l, k),
+            SectionLabel(l.sectionOtherInfo),
+            for (final k in _otherFields) _field(l, k),
+            SwitchRow(label: l.publishToFeed, value: _publish, onChanged: (v) => setState(() => _publish = v)),
             if (editing) ...[
-              const SectionLabel('Access rights'),
+              SectionLabel(l.sectionAccessRights),
               ListTile(
                 leading: const Icon(Icons.lock_outline, color: AppColors.access),
-                title: const Text('Who may access this record?'),
+                title: Text(l.whoMayAccess),
                 trailing: const Icon(Icons.chevron_right, color: AppColors.muted),
                 onTap: () => Navigator.of(context).push(slideRoute(
                   AccessRightsPage(recordType: 'company', recordId: widget.existing!.id, title: widget.existing!.name),
@@ -294,8 +305,8 @@ class _CompanyFormPageState extends State<CompanyFormPage> {
     );
   }
 
-  Widget _field(MapEntry<String, (String, bool)> e) {
-    final keyboard = switch (e.key) {
+  Widget _field(AppLocalizations l, String k) {
+    final keyboard = switch (k) {
       'phone' || 'mobile' || 'fax' => TextInputType.phone,
       'email' => TextInputType.emailAddress,
       'website' => TextInputType.url,
@@ -303,11 +314,11 @@ class _CompanyFormPageState extends State<CompanyFormPage> {
       _ => null,
     };
     return FieldRow(
-      controller: _c[e.key]!,
-      label: e.value.$1,
-      required: e.value.$2,
+      controller: _c[k]!,
+      label: _label(l, k),
+      required: k == 'name',
       keyboard: keyboard,
-      maxLines: e.key == 'description' ? 3 : 1,
+      maxLines: k == 'description' ? 3 : 1,
     );
   }
 }

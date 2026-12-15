@@ -123,7 +123,7 @@ class SalesOrder {
 
 class Product {
   final String id, name, currency;
-  final String? sku, description;
+  final String? sku, description, brand, model, measurementUnit, categoryId, imageAttachmentId;
   final double unitPrice, taxRate;
   final bool active;
 
@@ -133,9 +133,22 @@ class Product {
         currency = _s(j['currency']) ?? 'USD',
         sku = _s(j['sku']),
         description = _s(j['description']),
+        brand = _s(j['brand']),
+        model = _s(j['model']),
+        measurementUnit = _s(j['measurementUnit']),
+        categoryId = _s(j['categoryId']),
+        imageAttachmentId = _s(j['imageAttachmentId']),
         unitPrice = _d(j['unitPrice']),
         taxRate = _d(j['taxRate']),
         active = j['active'] != false;
+}
+
+class ProductCategory {
+  final String id, name;
+
+  ProductCategory.fromJson(Map<String, dynamic> j)
+      : id = _s(j['id'])!,
+        name = _s(j['name']) ?? '';
 }
 
 class Member {
@@ -188,4 +201,47 @@ class TagItem {
 }
 
 /// A record as a generic map, for modules that only need list and detail rendering.
+/// In-app notification shown in the top-right panel. Read ones are no longer returned.
+class AppNotification {
+  final String id, kind, title;
+  final String? body, link;
+  final DateTime? expiresAt;
+
+  AppNotification.fromJson(Map<String, dynamic> j)
+      : id = _s(j['id'])!,
+        kind = _s(j['kind']) ?? '',
+        title = _s(j['title']) ?? '',
+        body = _s(j['body']),
+        link = _s(j['link']),
+        expiresAt = DateTime.tryParse(_s(j['expiresAt']) ?? '');
+}
+
+/// Message between two company members (chat or mail).
+class InternalMessage {
+  final String id, senderProfileId, recipientProfileId, body;
+  final String? subject, parentId;
+  final DateTime? createdAt, readAt;
+
+  InternalMessage.fromJson(Map<String, dynamic> j)
+      : id = _s(j['id'])!,
+        senderProfileId = _s(j['senderProfileId']) ?? '',
+        recipientProfileId = _s(j['recipientProfileId']) ?? '',
+        body = _s(j['body']) ?? '',
+        subject = _s(j['subject']),
+        parentId = _s(j['parentId']),
+        createdAt = DateTime.tryParse(_s(j['createdAt']) ?? ''),
+        readAt = DateTime.tryParse(_s(j['readAt']) ?? '');
+}
+
+/// One member's presence: the status they chose and whether they are online now.
+class PresenceEntry {
+  final String profileId, status;
+  final bool online;
+
+  PresenceEntry.fromJson(Map<String, dynamic> j)
+      : profileId = _s(j['profileId']) ?? '',
+        status = _s(j['status']) ?? 'AVAILABLE',
+        online = j['online'] == true;
+}
+
 typedef Json = Map<String, dynamic>;

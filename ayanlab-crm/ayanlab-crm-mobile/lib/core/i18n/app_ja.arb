@@ -1,6 +1,482 @@
 {
   "@@locale": "ja",
-  "appName": "AyanLab CRM",
+  "appName": "ayanlab CRM",
+  "loginTagline": "販売、連絡先、見積もりを 1 か所に",
+  "fieldEmail": "電子メール",
+  "fieldPassword": "パスワード",
+  "enterValidEmail": "有効なメールアドレスを入力してください",
+  "enterPassword": "パスワードを入力してください",
+  "signIn": "サインイン",
+  "demoAccounts": "デモアカウント",
+  "language": "言語",
+  "systemDefault": "システムのデフォルト",
+  "logout": "ログアウト",
+  "fieldRequired": "{label}は必須です",
+  "@fieldRequired": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "drawerSearch": "検索",
+  "roleMember": "メンバー",
+  "navHome": "ホーム",
+  "navQuotes": "引用",
+  "navOrders": "お客様のご注文",
+  "navOpportunities": "機会",
+  "navLeads": "リード",
+  "navContracts": "契約",
+  "navContacts": "連絡先",
+  "navCompanies": "会社",
+  "navProducts": "製品",
+  "navTags": "タグ",
+  "navActivities": "アクティビティ",
+  "navFeed": "ニュースフィード",
+  "navGoals": "目標",
+  "navTickets": "ヘルプデスク",
+  "navForms": "フォーム",
+  "navUsers": "ユーザー",
+  "navDepartments": "部門",
+  "navAccessProfiles": "プロファイルにアクセスする",
+  "navSettings": "設定",
+  "groupOverview": "概要",
+  "groupSales": "販売",
+  "groupDatabase": "データベース",
+  "groupWorkspace": "ワークスペース",
+  "groupService": "サービス",
+  "groupGeneral": "全般",
+  "groupOther": "その他",
+  "homeHello": "こんにちは、{name}",
+  "@homeHello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeFullAccess": "Full access · {role}",
+  "@homeFullAccess": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "homeRestricted": "アクセス プロファイル内の {count} モジュール",
+  "@homeRestricted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeYourModules": "あなたのモジュール",
+  "homeNoModules": "アクセス プロファイルにはまだモジュールが含まれていません。会社の管理者に問い合わせてください。",
+  "refresh": "リフレッシュ",
+  "kpiOpenPipeline": "オープンパイプライン",
+  "kpiWeighted": "加重パイプライン",
+  "kpiWon": "獲得金額",
+  "kpiOpenQuotes": "引用符を開く",
+  "kpiOrdersMonth": "今月の注文数",
+  "kpiContacts": "連絡先",
+  "errorGeneric": "何か問題が発生しました",
+  "tryAgain": "もう一度試してください",
+  "errorNoServer": "サーバーに接続できません。バックエンドが実行されていることを確認します。",
+  "errorNoPermission": "アクセス プロファイルでは、このアクションは許可されていません。",
+  "errorRequestFailed": "リクエストは失敗しました ({code})。",
+  "@errorRequestFailed": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingHere": "ここにはまだ何もありません",
+  "noMatches": "一致しない",
+  "untitled": "(無題)",
+  "noName": "(名前なし)",
+  "all": "すべて",
+  "search": "検索",
+  "save": "保存",
+  "cancel": "キャンセル",
+  "delete": "消去",
+  "edit": "編集",
+  "add": "追加",
+  "done": "完了",
+  "none": "なし",
+  "nothingFound": "何も見つかりませんでした",
+  "yes": "はい",
+  "no": "いいえ",
+  "inactive": "非アクティブ",
+  "published": "公開",
+  "draft": "ドラフト",
+  "star": "スター",
+  "unstar": "スターを外す",
+  "starred": "スター付き",
+  "starredOnly": "スター付きのみ",
+  "send": "送信",
+  "manageTags": "タグを管理する",
+  "settingsTitle": "設定",
+  "settingsAccess": "アクセス",
+  "settingsAccessFull": "自分の役割に対するフルアクセス\nアクセス プロファイルを介した ⟦7⟧⟪0⟫ モジュール",
+  "settingsAccessProfile": "アクセス プロファイルを介した {count} モジュール",
+  "@settingsAccessProfile": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sectionAccounts": "アカウント",
+  "sectionNotes": "注意事項",
+  "sectionOther": "その他",
+  "addLocationToNotes": "メモに場所を追加する",
+  "sendFeedback": "フィードバックを送信する",
+  "notificationSettings": "通知設定",
+  "notificationSettingsHint": "通知を受け取るには、iOS 設定アプリで ayanlab CRM の通知を許可してください。",
+  "feedbackTitle": "フィードバック",
+  "feedbackHint": "ここにコメントを入力してください。",
+  "feedbackSent": "ありがとう — フィードバックを送信しました",
+  "sectionAccessRights": "アクセス権",
+  "whoMayAccess": "この記録にアクセスできるのは誰ですか?",
+  "sectionOtherInfo": "その他の情報",
+  "sectionAddress": "住所",
+  "sectionLocation": "場所",
+  "sectionCustomer": "お客様",
+  "sectionName": "名前",
+  "sectionContact": "連絡先",
+  "sectionContactDetails": "連絡先詳細",
+  "sectionBusinessAddress": "勤務先の住所",
+  "sectionCompany": "会社",
+  "sectionProduct": "製品",
+  "sectionProfile": "プロフィール",
+  "sectionPeople": "人",
+  "sectionOrders": "注文",
+  "sectionOrderItems": "注文商品",
+  "sectionOpportunity": "チャンス",
+  "sectionTotalPrice": "合計金額",
+  "fieldName": "名前",
+  "fieldDescription": "説明",
+  "fieldNotes": "注意事項",
+  "fieldSubject": "件名",
+  "fieldQuantity": "数量",
+  "fieldUnitPrice": "単価",
+  "fieldProduct": "製品",
+  "fieldCompany": "会社",
+  "fieldCustomer": "お客様",
+  "fieldPrimaryContact": "主な連絡先",
+  "fieldCurrency": "通貨",
+  "fieldStatus": "ステータス",
+  "fieldStage": "ステージ",
+  "fieldDetails": "詳細",
+  "fieldProbability": "確率",
+  "fieldCity": "都市",
+  "fieldCountry": "国",
+  "fieldPostalCode": "郵便番号",
+  "fieldStateRegion": "州・地域",
+  "fieldWebsite": "ウェブサイト",
+  "fieldWorkPhone": "勤務先の電話",
+  "fieldMobilePhone": "携帯電話",
+  "fieldFax": "ファックス",
+  "fieldAddress": "住所",
+  "fieldAddressLine": "住所行",
+  "fieldBusinessAddress": "勤務先の住所",
+  "fieldBusinessEmail": "ビジネスメール",
+  "fieldPaymentDueDays": "支払い期限日",
+  "fieldCodeOptional": "コード (オプション)",
+  "fieldActive": "アクティブ",
+  "fieldSku": "SKU",
+  "fieldTaxRate": "税率 %",
+  "fieldTaxNo": "税金なし",
+  "fieldTradingName": "商号",
+  "fieldCompanyName": "会社名",
+  "fieldWhatsapp": "WhatsApp",
+  "fieldWorkFax": "仕事用FAX",
+  "fieldFirstName": "ファーストネーム",
+  "fieldLastName": "苗字",
+  "fieldJobTitle": "役職",
+  "fieldDueDate": "締切日",
+  "fieldOrderDate": "注文日",
+  "fieldExpectedAmount": "予定金額",
+  "fieldExpectedClosingDate": "閉店予定日",
+  "fieldOpportunityName": "案件名",
+  "fieldRelatedOpportunity": "関連する機会",
+  "fieldDiscount": "割引",
+  "fieldDiscountType": "割引タイプ",
+  "fieldPricesAre": "価格は",
+  "priceExclTax": "除く税金",
+  "priceInclTax": "含む税金",
+  "discountPercent": "%",
+  "discountAmount": "Amount",
+  "labelSubtotal": "小計",
+  "labelEstimatedTotal": "推定合計額",
+  "taxNotice": "税金と最終合計は保存時にサーバーによって再計算されます。",
+  "statOpen": "Open",
+  "statOpenValue": "開値",
+  "fullAccess": "フルアクセス",
+  "fullAccessHint": "ロールが許可するすべてのモジュール",
+  "profileFallback": "プロフィール",
+  "ownerLabel": "オーナー",
+  "recordLabel": "記録",
+  "accessRightsTitle": "アクセス権",
+  "editors": "編集者",
+  "readers": "読者",
+  "allUsers": "すべてのユーザー",
+  "chooseCustomerFirst": "最初に顧客を選択してください",
+  "chooseProduct": "製品を選択してください",
+  "chooseProductOptional": "オプション — または下にカスタム項目を入力します",
+  "addItem": "項目を追加",
+  "itemLabel": "アイテム",
+  "addNewItem": "新しいアイテムを追加",
+  "addNewTitle": "新しいタイトルを追加",
+  "sectionTitle": "セクションのタイトル",
+  "sectionTitleHint": "例:インストール",
+  "detailContact": "連絡先",
+  "detailEmail": "電子メール",
+  "detailPhone": "電話",
+  "detailSource": "出典",
+  "detailRating": "評価",
+  "detailEstimatedValue": "推定値",
+  "detailStatus": "ステータス",
+  "detailType": "タイプ",
+  "detailDue": "期限",
+  "detailDurationMinutes": "期間 (分)",
+  "detailNotes": "注意事項",
+  "detailPriority": "優先",
+  "detailCategory": "カテゴリー",
+  "detailDescription": "説明",
+  "detailStart": "スタート",
+  "detailEnd": "終わり",
+  "detailValue": "価値",
+  "detailMetric": "メートル法",
+  "detailPeriod": "期間",
+  "detailTarget": "ターゲット",
+  "detailActive": "アクティブ",
+  "detailPublished": "公開",
+  "detailPosted": "投稿しました",
+  "detailMessage": "メッセージ",
+  "likesCount": "{count}「いいね！」",
+  "@likesCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "commentsCount": "{count} コメント",
+  "@commentsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "newCompany": "新会社",
+  "editCompany": "会社を編集",
+  "noCompanies": "まだ会社はありません",
+  "searchCompanies": "会社を探す",
+  "deleteCompanyTitle": "会社を削除しますか?",
+  "companyWillBeRemoved": "{name}は削除されます。",
+  "@companyWillBeRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companyLogo": "会社ロゴ",
+  "publishToFeed": "これをニュースフィードに公開する",
+  "newContact": "新しい連絡先",
+  "editContact": "連絡先を編集",
+  "addContact": "連絡先を追加",
+  "noContacts": "連絡先はまだありません",
+  "addFirstContact": "最初の連絡先を追加して、人々の追跡を開始します。",
+  "searchContactsHint": "名前、役職、会社名またはメールアドレス",
+  "contactTitle": "連絡先",
+  "deleteContactTitle": "連絡先を削除しますか?",
+  "contactWillBeRemoved": "{name} は CRM から削除されます。",
+  "@contactWillBeRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "newQuote": "新しい見積書",
+  "addNewQuote": "新しい見積を追加",
+  "noQuotesFound": "引用符が見つかりません。",
+  "quoteFallback": "引用",
+  "editQuote": "見積もりを編集",
+  "createQuote": "見積書の作成",
+  "quoteNeedsRelated": "見積もりには関連する機会と顧客が必要です",
+  "statusAll": "すべて",
+  "statusDraft": "ドラフト",
+  "statusSent": "送信済み",
+  "statusAccepted": "承認されました",
+  "statusRejected": "拒否されました",
+  "statusExpired": "期限切れ",
+  "newOrder": "新しい注文",
+  "openOrders": "オープンオーダー",
+  "allOrders": "すべての注文",
+  "noOrdersHere": "ここでは注文できません",
+  "ordersEmptyHint": "見積が承認されるか、直接作成されると、注文がここに表示されます。",
+  "orderFallback": "注文",
+  "newCustomerOrder": "新規のお客様からのご注文",
+  "statusNew": "新規",
+  "statusConfirmed": "確認しました",
+  "statusShipped": "発送済み",
+  "statusClosed": "Closed",
+  "statusCancelled": "キャンセルされました",
+  "newOpportunity": "新たなチャンス",
+  "noOpportunities": "まだチャンスはありません",
+  "opportunitiesEmptyHint": "商談では、販売段階を通じて取引を追跡します。",
+  "editOpportunity": "商談の編集",
+  "createOpportunity": "機会を創出する",
+  "currencyUsd": "米ドル",
+  "currencyEur": "ユーロ",
+  "currencyGbp": "イギリスポンド",
+  "currencyTry": "トルコリラ",
+  "newProduct": "新商品",
+  "editProduct": "商品の編集",
+  "noProducts": "まだ商品はありません",
+  "productSearchHint": "名前またはSKU",
+  "tagInputHint": "ここにタグを入力し、「戻る」をタップします",
+  "noTags": "タグはまだありません",
+  "tagsEmptyHint": "タグは、連絡先、会社、取引をグループ化するのに役立ちます。",
+  "newProfile": "新しいプロフィール",
+  "editProfile": "プロフィールを編集",
+  "noAccessProfiles": "アクセスプロファイルなし",
+  "accessProfilesEmptyHint": "プロファイルがないと、ユーザーには自分の役割で許可されているすべてのモジュールが表示されます。",
+  "chooseAtLeastOneModule": "少なくとも 1 つのモジュールを選択してください",
+  "profileSummary": "{modules} モジュール · {members} メンバー",
+  "@profileSummary": {
+    "placeholders": {
+      "modules": {
+        "type": "String"
+      },
+      "members": {
+        "type": "String"
+      }
+    }
+  },
+  "newDepartment": "新しい部署",
+  "editDepartment": "編集部",
+  "noDepartments": "まだ部門がありません",
+  "noUsers": "まだユーザーがいません",
+  "usersEmptyHint": "ユーザーはプラットフォームのサインアップを通じて参加し、ここに表示されます。",
+  "usersTapHint": "ユーザーをタップして、モジュールを制限するアクセス プロファイルを変更します。",
+  "accessProfileFor": "{name} のプロファイルにアクセス",
+  "@accessProfileFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "actNewActivity": "新しいアクティビティ",
+  "actType": "アクティビティの種類",
+  "actKindTask": "タスク",
+  "actKindCall": "電話する",
+  "actKindMeeting": "会議",
+  "actKindVisit": "訪問",
+  "actKindEvent": "イベント",
+  "actKindOther": "その他",
+  "actSubject": "件名",
+  "actSubjectRequired": "件名は必須です。",
+  "actDetails": "詳細",
+  "actAssignedTo": "担当者",
+  "actAssigneeRequired": "少なくとも 1 人の譲受人を選択してください。",
+  "actNoMembers": "チームメンバーがいません。アクティビティはあなたに割り当てられます。",
+  "actScheduledStart": "開始予定",
+  "actShowTime": "時刻を表示",
+  "actDueDate": "締切日",
+  "actRepeat": "繰り返し",
+  "actRepeatNone": "繰り返さないでください",
+  "actRepeatDaily": "毎日",
+  "actRepeatWeekly": "毎週",
+  "actRepeatMonthly": "毎月",
+  "actRepeatYearly": "毎年",
+  "actPrimaryRelation": "一次関係（顧客）",
+  "actCompanyBadge": "会社",
+  "actContactBadge": "連絡先",
+  "actSeparatePerRelation": "主な関係ごとに個別のアクティビティを作成する",
+  "actChecklist": "チェックリスト",
+  "actChecklistHint": "チェックリスト項目を追加する",
+  "actAddItem": "追加",
+  "actRelations": "人間関係",
+  "actRelationCount": "{count} リンクされました",
+  "@actRelationCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "actSaved": "アクティビティが保存されました。",
+  "prodBrand": "ブランド",
+  "prodModel": "モデル",
+  "prodMeasurementUnit": "測定単位",
+  "prodCategory": "製品カテゴリー",
+  "prodNoCategory": "カテゴリがありません",
+  "prodCreateCategory": "新しい製品カテゴリを作成する",
+  "prodNewCategoryName": "カテゴリ名",
+  "prodImageNote": "Webアプリに商品画像が追加されます。",
+  "presenceAvailable": "利用可能",
+  "presenceBusy": "忙しい",
+  "presenceInMeeting": "会議中",
+  "presenceNotAvailable": "利用できません",
+  "presenceSetStatus": "ステータスを設定する",
+  "presenceSoundHint": "チャットサウンドはステータスが「対応可能」の場合にのみ再生されます。",
+  "inboxNotifications": "通知",
+  "inboxNoNotifications": "新しい通知はありません。",
+  "inboxMarkRead": "既読としてマーク",
+  "inboxMarkAllRead": "すべて既読としてマークします",
+  "inboxExpiresOn": "{date}まで表示",
+  "@inboxExpiresOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxChat": "チャット",
+  "inboxTeam": "チーム",
+  "inboxMailbox": "メールボックス",
+  "inboxOnline": "オンライン",
+  "inboxOffline": "オフライン",
+  "inboxNoColleagues": "チャットできる同僚はまだいません。",
+  "inboxChatHint": "メッセージを書いてください…",
+  "inboxSend": "送信",
+  "inboxNoMessages": "まだメッセージはありません。",
+  "inboxFolderInbox": "受信箱",
+  "inboxFolderSent": "送信済み",
+  "inboxCompose": "新しいメッセージ",
+  "inboxReply": "返信",
+  "inboxDelete": "消去",
+  "inboxSubject": "件名",
+  "inboxBody": "メッセージ",
+  "inboxRecipients": "To",
+  "inboxRecipientRequired": "少なくとも 1 人の受信者を選択してください。",
+  "inboxBodyRequired": "メッセージを書きます。",
+  "inboxNoSubject": "(主語なし)",
+  "inboxFrom": "From",
+  "inboxTo": "To",
+  "inboxUnknown": "メンバー不明",
+  "inboxNew": "新規",
+  "retentionTitle": "アプリ内通知期間",
+  "retentionSubtitle": "新しい通知が右上パネルに表示される期間",
+  "retentionHint": "新しい通知は、誰かが最初に読まない限り、この日数パネルに表示され続けます。これから作成される通知に適用されます。",
+  "retentionDays": "パネルでの日々",
+  "retentionRange": "1 から {max} までの整数の日数を入力します。",
+  "@retentionRange": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "retentionSaved": "保存しました。",
   "tabHome": "ホーム",
   "tabSearch": "探索する",
   "tabNotifications": "通知",
@@ -12,7 +488,6 @@
   "confirmPasswordHint": "パスワードの確認",
   "phoneHint": "電話",
   "nameHint": "フルネーム",
-  "signIn": "サインイン",
   "signUp": "サインアップ",
   "forgotPassword": "パスワードをお忘れですか?",
   "noAccountPrompt": "アカウントをお持ちでない場合は、",
@@ -36,7 +511,9 @@
   "homeGreeting": "おかえり、{name}",
   "@homeGreeting": {
     "placeholders": {
-      "name": {}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "homeQuickActions": "クイックアクション",
@@ -50,11 +527,7 @@
   "profileEdit": "プロフィールを編集",
   "profileMemberSince": "メンバー歴",
   "editProfileTitle": "プロフィールを編集",
-  "save": "保存",
   "changePhoto": "写真を変更",
-  "settingsTitle": "設定",
-  "language": "言語",
-  "systemDefault": "システムのデフォルト",
   "theme": "テーマ",
   "themeLight": "ライト",
   "themeDark": "暗い",
@@ -72,6 +545,5 @@
   "termsTitle": "利用規約",
   "termsBody": "これは模擬の利用規約テキストです。実際のコンテンツは後で追加されます。",
   "privacyTitle": "プライバシーポリシー",
-  "logout": "ログアウト",
   "mockNotice": "モックデータ — API 接続なし"
 }

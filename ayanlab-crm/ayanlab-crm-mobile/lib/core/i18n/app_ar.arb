@@ -1,6 +1,482 @@
 {
   "@@locale": "ar",
-  "appName": "AyanLab CRM",
+  "appName": "ayanlab CRM",
+  "loginTagline": "المبيعات وجهات الاتصال وعروض الأسعار في مكان واحد",
+  "fieldEmail": "بريد إلكتروني",
+  "fieldPassword": "كلمة المرور",
+  "enterValidEmail": "أدخل بريدًا إلكترونيًا صالحًا",
+  "enterPassword": "أدخل كلمة المرور الخاصة بك",
+  "signIn": "تسجيل الدخول",
+  "demoAccounts": "حسابات تجريبية",
+  "language": "Language",
+  "systemDefault": "النظام الافتراضي",
+  "logout": "تسجيل الخروج",
+  "fieldRequired": "{label} مطلوب",
+  "@fieldRequired": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "drawerSearch": "Search",
+  "roleMember": "عضو",
+  "navHome": "الصفحة الرئيسية",
+  "navQuotes": "اقتباسات",
+  "navOrders": "طلبات العملاء",
+  "navOpportunities": "الفرص",
+  "navLeads": "يؤدي",
+  "navContracts": "العقود",
+  "navContacts": "جهات الاتصال",
+  "navCompanies": "الشركات",
+  "navProducts": "المنتجات",
+  "navTags": "العلامات",
+  "navActivities": "الأنشطة",
+  "navFeed": "موجز الأخبار",
+  "navGoals": "الأهداف",
+  "navTickets": "مكتب المساعدة",
+  "navForms": "نماذج",
+  "navUsers": "المستخدمين",
+  "navDepartments": "الأقسام",
+  "navAccessProfiles": "ملفات التعريف",
+  "navSettings": "الإعدادات",
+  "groupOverview": "ملخص",
+  "groupSales": "Sales",
+  "groupDatabase": "قاعدة البيانات",
+  "groupWorkspace": "مساحة العمل",
+  "groupService": "الخدمة",
+  "groupGeneral": "عام",
+  "groupOther": "أخرى",
+  "homeHello": "مرحبا، {name}",
+  "@homeHello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeFullAccess": "الوصول الكامل · {role}",
+  "@homeFullAccess": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "homeRestricted": "{count} وحدات في ملف تعريف الوصول الخاص بك",
+  "@homeRestricted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeYourModules": "وحداتك",
+  "homeNoModules": "لا يتضمن ملف تعريف الوصول الخاص بك أي وحدات حتى الآن. اسأل مسؤول شركتك.",
+  "refresh": "ينعش",
+  "kpiOpenPipeline": "خط أنابيب مفتوح",
+  "kpiWeighted": "خط أنابيب مرجح",
+  "kpiWon": "قيمة الفوز",
+  "kpiOpenQuotes": "علامات الاقتباس المفتوحة",
+  "kpiOrdersMonth": "الطلبات هذا الشهر",
+  "kpiContacts": "جهات الاتصال",
+  "errorGeneric": "حدث خطأ ما",
+  "tryAgain": "حاول مرة أخرى",
+  "errorNoServer": "لا يمكن الوصول إلى الخادم. تأكد من تشغيل الواجهة الخلفية.",
+  "errorNoPermission": "ملف تعريف الوصول الخاص بك لا يسمح بهذا الإجراء.",
+  "errorRequestFailed": "فشل الطلب ({code}).",
+  "@errorRequestFailed": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingHere": "لا شيء هنا بعد",
+  "noMatches": "No matches",
+  "untitled": "(بدون عنوان)",
+  "noName": "(بدون اسم)",
+  "all": "الكل",
+  "search": "Search",
+  "save": "يحفظ",
+  "cancel": "يلغي",
+  "delete": "يمسح",
+  "edit": "يحرر",
+  "add": "أضف",
+  "done": "Done",
+  "none": "لا شيء",
+  "nothingFound": "لم يتم العثور على شيء",
+  "yes": "نعم",
+  "no": "لا",
+  "inactive": "غير نشط",
+  "published": "تم النشر",
+  "draft": "مسودة",
+  "star": "نجمة",
+  "unstar": "إلغاء النجمة",
+  "starred": "Starred",
+  "starredOnly": "المميزة بنجمة فقط",
+  "send": "Send",
+  "manageTags": "إدارة العلامات",
+  "settingsTitle": "الإعدادات",
+  "settingsAccess": "الوصول",
+  "settingsAccessFull": "الوصول الكامل لدورك",
+  "settingsAccessProfile": "{count} وحدات من خلال ملف تعريف الوصول الخاص بك",
+  "@settingsAccessProfile": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sectionAccounts": "الحسابات",
+  "sectionNotes": "Notes",
+  "sectionOther": "أخرى",
+  "addLocationToNotes": "إضافة الموقع إلى الملاحظات",
+  "sendFeedback": "إرسال التعليقات",
+  "notificationSettings": "إعدادات الإشعارات",
+  "notificationSettingsHint": "لتلقي الإشعارات، اسمح بإشعارات ayanlab CRM في تطبيق إعدادات iOS.",
+  "feedbackTitle": "ردود الفعل",
+  "feedbackHint": "أدخل تعليقاتك هنا.",
+  "feedbackSent": "شكرًا - تم إرسال التعليقات",
+  "sectionAccessRights": "حقوق الوصول",
+  "whoMayAccess": "من يمكنه الوصول إلى هذا السجل؟",
+  "sectionOtherInfo": "معلومات أخرى",
+  "sectionAddress": "العنوان",
+  "sectionLocation": "Location",
+  "sectionCustomer": "العميل",
+  "sectionName": "اسم",
+  "sectionContact": "الاتصال",
+  "sectionContactDetails": "تفاصيل الاتصال",
+  "sectionBusinessAddress": "عنوان العمل",
+  "sectionCompany": "Company",
+  "sectionProduct": "المنتج",
+  "sectionProfile": "الملف الشخصي",
+  "sectionPeople": "الناس",
+  "sectionOrders": "الأوامر",
+  "sectionOrderItems": "اطلب العناصر",
+  "sectionOpportunity": "فرصة",
+  "sectionTotalPrice": "السعر الإجمالي",
+  "fieldName": "اسم",
+  "fieldDescription": "الوصف",
+  "fieldNotes": "Notes",
+  "fieldSubject": "Subject",
+  "fieldQuantity": "الكمية",
+  "fieldUnitPrice": "سعر الوحدة",
+  "fieldProduct": "المنتج",
+  "fieldCompany": "Company",
+  "fieldCustomer": "العميل",
+  "fieldPrimaryContact": "الاتصال الأساسي",
+  "fieldCurrency": "Currency",
+  "fieldStatus": "الحالة",
+  "fieldStage": "المرحلة",
+  "fieldDetails": "تفاصيل",
+  "fieldProbability": "الاحتمال",
+  "fieldCity": "المدينة",
+  "fieldCountry": "البلد",
+  "fieldPostalCode": "الرمز البريدي",
+  "fieldStateRegion": "الولاية / المنطقة",
+  "fieldWebsite": "موقع الكتروني",
+  "fieldWorkPhone": "هاتف العمل",
+  "fieldMobilePhone": "الهاتف المحمول",
+  "fieldFax": "فاكس",
+  "fieldAddress": "العنوان",
+  "fieldAddressLine": "سطر العنوان",
+  "fieldBusinessAddress": "عنوان العمل",
+  "fieldBusinessEmail": "البريد الإلكتروني للأعمال",
+  "fieldPaymentDueDays": "أيام استحقاق السداد",
+  "fieldCodeOptional": "الكود (اختياري)",
+  "fieldActive": "نشيط",
+  "fieldSku": "SKU",
+  "fieldTaxRate": "نسبة الضريبة %",
+  "fieldTaxNo": "رقم الضريبة",
+  "fieldTradingName": "الاسم التجاري",
+  "fieldCompanyName": "Company name",
+  "fieldWhatsapp": "WhatsApp",
+  "fieldWorkFax": "فاكس العمل",
+  "fieldFirstName": "الاسم الأول",
+  "fieldLastName": "اسم العائلة",
+  "fieldJobTitle": "Job title",
+  "fieldDueDate": "Due date",
+  "fieldOrderDate": "تاريخ الطلب",
+  "fieldExpectedAmount": "المبلغ المتوقع",
+  "fieldExpectedClosingDate": "تاريخ الإغلاق المتوقع",
+  "fieldOpportunityName": "اسم الفرصة",
+  "fieldRelatedOpportunity": "فرصة ذات صلة",
+  "fieldDiscount": "خصم",
+  "fieldDiscountType": "نوع الخصم",
+  "fieldPricesAre": "الأسعار",
+  "priceExclTax": "باستثناء. ضريبة",
+  "priceInclTax": "بما في ذلك. ضريبة",
+  "discountPercent": "%",
+  "discountAmount": "Amount",
+  "labelSubtotal": "المجموع الفرعي",
+  "labelEstimatedTotal": "المجموع المقدر",
+  "taxNotice": "يتم إعادة حساب الضريبة والإجمالي النهائي من قبل الخادم عند الحفظ.",
+  "statOpen": "Open",
+  "statOpenValue": "القيمة المفتوحة",
+  "fullAccess": "الوصول الكامل",
+  "fullAccessHint": "كل وحدة يسمح بها الدور",
+  "profileFallback": "الملف الشخصي",
+  "ownerLabel": "مالك",
+  "recordLabel": "سجل",
+  "accessRightsTitle": "حقوق الوصول",
+  "editors": "المحررين",
+  "readers": "القراء",
+  "allUsers": "جميع المستخدمين",
+  "chooseCustomerFirst": "اختر العميل أولاً",
+  "chooseProduct": "اختر منتجًا",
+  "chooseProductOptional": "اختياري — أو اكتب عنصرًا مخصصًا أدناه",
+  "addItem": "إضافة عنصر",
+  "itemLabel": "البند",
+  "addNewItem": "إضافة عنصر جديد",
+  "addNewTitle": "إضافة عنوان جديد",
+  "sectionTitle": "عنوان القسم",
+  "sectionTitleHint": "e.g. التثبيت",
+  "detailContact": "الاتصال",
+  "detailEmail": "بريد إلكتروني",
+  "detailPhone": "الهاتف",
+  "detailSource": "المصدر",
+  "detailRating": "Rating",
+  "detailEstimatedValue": "القيمة المقدرة",
+  "detailStatus": "الحالة",
+  "detailType": "Type",
+  "detailDue": "مستحق",
+  "detailDurationMinutes": "المدة (دقيقة)",
+  "detailNotes": "Notes",
+  "detailPriority": "Priority",
+  "detailCategory": "Category",
+  "detailDescription": "الوصف",
+  "detailStart": "Start",
+  "detailEnd": "End",
+  "detailValue": "القيمة",
+  "detailMetric": "متري",
+  "detailPeriod": "الفترة",
+  "detailTarget": "الهدف",
+  "detailActive": "نشيط",
+  "detailPublished": "تم النشر",
+  "detailPosted": "تم النشر",
+  "detailMessage": "Message",
+  "likesCount": "{count} إعجاب",
+  "@likesCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "commentsCount": "{count} تعليقات",
+  "@commentsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "newCompany": "شركة جديدة",
+  "editCompany": "تعديل الشركة",
+  "noCompanies": "لا توجد شركات بعد",
+  "searchCompanies": "البحث عن الشركات",
+  "deleteCompanyTitle": "حذف الشركة؟",
+  "companyWillBeRemoved": "{name} ستتم إزالته.",
+  "@companyWillBeRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companyLogo": "شعار الشركة",
+  "publishToFeed": "انشر هذا في موجز الأخبار",
+  "newContact": "جهة اتصال جديدة",
+  "editContact": "تعديل جهة الاتصال",
+  "addContact": "إضافة جهة اتصال",
+  "noContacts": "لا توجد اتصالات حتى الآن",
+  "addFirstContact": "أضف جهة الاتصال الأولى لبدء تتبع الأشخاص.",
+  "searchContactsHint": "الاسم أو المسمى الوظيفي أو الشركة أو البريد الإلكتروني",
+  "contactTitle": "الاتصال",
+  "deleteContactTitle": "حذف جهة الاتصال؟\nستتم إزالة ⟦11⟧⟪0⟫ من نظام إدارة علاقات العملاء (CRM).",
+  "contactWillBeRemoved": "ستتم إزالة {name} من نظام إدارة علاقات العملاء (CRM).",
+  "@contactWillBeRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "newQuote": "اقتباس جديد",
+  "addNewQuote": "إضافة اقتباس جديد",
+  "noQuotesFound": "لم يتم العثور على أي اقتباسات.",
+  "quoteFallback": "اقتباس",
+  "editQuote": "تعديل الاقتباس",
+  "createQuote": "إنشاء عرض أسعار",
+  "quoteNeedsRelated": "عرض الأسعار يحتاج إلى فرصة ذات صلة وعميل",
+  "statusAll": "الكل",
+  "statusDraft": "مسودة",
+  "statusSent": "Sent",
+  "statusAccepted": "Accepted",
+  "statusRejected": "Rejected",
+  "statusExpired": "انتهت صلاحيتها",
+  "newOrder": "طلب جديد",
+  "openOrders": "الأوامر المفتوحة",
+  "allOrders": "جميع الطلبات",
+  "noOrdersHere": "لا توجد طلبات هنا",
+  "ordersEmptyHint": "تظهر الطلبات هنا بمجرد قبول عرض الأسعار أو إنشاؤه مباشرة.",
+  "orderFallback": "الطلب",
+  "newCustomerOrder": "طلب زبون جديد",
+  "statusNew": "جديد",
+  "statusConfirmed": "تم التأكيد",
+  "statusShipped": "تم الشحن",
+  "statusClosed": "Closed",
+  "statusCancelled": "تم الإلغاء",
+  "newOpportunity": "فرصة جديدة",
+  "noOpportunities": "لا توجد فرص بعد",
+  "opportunitiesEmptyHint": "فرص تتبع الصفقات خلال مراحل مبيعاتك.",
+  "editOpportunity": "فرصة التعديل",
+  "createOpportunity": "اصنع الفرصة",
+  "currencyUsd": "دولار أمريكي",
+  "currencyEur": "يورو",
+  "currencyGbp": "جنيه استرليني",
+  "currencyTry": "الليرة التركية",
+  "newProduct": "منتج جديد",
+  "editProduct": "تعديل المنتج",
+  "noProducts": "لا يوجد منتجات بعد",
+  "productSearchHint": "الاسم أو SKU",
+  "tagInputHint": "اكتب علامة هنا ثم اضغط على \"رجوع\".",
+  "noTags": "لا توجد علامات حتى الآن",
+  "tagsEmptyHint": "تساعدك العلامات على تجميع جهات الاتصال والشركات والصفقات.",
+  "newProfile": "ملف تعريف جديد",
+  "editProfile": "تعديل الملف الشخصي",
+  "noAccessProfiles": "لا توجد ملفات تعريف الوصول",
+  "accessProfilesEmptyHint": "بدون ملف تعريف، يرى المستخدم كل وحدة يسمح بها دوره.",
+  "chooseAtLeastOneModule": "اختر وحدة واحدة على الأقل",
+  "profileSummary": "{modules} وحدات · {members} أعضاء",
+  "@profileSummary": {
+    "placeholders": {
+      "modules": {
+        "type": "String"
+      },
+      "members": {
+        "type": "String"
+      }
+    }
+  },
+  "newDepartment": "قسم جديد",
+  "editDepartment": "قسم التحرير",
+  "noDepartments": "لا توجد أقسام بعد",
+  "noUsers": "لا يوجد مستخدمون بعد",
+  "usersEmptyHint": "ينضم المستخدمون من خلال الاشتراك في المنصة ويظهرون هنا.",
+  "usersTapHint": "اضغط على المستخدم لتغيير ملف تعريف الوصول الذي يحد من وحداته.",
+  "accessProfileFor": "الوصول إلى الملف الشخصي لـ {name}",
+  "@accessProfileFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "actNewActivity": "نشاط جديد",
+  "actType": "نوع النشاط",
+  "actKindTask": "مهمة",
+  "actKindCall": "اتصال",
+  "actKindMeeting": "اجتماع",
+  "actKindVisit": "زيارة",
+  "actKindEvent": "Event",
+  "actKindOther": "أخرى",
+  "actSubject": "Subject",
+  "actSubjectRequired": "الموضوع مطلوب.",
+  "actDetails": "تفاصيل",
+  "actAssignedTo": "المخصصة ل",
+  "actAssigneeRequired": "اختر مُعيَّنًا واحدًا على الأقل.",
+  "actNoMembers": "لا يتوفر أعضاء الفريق. سيتم تخصيص النشاط لك.",
+  "actScheduledStart": "البدء المقرر",
+  "actShowTime": "إظهار الوقت من اليوم",
+  "actDueDate": "Due date",
+  "actRepeat": "كرر",
+  "actRepeatNone": "لا تكرر",
+  "actRepeatDaily": "يوميًا",
+  "actRepeatWeekly": "أسبوعيا",
+  "actRepeatMonthly": "شهرياً",
+  "actRepeatYearly": "سنويًا",
+  "actPrimaryRelation": "العلاقة الأساسية (العميل)",
+  "actCompanyBadge": "Company",
+  "actContactBadge": "الاتصال",
+  "actSeparatePerRelation": "إنشاء أنشطة منفصلة لكل علاقة أساسية",
+  "actChecklist": "قائمة المراجعة",
+  "actChecklistHint": "أضف عنصر قائمة التحقق",
+  "actAddItem": "أضف",
+  "actRelations": "العلاقات",
+  "actRelationCount": "{count} مرتبط",
+  "@actRelationCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "actSaved": "تم حفظ النشاط.",
+  "prodBrand": "العلامة التجارية",
+  "prodModel": "نموذج",
+  "prodMeasurementUnit": "وحدة القياس",
+  "prodCategory": "فئة المنتج",
+  "prodNoCategory": "لا توجد فئة",
+  "prodCreateCategory": "إنشاء فئة منتج جديدة",
+  "prodNewCategoryName": "اسم الفئة",
+  "prodImageNote": "تتم إضافة صور المنتج على تطبيق الويب.",
+  "presenceAvailable": "متاح",
+  "presenceBusy": "مشغول",
+  "presenceInMeeting": "في الاجتماع",
+  "presenceNotAvailable": "غير متوفر",
+  "presenceSetStatus": "ضبط حالتك",
+  "presenceSoundHint": "يتم تشغيل صوت الدردشة فقط عندما تكون حالتك متاحة.",
+  "inboxNotifications": "Notifications",
+  "inboxNoNotifications": "لا توجد إشعارات جديدة.",
+  "inboxMarkRead": "ضع علامة كمقروءة",
+  "inboxMarkAllRead": "ضع علامة على الكل كمقروءة",
+  "inboxExpiresOn": "معروض حتى {date}",
+  "@inboxExpiresOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxChat": "دردشة",
+  "inboxTeam": "Team",
+  "inboxMailbox": "Mailbox",
+  "inboxOnline": "أون لاين",
+  "inboxOffline": "غير متصل",
+  "inboxNoColleagues": "لا يوجد زملاء للدردشة معهم حتى الآن.",
+  "inboxChatHint": "اكتب رسالة...",
+  "inboxSend": "Send",
+  "inboxNoMessages": "لا توجد رسائل بعد.",
+  "inboxFolderInbox": "البريد الوارد",
+  "inboxFolderSent": "Sent",
+  "inboxCompose": "New message",
+  "inboxReply": "Reply",
+  "inboxDelete": "يمسح",
+  "inboxSubject": "Subject",
+  "inboxBody": "Message",
+  "inboxRecipients": "To",
+  "inboxRecipientRequired": "اختر مستلمًا واحدًا على الأقل.",
+  "inboxBodyRequired": "اكتب رسالة.",
+  "inboxNoSubject": "(بدون موضوع)",
+  "inboxFrom": "From",
+  "inboxTo": "To",
+  "inboxUnknown": "عضو غير معروف",
+  "inboxNew": "جديد",
+  "retentionTitle": "مدة الإشعارات داخل التطبيق",
+  "retentionSubtitle": "مدة بقاء الإشعارات الجديدة في اللوحة العلوية اليمنى",
+  "retentionHint": "يبقى إشعار جديد في اللوحة لعدة أيام ما لم يقرأه أحد أولاً. ينطبق على الإخطارات التي تم إنشاؤها من الآن فصاعدا.",
+  "retentionDays": "يوم في اللوحة",
+  "retentionRange": "أدخل عدد الأيام بالكامل من 1 إلى {max}.",
+  "@retentionRange": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "retentionSaved": "تم الحفظ.",
   "tabHome": "الصفحة الرئيسية",
   "tabSearch": "استكشف",
   "tabNotifications": "Notifications",
@@ -12,7 +488,6 @@
   "confirmPasswordHint": "تأكيد كلمة المرور",
   "phoneHint": "الهاتف",
   "nameHint": "الاسم الكامل",
-  "signIn": "تسجيل الدخول",
   "signUp": "التسجيل",
   "forgotPassword": "Forgot password?",
   "noAccountPrompt": "ليس لديك حساب؟",
@@ -36,7 +511,9 @@
   "homeGreeting": "مرحبًا بعودتك، {name}",
   "@homeGreeting": {
     "placeholders": {
-      "name": {}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "homeQuickActions": "إجراءات سريعة",
@@ -50,11 +527,7 @@
   "profileEdit": "تعديل الملف الشخصي",
   "profileMemberSince": "عضو منذ",
   "editProfileTitle": "تعديل الملف الشخصي",
-  "save": "يحفظ",
   "changePhoto": "تغيير الصورة",
-  "settingsTitle": "الإعدادات",
-  "language": "Language",
-  "systemDefault": "النظام الافتراضي",
   "theme": "الموضوع",
   "themeLight": "ضوء",
   "themeDark": "مظلم",
@@ -72,6 +545,5 @@
   "termsTitle": "شروط الخدمة",
   "termsBody": "هذا نص وهمي لشروط الخدمة. سيتم إضافة المحتوى الحقيقي لاحقا.",
   "privacyTitle": "سياسة الخصوصية",
-  "logout": "تسجيل الخروج",
   "mockNotice": "بيانات وهمية - لا يوجد اتصال API"
 }

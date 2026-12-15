@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/i18n/l10n_context.dart';
 import '../models/models.dart';
 import '../theme/app_theme.dart';
 import 'kit.dart';
@@ -94,7 +95,7 @@ class LineEditor extends StatelessWidget {
           ),
         ListTile(
           leading: Icon(Icons.add_circle_outline, color: accent),
-          title: Text('Add new item', style: TextStyle(color: accent, fontWeight: FontWeight.w600)),
+          title: Text(context.l10n.addNewItem, style: TextStyle(color: accent, fontWeight: FontWeight.w600)),
           onTap: () async {
             final line = await onAddItem(context, products);
             if (line != null) {
@@ -105,7 +106,7 @@ class LineEditor extends StatelessWidget {
         ),
         ListTile(
           leading: Icon(Icons.title, color: accent),
-          title: Text('Add new title', style: TextStyle(color: accent, fontWeight: FontWeight.w600)),
+          title: Text(context.l10n.addNewTitle, style: TextStyle(color: accent, fontWeight: FontWeight.w600)),
           onTap: () async {
             final t = await _titleDialog(context);
             if (t != null && t.isNotEmpty) {
@@ -123,11 +124,11 @@ class LineEditor extends StatelessWidget {
     return showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Section title'),
-        content: TextField(controller: c, autofocus: true, decoration: const InputDecoration(hintText: 'e.g. Installation')),
+        title: Text(ctx.l10n.sectionTitle),
+        content: TextField(controller: c, autofocus: true, decoration: InputDecoration(hintText: ctx.l10n.sectionTitleHint)),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.pop(ctx, c.text.trim()), child: const Text('Add')),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(ctx.l10n.cancel)),
+          FilledButton(onPressed: () => Navigator.pop(ctx, c.text.trim()), child: Text(ctx.l10n.add)),
         ],
       ),
     );
@@ -160,7 +161,7 @@ class _LineTile extends StatelessWidget {
       );
     }
     final product = products.where((p) => p.id == line.productId).firstOrNull;
-    final name = product?.name ?? (line.title.isEmpty ? 'Item' : line.title);
+    final name = product?.name ?? (line.title.isEmpty ? context.l10n.itemLabel : line.title);
     return RecordTile(
       leading: const Icon(Icons.drag_indicator, color: AppColors.muted),
       title: name,
@@ -191,6 +192,7 @@ class _LineSheetState extends State<_LineSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     final product = widget.products.where((p) => p.id == _productId).firstOrNull;
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
@@ -201,11 +203,11 @@ class _LineSheetState extends State<_LineSheet> {
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-              child: Text('Item', style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+              child: Text(l.itemLabel, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
             ),
             ListTile(
-              title: Text(product?.name ?? 'Choose product'),
-              subtitle: const Text('Product'),
+              title: Text(product?.name ?? l.chooseProduct),
+              subtitle: Text(l.fieldProduct),
               trailing: const Icon(Icons.chevron_right),
               onTap: () async {
                 final picked = await showModalBottomSheet<Product>(
@@ -234,9 +236,9 @@ class _LineSheetState extends State<_LineSheet> {
                 }
               },
             ),
-            FieldRow(controller: _title, label: 'Description'),
-            FieldRow(controller: _qty, label: 'Quantity', keyboard: const TextInputType.numberWithOptions(decimal: true)),
-            FieldRow(controller: _price, label: 'Unit price', keyboard: const TextInputType.numberWithOptions(decimal: true)),
+            FieldRow(controller: _title, label: l.fieldDescription),
+            FieldRow(controller: _qty, label: l.fieldQuantity, keyboard: const TextInputType.numberWithOptions(decimal: true)),
+            FieldRow(controller: _price, label: l.fieldUnitPrice, keyboard: const TextInputType.numberWithOptions(decimal: true)),
             const SizedBox(height: 12),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -252,7 +254,7 @@ class _LineSheetState extends State<_LineSheet> {
                     unitPrice: double.tryParse(_price.text) ?? 0,
                   ),
                 ),
-                child: const Text('Done'),
+                child: Text(l.done),
               ),
             ),
           ],

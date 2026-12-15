@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:http/http.dart' as http;
 
+import '../../core/i18n/l10n_context.dart';
 import '../config.dart';
 
 class ApiException implements Exception {
@@ -92,7 +93,7 @@ class ApiClient {
       final streamed = await _http.send(request).timeout(const Duration(seconds: 20));
       response = await http.Response.fromStream(streamed);
     } catch (_) {
-      throw const ApiException(0, 'Cannot reach the server. Check that the backend is running.');
+      throw ApiException(0, currentL10n().errorNoServer);
     }
     Map<String, dynamic>? parsed;
     try {
@@ -105,16 +106,12 @@ class ApiClient {
     if (!ok) {
       final message = parsed?['message'] as String? ??
           (response.statusCode == 403
-              ? 'Your access profile does not allow this action.'
-              : 'Request failed (${response.statusCode}).');
+              ? currentL10n().errorNoPermission
+              : currentL10n().errorRequestFailed('${response.statusCode}'));
       throw ApiException(response.statusCode, message);
     }
     return parsed?['data'];
   }
-
-  /// Platform endpoints (`/core/...`).
-  Future<dynamic> platform(String method, String path, {Object? body, bool withAuth = false}) =>
-      _send(AppConfig.platformBase, method, path, body: body, withAuth: withAuth);
 
   /// CRM endpoints (`/crm/...`).
   Future<dynamic> get(String path, {Map<String, String>? query}) =>

@@ -118,11 +118,11 @@ public class TeamgramDemoSeeder implements ApplicationRunner {
 
         // ----- activities (Aktiviteler) -----
         activity("Pricing call with facilities", "CALL", "OPEN", 1, c0.getId(), "COMPANY", 45, "Confirm the budget owner.");
-        activity("Send reference list", "TODO", "OPEN", 3, null, null, null, null);
+        activity("Send reference list", "TASK", "OPEN", 3, null, null, null, null);
         activity("Site walk: cold rooms", "VISIT", "OPEN", 5, p0.getId(), "CONTACT", 90, "Bring the thermal camera.");
         activity("Quarterly review meeting", "MEETING", "OPEN", 7, c0.getId(), "COMPANY", 60, null);
-        activity("Follow up on signed quote", "EMAIL", "DONE", -2, c0.getId(), "COMPANY", null, "Thanked the client for the signature.");
-        activity("Renewal reminder email", "EMAIL", "OPEN", 14, null, null, null, null);
+        activity("Follow up on signed quote", "OTHER", "DONE", -2, c0.getId(), "COMPANY", null, "Thanked the client for the signature.");
+        activity("Renewal reminder email", "OTHER", "OPEN", 14, null, null, null, null);
 
         // ----- helpdesk tickets (Destek) -----
         ticket("Rooftop unit short cycling", "Unit restarts every 4 minutes since Monday.", "IN_PROGRESS", "HIGH",
@@ -222,9 +222,12 @@ public class TeamgramDemoSeeder implements ApplicationRunner {
         a.setKind(kind);
         a.setStatus(status);
         a.setDueAt(Instant.now().plus(daysFromNow, ChronoUnit.DAYS));
-        a.setAssigneeProfileId(REP);
-        a.setRelatedId(relatedId);
-        a.setRelatedType(relatedType);
+        a.setScheduledStart(a.getDueAt());
+        a.setRepeatRule("NONE");
+        a.getAssigneeProfileIds().add(REP);
+        if (relatedId != null && relatedType != null) {
+            a.getRelations().add(new Activity.ActivityRelation(relatedType, relatedId));
+        }
         a.setDurationMinutes(minutes);
         a.setNotes(notes);
         activities.save(a);

@@ -79,9 +79,8 @@ class AppSession extends ChangeNotifier {
   }
 
   Future<void> signIn(String email, String password) async {
-    final data = await ApiClient.instance.platform(
-      'POST',
-      '/core/api/login',
+    final data = await ApiClient.instance.post(
+      '/crm/api/auth/login',
       body: {'email': email, 'password': password, 'appKey': AppConfig.appKey},
     ) as Map<String, dynamic>;
     this.email = email;

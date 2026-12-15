@@ -3,6 +3,7 @@ import { api, money, shortDate } from "../api";
 import { useData, useCan } from "../useData";
 import type { Company, Product, Quote, SalesOrder, Session } from "../types";
 import { Badge, Button, Card, ErrorBox, Field, Modal, PageHeader, Table, Empty } from "../components/ui";
+import { useT } from "../i18n/locale";
 
 const QUOTE_TONE: Record<string, "neutral" | "good" | "warn" | "bad" | "info"> = {
   DRAFT: "neutral", SENT: "info", ACCEPTED: "good", REJECTED: "bad", EXPIRED: "warn"
@@ -12,6 +13,7 @@ const ORDER_STATUSES = ["NEW", "CONFIRMED", "SHIPPED", "CLOSED", "CANCELLED"];
 interface LineDraft { productId: string; quantity: string; unitPrice: string; taxRate: string }
 
 export function Quotes({ session }: { session: Session }) {
+  const { t, tOr } = useT();
   const can = useCan(session);
   const [creating, setCreating] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -31,25 +33,25 @@ export function Quotes({ session }: { session: Session }) {
 
   return (
     <>
-      <PageHeader title="Quotes" subtitle="Priced offers; accepted quotes become orders" actions={
-        can("crm:quotes:create") && <Button onClick={() => setCreating(true)}>New quote</Button>
+      <PageHeader title={t("quotes.title")} subtitle={t("quotes.subtitle")} actions={
+        can("crm:quotes:create") && <Button onClick={() => setCreating(true)}>{t("quotes.new")}</Button>
       } />
       <ErrorBox message={quotes.error ?? error} />
       <Card>
-        {quotes.data.length === 0 && !quotes.loading ? <Empty text="No quotes yet." /> : (
-          <Table headers={["Number", "Subject", "Company", "Status", "Total", "Valid until", ""]}>
+        {quotes.data.length === 0 && !quotes.loading ? <Empty text={t("quotes.empty")} /> : (
+          <Table headers={[t("col.number"), t("col.subject"), t("col.company"), t("col.status"), t("col.total"), t("col.validUntil"), ""]}>
             {quotes.data.map((q) => (
               <tr key={q.id}>
                 <td>{q.quoteNumber}</td>
                 <td><strong>{q.subject}</strong></td>
-                <td>{q.companyId ? companyName.get(q.companyId) ?? "—" : "—"}</td>
-                <td><Badge tone={QUOTE_TONE[q.status] ?? "neutral"}>{q.status}</Badge></td>
+                <td>{q.companyId ? companyName.get(q.companyId) ?? t("common.dash") : t("common.dash")}</td>
+                <td><Badge tone={QUOTE_TONE[q.status] ?? "neutral"}>{tOr(`status.${q.status}`, q.status)}</Badge></td>
                 <td>{money(q.total, q.currency)}</td>
                 <td>{shortDate(q.validUntil)}</td>
                 <td className="right actions-cell">
-                  {can("crm:quotes:update") && q.status === "DRAFT" && <Button variant="ghost" onClick={() => act(`/crm/api/quotes/${q.id}/status`, "PATCH", { status: "SENT" })}>Mark sent</Button>}
-                  {can("crm:quotes:update") && q.status === "SENT" && <Button variant="ghost" onClick={() => act(`/crm/api/quotes/${q.id}/status`, "PATCH", { status: "ACCEPTED" })}>Accept</Button>}
-                  {can("crm:orders:create") && q.status === "ACCEPTED" && <Button variant="ghost" onClick={() => act(`/crm/api/quotes/${q.id}/order`, "POST")}>Create order</Button>}
+                  {can("crm:quotes:update") && q.status === "DRAFT" && <Button variant="ghost" onClick={() => act(`/crm/api/quotes/${q.id}/status`, "PATCH", { status: "SENT" })}>{t("action.markSent")}</Button>}
+                  {can("crm:quotes:update") && q.status === "SENT" && <Button variant="ghost" onClick={() => act(`/crm/api/quotes/${q.id}/status`, "PATCH", { status: "ACCEPTED" })}>{t("action.accept")}</Button>}
+                  {can("crm:orders:create") && q.status === "ACCEPTED" && <Button variant="ghost" onClick={() => act(`/crm/api/quotes/${q.id}/order`, "POST")}>{t("action.createOrder")}</Button>}
                 </td>
               </tr>
             ))}
@@ -62,6 +64,7 @@ export function Quotes({ session }: { session: Session }) {
 }
 
 function NewQuote({ session, companies, onClose, onSaved }: { session: Session; companies: Company[]; onClose: () => void; onSaved: () => void }) {
+  const { t, tOr } = useT();
   const products = useData<Product[]>("/crm/api/products?activeOnly=true", session, []);
   const [subject, setSubject] = useState("");
   const [companyId, setCompanyId] = useState("");
@@ -108,34 +111,35 @@ function NewQuote({ session, companies, onClose, onSaved }: { session: Session; 
   }
 
   return (
-    <Modal title="New quote" onClose={onClose} footer={<><Button variant="ghost" onClick={onClose}>Cancel</Button><Button onClick={save}>Save quote</Button></>}>
+    <Modal title={t("quotes.newTitle")} onClose={onClose} footer={<><Button variant="ghost" onClick={onClose}>{t("common.cancel")}</Button><Button onClick={save}>{t("quotes.saveQuote")}</Button></>}>
       <div className="form-grid">
-        <Field label="Subject *" full><input value={subject} onChange={(e) => setSubject(e.target.value)} /></Field>
-        <Field label="Company"><select value={companyId} onChange={(e) => setCompanyId(e.target.value)}><option value="">—</option>{companies.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></Field>
-        <Field label="Valid until"><input type="date" value={validUntil} onChange={(e) => setValidUntil(e.target.value)} /></Field>
-        <Field label="Discount type"><select value={discountType} onChange={(e) => setDiscountType(e.target.value)}><option value="PERCENT">Percent</option><option value="AMOUNT">Amount</option></select></Field>
-        <Field label="Discount value"><input type="number" value={discountValue} onChange={(e) => setDiscountValue(e.target.value)} /></Field>
+        <Field label={t("field.subjectRequired")} full><input value={subject} onChange={(e) => setSubject(e.target.value)} /></Field>
+        <Field label={t("field.company")}><select value={companyId} onChange={(e) => setCompanyId(e.target.value)}><option value="">{t("common.dash")}</option>{companies.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></Field>
+        <Field label={t("field.validUntil")}><input type="date" value={validUntil} onChange={(e) => setValidUntil(e.target.value)} /></Field>
+        <Field label={t("field.discountType")}><select value={discountType} onChange={(e) => setDiscountType(e.target.value)}><option value="PERCENT">{t("discount.PERCENT")}</option><option value="AMOUNT">{t("discount.AMOUNT")}</option></select></Field>
+        <Field label={t("field.discountValue")}><input type="number" value={discountValue} onChange={(e) => setDiscountValue(e.target.value)} /></Field>
       </div>
-      <h4>Line items</h4>
+      <h4>{t("quotes.lineItems")}</h4>
       {lines.map((l, i) => (
         <div className="line-row" key={i}>
           <select value={l.productId} onChange={(e) => pick(i, e.target.value)}>
-            <option value="">Product…</option>
+            <option value="">{t("quotes.product")}</option>
             {products.data.map((p) => <option key={p.id} value={p.id}>{p.sku} — {p.name}</option>)}
           </select>
-          <input type="number" placeholder="Qty" value={l.quantity} onChange={(e) => setLine(i, { quantity: e.target.value })} />
-          <input type="number" placeholder="Unit price" value={l.unitPrice} onChange={(e) => setLine(i, { unitPrice: e.target.value })} />
-          <input type="number" placeholder="Tax %" value={l.taxRate} onChange={(e) => setLine(i, { taxRate: e.target.value })} />
-          <Button variant="ghost" onClick={() => setLines(lines.filter((_, idx) => idx !== i))} disabled={lines.length === 1}>Remove</Button>
+          <input type="number" placeholder={t("quotes.qty")} value={l.quantity} onChange={(e) => setLine(i, { quantity: e.target.value })} />
+          <input type="number" placeholder={t("quotes.unitPrice")} value={l.unitPrice} onChange={(e) => setLine(i, { unitPrice: e.target.value })} />
+          <input type="number" placeholder={t("quotes.taxPct")} value={l.taxRate} onChange={(e) => setLine(i, { taxRate: e.target.value })} />
+          <Button variant="ghost" onClick={() => setLines(lines.filter((_, idx) => idx !== i))} disabled={lines.length === 1}>{t("common.remove")}</Button>
         </div>
       ))}
-      <Button variant="ghost" onClick={() => setLines([...lines, { productId: "", quantity: "1", unitPrice: "", taxRate: "0" }])}>Add line</Button>
+      <Button variant="ghost" onClick={() => setLines([...lines, { productId: "", quantity: "1", unitPrice: "", taxRate: "0" }])}>{t("quotes.addLine")}</Button>
       <ErrorBox message={error} />
     </Modal>
   );
 }
 
 export function Orders({ session }: { session: Session }) {
+  const { t, tOr } = useT();
   const can = useCan(session);
   const [direction, setDirection] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -156,29 +160,29 @@ export function Orders({ session }: { session: Session }) {
 
   return (
     <>
-      <PageHeader title="Orders" subtitle="Customer and supplier orders" actions={
+      <PageHeader title={t("orders.title")} subtitle={t("orders.subtitle")} actions={
         <select value={direction} onChange={(e) => setDirection(e.target.value)}>
-          <option value="">All directions</option>
-          <option value="CUSTOMER">Sales orders</option>
-          <option value="SUPPLIER">Purchase orders</option>
+          <option value="">{t("direction.all")}</option>
+          <option value="CUSTOMER">{t("direction.sales")}</option>
+          <option value="SUPPLIER">{t("direction.purchase")}</option>
         </select>
       } />
       <ErrorBox message={orders.error ?? error} />
       <Card>
-        {orders.data.length === 0 && !orders.loading ? <Empty text="No orders yet." /> : (
-          <Table headers={["Number", "Type", "Company", "Status", "Total", "Due", "Update"]}>
+        {orders.data.length === 0 && !orders.loading ? <Empty text={t("orders.empty")} /> : (
+          <Table headers={[t("col.number"), t("col.type"), t("col.company"), t("col.status"), t("col.total"), t("col.due"), t("col.update")]}>
             {orders.data.map((o) => (
               <tr key={o.id}>
                 <td>{o.orderNumber}</td>
-                <td>{o.direction === "CUSTOMER" ? "Sales" : "Purchase"}</td>
-                <td>{o.companyId ? companyName.get(o.companyId) ?? "—" : "—"}</td>
-                <td><Badge tone={o.status === "CLOSED" ? "good" : o.status === "CANCELLED" ? "bad" : "info"}>{o.status}</Badge></td>
+                <td>{o.direction === "CUSTOMER" ? t("orderType.sales") : t("orderType.purchase")}</td>
+                <td>{o.companyId ? companyName.get(o.companyId) ?? t("common.dash") : t("common.dash")}</td>
+                <td><Badge tone={o.status === "CLOSED" ? "good" : o.status === "CANCELLED" ? "bad" : "info"}>{tOr(`status.${o.status}`, o.status)}</Badge></td>
                 <td>{money(o.total, o.currency)}</td>
                 <td>{shortDate(o.dueDate)}</td>
                 <td>
                   {can("crm:orders:update") && (
                     <select value={o.status} onChange={(e) => setStatus(o.id, e.target.value)}>
-                      {ORDER_STATUSES.map((s) => <option key={s}>{s}</option>)}
+                      {ORDER_STATUSES.map((s) => <option key={s} value={s}>{t(`status.${s}`)}</option>)}
                     </select>
                   )}
                 </td>

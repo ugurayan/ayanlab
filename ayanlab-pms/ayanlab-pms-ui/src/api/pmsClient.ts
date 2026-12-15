@@ -5,7 +5,7 @@ import { MOCK_ONLY } from "../env";
 export const pmsApiBaseUrl =
   import.meta.env.VITE_PMS_API_BASE_URL ?? "http://localhost:8105/pms/api";
 
-/** Platform API — proxied in dev via Vite (`/core` → 8102, paths under `/core/api/**`). */
+/** PMS backend API (`/pms/api/**`), proxied in dev via Vite. Identity goes through `/pms/api/auth/**`. */
 export const authApiBaseUrl = import.meta.env.VITE_AUTH_API_BASE_URL ?? "";
 
 export const appId =

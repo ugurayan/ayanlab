@@ -10,10 +10,6 @@ import { Globe2 } from "lucide-react";
 import { useAuth } from "../../../state/auth";
 import { useLanguage, useTranslations, type Language } from "../../../state/i18n";
 import { TEXTS } from "./i18n";
-import {
-  DEMO_PASSWORD,
-  demoAccountsByGroup
-} from "../../../data/constants/demoAccounts";
 import { KEYS } from "../../../data/constants/storageKeys";
 import { APP_LANGUAGE_CODES, localeOptionLabel } from "../../../i18n/localeCatalog";
 import { startOauth, type OauthProvider } from "../../../api/services/oauth";
@@ -43,9 +39,9 @@ export function LoginPage() {
   const copy = useTranslations(TEXTS);
   const { language, setLanguage } = useLanguage();
 
-  const { register, handleSubmit, formState: { isSubmitting }, setValue } = useForm<Form>({
+  const { register, handleSubmit, formState: { isSubmitting } } = useForm<Form>({
     resolver: zodResolver(schema),
-    defaultValues: { email: "", password: DEMO_PASSWORD }
+    defaultValues: { email: "", password: "" }
   });
 
   async function onSubmit(values: Form) {
@@ -172,37 +168,6 @@ export function LoginPage() {
               </button>
             </div>
 
-            <div className="mt-6">
-              <div className="text-xs font-semibold text-slate-500 mb-2">
-                {copy.demo.notePrefix}{" "}
-                <span className="font-mono">{DEMO_PASSWORD}</span>
-                {copy.demo.noteSuffix}
-              </div>
-              <label className="block text-xs font-semibold text-slate-600 mb-1">
-                {copy.demo.pickerLabel}
-              </label>
-              <select
-                className="w-full rounded-2xl border border-slate-200 bg-canvas px-3 py-2 text-sm"
-                defaultValue=""
-                onChange={(e) => {
-                  const email = e.target.value;
-                  if (!email) return;
-                  setValue("email", email);
-                  setValue("password", DEMO_PASSWORD);
-                }}
-              >
-                <option value="">{copy.demo.pickerPlaceholder}</option>
-                {demoAccountsByGroup.map((g) => (
-                  <optgroup key={g.group} label={g.label}>
-                    {g.accounts.map((a) => (
-                      <option key={a.email} value={a.email}>
-                        {a.mainRole} — {a.email}
-                      </option>
-                    ))}
-                  </optgroup>
-                ))}
-              </select>
-            </div>
           </CardContent>
         </Card>
 

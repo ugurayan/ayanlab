@@ -1,6 +1,482 @@
 {
   "@@locale": "ru",
-  "appName": "AyanLab CRM",
+  "appName": "ayanlab CRM",
+  "loginTagline": "Продажи, контакты и предложения в одном месте",
+  "fieldEmail": "Электронная почта",
+  "fieldPassword": "Пароль",
+  "enterValidEmail": "Введите действительный адрес электронной почты.",
+  "enterPassword": "Введите свой пароль",
+  "signIn": "Войти",
+  "demoAccounts": "Демо-счета",
+  "language": "Язык",
+  "systemDefault": "Системные настройки по умолчанию",
+  "logout": "Выйти",
+  "fieldRequired": "{label} требуется",
+  "@fieldRequired": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "drawerSearch": "Поиск",
+  "roleMember": "Участник",
+  "navHome": "Дом",
+  "navQuotes": "Цитаты",
+  "navOrders": "Заказы клиентов",
+  "navOpportunities": "Возможности",
+  "navLeads": "Лиды",
+  "navContracts": "Контракты",
+  "navContacts": "Контакты",
+  "navCompanies": "Компании",
+  "navProducts": "Продукты",
+  "navTags": "Теги",
+  "navActivities": "Мероприятия",
+  "navFeed": "Лента новостей",
+  "navGoals": "Цели",
+  "navTickets": "Справочная служба",
+  "navForms": "Формы",
+  "navUsers": "Пользователи",
+  "navDepartments": "Отделы",
+  "navAccessProfiles": "Профили доступа",
+  "navSettings": "Настройки",
+  "groupOverview": "Обзор",
+  "groupSales": "Продажи",
+  "groupDatabase": "База данных",
+  "groupWorkspace": "Рабочее пространство",
+  "groupService": "Сервис",
+  "groupGeneral": "Общие",
+  "groupOther": "Другое",
+  "homeHello": "Привет, {name}",
+  "@homeHello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeFullAccess": "Полный доступ · {role}",
+  "@homeFullAccess": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "homeRestricted": "{count} модулей в вашем профиле доступа",
+  "@homeRestricted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeYourModules": "Ваши модули",
+  "homeNoModules": "Ваш профиль доступа пока не содержит модулей. Спросите администратора вашей компании.",
+  "refresh": "Обновить",
+  "kpiOpenPipeline": "Открытый трубопровод",
+  "kpiWeighted": "Взвешенный трубопровод",
+  "kpiWon": "Цена выигрыша",
+  "kpiOpenQuotes": "Открытые котировки",
+  "kpiOrdersMonth": "Заказов в этом месяце",
+  "kpiContacts": "Контакты",
+  "errorGeneric": "Что-то пошло не так",
+  "tryAgain": "Попробуй еще раз",
+  "errorNoServer": "Невозможно связаться с сервером. Убедитесь, что серверная часть работает.",
+  "errorNoPermission": "Ваш профиль доступа не разрешает это действие.",
+  "errorRequestFailed": "Запрос не выполнен ({code}).",
+  "@errorRequestFailed": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingHere": "Здесь пока ничего нет",
+  "noMatches": "Нет совпадений",
+  "untitled": "(без названия)",
+  "noName": "(без имени)",
+  "all": "Все",
+  "search": "Поиск",
+  "save": "Сохранять",
+  "cancel": "Отмена",
+  "delete": "Удалить",
+  "edit": "Редактировать",
+  "add": "Добавить",
+  "done": "Готово",
+  "none": "Нет",
+  "nothingFound": "Ничего не найдено",
+  "yes": "Да",
+  "no": "Нет",
+  "inactive": "Неактивный",
+  "published": "Опубликовано",
+  "draft": "Черновик",
+  "star": "Звезда",
+  "unstar": "Снять звездочку",
+  "starred": "Помечено",
+  "starredOnly": "Только помеченные",
+  "send": "Отправить",
+  "manageTags": "Управление тегами",
+  "settingsTitle": "Настройки",
+  "settingsAccess": "Доступ",
+  "settingsAccessFull": "Полный доступ для вашей роли",
+  "settingsAccessProfile": "{count} модулей через ваш профиль доступа",
+  "@settingsAccessProfile": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sectionAccounts": "Аккаунты",
+  "sectionNotes": "Примечания",
+  "sectionOther": "Другое",
+  "addLocationToNotes": "Добавить местоположение в заметки",
+  "sendFeedback": "Отправить отзыв",
+  "notificationSettings": "Настройки уведомлений",
+  "notificationSettingsHint": "Чтобы получать уведомления, разрешите уведомления для ayanlab CRM в приложении «Настройки iOS».",
+  "feedbackTitle": "Обратная связь",
+  "feedbackHint": "Введите здесь свои комментарии.",
+  "feedbackSent": "Спасибо — отзыв отправлен.",
+  "sectionAccessRights": "Права доступа",
+  "whoMayAccess": "Кто может получить доступ к этой записи?",
+  "sectionOtherInfo": "Другая информация",
+  "sectionAddress": "Адрес",
+  "sectionLocation": "Местоположение",
+  "sectionCustomer": "Клиент",
+  "sectionName": "Имя",
+  "sectionContact": "Контакт",
+  "sectionContactDetails": "Контактные данные",
+  "sectionBusinessAddress": "Рабочий адрес",
+  "sectionCompany": "Компания",
+  "sectionProduct": "Продукт",
+  "sectionProfile": "Профиль",
+  "sectionPeople": "Люди",
+  "sectionOrders": "Заказы",
+  "sectionOrderItems": "Заказать товары",
+  "sectionOpportunity": "Возможность",
+  "sectionTotalPrice": "Общая стоимость",
+  "fieldName": "Имя",
+  "fieldDescription": "Описание",
+  "fieldNotes": "Примечания",
+  "fieldSubject": "Тема",
+  "fieldQuantity": "Количество",
+  "fieldUnitPrice": "Цена за единицу",
+  "fieldProduct": "Продукт",
+  "fieldCompany": "Компания",
+  "fieldCustomer": "Клиент",
+  "fieldPrimaryContact": "Основной контакт",
+  "fieldCurrency": "Валюта",
+  "fieldStatus": "Статус",
+  "fieldStage": "Этап",
+  "fieldDetails": "Подробности",
+  "fieldProbability": "Вероятность",
+  "fieldCity": "Город",
+  "fieldCountry": "Страна",
+  "fieldPostalCode": "Почтовый индекс",
+  "fieldStateRegion": "Штат/регион",
+  "fieldWebsite": "Сайт",
+  "fieldWorkPhone": "Рабочий телефон",
+  "fieldMobilePhone": "Мобильный телефон",
+  "fieldFax": "Факс",
+  "fieldAddress": "Адрес",
+  "fieldAddressLine": "Адресная строка",
+  "fieldBusinessAddress": "Рабочий адрес",
+  "fieldBusinessEmail": "Деловая электронная почта",
+  "fieldPaymentDueDays": "Дни оплаты",
+  "fieldCodeOptional": "Код (необязательно)",
+  "fieldActive": "Активный",
+  "fieldSku": "Артикул",
+  "fieldTaxRate": "Ставка налога %",
+  "fieldTaxNo": "Нет налога",
+  "fieldTradingName": "Торговое название",
+  "fieldCompanyName": "Название компании",
+  "fieldWhatsapp": "WhatsApp",
+  "fieldWorkFax": "Рабочий факс",
+  "fieldFirstName": "Имя",
+  "fieldLastName": "Фамилия",
+  "fieldJobTitle": "Должность",
+  "fieldDueDate": "Срок сдачи",
+  "fieldOrderDate": "Дата заказа",
+  "fieldExpectedAmount": "Ожидаемая сумма",
+  "fieldExpectedClosingDate": "Ожидаемая дата закрытия",
+  "fieldOpportunityName": "Название возможности",
+  "fieldRelatedOpportunity": "Сопутствующая возможность",
+  "fieldDiscount": "Скидка",
+  "fieldDiscountType": "Тип скидки",
+  "fieldPricesAre": "Цены указаны",
+  "priceExclTax": "Искл. налог",
+  "priceInclTax": "Вкл. налог",
+  "discountPercent": "%",
+  "discountAmount": "Amount",
+  "labelSubtotal": "Промежуточный итог",
+  "labelEstimatedTotal": "Приблизительная общая сумма",
+  "taxNotice": "Налог и окончательная сумма пересчитываются сервером при сохранении.",
+  "statOpen": "Open",
+  "statOpenValue": "Открытая стоимость",
+  "fullAccess": "Полный доступ",
+  "fullAccessHint": "Каждый модуль, разрешенный ролью",
+  "profileFallback": "Профиль",
+  "ownerLabel": "Владелец",
+  "recordLabel": "Запись",
+  "accessRightsTitle": "Права доступа",
+  "editors": "Редакторы",
+  "readers": "Читатели",
+  "allUsers": "Все пользователи",
+  "chooseCustomerFirst": "Сначала выберите клиента",
+  "chooseProduct": "Выберите товар",
+  "chooseProductOptional": "Необязательно — или введите собственный элемент ниже.",
+  "addItem": "Добавить элемент",
+  "itemLabel": "Предмет",
+  "addNewItem": "Добавить новый элемент",
+  "addNewTitle": "Добавить новый заголовок",
+  "sectionTitle": "Название раздела",
+  "sectionTitleHint": "напр. Установка",
+  "detailContact": "Контакт",
+  "detailEmail": "Электронная почта",
+  "detailPhone": "Телефон",
+  "detailSource": "Источник",
+  "detailRating": "Рейтинг",
+  "detailEstimatedValue": "Оценочная стоимость",
+  "detailStatus": "Статус",
+  "detailType": "Тип",
+  "detailDue": "Срок",
+  "detailDurationMinutes": "Продолжительность (мин)",
+  "detailNotes": "Примечания",
+  "detailPriority": "Приоритет",
+  "detailCategory": "Категория",
+  "detailDescription": "Описание",
+  "detailStart": "Старт",
+  "detailEnd": "Конец",
+  "detailValue": "Ценность",
+  "detailMetric": "Метрика",
+  "detailPeriod": "Период",
+  "detailTarget": "Цель",
+  "detailActive": "Активный",
+  "detailPublished": "Опубликовано",
+  "detailPosted": "Опубликовано",
+  "detailMessage": "Сообщение",
+  "likesCount": "{count} лайков",
+  "@likesCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "commentsCount": "{count} комментариев",
+  "@commentsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "newCompany": "Новая компания",
+  "editCompany": "Редактировать компанию",
+  "noCompanies": "Компаний пока нет",
+  "searchCompanies": "Поиск компаний",
+  "deleteCompanyTitle": "Удалить компанию?",
+  "companyWillBeRemoved": "{name} будет удалено.",
+  "@companyWillBeRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companyLogo": "Логотип компании",
+  "publishToFeed": "Опубликуйте это в ленте новостей.",
+  "newContact": "Новый контакт",
+  "editContact": "Редактировать контакт",
+  "addContact": "Добавить контакт",
+  "noContacts": "Пока нет контактов",
+  "addFirstContact": "Добавьте свой первый контакт, чтобы начать отслеживать людей.",
+  "searchContactsHint": "Имя, должность, компания или адрес электронной почты",
+  "contactTitle": "Контакт",
+  "deleteContactTitle": "Удалить контакт?",
+  "contactWillBeRemoved": "{name} будет удалено из CRM.",
+  "@contactWillBeRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "newQuote": "Новая цитата",
+  "addNewQuote": "Добавить новую цитату",
+  "noQuotesFound": "Цитаты не найдены.",
+  "quoteFallback": "Цитата",
+  "editQuote": "Редактировать цитату",
+  "createQuote": "Создать предложение",
+  "quoteNeedsRelated": "Цена требует соответствующей возможности и клиента.",
+  "statusAll": "Все",
+  "statusDraft": "Черновик",
+  "statusSent": "Отправлено",
+  "statusAccepted": "Принято",
+  "statusRejected": "Отклонено",
+  "statusExpired": "Срок действия истек",
+  "newOrder": "Новый заказ",
+  "openOrders": "Открытые заказы",
+  "allOrders": "Все заказы",
+  "noOrdersHere": "Здесь нет заказов",
+  "ordersEmptyHint": "Заказы появляются здесь после того, как предложение будет принято или создано напрямую.",
+  "orderFallback": "Заказать",
+  "newCustomerOrder": "Новый заказ клиента",
+  "statusNew": "Новинка",
+  "statusConfirmed": "Подтверждено",
+  "statusShipped": "Отправлено",
+  "statusClosed": "Closed",
+  "statusCancelled": "Отменено",
+  "newOpportunity": "Новая возможность",
+  "noOpportunities": "Пока нет возможностей",
+  "opportunitiesEmptyHint": "Возможности отслеживают сделки на всех этапах продаж.",
+  "editOpportunity": "Редактировать возможность",
+  "createOpportunity": "Создать возможность",
+  "currencyUsd": "Доллар США",
+  "currencyEur": "Евро",
+  "currencyGbp": "Британский фунт",
+  "currencyTry": "Турецкая лира",
+  "newProduct": "Новый продукт",
+  "editProduct": "Редактировать товар",
+  "noProducts": "Пока нет товаров",
+  "productSearchHint": "Название или артикул",
+  "tagInputHint": "Введите тег здесь и нажмите «Возврат».",
+  "noTags": "Тегов пока нет",
+  "tagsEmptyHint": "Теги помогают группировать контакты, компании и сделки.",
+  "newProfile": "Новый профиль",
+  "editProfile": "Редактировать профиль",
+  "noAccessProfiles": "Нет профилей доступа",
+  "accessProfilesEmptyHint": "Без профиля пользователь видит каждый модуль, разрешенный его ролью.",
+  "chooseAtLeastOneModule": "Выберите хотя бы один модуль.",
+  "profileSummary": "{modules} модулей · {members} участников",
+  "@profileSummary": {
+    "placeholders": {
+      "modules": {
+        "type": "String"
+      },
+      "members": {
+        "type": "String"
+      }
+    }
+  },
+  "newDepartment": "Новый отдел",
+  "editDepartment": "Отдел редактирования",
+  "noDepartments": "Отделов пока нет",
+  "noUsers": "Пользователей пока нет",
+  "usersEmptyHint": "Пользователи присоединяются через регистрацию на платформе и появляются здесь.",
+  "usersTapHint": "Нажмите на пользователя, чтобы изменить профиль доступа, ограничивающий его модули.",
+  "accessProfileFor": "Профиль доступа для {name}",
+  "@accessProfileFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "actNewActivity": "Новое занятие",
+  "actType": "Тип деятельности",
+  "actKindTask": "Задача",
+  "actKindCall": "Позвонить",
+  "actKindMeeting": "Встреча",
+  "actKindVisit": "Посетить",
+  "actKindEvent": "Событие",
+  "actKindOther": "Другое",
+  "actSubject": "Тема",
+  "actSubjectRequired": "Укажите тему.",
+  "actDetails": "Подробности",
+  "actAssignedTo": "Назначено",
+  "actAssigneeRequired": "Выберите хотя бы одного правопреемника.",
+  "actNoMembers": "Нет доступных членов команды. Действие будет закреплено за вами.",
+  "actScheduledStart": "Запланированный старт",
+  "actShowTime": "Показать время суток",
+  "actDueDate": "Срок сдачи",
+  "actRepeat": "Повторить",
+  "actRepeatNone": "Не повторять",
+  "actRepeatDaily": "Ежедневно",
+  "actRepeatWeekly": "Еженедельно",
+  "actRepeatMonthly": "Ежемесячно",
+  "actRepeatYearly": "Ежегодно",
+  "actPrimaryRelation": "Основное отношение (клиент)",
+  "actCompanyBadge": "Компания",
+  "actContactBadge": "Контакт",
+  "actSeparatePerRelation": "Создавайте отдельные действия для каждого основного отношения.",
+  "actChecklist": "Контрольный список",
+  "actChecklistHint": "Добавить пункт контрольного списка",
+  "actAddItem": "Добавить",
+  "actRelations": "Отношения",
+  "actRelationCount": "{count} связан",
+  "@actRelationCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "actSaved": "Действие сохранено.",
+  "prodBrand": "Бренд",
+  "prodModel": "Модель",
+  "prodMeasurementUnit": "Единица измерения",
+  "prodCategory": "Категория продукта",
+  "prodNoCategory": "Нет категории",
+  "prodCreateCategory": "Создайте новую категорию продуктов.",
+  "prodNewCategoryName": "Название категории",
+  "prodImageNote": "В веб-приложение добавляются изображения продуктов.",
+  "presenceAvailable": "Доступно",
+  "presenceBusy": "Занят",
+  "presenceInMeeting": "При встрече",
+  "presenceNotAvailable": "Недоступно",
+  "presenceSetStatus": "Установите свой статус",
+  "presenceSoundHint": "Звук чата воспроизводится только тогда, когда ваш статус «Доступен».",
+  "inboxNotifications": "Уведомления",
+  "inboxNoNotifications": "Нет новых уведомлений.",
+  "inboxMarkRead": "Отметить как прочитанное",
+  "inboxMarkAllRead": "Отметить все как прочитанное",
+  "inboxExpiresOn": "Показано до {date}",
+  "@inboxExpiresOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxChat": "Чат",
+  "inboxTeam": "Команда",
+  "inboxMailbox": "Почтовый ящик",
+  "inboxOnline": "Онлайн",
+  "inboxOffline": "Офлайн",
+  "inboxNoColleagues": "Пока нет коллег, с которыми можно было бы пообщаться.",
+  "inboxChatHint": "Напишите сообщение…",
+  "inboxSend": "Отправить",
+  "inboxNoMessages": "Сообщений пока нет.",
+  "inboxFolderInbox": "Входящие",
+  "inboxFolderSent": "Отправлено",
+  "inboxCompose": "Новое сообщение",
+  "inboxReply": "Ответить",
+  "inboxDelete": "Удалить",
+  "inboxSubject": "Тема",
+  "inboxBody": "Сообщение",
+  "inboxRecipients": "To",
+  "inboxRecipientRequired": "Выберите хотя бы одного получателя.",
+  "inboxBodyRequired": "Напишите сообщение.",
+  "inboxNoSubject": "(без темы)",
+  "inboxFrom": "From",
+  "inboxTo": "To",
+  "inboxUnknown": "Неизвестный участник",
+  "inboxNew": "Новинка",
+  "retentionTitle": "Продолжительность уведомлений в приложении",
+  "retentionSubtitle": "Как долго новые уведомления остаются в правом верхнем углу панели",
+  "retentionHint": "Новое уведомление остается на панели в течение указанного количества дней, если кто-то не прочитает его первым. Применяется к уведомлениям, созданным с этого момента.",
+  "retentionDays": "Дней в панели",
+  "retentionRange": "Введите целое количество дней от 1 до {max}.",
+  "@retentionRange": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "retentionSaved": "Сохранено.",
   "tabHome": "Дом",
   "tabSearch": "Исследовать",
   "tabNotifications": "Уведомления",
@@ -12,7 +488,6 @@
   "confirmPasswordHint": "Подтвердите пароль",
   "phoneHint": "Телефон",
   "nameHint": "Полное имя",
-  "signIn": "Войти",
   "signUp": "Зарегистрироваться",
   "forgotPassword": "Забыли пароль?",
   "noAccountPrompt": "Нет аккаунта?",
@@ -36,7 +511,9 @@
   "homeGreeting": "С возвращением, {name}",
   "@homeGreeting": {
     "placeholders": {
-      "name": {}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "homeQuickActions": "Быстрые действия",
@@ -50,11 +527,7 @@
   "profileEdit": "Редактировать профиль",
   "profileMemberSince": "Участник с",
   "editProfileTitle": "Редактировать профиль",
-  "save": "Сохранять",
   "changePhoto": "Изменить фото",
-  "settingsTitle": "Настройки",
-  "language": "Язык",
-  "systemDefault": "Системные настройки по умолчанию",
   "theme": "Тема",
   "themeLight": "Свет",
   "themeDark": "Темный",
@@ -72,6 +545,5 @@
   "termsTitle": "Условия обслуживания",
   "termsBody": "Это ложный текст условий обслуживания. Реальный контент будет добавлен позже.",
   "privacyTitle": "Политика конфиденциальности",
-  "logout": "Выйти",
   "mockNotice": "Фиктивные данные — без подключения к API"
 }

@@ -1,6 +1,482 @@
 {
   "@@locale": "ro",
-  "appName": "AyanLab CRM",
+  "appName": "ayanlab CRM",
+  "loginTagline": "Vânzări, contacte și cotații într-un singur loc",
+  "fieldEmail": "E-mail",
+  "fieldPassword": "Parolă",
+  "enterValidEmail": "Introduceți un e-mail valid",
+  "enterPassword": "Introduceți parola",
+  "signIn": "Conectați-vă",
+  "demoAccounts": "Conturi demo",
+  "language": "Limba",
+  "systemDefault": "Implicit de sistem",
+  "logout": "Deconectați-vă",
+  "fieldRequired": "{label} este necesar",
+  "@fieldRequired": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "drawerSearch": "Căutare",
+  "roleMember": "Membru",
+  "navHome": "Acasă",
+  "navQuotes": "Citate",
+  "navOrders": "Comenzile clienților",
+  "navOpportunities": "Oportunități",
+  "navLeads": "Conducă",
+  "navContracts": "Contracte",
+  "navContacts": "Contacte",
+  "navCompanies": "Companii",
+  "navProducts": "Produse",
+  "navTags": "Etichete",
+  "navActivities": "Activități",
+  "navFeed": "Flux de știri",
+  "navGoals": "Goluri",
+  "navTickets": "Birou de asistență",
+  "navForms": "Formulare",
+  "navUsers": "Utilizatori",
+  "navDepartments": "Departamente",
+  "navAccessProfiles": "Acces la profiluri",
+  "navSettings": "Setări",
+  "groupOverview": "Prezentare generală",
+  "groupSales": "Vânzări",
+  "groupDatabase": "Baza de date",
+  "groupWorkspace": "Spațiu de lucru",
+  "groupService": "Serviciul",
+  "groupGeneral": "General",
+  "groupOther": "Other",
+  "homeHello": "Bună ziua, {name}",
+  "@homeHello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeFullAccess": "Acces complet · {role}",
+  "@homeFullAccess": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "homeRestricted": "{count} module în profilul dvs. de acces",
+  "@homeRestricted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeYourModules": "Modulele dvs",
+  "homeNoModules": "Profilul dvs. de acces nu include încă niciun modul. Întrebați administratorul companiei dvs.",
+  "refresh": "Reîmprospătați",
+  "kpiOpenPipeline": "Conductă deschisă",
+  "kpiWeighted": "Conductă ponderată",
+  "kpiWon": "Valoare câștigată",
+  "kpiOpenQuotes": "Deschideți ghilimele",
+  "kpiOrdersMonth": "Comenzi luna aceasta",
+  "kpiContacts": "Contacte",
+  "errorGeneric": "Ceva a mers prost",
+  "tryAgain": "Încercați din nou",
+  "errorNoServer": "Nu se poate ajunge la server. Verificați dacă backend-ul funcționează.",
+  "errorNoPermission": "Profilul dvs. de acces nu permite această acțiune.",
+  "errorRequestFailed": "Solicitarea a eșuat ({code}).",
+  "@errorRequestFailed": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingHere": "Nimic aici încă",
+  "noMatches": "Fără meciuri",
+  "untitled": "(fără titlu)",
+  "noName": "(fără nume)",
+  "all": "Toate",
+  "search": "Căutare",
+  "save": "Salvați",
+  "cancel": "Anulează",
+  "delete": "Ștergeți",
+  "edit": "Editați",
+  "add": "Add",
+  "done": "Gata",
+  "none": "Niciuna",
+  "nothingFound": "Nu s-a găsit nimic",
+  "yes": "Da",
+  "no": "Nu",
+  "inactive": "Inactiv",
+  "published": "Publicat",
+  "draft": "Ciornă",
+  "star": "Steaua",
+  "unstar": "Anulați stea",
+  "starred": "Cu stea",
+  "starredOnly": "Numai cu stea",
+  "send": "Trimite",
+  "manageTags": "Gestionați etichetele",
+  "settingsTitle": "Setări",
+  "settingsAccess": "Acces",
+  "settingsAccessFull": "Acces complet pentru rolul dvs",
+  "settingsAccessProfile": "{count} module prin profilul dvs. de acces",
+  "@settingsAccessProfile": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sectionAccounts": "Conturi",
+  "sectionNotes": "Note",
+  "sectionOther": "Other",
+  "addLocationToNotes": "Adăugați locație la note",
+  "sendFeedback": "Trimite feedback",
+  "notificationSettings": "Setări de notificare",
+  "notificationSettingsHint": "Pentru a primi notificări, permiteți notificările pentru ayanlab CRM în aplicația Setări iOS.",
+  "feedbackTitle": "Feedback",
+  "feedbackHint": "Introduceți comentariile dvs. aici.",
+  "feedbackSent": "Mulțumesc — feedback trimis",
+  "sectionAccessRights": "Drepturi de acces",
+  "whoMayAccess": "Cine poate accesa această înregistrare?",
+  "sectionOtherInfo": "Alte informații",
+  "sectionAddress": "Address",
+  "sectionLocation": "Locația",
+  "sectionCustomer": "Client",
+  "sectionName": "Nume",
+  "sectionContact": "Contact",
+  "sectionContactDetails": "Detalii de contact",
+  "sectionBusinessAddress": "Adresa companiei",
+  "sectionCompany": "Companie",
+  "sectionProduct": "Produs",
+  "sectionProfile": "Profil",
+  "sectionPeople": "Oameni",
+  "sectionOrders": "Comenzi",
+  "sectionOrderItems": "Comandați articole",
+  "sectionOpportunity": "Oportunitate",
+  "sectionTotalPrice": "Preț total",
+  "fieldName": "Nume",
+  "fieldDescription": "Descriere",
+  "fieldNotes": "Note",
+  "fieldSubject": "Subiect",
+  "fieldQuantity": "Cantitate",
+  "fieldUnitPrice": "Preț unitar",
+  "fieldProduct": "Produs",
+  "fieldCompany": "Companie",
+  "fieldCustomer": "Client",
+  "fieldPrimaryContact": "Contact principal",
+  "fieldCurrency": "Moneda",
+  "fieldStatus": "Stare",
+  "fieldStage": "Stage",
+  "fieldDetails": "Detalii",
+  "fieldProbability": "Probabilitate",
+  "fieldCity": "City",
+  "fieldCountry": "Country",
+  "fieldPostalCode": "Cod poștal",
+  "fieldStateRegion": "Stat / regiune",
+  "fieldWebsite": "Site web",
+  "fieldWorkPhone": "Telefon de serviciu",
+  "fieldMobilePhone": "Telefon mobil",
+  "fieldFax": "Fax",
+  "fieldAddress": "Address",
+  "fieldAddressLine": "Linie de adresă",
+  "fieldBusinessAddress": "Adresa companiei",
+  "fieldBusinessEmail": "E-mail de afaceri",
+  "fieldPaymentDueDays": "Zile scadente de plată",
+  "fieldCodeOptional": "Cod (opțional)",
+  "fieldActive": "Activ",
+  "fieldSku": "SKU",
+  "fieldTaxRate": "Cota de impozitare %",
+  "fieldTaxNo": "Taxa nr",
+  "fieldTradingName": "Nume comercial",
+  "fieldCompanyName": "Numele companiei",
+  "fieldWhatsapp": "WhatsApp",
+  "fieldWorkFax": "Fax de lucru",
+  "fieldFirstName": "Prenume",
+  "fieldLastName": "Nume de familie",
+  "fieldJobTitle": "Titlul postului",
+  "fieldDueDate": "Data scadentă",
+  "fieldOrderDate": "Data comenzii",
+  "fieldExpectedAmount": "Suma așteptată",
+  "fieldExpectedClosingDate": "Data de închidere estimată",
+  "fieldOpportunityName": "Numele oportunității",
+  "fieldRelatedOpportunity": "Oportunitate asociată",
+  "fieldDiscount": "Reducere",
+  "fieldDiscountType": "Tip de reducere",
+  "fieldPricesAre": "Prețurile sunt",
+  "priceExclTax": "Excl. impozit",
+  "priceInclTax": "Incl. impozit",
+  "discountPercent": "%",
+  "discountAmount": "Suma",
+  "labelSubtotal": "Subtotal",
+  "labelEstimatedTotal": "Total estimat",
+  "taxNotice": "Taxa și totalul final sunt recalculate de server atunci când economisiți.",
+  "statOpen": "Open",
+  "statOpenValue": "Valoare deschisă",
+  "fullAccess": "Acces complet",
+  "fullAccessHint": "Fiecare modul pe care rolul îl permite",
+  "profileFallback": "Profil",
+  "ownerLabel": "Proprietar",
+  "recordLabel": "Înregistrează",
+  "accessRightsTitle": "Drepturi de acces",
+  "editors": "Editori",
+  "readers": "Cititori",
+  "allUsers": "Toți utilizatorii",
+  "chooseCustomerFirst": "Alegeți mai întâi un client",
+  "chooseProduct": "Alegeți un produs",
+  "chooseProductOptional": "Opțional — sau introduceți un articol personalizat mai jos",
+  "addItem": "Adaugă articol",
+  "itemLabel": "Articol",
+  "addNewItem": "Adăugați un articol nou",
+  "addNewTitle": "Adaugă un titlu nou",
+  "sectionTitle": "Titlul secțiunii",
+  "sectionTitleHint": "de ex. Instalare",
+  "detailContact": "Contact",
+  "detailEmail": "E-mail",
+  "detailPhone": "Telefon",
+  "detailSource": "Sursa",
+  "detailRating": "Evaluare",
+  "detailEstimatedValue": "Valoare estimată",
+  "detailStatus": "Stare",
+  "detailType": "Type",
+  "detailDue": "Datorită",
+  "detailDurationMinutes": "Durata (min)",
+  "detailNotes": "Note",
+  "detailPriority": "Prioritate",
+  "detailCategory": "Categorie",
+  "detailDescription": "Descriere",
+  "detailStart": "Începe",
+  "detailEnd": "Sfârșit",
+  "detailValue": "Valoare",
+  "detailMetric": "Metric",
+  "detailPeriod": "Perioada",
+  "detailTarget": "Țintă",
+  "detailActive": "Activ",
+  "detailPublished": "Publicat",
+  "detailPosted": "Postat",
+  "detailMessage": "Mesaj",
+  "likesCount": "{count} aprecieri",
+  "@likesCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "commentsCount": "{count} comentarii",
+  "@commentsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "newCompany": "Companie nouă",
+  "editCompany": "Editați compania",
+  "noCompanies": "Încă nu există companii",
+  "searchCompanies": "Căutați companii",
+  "deleteCompanyTitle": "Ștergeți compania?",
+  "companyWillBeRemoved": "{name} va fi eliminat.",
+  "@companyWillBeRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companyLogo": "Sigla companiei",
+  "publishToFeed": "Publicați acest lucru pe fluxul de știri",
+  "newContact": "Contact nou",
+  "editContact": "Editați contactul",
+  "addContact": "Adaugă contact",
+  "noContacts": "Niciun contact încă",
+  "addFirstContact": "Adăugați primul dvs. contact pentru a începe să urmăriți oamenii.",
+  "searchContactsHint": "Nume, titlu, companie sau e-mail",
+  "contactTitle": "Contact",
+  "deleteContactTitle": "Ștergeți persoana de contact?",
+  "contactWillBeRemoved": "{name} va fi eliminat din CRM.",
+  "@contactWillBeRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "newQuote": "Citat nou",
+  "addNewQuote": "Adăugați o cotație nouă",
+  "noQuotesFound": "Nu s-au găsit ghilimele.",
+  "quoteFallback": "Citat",
+  "editQuote": "Editați citatul",
+  "createQuote": "Creați o ofertă",
+  "quoteNeedsRelated": "O cotație are nevoie de o oportunitate aferentă și de un client",
+  "statusAll": "Toate",
+  "statusDraft": "Ciornă",
+  "statusSent": "Trimis",
+  "statusAccepted": "Acceptat",
+  "statusRejected": "Respins",
+  "statusExpired": "Expirat",
+  "newOrder": "Comandă nouă",
+  "openOrders": "Comenzi deschise",
+  "allOrders": "Toate comenzile",
+  "noOrdersHere": "Nu există comenzi aici",
+  "ordersEmptyHint": "Comenzile apar aici odată ce o ofertă este acceptată sau creată direct.",
+  "orderFallback": "Comanda",
+  "newCustomerOrder": "Comandă client nouă",
+  "statusNew": "Nou",
+  "statusConfirmed": "Confirmat",
+  "statusShipped": "Livrat",
+  "statusClosed": "Closed",
+  "statusCancelled": "Anulat",
+  "newOpportunity": "Oportunitate nouă",
+  "noOpportunities": "Încă nu există oportunități",
+  "opportunitiesEmptyHint": "Oportunitățile urmăresc ofertele prin etapele de vânzare.",
+  "editOpportunity": "Editați oportunitatea",
+  "createOpportunity": "Creează o oportunitate",
+  "currencyUsd": "Dolar american",
+  "currencyEur": "Euro",
+  "currencyGbp": "Liră sterlină",
+  "currencyTry": "Liră turcească",
+  "newProduct": "Produs nou",
+  "editProduct": "Editați produsul",
+  "noProducts": "Niciun produs încă",
+  "productSearchHint": "Nume sau SKU",
+  "tagInputHint": "Tastați o etichetă aici și atingeți Retur",
+  "noTags": "Nici o etichetă încă",
+  "tagsEmptyHint": "Etichetele vă ajută să grupați contacte, companii și oferte.",
+  "newProfile": "Profil nou",
+  "editProfile": "Editați profilul",
+  "noAccessProfiles": "Fără profiluri de acces",
+  "accessProfilesEmptyHint": "Fără profil, un utilizator vede fiecare modul pe care rolul său îl permite.",
+  "chooseAtLeastOneModule": "Alegeți cel puțin un modul",
+  "profileSummary": "{modules} module · {members} membri",
+  "@profileSummary": {
+    "placeholders": {
+      "modules": {
+        "type": "String"
+      },
+      "members": {
+        "type": "String"
+      }
+    }
+  },
+  "newDepartment": "Departament nou",
+  "editDepartment": "Editare departament",
+  "noDepartments": "Fără departamente încă",
+  "noUsers": "Niciun utilizator încă",
+  "usersEmptyHint": "Utilizatorii se alătură prin înregistrarea pe platformă și apar aici.",
+  "usersTapHint": "Atingeți un utilizator pentru a schimba profilul de acces care limitează modulele acestuia.",
+  "accessProfileFor": "Profil de acces pentru {name}",
+  "@accessProfileFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "actNewActivity": "Activitate nouă",
+  "actType": "Tipul de activitate",
+  "actKindTask": "Sarcină",
+  "actKindCall": "Apelați",
+  "actKindMeeting": "Întâlnire",
+  "actKindVisit": "Vizită",
+  "actKindEvent": "Eveniment",
+  "actKindOther": "Other",
+  "actSubject": "Subiect",
+  "actSubjectRequired": "Subiectul este obligatoriu.",
+  "actDetails": "Detalii",
+  "actAssignedTo": "Atribuit la",
+  "actAssigneeRequired": "Alegeți cel puțin un destinatar.",
+  "actNoMembers": "Niciun membru al echipei disponibile. Activitatea vi se va atribui.",
+  "actScheduledStart": "Începere programată",
+  "actShowTime": "Afișați ora din zi",
+  "actDueDate": "Data scadentă",
+  "actRepeat": "Repetă",
+  "actRepeatNone": "Nu repeta",
+  "actRepeatDaily": "Zilnic",
+  "actRepeatWeekly": "Săptămânal",
+  "actRepeatMonthly": "Lunar",
+  "actRepeatYearly": "Anual",
+  "actPrimaryRelation": "Relația principală (client)",
+  "actCompanyBadge": "Companie",
+  "actContactBadge": "Contact",
+  "actSeparatePerRelation": "Creați activități separate pentru fiecare relație primară",
+  "actChecklist": "Lista de verificare",
+  "actChecklistHint": "Adăugați un element din lista de verificare",
+  "actAddItem": "Add",
+  "actRelations": "Relații",
+  "actRelationCount": "{count} conectat",
+  "@actRelationCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "actSaved": "Activitate salvată.",
+  "prodBrand": "Marcă",
+  "prodModel": "Model",
+  "prodMeasurementUnit": "Unitate de măsură",
+  "prodCategory": "Categoria de produse",
+  "prodNoCategory": "Fără categorie",
+  "prodCreateCategory": "Creați o nouă categorie de produse",
+  "prodNewCategoryName": "Numele categoriei",
+  "prodImageNote": "Imaginile produselor sunt adăugate în aplicația web.",
+  "presenceAvailable": "Disponibil",
+  "presenceBusy": "Ocupat",
+  "presenceInMeeting": "La întâlnire",
+  "presenceNotAvailable": "Nu este disponibil",
+  "presenceSetStatus": "Setați-vă starea",
+  "presenceSoundHint": "Sunetul de chat este redat numai când starea dvs. este Disponibil.",
+  "inboxNotifications": "Notificări",
+  "inboxNoNotifications": "Fără notificări noi.",
+  "inboxMarkRead": "Marcați ca citit",
+  "inboxMarkAllRead": "Marcați toate ca citite",
+  "inboxExpiresOn": "Afișat până la {date}",
+  "@inboxExpiresOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxChat": "Conversați",
+  "inboxTeam": "Echipă",
+  "inboxMailbox": "Cutia poștală",
+  "inboxOnline": "Online",
+  "inboxOffline": "Offline",
+  "inboxNoColleagues": "Nu există încă colegi cu care să discutați.",
+  "inboxChatHint": "Scrieți un mesaj...",
+  "inboxSend": "Trimite",
+  "inboxNoMessages": "Niciun mesaj încă.",
+  "inboxFolderInbox": "Inbox",
+  "inboxFolderSent": "Trimis",
+  "inboxCompose": "Mesaj nou",
+  "inboxReply": "Răspunde",
+  "inboxDelete": "Ștergeți",
+  "inboxSubject": "Subiect",
+  "inboxBody": "Mesaj",
+  "inboxRecipients": "Pentru a",
+  "inboxRecipientRequired": "Alegeți cel puțin un destinatar.",
+  "inboxBodyRequired": "Scrieți un mesaj.",
+  "inboxNoSubject": "(fără subiect)",
+  "inboxFrom": "De la",
+  "inboxTo": "Pentru a",
+  "inboxUnknown": "Membru necunoscut",
+  "inboxNew": "Nou",
+  "retentionTitle": "Durata notificărilor în aplicație",
+  "retentionSubtitle": "Cât timp rămân notificările noi în panoul din dreapta sus",
+  "retentionHint": "O nouă notificare rămâne în panou pentru atâtea zile, cu excepția cazului în care cineva o citește mai întâi. Se aplică notificărilor create de acum înainte.",
+  "retentionDays": "Zile în panou",
+  "retentionRange": "Introduceți un număr întreg de zile de la 1 la {max}.",
+  "@retentionRange": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "retentionSaved": "Salvat.",
   "tabHome": "Acasă",
   "tabSearch": "Explorați",
   "tabNotifications": "Notificări",
@@ -12,7 +488,6 @@
   "confirmPasswordHint": "Confirmați parola",
   "phoneHint": "Telefon",
   "nameHint": "Nume complet",
-  "signIn": "Conectați-vă",
   "signUp": "Înscrieți-vă",
   "forgotPassword": "Ați uitat parola?",
   "noAccountPrompt": "Nu aveți un cont?",
@@ -36,7 +511,9 @@
   "homeGreeting": "Bine ai revenit, {name}",
   "@homeGreeting": {
     "placeholders": {
-      "name": {}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "homeQuickActions": "Acțiuni rapide",
@@ -50,11 +527,7 @@
   "profileEdit": "Editați profilul",
   "profileMemberSince": "Membru de atunci",
   "editProfileTitle": "Editați profilul",
-  "save": "Salvați",
   "changePhoto": "Schimbați fotografia",
-  "settingsTitle": "Setări",
-  "language": "Limba",
-  "systemDefault": "Implicit de sistem",
   "theme": "Temă",
   "themeLight": "Lumină",
   "themeDark": "Întuneric",
@@ -72,6 +545,5 @@
   "termsTitle": "Termeni și condiții",
   "termsBody": "Acesta este un text simulat al termenilor și condițiilor. Conținutul real va fi adăugat mai târziu.",
   "privacyTitle": "Politica de confidențialitate",
-  "logout": "Deconectați-vă",
   "mockNotice": "Date simulate — fără conexiune API"
 }

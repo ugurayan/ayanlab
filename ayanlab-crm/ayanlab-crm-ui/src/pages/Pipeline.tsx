@@ -3,10 +3,13 @@ import { api, money, shortDate } from "../api";
 import { useData, useCan } from "../useData";
 import type { Company, Contact, Opportunity, Session } from "../types";
 import { Badge, Button, Card, ErrorBox, Field, Modal, PageHeader, Empty } from "../components/ui";
+import { useT } from "../i18n/locale";
 
+// Stage values are stored by the backend; only their labels are translated.
 const STAGES = ["Lead", "Qualified", "Proposal", "Negotiation", "Closed Won", "Closed Lost"];
 
 export function Opportunities({ session }: { session: Session }) {
+  const { t, tOr } = useT();
   const can = useCan(session);
   const [creating, setCreating] = useState(false);
   const [moveError, setMoveError] = useState<string | null>(null);
@@ -33,8 +36,8 @@ export function Opportunities({ session }: { session: Session }) {
 
   return (
     <>
-      <PageHeader title="Opportunities" subtitle="Drag cards between stages to update the pipeline" actions={
-        can("crm:opportunities:create") && <Button onClick={() => setCreating(true)}>New opportunity</Button>
+      <PageHeader title={t("opportunities.title")} subtitle={t("opportunities.subtitle")} actions={
+        can("crm:opportunities:create") && <Button onClick={() => setCreating(true)}>{t("opportunities.new")}</Button>
       } />
       <ErrorBox message={opps.error ?? moveError} />
       <div className="kanban">
@@ -46,7 +49,7 @@ export function Opportunities({ session }: { session: Session }) {
             onDrop={() => moveTo(stage)}
           >
             <header>
-              <strong>{stage}</strong>
+              <strong>{tOr(`stage.${stage}`, stage)}</strong>
               <span className="muted small">{money(total(stage))}</span>
             </header>
             {opps.data.filter((o) => o.stage === stage).map((o) => (
@@ -62,13 +65,13 @@ export function Opportunities({ session }: { session: Session }) {
                   <span>{money(o.expectedAmount, o.currency)}</span>
                   <Badge tone={o.status === "WON" ? "good" : o.status === "LOST" ? "bad" : "info"}>{o.probability}%</Badge>
                 </div>
-                <span className="muted small">Close {shortDate(o.expectedCloseDate)}</span>
+                <span className="muted small">{t("opportunities.closeOn", { date: shortDate(o.expectedCloseDate) })}</span>
               </article>
             ))}
           </div>
         ))}
       </div>
-      {!opps.loading && opps.data.length === 0 && <Empty text="No opportunities yet." />}
+      {!opps.loading && opps.data.length === 0 && <Empty text={t("opportunities.empty")} />}
       {creating && (
         <NewOpportunity
           session={session}
@@ -85,6 +88,7 @@ export function Opportunities({ session }: { session: Session }) {
 function NewOpportunity({ session, companies, contacts, onClose, onSaved }: {
   session: Session; companies: Company[]; contacts: Contact[]; onClose: () => void; onSaved: () => void;
 }) {
+  const { t, tOr } = useT();
   const [f, setF] = useState({ name: "", companyId: "", contactId: "", expectedAmount: "", currency: "USD", stage: "Lead", expectedCloseDate: "" });
   const [error, setError] = useState<string | null>(null);
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setF({ ...f, [k]: e.target.value });
@@ -111,14 +115,14 @@ function NewOpportunity({ session, companies, contacts, onClose, onSaved }: {
   }
 
   return (
-    <Modal title="New opportunity" onClose={onClose} footer={<><Button variant="ghost" onClick={onClose}>Cancel</Button><Button onClick={save}>Save</Button></>}>
+    <Modal title={t("opportunities.newTitle")} onClose={onClose} footer={<><Button variant="ghost" onClick={onClose}>{t("common.cancel")}</Button><Button onClick={save}>{t("common.save")}</Button></>}>
       <div className="form-grid">
-        <Field label="Name *" full><input value={f.name} onChange={set("name")} /></Field>
-        <Field label="Company"><select value={f.companyId} onChange={set("companyId")}><option value="">—</option>{companies.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></Field>
-        <Field label="Contact"><select value={f.contactId} onChange={set("contactId")}><option value="">—</option>{contacts.map((c) => <option key={c.id} value={c.id}>{c.firstName} {c.lastName}</option>)}</select></Field>
-        <Field label="Expected amount"><input type="number" value={f.expectedAmount} onChange={set("expectedAmount")} /></Field>
-        <Field label="Stage"><select value={f.stage} onChange={set("stage")}>{STAGES.map((s) => <option key={s}>{s}</option>)}</select></Field>
-        <Field label="Expected close"><input type="date" value={f.expectedCloseDate} onChange={set("expectedCloseDate")} /></Field>
+        <Field label={t("field.nameRequired")} full><input value={f.name} onChange={set("name")} /></Field>
+        <Field label={t("field.company")}><select value={f.companyId} onChange={set("companyId")}><option value="">{t("common.dash")}</option>{companies.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></Field>
+        <Field label={t("field.contact")}><select value={f.contactId} onChange={set("contactId")}><option value="">{t("common.dash")}</option>{contacts.map((c) => <option key={c.id} value={c.id}>{c.firstName} {c.lastName}</option>)}</select></Field>
+        <Field label={t("field.expectedAmount")}><input type="number" value={f.expectedAmount} onChange={set("expectedAmount")} /></Field>
+        <Field label={t("field.stage")}><select value={f.stage} onChange={set("stage")}>{STAGES.map((s) => <option key={s} value={s}>{tOr(`stage.${s}`, s)}</option>)}</select></Field>
+        <Field label={t("field.expectedClose")}><input type="date" value={f.expectedCloseDate} onChange={set("expectedCloseDate")} /></Field>
       </div>
       <ErrorBox message={error} />
     </Modal>

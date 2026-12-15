@@ -4,27 +4,19 @@ import { useData, useCan } from "../useData";
 import type { Activity, Company, Contract, Lead, Session } from "../types";
 import { Badge, Button, Card, ErrorBox, Modal, PageHeader, Table, Empty, Field } from "../components/ui";
 import { RecordForm } from "./Sales";
+import { useT } from "../i18n/locale";
+import { ACTIVITY_TYPES, ActivityForm } from "../components/ActivityForm";
 
 const LEAD_TONE: Record<string, "neutral" | "good" | "warn" | "bad" | "info"> = {
   NEW: "info", CONTACTED: "neutral", QUALIFIED: "good", CONVERTED: "good", DISQUALIFIED: "bad"
 };
 const RATING_TONE: Record<string, "neutral" | "good" | "warn" | "bad" | "info"> = { HOT: "bad", WARM: "warn", COLD: "info" };
-
-const leadFields = [
-  { key: "name", label: "Lead name", required: true },
-  { key: "companyName", label: "Company" },
-  { key: "contactName", label: "Contact person" },
-  { key: "email", label: "Email" },
-  { key: "phone", label: "Phone" },
-  { key: "source", label: "Source" },
-  { key: "rating", label: "Rating", options: [{ value: "HOT", label: "Hot" }, { value: "WARM", label: "Warm" }, { value: "COLD", label: "Cold" }] },
-  { key: "industry", label: "Industry" },
-  { key: "region", label: "Region" },
-  { key: "estimatedValue", label: "Estimated value", type: "number" },
-  { key: "description", label: "Notes" }
-];
+const LEAD_STATUSES = ["NEW", "CONTACTED", "QUALIFIED", "CONVERTED", "DISQUALIFIED"];
+const ACTIVITY_KINDS = ACTIVITY_TYPES;
+const CONTRACT_STATUSES = ["DRAFT", "ACTIVE", "EXPIRED", "TERMINATED"];
 
 export function Leads({ session }: { session: Session }) {
+  const { t, tOr } = useT();
   const can = useCan(session);
   const [status, setStatus] = useState("");
   const [q, setQ] = useState("");
@@ -37,6 +29,20 @@ export function Leads({ session }: { session: Session }) {
   const lookups = useData<{ id: string; kind: string; code: string; label: string }[]>("/crm/api/settings/lookups?kind=LOSS_REASON", session, []);
   const [converted, setConverted] = useState<string | null>(null);
 
+  const leadFields = [
+    { key: "name", label: t("field.leadName"), required: true },
+    { key: "companyName", label: t("field.company") },
+    { key: "contactName", label: t("field.contactPerson") },
+    { key: "email", label: t("field.email") },
+    { key: "phone", label: t("field.phone") },
+    { key: "source", label: t("field.source") },
+    { key: "rating", label: t("field.rating"), options: ["HOT", "WARM", "COLD"].map((r) => ({ value: r, label: t(`rating.${r}`) })) },
+    { key: "industry", label: t("field.industry") },
+    { key: "region", label: t("field.region") },
+    { key: "estimatedValue", label: t("field.estimatedValue"), type: "number" },
+    { key: "description", label: t("field.notes") }
+  ];
+
   async function act(fn: () => Promise<unknown>) {
     setError(null);
     try { await fn(); leads.reload(); } catch (e) { setError((e as Error).message); }
@@ -44,36 +50,36 @@ export function Leads({ session }: { session: Session }) {
 
   return (
     <>
-      <PageHeader title="Leads" subtitle="Qualify prospects, then convert them to opportunities" actions={
+      <PageHeader title={t("leads.title")} subtitle={t("leads.subtitle")} actions={
         <>
-          <input className="search" placeholder="Search leads" value={q} onChange={(e) => setQ(e.target.value)} />
+          <input className="search" placeholder={t("leads.search")} value={q} onChange={(e) => setQ(e.target.value)} />
           <select value={status} onChange={(e) => setStatus(e.target.value)}>
-            <option value="">All statuses</option>
-            {["NEW", "CONTACTED", "QUALIFIED", "CONVERTED", "DISQUALIFIED"].map((s) => <option key={s}>{s}</option>)}
+            <option value="">{t("leads.allStatuses")}</option>
+            {LEAD_STATUSES.map((s) => <option key={s} value={s}>{t(`status.${s}`)}</option>)}
           </select>
-          {can("crm:leads:create") && <Button onClick={() => setEditing({ rating: "WARM" } as Partial<Lead>)}>New lead</Button>}
+          {can("crm:leads:create") && <Button onClick={() => setEditing({ rating: "WARM" } as Partial<Lead>)}>{t("leads.new")}</Button>}
         </>
       } />
       <ErrorBox message={leads.error ?? error} />
-      {converted && <p className="small good-text">Converted to opportunity “{converted}”. Find it under Opportunities.</p>}
+      {converted && <p className="small good-text">{t("leads.converted", { name: converted })}</p>}
       <Card>
-        {leads.data.length === 0 && !leads.loading ? <Empty text="No leads match." /> : (
-          <Table headers={["Lead", "Company", "Contact", "Source", "Rating", "Value", "Status", ""]}>
+        {leads.data.length === 0 && !leads.loading ? <Empty text={t("leads.empty")} /> : (
+          <Table headers={[t("col.lead"), t("col.company"), t("col.contact"), t("col.source"), t("col.rating"), t("col.value"), t("col.status"), ""]}>
             {leads.data.map((l) => (
               <tr key={l.id}>
                 <td><strong>{l.name}</strong></td>
-                <td>{l.companyName ?? "—"}</td>
-                <td>{l.contactName ?? "—"}</td>
-                <td>{l.source ?? "—"}</td>
-                <td>{l.rating ? <Badge tone={RATING_TONE[l.rating]}>{l.rating}</Badge> : "—"}</td>
+                <td>{l.companyName ?? t("common.dash")}</td>
+                <td>{l.contactName ?? t("common.dash")}</td>
+                <td>{l.source ?? t("common.dash")}</td>
+                <td>{l.rating ? <Badge tone={RATING_TONE[l.rating]}>{tOr(`rating.${l.rating}`, l.rating)}</Badge> : t("common.dash")}</td>
                 <td>{money(l.estimatedValue, l.currency)}</td>
-                <td><Badge tone={LEAD_TONE[l.status]}>{l.status}</Badge></td>
+                <td><Badge tone={LEAD_TONE[l.status]}>{tOr(`status.${l.status}`, l.status)}</Badge></td>
                 <td className="right actions-cell">
-                  {can("crm:leads:update") && l.status === "NEW" && <Button variant="ghost" onClick={() => act(() => api(`/crm/api/leads/${l.id}/status`, { method: "PATCH", json: { status: "CONTACTED" } }, session))}>Contacted</Button>}
-                  {can("crm:leads:update") && (l.status === "NEW" || l.status === "CONTACTED") && <Button variant="ghost" onClick={() => act(() => api(`/crm/api/leads/${l.id}/status`, { method: "PATCH", json: { status: "QUALIFIED" } }, session))}>Qualify</Button>}
-                  {can("crm:leads:update") && l.status !== "CONVERTED" && l.status !== "DISQUALIFIED" && <Button variant="ghost" onClick={() => setDisqualifying(l)}>Disqualify</Button>}
-                  {can("crm:leads:update") && l.status === "QUALIFIED" && <Button variant="ghost" onClick={async () => { setError(null); try { const o = await api<{ name: string }>(`/crm/api/leads/${l.id}/convert`, { method: "POST" }, session); setConverted(o.name); leads.reload(); } catch (e) { setError((e as Error).message); } }}>Convert</Button>}
-                  {can("crm:leads:update") && <Button variant="ghost" onClick={() => setEditing(l)}>Edit</Button>}
+                  {can("crm:leads:update") && l.status === "NEW" && <Button variant="ghost" onClick={() => act(() => api(`/crm/api/leads/${l.id}/status`, { method: "PATCH", json: { status: "CONTACTED" } }, session))}>{t("action.contacted")}</Button>}
+                  {can("crm:leads:update") && (l.status === "NEW" || l.status === "CONTACTED") && <Button variant="ghost" onClick={() => act(() => api(`/crm/api/leads/${l.id}/status`, { method: "PATCH", json: { status: "QUALIFIED" } }, session))}>{t("action.qualify")}</Button>}
+                  {can("crm:leads:update") && l.status !== "CONVERTED" && l.status !== "DISQUALIFIED" && <Button variant="ghost" onClick={() => setDisqualifying(l)}>{t("action.disqualify")}</Button>}
+                  {can("crm:leads:update") && l.status === "QUALIFIED" && <Button variant="ghost" onClick={async () => { setError(null); try { const o = await api<{ name: string }>(`/crm/api/leads/${l.id}/convert`, { method: "POST" }, session); setConverted(o.name); leads.reload(); } catch (e) { setError((e as Error).message); } }}>{t("action.convert")}</Button>}
+                  {can("crm:leads:update") && <Button variant="ghost" onClick={() => setEditing(l)}>{t("common.edit")}</Button>}
                 </td>
               </tr>
             ))}
@@ -82,7 +88,7 @@ export function Leads({ session }: { session: Session }) {
       </Card>
       {editing && (
         <RecordForm
-          title={editing.id ? "Edit lead" : "New lead"}
+          title={editing.id ? t("leads.edit") : t("leads.newTitle")}
           fields={leadFields}
           initial={Object.fromEntries(leadFields.map((f) => [f.key, String((editing as any)[f.key] ?? "")]))}
           session={session}
@@ -93,12 +99,12 @@ export function Leads({ session }: { session: Session }) {
         />
       )}
       {disqualifying && (
-        <Modal title={`Disqualify “${disqualifying.name}”`} onClose={() => setDisqualifying(null)}
-          footer={<><Button variant="ghost" onClick={() => setDisqualifying(null)}>Cancel</Button>
-            <Button variant="danger" onClick={async () => { await act(() => api(`/crm/api/leads/${disqualifying.id}/status`, { method: "PATCH", json: { status: "DISQUALIFIED", lossReason: reason } }, session)); setDisqualifying(null); }}>Disqualify</Button></>}>
-          <Field label="Loss reason *" full>
+        <Modal title={t("leads.disqualifyTitle", { name: disqualifying.name })} onClose={() => setDisqualifying(null)}
+          footer={<><Button variant="ghost" onClick={() => setDisqualifying(null)}>{t("common.cancel")}</Button>
+            <Button variant="danger" onClick={async () => { await act(() => api(`/crm/api/leads/${disqualifying.id}/status`, { method: "PATCH", json: { status: "DISQUALIFIED", lossReason: reason } }, session)); setDisqualifying(null); }}>{t("action.disqualify")}</Button></>}>
+          <Field label={t("field.lossReasonRequired")} full>
             <select value={reason} onChange={(e) => setReason(e.target.value)}>
-              {lookups.data.map((r) => <option key={r.code} value={r.code}>{r.label}</option>)}
+              {lookups.data.map((r) => <option key={r.code} value={r.code}>{tOr(`lookupKind.${r.kind}`, r.label)}</option>)}
             </select>
           </Field>
         </Modal>
@@ -108,6 +114,7 @@ export function Leads({ session }: { session: Session }) {
 }
 
 export function Activities({ session }: { session: Session }) {
+  const { t, tOr } = useT();
   const can = useCan(session);
   const [scope, setScope] = useState("mine");
   const [kind, setKind] = useState("");
@@ -126,53 +133,43 @@ export function Activities({ session }: { session: Session }) {
 
   return (
     <>
-      <PageHeader title="Activities" subtitle={`${counts.OPEN} open in this view`} actions={
+      <PageHeader title={t("activities.title")} subtitle={t("activities.subtitle", { count: counts.OPEN })} actions={
         <>
           <select value={scope} onChange={(e) => setScope(e.target.value)}>
-            <option value="mine">Open – assigned to me</option>
-            <option value="all">All activities</option>
-            <option value="done">Completed</option>
+            <option value="mine">{t("activities.scopeMine")}</option>
+            <option value="all">{t("activities.scopeAll")}</option>
+            <option value="done">{t("activities.scopeDone")}</option>
           </select>
           <select value={kind} onChange={(e) => setKind(e.target.value)}>
-            <option value="">All types</option>
-            {["CALL", "TODO", "VISIT", "MEETING", "EMAIL"].map((k) => <option key={k}>{k}</option>)}
+            <option value="">{t("activities.allTypes")}</option>
+            {ACTIVITY_KINDS.map((k) => <option key={k} value={k}>{t(`kind.${k}`)}</option>)}
           </select>
-          {can("crm:activities:create") && <Button onClick={() => setEditing(true)}>New activity</Button>}
+          {can("crm:activities:create") && <Button onClick={() => setEditing(true)}>{t("activities.new")}</Button>}
         </>
       } />
       <ErrorBox message={acts.error ?? error} />
       <Card>
-        {acts.data.length === 0 && !acts.loading ? <Empty text="No activities here." /> : (
-          <Table headers={["", "Activity", "Type", "Due", "Status", "Notes"]}>
+        {acts.data.length === 0 && !acts.loading ? <Empty text={t("activities.empty")} /> : (
+          <Table headers={["", t("col.activity"), t("col.type"), t("col.due"), t("col.status"), t("col.notes"), t("activities.relations")]}>
             {acts.data.map((a) => (
               <tr key={a.id}>
                 <td>{can("crm:activities:update") && <input type="checkbox" checked={a.status === "DONE"} onChange={() => toggle(a)} />}</td>
                 <td className={a.status === "DONE" ? "done" : ""}><strong>{a.subject}</strong></td>
-                <td><Badge tone="info">{a.kind}</Badge></td>
+                <td><Badge tone="info">{tOr(`kind.${a.kind}`, a.kind)}</Badge></td>
                 <td>{shortDate(a.dueAt)}</td>
-                <td>{a.status === "DONE" ? <Badge tone="good">Done</Badge> : <Badge>Open</Badge>}</td>
-                <td className="muted small">{a.notes ?? "—"}</td>
+                <td>{a.status === "DONE" ? <Badge tone="good">{t("status.DONE")}</Badge> : <Badge>{t("status.OPEN")}</Badge>}</td>
+                <td className="muted small">{a.notes ?? t("common.dash")}</td>
+                <td className="muted small">{a.relations.length === 0 ? t("common.dash") : t("activities.relationCount", { count: a.relations.length })}</td>
               </tr>
             ))}
           </Table>
         )}
       </Card>
       {editing && (
-        <RecordForm
-          title="New activity"
-          fields={[
-            { key: "subject", label: "Subject", required: true },
-            { key: "kind", label: "Type", options: [{ value: "CALL", label: "Call" }, { value: "TODO", label: "To-do" }, { value: "VISIT", label: "Visit" }, { value: "MEETING", label: "Meeting" }, { value: "EMAIL", label: "E-mail" }] },
-            { key: "dueAt", label: "Due (ISO date-time)", type: "datetime-local" },
-            { key: "durationMinutes", label: "Duration (minutes)", type: "number" },
-            { key: "notes", label: "Notes" }
-          ]}
-          initial={{ kind: "TODO", subject: "", dueAt: "", durationMinutes: "", notes: "" }}
+        <ActivityForm
           session={session}
-          path="/crm/api/activities"
-          method="POST"
           onClose={() => setEditing(false)}
-          onSave={() => { setEditing(false); acts.reload(); }}
+          onSaved={() => { setEditing(false); acts.reload(); }}
         />
       )}
     </>
@@ -180,6 +177,7 @@ export function Activities({ session }: { session: Session }) {
 }
 
 export function Contracts({ session }: { session: Session }) {
+  const { t, tOr } = useT();
   const can = useCan(session);
   const [status, setStatus] = useState("");
   const [editing, setEditing] = useState<Partial<Contract> | null>(null);
@@ -187,37 +185,37 @@ export function Contracts({ session }: { session: Session }) {
   const companies = useData<Company[]>("/crm/api/companies", session, []);
   const companyName = new Map(companies.data.map((c) => [c.id, c.name]));
   const fields = [
-    { key: "title", label: "Contract title", required: true },
-    { key: "status", label: "Status", options: ["DRAFT", "ACTIVE", "EXPIRED", "TERMINATED"].map((s) => ({ value: s, label: s })) },
-    { key: "companyId", label: "Company", options: companies.data.map((c) => ({ value: c.id, label: c.name })) },
-    { key: "startDate", label: "Start date", type: "date" },
-    { key: "endDate", label: "End date", type: "date" },
-    { key: "value", label: "Contract value", type: "number" },
-    { key: "notes", label: "Notes" }
+    { key: "title", label: t("field.contractTitle"), required: true },
+    { key: "status", label: t("field.status"), options: CONTRACT_STATUSES.map((s) => ({ value: s, label: t(`status.${s}`) })) },
+    { key: "companyId", label: t("field.company"), options: companies.data.map((c) => ({ value: c.id, label: c.name })) },
+    { key: "startDate", label: t("field.startDate"), type: "date" },
+    { key: "endDate", label: t("field.endDate"), type: "date" },
+    { key: "value", label: t("field.contractValue"), type: "number" },
+    { key: "notes", label: t("field.notes") }
   ];
   return (
     <>
-      <PageHeader title="Contracts" subtitle="Agreements with customers and vendors" actions={
+      <PageHeader title={t("contracts.title")} subtitle={t("contracts.subtitle")} actions={
         <>
           <select value={status} onChange={(e) => setStatus(e.target.value)}>
-            <option value="">All statuses</option>
-            {["DRAFT", "ACTIVE", "EXPIRED", "TERMINATED"].map((s) => <option key={s}>{s}</option>)}
+            <option value="">{t("contracts.allStatuses")}</option>
+            {CONTRACT_STATUSES.map((s) => <option key={s} value={s}>{t(`status.${s}`)}</option>)}
           </select>
-          {can("crm:contracts:create") && <Button onClick={() => setEditing({ status: "DRAFT" } as Partial<Contract>)}>New contract</Button>}
+          {can("crm:contracts:create") && <Button onClick={() => setEditing({ status: "DRAFT" } as Partial<Contract>)}>{t("contracts.new")}</Button>}
         </>
       } />
       <ErrorBox message={contracts.error} />
       <Card>
-        {contracts.data.length === 0 && !contracts.loading ? <Empty text="No contracts." /> : (
-          <Table headers={["Contract", "Company", "Status", "Value", "Term", ""]}>
+        {contracts.data.length === 0 && !contracts.loading ? <Empty text={t("contracts.empty")} /> : (
+          <Table headers={[t("col.contract"), t("col.company"), t("col.status"), t("col.value"), t("col.term"), ""]}>
             {contracts.data.map((c) => (
               <tr key={c.id}>
                 <td><strong>{c.title}</strong></td>
-                <td>{c.companyId ? companyName.get(c.companyId) ?? "—" : "—"}</td>
-                <td><Badge tone={c.status === "ACTIVE" ? "good" : c.status === "EXPIRED" ? "warn" : c.status === "TERMINATED" ? "bad" : "neutral"}>{c.status}</Badge></td>
+                <td>{c.companyId ? companyName.get(c.companyId) ?? t("common.dash") : t("common.dash")}</td>
+                <td><Badge tone={c.status === "ACTIVE" ? "good" : c.status === "EXPIRED" ? "warn" : c.status === "TERMINATED" ? "bad" : "neutral"}>{tOr(`status.${c.status}`, c.status)}</Badge></td>
                 <td>{money(c.value, c.currency)}</td>
                 <td className="small">{shortDate(c.startDate)} → {shortDate(c.endDate)}</td>
-                <td className="right">{can("crm:contracts:update") && <Button variant="ghost" onClick={() => setEditing(c)}>Edit</Button>}</td>
+                <td className="right">{can("crm:contracts:update") && <Button variant="ghost" onClick={() => setEditing(c)}>{t("common.edit")}</Button>}</td>
               </tr>
             ))}
           </Table>
@@ -225,7 +223,7 @@ export function Contracts({ session }: { session: Session }) {
       </Card>
       {editing && (
         <RecordForm
-          title={editing.id ? "Edit contract" : "New contract"}
+          title={editing.id ? t("contracts.edit") : t("contracts.newTitle")}
           fields={fields}
           initial={Object.fromEntries(fields.map((f) => [f.key, String((editing as any)[f.key] ?? "")]))}
           session={session}

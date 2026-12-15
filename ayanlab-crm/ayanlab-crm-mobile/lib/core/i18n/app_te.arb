@@ -1,6 +1,482 @@
 {
   "@@locale": "te",
-  "appName": "AyanLab CRM",
+  "appName": "ayanlab CRM",
+  "loginTagline": "సేల్స్, కాంటాక్ట్‌లు మరియు కోట్‌లు ఒకే చోట",
+  "fieldEmail": "ఇమెయిల్",
+  "fieldPassword": "పాస్వర్డ్",
+  "enterValidEmail": "చెల్లుబాటు అయ్యే ఇమెయిల్‌ను నమోదు చేయండి",
+  "enterPassword": "మీ పాస్‌వర్డ్‌ను నమోదు చేయండి",
+  "signIn": "సైన్ ఇన్ చేయండి",
+  "demoAccounts": "డెమో ఖాతాలు",
+  "language": "భాష",
+  "systemDefault": "సిస్టమ్ డిఫాల్ట్",
+  "logout": "లాగ్ అవుట్",
+  "fieldRequired": "{label} అవసరం",
+  "@fieldRequired": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "drawerSearch": "శోధన",
+  "roleMember": "సభ్యుడు",
+  "navHome": "హోమ్",
+  "navQuotes": "కోట్‌లు",
+  "navOrders": "కస్టమర్ ఆర్డర్‌లు",
+  "navOpportunities": "అవకాశాలు",
+  "navLeads": "లీడ్స్",
+  "navContracts": "ఒప్పందాలు\nకస్టమర్‌లు మరియు విక్రేతలతో ⟦10⟧ ఒప్పందాలు",
+  "navContacts": "పరిచయాలు",
+  "navCompanies": "కంపెనీలు",
+  "navProducts": "ఉత్పత్తులు",
+  "navTags": "ట్యాగ్‌లు",
+  "navActivities": "కార్యకలాపాలు",
+  "navFeed": "న్యూస్ ఫీడ్",
+  "navGoals": "లక్ష్యాలు",
+  "navTickets": "హెల్ప్ డెస్క్",
+  "navForms": "ఫారమ్‌లు",
+  "navUsers": "వినియోగదారులు",
+  "navDepartments": "విభాగాలు",
+  "navAccessProfiles": "ప్రొఫైల్‌లను యాక్సెస్ చేయండి",
+  "navSettings": "సెట్టింగ్‌లు",
+  "groupOverview": "అవలోకనం",
+  "groupSales": "అమ్మకాలు",
+  "groupDatabase": "డేటాబేస్",
+  "groupWorkspace": "కార్యస్థలం",
+  "groupService": "సేవ",
+  "groupGeneral": "జనరల్",
+  "groupOther": "ఇతర",
+  "homeHello": "హలో, {name}",
+  "@homeHello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeFullAccess": "Full access · {role}",
+  "@homeFullAccess": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "homeRestricted": "మీ యాక్సెస్ ప్రొఫైల్‌లో {count} మాడ్యూల్స్",
+  "@homeRestricted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeYourModules": "మీ మాడ్యూల్స్",
+  "homeNoModules": "మీ యాక్సెస్ ప్రొఫైల్‌లో ఇంకా ఏ మాడ్యూల్‌లు లేవు. మీ కంపెనీ నిర్వాహకుడిని అడగండి.",
+  "refresh": "రిఫ్రెష్ చేయండి",
+  "kpiOpenPipeline": "ఓపెన్ పైప్‌లైన్",
+  "kpiWeighted": "వెయిటెడ్ పైప్‌లైన్",
+  "kpiWon": "Won విలువ",
+  "kpiOpenQuotes": "కోట్‌లను తెరవండి",
+  "kpiOrdersMonth": "ఈ నెల ఆర్డర్‌లు",
+  "kpiContacts": "పరిచయాలు",
+  "errorGeneric": "ఏదో తప్పు జరిగింది",
+  "tryAgain": "మళ్లీ ప్రయత్నించండి",
+  "errorNoServer": "సర్వర్‌ని చేరుకోలేదు. బ్యాకెండ్ అమలవుతుందో లేదో తనిఖీ చేయండి.",
+  "errorNoPermission": "మీ యాక్సెస్ ప్రొఫైల్ ఈ చర్యను అనుమతించదు.",
+  "errorRequestFailed": "అభ్యర్థన విఫలమైంది ({code}).",
+  "@errorRequestFailed": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingHere": "ఇంకా ఇక్కడ ఏమీ లేదు",
+  "noMatches": "మ్యాచ్‌లు లేవు",
+  "untitled": "(పేరులేనిది)",
+  "noName": "(పేరు లేదు)",
+  "all": "అన్నీ",
+  "search": "శోధన",
+  "save": "సేవ్ చేయండి",
+  "cancel": "రద్దు చేయి",
+  "delete": "తొలగించు",
+  "edit": "సవరించు",
+  "add": "జోడించు",
+  "done": "పూర్తయింది",
+  "none": "ఏదీ లేదు",
+  "nothingFound": "ఏమీ కనుగొనబడలేదు",
+  "yes": "అవును",
+  "no": "సం",
+  "inactive": "నిష్క్రియ",
+  "published": "ప్రచురించబడింది",
+  "draft": "డ్రాఫ్ట్",
+  "star": "నక్షత్రం",
+  "unstar": "నక్షత్రం తీసివేయి",
+  "starred": "నక్షత్రం ఉంచబడింది",
+  "starredOnly": "నక్షత్రం మాత్రమే",
+  "send": "పంపండి",
+  "manageTags": "ట్యాగ్‌లను నిర్వహించండి",
+  "settingsTitle": "సెట్టింగ్‌లు",
+  "settingsAccess": "యాక్సెస్",
+  "settingsAccessFull": "మీ పాత్ర కోసం పూర్తి యాక్సెస్\nమీ యాక్సెస్ ప్రొఫైల్ ద్వారా ⟦7⟧⟪0⟫ మాడ్యూల్స్",
+  "settingsAccessProfile": "మీ యాక్సెస్ ప్రొఫైల్ ద్వారా {count} మాడ్యూల్స్",
+  "@settingsAccessProfile": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sectionAccounts": "ఖాతాలు",
+  "sectionNotes": "గమనికలు",
+  "sectionOther": "ఇతర",
+  "addLocationToNotes": "గమనికలకు స్థానాన్ని జోడించండి",
+  "sendFeedback": "అభిప్రాయాన్ని పంపండి",
+  "notificationSettings": "నోటిఫికేషన్ సెట్టింగ్‌లు",
+  "notificationSettingsHint": "నోటిఫికేషన్‌లను స్వీకరించడానికి, iOS సెట్టింగ్‌ల యాప్‌లో ayanlab CRM కోసం నోటిఫికేషన్‌లను అనుమతించండి.",
+  "feedbackTitle": "అభిప్రాయం",
+  "feedbackHint": "మీ వ్యాఖ్యలను ఇక్కడ నమోదు చేయండి.",
+  "feedbackSent": "ధన్యవాదాలు — అభిప్రాయం పంపబడింది",
+  "sectionAccessRights": "యాక్సెస్ హక్కులు",
+  "whoMayAccess": "ఈ రికార్డ్‌ను ఎవరు యాక్సెస్ చేయవచ్చు?",
+  "sectionOtherInfo": "ఇతర సమాచారం",
+  "sectionAddress": "చిరునామా",
+  "sectionLocation": "స్థానం",
+  "sectionCustomer": "కస్టమర్",
+  "sectionName": "పేరు",
+  "sectionContact": "సంప్రదించండి",
+  "sectionContactDetails": "సంప్రదింపు వివరాలు",
+  "sectionBusinessAddress": "వ్యాపార చిరునామా",
+  "sectionCompany": "కంపెనీ",
+  "sectionProduct": "ఉత్పత్తి",
+  "sectionProfile": "ప్రొఫైల్",
+  "sectionPeople": "ప్రజలు",
+  "sectionOrders": "ఆర్డర్‌లు",
+  "sectionOrderItems": "అంశాలను ఆర్డర్ చేయండి",
+  "sectionOpportunity": "అవకాశం",
+  "sectionTotalPrice": "మొత్తం ధర",
+  "fieldName": "పేరు",
+  "fieldDescription": "వివరణ",
+  "fieldNotes": "గమనికలు",
+  "fieldSubject": "విషయం",
+  "fieldQuantity": "పరిమాణం",
+  "fieldUnitPrice": "యూనిట్ ధర",
+  "fieldProduct": "ఉత్పత్తి",
+  "fieldCompany": "కంపెనీ",
+  "fieldCustomer": "కస్టమర్",
+  "fieldPrimaryContact": "ప్రాథమిక పరిచయం",
+  "fieldCurrency": "కరెన్సీ",
+  "fieldStatus": "స్థితి",
+  "fieldStage": "స్టేజ్",
+  "fieldDetails": "వివరాలు",
+  "fieldProbability": "సంభావ్యత",
+  "fieldCity": "నగరం",
+  "fieldCountry": "దేశం",
+  "fieldPostalCode": "పోస్టల్ కోడ్",
+  "fieldStateRegion": "రాష్ట్రం / ప్రాంతం",
+  "fieldWebsite": "వెబ్‌సైట్",
+  "fieldWorkPhone": "వర్క్ ఫోన్",
+  "fieldMobilePhone": "మొబైల్ ఫోన్",
+  "fieldFax": "ఫ్యాక్స్",
+  "fieldAddress": "చిరునామా",
+  "fieldAddressLine": "అడ్రస్ లైన్",
+  "fieldBusinessAddress": "వ్యాపార చిరునామా",
+  "fieldBusinessEmail": "వ్యాపార ఇ-మెయిల్",
+  "fieldPaymentDueDays": "చెల్లింపు గడువు రోజులు",
+  "fieldCodeOptional": "కోడ్ (ఐచ్ఛికం)",
+  "fieldActive": "చురుకుగా",
+  "fieldSku": "SKU",
+  "fieldTaxRate": "పన్ను రేటు %",
+  "fieldTaxNo": "పన్ను నం",
+  "fieldTradingName": "ట్రేడింగ్ పేరు",
+  "fieldCompanyName": "కంపెనీ పేరు",
+  "fieldWhatsapp": "WhatsApp",
+  "fieldWorkFax": "వర్క్ ఫ్యాక్స్",
+  "fieldFirstName": "మొదటి పేరు",
+  "fieldLastName": "ఇంటిపేరు",
+  "fieldJobTitle": "ఉద్యోగ శీర్షిక",
+  "fieldDueDate": "గడువు తేదీ",
+  "fieldOrderDate": "ఆర్డర్ తేదీ",
+  "fieldExpectedAmount": "అంచనా మొత్తం",
+  "fieldExpectedClosingDate": "అంచనా ముగింపు తేదీ",
+  "fieldOpportunityName": "అవకాశం పేరు",
+  "fieldRelatedOpportunity": "సంబంధిత అవకాశం",
+  "fieldDiscount": "తగ్గింపు",
+  "fieldDiscountType": "తగ్గింపు రకం",
+  "fieldPricesAre": "ధరలు",
+  "priceExclTax": "Excl. పన్ను",
+  "priceInclTax": "Incl. పన్ను",
+  "discountPercent": "%",
+  "discountAmount": "Amount",
+  "labelSubtotal": "ఉపమొత్తం",
+  "labelEstimatedTotal": "అంచనా మొత్తం\nమీరు సేవ్ చేసినప్పుడు ⟦5⟧పన్ను మరియు చివరి మొత్తం సర్వర్ ద్వారా తిరిగి లెక్కించబడుతుంది.",
+  "taxNotice": "మీరు సేవ్ చేసినప్పుడు పన్ను మరియు చివరి మొత్తం సర్వర్ ద్వారా తిరిగి లెక్కించబడుతుంది.",
+  "statOpen": "Open",
+  "statOpenValue": "ఓపెన్ విలువ",
+  "fullAccess": "పూర్తి యాక్సెస్",
+  "fullAccessHint": "ప్రతి మాడ్యూల్ పాత్ర అనుమతిస్తుంది",
+  "profileFallback": "ప్రొఫైల్",
+  "ownerLabel": "యజమాని",
+  "recordLabel": "రికార్డు",
+  "accessRightsTitle": "యాక్సెస్ హక్కులు",
+  "editors": "సంపాదకులు",
+  "readers": "పాఠకులు",
+  "allUsers": "అందరు వినియోగదారులు",
+  "chooseCustomerFirst": "మొదట కస్టమర్‌ని ఎంచుకోండి",
+  "chooseProduct": "ఒక ఉత్పత్తిని ఎంచుకోండి",
+  "chooseProductOptional": "ఐచ్ఛికం — లేదా దిగువన అనుకూల అంశాన్ని టైప్ చేయండి",
+  "addItem": "అంశాన్ని జోడించండి",
+  "itemLabel": "అంశం",
+  "addNewItem": "కొత్త అంశాన్ని జోడించండి",
+  "addNewTitle": "కొత్త శీర్షికను జోడించండి",
+  "sectionTitle": "విభాగం శీర్షిక",
+  "sectionTitleHint": "e.g. సంస్థాపన",
+  "detailContact": "సంప్రదించండి",
+  "detailEmail": "ఇమెయిల్",
+  "detailPhone": "ఫోన్",
+  "detailSource": "మూలం",
+  "detailRating": "రేటింగ్",
+  "detailEstimatedValue": "అంచనా విలువ",
+  "detailStatus": "స్థితి",
+  "detailType": "రకం",
+  "detailDue": "గడువు",
+  "detailDurationMinutes": "వ్యవధి (నిమి)",
+  "detailNotes": "గమనికలు",
+  "detailPriority": "ప్రాధాన్యత",
+  "detailCategory": "వర్గం",
+  "detailDescription": "వివరణ",
+  "detailStart": "ప్రారంభం",
+  "detailEnd": "ముగింపు",
+  "detailValue": "విలువ",
+  "detailMetric": "మెట్రిక్",
+  "detailPeriod": "కాలం",
+  "detailTarget": "లక్ష్యం",
+  "detailActive": "చురుకుగా",
+  "detailPublished": "ప్రచురించబడింది",
+  "detailPosted": "పోస్ట్ చేయబడింది",
+  "detailMessage": "సందేశం",
+  "likesCount": "{count} ఇష్టాలు",
+  "@likesCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "commentsCount": "{count} వ్యాఖ్యలు",
+  "@commentsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "newCompany": "కొత్త కంపెనీ",
+  "editCompany": "సంస్థను సవరించండి",
+  "noCompanies": "ఇంకా కంపెనీలు లేవు",
+  "searchCompanies": "కంపెనీలను శోధించండి",
+  "deleteCompanyTitle": "కంపెనీని తొలగించాలా?",
+  "companyWillBeRemoved": "{name} తీసివేయబడుతుంది.",
+  "@companyWillBeRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companyLogo": "కంపెనీ లోగో",
+  "publishToFeed": "దీనిని న్యూస్ ఫీడ్‌లో ప్రచురించండి",
+  "newContact": "కొత్త పరిచయం",
+  "editContact": "పరిచయాన్ని సవరించండి",
+  "addContact": "పరిచయాన్ని జోడించండి",
+  "noContacts": "ఇంకా కాంటాక్ట్‌లు లేవు",
+  "addFirstContact": "వ్యక్తులను ట్రాక్ చేయడం ప్రారంభించడానికి మీ మొదటి పరిచయాన్ని జోడించండి.",
+  "searchContactsHint": "పేరు, శీర్షిక, కంపెనీ లేదా ఇమెయిల్",
+  "contactTitle": "సంప్రదించండి",
+  "deleteContactTitle": "పరిచయాన్ని తొలగించాలా?",
+  "contactWillBeRemoved": "{name} CRM నుండి తీసివేయబడుతుంది.",
+  "@contactWillBeRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "newQuote": "కొత్త కోట్",
+  "addNewQuote": "కొత్త కోట్‌ని జోడించండి",
+  "noQuotesFound": "కోట్‌లు ఏవీ కనుగొనబడలేదు.",
+  "quoteFallback": "కోట్",
+  "editQuote": "కోట్‌ని సవరించండి",
+  "createQuote": "కోట్‌ను సృష్టించండి",
+  "quoteNeedsRelated": "A కోట్‌కి సంబంధిత అవకాశం మరియు కస్టమర్ అవసరం",
+  "statusAll": "అన్నీ",
+  "statusDraft": "డ్రాఫ్ట్",
+  "statusSent": "పంపబడింది",
+  "statusAccepted": "అంగీకరించబడింది",
+  "statusRejected": "తిరస్కరించబడింది",
+  "statusExpired": "గడువు ముగిసింది",
+  "newOrder": "కొత్త ఆర్డర్",
+  "openOrders": "ఓపెన్ ఆర్డర్‌లు",
+  "allOrders": "అన్ని ఆర్డర్‌లు",
+  "noOrdersHere": "ఇక్కడ ఆర్డర్‌లు లేవు\nకోట్ ఆమోదించబడిన తర్వాత లేదా నేరుగా సృష్టించబడిన తర్వాత ⟦22⟧ ఆర్డర్‌లు ఇక్కడ కనిపిస్తాయి.",
+  "ordersEmptyHint": "కోట్ ఆమోదించబడిన తర్వాత లేదా నేరుగా సృష్టించబడిన తర్వాత ఆర్డర్‌లు ఇక్కడ కనిపిస్తాయి.",
+  "orderFallback": "ఆర్డర్",
+  "newCustomerOrder": "కొత్త కస్టమర్ ఆర్డర్",
+  "statusNew": "కొత్తది",
+  "statusConfirmed": "ధృవీకరించబడింది",
+  "statusShipped": "షిప్ చేయబడింది",
+  "statusClosed": "Closed",
+  "statusCancelled": "రద్దు చేయబడింది",
+  "newOpportunity": "కొత్త అవకాశం",
+  "noOpportunities": "ఇంకా అవకాశాలు లేవు",
+  "opportunitiesEmptyHint": "అవకాశాలు మీ విక్రయ దశల ద్వారా డీల్‌లను ట్రాక్ చేస్తాయి.",
+  "editOpportunity": "సవరణ అవకాశం",
+  "createOpportunity": "అవకాశాన్ని సృష్టించండి",
+  "currencyUsd": "US డాలర్",
+  "currencyEur": "యూరో",
+  "currencyGbp": "బ్రిటీష్ పౌండ్",
+  "currencyTry": "టర్కిష్ లిరా",
+  "newProduct": "కొత్త ఉత్పత్తి",
+  "editProduct": "ఉత్పత్తిని సవరించండి",
+  "noProducts": "ఇంకా ఉత్పత్తులు లేవు",
+  "productSearchHint": "పేరు లేదా SKU",
+  "tagInputHint": "ఇక్కడ ట్యాగ్ టైప్ చేసి రిటర్న్ నొక్కండి",
+  "noTags": "ఇంకా ట్యాగ్‌లు లేవు",
+  "tagsEmptyHint": "ట్యాగ్‌లు పరిచయాలు, కంపెనీలు మరియు డీల్‌లను సమూహపరచడంలో మీకు సహాయపడతాయి.",
+  "newProfile": "కొత్త ప్రొఫైల్",
+  "editProfile": "ప్రొఫైల్‌ని సవరించండి",
+  "noAccessProfiles": "యాక్సెస్ ప్రొఫైల్‌లు లేవు",
+  "accessProfilesEmptyHint": "ప్రొఫైల్ లేకుండా వినియోగదారు తమ పాత్ర అనుమతించే ప్రతి మాడ్యూల్‌ను చూస్తారు.",
+  "chooseAtLeastOneModule": "కనీసం ఒక మాడ్యూల్‌ని ఎంచుకోండి",
+  "profileSummary": "{modules} మాడ్యూల్స్ · {members} సభ్యులు",
+  "@profileSummary": {
+    "placeholders": {
+      "modules": {
+        "type": "String"
+      },
+      "members": {
+        "type": "String"
+      }
+    }
+  },
+  "newDepartment": "కొత్త విభాగం",
+  "editDepartment": "సవరణ విభాగం",
+  "noDepartments": "ఇంకా విభాగాలు లేవు",
+  "noUsers": "ఇంకా వినియోగదారులు లేరు",
+  "usersEmptyHint": "వినియోగదారులు ప్లాట్‌ఫారమ్ సైన్-అప్ ద్వారా చేరి ఇక్కడ కనిపిస్తారు.",
+  "usersTapHint": "వినియోగదారుని వారి మాడ్యూల్‌లను పరిమితం చేసే యాక్సెస్ ప్రొఫైల్‌ను మార్చడానికి అతనిని నొక్కండి.",
+  "accessProfileFor": "{name} కోసం ప్రొఫైల్ యాక్సెస్",
+  "@accessProfileFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "actNewActivity": "కొత్త కార్యాచరణ",
+  "actType": "కార్యాచరణ రకం",
+  "actKindTask": "టాస్క్",
+  "actKindCall": "కాల్ చేయండి",
+  "actKindMeeting": "సమావేశం",
+  "actKindVisit": "సందర్శించండి",
+  "actKindEvent": "ఈవెంట్",
+  "actKindOther": "ఇతర",
+  "actSubject": "విషయం",
+  "actSubjectRequired": "సబ్జెక్ట్ అవసరం.",
+  "actDetails": "వివరాలు",
+  "actAssignedTo": "కి కేటాయించబడింది",
+  "actAssigneeRequired": "కనీసం ఒక అసైనీని ఎంచుకోండి.",
+  "actNoMembers": "బృంద సభ్యులు అందుబాటులో లేరు. కార్యాచరణ మీకు కేటాయించబడుతుంది.",
+  "actScheduledStart": "షెడ్యూల్డ్ ప్రారంభం",
+  "actShowTime": "రోజు సమయాన్ని చూపు",
+  "actDueDate": "గడువు తేదీ",
+  "actRepeat": "పునరావృతం",
+  "actRepeatNone": "పునరావృతం చేయవద్దు",
+  "actRepeatDaily": "రోజువారీ",
+  "actRepeatWeekly": "వారం",
+  "actRepeatMonthly": "నెలవారీ",
+  "actRepeatYearly": "సంవత్సరానికి",
+  "actPrimaryRelation": "ప్రాథమిక సంబంధం (కస్టమర్)",
+  "actCompanyBadge": "కంపెనీ",
+  "actContactBadge": "సంప్రదించండి",
+  "actSeparatePerRelation": "ప్రతి ప్రాథమిక సంబంధం కోసం ప్రత్యేక కార్యాచరణలను సృష్టించండి",
+  "actChecklist": "చెక్‌లిస్ట్",
+  "actChecklistHint": "చెక్‌లిస్ట్ ఐటెమ్‌ను జోడించండి",
+  "actAddItem": "జోడించు",
+  "actRelations": "సంబంధాలు",
+  "actRelationCount": "{count} లింక్ చేయబడింది",
+  "@actRelationCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "actSaved": "కార్యకలాపం సేవ్ చేయబడింది.",
+  "prodBrand": "బ్రాండ్",
+  "prodModel": "మోడల్",
+  "prodMeasurementUnit": "కొలత యూనిట్",
+  "prodCategory": "ఉత్పత్తి వర్గం",
+  "prodNoCategory": "వర్గం లేదు",
+  "prodCreateCategory": "కొత్త ఉత్పత్తి వర్గాన్ని సృష్టించండి",
+  "prodNewCategoryName": "వర్గం పేరు",
+  "prodImageNote": "ఉత్పత్తి చిత్రాలు వెబ్ యాప్‌లో జోడించబడ్డాయి.",
+  "presenceAvailable": "అందుబాటులో ఉంది",
+  "presenceBusy": "బిజీ",
+  "presenceInMeeting": "సమావేశంలో",
+  "presenceNotAvailable": "అందుబాటులో లేదు",
+  "presenceSetStatus": "మీ స్థితిని సెట్ చేయండి",
+  "presenceSoundHint": "మీ స్థితి అందుబాటులో ఉన్నప్పుడు మాత్రమే చాట్ సౌండ్ ప్లే అవుతుంది.",
+  "inboxNotifications": "నోటిఫికేషన్‌లు",
+  "inboxNoNotifications": "కొత్త నోటిఫికేషన్‌లు లేవు.",
+  "inboxMarkRead": "చదివినట్లు గుర్తు పెట్టండి",
+  "inboxMarkAllRead": "అన్నీ చదివినట్లుగా గుర్తించండి",
+  "inboxExpiresOn": "{date} వరకు చూపబడింది",
+  "@inboxExpiresOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxChat": "చాట్",
+  "inboxTeam": "బృందం",
+  "inboxMailbox": "మెయిల్ బాక్స్",
+  "inboxOnline": "ఆన్‌లైన్",
+  "inboxOffline": "ఆఫ్‌లైన్",
+  "inboxNoColleagues": "ఇంకా చాట్ చేయడానికి సహోద్యోగులు లేరు.",
+  "inboxChatHint": "సందేశాన్ని వ్రాయండి...",
+  "inboxSend": "పంపండి",
+  "inboxNoMessages": "ఇంకా సందేశాలు లేవు.",
+  "inboxFolderInbox": "ఇన్‌బాక్స్",
+  "inboxFolderSent": "పంపబడింది",
+  "inboxCompose": "కొత్త సందేశం",
+  "inboxReply": "ప్రత్యుత్తరం ఇవ్వండి",
+  "inboxDelete": "తొలగించు",
+  "inboxSubject": "విషయం",
+  "inboxBody": "సందేశం",
+  "inboxRecipients": "To",
+  "inboxRecipientRequired": "కనీసం ఒక గ్రహీతను ఎంచుకోండి.",
+  "inboxBodyRequired": "సందేశాన్ని వ్రాయండి.",
+  "inboxNoSubject": "(విషయం లేదు)",
+  "inboxFrom": "From",
+  "inboxTo": "To",
+  "inboxUnknown": "తెలియని సభ్యుడు",
+  "inboxNew": "కొత్తది",
+  "retentionTitle": "యాప్‌లో నోటిఫికేషన్ వ్యవధి",
+  "retentionSubtitle": "ఎగువ కుడివైపు ప్యానెల్‌లో కొత్త నోటిఫికేషన్‌లు ఎంతకాలం ఉంటాయి",
+  "retentionHint": "ఎవరైనా ముందుగా చదివినంత వరకు కొత్త నోటిఫికేషన్ ప్యానెల్‌లో చాలా రోజుల పాటు ఉంటుంది. ఇప్పటి నుండి సృష్టించబడిన నోటిఫికేషన్‌లకు వర్తిస్తుంది.",
+  "retentionDays": "ప్యానెల్‌లో రోజులు",
+  "retentionRange": "1 నుండి {max} వరకు మొత్తం రోజుల సంఖ్యను నమోదు చేయండి.",
+  "@retentionRange": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "retentionSaved": "సేవ్ చేయబడింది.",
   "tabHome": "హోమ్",
   "tabSearch": "అన్వేషించండి",
   "tabNotifications": "నోటిఫికేషన్‌లు",
@@ -12,7 +488,6 @@
   "confirmPasswordHint": "పాస్‌వర్డ్‌ని నిర్ధారించండి",
   "phoneHint": "ఫోన్",
   "nameHint": "పూర్తి పేరు",
-  "signIn": "సైన్ ఇన్ చేయండి",
   "signUp": "సైన్ అప్ చేయండి",
   "forgotPassword": "పాస్‌వర్డ్ మర్చిపోయారా?",
   "noAccountPrompt": "ఖాతా లేదా?",
@@ -36,7 +511,9 @@
   "homeGreeting": "స్వాగతం, {name}",
   "@homeGreeting": {
     "placeholders": {
-      "name": {}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "homeQuickActions": "శీఘ్ర చర్యలు",
@@ -50,11 +527,7 @@
   "profileEdit": "ప్రొఫైల్‌ని సవరించండి",
   "profileMemberSince": "సభ్యుని నుండి",
   "editProfileTitle": "ప్రొఫైల్‌ని సవరించండి",
-  "save": "సేవ్ చేయండి",
   "changePhoto": "ఫోటోను మార్చండి",
-  "settingsTitle": "సెట్టింగ్‌లు",
-  "language": "భాష",
-  "systemDefault": "సిస్టమ్ డిఫాల్ట్",
   "theme": "థీమ్",
   "themeLight": "కాంతి",
   "themeDark": "చీకటి",
@@ -72,6 +545,5 @@
   "termsTitle": "సేవా నిబంధనలు",
   "termsBody": "ఇది సేవా టెక్స్ట్ యొక్క మాక్ నిబంధనలు. నిజమైన కంటెంట్ తర్వాత జోడించబడుతుంది.",
   "privacyTitle": "గోప్యతా విధానం",
-  "logout": "లాగ్ అవుట్",
   "mockNotice": "మాక్ డేటా — API కనెక్షన్ లేదు"
 }

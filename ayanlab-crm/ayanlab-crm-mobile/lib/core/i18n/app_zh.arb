@@ -1,6 +1,482 @@
 {
   "@@locale": "zh",
-  "appName": "AyanLab CRM",
+  "appName": "ayanlab CRM",
+  "loginTagline": "销售、联系方式和报价集中于一处",
+  "fieldEmail": "电子邮件",
+  "fieldPassword": "密码",
+  "enterValidEmail": "输入有效的电子邮件",
+  "enterPassword": "输入您的密码",
+  "signIn": "登入",
+  "demoAccounts": "模拟账户",
+  "language": "Language",
+  "systemDefault": "系统默认",
+  "logout": "退出",
+  "fieldRequired": "{label} 为必填项",
+  "@fieldRequired": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "drawerSearch": "Search",
+  "roleMember": "会员",
+  "navHome": "首页",
+  "navQuotes": "行情",
+  "navOrders": "客户订单",
+  "navOpportunities": "机会",
+  "navLeads": "线索",
+  "navContracts": "合约",
+  "navContacts": "联系人",
+  "navCompanies": "公司",
+  "navProducts": "产品展示",
+  "navTags": "标签",
+  "navActivities": "活动",
+  "navFeed": "新闻提要",
+  "navGoals": "目标",
+  "navTickets": "服务台",
+  "navForms": "表格",
+  "navUsers": "用户",
+  "navDepartments": "部门",
+  "navAccessProfiles": "访问个人资料",
+  "navSettings": "设置",
+  "groupOverview": "概述",
+  "groupSales": "Sales",
+  "groupDatabase": "数据库",
+  "groupWorkspace": "工作空间",
+  "groupService": "服务",
+  "groupGeneral": "一般",
+  "groupOther": "其他",
+  "homeHello": "你好，{name}",
+  "@homeHello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeFullAccess": "Full access · {role}",
+  "@homeFullAccess": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "homeRestricted": "您的访问配置文件中的{count}模块",
+  "@homeRestricted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeYourModules": "您的模块",
+  "homeNoModules": "您的访问配置文件尚不包含任何模块。询问您公司的管理员。",
+  "refresh": "刷新",
+  "kpiOpenPipeline": "开放管道",
+  "kpiWeighted": "加权管道",
+  "kpiWon": "赢值",
+  "kpiOpenQuotes": "开放报价",
+  "kpiOrdersMonth": "本月订单",
+  "kpiContacts": "联系人",
+  "errorGeneric": "出问题了",
+  "tryAgain": "再试一次",
+  "errorNoServer": "无法到达服务器。检查后端是否正在运行。",
+  "errorNoPermission": "您的访问配置文件不允许此操作。",
+  "errorRequestFailed": "请求失败 ({code})。",
+  "@errorRequestFailed": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingHere": "这里还什么都没有",
+  "noMatches": "No matches",
+  "untitled": "（无题）",
+  "noName": "（无名）",
+  "all": "全部",
+  "search": "Search",
+  "save": "节省",
+  "cancel": "取消",
+  "delete": "删除",
+  "edit": "编辑",
+  "add": "添加",
+  "done": "Done",
+  "none": "无",
+  "nothingFound": "没有找到",
+  "yes": "是的",
+  "no": "没有",
+  "inactive": "不活跃",
+  "published": "已发表",
+  "draft": "草稿",
+  "star": "星星",
+  "unstar": "取消星标",
+  "starred": "Starred",
+  "starredOnly": "仅加星标",
+  "send": "Send",
+  "manageTags": "管理标签",
+  "settingsTitle": "设置",
+  "settingsAccess": "访问",
+  "settingsAccessFull": "您角色的完全访问权限\n通过您的访问配置文件的⟦7⟧⟪0⟫模块",
+  "settingsAccessProfile": "{count} 通过您的访问配置文件的模块",
+  "@settingsAccessProfile": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sectionAccounts": "账户",
+  "sectionNotes": "Notes",
+  "sectionOther": "其他",
+  "addLocationToNotes": "在笔记中添加位置",
+  "sendFeedback": "发送反馈",
+  "notificationSettings": "通知设置",
+  "notificationSettingsHint": "要接收通知，请在 iOS 设置应用程序中允许 ayanlab CRM 的通知。",
+  "feedbackTitle": "反馈",
+  "feedbackHint": "在此输入您的评论。",
+  "feedbackSent": "谢谢——反馈已发送",
+  "sectionAccessRights": "访问权限",
+  "whoMayAccess": "谁可以访问此记录？",
+  "sectionOtherInfo": "其他信息",
+  "sectionAddress": "地址",
+  "sectionLocation": "Location",
+  "sectionCustomer": "客户",
+  "sectionName": "姓名",
+  "sectionContact": "联系方式",
+  "sectionContactDetails": "联系方式",
+  "sectionBusinessAddress": "营业地址",
+  "sectionCompany": "Company",
+  "sectionProduct": "产品",
+  "sectionProfile": "简介",
+  "sectionPeople": "人",
+  "sectionOrders": "订单",
+  "sectionOrderItems": "订购商品",
+  "sectionOpportunity": "机会",
+  "sectionTotalPrice": "总价",
+  "fieldName": "姓名",
+  "fieldDescription": "描述",
+  "fieldNotes": "Notes",
+  "fieldSubject": "Subject",
+  "fieldQuantity": "数量",
+  "fieldUnitPrice": "单价",
+  "fieldProduct": "产品",
+  "fieldCompany": "Company",
+  "fieldCustomer": "客户",
+  "fieldPrimaryContact": "主要联系人",
+  "fieldCurrency": "Currency",
+  "fieldStatus": "状态",
+  "fieldStage": "舞台",
+  "fieldDetails": "细节",
+  "fieldProbability": "概率",
+  "fieldCity": "城市",
+  "fieldCountry": "国家",
+  "fieldPostalCode": "邮政编码",
+  "fieldStateRegion": "州/地区",
+  "fieldWebsite": "网站",
+  "fieldWorkPhone": "工作电话",
+  "fieldMobilePhone": "手机",
+  "fieldFax": "传真",
+  "fieldAddress": "地址",
+  "fieldAddressLine": "地址线",
+  "fieldBusinessAddress": "营业地址",
+  "fieldBusinessEmail": "商务邮箱",
+  "fieldPaymentDueDays": "付款到期日",
+  "fieldCodeOptional": "代码（可选）",
+  "fieldActive": "积极的",
+  "fieldSku": "SKU",
+  "fieldTaxRate": "税率%",
+  "fieldTaxNo": "税号",
+  "fieldTradingName": "交易名称",
+  "fieldCompanyName": "Company name",
+  "fieldWhatsapp": "WhatsApp",
+  "fieldWorkFax": "工作传真",
+  "fieldFirstName": "名",
+  "fieldLastName": "姓",
+  "fieldJobTitle": "Job title",
+  "fieldDueDate": "Due date",
+  "fieldOrderDate": "订购日期",
+  "fieldExpectedAmount": "预计金额",
+  "fieldExpectedClosingDate": "预计截止日期",
+  "fieldOpportunityName": "机会名称",
+  "fieldRelatedOpportunity": "相关机会",
+  "fieldDiscount": "折扣",
+  "fieldDiscountType": "折扣型",
+  "fieldPricesAre": "价格为",
+  "priceExclTax": "排除。税",
+  "priceInclTax": "包括税",
+  "discountPercent": "%",
+  "discountAmount": "Amount",
+  "labelSubtotal": "小计",
+  "labelEstimatedTotal": "预计总数",
+  "taxNotice": "税金和最终总计在您保存时由服务器重新计算。",
+  "statOpen": "Open",
+  "statOpenValue": "开放值",
+  "fullAccess": "完全访问",
+  "fullAccessHint": "角色允许的每个模块",
+  "profileFallback": "简介",
+  "ownerLabel": "楼主",
+  "recordLabel": "记录",
+  "accessRightsTitle": "访问权限",
+  "editors": "编辑",
+  "readers": "读者",
+  "allUsers": "所有用户",
+  "chooseCustomerFirst": "先选择客户",
+  "chooseProduct": "选择产品",
+  "chooseProductOptional": "可选 — 或在下面输入自定义项目",
+  "addItem": "添加项目",
+  "itemLabel": "项目",
+  "addNewItem": "添加新项目",
+  "addNewTitle": "添加新标题",
+  "sectionTitle": "章节标题",
+  "sectionTitleHint": "例如安装",
+  "detailContact": "联系方式",
+  "detailEmail": "电子邮件",
+  "detailPhone": "电话",
+  "detailSource": "来源",
+  "detailRating": "Rating",
+  "detailEstimatedValue": "预计价值",
+  "detailStatus": "状态",
+  "detailType": "Type",
+  "detailDue": "到期",
+  "detailDurationMinutes": "持续时间（分钟）",
+  "detailNotes": "Notes",
+  "detailPriority": "Priority",
+  "detailCategory": "Category",
+  "detailDescription": "描述",
+  "detailStart": "Start",
+  "detailEnd": "End",
+  "detailValue": "值",
+  "detailMetric": "公制",
+  "detailPeriod": "期",
+  "detailTarget": "目标",
+  "detailActive": "积极的",
+  "detailPublished": "已发表",
+  "detailPosted": "发表",
+  "detailMessage": "Message",
+  "likesCount": "{count} 赞",
+  "@likesCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "commentsCount": "{count}评论",
+  "@commentsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "newCompany": "新公司",
+  "editCompany": "编辑公司",
+  "noCompanies": "还没有公司",
+  "searchCompanies": "搜索公司",
+  "deleteCompanyTitle": "删除公司？",
+  "companyWillBeRemoved": "{name} 将被删除。",
+  "@companyWillBeRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companyLogo": "公司标志",
+  "publishToFeed": "在新闻源上发布此内容",
+  "newContact": "新联系人",
+  "editContact": "编辑联系人",
+  "addContact": "添加联系人",
+  "noContacts": "还没有联系方式",
+  "addFirstContact": "添加您的第一个联系人以开始跟踪人员。",
+  "searchContactsHint": "姓名、职务、公司或电子邮件",
+  "contactTitle": "联系方式",
+  "deleteContactTitle": "删除联系人？",
+  "contactWillBeRemoved": "{name} 将从 CRM 中删除。",
+  "@contactWillBeRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "newQuote": "新报价",
+  "addNewQuote": "添加新报价",
+  "noQuotesFound": "未找到报价。",
+  "quoteFallback": "报价",
+  "editQuote": "编辑报价",
+  "createQuote": "创建报价",
+  "quoteNeedsRelated": "报价需要相关机会和客户",
+  "statusAll": "全部",
+  "statusDraft": "草稿",
+  "statusSent": "Sent",
+  "statusAccepted": "Accepted",
+  "statusRejected": "Rejected",
+  "statusExpired": "已过期",
+  "newOrder": "新订单",
+  "openOrders": "未平仓订单",
+  "allOrders": "所有订单",
+  "noOrdersHere": "这里没有订单",
+  "ordersEmptyHint": "一旦报价被接受或直接创建，订单就会出现在此处。",
+  "orderFallback": "订单",
+  "newCustomerOrder": "新客户订单",
+  "statusNew": "新",
+  "statusConfirmed": "已确认",
+  "statusShipped": "已发货",
+  "statusClosed": "Closed",
+  "statusCancelled": "取消",
+  "newOpportunity": "新机遇",
+  "noOpportunities": "还没有机会",
+  "opportunitiesEmptyHint": "机会在您的销售阶段跟踪交易。",
+  "editOpportunity": "编辑机会",
+  "createOpportunity": "创造机会",
+  "currencyUsd": "美元",
+  "currencyEur": "欧元",
+  "currencyGbp": "英镑",
+  "currencyTry": "土耳其里拉",
+  "newProduct": "新产品",
+  "editProduct": "编辑产品",
+  "noProducts": "还没有产品",
+  "productSearchHint": "名称或SKU",
+  "tagInputHint": "在此处输入标签并点击返回",
+  "noTags": "还没有标签",
+  "tagsEmptyHint": "标签可帮助您对联系人、公司和交易进行分组。",
+  "newProfile": "新个人资料",
+  "editProfile": "编辑个人资料",
+  "noAccessProfiles": "无访问配置文件",
+  "accessProfilesEmptyHint": "没有配置文件，用户可以看到其角色允许的每个模块。",
+  "chooseAtLeastOneModule": "至少选择一个模块",
+  "profileSummary": "{modules}模块·{members}成员",
+  "@profileSummary": {
+    "placeholders": {
+      "modules": {
+        "type": "String"
+      },
+      "members": {
+        "type": "String"
+      }
+    }
+  },
+  "newDepartment": "新部门",
+  "editDepartment": "编辑部门",
+  "noDepartments": "还没有部门",
+  "noUsers": "还没有用户",
+  "usersEmptyHint": "用户通过平台注册加入并出现在这里。",
+  "usersTapHint": "点击用户以更改限制其模块的访问配置文件。",
+  "accessProfileFor": "访问{name}的个人资料",
+  "@accessProfileFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "actNewActivity": "新活动",
+  "actType": "活动类型",
+  "actKindTask": "任务",
+  "actKindCall": "致电",
+  "actKindMeeting": "会议",
+  "actKindVisit": "参观",
+  "actKindEvent": "Event",
+  "actKindOther": "其他",
+  "actSubject": "Subject",
+  "actSubjectRequired": "主题为必填项。",
+  "actDetails": "细节",
+  "actAssignedTo": "分配给",
+  "actAssigneeRequired": "选择至少一名受让人。",
+  "actNoMembers": "没有可用的团队成员。该活动将分配给您。",
+  "actScheduledStart": "预定开始",
+  "actShowTime": "显示一天中的时间",
+  "actDueDate": "Due date",
+  "actRepeat": "重复",
+  "actRepeatNone": "请勿重复",
+  "actRepeatDaily": "每日",
+  "actRepeatWeekly": "每周",
+  "actRepeatMonthly": "每月",
+  "actRepeatYearly": "每年",
+  "actPrimaryRelation": "主要关系（客户）",
+  "actCompanyBadge": "Company",
+  "actContactBadge": "联系方式",
+  "actSeparatePerRelation": "为每个主关系创建单独的活动",
+  "actChecklist": "清单",
+  "actChecklistHint": "添加清单项目",
+  "actAddItem": "添加",
+  "actRelations": "关系",
+  "actRelationCount": "{count} 已链接",
+  "@actRelationCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "actSaved": "活动已保存。",
+  "prodBrand": "品牌",
+  "prodModel": "型号",
+  "prodMeasurementUnit": "计量单位",
+  "prodCategory": "产品类别",
+  "prodNoCategory": "没有类别",
+  "prodCreateCategory": "创建新的产品类别",
+  "prodNewCategoryName": "类别名称",
+  "prodImageNote": "产品图片添加到网络应用程序上。",
+  "presenceAvailable": "可用",
+  "presenceBusy": "忙",
+  "presenceInMeeting": "开会时",
+  "presenceNotAvailable": "不可用",
+  "presenceSetStatus": "设置您的状态",
+  "presenceSoundHint": "聊天声音仅在您的状态为“有空”时播放。",
+  "inboxNotifications": "Notifications",
+  "inboxNoNotifications": "没有新通知。",
+  "inboxMarkRead": "标记为已读",
+  "inboxMarkAllRead": "全部标记为已读",
+  "inboxExpiresOn": "显示至{date}",
+  "@inboxExpiresOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxChat": "聊天",
+  "inboxTeam": "Team",
+  "inboxMailbox": "Mailbox",
+  "inboxOnline": "在线",
+  "inboxOffline": "离线",
+  "inboxNoColleagues": "还没有可以聊天的同事。",
+  "inboxChatHint": "写一条消息...",
+  "inboxSend": "Send",
+  "inboxNoMessages": "还没有消息。",
+  "inboxFolderInbox": "收件箱",
+  "inboxFolderSent": "Sent",
+  "inboxCompose": "New message",
+  "inboxReply": "Reply",
+  "inboxDelete": "删除",
+  "inboxSubject": "Subject",
+  "inboxBody": "Message",
+  "inboxRecipients": "To",
+  "inboxRecipientRequired": "至少选择一名收件人。",
+  "inboxBodyRequired": "写一条消息。",
+  "inboxNoSubject": "（无主题）",
+  "inboxFrom": "From",
+  "inboxTo": "To",
+  "inboxUnknown": "未知成员",
+  "inboxNew": "新",
+  "retentionTitle": "应用内通知持续时间",
+  "retentionSubtitle": "新通知在右上角面板中停留多长时间",
+  "retentionHint": "新通知会在面板中保留这么多天，除非有人先阅读它。适用于从现在开始创建的通知。",
+  "retentionDays": "面板中的天数",
+  "retentionRange": "输入从 1 到 {max} 的整数天数。",
+  "@retentionRange": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "retentionSaved": "已保存。",
   "tabHome": "首页",
   "tabSearch": "探索",
   "tabNotifications": "Notifications",
@@ -12,7 +488,6 @@
   "confirmPasswordHint": "确认密码",
   "phoneHint": "电话",
   "nameHint": "全名",
-  "signIn": "登入",
   "signUp": "报名",
   "forgotPassword": "Forgot password?",
   "noAccountPrompt": "还没有账户？",
@@ -36,7 +511,9 @@
   "homeGreeting": "欢迎回来，{name}",
   "@homeGreeting": {
     "placeholders": {
-      "name": {}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "homeQuickActions": "快速行动",
@@ -50,11 +527,7 @@
   "profileEdit": "编辑个人资料",
   "profileMemberSince": "会员至今",
   "editProfileTitle": "编辑个人资料",
-  "save": "节省",
   "changePhoto": "更换照片",
-  "settingsTitle": "设置",
-  "language": "Language",
-  "systemDefault": "系统默认",
   "theme": "主题",
   "themeLight": "光",
   "themeDark": "黑暗的",
@@ -72,6 +545,5 @@
   "termsTitle": "服务条款",
   "termsBody": "这是模拟服务条款文本。稍后会添加真实内容。",
   "privacyTitle": "隐私政策",
-  "logout": "退出",
   "mockNotice": "模拟数据 — 无 API 连接"
 }

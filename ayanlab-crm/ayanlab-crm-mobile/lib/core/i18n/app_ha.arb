@@ -1,6 +1,482 @@
 {
   "@@locale": "ha",
-  "appName": "AyanLab CRM",
+  "appName": "ayanlab CRM",
+  "loginTagline": "Sayarwa, lambobin sadarwa da fa'ida a wuri guda",
+  "fieldEmail": "Imel",
+  "fieldPassword": "Kalmar wucewa",
+  "enterValidEmail": "Shigar da ingantaccen imel",
+  "enterPassword": "Shigar da kalmar wucewar ku\nAna buƙatar ⟦4⟧⟪0⟫",
+  "signIn": "Shiga",
+  "demoAccounts": "Demo Accounts",
+  "language": "Harshe",
+  "systemDefault": "Tsohon tsarin",
+  "logout": "Fita",
+  "fieldRequired": "Ana buƙatar {label}",
+  "@fieldRequired": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "drawerSearch": "Bincika",
+  "roleMember": "Mamba",
+  "navHome": "Gida",
+  "navQuotes": "Magana",
+  "navOrders": "Umarnin abokin ciniki",
+  "navOpportunities": "Dama",
+  "navLeads": "Jagoranci",
+  "navContracts": "Kwangiloli",
+  "navContacts": "Lambobi",
+  "navCompanies": "Kamfanoni",
+  "navProducts": "Kayayyaki",
+  "navTags": "Tags",
+  "navActivities": "Ayyuka",
+  "navFeed": "wa ciyarwar labarai",
+  "navGoals": "Goals",
+  "navTickets": "Taimako",
+  "navForms": "Forms",
+  "navUsers": "Masu amfani",
+  "navDepartments": "Yan Sashe",
+  "navAccessProfiles": "Samar bayanan martaba",
+  "navSettings": "Saituna",
+  "groupOverview": "Dubawa",
+  "groupSales": "Tallace-tallace",
+  "groupDatabase": "Database",
+  "groupWorkspace": "Tallafin aiki\n⟦18 ⟧ Catalogs",
+  "groupService": "Sabis\n⟦11",
+  "groupGeneral": "Gabaɗaya",
+  "groupOther": "Sauran",
+  "homeHello": "Hello, {name}",
+  "@homeHello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeFullAccess": "Cikakken shiga · {role}",
+  "@homeFullAccess": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "homeRestricted": "{count} kayayyaki a cikin bayanan shiga ku",
+  "@homeRestricted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeYourModules": "Modules din ku",
+  "homeNoModules": "Ƙirƙirar hanyar shiga ba ta haɗa da kowane nau'i ba tukuna. Tambayi manajan kamfanin ku.",
+  "refresh": "Sake sabuntawa",
+  "kpiOpenPipeline": "Bude bututun mai",
+  "kpiWeighted": "Bututun mai nauyi",
+  "kpiWon": "Wan darajar\n⟦24",
+  "kpiOpenQuotes": "Budaddiyar magana",
+  "kpiOrdersMonth": "Oda a wannan watan",
+  "kpiContacts": "Lambobi",
+  "errorGeneric": "Wani abu ya faru",
+  "tryAgain": "Sake gwadawa",
+  "errorNoServer": "Ba za a iya isa ga uwar garken ba. Duba cewa ƙarshen baya yana gudana.",
+  "errorNoPermission": "Ƙirar bayanan shiga ba ta yarda da wannan aikin ba.",
+  "errorRequestFailed": "Nemi ya kasa ({code}).",
+  "@errorRequestFailed": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingHere": "Babu wani abu a nan tukuna",
+  "noMatches": "Ba ashana\n⟦15 Yanzu:",
+  "untitled": "(marasa taken)",
+  "noName": "(Babu suna)",
+  "all": "Duk",
+  "search": "Bincika",
+  "save": "Ajiye",
+  "cancel": "Soke",
+  "delete": "Share",
+  "edit": "Gyara",
+  "add": "Ƙara",
+  "done": "Anyi",
+  "none": "Babu",
+  "nothingFound": "Babu wani abu da aka samu",
+  "yes": "Iya",
+  "no": "No",
+  "inactive": "Mara aiki",
+  "published": "Buga",
+  "draft": "Daftar\n⟦10\n⟦11 An tabbatar",
+  "star": "Tauraro",
+  "unstar": "Un tauraro",
+  "starred": "Tauraro",
+  "starredOnly": "Tauraro kawai",
+  "send": "Aika",
+  "manageTags": "sarrafa tags",
+  "settingsTitle": "Saituna",
+  "settingsAccess": "Shiga",
+  "settingsAccessFull": "Cikakken damar yin aikin ku",
+  "settingsAccessProfile": "{count} kayayyaki ta hanyar bayanan shiga ku",
+  "@settingsAccessProfile": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sectionAccounts": "Accounts",
+  "sectionNotes": "Notes",
+  "sectionOther": "Sauran",
+  "addLocationToNotes": "Ƙara wuri zuwa bayanin kula",
+  "sendFeedback": "Aika ra'ayi",
+  "notificationSettings": "Saitunan sanarwa",
+  "notificationSettingsHint": "Don karɓar sanarwa, ba da izini ga sanarwar ayanlab CRM a cikin app Settings na iOS.",
+  "feedbackTitle": "Mayar da martani",
+  "feedbackHint": "Shiga ra'ayoyin ku anan.",
+  "feedbackSent": "Na gode - an aiko da amsa",
+  "sectionAccessRights": "Hakkokin shiga",
+  "whoMayAccess": "Wa zai iya samun damar wannan rikodin?",
+  "sectionOtherInfo": "Sauran bayanai\n⟦18. Abokin ciniki\nBayanan tuntuɓar ⟦19\nAdireshin kasuwanci ⟦20\n21 samfuri\n⟦22 mutane",
+  "sectionAddress": "Adireshi",
+  "sectionLocation": "Lokaci",
+  "sectionCustomer": "Abokin ciniki",
+  "sectionName": "Suna",
+  "sectionContact": "A tuntube\n⟦5 ⟧Range\n⟦6 ⟧Dates",
+  "sectionContactDetails": "Bayanan tuntuɓar juna",
+  "sectionBusinessAddress": "Adireshin kasuwanci",
+  "sectionCompany": "Kamfani",
+  "sectionProduct": "samfur",
+  "sectionProfile": "Profile",
+  "sectionPeople": "Mutane",
+  "sectionOrders": "Umarni",
+  "sectionOrderItems": "Oda abubuwa",
+  "sectionOpportunity": "Dama",
+  "sectionTotalPrice": "Jimlar farashi",
+  "fieldName": "Suna",
+  "fieldDescription": "Bayani",
+  "fieldNotes": "Notes",
+  "fieldSubject": "Magana",
+  "fieldQuantity": "Yawa",
+  "fieldUnitPrice": "Farashin raka'a",
+  "fieldProduct": "samfur",
+  "fieldCompany": "Kamfani",
+  "fieldCustomer": "Abokin ciniki",
+  "fieldPrimaryContact": "Tsarin tuntuɓar juna\nLambar akwatin gidan waya ⟦5",
+  "fieldCurrency": "Kudi",
+  "fieldStatus": "Matsayi",
+  "fieldStage": "Mataki",
+  "fieldDetails": "Cikakkun bayanai",
+  "fieldProbability": "Yiwuwa\n⟦8\n⟦9 ⟧Leda\n⟦10",
+  "fieldCity": "City",
+  "fieldCountry": "Country",
+  "fieldPostalCode": "Lambar gidan waya",
+  "fieldStateRegion": "Sanar / yanki",
+  "fieldWebsite": "Shafin yanar gizo\n⟦16 Jiha",
+  "fieldWorkPhone": "Wayar aiki",
+  "fieldMobilePhone": "wa wayar hannu\n9. Fax\nLayin adireshi ⟦10\nAdireshin kasuwanci ⟦11\nImel na kasuwanci ⟦12",
+  "fieldFax": "Fax",
+  "fieldAddress": "Adireshi",
+  "fieldAddressLine": "Layin adireshin",
+  "fieldBusinessAddress": "Adireshin kasuwanci",
+  "fieldBusinessEmail": "Imel na kasuwanci",
+  "fieldPaymentDueDays": "Ranakun biya",
+  "fieldCodeOptional": "Code (na zaɓi)",
+  "fieldActive": "Mai aiki",
+  "fieldSku": "SKU",
+  "fieldTaxRate": "Yawan haraji %",
+  "fieldTaxNo": "Tax no",
+  "fieldTradingName": "Sunan kasuwanci",
+  "fieldCompanyName": "Sunan kamfani",
+  "fieldWhatsapp": "wa WhatsApp",
+  "fieldWorkFax": "Fax aiki",
+  "fieldFirstName": "Sunan farko",
+  "fieldLastName": "Sunan karshe",
+  "fieldJobTitle": "Takin Aiki\n⟦3 misali. Abokin Ciniki 80-100%",
+  "fieldDueDate": "wa ranar ƙarshe",
+  "fieldOrderDate": "Ranar oda",
+  "fieldExpectedAmount": "Yawan da ake tsammani\nMataki na 6",
+  "fieldExpectedClosingDate": "Ranar rufewa da ake tsammanin",
+  "fieldOpportunityName": "Dama sunan",
+  "fieldRelatedOpportunity": "Damar da ke da alaƙa",
+  "fieldDiscount": "Rangwame",
+  "fieldDiscountType": "Nau'in rangwame",
+  "fieldPricesAre": "Farashi ne",
+  "priceExclTax": "Excl. haraji",
+  "priceInclTax": "Cl. haraji",
+  "discountPercent": "%",
+  "discountAmount": "Adadin",
+  "labelSubtotal": "Takaitaccen bayani",
+  "labelEstimatedTotal": "Kiyasin jimlar",
+  "taxNotice": "Tax da jimlar ƙarshe ana sake ƙididdige su ta uwar garken lokacin da kuka adana.",
+  "statOpen": "Open",
+  "statOpenValue": "Bude darajar",
+  "fullAccess": "Cikakken shiga",
+  "fullAccessHint": "Kowane nau'i nau'i nau'i na rawa ya ba da izini",
+  "profileFallback": "Profile",
+  "ownerLabel": "Maigida",
+  "recordLabel": "Takarda",
+  "accessRightsTitle": "Hakkokin shiga",
+  "editors": "Masu gyara",
+  "readers": "Masu karatu",
+  "allUsers": "Duk masu amfani",
+  "chooseCustomerFirst": "Zabi abokin ciniki tukuna",
+  "chooseProduct": "Zaɓi samfur",
+  "chooseProductOptional": "Na zaɓi - ko buga wani abu na al'ada a ƙasa\nAbu 17",
+  "addItem": "Ƙara abu",
+  "itemLabel": "Abu",
+  "addNewItem": "Ƙara sabon abu",
+  "addNewTitle": "Ƙara sabon take",
+  "sectionTitle": "Section take\n⟦21 misali Shigarwa",
+  "sectionTitleHint": "misali Shigarwa",
+  "detailContact": "A tuntube\n⟦5 ⟧Range\n⟦6 ⟧Dates",
+  "detailEmail": "Imel",
+  "detailPhone": "Waya",
+  "detailSource": "Source",
+  "detailRating": "Rating",
+  "detailEstimatedValue": "Kiyasin ƙiyasin",
+  "detailStatus": "Matsayi",
+  "detailType": "Nau'i",
+  "detailDue": "Sakamakon",
+  "detailDurationMinutes": "Lokaci (minti)\nAn buga ⟦23",
+  "detailNotes": "Notes",
+  "detailPriority": "Pari\n⟦11",
+  "detailCategory": "Kashi",
+  "detailDescription": "Bayani",
+  "detailStart": "Fara",
+  "detailEnd": "Karshe\n⟦21",
+  "detailValue": "Daraja",
+  "detailMetric": "Metric",
+  "detailPeriod": "Lokaci",
+  "detailTarget": "Target",
+  "detailActive": "Mai aiki",
+  "detailPublished": "Buga",
+  "detailPosted": "An buga",
+  "detailMessage": "Sako",
+  "likesCount": "{count} likes",
+  "@likesCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "commentsCount": "{count} comments",
+  "@commentsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "newCompany": "Sabon kamfani",
+  "editCompany": "Kamfanin gyara",
+  "noCompanies": "Babu kamfanoni tukuna",
+  "searchCompanies": "Kamfanonin bincike",
+  "deleteCompanyTitle": "Share kamfani?\nZa a cire ⟦3⟧⟪0⟫.",
+  "companyWillBeRemoved": "{name} za'a cire.",
+  "@companyWillBeRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companyLogo": "Tambarin kamfani",
+  "publishToFeed": "Buga wannan akan labaran labarai",
+  "newContact": "Sabuwar lamba",
+  "editContact": "Gyara lamba",
+  "addContact": "Ƙara lamba",
+  "noContacts": "Babu lambobin sadarwa tukuna",
+  "addFirstContact": "Ƙara lambar sadarwar ku ta farko don fara bin mutane.",
+  "searchContactsHint": "Sunan, take, kamfani ko imel",
+  "contactTitle": "A tuntube\n⟦5 ⟧Range\n⟦6 ⟧Dates",
+  "deleteContactTitle": "Share lamba?\nZa a cire ⟦11⟧⟪0⟫ daga CRM.",
+  "contactWillBeRemoved": "Za a cire {name} daga CRM.",
+  "@contactWillBeRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "newQuote": "Sabuwar magana",
+  "addNewQuote": "Ƙara sabon zance",
+  "noQuotesFound": "Ba a sami abin magana ba.\n⟦14",
+  "quoteFallback": "Magana",
+  "editQuote": "Gyaran magana\n⟦16",
+  "createQuote": "Ƙirƙiri ƙididdiga",
+  "quoteNeedsRelated": "A zance yana buƙatar dama mai alaƙa da abokin ciniki",
+  "statusAll": "Duk",
+  "statusDraft": "Daftar\n⟦10\n⟦11 An tabbatar",
+  "statusSent": "An aika",
+  "statusAccepted": "Karba",
+  "statusRejected": "An ƙi",
+  "statusExpired": "Karewa",
+  "newOrder": "Sabon oda",
+  "openOrders": "Bude oda",
+  "allOrders": "Duk umarni",
+  "noOrdersHere": "Babu umarni a nan",
+  "ordersEmptyHint": "Oda yana bayyana nan da zarar an karɓi zance ko ƙirƙira kai tsaye.",
+  "orderFallback": "Orda",
+  "newCustomerOrder": "Sabon odar abokin ciniki",
+  "statusNew": "Sabuwa",
+  "statusConfirmed": "An tabbatar",
+  "statusShipped": "An aika",
+  "statusClosed": "Closed",
+  "statusCancelled": "An soke\n⟦14 ⟧An Karshe",
+  "newOpportunity": "Sabuwar dama",
+  "noOpportunities": "Babu dama tukuna",
+  "opportunitiesEmptyHint": "Damafi suna bin ma'amaloli ta matakan siyar da ku.",
+  "editOpportunity": "Zaman Gyara",
+  "createOpportunity": "Ƙirƙiri dama\nKudin dalar Amurka 4\n⟦5 Yuro\n⟦6 ⟧Pound na Burtaniya\n7. Lira na Turkiyya",
+  "currencyUsd": "Dalar Amurka",
+  "currencyEur": "Yuro",
+  "currencyGbp": "Fam Ingila",
+  "currencyTry": "Lira ta Turkiyya",
+  "newProduct": "Sabon samfur",
+  "editProduct": "Gyaran samfur",
+  "noProducts": "Babu samfur tukuna",
+  "productSearchHint": "Suna ko SKU",
+  "tagInputHint": "Buga tag anan sai ka matsa dawowa",
+  "noTags": "Babu tags tukuna",
+  "tagsEmptyHint": "Tags suna taimaka muku rukunin lambobin sadarwa, kamfanoni da ma'amala.",
+  "newProfile": "Sabon profile",
+  "editProfile": "gyara bayanin martaba",
+  "noAccessProfiles": "Babu bayanan shiga",
+  "accessProfilesEmptyHint": "Ba tare da profile mai amfani yana ganin kowane module aikin su yana ba da izini ba.",
+  "chooseAtLeastOneModule": "Zaɓi aƙalla module ɗaya",
+  "profileSummary": "{modules} modules · {members} members",
+  "@profileSummary": {
+    "placeholders": {
+      "modules": {
+        "type": "String"
+      },
+      "members": {
+        "type": "String"
+      }
+    }
+  },
+  "newDepartment": "Sabon sashen",
+  "editDepartment": "Sashin gyara",
+  "noDepartments": "Babu sassan tukuna",
+  "noUsers": "Babu masu amfani tukuna",
+  "usersEmptyHint": "Masu amfani suna shiga ta hanyar shiga dandamali kuma suna bayyana nan.",
+  "usersTapHint": "Taɓa mai amfani don canza bayanin hanyar shiga wanda ke iyakance tsarin su.",
+  "accessProfileFor": "Samar bayanin martaba don {name}",
+  "@accessProfileFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "actNewActivity": "Sabon ayyuka",
+  "actType": "Nau'in ayyuka",
+  "actKindTask": "Task",
+  "actKindCall": "Kira",
+  "actKindMeeting": "Taruwa",
+  "actKindVisit": "Ziyara",
+  "actKindEvent": "Lamarin",
+  "actKindOther": "Sauran",
+  "actSubject": "Magana",
+  "actSubjectRequired": "Ana buƙatar batu.",
+  "actDetails": "Cikakkun bayanai",
+  "actAssignedTo": "An sanya wa",
+  "actAssigneeRequired": "Zaɓi aƙalla mutum ɗaya.",
+  "actNoMembers": "Babu 'yan kungiya daya. Za a ba ku aikin.",
+  "actScheduledStart": "Tsarin farawa",
+  "actShowTime": "Nuna lokacin rana",
+  "actDueDate": "wa ranar ƙarshe",
+  "actRepeat": "Maimaita",
+  "actRepeatNone": "Kada a maimaita",
+  "actRepeatDaily": "Kullum",
+  "actRepeatWeekly": "Makowa",
+  "actRepeatMonthly": "wata",
+  "actRepeatYearly": "Yesu",
+  "actPrimaryRelation": "Alakar farko (abokin ciniki)",
+  "actCompanyBadge": "Kamfani",
+  "actContactBadge": "A tuntube\n⟦5 ⟧Range\n⟦6 ⟧Dates",
+  "actSeparatePerRelation": "Ƙirƙiri ayyuka daban-daban don kowace alaƙa ta farko",
+  "actChecklist": "Jerin abubuwan dubawa",
+  "actChecklistHint": "Ƙara abin dubawa",
+  "actAddItem": "Ƙara",
+  "actRelations": "Dangantaka",
+  "actRelationCount": "{count} haɗi",
+  "@actRelationCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "actSaved": "Ayyukan da aka ajiye.",
+  "prodBrand": "Alamar",
+  "prodModel": "Samfura",
+  "prodMeasurementUnit": "Ma'auni",
+  "prodCategory": "Kashi na samfur",
+  "prodNoCategory": "Babu category",
+  "prodCreateCategory": "Ƙirƙiri sabon nau'in samfur",
+  "prodNewCategoryName": "Kashi suna",
+  "prodImageNote": "An ƙara hotunan samfur akan ƙa'idar yanar gizo.",
+  "presenceAvailable": "Akwai",
+  "presenceBusy": "Mai aiki",
+  "presenceInMeeting": "A taro",
+  "presenceNotAvailable": "Ba samuwa",
+  "presenceSetStatus": "Saita matsayin ku",
+  "presenceSoundHint": "Sautin hira yana kunna kawai lokacin da matsayin ku ya kasance.",
+  "inboxNotifications": "Sanarwa",
+  "inboxNoNotifications": "Babu sabon sanarwa.",
+  "inboxMarkRead": "Mark kamar yadda aka karanta\nAna Nuna ⟦15 har zuwa ⟪0⟫",
+  "inboxMarkAllRead": "A yiwa duk abin da aka karanta",
+  "inboxExpiresOn": "Ana nunawa har zuwa {date}",
+  "@inboxExpiresOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxChat": "Chat",
+  "inboxTeam": "Tawaga",
+  "inboxMailbox": "Akwatin wasiku",
+  "inboxOnline": "Kan layi",
+  "inboxOffline": "Offline",
+  "inboxNoColleagues": "Babu abokan aiki da za su yi hira da su tukuna.",
+  "inboxChatHint": "Rubuta sako…",
+  "inboxSend": "Aika",
+  "inboxNoMessages": "Babu sako tukuna.",
+  "inboxFolderInbox": "Inbox",
+  "inboxFolderSent": "An aika",
+  "inboxCompose": "Sabon sako",
+  "inboxReply": "Amsa",
+  "inboxDelete": "Share",
+  "inboxSubject": "Magana",
+  "inboxBody": "Sako",
+  "inboxRecipients": "Zuwa",
+  "inboxRecipientRequired": "Zaɓi aƙalla mai karɓa ɗaya.",
+  "inboxBodyRequired": "Rubuta sako.",
+  "inboxNoSubject": "(ba batun)",
+  "inboxFrom": "Daga",
+  "inboxTo": "Zuwa",
+  "inboxUnknown": "Wanda ba'a sani ba",
+  "inboxNew": "Sabuwa",
+  "retentionTitle": "Lokacin sanarwar In-app",
+  "retentionSubtitle": "Yaya tsawon lokacin da sabbin sanarwar ke zama a saman panel na dama",
+  "retentionHint": "Sabuwar sanarwar tana nan a cikin wannan kwanaki da yawa sai dai idan wani ya karanta ta farko. Ya shafi sanarwar da aka ƙirƙira daga yanzu.",
+  "retentionDays": "Kwanaki a cikin kwamitin",
+  "retentionRange": "Shiga cikakken adadin kwanaki daga 1 zuwa {max}.\nAn ajiye ⟦19.",
+  "@retentionRange": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "retentionSaved": "Ajiye",
   "tabHome": "Gida",
   "tabSearch": "Bincike",
   "tabNotifications": "Sanarwa",
@@ -12,7 +488,6 @@
   "confirmPasswordHint": "Tabbatar da kalmar sirri",
   "phoneHint": "Waya",
   "nameHint": "Cikakken suna",
-  "signIn": "Shiga",
   "signUp": "Yi rijista",
   "forgotPassword": "Manta kalmar sirri?",
   "noAccountPrompt": "Ba ku da asusu?",
@@ -36,7 +511,9 @@
   "homeGreeting": "Barka da dawowa, {name}",
   "@homeGreeting": {
     "placeholders": {
-      "name": {}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "homeQuickActions": "Ayyukan gaggawa",
@@ -50,11 +527,7 @@
   "profileEdit": "gyara bayanin martaba",
   "profileMemberSince": "Member tun",
   "editProfileTitle": "gyara bayanin martaba",
-  "save": "Ajiye",
   "changePhoto": "Canja hoto",
-  "settingsTitle": "Saituna",
-  "language": "Harshe",
-  "systemDefault": "Tsohon tsarin",
   "theme": "Jigo",
   "themeLight": "Haske",
   "themeDark": "Duhu",
@@ -72,6 +545,5 @@
   "termsTitle": "Sharuɗɗan sabis",
   "termsBody": "Wannan shine rubutun sabis na izgili. Za a ƙara ainihin abun ciki daga baya.",
   "privacyTitle": "Manufa ta sirri",
-  "logout": "Fita",
   "mockNotice": "Bayanan Mock - babu haɗin API\nZaɓi menu na 24"
 }

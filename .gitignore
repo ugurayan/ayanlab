@@ -40,3 +40,5 @@ logs/
 *.sql
 
 README.local.md
+# i18n machine-translation cache (generated)
+scripts/i18n/.cache/

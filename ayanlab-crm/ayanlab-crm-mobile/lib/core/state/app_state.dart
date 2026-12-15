@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Mock session: no API, login just flips a flag and stores a display name.
@@ -104,11 +105,13 @@ class LocaleNotifier extends ChangeNotifier {
       }
     }
     _tag = stored;
+    Intl.defaultLocale = stored;
     notifyListeners();
   }
 
   void setTag(String? tag) {
     _tag = tag;
+    Intl.defaultLocale = tag;
     if (tag == null) {
       _prefs.remove(_keyLanguage);
       _prefs.remove(_legacyKeyLanguage);

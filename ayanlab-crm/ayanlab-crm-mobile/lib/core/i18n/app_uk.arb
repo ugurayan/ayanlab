@@ -1,6 +1,482 @@
 {
   "@@locale": "uk",
-  "appName": "AyanLab CRM",
+  "appName": "ayanlab CRM",
+  "loginTagline": "Продажі, контакти та ціни в одному місці",
+  "fieldEmail": "Електронна пошта",
+  "fieldPassword": "Пароль",
+  "enterValidEmail": "Введіть дійсну електронну адресу",
+  "enterPassword": "Введіть свій пароль",
+  "signIn": "Увійдіть",
+  "demoAccounts": "Демо-рахунки",
+  "language": "Мова",
+  "systemDefault": "Система за замовчуванням",
+  "logout": "Вийти",
+  "fieldRequired": "{label} є обов'язковим",
+  "@fieldRequired": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "drawerSearch": "Пошук",
+  "roleMember": "Учасник",
+  "navHome": "Додому",
+  "navQuotes": "Цитати",
+  "navOrders": "Замовлення клієнтів",
+  "navOpportunities": "Можливості",
+  "navLeads": "Ліди",
+  "navContracts": "Контракти",
+  "navContacts": "Контакти",
+  "navCompanies": "Компанії",
+  "navProducts": "Продукти",
+  "navTags": "Теги",
+  "navActivities": "Дії",
+  "navFeed": "Стрічка новин",
+  "navGoals": "голи",
+  "navTickets": "Довідкова служба",
+  "navForms": "Форми",
+  "navUsers": "Користувачі",
+  "navDepartments": "Відділи",
+  "navAccessProfiles": "Профілі доступу",
+  "navSettings": "Налаштування",
+  "groupOverview": "Огляд",
+  "groupSales": "Продажі",
+  "groupDatabase": "База даних",
+  "groupWorkspace": "Робочий простір",
+  "groupService": "Сервіс",
+  "groupGeneral": "Загальне",
+  "groupOther": "Other",
+  "homeHello": "Привіт, {name}",
+  "@homeHello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeFullAccess": "Повний доступ · {role}",
+  "@homeFullAccess": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "homeRestricted": "{count} модулів у вашому профілі доступу",
+  "@homeRestricted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeYourModules": "Ваші модулі",
+  "homeNoModules": "Ваш профіль доступу ще не містить модулів. Запитайте у адміністратора компанії.",
+  "refresh": "Оновити",
+  "kpiOpenPipeline": "Відкритий конвеєр",
+  "kpiWeighted": "Зважений конвеєр",
+  "kpiWon": "Вартість виграшу",
+  "kpiOpenQuotes": "Відкриті лапки",
+  "kpiOrdersMonth": "Замовлення цього місяця",
+  "kpiContacts": "Контакти",
+  "errorGeneric": "Щось пішло не так",
+  "tryAgain": "Спробуйте ще раз",
+  "errorNoServer": "Не вдається підключитися до сервера. Перевірте, чи працює серверна частина.",
+  "errorNoPermission": "Ваш профіль доступу не дозволяє цю дію.",
+  "errorRequestFailed": "Помилка запиту ({code}).",
+  "@errorRequestFailed": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingHere": "Тут ще нічого немає",
+  "noMatches": "Немає збігів",
+  "untitled": "(без назви)",
+  "noName": "(без імені)",
+  "all": "Все",
+  "search": "Пошук",
+  "save": "зберегти",
+  "cancel": "Скасувати",
+  "delete": "Видалити",
+  "edit": "Редагувати",
+  "add": "Add",
+  "done": "Готово",
+  "none": "Жодного",
+  "nothingFound": "Нічого не знайдено",
+  "yes": "Так",
+  "no": "Ні",
+  "inactive": "Неактивний",
+  "published": "Опубліковано",
+  "draft": "Чернетка",
+  "star": "зірка",
+  "unstar": "Зняти зірочку",
+  "starred": "Позначено зірочкою",
+  "starredOnly": "Лише із зірочкою",
+  "send": "Надіслати",
+  "manageTags": "Керування тегами",
+  "settingsTitle": "Налаштування",
+  "settingsAccess": "Доступ",
+  "settingsAccessFull": "Повний доступ для вашої ролі",
+  "settingsAccessProfile": "{count} модулів через ваш профіль доступу",
+  "@settingsAccessProfile": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sectionAccounts": "Облікові записи",
+  "sectionNotes": "Примітки",
+  "sectionOther": "Other",
+  "addLocationToNotes": "Додайте розташування до нотаток",
+  "sendFeedback": "Надіслати відгук",
+  "notificationSettings": "Налаштування сповіщень",
+  "notificationSettingsHint": "Щоб отримувати сповіщення, дозвольте сповіщення для ayanlab CRM у програмі налаштувань iOS.",
+  "feedbackTitle": "Зворотній зв'язок",
+  "feedbackHint": "Введіть свої коментарі тут.",
+  "feedbackSent": "Дякую — відгук надіслано",
+  "sectionAccessRights": "Права доступу",
+  "whoMayAccess": "Хто має доступ до цього запису?",
+  "sectionOtherInfo": "Інша інформація",
+  "sectionAddress": "Address",
+  "sectionLocation": "Розташування",
+  "sectionCustomer": "Клієнт",
+  "sectionName": "Ім'я",
+  "sectionContact": "Контакт",
+  "sectionContactDetails": "Контактна інформація",
+  "sectionBusinessAddress": "Адреса підприємства",
+  "sectionCompany": "Компанія",
+  "sectionProduct": "Продукт",
+  "sectionProfile": "Профіль",
+  "sectionPeople": "Люди",
+  "sectionOrders": "Замовлення",
+  "sectionOrderItems": "Замовлення товарів",
+  "sectionOpportunity": "Можливість",
+  "sectionTotalPrice": "Загальна ціна",
+  "fieldName": "Ім'я",
+  "fieldDescription": "опис",
+  "fieldNotes": "Примітки",
+  "fieldSubject": "Тема",
+  "fieldQuantity": "Кількість",
+  "fieldUnitPrice": "Ціна за одиницю",
+  "fieldProduct": "Продукт",
+  "fieldCompany": "Компанія",
+  "fieldCustomer": "Клієнт",
+  "fieldPrimaryContact": "Основний контакт",
+  "fieldCurrency": "Валюта",
+  "fieldStatus": "Статус",
+  "fieldStage": "Етап",
+  "fieldDetails": "Подробиці",
+  "fieldProbability": "Імовірність",
+  "fieldCity": "City",
+  "fieldCountry": "Country",
+  "fieldPostalCode": "Поштовий індекс",
+  "fieldStateRegion": "Штат / регіон",
+  "fieldWebsite": "Веб-сайт",
+  "fieldWorkPhone": "Робочий телефон",
+  "fieldMobilePhone": "Мобільний телефон",
+  "fieldFax": "Факс",
+  "fieldAddress": "Address",
+  "fieldAddressLine": "Рядок адреси",
+  "fieldBusinessAddress": "Адреса підприємства",
+  "fieldBusinessEmail": "Діловий e-mail",
+  "fieldPaymentDueDays": "Дні оплати",
+  "fieldCodeOptional": "Код (необов'язково)",
+  "fieldActive": "Активний",
+  "fieldSku": "SKU",
+  "fieldTaxRate": "Податкова ставка %",
+  "fieldTaxNo": "Податковий номер",
+  "fieldTradingName": "Комерційна назва",
+  "fieldCompanyName": "Назва компанії",
+  "fieldWhatsapp": "WhatsApp",
+  "fieldWorkFax": "Робочий факс",
+  "fieldFirstName": "ім'я",
+  "fieldLastName": "Прізвище",
+  "fieldJobTitle": "Посада",
+  "fieldDueDate": "Дата виконання",
+  "fieldOrderDate": "Дата замовлення",
+  "fieldExpectedAmount": "Очікувана сума",
+  "fieldExpectedClosingDate": "Очікувана дата закриття",
+  "fieldOpportunityName": "Назва можливості",
+  "fieldRelatedOpportunity": "Схожа можливість",
+  "fieldDiscount": "Знижка",
+  "fieldDiscountType": "Тип знижки",
+  "fieldPricesAre": "Ціни такі",
+  "priceExclTax": "Викл. податок",
+  "priceInclTax": "Вкл. податок",
+  "discountPercent": "%",
+  "discountAmount": "Сума",
+  "labelSubtotal": "Проміжний підсумок",
+  "labelEstimatedTotal": "Очікувана сума",
+  "taxNotice": "Податок і остаточна сума перераховуються сервером під час збереження.",
+  "statOpen": "Open",
+  "statOpenValue": "Відкрите значення",
+  "fullAccess": "Повний доступ",
+  "fullAccessHint": "Кожен модуль, який дозволяє роль",
+  "profileFallback": "Профіль",
+  "ownerLabel": "Власник",
+  "recordLabel": "Запис",
+  "accessRightsTitle": "Права доступу",
+  "editors": "Редактори",
+  "readers": "Читачі",
+  "allUsers": "Усі користувачі",
+  "chooseCustomerFirst": "Спочатку оберіть клієнта",
+  "chooseProduct": "Оберіть товар",
+  "chooseProductOptional": "Необов’язково — або введіть спеціальний елемент нижче",
+  "addItem": "Додати предмет",
+  "itemLabel": "Пункт",
+  "addNewItem": "Додати новий елемент",
+  "addNewTitle": "Додати нову назву",
+  "sectionTitle": "Назва розділу",
+  "sectionTitleHint": "напр. монтаж",
+  "detailContact": "Контакт",
+  "detailEmail": "Електронна пошта",
+  "detailPhone": "Телефон",
+  "detailSource": "Джерело",
+  "detailRating": "Оцінка",
+  "detailEstimatedValue": "Оціночна вартість",
+  "detailStatus": "Статус",
+  "detailType": "Тип",
+  "detailDue": "Час",
+  "detailDurationMinutes": "Тривалість (хв)",
+  "detailNotes": "Примітки",
+  "detailPriority": "Пріоритет",
+  "detailCategory": "Категорія",
+  "detailDescription": "опис",
+  "detailStart": "Початок",
+  "detailEnd": "Кінець",
+  "detailValue": "Значення",
+  "detailMetric": "Метрика",
+  "detailPeriod": "Крапка",
+  "detailTarget": "Ціль",
+  "detailActive": "Активний",
+  "detailPublished": "Опубліковано",
+  "detailPosted": "Опубліковано",
+  "detailMessage": "повідомлення",
+  "likesCount": "{count} вподобань",
+  "@likesCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "commentsCount": "{count} коментарів",
+  "@commentsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "newCompany": "Нова компанія",
+  "editCompany": "Редагувати компанію",
+  "noCompanies": "Поки немає компаній",
+  "searchCompanies": "Пошук компаній",
+  "deleteCompanyTitle": "Видалити компанію?",
+  "companyWillBeRemoved": "{name} буде видалено.",
+  "@companyWillBeRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companyLogo": "Логотип компанії",
+  "publishToFeed": "Опублікуйте це в стрічці новин",
+  "newContact": "Новий контакт",
+  "editContact": "Редагувати контакт",
+  "addContact": "Додати контакт",
+  "noContacts": "Контактів ще немає",
+  "addFirstContact": "Додайте свій перший контакт, щоб почати стежити за людьми.",
+  "searchContactsHint": "Ім'я, посада, компанія або електронна адреса",
+  "contactTitle": "Контакт",
+  "deleteContactTitle": "Видалити контакт?",
+  "contactWillBeRemoved": "{name} буде видалено з CRM.",
+  "@contactWillBeRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "newQuote": "Нова цитата",
+  "addNewQuote": "Додати нову цитату",
+  "noQuotesFound": "Цитати не знайдено.",
+  "quoteFallback": "Цитата",
+  "editQuote": "Редагувати цитату",
+  "createQuote": "Створіть цитату",
+  "quoteNeedsRelated": "Ціта потребує відповідної можливості та клієнта",
+  "statusAll": "Все",
+  "statusDraft": "Чернетка",
+  "statusSent": "Надіслано",
+  "statusAccepted": "Прийнято",
+  "statusRejected": "Відхилено",
+  "statusExpired": "Термін дії минув",
+  "newOrder": "Нове замовлення",
+  "openOrders": "Відкриті замовлення",
+  "allOrders": "Всі замовлення",
+  "noOrdersHere": "Тут немає замовлень",
+  "ordersEmptyHint": "Замовлення з’являються тут, коли цінову пропозицію прийнято або створено безпосередньо.",
+  "orderFallback": "Замовити",
+  "newCustomerOrder": "Нове замовлення клієнта",
+  "statusNew": "Нове",
+  "statusConfirmed": "Підтверджено",
+  "statusShipped": "Відправлено",
+  "statusClosed": "Closed",
+  "statusCancelled": "Скасовано",
+  "newOpportunity": "Нова можливість",
+  "noOpportunities": "Поки немає можливостей",
+  "opportunitiesEmptyHint": "Можливості відстежують угоди на етапах продажу.",
+  "editOpportunity": "Можливість редагувати",
+  "createOpportunity": "Створіть можливість",
+  "currencyUsd": "Долар США",
+  "currencyEur": "Євро",
+  "currencyGbp": "Британський фунт",
+  "currencyTry": "Турецька ліра",
+  "newProduct": "Новий товар",
+  "editProduct": "Редагувати продукт",
+  "noProducts": "Товарів ще немає",
+  "productSearchHint": "Назва або SKU",
+  "tagInputHint": "Введіть тег тут і торкніться повернення",
+  "noTags": "Ще немає тегів",
+  "tagsEmptyHint": "Теги допомагають групувати контакти, компанії та угоди.",
+  "newProfile": "Новий профіль",
+  "editProfile": "Редагувати профіль",
+  "noAccessProfiles": "Немає профілів доступу",
+  "accessProfilesEmptyHint": "Без профілю користувач бачить усі модулі, дозволені його роллю.",
+  "chooseAtLeastOneModule": "Оберіть принаймні один модуль",
+  "profileSummary": "{modules} модулів · {members} учасників",
+  "@profileSummary": {
+    "placeholders": {
+      "modules": {
+        "type": "String"
+      },
+      "members": {
+        "type": "String"
+      }
+    }
+  },
+  "newDepartment": "Новий відділ",
+  "editDepartment": "Редагувати відділ",
+  "noDepartments": "Відділів ще немає",
+  "noUsers": "Ще немає користувачів",
+  "usersEmptyHint": "Користувачі приєднуються через реєстрацію на платформі та з’являються тут.",
+  "usersTapHint": "Торкніться користувача, щоб змінити профіль доступу, який обмежує його модулі.",
+  "accessProfileFor": "Профіль доступу для {name}",
+  "@accessProfileFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "actNewActivity": "Нова діяльність",
+  "actType": "Тип діяльності",
+  "actKindTask": "Завдання",
+  "actKindCall": "Дзвоніть",
+  "actKindMeeting": "Зустріч",
+  "actKindVisit": "Відвідати",
+  "actKindEvent": "Подія",
+  "actKindOther": "Other",
+  "actSubject": "Тема",
+  "actSubjectRequired": "Тема обов’язкова.",
+  "actDetails": "Подробиці",
+  "actAssignedTo": "Призначено",
+  "actAssigneeRequired": "Оберіть принаймні одного виконавця.",
+  "actNoMembers": "Немає доступних членів команди. Діяльність буде призначена вам.",
+  "actScheduledStart": "Запланований початок",
+  "actShowTime": "Показати час доби",
+  "actDueDate": "Дата виконання",
+  "actRepeat": "Повторити",
+  "actRepeatNone": "Не повторювати",
+  "actRepeatDaily": "Щодня",
+  "actRepeatWeekly": "Щотижня",
+  "actRepeatMonthly": "Щомісячно",
+  "actRepeatYearly": "Щорічно",
+  "actPrimaryRelation": "Основний зв'язок (клієнт)",
+  "actCompanyBadge": "Компанія",
+  "actContactBadge": "Контакт",
+  "actSeparatePerRelation": "Створюйте окремі дії для кожного первинного відношення",
+  "actChecklist": "Контрольний список",
+  "actChecklistHint": "Додайте пункт контрольного списку",
+  "actAddItem": "Add",
+  "actRelations": "Відносини",
+  "actRelationCount": "{count} пов’язано",
+  "@actRelationCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "actSaved": "Дії збережено.",
+  "prodBrand": "Бренд",
+  "prodModel": "Модель",
+  "prodMeasurementUnit": "Одиниця вимірювання",
+  "prodCategory": "Категорія товару",
+  "prodNoCategory": "Без категорії",
+  "prodCreateCategory": "Створіть нову категорію продукту",
+  "prodNewCategoryName": "Назва категорії",
+  "prodImageNote": "Зображення продуктів додаються у веб-програму.",
+  "presenceAvailable": "В наявності",
+  "presenceBusy": "Зайнятий",
+  "presenceInMeeting": "На зустрічі",
+  "presenceNotAvailable": "Не доступний",
+  "presenceSetStatus": "Установіть свій статус",
+  "presenceSoundHint": "Звук чату відтворюється лише тоді, коли ваш статус доступний.",
+  "inboxNotifications": "Сповіщення",
+  "inboxNoNotifications": "Немає нових сповіщень.",
+  "inboxMarkRead": "Позначити як прочитане",
+  "inboxMarkAllRead": "Позначити все як прочитане",
+  "inboxExpiresOn": "Відображається до {date}",
+  "@inboxExpiresOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxChat": "Чат",
+  "inboxTeam": "Команда",
+  "inboxMailbox": "Поштова скринька",
+  "inboxOnline": "Онлайн",
+  "inboxOffline": "Офлайн",
+  "inboxNoColleagues": "Ще немає колег для чату.",
+  "inboxChatHint": "Напишіть повідомлення…",
+  "inboxSend": "Надіслати",
+  "inboxNoMessages": "Поки немає повідомлень.",
+  "inboxFolderInbox": "Вхідні",
+  "inboxFolderSent": "Надіслано",
+  "inboxCompose": "Нове повідомлення",
+  "inboxReply": "Відповісти",
+  "inboxDelete": "Видалити",
+  "inboxSubject": "Тема",
+  "inboxBody": "повідомлення",
+  "inboxRecipients": "до",
+  "inboxRecipientRequired": "Оберіть принаймні одного одержувача.",
+  "inboxBodyRequired": "Напишіть повідомлення.",
+  "inboxNoSubject": "(без теми)",
+  "inboxFrom": "Від",
+  "inboxTo": "до",
+  "inboxUnknown": "Невідомий учасник",
+  "inboxNew": "Нове",
+  "retentionTitle": "Тривалість сповіщень у додатку",
+  "retentionSubtitle": "Як довго нові сповіщення залишаються на верхній правій панелі",
+  "retentionHint": "Нове сповіщення залишається на панелі стільки днів, якщо хтось не прочитає його першим. Застосовується до сповіщень, створених відтепер.",
+  "retentionDays": "Дні в панелі",
+  "retentionRange": "Введіть цілу кількість днів від 1 до {max}.",
+  "@retentionRange": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "retentionSaved": "Збережено.",
   "tabHome": "Додому",
   "tabSearch": "Досліджуйте",
   "tabNotifications": "Сповіщення",
@@ -12,7 +488,6 @@
   "confirmPasswordHint": "Підтвердьте пароль",
   "phoneHint": "Телефон",
   "nameHint": "ПІБ",
-  "signIn": "Увійдіть",
   "signUp": "Зареєструватися",
   "forgotPassword": "Забули пароль?",
   "noAccountPrompt": "Не маєте облікового запису?",
@@ -36,7 +511,9 @@
   "homeGreeting": "З поверненням, {name}",
   "@homeGreeting": {
     "placeholders": {
-      "name": {}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "homeQuickActions": "Швидкі дії",
@@ -50,11 +527,7 @@
   "profileEdit": "Редагувати профіль",
   "profileMemberSince": "Учасник з",
   "editProfileTitle": "Редагувати профіль",
-  "save": "зберегти",
   "changePhoto": "Змінити фото",
-  "settingsTitle": "Налаштування",
-  "language": "Мова",
-  "systemDefault": "Система за замовчуванням",
   "theme": "Тема",
   "themeLight": "світло",
   "themeDark": "Темний",
@@ -72,6 +545,5 @@
   "termsTitle": "Умови обслуговування",
   "termsBody": "Це фіктивний текст умов використання. Реальний вміст буде додано пізніше.",
   "privacyTitle": "Політика конфіденційності",
-  "logout": "Вийти",
   "mockNotice": "Фактичні дані — немає з’єднання через API"
 }

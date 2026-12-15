@@ -20,11 +20,14 @@ public class ApiResponse<T> implements Serializable {
     @Builder.Default
     private Instant timestamp = Instant.now();  // Timestamp executed
     private Object errors;
+    private int statusCode;                     // HTTP status code of the response (200 for ok, 500 for error by default)
+    private Long durationMs;                    // Time taken to process the request, in milliseconds (set via withDurationMs)
 
 
     public static <T> ApiResponse<T> ok(T data) {
         return ApiResponse.<T>builder()
                 .success(true)
+                .statusCode(200)
                 .data(data)
                 .build();
     }
@@ -32,6 +35,7 @@ public class ApiResponse<T> implements Serializable {
     public static <T> ApiResponse<T> ok(T data, String message) {
         return ApiResponse.<T>builder()
                 .success(true)
+                .statusCode(200)
                 .data(data)
                 .message(message)
                 .build();
@@ -40,6 +44,7 @@ public class ApiResponse<T> implements Serializable {
     public static <T> ApiResponse<T> ok(T data, String message, String correlationId) {
         return ApiResponse.<T>builder()
                 .success(true)
+                .statusCode(200)
                 .data(data)
                 .message(message)
                 .correlationId(correlationId)
@@ -49,6 +54,7 @@ public class ApiResponse<T> implements Serializable {
     public static <T> ApiResponse<T> error(String message) {
         return ApiResponse.<T>builder()
                 .success(false)
+                .statusCode(500)
                 .message(message)
                 .build();
     }
@@ -56,6 +62,7 @@ public class ApiResponse<T> implements Serializable {
     public static <T> ApiResponse<T> error(String message, Object errors) {
         return ApiResponse.<T>builder()
                 .success(false)
+                .statusCode(500)
                 .message(message)
                 .errors(errors)
                 .build();
@@ -64,9 +71,22 @@ public class ApiResponse<T> implements Serializable {
     public static <T> ApiResponse<T> error(String message, Object errors, String correlationId) {
         return ApiResponse.<T>builder()
                 .success(false)
+                .statusCode(500)
                 .message(message)
                 .errors(errors)
                 .correlationId(correlationId)
                 .build();
+    }
+
+    /** Sets the HTTP status code, e.g. {@code ApiResponse.error("Not found", null).withStatusCode(404)}. */
+    public ApiResponse<T> withStatusCode(int statusCode) {
+        this.statusCode = statusCode;
+        return this;
+    }
+
+    /** Sets the processing duration in milliseconds, e.g. {@code ApiResponse.ok(data).withDurationMs(elapsed)}. */
+    public ApiResponse<T> withDurationMs(long durationMs) {
+        this.durationMs = durationMs;
+        return this;
     }
 }

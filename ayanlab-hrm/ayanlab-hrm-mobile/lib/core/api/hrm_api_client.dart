@@ -19,8 +19,8 @@ class HrmApiClient {
   String? refreshToken;
   String language;
 
-  Uri _uri(String path, {bool platform = false}) {
-    final raw = platform ? ApiConfig.platformBaseUrl : ApiConfig.baseUrl;
+  Uri _uri(String path) {
+    final raw = ApiConfig.baseUrl;
     final base = raw.endsWith('/') ? raw.substring(0, raw.length - 1) : raw;
     final p = path.startsWith('/') ? path : '/$path';
     return Uri.parse('$base$p');
@@ -105,14 +105,14 @@ class HrmApiClient {
     final refresh = refreshToken;
     if (refresh == null || refresh.isEmpty) return false;
     try {
-      // Platform refresh endpoint (mock-friendly). Local stubs keep mock tokens.
+      // HRM backend refresh (forwards to platform Core). Local stubs keep mock tokens.
       if (!ApiConfig.useRemote) {
         accessToken = 'mobile-mock-token-refreshed';
         refreshToken = 'mobile-mock-refresh-rotated';
         return true;
       }
       final res = await _client.post(
-        _uri('/core/api/refresh', platform: true),
+        _uri('/refresh'),
         headers: _headers(requireTokens: false)
           ..['X-Client-Refresh-Token'] = refresh,
         body: jsonEncode({'refreshToken': refresh}),

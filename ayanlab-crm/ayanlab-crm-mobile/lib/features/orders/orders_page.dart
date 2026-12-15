@@ -10,15 +10,20 @@ import '../../app/widgets/app_scaffold.dart';
 import '../../app/widgets/kit.dart';
 import '../../app/widgets/line_editor.dart';
 import '../../app/widgets/pickers.dart';
+import '../../core/i18n/l10n_context.dart';
+import '../../core/l10n/app_localizations.dart';
 import '../companies/companies_page.dart' show companyNameMap;
 
-const _orderStatus = {
-  'NEW': 'New',
-  'CONFIRMED': 'Confirmed',
-  'SHIPPED': 'Shipped',
-  'CLOSED': 'Closed',
-  'CANCELLED': 'Cancelled',
-};
+const _orderStatusKeys = ['NEW', 'CONFIRMED', 'SHIPPED', 'CLOSED', 'CANCELLED'];
+
+String _orderStatusLabel(AppLocalizations l, String s) => switch (s) {
+      'NEW' => l.statusNew,
+      'CONFIRMED' => l.statusConfirmed,
+      'SHIPPED' => l.statusShipped,
+      'CLOSED' => l.statusClosed,
+      'CANCELLED' => l.statusCancelled,
+      _ => s,
+    };
 
 /// Customer orders (direction CUSTOMER). Supplier orders share the same API and can be added later.
 class OrdersPage extends StatefulWidget {
@@ -62,17 +67,18 @@ class _OrdersPageState extends State<OrdersPage> {
 
   @override
   Widget build(BuildContext context) {
-    final closed = {'CLOSED', 'CANCELLED'};
+    final l = context.l10n;
+    const closed = {'CLOSED', 'CANCELLED'};
     final visible = _openOnly ? _orders.where((o) => !closed.contains(o.status)).toList() : _orders;
     final canCreate = AppSession.instance.can('crm:orders:create');
     return ModuleScaffold(
       moduleKey: 'orders',
-      title: 'Customer orders',
+      title: l.navOrders,
       accent: AppColors.orders,
       actions: [
         if (canCreate)
           IconButton(
-            tooltip: 'New order',
+            tooltip: l.newOrder,
             icon: const Icon(Icons.add),
             onPressed: () async {
               final saved = await Navigator.of(context).push<bool>(formRoute(const OrderFormPage()));
@@ -91,20 +97,20 @@ class _OrdersPageState extends State<OrdersPage> {
                       Padding(
                         padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
                         child: SegmentedButton<bool>(
-                          segments: const [
-                            ButtonSegment(value: true, label: Text('Open orders')),
-                            ButtonSegment(value: false, label: Text('All orders')),
+                          segments: [
+                            ButtonSegment(value: true, label: Text(l.openOrders)),
+                            ButtonSegment(value: false, label: Text(l.allOrders)),
                           ],
                           selected: {_openOnly},
                           onSelectionChanged: (s) => setState(() => _openOnly = s.first),
                         ),
                       ),
-                      const SectionLabel('Orders'),
+                      SectionLabel(l.sectionOrders),
                       if (visible.isEmpty)
-                        const Padding(
-                          padding: EdgeInsets.only(top: 40),
-                          child: EmptyState(icon: Icons.receipt_long_outlined, title: 'No orders here',
-                              message: 'Orders appear here once a quote is accepted or created directly.'),
+                        Padding(
+                          padding: const EdgeInsets.only(top: 40),
+                          child: EmptyState(icon: Icons.receipt_long_outlined, title: l.noOrdersHere,
+                              message: l.ordersEmptyHint),
                         ),
                       for (var i = 0; i < visible.length; i++)
                         StaggeredFadeIn(
@@ -113,13 +119,14 @@ class _OrdersPageState extends State<OrdersPage> {
                             leading: Container(
                               width: 40,
                               height: 40,
-                              decoration: BoxDecoration(color: AppColors.orders, shape: BoxShape.circle),
+                              decoration: const BoxDecoration(color: AppColors.brand, shape: BoxShape.circle),
                               child: const Icon(Icons.receipt_long_outlined, color: Colors.white, size: 20),
                             ),
-                            title: visible[i].orderNumber ?? 'Order',
-                            subtitle: [_companies[visible[i].companyId], _orderStatus[visible[i].status]]
-                                .where((s) => s != null && s.isNotEmpty)
-                                .join(' · '),
+                            title: visible[i].orderNumber ?? l.orderFallback,
+                            subtitle: [
+                              _companies[visible[i].companyId],
+                              _orderStatusLabel(l, visible[i].status),
+                            ].where((s) => s != null && s.isNotEmpty).join(' · '),
                             trailing: Text(money(visible[i].total, visible[i].currency),
                                 style: const TextStyle(fontWeight: FontWeight.w700)),
                           ),
@@ -170,7 +177,7 @@ class _OrderFormPageState extends State<OrderFormPage> {
   Future<void> _save() async {
     if (!_form.currentState!.validate()) return;
     if (_companyId == null) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Choose a customer first')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.chooseCustomerFirst)));
       return;
     }
     setState(() => _saving = true);
@@ -195,20 +202,22 @@ class _OrderFormPageState extends State<OrderFormPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
+    final statusOptions = {for (final k in _orderStatusKeys) k: _orderStatusLabel(l, k)};
     return Scaffold(
       appBar: AppBar(
         leading: TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel', style: TextStyle(color: AppColors.orders)),
+          child: Text(l.cancel, style: const TextStyle(color: AppColors.brand)),
         ),
         leadingWidth: 96,
-        title: const Text('New customer order'),
+        title: Text(l.newCustomerOrder),
         actions: [
           TextButton(
             onPressed: _saving ? null : _save,
             child: _saving
                 ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                : const Text('Save', style: TextStyle(color: AppColors.orders, fontWeight: FontWeight.w700)),
+                : Text(l.save, style: const TextStyle(color: AppColors.brand, fontWeight: FontWeight.w700)),
           ),
         ],
       ),
@@ -218,7 +227,7 @@ class _OrderFormPageState extends State<OrderFormPage> {
           padding: const EdgeInsets.only(bottom: 40),
           children: [
             FormRow(
-              label: 'Customer',
+              label: l.fieldCustomer,
               value: _companyName,
               required: true,
               showChevron: true,
@@ -226,7 +235,8 @@ class _OrderFormPageState extends State<OrderFormPage> {
                 final list = await CrmRepo.companies();
                 if (!context.mounted) return;
                 final picked = await pickFromList<Company>(context,
-                    title: 'Customer', items: list, labelOf: (c) => c.name, idOf: (c) => c.id, selectedId: _companyId);
+                    title: l.fieldCustomer, items: list, labelOf: (c) => c.name, idOf: (c) => c.id,
+                    selectedId: _companyId);
                 if (picked != null) {
                   setState(() {
                     _companyId = picked.id;
@@ -236,26 +246,26 @@ class _OrderFormPageState extends State<OrderFormPage> {
               },
             ),
             FormRow(
-              label: 'Status',
-              value: _orderStatus[_status],
+              label: l.fieldStatus,
+              value: _orderStatusLabel(l, _status),
               showChevron: true,
               onTap: () async {
-                final v = await pickOption(context, title: 'Status', options: _orderStatus, selected: _status);
+                final v = await pickOption(context, title: l.fieldStatus, options: statusOptions, selected: _status);
                 if (v != null) setState(() => _status = v);
               },
             ),
             FormRow(
-              label: 'Currency',
+              label: l.fieldCurrency,
               value: _currency,
               showChevron: true,
               onTap: () async {
-                final v = await pickOption(context, title: 'Currency',
-                    options: {'USD': 'USD', 'EUR': 'EUR', 'GBP': 'GBP', 'TRY': 'TRY'}, selected: _currency);
+                final v = await pickOption(context, title: l.fieldCurrency,
+                    options: const {'USD': 'USD', 'EUR': 'EUR', 'GBP': 'GBP', 'TRY': 'TRY'}, selected: _currency);
                 if (v != null) setState(() => _currency = v);
               },
             ),
             FormRow(
-              label: 'Order date',
+              label: l.fieldOrderDate,
               value: _d(_orderDate),
               showChevron: true,
               onTap: () async {
@@ -265,7 +275,7 @@ class _OrderFormPageState extends State<OrderFormPage> {
               },
             ),
             FormRow(
-              label: 'Due date',
+              label: l.fieldDueDate,
               value: _dueDate == null ? null : _d(_dueDate),
               showChevron: true,
               onTap: () async {
@@ -274,12 +284,12 @@ class _OrderFormPageState extends State<OrderFormPage> {
                 if (d != null) setState(() => _dueDate = d);
               },
             ),
-            FieldRow(controller: _notes, label: 'Notes', maxLines: 3),
-            const SectionLabel('Order items'),
+            FieldRow(controller: _notes, label: l.fieldNotes, maxLines: 3),
+            SectionLabel(l.sectionOrderItems),
             LineEditor(
               lines: _lines,
               products: _products,
-              accent: AppColors.orders,
+              accent: AppColors.brand,
               onChanged: () => setState(() {}),
               onAddItem: (ctx, products) => showModalBottomSheet<DocLine>(
                 context: ctx,
@@ -311,6 +321,7 @@ class _OrderItemSheetState extends State<_OrderItemSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     final product = widget.products.where((p) => p.id == _productId).firstOrNull;
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
@@ -320,11 +331,11 @@ class _OrderItemSheetState extends State<_OrderItemSheet> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             ListTile(
-              title: Text(product?.name ?? 'Choose a product'),
+              title: Text(product?.name ?? l.chooseProduct),
               trailing: const Icon(Icons.chevron_right),
               onTap: () async {
                 final picked = await pickFromList<Product>(context,
-                    title: 'Product', items: widget.products, labelOf: (p) => p.name, idOf: (p) => p.id,
+                    title: l.fieldProduct, items: widget.products, labelOf: (p) => p.name, idOf: (p) => p.id,
                     selectedId: _productId);
                 if (picked != null) {
                   setState(() {
@@ -335,14 +346,14 @@ class _OrderItemSheetState extends State<_OrderItemSheet> {
                 }
               },
             ),
-            FieldRow(controller: _title, label: 'Description'),
-            FieldRow(controller: _qty, label: 'Quantity', keyboard: const TextInputType.numberWithOptions(decimal: true)),
-            FieldRow(controller: _price, label: 'Unit price', keyboard: const TextInputType.numberWithOptions(decimal: true)),
+            FieldRow(controller: _title, label: l.fieldDescription),
+            FieldRow(controller: _qty, label: l.fieldQuantity, keyboard: const TextInputType.numberWithOptions(decimal: true)),
+            FieldRow(controller: _price, label: l.fieldUnitPrice, keyboard: const TextInputType.numberWithOptions(decimal: true)),
             const SizedBox(height: 12),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: FilledButton(
-                style: FilledButton.styleFrom(backgroundColor: AppColors.orders),
+                style: FilledButton.styleFrom(backgroundColor: AppColors.brand),
                 onPressed: () => Navigator.pop(context, DocLine(
                   lineType: 'ITEM',
                   productId: _productId,
@@ -350,7 +361,7 @@ class _OrderItemSheetState extends State<_OrderItemSheet> {
                   quantity: double.tryParse(_qty.text) ?? 1,
                   unitPrice: double.tryParse(_price.text) ?? 0,
                 )),
-                child: const Text('Add item'),
+                child: Text(l.addItem),
               ),
             ),
           ],

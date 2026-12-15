@@ -1,6 +1,482 @@
 {
   "@@locale": "tr",
-  "appName": "AyanLab CRM",
+  "appName": "ayanlab CRM",
+  "loginTagline": "Satışlar, iletişim bilgileri ve fiyat teklifleri tek bir yerde",
+  "fieldEmail": "E-posta",
+  "fieldPassword": "Şifre",
+  "enterValidEmail": "Geçerli bir e-posta girin",
+  "enterPassword": "Şifrenizi girin",
+  "signIn": "Oturum aç",
+  "demoAccounts": "Demo hesapları",
+  "language": "Dil",
+  "systemDefault": "Sistem varsayılanı",
+  "logout": "Çıkış yap",
+  "fieldRequired": "{label} gereklidir",
+  "@fieldRequired": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "drawerSearch": "Arama",
+  "roleMember": "Üye",
+  "navHome": "Ana Sayfa",
+  "navQuotes": "Alıntılar",
+  "navOrders": "Müşteri siparişleri",
+  "navOpportunities": "Fırsatlar",
+  "navLeads": "İlanlar",
+  "navContracts": "Sözleşmeler",
+  "navContacts": "Kişiler",
+  "navCompanies": "Şirketler",
+  "navProducts": "Ürünler",
+  "navTags": "Etiketler",
+  "navActivities": "Aktiviteler",
+  "navFeed": "Haber akışı",
+  "navGoals": "Goller",
+  "navTickets": "Yardım masası",
+  "navForms": "Formlar",
+  "navUsers": "Kullanıcılar",
+  "navDepartments": "Bölümler",
+  "navAccessProfiles": "Profillere erişim",
+  "navSettings": "Ayarlar",
+  "groupOverview": "Genel Bakış",
+  "groupSales": "Satış",
+  "groupDatabase": "Veritabanı",
+  "groupWorkspace": "Çalışma alanı",
+  "groupService": "Hizmet",
+  "groupGeneral": "Genel",
+  "groupOther": "Other",
+  "homeHello": "Merhaba, {name}",
+  "@homeHello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeFullAccess": "Full access · {role}",
+  "@homeFullAccess": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "homeRestricted": "Erişim profilinizdeki {count} modüller",
+  "@homeRestricted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeYourModules": "Modülleriniz",
+  "homeNoModules": "Erişim profiliniz henüz herhangi bir modül içermiyor. Şirket yöneticinize sorun.",
+  "refresh": "Yenile",
+  "kpiOpenPipeline": "Açık boru hattı",
+  "kpiWeighted": "Ağırlıklı boru hattı",
+  "kpiWon": "Kazanılan değer",
+  "kpiOpenQuotes": "Açık tırnaklar",
+  "kpiOrdersMonth": "Bu ayki siparişler",
+  "kpiContacts": "Kişiler",
+  "errorGeneric": "Bir şeyler ters gitti",
+  "tryAgain": "Tekrar dene",
+  "errorNoServer": "Sunucuya ulaşılamıyor. Arka ucun çalışıp çalışmadığını kontrol edin.",
+  "errorNoPermission": "Erişim profiliniz bu işleme izin vermiyor.",
+  "errorRequestFailed": "İstek başarısız oldu ({code}).",
+  "@errorRequestFailed": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingHere": "Henüz burada hiçbir şey yok",
+  "noMatches": "Eşleşme yok",
+  "untitled": "(başlıksız)",
+  "noName": "(isim yok)",
+  "all": "Tümü",
+  "search": "Arama",
+  "save": "Kaydet",
+  "cancel": "İptal",
+  "delete": "Sil",
+  "edit": "Düzenle",
+  "add": "Add",
+  "done": "Bitti",
+  "none": "Yok",
+  "nothingFound": "Hiçbir şey bulunamadı",
+  "yes": "Evet",
+  "no": "Hayır",
+  "inactive": "Etkin değil",
+  "published": "Yayınlandı",
+  "draft": "Taslak",
+  "star": "Yıldız",
+  "unstar": "Yıldızı kaldır",
+  "starred": "Yıldızlı",
+  "starredOnly": "Yalnızca yıldızlı",
+  "send": "Gönder",
+  "manageTags": "Etiketleri yönet",
+  "settingsTitle": "Ayarlar",
+  "settingsAccess": "Erişim",
+  "settingsAccessFull": "Rolünüz için tam erişim\nErişim profiliniz aracılığıyla ⟦7⟧⟪0⟫ modüller",
+  "settingsAccessProfile": "Erişim profiliniz aracılığıyla {count} modüller",
+  "@settingsAccessProfile": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sectionAccounts": "Hesaplar",
+  "sectionNotes": "Notlar",
+  "sectionOther": "Other",
+  "addLocationToNotes": "Notlara konum ekleme",
+  "sendFeedback": "Geri bildirim gönder",
+  "notificationSettings": "Bildirim ayarları",
+  "notificationSettingsHint": "Bildirim almak için iOS Ayarlar uygulamasında ayanlab CRM bildirimlerine izin verin.",
+  "feedbackTitle": "Geri bildirim",
+  "feedbackHint": "Yorumlarınızı buraya girin.",
+  "feedbackSent": "Teşekkürler — geri bildirim gönderildi",
+  "sectionAccessRights": "Erişim hakları",
+  "whoMayAccess": "Bu kayda kimler erişebilir?",
+  "sectionOtherInfo": "Diğer bilgiler",
+  "sectionAddress": "Address",
+  "sectionLocation": "Konum",
+  "sectionCustomer": "Müşteri",
+  "sectionName": "İsim",
+  "sectionContact": "İletişim",
+  "sectionContactDetails": "İletişim bilgileri",
+  "sectionBusinessAddress": "İş adresi",
+  "sectionCompany": "Şirket",
+  "sectionProduct": "Ürün",
+  "sectionProfile": "Profil",
+  "sectionPeople": "İnsanlar",
+  "sectionOrders": "Siparişler",
+  "sectionOrderItems": "Ürün siparişi",
+  "sectionOpportunity": "Fırsat",
+  "sectionTotalPrice": "Toplam fiyat",
+  "fieldName": "İsim",
+  "fieldDescription": "Açıklama",
+  "fieldNotes": "Notlar",
+  "fieldSubject": "Konu",
+  "fieldQuantity": "Miktar",
+  "fieldUnitPrice": "Birim fiyat",
+  "fieldProduct": "Ürün",
+  "fieldCompany": "Şirket",
+  "fieldCustomer": "Müşteri",
+  "fieldPrimaryContact": "Birincil iletişim",
+  "fieldCurrency": "Para birimi",
+  "fieldStatus": "Durum",
+  "fieldStage": "Sahne",
+  "fieldDetails": "Ayrıntılar",
+  "fieldProbability": "Olasılık",
+  "fieldCity": "City",
+  "fieldCountry": "Country",
+  "fieldPostalCode": "Posta kodu",
+  "fieldStateRegion": "Eyalet / bölge",
+  "fieldWebsite": "Web sitesi",
+  "fieldWorkPhone": "İş telefonu",
+  "fieldMobilePhone": "Cep telefonu",
+  "fieldFax": "Faks",
+  "fieldAddress": "Address",
+  "fieldAddressLine": "Adres satırı",
+  "fieldBusinessAddress": "İş adresi",
+  "fieldBusinessEmail": "İş e-postası",
+  "fieldPaymentDueDays": "Ödeme son günleri",
+  "fieldCodeOptional": "Kod (isteğe bağlı)",
+  "fieldActive": "Aktif",
+  "fieldSku": "SKU",
+  "fieldTaxRate": "Vergi oranı %",
+  "fieldTaxNo": "Vergi no",
+  "fieldTradingName": "Ticari adı",
+  "fieldCompanyName": "Şirket adı",
+  "fieldWhatsapp": "WhatsApp",
+  "fieldWorkFax": "İş faksı",
+  "fieldFirstName": "Ad",
+  "fieldLastName": "Soyadı",
+  "fieldJobTitle": "İş unvanı",
+  "fieldDueDate": "Son tarih",
+  "fieldOrderDate": "Sipariş tarihi",
+  "fieldExpectedAmount": "Beklenen miktar",
+  "fieldExpectedClosingDate": "Beklenen kapanış tarihi",
+  "fieldOpportunityName": "Fırsat adı",
+  "fieldRelatedOpportunity": "İlgili fırsat",
+  "fieldDiscount": "İndirim",
+  "fieldDiscountType": "İndirim türü",
+  "fieldPricesAre": "Fiyatlar",
+  "priceExclTax": "Hariç. vergi",
+  "priceInclTax": "Dahil. vergi",
+  "discountPercent": "%",
+  "discountAmount": "Tutar",
+  "labelSubtotal": "Ara toplam",
+  "labelEstimatedTotal": "Tahmini toplam",
+  "taxNotice": "Vergi ve nihai toplam, kaydettiğinizde sunucu tarafından yeniden hesaplanır.",
+  "statOpen": "Açık",
+  "statOpenValue": "Açık değer",
+  "fullAccess": "Tam erişim",
+  "fullAccessHint": "Rolün izin verdiği her modül",
+  "profileFallback": "Profil",
+  "ownerLabel": "Sahip",
+  "recordLabel": "Kayıt",
+  "accessRightsTitle": "Erişim hakları",
+  "editors": "Editörler",
+  "readers": "Okuyucular",
+  "allUsers": "Tüm kullanıcılar",
+  "chooseCustomerFirst": "Önce bir müşteri seçin",
+  "chooseProduct": "Bir ürün seçin",
+  "chooseProductOptional": "İsteğe bağlı — veya aşağıya özel bir öğe yazın",
+  "addItem": "Öğe ekle",
+  "itemLabel": "Ürün",
+  "addNewItem": "Yeni öğe ekle",
+  "addNewTitle": "Yeni başlık ekle",
+  "sectionTitle": "Bölüm başlığı",
+  "sectionTitleHint": "e.g. Kurulum",
+  "detailContact": "İletişim",
+  "detailEmail": "E-posta",
+  "detailPhone": "Telefon",
+  "detailSource": "Kaynak",
+  "detailRating": "Derecelendirme",
+  "detailEstimatedValue": "Tahmini değer",
+  "detailStatus": "Durum",
+  "detailType": "Tür",
+  "detailDue": "Vadesi",
+  "detailDurationMinutes": "Süre (dk)",
+  "detailNotes": "Notlar",
+  "detailPriority": "Öncelik",
+  "detailCategory": "Kategori",
+  "detailDescription": "Açıklama",
+  "detailStart": "Başlat",
+  "detailEnd": "Son",
+  "detailValue": "Değer",
+  "detailMetric": "Metrik",
+  "detailPeriod": "Dönem",
+  "detailTarget": "Hedef",
+  "detailActive": "Aktif",
+  "detailPublished": "Yayınlandı",
+  "detailPosted": "Yayınlandı",
+  "detailMessage": "Mesaj",
+  "likesCount": "{count} beğeni",
+  "@likesCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "commentsCount": "{count} yorumlar",
+  "@commentsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "newCompany": "Yeni şirket",
+  "editCompany": "Şirketi düzenle",
+  "noCompanies": "Henüz şirket yok",
+  "searchCompanies": "Şirketleri arayın",
+  "deleteCompanyTitle": "Şirket silinsin mi?",
+  "companyWillBeRemoved": "{name} kaldırılacak.",
+  "@companyWillBeRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companyLogo": "Şirket logosu",
+  "publishToFeed": "Bunu haber kaynağında yayınla",
+  "newContact": "Yeni kişi",
+  "editContact": "Kişiyi düzenle",
+  "addContact": "Kişi ekle",
+  "noContacts": "Henüz kişi yok",
+  "addFirstContact": "İnsanları izlemeye başlamak için ilk kişinizi ekleyin.",
+  "searchContactsHint": "Ad, unvan, şirket veya e-posta",
+  "contactTitle": "İletişim",
+  "deleteContactTitle": "Kişi silinsin mi?",
+  "contactWillBeRemoved": "{name} CRM'den kaldırılacaktır.",
+  "@contactWillBeRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "newQuote": "Yeni fiyat teklifi",
+  "addNewQuote": "Yeni fiyat teklifi ekle",
+  "noQuotesFound": "Hiçbir alıntı bulunamadı.",
+  "quoteFallback": "Alıntı",
+  "editQuote": "Alıntıyı düzenle",
+  "createQuote": "Teklif oluştur",
+  "quoteNeedsRelated": "Bir teklifin ilgili bir fırsata ve bir müşteriye ihtiyacı vardır",
+  "statusAll": "Tümü",
+  "statusDraft": "Taslak",
+  "statusSent": "Gönderildi",
+  "statusAccepted": "Kabul edildi",
+  "statusRejected": "Reddedildi",
+  "statusExpired": "Süresi doldu",
+  "newOrder": "Yeni sipariş",
+  "openOrders": "Açık siparişler",
+  "allOrders": "Tüm siparişler",
+  "noOrdersHere": "Burada sipariş yok",
+  "ordersEmptyHint": "Bir fiyat teklifi kabul edildiğinde veya doğrudan oluşturulduğunda siparişler burada görünür.",
+  "orderFallback": "Sipariş",
+  "newCustomerOrder": "Yeni müşteri siparişi",
+  "statusNew": "Yeni",
+  "statusConfirmed": "Onaylandı",
+  "statusShipped": "Gönderildi",
+  "statusClosed": "Kapalı",
+  "statusCancelled": "İptal edildi",
+  "newOpportunity": "Yeni fırsat",
+  "noOpportunities": "Henüz fırsat yok",
+  "opportunitiesEmptyHint": "Fırsatlar, satış aşamalarınız boyunca fırsatları takip eder.",
+  "editOpportunity": "Fırsatı düzenle",
+  "createOpportunity": "Fırsat yaratın",
+  "currencyUsd": "ABD Doları",
+  "currencyEur": "Euro",
+  "currencyGbp": "İngiliz Sterlini",
+  "currencyTry": "Türk Lirası",
+  "newProduct": "Yeni ürün",
+  "editProduct": "Ürünü düzenle",
+  "noProducts": "Henüz ürün yok",
+  "productSearchHint": "Ad veya SKU",
+  "tagInputHint": "Buraya bir etiket yazın ve geri dön'e dokunun",
+  "noTags": "Henüz etiket yok",
+  "tagsEmptyHint": "Etiketler kişileri, şirketleri ve anlaşmaları gruplandırmanıza yardımcı olur.",
+  "newProfile": "Yeni profil",
+  "editProfile": "Profili düzenle",
+  "noAccessProfiles": "Erişim profili yok",
+  "accessProfilesEmptyHint": "Profil olmadan kullanıcı, rolünün izin verdiği her modülü görür.",
+  "chooseAtLeastOneModule": "En az bir modül seçin",
+  "profileSummary": "{modules} modül · {members} üye",
+  "@profileSummary": {
+    "placeholders": {
+      "modules": {
+        "type": "String"
+      },
+      "members": {
+        "type": "String"
+      }
+    }
+  },
+  "newDepartment": "Yeni bölüm",
+  "editDepartment": "Departmanı düzenle",
+  "noDepartments": "Henüz bölüm yok",
+  "noUsers": "Henüz kullanıcı yok",
+  "usersEmptyHint": "Kullanıcılar platforma kaydolarak katılır ve burada görünürler.",
+  "usersTapHint": "Modüllerini sınırlayan erişim profilini değiştirmek için bir kullanıcıya dokunun.",
+  "accessProfileFor": "{name} için erişim profili",
+  "@accessProfileFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "actNewActivity": "Yeni etkinlik",
+  "actType": "Aktivite türü",
+  "actKindTask": "Görev",
+  "actKindCall": "Ara",
+  "actKindMeeting": "Toplantı",
+  "actKindVisit": "Ziyaret Et",
+  "actKindEvent": "Etkinlik",
+  "actKindOther": "Other",
+  "actSubject": "Konu",
+  "actSubjectRequired": "Konu gereklidir.",
+  "actDetails": "Ayrıntılar",
+  "actAssignedTo": "Atandı",
+  "actAssigneeRequired": "En az bir atanan kişi seçin.",
+  "actNoMembers": "Mevcut ekip üyesi yok. Etkinlik size atanacaktır.",
+  "actScheduledStart": "Planlanmış başlangıç",
+  "actShowTime": "Günün saatini göster",
+  "actDueDate": "Son tarih",
+  "actRepeat": "Tekrarla",
+  "actRepeatNone": "Tekrarlama",
+  "actRepeatDaily": "Günlük",
+  "actRepeatWeekly": "Haftalık",
+  "actRepeatMonthly": "Aylık",
+  "actRepeatYearly": "Yıllık",
+  "actPrimaryRelation": "Ana ilişki (müşteri)",
+  "actCompanyBadge": "Şirket",
+  "actContactBadge": "İletişim",
+  "actSeparatePerRelation": "Her birincil ilişki için ayrı aktiviteler oluşturun",
+  "actChecklist": "Kontrol listesi",
+  "actChecklistHint": "Kontrol listesi öğesi ekleme",
+  "actAddItem": "Add",
+  "actRelations": "İlişkiler",
+  "actRelationCount": "{count} bağlantılı",
+  "@actRelationCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "actSaved": "Etkinlik kaydedildi.",
+  "prodBrand": "Marka",
+  "prodModel": "Modeli",
+  "prodMeasurementUnit": "Ölçü birimi",
+  "prodCategory": "Ürün kategorisi",
+  "prodNoCategory": "Kategori yok",
+  "prodCreateCategory": "Yeni bir ürün kategorisi oluşturun",
+  "prodNewCategoryName": "Kategori adı",
+  "prodImageNote": "Ürün görselleri web uygulamasına eklenir.",
+  "presenceAvailable": "Mevcut",
+  "presenceBusy": "Meşgul",
+  "presenceInMeeting": "Toplantıda",
+  "presenceNotAvailable": "Mevcut değil",
+  "presenceSetStatus": "Durumunuzu ayarlayın",
+  "presenceSoundHint": "Sohbet sesi yalnızca durumunuz Uygun olduğunda çalınır.",
+  "inboxNotifications": "Bildirimler",
+  "inboxNoNotifications": "Yeni bildirim yok.",
+  "inboxMarkRead": "Okundu olarak işaretle",
+  "inboxMarkAllRead": "Tümünü okundu olarak işaretle",
+  "inboxExpiresOn": "{date} tarihine kadar gösteriliyor",
+  "@inboxExpiresOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxChat": "Sohbet",
+  "inboxTeam": "Takım",
+  "inboxMailbox": "Posta Kutusu",
+  "inboxOnline": "Çevrimiçi",
+  "inboxOffline": "Çevrimdışı",
+  "inboxNoColleagues": "Henüz sohbet edecek meslektaş yok.",
+  "inboxChatHint": "Mesaj yaz…",
+  "inboxSend": "Gönder",
+  "inboxNoMessages": "Henüz mesaj yok.",
+  "inboxFolderInbox": "Gelen Kutusu",
+  "inboxFolderSent": "Gönderildi",
+  "inboxCompose": "Yeni mesaj",
+  "inboxReply": "Yanıtla",
+  "inboxDelete": "Sil",
+  "inboxSubject": "Konu",
+  "inboxBody": "Mesaj",
+  "inboxRecipients": "Kime",
+  "inboxRecipientRequired": "En az bir alıcı seçin.",
+  "inboxBodyRequired": "Mesaj yaz.",
+  "inboxNoSubject": "(konu yok)",
+  "inboxFrom": "Gönderen",
+  "inboxTo": "Kime",
+  "inboxUnknown": "Bilinmeyen üye",
+  "inboxNew": "Yeni",
+  "retentionTitle": "Uygulama içi bildirim süresi",
+  "retentionSubtitle": "Yeni bildirimler sağ üst panelde ne kadar süre kalır?",
+  "retentionHint": "Yeni bir bildirim, önce birisi okumadığı sürece bu kadar gün boyunca panelde kalır. Şu andan itibaren oluşturulan bildirimler için geçerlidir.",
+  "retentionDays": "Paneldeki günler",
+  "retentionRange": "1'den {max}'e kadar tam gün sayısını girin.",
+  "@retentionRange": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "retentionSaved": "Kaydedildi.",
   "tabHome": "Ana Sayfa",
   "tabSearch": "Keşfet",
   "tabNotifications": "Bildirimler",
@@ -12,7 +488,6 @@
   "confirmPasswordHint": "Şifreyi onayla",
   "phoneHint": "Telefon",
   "nameHint": "Tam ad",
-  "signIn": "Oturum aç",
   "signUp": "Kaydol",
   "forgotPassword": "Şifrenizi mi unuttunuz?",
   "noAccountPrompt": "Hesabınız yok mu?",
@@ -36,7 +511,9 @@
   "homeGreeting": "Tekrar hoş geldin {name}",
   "@homeGreeting": {
     "placeholders": {
-      "name": {}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "homeQuickActions": "Hızlı eylemler",
@@ -50,11 +527,7 @@
   "profileEdit": "Profili düzenle",
   "profileMemberSince": "Üyelik tarihi:",
   "editProfileTitle": "Profili düzenle",
-  "save": "Kaydet",
   "changePhoto": "Fotoğrafı değiştir",
-  "settingsTitle": "Ayarlar",
-  "language": "Dil",
-  "systemDefault": "Sistem varsayılanı",
   "theme": "Tema",
   "themeLight": "Işık",
   "themeDark": "Karanlık",
@@ -72,6 +545,5 @@
   "termsTitle": "Hizmet şartları",
   "termsBody": "Bu, sahte hizmet şartları metnidir. Gerçek içerik daha sonra eklenecektir.",
   "privacyTitle": "Gizlilik politikası",
-  "logout": "Çıkış yap",
   "mockNotice": "Sahte veriler — API bağlantısı yok"
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../app/api/api_client.dart';
@@ -8,12 +9,15 @@ import '../../app/session/session.dart';
 import '../../app/theme/app_theme.dart';
 import '../../app/widgets/app_scaffold.dart';
 import '../../app/widgets/kit.dart';
+import '../../core/i18n/l10n_context.dart';
+import '../../core/state/app_state.dart';
+import '../../core/widgets/language_sheet.dart';
 import '../auth/login_page.dart';
 
 const _locationKey = 'crm.mobile.notes.location';
 const _notificationsKey = 'crm.mobile.notifications';
 
-/// Account, note preferences, feedback and sign-out.
+/// Account, language, note preferences, feedback and sign-out.
 class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key});
 
@@ -44,16 +48,76 @@ class _SettingsPageState extends State<SettingsPage> {
     Navigator.of(context).pushAndRemoveUntil(slideRoute(const LoginPage()), (_) => false);
   }
 
+  /// Company property: how long a new in-app notification stays in the top-right panel.
+  Future<void> _editRetention() async {
+    final l = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    var current = 7;
+    try {
+      current = await CrmRepo.notificationRetentionDays();
+    } on ApiException catch (_) {
+      // Fall back to the default shown in the field.
+    }
+    if (!mounted) return;
+    final controller = TextEditingController(text: '$current');
+    final value = await showDialog<int>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l.retentionTitle),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l.retentionHint, style: const TextStyle(color: AppColors.muted)),
+            const SizedBox(height: 12),
+            TextField(
+              controller: controller,
+              keyboardType: TextInputType.number,
+              decoration: InputDecoration(labelText: l.retentionDays),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(l.cancel)),
+          FilledButton(
+            onPressed: () {
+              final v = int.tryParse(controller.text.trim());
+              if (v == null || v < 1 || v > 365) {
+                messenger.showSnackBar(SnackBar(content: Text(l.retentionRange(365))));
+                return;
+              }
+              Navigator.pop(ctx, v);
+            },
+            child: Text(l.save),
+          ),
+        ],
+      ),
+    );
+    controller.dispose();
+    if (value == null) return;
+    try {
+      await CrmRepo.saveNotificationRetentionDays(value);
+      messenger.showSnackBar(SnackBar(content: Text(l.retentionSaved)));
+    } on ApiException catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(e.message)));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     final s = AppSession.instance;
+    final locale = context.watch<LocaleNotifier>();
+    final languageName = locale.tag == null
+        ? l.systemDefault
+        : (LocaleNotifier.displayNames[locale.tag!] ?? locale.tag!);
     return ModuleScaffold(
       moduleKey: 'settings',
-      title: 'Settings',
-      accent: AppColors.admin,
+      title: l.settingsTitle,
+      accent: AppColors.brand,
       body: ListView(
         children: [
-          const SectionLabel('Accounts'),
+          SectionLabel(l.sectionAccounts),
           ListTile(
             leading: CircleAvatar(
               backgroundColor: AppColors.brand,
@@ -65,29 +129,43 @@ class _SettingsPageState extends State<SettingsPage> {
           ),
           ListTile(
             leading: const Icon(Icons.badge_outlined, color: AppColors.muted),
-            title: const Text('Access'),
-            subtitle: Text(s.restricted
-                ? '${s.modules.length} modules through your access profile'
-                : 'Full access for your role'),
+            title: Text(l.settingsAccess),
+            subtitle: Text(s.restricted ? l.settingsAccessProfile(s.modules.length) : l.settingsAccessFull),
           ),
-          const SectionLabel('Notes'),
-          SwitchRow(label: 'Add location to notes', value: _location, onChanged: _setLocation),
-          const SectionLabel('Other'),
+          SectionLabel(l.language),
+          ListTile(
+            leading: const Icon(Icons.language, color: AppColors.muted),
+            title: Text(l.language),
+            subtitle: Text(languageName),
+            trailing: const Icon(Icons.chevron_right, color: AppColors.muted),
+            onTap: () => showLanguageSheet(context),
+          ),
+          SectionLabel(l.sectionNotes),
+          SwitchRow(label: l.addLocationToNotes, value: _location, onChanged: _setLocation),
+          SectionLabel(l.sectionOther),
           ListTile(
             leading: const Icon(Icons.chat_bubble_outline, color: AppColors.muted),
-            title: const Text('Send feedback'),
+            title: Text(l.sendFeedback),
             trailing: const Icon(Icons.chevron_right, color: AppColors.muted),
             onTap: () => Navigator.of(context).push(slideRoute(const FeedbackPage())),
           ),
           ListTile(
             leading: const Icon(Icons.notifications_none, color: AppColors.muted),
-            title: const Text('Notification settings'),
+            title: Text(l.notificationSettings),
             trailing: const Icon(Icons.chevron_right, color: AppColors.muted),
             onTap: () => Navigator.of(context).push(slideRoute(const NotificationSettingsPage())),
           ),
+          if (AppSession.instance.can('crm:settings:update'))
+            ListTile(
+              leading: const Icon(Icons.timer_outlined, color: AppColors.muted),
+              title: Text(context.l10n.retentionTitle),
+              subtitle: Text(context.l10n.retentionSubtitle),
+              trailing: const Icon(Icons.chevron_right, color: AppColors.muted),
+              onTap: _editRetention,
+            ),
           ListTile(
             leading: const Icon(Icons.power_settings_new, color: AppColors.danger),
-            title: const Text('Logout', style: TextStyle(color: AppColors.danger)),
+            title: Text(l.logout, style: const TextStyle(color: AppColors.danger)),
             onTap: _logout,
           ),
         ],
@@ -120,7 +198,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
     try {
       await CrmRepo.sendFeedback(msg);
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Thanks — feedback sent')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.feedbackSent)));
       Navigator.pop(context);
     } on ApiException catch (e) {
       if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
@@ -131,16 +209,19 @@ class _FeedbackPageState extends State<FeedbackPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     return Scaffold(
       appBar: AppBar(
-        leading: TextButton(onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel', style: TextStyle(color: AppColors.brand))),
+        leading: TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(l.cancel, style: const TextStyle(color: AppColors.brand)),
+        ),
         leadingWidth: 96,
-        title: const Text('Feedback'),
+        title: Text(l.feedbackTitle),
         actions: [
           TextButton(
             onPressed: _sending ? null : _send,
-            child: const Text('Send', style: TextStyle(color: AppColors.brand, fontWeight: FontWeight.w700)),
+            child: Text(l.send, style: const TextStyle(color: AppColors.brand, fontWeight: FontWeight.w700)),
           ),
         ],
       ),
@@ -150,7 +231,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
           controller: _text,
           maxLines: null,
           autofocus: true,
-          decoration: const InputDecoration(hintText: 'Enter your comments here.'),
+          decoration: InputDecoration(hintText: l.feedbackHint),
         ),
       ),
     );
@@ -183,27 +264,22 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     final s = AppSession.instance;
     return Scaffold(
-      appBar: AppBar(
-        iconTheme: const IconThemeData(color: AppColors.brand),
-        title: const Text('Notification settings'),
-      ),
+      appBar: AppBar(title: Text(l.notificationSettings)),
       body: ListView(
         children: [
-          const SectionLabel('Accounts'),
+          SectionLabel(l.sectionAccounts),
           SwitchListTile(
             title: Text(s.displayName ?? s.email ?? ''),
             subtitle: Text(s.email ?? ''),
             value: _on,
             onChanged: _set,
           ),
-          const Padding(
-            padding: EdgeInsets.all(16),
-            child: Text(
-              'To receive notifications, allow notifications for ayanlab CRM in the iOS Settings app.',
-              style: TextStyle(color: AppColors.muted),
-            ),
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Text(l.notificationSettingsHint, style: const TextStyle(color: AppColors.muted)),
           ),
         ],
       ),

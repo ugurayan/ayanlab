@@ -1,7 +1,20 @@
 import type { Session } from "./types";
+import { INTL_TAG, type Locale } from "./i18n/localeCatalog";
+import { messages } from "./i18n/messages";
 
 export const APP_ID = "5fd9fde7-e513-40fb-9622-9ce3e9699f89";
 const SESSION_KEY = "ayanlab.crm.session";
+
+// Active UI language, kept in sync by LocaleProvider so requests and formatting follow the picker.
+let formatLocale: Locale = "en";
+export function setFormatLocale(locale: Locale) {
+  formatLocale = locale;
+}
+
+function tr(key: string, vars: Record<string, string | number> = {}): string {
+  const raw = messages[formatLocale]?.[key] ?? messages.en[key] ?? key;
+  return raw.replace(/\{(\w+)\}/g, (m, name) => (name in vars ? String(vars[name]) : m));
+}
 
 export class ApiError extends Error {
   status: number;
@@ -25,13 +38,13 @@ function correlationId() {
   return crypto.randomUUID();
 }
 
-/** Calls platform (`/core/...`) or CRM (`/crm/...`) endpoints and unwraps the `data` envelope. */
+/** Calls this app's backend (`/crm/...`) and unwraps the `data` envelope. */
 export async function api<T>(path: string, init: RequestInit & { json?: unknown } = {}, session?: Session | null): Promise<T> {
   const headers = new Headers(init.headers);
   headers.set("X-Correlation-Id", correlationId());
   headers.set("X-App-Id", APP_ID);
   headers.set("X-Client-Type", "Web");
-  headers.set("X-Client-Language", "en");
+  headers.set("X-Client-Language", formatLocale);
   if (session) {
     headers.set("Authorization", `Bearer ${session.accessToken}`);
     headers.set("X-Client-Token", session.accessToken);
@@ -53,7 +66,7 @@ export async function api<T>(path: string, init: RequestInit & { json?: unknown 
     parsed = null;
   }
   if (!response.ok || parsed?.success === false) {
-    const message = parsed?.message ?? (response.status === 403 ? "You do not have permission for this action." : `Request failed (${response.status})`);
+    const message = parsed?.message ?? (response.status === 403 ? tr("common.permissionDenied") : tr("common.requestFailed", { status: response.status }));
     throw new ApiError(response.status, message);
   }
   return (parsed?.data ?? (parsed as unknown as T)) as T;
@@ -61,7 +74,27 @@ export async function api<T>(path: string, init: RequestInit & { json?: unknown 
 
 export const money = (value: number | string | null | undefined, currency = "USD") => {
   const n = Number(value ?? 0);
-  return new Intl.NumberFormat("en-US", { style: "currency", currency }).format(n);
+  return new Intl.NumberFormat(INTL_TAG[formatLocale], { style: "currency", currency }).format(n);
 };
 
-export const shortDate = (value?: string | null) => (value ? new Date(value).toLocaleDateString("en-US") : "—");
+export const shortDate = (value?: string | null) => (value ? new Date(value).toLocaleDateString(INTL_TAG[formatLocale]) : "—");
+
+export const dateTime = (value?: string | null) => (value ? new Date(value).toLocaleString(INTL_TAG[formatLocale]) : "—");
+
+/** Translate a message key outside React components (errors, toasts). */
+export const translateKey = tr;
+
+/** Fetches an authenticated binary resource (such as a product image) and returns an object URL for it. Revoke it when done. */
+export async function apiBlobUrl(path: string, session: Session): Promise<string> {
+  const headers = new Headers();
+  headers.set("X-App-Id", APP_ID);
+  headers.set("X-Client-Type", "Web");
+  headers.set("Authorization", `Bearer ${session.accessToken}`);
+  headers.set("X-Client-Token", session.accessToken);
+  headers.set("X-Client-Refresh-Token", session.refreshToken);
+  headers.set("X-Profile-Id", session.profileId);
+  headers.set("X-Org-Id", session.orgId);
+  const response = await fetch(path, { headers });
+  if (!response.ok) throw new ApiError(response.status, tr("common.requestFailed", { status: response.status }));
+  return URL.createObjectURL(await response.blob());
+}

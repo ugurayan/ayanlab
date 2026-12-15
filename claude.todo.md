@@ -184,3 +184,16 @@ Kaynak: `docs/superpowers/specs/2026-11-25-coople-berry-function-map.md` → "yo
 - Eşik aşamaları (dil, eğitim, deneyim, onboarding, verification) hâlâ P2 / L0 kalemlerinde.
 
 > Açık konular (ayrıntı sonra): hiç iş almamış önceliğinin ağırlığı; puan formülü; US eyalet bazlı yasal kurallar (yaş, çalışma izni).
+
+
+## Mimari — UI/mobil yalnızca kendi backend'ini çağırsın (2026-12-13)
+
+> Kural: Hiçbir UI veya mobil uygulama kendi backend'i dışında bir URL çağırmaz. Core/platform gerekiyorsa uygulama backend'i `CorePlatformProxy` ve `CoreIdentityProxyController` (platform-core) üzerinden çağırır.
+
+- [x] **ARCH-01** CRM ve PMS auth: `/crm/api/auth/**`, `/pms/api/auth/**` (login, register, refresh, me, logout, şifre akışları). _2026-12-13:_ CRM/PMS UI, CRM mobil ve HRM mobil refresh bu yapıya geçti. Backend'ler derleniyor; uçtan uca test bekliyor.
+- [x] **ARCH-02** OAuth başlatma. _2026-12-13:_ HRM UI ve mobil `GET /hrm/api/auth/oauth/{provider}/start` açıyor; `HrmOauthController` core'dan provider URL'ini sunucu-tarafı alıp tarayıcıyı oraya yönlendiriyor. HRM Vite `/core` proxy'si kaldırıldı. **Kalan (ayrı karar):** provider callback'i hâlâ core'da (redirect URI core'a kayıtlı). Callback'i de HRM'e taşımak için core'un redirect URI ayarı değişmeli.
+- [x] **ARCH-02b** Booking ve Comm backend'lerine `/booking/api/auth`, `/comm/api/auth` (`CoreIdentityProxyController`) eklendi. Booking/Comm UI'larında henüz login yok; hazır pattern olarak duruyor.
+- [ ] **ARCH-03** Uçtan uca test: CRM ve PMS backend'lerini yeniden başlatıp `/crm/api/auth/login`, `/pms/api/auth/login`, `/me` ve hatalı giriş (401) yanıtlarını doğrula. `CorePlatformProxy` için birim testi yaz (MockRestServiceServer ile).
+- [x] **ARCH-04** Vault UI'da core çağrısı yok (doğrulandı). Vault backend'ine `/vault/api/auth` (`VaultAuthController`, `CoreIdentityProxyController`) eklendi. _2026-12-13_
+- [ ] **ARCH-05** `durationMs` ve `statusCode`: `ApiResponse` dönmeyen ~37 endpoint (ham DTO, `ResponseEntity<Void>`, byte[] indirme, Spring Security 401/403) kapsam dışı. Karar: dönüş şekli değişmeden kalsın mı, yoksa zarfa mı alınsın?
+- [ ] **ARCH-06** `ApiResponseTimingTest` ve yeni `core/config` dosyaları commit edilmedi; commit öncesi gözden geçir.

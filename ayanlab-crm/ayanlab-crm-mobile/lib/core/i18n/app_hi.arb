@@ -1,6 +1,482 @@
 {
   "@@locale": "hi",
-  "appName": "अयानलैब सीआरएम",
+  "appName": "यानलैब सीआरएम",
+  "loginTagline": "बिक्री, संपर्क और उद्धरण एक ही स्थान पर",
+  "fieldEmail": "ईमेल",
+  "fieldPassword": "पासवर्ड",
+  "enterValidEmail": "एक वैध ईमेल दर्ज करें",
+  "enterPassword": "अपना पासवर्ड डालें",
+  "signIn": "दाखिल करना",
+  "demoAccounts": "डेमो अकाउंट",
+  "language": "Language",
+  "systemDefault": "सिस्टम डिफॉल्ट",
+  "logout": "लॉग आउट करें",
+  "fieldRequired": "{label} आवश्यक है",
+  "@fieldRequired": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "drawerSearch": "Search",
+  "roleMember": "सदस्य",
+  "navHome": "घर",
+  "navQuotes": "उद्धरण",
+  "navOrders": "ग्राहक का ऑर्डर",
+  "navOpportunities": "अवसर",
+  "navLeads": "लीड",
+  "navContracts": "अनुबंध",
+  "navContacts": "संपर्क",
+  "navCompanies": "कंपनियां",
+  "navProducts": "उत्पाद",
+  "navTags": "टैग",
+  "navActivities": "गतिविधियाँ",
+  "navFeed": "न्यूज़ फ़ीड",
+  "navGoals": "लक्ष्य",
+  "navTickets": "हेल्प डेस्क",
+  "navForms": "फॉर्म",
+  "navUsers": "उपयोगकर्ताओं",
+  "navDepartments": "विभाग",
+  "navAccessProfiles": "एक्सेस प्रोफाइल",
+  "navSettings": "सेटिंग्स",
+  "groupOverview": "सिंहावलोकन",
+  "groupSales": "Sales",
+  "groupDatabase": "डेटाबेस",
+  "groupWorkspace": "कार्यस्थान",
+  "groupService": "सेवा",
+  "groupGeneral": "सामान्य",
+  "groupOther": "अन्य",
+  "homeHello": "नमस्कार, {name}",
+  "@homeHello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeFullAccess": "Full access · {role}",
+  "@homeFullAccess": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "homeRestricted": "आपके एक्सेस प्रोफ़ाइल में {count} मॉड्यूल",
+  "@homeRestricted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeYourModules": "आपके मॉड्यूल",
+  "homeNoModules": "आपकी एक्सेस प्रोफ़ाइल में अभी तक कोई मॉड्यूल शामिल नहीं है। अपने कंपनी व्यवस्थापक से पूछें.",
+  "refresh": "ताज़ा करना",
+  "kpiOpenPipeline": "खुली पाइपलाइन",
+  "kpiWeighted": "भारित पाइपलाइन",
+  "kpiWon": "वोन मूल्य",
+  "kpiOpenQuotes": "उद्धरण खोलें",
+  "kpiOrdersMonth": "इस महीने ऑर्डर करें",
+  "kpiContacts": "संपर्क",
+  "errorGeneric": "कुछ ग़लत हो गया",
+  "tryAgain": "फिर से प्रयास करें",
+  "errorNoServer": "सर्वर तक नहीं पहुंच सकता. जांचें कि बैकएंड चल रहा है।",
+  "errorNoPermission": "आपकी एक्सेस प्रोफ़ाइल इस कार्रवाई की अनुमति नहीं देती है।",
+  "errorRequestFailed": "अनुरोध विफल ({code}).",
+  "@errorRequestFailed": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingHere": "यहाँ अभी तक कुछ भी नहीं है",
+  "noMatches": "No matches",
+  "untitled": "(शीर्षक रहित)",
+  "noName": "(कोई नाम नहीं)",
+  "all": "सभी",
+  "search": "Search",
+  "save": "बचाना",
+  "cancel": "रद्द करना",
+  "delete": "मिटाना",
+  "edit": "संपादन करना",
+  "add": "जोड़ें",
+  "done": "Done",
+  "none": "कोई नहीं",
+  "nothingFound": "कुछ नहीं मिला",
+  "yes": "हां",
+  "no": "नहीं",
+  "inactive": "निष्क्रिय",
+  "published": "प्रकाशित",
+  "draft": "ड्राफ्ट",
+  "star": "स्टार",
+  "unstar": "अनस्टार",
+  "starred": "Starred",
+  "starredOnly": "केवल तारांकित",
+  "send": "Send",
+  "manageTags": "टैग प्रबंधित करें",
+  "settingsTitle": "सेटिंग्स",
+  "settingsAccess": "पहुंच",
+  "settingsAccessFull": "आपकी भूमिका के लिए पूर्ण पहुंच\nआपकी एक्सेस प्रोफ़ाइल के माध्यम से ⟦7⟧⟪0⟫ मॉड्यूल",
+  "settingsAccessProfile": "आपके एक्सेस प्रोफ़ाइल के माध्यम से {count} मॉड्यूल",
+  "@settingsAccessProfile": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sectionAccounts": "खाता",
+  "sectionNotes": "Notes",
+  "sectionOther": "अन्य",
+  "addLocationToNotes": "नोट्स में स्थान जोड़ें",
+  "sendFeedback": "प्रतिक्रिया भेजें",
+  "notificationSettings": "अधिसूचना सेटिंग्स",
+  "notificationSettingsHint": "सूचनाएं प्राप्त करने के लिए, iOS सेटिंग्स ऐप में अयनलैब सीआरएम के लिए सूचनाओं की अनुमति दें।",
+  "feedbackTitle": "प्रतिक्रिया",
+  "feedbackHint": "अपनी टिप्पणियाँ यहाँ दर्ज करें।",
+  "feedbackSent": "धन्यवाद - प्रतिक्रिया भेजी गई",
+  "sectionAccessRights": "पहुंच अधिकार",
+  "whoMayAccess": "इस रिकॉर्ड तक कौन पहुंच सकता है?",
+  "sectionOtherInfo": "अन्य जानकारी",
+  "sectionAddress": "पता",
+  "sectionLocation": "Location",
+  "sectionCustomer": "ग्राहक",
+  "sectionName": "नाम",
+  "sectionContact": "संपर्क करें",
+  "sectionContactDetails": "संपर्क विवरण",
+  "sectionBusinessAddress": "व्यावसायिक पता",
+  "sectionCompany": "Company",
+  "sectionProduct": "उत्पाद",
+  "sectionProfile": "प्रोफ़ाइल",
+  "sectionPeople": "लोग",
+  "sectionOrders": "आदेश",
+  "sectionOrderItems": "आइटम ऑर्डर करें",
+  "sectionOpportunity": "अवसर",
+  "sectionTotalPrice": "कुल कीमत",
+  "fieldName": "नाम",
+  "fieldDescription": "विवरण",
+  "fieldNotes": "Notes",
+  "fieldSubject": "Subject",
+  "fieldQuantity": "मात्रा",
+  "fieldUnitPrice": "यूनिट मूल्य",
+  "fieldProduct": "उत्पाद",
+  "fieldCompany": "Company",
+  "fieldCustomer": "ग्राहक",
+  "fieldPrimaryContact": "प्राथमिक संपर्क",
+  "fieldCurrency": "Currency",
+  "fieldStatus": "स्थिति",
+  "fieldStage": "स्टेज",
+  "fieldDetails": "विवरण",
+  "fieldProbability": "संभावना",
+  "fieldCity": "शहर",
+  "fieldCountry": "देश",
+  "fieldPostalCode": "पोस्टल कोड",
+  "fieldStateRegion": "राज्य/क्षेत्र",
+  "fieldWebsite": "वेबसाइट",
+  "fieldWorkPhone": "कार्य फ़ोन",
+  "fieldMobilePhone": "मोबाइल फ़ोन",
+  "fieldFax": "फैक्स",
+  "fieldAddress": "पता",
+  "fieldAddressLine": "पता पंक्ति",
+  "fieldBusinessAddress": "व्यावसायिक पता",
+  "fieldBusinessEmail": "बिजनेस ई-मेल",
+  "fieldPaymentDueDays": "भुगतान के नियत दिन",
+  "fieldCodeOptional": "कोड (वैकल्पिक)",
+  "fieldActive": "सक्रिय",
+  "fieldSku": "एसकेयू",
+  "fieldTaxRate": "कर दर %",
+  "fieldTaxNo": "टैक्स नं",
+  "fieldTradingName": "ट्रेडिंग नाम",
+  "fieldCompanyName": "Company name",
+  "fieldWhatsapp": "WhatsApp",
+  "fieldWorkFax": "कार्य फैक्स",
+  "fieldFirstName": "पहला नाम",
+  "fieldLastName": "उपनाम",
+  "fieldJobTitle": "Job title",
+  "fieldDueDate": "Due date",
+  "fieldOrderDate": "ऑर्डर की तारीख",
+  "fieldExpectedAmount": "अपेक्षित राशि",
+  "fieldExpectedClosingDate": "अपेक्षित समापन तिथि",
+  "fieldOpportunityName": "अवसर का नाम",
+  "fieldRelatedOpportunity": "संबंधित अवसर",
+  "fieldDiscount": "छूट",
+  "fieldDiscountType": "छूट का प्रकार",
+  "fieldPricesAre": "कीमतें हैं",
+  "priceExclTax": "बहिष्कृत. कर",
+  "priceInclTax": "शामिल। कर",
+  "discountPercent": "%",
+  "discountAmount": "Amount",
+  "labelSubtotal": "सबटोटल",
+  "labelEstimatedTotal": "अनुमानित कुल",
+  "taxNotice": "जब आप बचत करते हैं तो कर और अंतिम कुल की गणना सर्वर द्वारा की जाती है।",
+  "statOpen": "Open",
+  "statOpenValue": "खुला मूल्य",
+  "fullAccess": "पूर्ण पहुंच",
+  "fullAccessHint": "हर मॉड्यूल भूमिका की अनुमति देता है",
+  "profileFallback": "प्रोफ़ाइल",
+  "ownerLabel": "मालिक",
+  "recordLabel": "रिकॉर्ड",
+  "accessRightsTitle": "पहुंच अधिकार",
+  "editors": "संपादक",
+  "readers": "पाठक",
+  "allUsers": "सभी उपयोगकर्ता",
+  "chooseCustomerFirst": "पहले एक ग्राहक चुनें",
+  "chooseProduct": "एक उत्पाद चुनें",
+  "chooseProductOptional": "वैकल्पिक - या नीचे एक कस्टम आइटम टाइप करें",
+  "addItem": "आइटम जोड़ें",
+  "itemLabel": "आइटम",
+  "addNewItem": "नया आइटम जोड़ें",
+  "addNewTitle": "नया शीर्षक जोड़ें",
+  "sectionTitle": "अनुभाग शीर्षक",
+  "sectionTitleHint": "उदा. स्थापना",
+  "detailContact": "संपर्क करें",
+  "detailEmail": "ईमेल",
+  "detailPhone": "फ़ोन",
+  "detailSource": "स्रोत",
+  "detailRating": "Rating",
+  "detailEstimatedValue": "अनुमानित मूल्य",
+  "detailStatus": "स्थिति",
+  "detailType": "Type",
+  "detailDue": "देय",
+  "detailDurationMinutes": "अवधि (न्यूनतम)",
+  "detailNotes": "Notes",
+  "detailPriority": "Priority",
+  "detailCategory": "Category",
+  "detailDescription": "विवरण",
+  "detailStart": "Start",
+  "detailEnd": "End",
+  "detailValue": "मूल्य",
+  "detailMetric": "मीट्रिक",
+  "detailPeriod": "अवधि",
+  "detailTarget": "लक्ष्य",
+  "detailActive": "सक्रिय",
+  "detailPublished": "प्रकाशित",
+  "detailPosted": "पोस्ट किया गया",
+  "detailMessage": "Message",
+  "likesCount": "{count} लाइक",
+  "@likesCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "commentsCount": "{count} टिप्पणियाँ",
+  "@commentsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "newCompany": "नई कंपनी",
+  "editCompany": "कंपनी संपादित करें",
+  "noCompanies": "अभी तक कोई कंपनी नहीं",
+  "searchCompanies": "कंपनियां खोजें",
+  "deleteCompanyTitle": "कंपनी हटाएं?",
+  "companyWillBeRemoved": "{name} हटा दिया जाएगा.",
+  "@companyWillBeRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companyLogo": "कंपनी का लोगो",
+  "publishToFeed": "इसे समाचार फ़ीड पर प्रकाशित करें",
+  "newContact": "नया संपर्क",
+  "editContact": "संपर्क संपादित करें",
+  "addContact": "संपर्क जोड़ें",
+  "noContacts": "अभी तक कोई संपर्क नहीं",
+  "addFirstContact": "लोगों को ट्रैक करना शुरू करने के लिए अपना पहला संपर्क जोड़ें।",
+  "searchContactsHint": "नाम, शीर्षक, कंपनी या ईमेल",
+  "contactTitle": "संपर्क करें",
+  "deleteContactTitle": "संपर्क हटाएं?",
+  "contactWillBeRemoved": "{name} को CRM से हटा दिया जाएगा।",
+  "@contactWillBeRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "newQuote": "नया उद्धरण",
+  "addNewQuote": "नया उद्धरण जोड़ें",
+  "noQuotesFound": "कोई उद्धरण नहीं मिला।",
+  "quoteFallback": "उद्धरण",
+  "editQuote": "उद्धरण संपादित करें",
+  "createQuote": "उद्धरण बनाएँ",
+  "quoteNeedsRelated": "एक उद्धरण के लिए संबंधित अवसर और ग्राहक की आवश्यकता होती है",
+  "statusAll": "सभी",
+  "statusDraft": "ड्राफ्ट",
+  "statusSent": "Sent",
+  "statusAccepted": "Accepted",
+  "statusRejected": "Rejected",
+  "statusExpired": "समाप्त",
+  "newOrder": "नया आदेश",
+  "openOrders": "ओपन ऑर्डर",
+  "allOrders": "सभी ऑर्डर",
+  "noOrdersHere": "यहां कोई ऑर्डर नहीं",
+  "ordersEmptyHint": "कोई कोटेशन स्वीकार किए जाने या सीधे बनाए जाने पर ऑर्डर यहां दिखाई देते हैं।",
+  "orderFallback": "आदेश",
+  "newCustomerOrder": "नया ग्राहक ऑर्डर",
+  "statusNew": "नया",
+  "statusConfirmed": "पुष्टि",
+  "statusShipped": "भेज दिया गया",
+  "statusClosed": "Closed",
+  "statusCancelled": "रद्द किया गया",
+  "newOpportunity": "नया अवसर",
+  "noOpportunities": "अभी कोई अवसर नहीं",
+  "opportunitiesEmptyHint": "अवसर आपके बिक्री चरणों के माध्यम से सौदों को ट्रैक करते हैं।",
+  "editOpportunity": "संपादित करने का अवसर",
+  "createOpportunity": "अवसर पैदा करें",
+  "currencyUsd": "US डॉलर",
+  "currencyEur": "यूरो",
+  "currencyGbp": "ब्रिटिश पाउंड",
+  "currencyTry": "तुर्की लीरा",
+  "newProduct": "नया उत्पाद",
+  "editProduct": "उत्पाद संपादित करें",
+  "noProducts": "अभी तक कोई उत्पाद नहीं",
+  "productSearchHint": "नाम या SKU",
+  "tagInputHint": "यहां एक टैग टाइप करें और रिटर्न पर टैप करें",
+  "noTags": "अभी तक कोई टैग नहीं",
+  "tagsEmptyHint": "टैग आपको संपर्कों, कंपनियों और सौदों को समूहीकृत करने में मदद करते हैं।",
+  "newProfile": "नई प्रोफ़ाइल",
+  "editProfile": "प्रोफ़ाइल संपादित करें",
+  "noAccessProfiles": "कोई एक्सेस प्रोफ़ाइल नहीं",
+  "accessProfilesEmptyHint": "प्रोफ़ाइल के बिना उपयोगकर्ता प्रत्येक मॉड्यूल को देखता है जिसकी उसे भूमिका अनुमति देती है।",
+  "chooseAtLeastOneModule": "कम से कम एक मॉड्यूल चुनें",
+  "profileSummary": "{modules} मॉड्यूल · {members} सदस्य",
+  "@profileSummary": {
+    "placeholders": {
+      "modules": {
+        "type": "String"
+      },
+      "members": {
+        "type": "String"
+      }
+    }
+  },
+  "newDepartment": "नया विभाग",
+  "editDepartment": "विभाग संपादित करें",
+  "noDepartments": "अभी तक कोई विभाग नहीं",
+  "noUsers": "अभी तक कोई उपयोगकर्ता नहीं",
+  "usersEmptyHint": "उपयोगकर्ता प्लेटफ़ॉर्म साइन-अप के माध्यम से जुड़ते हैं और यहां दिखाई देते हैं।",
+  "usersTapHint": "किसी उपयोगकर्ता को उसके मॉड्यूल को सीमित करने वाली एक्सेस प्रोफ़ाइल को बदलने के लिए टैप करें।",
+  "accessProfileFor": "{name} के लिए एक्सेस प्रोफ़ाइल",
+  "@accessProfileFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "actNewActivity": "नई गतिविधि",
+  "actType": "गतिविधि प्रकार",
+  "actKindTask": "कार्य",
+  "actKindCall": "कॉल करें",
+  "actKindMeeting": "मुलाकात",
+  "actKindVisit": "विज़िट",
+  "actKindEvent": "Event",
+  "actKindOther": "अन्य",
+  "actSubject": "Subject",
+  "actSubjectRequired": "विषय आवश्यक है।",
+  "actDetails": "विवरण",
+  "actAssignedTo": "को सौंपा गया",
+  "actAssigneeRequired": "कम से कम एक असाइनी चुनें।",
+  "actNoMembers": "कोई टीम सदस्य उपलब्ध नहीं है। गतिविधि आपको सौंपी जाएगी.",
+  "actScheduledStart": "निर्धारित शुरुआत",
+  "actShowTime": "दिन का समय दिखाएं",
+  "actDueDate": "Due date",
+  "actRepeat": "दोहराएँ",
+  "actRepeatNone": "दोहराना मत",
+  "actRepeatDaily": "दैनिक",
+  "actRepeatWeekly": "साप्ताहिक",
+  "actRepeatMonthly": "मासिक",
+  "actRepeatYearly": "वार्षिक",
+  "actPrimaryRelation": "प्राथमिक संबंध (ग्राहक)",
+  "actCompanyBadge": "Company",
+  "actContactBadge": "संपर्क करें",
+  "actSeparatePerRelation": "प्रत्येक प्राथमिक संबंध के लिए अलग गतिविधियाँ बनाएँ",
+  "actChecklist": "चेकलिस्ट",
+  "actChecklistHint": "एक चेकलिस्ट आइटम जोड़ें",
+  "actAddItem": "जोड़ें",
+  "actRelations": "संबंध",
+  "actRelationCount": "{count} जुड़ा हुआ है",
+  "@actRelationCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "actSaved": "गतिविधि सहेजी गई.",
+  "prodBrand": "ब्रांड",
+  "prodModel": "मॉडल",
+  "prodMeasurementUnit": "माप इकाई",
+  "prodCategory": "उत्पाद श्रेणी",
+  "prodNoCategory": "कोई श्रेणी नहीं",
+  "prodCreateCategory": "एक नई उत्पाद श्रेणी बनाएं",
+  "prodNewCategoryName": "श्रेणी का नाम",
+  "prodImageNote": "उत्पाद छवियां वेब ऐप पर जोड़ी जाती हैं।",
+  "presenceAvailable": "उपलब्ध",
+  "presenceBusy": "व्यस्त",
+  "presenceInMeeting": "बैठक में",
+  "presenceNotAvailable": "उपलब्ध नहीं",
+  "presenceSetStatus": "अपना स्टेटस सेट करें",
+  "presenceSoundHint": "चैट ध्वनि तभी बजती है जब आपका स्टेटस उपलब्ध हो।",
+  "inboxNotifications": "Notifications",
+  "inboxNoNotifications": "कोई नई सूचना नहीं.",
+  "inboxMarkRead": "पठित के रूप में चिह्नित करें",
+  "inboxMarkAllRead": "सभी को पढ़ा हुआ चिह्नित करें",
+  "inboxExpiresOn": "{date} तक दिखाया गया",
+  "@inboxExpiresOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxChat": "चैट",
+  "inboxTeam": "Team",
+  "inboxMailbox": "Mailbox",
+  "inboxOnline": "ऑनलाइन",
+  "inboxOffline": "ऑफ़लाइन",
+  "inboxNoColleagues": "अभी तक चैट करने के लिए कोई सहकर्मी नहीं है।",
+  "inboxChatHint": "एक संदेश लिखें...",
+  "inboxSend": "Send",
+  "inboxNoMessages": "अभी तक कोई संदेश नहीं।",
+  "inboxFolderInbox": "इनबॉक्स",
+  "inboxFolderSent": "Sent",
+  "inboxCompose": "New message",
+  "inboxReply": "Reply",
+  "inboxDelete": "मिटाना",
+  "inboxSubject": "Subject",
+  "inboxBody": "Message",
+  "inboxRecipients": "To",
+  "inboxRecipientRequired": "कम से कम एक प्राप्तकर्ता चुनें।",
+  "inboxBodyRequired": "एक संदेश लिखें.",
+  "inboxNoSubject": "(कोई विषय नहीं)",
+  "inboxFrom": "From",
+  "inboxTo": "To",
+  "inboxUnknown": "अज्ञात सदस्य",
+  "inboxNew": "नया",
+  "retentionTitle": "इन-ऐप अधिसूचना अवधि",
+  "retentionSubtitle": "नई सूचनाएं शीर्ष-दाएं पैनल में कितनी देर तक रहती हैं",
+  "retentionHint": "कोई नया नोटिफिकेशन इतने दिनों तक पैनल में रहता है जब तक कि कोई उसे पहले न पढ़ ले। अब से बनाई गई सूचनाओं पर लागू होता है।",
+  "retentionDays": "पैनल में दिन",
+  "retentionRange": "1 से {max} तक दिनों की पूरी संख्या दर्ज करें।",
+  "@retentionRange": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "retentionSaved": "सहेजा गया।",
   "tabHome": "घर",
   "tabSearch": "अन्वेषण करें",
   "tabNotifications": "Notifications",
@@ -12,7 +488,6 @@
   "confirmPasswordHint": "पासवर्ड की पुष्टि करें",
   "phoneHint": "फ़ोन",
   "nameHint": "पूरा नाम",
-  "signIn": "दाखिल करना",
   "signUp": "साइन अप करें",
   "forgotPassword": "Forgot password?",
   "noAccountPrompt": "क्या आपके पास खाता नहीं है?",
@@ -36,7 +511,9 @@
   "homeGreeting": "वापस स्वागत है, {name}",
   "@homeGreeting": {
     "placeholders": {
-      "name": {}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "homeQuickActions": "त्वरित कार्रवाई",
@@ -50,11 +527,7 @@
   "profileEdit": "प्रोफ़ाइल संपादित करें",
   "profileMemberSince": "सदस्य",
   "editProfileTitle": "प्रोफ़ाइल संपादित करें",
-  "save": "बचाना",
   "changePhoto": "फोटो बदलें",
-  "settingsTitle": "सेटिंग्स",
-  "language": "Language",
-  "systemDefault": "सिस्टम डिफॉल्ट",
   "theme": "थीम",
   "themeLight": "रोशनी",
   "themeDark": "अँधेरा",
@@ -72,6 +545,5 @@
   "termsTitle": "सेवा की शर्तें",
   "termsBody": "यह सेवा की नकली शर्तों का पाठ है। वास्तविक सामग्री बाद में जोड़ी जाएगी.",
   "privacyTitle": "गोपनीयता नीति",
-  "logout": "लॉग आउट करें",
   "mockNotice": "मॉक डेटा - कोई एपीआई कनेक्शन नहीं"
 }

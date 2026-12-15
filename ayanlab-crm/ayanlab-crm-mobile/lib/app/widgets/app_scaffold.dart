@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../features/inbox/inbox_widgets.dart';
 import '../nav/app_drawer.dart';
 
 /// Page frame shared by all module screens: drawer, title, optional add action.
@@ -28,7 +29,7 @@ class ModuleScaffold extends StatelessWidget {
         iconTheme: IconThemeData(color: accent),
         actionsIconTheme: IconThemeData(color: accent),
         title: Text(title),
-        actions: actions,
+        actions: [...?actions, const InboxActions()],
       ),
       body: body,
       floatingActionButton: floatingAction,

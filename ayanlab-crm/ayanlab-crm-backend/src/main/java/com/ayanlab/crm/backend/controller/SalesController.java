@@ -144,6 +144,20 @@ public class SalesController extends CrmController {
 
     // ----- products -----
 
+    @GetMapping("/product-categories")
+    @RequirePermission("crm:products:read")
+    public ResponseEntity<ApiResponse<List<ProductCategory>>> listCategories(@ClientHeaders ClientHeadersPayload headers) {
+        return exec("list-product-categories", "GET", "/crm/api/product-categories", headers, null, products::categories);
+    }
+
+    @PostMapping("/product-categories")
+    @RequirePermission("crm:products:create")
+    public ResponseEntity<ApiResponse<ProductCategory>> createCategory(@ClientHeaders ClientHeadersPayload headers,
+                                                                       @RequestBody ProductCategoryRequest body) {
+        return exec("create-product-category", "POST", "/crm/api/product-categories", headers, body,
+                s -> products.createCategory(s, body));
+    }
+
     @GetMapping("/products")
     @RequirePermission("crm:products:read")
     public ResponseEntity<ApiResponse<List<Product>>> listProducts(@ClientHeaders ClientHeadersPayload headers,

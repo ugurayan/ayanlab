@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
+import '../../core/i18n/l10n_context.dart';
 import '../theme/app_theme.dart';
 
-/// Coloured circle with a glyph, used in drawers, lists and launcher tiles.
+/// Coloured circle with a glyph, used in lists and launcher tiles.
 class IconBubble extends StatelessWidget {
   final IconData icon;
   final Color color;
@@ -32,7 +34,7 @@ class Avatar extends StatelessWidget {
   Widget build(BuildContext context) {
     final child = CircleAvatar(
       radius: radius,
-      backgroundColor: color.withValues(alpha: 0.16),
+      backgroundColor: color.withValues(alpha: 0.12),
       child: Text(
         text.isEmpty ? '?' : text,
         style: TextStyle(color: color, fontWeight: FontWeight.w700, fontSize: radius * 0.7),
@@ -49,7 +51,7 @@ class Avatar extends StatelessWidget {
   }
 }
 
-/// Section label in the grey band style of the reference app.
+/// Section label in the grey band style used across record screens.
 class SectionLabel extends StatelessWidget {
   final String text;
   const SectionLabel(this.text, {super.key});
@@ -144,7 +146,10 @@ class FieldRow extends StatelessWidget {
         keyboardType: keyboard,
         maxLines: maxLines,
         minLines: 1,
-        validator: validator ?? (required ? (v) => (v == null || v.trim().isEmpty) ? '$label is required' : null : null),
+        validator: validator ??
+            (required
+                ? (v) => (v == null || v.trim().isEmpty) ? context.l10n.fieldRequired(label) : null
+                : null),
         decoration: InputDecoration(labelText: required ? '$label *' : label),
       ),
     );
@@ -214,17 +219,18 @@ class ErrorState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     return EmptyState(
       icon: Icons.cloud_off_outlined,
-      title: 'Something went wrong',
+      title: l.errorGeneric,
       message: message,
-      actionLabel: 'Try again',
+      actionLabel: l.tryAgain,
       onAction: onRetry,
     );
   }
 }
 
-/// Alphabet index on the right edge of long lists (A-Z), as in the reference contacts screen.
+/// Alphabet index on the right edge of long lists (A-Z).
 class AlphaIndex extends StatelessWidget {
   final ValueChanged<String> onLetter;
   final Color color;
@@ -314,25 +320,34 @@ class StaggeredFadeIn extends StatelessWidget {
   }
 }
 
-/// Money display with the currency code.
-String money(num value, [String currency = 'USD']) {
-  final s = value.toStringAsFixed(2);
-  final parts = s.split('.');
-  final whole = parts[0].replaceAllMapped(RegExp(r'(\d)(?=(\d{3})+$)'), (m) => '${m[1]},');
-  final symbol = switch (currency) {
-    'USD' => '\$',
-    'EUR' => '€',
-    'GBP' => '£',
-    'TRY' => '₺',
-    _ => '$currency ',
-  };
-  return '$symbol$whole.${parts[1]}';
+/// Locale for number and date formatting, falling back to English when intl has no data for it.
+String _formatLocale() {
+  final tag = Intl.getCurrentLocale();
+  try {
+    NumberFormat.decimalPattern(tag);
+    return tag;
+  } catch (_) {
+    return 'en_US';
+  }
 }
 
+/// Money display in the active locale, for example 1,234.50 USD or 1.234,50 € in German.
+String money(num value, [String currency = 'USD']) {
+  try {
+    return NumberFormat.simpleCurrency(locale: _formatLocale(), name: currency).format(value);
+  } catch (_) {
+    return '${NumberFormat.decimalPattern('en_US').format(value)} $currency';
+  }
+}
+
+/// Localized numeric date, for example 1/5/2026 in en-US or 05.01.2026 in Turkish.
 String shortDate(String? iso) {
   if (iso == null || iso.isEmpty) return '—';
   final d = DateTime.tryParse(iso);
   if (d == null) return iso;
-  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  return '${months[d.month - 1]} ${d.day}, ${d.year}';
+  try {
+    return DateFormat.yMd(_formatLocale()).format(d);
+  } catch (_) {
+    return iso;
+  }
 }

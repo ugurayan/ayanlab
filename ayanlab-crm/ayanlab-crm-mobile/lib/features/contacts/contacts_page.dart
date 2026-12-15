@@ -8,9 +8,10 @@ import '../../app/session/session.dart';
 import '../../app/theme/app_theme.dart';
 import '../../app/widgets/app_scaffold.dart';
 import '../../app/widgets/kit.dart';
+import '../../app/widgets/pickers.dart';
+import '../../core/i18n/l10n_context.dart';
 import '../access/access_rights_page.dart';
 import '../companies/companies_page.dart' show companyNameMap;
-import '../../app/widgets/pickers.dart';
 
 const _rowExtent = 68.0;
 
@@ -101,15 +102,16 @@ class _ContactsPageState extends State<ContactsPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     final visible = _visible;
     final canCreate = AppSession.instance.can('crm:contacts:create');
     return ModuleScaffold(
       moduleKey: 'contacts',
-      title: 'Contacts',
+      title: l.navContacts,
       accent: AppColors.contacts,
       actions: [
         IconButton(
-          tooltip: 'Search',
+          tooltip: l.search,
           icon: const Icon(Icons.search),
           onPressed: () => setState(() {
             _searching = !_searching;
@@ -117,13 +119,12 @@ class _ContactsPageState extends State<ContactsPage> {
           }),
         ),
         IconButton(
-          tooltip: 'Starred only',
+          tooltip: l.starredOnly,
           icon: Icon(_starredOnly ? Icons.filter_alt : Icons.filter_alt_outlined),
           onPressed: () => setState(() => _starredOnly = !_starredOnly),
         ),
-        if (canCreate) IconButton(tooltip: 'New contact', icon: const Icon(Icons.add), onPressed: _add),
+        if (canCreate) IconButton(tooltip: l.newContact, icon: const Icon(Icons.add), onPressed: _add),
       ],
-      floatingAction: null,
       body: Column(
         children: [
           AnimatedSize(
@@ -135,7 +136,7 @@ class _ContactsPageState extends State<ContactsPage> {
                       autofocus: true,
                       onChanged: (v) => setState(() => _query = v),
                       decoration: InputDecoration(
-                        hintText: 'Name, title, company or email',
+                        hintText: l.searchContactsHint,
                         prefixIcon: const Icon(Icons.search),
                         filled: true,
                         fillColor: AppColors.surface,
@@ -145,7 +146,7 @@ class _ContactsPageState extends State<ContactsPage> {
                   )
                 : const SizedBox.shrink(),
           ),
-          const SectionLabel('All'),
+          SectionLabel(l.all),
           Expanded(
             child: _loading && _contacts.isEmpty
                 ? const Center(child: CircularProgressIndicator())
@@ -154,9 +155,9 @@ class _ContactsPageState extends State<ContactsPage> {
                     : visible.isEmpty
                         ? EmptyState(
                             icon: Icons.person_outline,
-                            title: _contacts.isEmpty ? 'No contacts yet' : 'No matches',
-                            message: _contacts.isEmpty ? 'Add your first contact to start tracking people.' : null,
-                            actionLabel: _contacts.isEmpty && canCreate ? 'Add contact' : null,
+                            title: _contacts.isEmpty ? l.noContacts : l.noMatches,
+                            message: _contacts.isEmpty ? l.addFirstContact : null,
+                            actionLabel: _contacts.isEmpty && canCreate ? l.addContact : null,
                             onAction: _add,
                           )
                         : Stack(
@@ -209,20 +210,21 @@ class _ContactRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     return RecordTile(
       leading: Avatar(
         text: Avatar.initialsOf(contact.fullName),
         color: AppColors.contacts,
         heroTag: 'contact-${contact.id}',
       ),
-      title: contact.fullName.isEmpty ? '(no name)' : contact.fullName,
+      title: contact.fullName.isEmpty ? l.noName : contact.fullName,
       subtitle: [contact.jobTitle, companyName].where((s) => s != null && s.isNotEmpty).join(' · '),
       onTap: onOpen,
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           IconButton(
-            tooltip: contact.starred ? 'Unstar' : 'Star',
+            tooltip: contact.starred ? l.unstar : l.star,
             icon: Icon(contact.starred ? Icons.star : Icons.star_border,
                 color: contact.starred ? AppColors.quotes : AppColors.muted),
             onPressed: onStar,
@@ -270,17 +272,18 @@ class _ContactDetailPageState extends State<ContactDetailPage> {
   }
 
   Future<void> _delete() async {
+    final l = context.l10n;
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Delete contact?'),
-        content: Text('${_c.fullName} will be removed from the CRM.'),
+        title: Text(l.deleteContactTitle),
+        content: Text(l.contactWillBeRemoved(_c.fullName)),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: AppColors.danger),
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Delete'),
+            child: Text(l.delete),
           ),
         ],
       ),
@@ -296,6 +299,7 @@ class _ContactDetailPageState extends State<ContactDetailPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     final session = AppSession.instance;
     final canEdit = session.can('crm:contacts:update');
     final canDelete = session.can('crm:contacts:delete');
@@ -304,13 +308,12 @@ class _ContactDetailPageState extends State<ContactDetailPage> {
       onPopInvokedWithResult: (didPop, _) {},
       child: Scaffold(
         appBar: AppBar(
-          leading: BackButton(color: AppColors.contacts, onPressed: () => Navigator.pop(context, _changed)),
-          iconTheme: const IconThemeData(color: AppColors.contacts),
-          title: const Text('Contact'),
+          leading: BackButton(color: AppColors.brand, onPressed: () => Navigator.pop(context, _changed)),
+          title: Text(l.contactTitle),
           actions: [
             if (canEdit)
               IconButton(
-                tooltip: _c.starred ? 'Unstar' : 'Star',
+                tooltip: _c.starred ? l.unstar : l.star,
                 icon: Icon(_c.starred ? Icons.star : Icons.star_border, color: AppColors.quotes),
                 onPressed: () async {
                   await CrmRepo.setStarred(_c.id, !_c.starred);
@@ -318,8 +321,8 @@ class _ContactDetailPageState extends State<ContactDetailPage> {
                   _changed = true;
                 },
               ),
-            if (canEdit) IconButton(tooltip: 'Edit', icon: const Icon(Icons.edit_outlined), onPressed: _edit),
-            if (canDelete) IconButton(tooltip: 'Delete', icon: const Icon(Icons.delete_outline), onPressed: _delete),
+            if (canEdit) IconButton(tooltip: l.edit, icon: const Icon(Icons.edit_outlined), onPressed: _edit),
+            if (canDelete) IconButton(tooltip: l.delete, icon: const Icon(Icons.delete_outline), onPressed: _delete),
           ],
         ),
         body: ListView(
@@ -341,28 +344,28 @@ class _ContactDetailPageState extends State<ContactDetailPage> {
                   if (_companyName != null)
                     Padding(
                       padding: const EdgeInsets.only(top: 4),
-                      child: Text(_companyName!, style: const TextStyle(color: AppColors.companies, fontWeight: FontWeight.w600)),
+                      child: Text(_companyName!, style: const TextStyle(color: AppColors.brand, fontWeight: FontWeight.w600)),
                     ),
                 ],
               ),
             ),
-            const SectionLabel('Contact'),
-            _DetailRow(icon: Icons.mail_outline, label: 'Email', value: _c.email),
-            _DetailRow(icon: Icons.smartphone_outlined, label: 'Mobile', value: _c.mobile),
-            _DetailRow(icon: Icons.chat_bubble_outline, label: 'WhatsApp', value: _c.whatsapp),
-            _DetailRow(icon: Icons.call_outlined, label: 'Work phone', value: _c.workPhone),
-            _DetailRow(icon: Icons.print_outlined, label: 'Work fax', value: _c.fax),
-            _DetailRow(icon: Icons.language, label: 'Website', value: _c.website),
-            const SectionLabel('Address'),
-            _DetailRow(icon: Icons.place_outlined, label: 'Business address', value: _address(_c)),
-            const SectionLabel('Other information'),
-            _DetailRow(icon: Icons.payments_outlined, label: 'Payment due days',
+            SectionLabel(l.sectionContact),
+            _DetailRow(icon: Icons.mail_outline, label: l.fieldEmail, value: _c.email),
+            _DetailRow(icon: Icons.smartphone_outlined, label: l.fieldMobilePhone, value: _c.mobile),
+            _DetailRow(icon: Icons.chat_bubble_outline, label: l.fieldWhatsapp, value: _c.whatsapp),
+            _DetailRow(icon: Icons.call_outlined, label: l.fieldWorkPhone, value: _c.workPhone),
+            _DetailRow(icon: Icons.print_outlined, label: l.fieldWorkFax, value: _c.fax),
+            _DetailRow(icon: Icons.language, label: l.fieldWebsite, value: _c.website),
+            SectionLabel(l.sectionAddress),
+            _DetailRow(icon: Icons.place_outlined, label: l.fieldBusinessAddress, value: _address(_c)),
+            SectionLabel(l.sectionOtherInfo),
+            _DetailRow(icon: Icons.payments_outlined, label: l.fieldPaymentDueDays,
                 value: _c.paymentDueDays?.toString()),
-            _DetailRow(icon: Icons.notes_outlined, label: 'Description', value: _c.description),
-            const SectionLabel('Access rights'),
+            _DetailRow(icon: Icons.notes_outlined, label: l.fieldDescription, value: _c.description),
+            SectionLabel(l.sectionAccessRights),
             ListTile(
               leading: const Icon(Icons.lock_outline, color: AppColors.access),
-              title: const Text('Who may access this record?'),
+              title: Text(l.whoMayAccess),
               trailing: const Icon(Icons.chevron_right, color: AppColors.muted),
               onTap: () => Navigator.of(context).push(slideRoute(
                 AccessRightsPage(recordType: 'contact', recordId: _c.id, title: _c.fullName),
@@ -420,7 +423,7 @@ class _DetailRow extends StatelessWidget {
   }
 }
 
-/// Create or edit a contact, laid out like the reference "New Contact" form.
+/// Create or edit a contact, with sections for name, contact details and address.
 class ContactFormPage extends StatefulWidget {
   final Contact? existing;
   const ContactFormPage({super.key, this.existing});
@@ -513,21 +516,22 @@ class _ContactFormPageState extends State<ContactFormPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     final editing = widget.existing != null;
     return Scaffold(
       appBar: AppBar(
         leading: TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel', style: TextStyle(color: AppColors.contacts)),
+          child: Text(l.cancel, style: const TextStyle(color: AppColors.brand)),
         ),
         leadingWidth: 96,
-        title: Text(editing ? 'Edit contact' : 'New contact'),
+        title: Text(editing ? l.editContact : l.newContact),
         actions: [
           TextButton(
             onPressed: _saving ? null : _save,
             child: _saving
                 ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                : const Text('Save', style: TextStyle(color: AppColors.contacts, fontWeight: FontWeight.w700)),
+                : Text(l.save, style: const TextStyle(color: AppColors.brand, fontWeight: FontWeight.w700)),
           ),
         ],
       ),
@@ -536,12 +540,12 @@ class _ContactFormPageState extends State<ContactFormPage> {
         child: ListView(
           padding: const EdgeInsets.only(bottom: 40),
           children: [
-            const SectionLabel('Name'),
-            FieldRow(controller: _first, label: 'First name', required: true),
-            FieldRow(controller: _last, label: 'Last name', required: true),
-            FieldRow(controller: _title, label: 'Job title'),
+            SectionLabel(l.sectionName),
+            FieldRow(controller: _first, label: l.fieldFirstName, required: true),
+            FieldRow(controller: _last, label: l.fieldLastName, required: true),
+            FieldRow(controller: _title, label: l.fieldJobTitle),
             FormRow(
-              label: 'Company',
+              label: l.fieldCompany,
               value: _companyName,
               showChevron: true,
               onTap: () async {
@@ -549,7 +553,7 @@ class _ContactFormPageState extends State<ContactFormPage> {
                 if (!context.mounted) return;
                 final picked = await pickFromList<Company>(
                   context,
-                  title: 'Company',
+                  title: l.fieldCompany,
                   items: companies,
                   labelOf: (c) => c.name,
                   idOf: (c) => c.id,
@@ -561,33 +565,31 @@ class _ContactFormPageState extends State<ContactFormPage> {
                     _companyId = picked.id;
                     _companyName = picked.name;
                   });
-                } else if (picked == null && _companyId != null) {
-                  // Cleared or dismissed: keep the current value unless the user chose "None".
                 }
               },
             ),
-            const SectionLabel('Contact details'),
-            FieldRow(controller: _email, label: 'Email', keyboard: TextInputType.emailAddress),
-            FieldRow(controller: _mobile, label: 'Mobile phone', keyboard: TextInputType.phone),
-            FieldRow(controller: _whatsapp, label: 'WhatsApp', keyboard: TextInputType.phone),
-            FieldRow(controller: _workPhone, label: 'Work phone', keyboard: TextInputType.phone),
-            FieldRow(controller: _fax, label: 'Work fax', keyboard: TextInputType.phone),
-            FieldRow(controller: _website, label: 'Website', keyboard: TextInputType.url),
-            const SectionLabel('Business address'),
-            FieldRow(controller: _address, label: 'Address line'),
-            FieldRow(controller: _city, label: 'City'),
-            FieldRow(controller: _state, label: 'State / region'),
-            FieldRow(controller: _postal, label: 'Postal code'),
-            FieldRow(controller: _country, label: 'Country'),
-            const SectionLabel('Other information'),
-            FieldRow(controller: _dueDays, label: 'Payment due days', keyboard: TextInputType.number),
-            FieldRow(controller: _description, label: 'Description', maxLines: 3),
-            SwitchRow(label: 'Starred', value: _starred, onChanged: (v) => setState(() => _starred = v)),
+            SectionLabel(l.sectionContactDetails),
+            FieldRow(controller: _email, label: l.fieldEmail, keyboard: TextInputType.emailAddress),
+            FieldRow(controller: _mobile, label: l.fieldMobilePhone, keyboard: TextInputType.phone),
+            FieldRow(controller: _whatsapp, label: l.fieldWhatsapp, keyboard: TextInputType.phone),
+            FieldRow(controller: _workPhone, label: l.fieldWorkPhone, keyboard: TextInputType.phone),
+            FieldRow(controller: _fax, label: l.fieldWorkFax, keyboard: TextInputType.phone),
+            FieldRow(controller: _website, label: l.fieldWebsite, keyboard: TextInputType.url),
+            SectionLabel(l.sectionBusinessAddress),
+            FieldRow(controller: _address, label: l.fieldAddressLine),
+            FieldRow(controller: _city, label: l.fieldCity),
+            FieldRow(controller: _state, label: l.fieldStateRegion),
+            FieldRow(controller: _postal, label: l.fieldPostalCode),
+            FieldRow(controller: _country, label: l.fieldCountry),
+            SectionLabel(l.sectionOtherInfo),
+            FieldRow(controller: _dueDays, label: l.fieldPaymentDueDays, keyboard: TextInputType.number),
+            FieldRow(controller: _description, label: l.fieldDescription, maxLines: 3),
+            SwitchRow(label: l.starred, value: _starred, onChanged: (v) => setState(() => _starred = v)),
             if (editing) ...[
-              const SectionLabel('Access rights'),
+              SectionLabel(l.sectionAccessRights),
               ListTile(
                 leading: const Icon(Icons.lock_outline, color: AppColors.access),
-                title: const Text('Who may access this record?'),
+                title: Text(l.whoMayAccess),
                 trailing: const Icon(Icons.chevron_right, color: AppColors.muted),
                 onTap: () => Navigator.of(context).push(slideRoute(
                   AccessRightsPage(recordType: 'contact', recordId: widget.existing!.id, title: widget.existing!.fullName),

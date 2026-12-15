@@ -23,6 +23,22 @@ public class Product extends CrmBaseEntity {
     @Column(nullable = false, length = 200)
     private String name;
 
+    @Column(length = 120)
+    private String brand;
+
+    @Column(length = 120)
+    private String model;
+
+    /** Unit of measure, e.g. pcs, m2, hour. */
+    @Column(length = 40)
+    private String measurementUnit;
+
+    /** Optional product category (crm_product_category). */
+    private UUID categoryId;
+
+    /** Product image stored as a record attachment (RecordType PRODUCT). */
+    private UUID imageAttachmentId;
+
     @Column(precision = 14, scale = 2)
     private BigDecimal unitPrice = BigDecimal.ZERO;
 

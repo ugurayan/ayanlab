@@ -1,6 +1,482 @@
 {
   "@@locale": "bn",
-  "appName": "আয়ানল্যাব সিআরএম",
+  "appName": "অয়ানল্যাব সিআরএম",
+  "loginTagline": "বিক্রয়, পরিচিতি এবং উদ্ধৃতি এক জায়গায়",
+  "fieldEmail": "ইমেইল",
+  "fieldPassword": "পাসওয়ার্ড",
+  "enterValidEmail": "একটি বৈধ ইমেল লিখুন",
+  "enterPassword": "আপনার পাসওয়ার্ড দিন",
+  "signIn": "সাইন ইন করুন",
+  "demoAccounts": "ডেমো অ্যাকাউন্ট",
+  "language": "Language",
+  "systemDefault": "সিস্টেম ডিফল্ট",
+  "logout": "লগ আউট করুন",
+  "fieldRequired": "{label} প্রয়োজন",
+  "@fieldRequired": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "drawerSearch": "Search",
+  "roleMember": "সদস্য",
+  "navHome": "বাড়ি",
+  "navQuotes": "উদ্ধৃতি",
+  "navOrders": "গ্রাহকের অর্ডার",
+  "navOpportunities": "সুযোগ",
+  "navLeads": "লিডস",
+  "navContracts": "চুক্তি",
+  "navContacts": "যোগাযোগ",
+  "navCompanies": "কোম্পানি",
+  "navProducts": "পণ্য",
+  "navTags": "ট্যাগ",
+  "navActivities": "ক্রিয়াকলাপ",
+  "navFeed": "নিউজ ফিড",
+  "navGoals": "লক্ষ্য",
+  "navTickets": "হেল্প ডেস্ক",
+  "navForms": "ফর্ম",
+  "navUsers": "ব্যবহারকারীদের",
+  "navDepartments": "বিভাগ",
+  "navAccessProfiles": "প্রোফাইল অ্যাক্সেস করুন",
+  "navSettings": "সেটিংস",
+  "groupOverview": "ওভারভিউ",
+  "groupSales": "Sales",
+  "groupDatabase": "ডাটাবেস",
+  "groupWorkspace": "ওয়ার্কস্পেস",
+  "groupService": "পরিষেবা",
+  "groupGeneral": "সাধারণ",
+  "groupOther": "অন্যান্য",
+  "homeHello": "হ্যালো, {name}",
+  "@homeHello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeFullAccess": "Full access · {role}",
+  "@homeFullAccess": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "homeRestricted": "আপনার অ্যাক্সেস প্রোফাইলে {count} মডিউল",
+  "@homeRestricted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeYourModules": "আপনার মডিউল",
+  "homeNoModules": "আপনার অ্যাক্সেস প্রোফাইলে এখনও কোনো মডিউল অন্তর্ভুক্ত করা হয়নি। আপনার কোম্পানির প্রশাসককে জিজ্ঞাসা করুন।",
+  "refresh": "রিফ্রেশ",
+  "kpiOpenPipeline": "খোলা পাইপলাইন",
+  "kpiWeighted": "ওজনযুক্ত পাইপলাইন",
+  "kpiWon": "জিতের মান",
+  "kpiOpenQuotes": "খোলা উদ্ধৃতি",
+  "kpiOrdersMonth": "এই মাসে অর্ডার করুন",
+  "kpiContacts": "যোগাযোগ",
+  "errorGeneric": "কিছু ভুল হয়েছে",
+  "tryAgain": "আবার চেষ্টা করুন",
+  "errorNoServer": "সার্ভারে পৌঁছানো যাচ্ছে না। ব্যাকএন্ড চলছে কিনা চেক করুন।",
+  "errorNoPermission": "আপনার অ্যাক্সেস প্রোফাইল এই কর্মের অনুমতি দেয় না।",
+  "errorRequestFailed": "অনুরোধ ব্যর্থ হয়েছে ({code})।",
+  "@errorRequestFailed": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingHere": "এখানে এখনো কিছুই নেই",
+  "noMatches": "No matches",
+  "untitled": "(শিরোনামহীন)",
+  "noName": "(নাম নেই)",
+  "all": "সমস্ত",
+  "search": "Search",
+  "save": "সংরক্ষণ করুন",
+  "cancel": "বাতিল করুন",
+  "delete": "মুছুন",
+  "edit": "সম্পাদনা করুন",
+  "add": "যোগ করুন",
+  "done": "Done",
+  "none": "কোনোটিই নয়",
+  "nothingFound": "কিছুই পাওয়া যায়নি",
+  "yes": "হ্যাঁ",
+  "no": "না",
+  "inactive": "নিষ্ক্রিয়",
+  "published": "প্রকাশিত",
+  "draft": "খসড়া",
+  "star": "তারা",
+  "unstar": "আনস্টার",
+  "starred": "Starred",
+  "starredOnly": "শুধু তারকাচিহ্নিত",
+  "send": "Send",
+  "manageTags": "ট্যাগ পরিচালনা করুন",
+  "settingsTitle": "সেটিংস",
+  "settingsAccess": "অ্যাক্সেস",
+  "settingsAccessFull": "আপনার ভূমিকার জন্য সম্পূর্ণ অ্যাক্সেস\nআপনার অ্যাক্সেস প্রোফাইলের মাধ্যমে ⟦7⟧⟪0⟫ মডিউল",
+  "settingsAccessProfile": "আপনার অ্যাক্সেস প্রোফাইলের মাধ্যমে {count} মডিউল",
+  "@settingsAccessProfile": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sectionAccounts": "অ্যাকাউন্ট",
+  "sectionNotes": "Notes",
+  "sectionOther": "অন্যান্য",
+  "addLocationToNotes": "নোটে অবস্থান যোগ করুন",
+  "sendFeedback": "প্রতিক্রিয়া পাঠান",
+  "notificationSettings": "বিজ্ঞপ্তি সেটিংস",
+  "notificationSettingsHint": "বিজ্ঞপ্তি পেতে, iOS সেটিংস অ্যাপে ayanlab CRM-এর জন্য বিজ্ঞপ্তির অনুমতি দিন।",
+  "feedbackTitle": "প্রতিক্রিয়া",
+  "feedbackHint": "এখানে আপনার মন্তব্য লিখুন।",
+  "feedbackSent": "ধন্যবাদ — প্রতিক্রিয়া পাঠানো হয়েছে",
+  "sectionAccessRights": "অ্যাক্সেসের অধিকার",
+  "whoMayAccess": "কে এই রেকর্ড অ্যাক্সেস করতে পারে?",
+  "sectionOtherInfo": "অন্যান্য তথ্য",
+  "sectionAddress": "ঠিকানা",
+  "sectionLocation": "Location",
+  "sectionCustomer": "গ্রাহক",
+  "sectionName": "নাম",
+  "sectionContact": "যোগাযোগ",
+  "sectionContactDetails": "যোগাযোগের বিশদ বিবরণ",
+  "sectionBusinessAddress": "ব্যবসায়িক ঠিকানা",
+  "sectionCompany": "Company",
+  "sectionProduct": "পণ্য",
+  "sectionProfile": "প্রোফাইল",
+  "sectionPeople": "মানুষ",
+  "sectionOrders": "অর্ডার",
+  "sectionOrderItems": "অর্ডার আইটেম",
+  "sectionOpportunity": "সুযোগ",
+  "sectionTotalPrice": "মোট দাম",
+  "fieldName": "নাম",
+  "fieldDescription": "বর্ণনা",
+  "fieldNotes": "Notes",
+  "fieldSubject": "Subject",
+  "fieldQuantity": "পরিমাণ",
+  "fieldUnitPrice": "ইউনিট মূল্য",
+  "fieldProduct": "পণ্য",
+  "fieldCompany": "Company",
+  "fieldCustomer": "গ্রাহক",
+  "fieldPrimaryContact": "প্রাথমিক যোগাযোগ",
+  "fieldCurrency": "Currency",
+  "fieldStatus": "স্ট্যাটাস",
+  "fieldStage": "মঞ্চ",
+  "fieldDetails": "বিস্তারিত",
+  "fieldProbability": "সম্ভাবনা",
+  "fieldCity": "শহর",
+  "fieldCountry": "দেশ",
+  "fieldPostalCode": "পোস্টাল কোড",
+  "fieldStateRegion": "রাজ্য/অঞ্চল",
+  "fieldWebsite": "ওয়েবসাইট",
+  "fieldWorkPhone": "কাজের ফোন",
+  "fieldMobilePhone": "মোবাইল ফোন",
+  "fieldFax": "ফ্যাক্স",
+  "fieldAddress": "ঠিকানা",
+  "fieldAddressLine": "ঠিকানা লাইন",
+  "fieldBusinessAddress": "ব্যবসায়িক ঠিকানা",
+  "fieldBusinessEmail": "ব্যবসায়িক ই-মেইল",
+  "fieldPaymentDueDays": "পেমেন্টের বাকি দিন",
+  "fieldCodeOptional": "কোড (ঐচ্ছিক)",
+  "fieldActive": "সক্রিয়",
+  "fieldSku": "SKU",
+  "fieldTaxRate": "করের হার %",
+  "fieldTaxNo": "ট্যাক্স নম্বর",
+  "fieldTradingName": "ট্রেডিং নাম",
+  "fieldCompanyName": "Company name",
+  "fieldWhatsapp": "WhatsApp",
+  "fieldWorkFax": "ওয়ার্ক ফ্যাক্স",
+  "fieldFirstName": "প্রথম নাম",
+  "fieldLastName": "পদবি",
+  "fieldJobTitle": "Job title",
+  "fieldDueDate": "Due date",
+  "fieldOrderDate": "অর্ডারের তারিখ",
+  "fieldExpectedAmount": "প্রত্যাশিত পরিমাণ",
+  "fieldExpectedClosingDate": "প্রত্যাশিত শেষ তারিখ",
+  "fieldOpportunityName": "সুযোগের নাম",
+  "fieldRelatedOpportunity": "সম্পর্কিত সুযোগ",
+  "fieldDiscount": "ছাড়",
+  "fieldDiscountType": "ছাড়ের ধরন",
+  "fieldPricesAre": "মূল্য",
+  "priceExclTax": "Excl. ট্যাক্স",
+  "priceInclTax": "অন্তর্ভুক্ত। ট্যাক্স",
+  "discountPercent": "%",
+  "discountAmount": "Amount",
+  "labelSubtotal": "সাবটোটাল",
+  "labelEstimatedTotal": "আনুমানিক মোট",
+  "taxNotice": "ট্যাক্স এবং চূড়ান্ত মোট সার্ভার দ্বারা পুনঃগণনা করা হয় যখন আপনি সংরক্ষণ করেন।",
+  "statOpen": "Open",
+  "statOpenValue": "খোলা মান",
+  "fullAccess": "সম্পূর্ণ অ্যাক্সেস",
+  "fullAccessHint": "প্রতিটি মডিউল ভূমিকার অনুমতি দেয়",
+  "profileFallback": "প্রোফাইল",
+  "ownerLabel": "মালিক",
+  "recordLabel": "রেকর্ড",
+  "accessRightsTitle": "অ্যাক্সেসের অধিকার",
+  "editors": "সম্পাদক",
+  "readers": "পাঠক",
+  "allUsers": "সকল ব্যবহারকারী",
+  "chooseCustomerFirst": "প্রথমে একজন গ্রাহক বেছে নিন",
+  "chooseProduct": "একটি পণ্য চয়ন করুন",
+  "chooseProductOptional": "ঐচ্ছিক — অথবা নিচে একটি কাস্টম আইটেম টাইপ করুন",
+  "addItem": "আইটেম যোগ করুন",
+  "itemLabel": "আইটেম",
+  "addNewItem": "নতুন আইটেম যোগ করুন",
+  "addNewTitle": "নতুন শিরোনাম যোগ করুন",
+  "sectionTitle": "বিভাগের শিরোনাম",
+  "sectionTitleHint": "উদাঃ ইনস্টলেশন",
+  "detailContact": "যোগাযোগ",
+  "detailEmail": "ইমেইল",
+  "detailPhone": "ফোন",
+  "detailSource": "সূত্র",
+  "detailRating": "রেটিং",
+  "detailEstimatedValue": "আনুমানিক মান",
+  "detailStatus": "স্ট্যাটাস",
+  "detailType": "প্রকার",
+  "detailDue": "দেওয়া",
+  "detailDurationMinutes": "সময়কাল (মিনিট)",
+  "detailNotes": "Notes",
+  "detailPriority": "Priority",
+  "detailCategory": "Category",
+  "detailDescription": "বর্ণনা",
+  "detailStart": "Start",
+  "detailEnd": "End",
+  "detailValue": "মান",
+  "detailMetric": "মেট্রিক",
+  "detailPeriod": "পিরিয়ড",
+  "detailTarget": "টার্গেট",
+  "detailActive": "সক্রিয়",
+  "detailPublished": "প্রকাশিত",
+  "detailPosted": "পোস্ট করা হয়েছে",
+  "detailMessage": "Message",
+  "likesCount": "{count} লাইক",
+  "@likesCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "commentsCount": "{count} মন্তব্য",
+  "@commentsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "newCompany": "নতুন কোম্পানি",
+  "editCompany": "সম্পাদনা কোম্পানি",
+  "noCompanies": "এখনও কোন কোম্পানি নেই",
+  "searchCompanies": "অনুসন্ধান কোম্পানি",
+  "deleteCompanyTitle": "কোম্পানী মুছবেন?",
+  "companyWillBeRemoved": "{name} সরানো হবে।",
+  "@companyWillBeRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companyLogo": "কোম্পানীর লোগো",
+  "publishToFeed": "এটি নিউজ ফিডে প্রকাশ করুন",
+  "newContact": "নতুন পরিচিতি",
+  "editContact": "পরিচিতি সম্পাদনা করুন",
+  "addContact": "পরিচিতি যোগ করুন",
+  "noContacts": "এখনও কোন পরিচিতি নেই",
+  "addFirstContact": "লোকদের ট্র্যাকিং শুরু করতে আপনার প্রথম পরিচিতি যোগ করুন।",
+  "searchContactsHint": "নাম, শিরোনাম, কোম্পানি বা ইমেল",
+  "contactTitle": "যোগাযোগ",
+  "deleteContactTitle": "পরিচিতি মুছবেন?",
+  "contactWillBeRemoved": "{name} CRM থেকে সরানো হবে।",
+  "@contactWillBeRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "newQuote": "নতুন উদ্ধৃতি",
+  "addNewQuote": "নতুন উদ্ধৃতি যোগ করুন",
+  "noQuotesFound": "কোন উদ্ধৃতি পাওয়া যায়নি।",
+  "quoteFallback": "উদ্ধৃতি",
+  "editQuote": "উদ্ধৃতি সম্পাদনা করুন",
+  "createQuote": "উদ্ধৃতি তৈরি করুন",
+  "quoteNeedsRelated": "একটি উদ্ধৃতির জন্য একটি সম্পর্কিত সুযোগ এবং একজন গ্রাহক প্রয়োজন৷",
+  "statusAll": "সমস্ত",
+  "statusDraft": "খসড়া",
+  "statusSent": "Sent",
+  "statusAccepted": "স্বীকৃত",
+  "statusRejected": "প্রত্যাখ্যাত",
+  "statusExpired": "মেয়াদ শেষ",
+  "newOrder": "নতুন অর্ডার",
+  "openOrders": "ওপেন অর্ডার",
+  "allOrders": "সমস্ত অর্ডার",
+  "noOrdersHere": "এখানে কোন অর্ডার নেই",
+  "ordersEmptyHint": "একটি উদ্ধৃতি গৃহীত বা সরাসরি তৈরি হয়ে গেলে অর্ডারগুলি এখানে উপস্থিত হয়৷",
+  "orderFallback": "অর্ডার",
+  "newCustomerOrder": "নতুন গ্রাহকের অর্ডার",
+  "statusNew": "নতুন",
+  "statusConfirmed": "নিশ্চিত",
+  "statusShipped": "পাঠানো হয়েছে",
+  "statusClosed": "Closed",
+  "statusCancelled": "বাতিল করা হয়েছে",
+  "newOpportunity": "নতুন সুযোগ",
+  "noOpportunities": "এখনো কোনো সুযোগ নেই",
+  "opportunitiesEmptyHint": "সুযোগ আপনার বিক্রয় পর্যায়ের মাধ্যমে ট্র্যাক ডিল.",
+  "editOpportunity": "সম্পাদনার সুযোগ",
+  "createOpportunity": "সুযোগ তৈরি করুন",
+  "currencyUsd": "US ডলার",
+  "currencyEur": "ইউরো",
+  "currencyGbp": "ব্রিটিশ পাউন্ড",
+  "currencyTry": "তুর্কি লিরা",
+  "newProduct": "নতুন পণ্য",
+  "editProduct": "পণ্য সম্পাদনা করুন",
+  "noProducts": "এখনও কোন পণ্য নেই",
+  "productSearchHint": "নাম বা SKU",
+  "tagInputHint": "এখানে একটি ট্যাগ টাইপ করুন এবং রিটার্ন ট্যাপ করুন",
+  "noTags": "এখনও কোন ট্যাগ নেই",
+  "tagsEmptyHint": "ট্যাগ আপনাকে পরিচিতি, কোম্পানি এবং ডিল গ্রুপ করতে সাহায্য করে।",
+  "newProfile": "নতুন প্রোফাইল",
+  "editProfile": "প্রোফাইল সম্পাদনা করুন",
+  "noAccessProfiles": "কোন অ্যাক্সেস প্রোফাইল নেই",
+  "accessProfilesEmptyHint": "প্রোফাইল ব্যতীত একজন ব্যবহারকারী প্রত্যেকটি মডিউল দেখে তাদের ভূমিকার অনুমতি দেয়৷",
+  "chooseAtLeastOneModule": "অন্তত একটি মডিউল বেছে নিন",
+  "profileSummary": "{modules} মডিউল · {members} সদস্য",
+  "@profileSummary": {
+    "placeholders": {
+      "modules": {
+        "type": "String"
+      },
+      "members": {
+        "type": "String"
+      }
+    }
+  },
+  "newDepartment": "নতুন বিভাগ",
+  "editDepartment": "সম্পাদনা বিভাগ",
+  "noDepartments": "এখনও কোন বিভাগ নেই",
+  "noUsers": "এখনও কোন ব্যবহারকারী নেই",
+  "usersEmptyHint": "ব্যবহারকারীরা প্ল্যাটফর্ম সাইন-আপের মাধ্যমে যোগদান করে এবং এখানে উপস্থিত হয়।",
+  "usersTapHint": "একজন ব্যবহারকারীর অ্যাক্সেস প্রোফাইল পরিবর্তন করতে ট্যাপ করুন যা তাদের মডিউল সীমিত করে।\n⟪0⟫ এর জন্য ⟦24⟧অ্যাক্সেস প্রোফাইল",
+  "accessProfileFor": "{name} এর জন্য প্রোফাইল অ্যাক্সেস করুন",
+  "@accessProfileFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "actNewActivity": "নতুন কার্যকলাপ",
+  "actType": "কার্যকলাপের ধরন",
+  "actKindTask": "টাস্ক",
+  "actKindCall": "কল করুন",
+  "actKindMeeting": "মিটিং",
+  "actKindVisit": "ভিজিট করুন",
+  "actKindEvent": "Event",
+  "actKindOther": "অন্যান্য",
+  "actSubject": "Subject",
+  "actSubjectRequired": "বিষয় আবশ্যক।",
+  "actDetails": "বিস্তারিত",
+  "actAssignedTo": "এ অ্যাসাইন করা হয়েছে",
+  "actAssigneeRequired": "অন্তত একজন অ্যাসাইনি বেছে নিন।",
+  "actNoMembers": "কোন দলের সদস্য উপলব্ধ নেই. কার্যকলাপ আপনাকে বরাদ্দ করা হবে.",
+  "actScheduledStart": "নির্ধারিত শুরু",
+  "actShowTime": "দিনের সময় দেখান",
+  "actDueDate": "Due date",
+  "actRepeat": "পুনরাবৃত্তি করুন",
+  "actRepeatNone": "পুনরাবৃত্তি করবেন না",
+  "actRepeatDaily": "প্রতিদিন",
+  "actRepeatWeekly": "সাপ্তাহিক",
+  "actRepeatMonthly": "মাসিক",
+  "actRepeatYearly": "বার্ষিক",
+  "actPrimaryRelation": "প্রাথমিক সম্পর্ক (গ্রাহক)",
+  "actCompanyBadge": "Company",
+  "actContactBadge": "যোগাযোগ",
+  "actSeparatePerRelation": "প্রতিটি প্রাথমিক সম্পর্কের জন্য পৃথক কার্যকলাপ তৈরি করুন",
+  "actChecklist": "চেকলিস্ট",
+  "actChecklistHint": "একটি চেকলিস্ট আইটেম যোগ করুন",
+  "actAddItem": "যোগ করুন",
+  "actRelations": "সম্পর্ক",
+  "actRelationCount": "{count} লিঙ্ক করা হয়েছে",
+  "@actRelationCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "actSaved": "ক্রিয়াকলাপ সংরক্ষিত।",
+  "prodBrand": "ব্র্যান্ড",
+  "prodModel": "মডেল",
+  "prodMeasurementUnit": "পরিমাপ ইউনিট",
+  "prodCategory": "পণ্য বিভাগ",
+  "prodNoCategory": "কোন বিভাগ নেই",
+  "prodCreateCategory": "একটি নতুন পণ্য বিভাগ তৈরি করুন",
+  "prodNewCategoryName": "শ্রেণীর নাম",
+  "prodImageNote": "পণ্যের ছবি ওয়েব অ্যাপে যোগ করা হয়েছে।",
+  "presenceAvailable": "উপলব্ধ",
+  "presenceBusy": "ব্যস্ত",
+  "presenceInMeeting": "মিটিং এ",
+  "presenceNotAvailable": "উপলব্ধ নয়",
+  "presenceSetStatus": "আপনার স্ট্যাটাস সেট করুন",
+  "presenceSoundHint": "চ্যাট সাউন্ড তখনই বাজবে যখন আপনার স্ট্যাটাস পাওয়া যায়।",
+  "inboxNotifications": "Notifications",
+  "inboxNoNotifications": "কোন নতুন বিজ্ঞপ্তি নেই।",
+  "inboxMarkRead": "পঠিত হিসাবে চিহ্নিত করুন",
+  "inboxMarkAllRead": "পঠিত হিসাবে চিহ্নিত করুন",
+  "inboxExpiresOn": "{date} পর্যন্ত দেখানো হয়েছে",
+  "@inboxExpiresOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxChat": "চ্যাট",
+  "inboxTeam": "Team",
+  "inboxMailbox": "Mailbox",
+  "inboxOnline": "অনলাইন",
+  "inboxOffline": "অফলাইন",
+  "inboxNoColleagues": "এখনও কোন সহকর্মীর সাথে চ্যাট করার জন্য নেই৷",
+  "inboxChatHint": "একটি বার্তা লিখুন...",
+  "inboxSend": "Send",
+  "inboxNoMessages": "এখনও কোন বার্তা নেই।",
+  "inboxFolderInbox": "ইনবক্স",
+  "inboxFolderSent": "Sent",
+  "inboxCompose": "New message",
+  "inboxReply": "Reply",
+  "inboxDelete": "মুছুন",
+  "inboxSubject": "Subject",
+  "inboxBody": "Message",
+  "inboxRecipients": "To",
+  "inboxRecipientRequired": "অন্তত একজন প্রাপক বেছে নিন।",
+  "inboxBodyRequired": "একটি বার্তা লিখুন।",
+  "inboxNoSubject": "(কোন বিষয় নেই)",
+  "inboxFrom": "From",
+  "inboxTo": "To",
+  "inboxUnknown": "অজানা সদস্য",
+  "inboxNew": "নতুন",
+  "retentionTitle": "ইন-অ্যাপ বিজ্ঞপ্তির সময়কাল",
+  "retentionSubtitle": "উপরের ডানদিকের প্যানেলে কতক্ষণ নতুন বিজ্ঞপ্তি থাকবে",
+  "retentionHint": "একটি নতুন বিজ্ঞপ্তি প্যানেলে অনেক দিন থাকবে যদি না কেউ এটি প্রথমে না পড়ে। এখন থেকে তৈরি করা বিজ্ঞপ্তিগুলিতে প্রযোজ্য৷",
+  "retentionDays": "প্যানেলে দিন",
+  "retentionRange": "1 থেকে {max} পর্যন্ত দিনের পুরো সংখ্যা লিখুন।",
+  "@retentionRange": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "retentionSaved": "সংরক্ষিত।",
   "tabHome": "বাড়ি",
   "tabSearch": "এক্সপ্লোর করুন",
   "tabNotifications": "Notifications",
@@ -12,7 +488,6 @@
   "confirmPasswordHint": "পাসওয়ার্ড নিশ্চিত করুন",
   "phoneHint": "ফোন",
   "nameHint": "পুরো নাম",
-  "signIn": "সাইন ইন করুন",
   "signUp": "সাইন আপ করুন",
   "forgotPassword": "Forgot password?",
   "noAccountPrompt": "একটি অ্যাকাউন্ট নেই?",
@@ -36,7 +511,9 @@
   "homeGreeting": "ফিরে স্বাগতম, {name}",
   "@homeGreeting": {
     "placeholders": {
-      "name": {}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "homeQuickActions": "দ্রুত অ্যাকশন",
@@ -50,11 +527,7 @@
   "profileEdit": "প্রোফাইল সম্পাদনা করুন",
   "profileMemberSince": "থেকে সদস্য",
   "editProfileTitle": "প্রোফাইল সম্পাদনা করুন",
-  "save": "সংরক্ষণ করুন",
   "changePhoto": "ছবি পরিবর্তন করুন",
-  "settingsTitle": "সেটিংস",
-  "language": "Language",
-  "systemDefault": "সিস্টেম ডিফল্ট",
   "theme": "থিম",
   "themeLight": "আলো",
   "themeDark": "অন্ধকার",
@@ -72,6 +545,5 @@
   "termsTitle": "পরিষেবার শর্তাবলী",
   "termsBody": "এটি পরিষেবার পাঠ্যের উপহাস শর্তাবলী। বাস্তব বিষয়বস্তু পরে যোগ করা হবে.",
   "privacyTitle": "গোপনীয়তা নীতি",
-  "logout": "লগ আউট করুন",
   "mockNotice": "মক ডেটা — কোনো API সংযোগ নেই"
 }

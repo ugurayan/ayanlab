@@ -10,10 +10,6 @@ export default defineConfig({
       "/pms/api": {
         target: "http://localhost:8105",
         changeOrigin: true
-      },
-      "/core": {
-        target: "http://localhost:8102",
-        changeOrigin: true
       }
     }
   },

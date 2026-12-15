@@ -33,8 +33,12 @@ public final class CrmDtos {
 
     public record StageRequest(String stage) {}
 
-    public record ProductRequest(String sku, String name, BigDecimal unitPrice, String currency,
+    public record ProductRequest(String sku, String name, String brand, String model, String measurementUnit,
+                                 UUID categoryId, UUID imageAttachmentId, BigDecimal unitPrice, String currency,
                                  BigDecimal taxRate, String description, Boolean active) {}
+    public record ProductCategoryRequest(String name) {}
+    public record MessageRequest(List<UUID> recipientProfileIds, String subject, String body, UUID parentId) {}
+    public record NotificationSettingRequest(Integer retentionDays) {}
 
     public record LineRequest(LineType lineType, UUID productId, String title, String description,
                               BigDecimal quantity, BigDecimal unitPrice, BigDecimal taxRate, Integer sortOrder) {}
@@ -92,8 +96,15 @@ public final class CrmDtos {
                               BigDecimal estimatedValue, String currency, String lossReason, UUID companyId,
                               String description) {}
     public record LeadStatusRequest(String status, String lossReason) {}
-    public record ActivityRequest(String subject, String kind, String status, Instant dueAt, UUID assigneeProfileId,
-                                  String relatedType, UUID relatedId, Integer durationMinutes, String notes) {}
+    public record ActivityRequest(String subject, String kind, String status, String notes,
+                                  List<UUID> assigneeProfileIds, Instant scheduledStart, Boolean showTimeOfDay,
+                                  Instant dueAt, String repeatRule, Integer durationMinutes,
+                                  List<ActivityRelationRequest> relations, Boolean createSeparatePerRelation,
+                                  List<ChecklistItemRequest> checklist, Boolean publishToFeed) {}
+    public record ActivityRelationRequest(String relatedType, UUID relatedId) {}
+    public record ChecklistItemRequest(String text, Boolean done) {}
+    public record PersonalNoteRequest(String title, String body, String color, Boolean archived, Boolean pinned,
+                                      java.time.Instant remindAt, List<String> labels, List<ChecklistItemRequest> checklist) {}
     public record TicketRequest(String subject, String description, String status, String priority, String source,
                                 String type, String category, UUID companyId, UUID contactId,
                                 UUID assigneeProfileId) {}

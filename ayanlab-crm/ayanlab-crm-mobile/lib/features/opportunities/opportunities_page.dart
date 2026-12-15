@@ -9,10 +9,20 @@ import '../../app/theme/app_theme.dart';
 import '../../app/widgets/app_scaffold.dart';
 import '../../app/widgets/kit.dart';
 import '../../app/widgets/pickers.dart';
+import '../../core/i18n/l10n_context.dart';
+import '../../core/l10n/app_localizations.dart';
 import '../access/access_rights_page.dart';
 import '../companies/companies_page.dart' show companyNameMap;
 
-const _currencies = {'USD': 'US Dollar', 'EUR': 'Euro', 'GBP': 'British Pound', 'TRY': 'Turkish Lira'};
+String _currencyName(AppLocalizations l, String code) => switch (code) {
+      'USD' => l.currencyUsd,
+      'EUR' => l.currencyEur,
+      'GBP' => l.currencyGbp,
+      'TRY' => l.currencyTry,
+      _ => code,
+    };
+
+const _currencyCodes = ['USD', 'EUR', 'GBP', 'TRY'];
 
 class OpportunitiesPage extends StatefulWidget {
   const OpportunitiesPage({super.key});
@@ -59,15 +69,16 @@ class _OpportunitiesPageState extends State<OpportunitiesPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     final open = _items.where((o) => o.status == 'OPEN').toList();
     final openValue = open.fold<double>(0, (s, o) => s + o.expectedAmount);
     return ModuleScaffold(
       moduleKey: 'opportunities',
-      title: 'Opportunities',
+      title: l.navOpportunities,
       accent: AppColors.opportunities,
       actions: [
         if (AppSession.instance.can('crm:opportunities:create'))
-          IconButton(tooltip: 'New opportunity', icon: const Icon(Icons.add), onPressed: () => _open(null)),
+          IconButton(tooltip: l.newOpportunity, icon: const Icon(Icons.add), onPressed: () => _open(null)),
       ],
       body: _loading && _items.isEmpty
           ? const Center(child: CircularProgressIndicator())
@@ -82,23 +93,23 @@ class _OpportunitiesPageState extends State<OpportunitiesPage> {
                         padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
                         child: Row(
                           children: [
-                            Expanded(child: _Stat(label: 'Open', value: '${open.length}')),
-                            Expanded(child: _Stat(label: 'Open value', value: money(openValue))),
+                            Expanded(child: _Stat(label: l.statOpen, value: '${open.length}')),
+                            Expanded(child: _Stat(label: l.statOpenValue, value: money(openValue))),
                           ],
                         ),
                       ),
                       if (_items.isEmpty)
-                        const Padding(
-                          padding: EdgeInsets.only(top: 60),
-                          child: EmptyState(icon: Icons.trending_up, title: 'No opportunities yet',
-                              message: 'Opportunities track deals through your sales stages.'),
+                        Padding(
+                          padding: const EdgeInsets.only(top: 60),
+                          child: EmptyState(icon: Icons.trending_up, title: l.noOpportunities,
+                              message: l.opportunitiesEmptyHint),
                         ),
                       for (var i = 0; i < _items.length; i++)
                         StaggeredFadeIn(
                           index: i,
                           child: RecordTile(
                             leading: _StageDot(status: _items[i].status),
-                            title: _items[i].name.isEmpty ? '(untitled)' : _items[i].name,
+                            title: _items[i].name.isEmpty ? l.untitled : _items[i].name,
                             subtitle: [
                               _companies[_items[i].companyId],
                               _items[i].stage,
@@ -139,13 +150,13 @@ class _StageDot extends StatelessWidget {
     final color = switch (status) {
       'WON' => AppColors.success,
       'LOST' => AppColors.danger,
-      _ => AppColors.opportunities,
+      _ => AppColors.brand,
     };
     return Container(width: 12, height: 40, decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(6)));
   }
 }
 
-/// Create or edit an opportunity, mirroring the reference "Create Opportunity" form.
+/// Create or edit an opportunity, with customer, contact, value, stage and closing date.
 class OpportunityFormPage extends StatefulWidget {
   final Opportunity? existing;
   const OpportunityFormPage({super.key, this.existing});
@@ -214,7 +225,7 @@ class _OpportunityFormPageState extends State<OpportunityFormPage> {
   Future<void> _save() async {
     if (!_form.currentState!.validate()) return;
     if (_companyId == null) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Choose a customer first')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.chooseCustomerFirst)));
       return;
     }
     setState(() => _saving = true);
@@ -240,22 +251,23 @@ class _OpportunityFormPageState extends State<OpportunityFormPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     final editing = widget.existing != null;
     final stage = _stages.where((s) => s['name'] == _stage).firstOrNull;
     return Scaffold(
       appBar: AppBar(
         leading: TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel', style: TextStyle(color: AppColors.opportunities)),
+          child: Text(l.cancel, style: const TextStyle(color: AppColors.brand)),
         ),
         leadingWidth: 96,
-        title: Text(editing ? 'Edit opportunity' : 'Create opportunity'),
+        title: Text(editing ? l.editOpportunity : l.createOpportunity),
         actions: [
           TextButton(
             onPressed: _saving ? null : _save,
             child: _saving
                 ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                : const Text('Save', style: TextStyle(color: AppColors.opportunities, fontWeight: FontWeight.w700)),
+                : Text(l.save, style: const TextStyle(color: AppColors.brand, fontWeight: FontWeight.w700)),
           ),
         ],
       ),
@@ -264,9 +276,9 @@ class _OpportunityFormPageState extends State<OpportunityFormPage> {
         child: ListView(
           padding: const EdgeInsets.only(bottom: 40),
           children: [
-            const SectionLabel('Customer'),
+            SectionLabel(l.sectionCustomer),
             FormRow(
-              label: 'Customer',
+              label: l.fieldCustomer,
               value: _companyName,
               required: true,
               showChevron: true,
@@ -274,7 +286,8 @@ class _OpportunityFormPageState extends State<OpportunityFormPage> {
                 final list = await CrmRepo.companies();
                 if (!context.mounted) return;
                 final picked = await pickFromList<Company>(context,
-                    title: 'Customer', items: list, labelOf: (c) => c.name, idOf: (c) => c.id, selectedId: _companyId);
+                    title: l.fieldCustomer, items: list, labelOf: (c) => c.name, idOf: (c) => c.id,
+                    selectedId: _companyId);
                 if (picked != null) {
                   setState(() {
                     _companyId = picked.id;
@@ -284,14 +297,14 @@ class _OpportunityFormPageState extends State<OpportunityFormPage> {
               },
             ),
             FormRow(
-              label: 'Primary contact',
+              label: l.fieldPrimaryContact,
               value: _contactName,
               showChevron: true,
               onTap: () async {
                 final list = await CrmRepo.contacts();
                 if (!context.mounted) return;
                 final picked = await pickFromList<Contact>(context,
-                    title: 'Primary contact', items: list, labelOf: (c) => c.fullName, idOf: (c) => c.id,
+                    title: l.fieldPrimaryContact, items: list, labelOf: (c) => c.fullName, idOf: (c) => c.id,
                     selectedId: _contactId, subtitleOf: (c) => c.jobTitle, allowClear: true);
                 if (picked != null) {
                   setState(() {
@@ -301,36 +314,36 @@ class _OpportunityFormPageState extends State<OpportunityFormPage> {
                 }
               },
             ),
-            const SectionLabel('Opportunity'),
-            FieldRow(controller: _name, label: 'Opportunity name', required: true),
-            FieldRow(controller: _amount, label: 'Expected amount', keyboard: const TextInputType.numberWithOptions(decimal: true)),
+            SectionLabel(l.sectionOpportunity),
+            FieldRow(controller: _name, label: l.fieldOpportunityName, required: true),
+            FieldRow(controller: _amount, label: l.fieldExpectedAmount, keyboard: const TextInputType.numberWithOptions(decimal: true)),
             FormRow(
-              label: 'Currency',
-              value: '$_currency — ${_currencies[_currency]}',
+              label: l.fieldCurrency,
+              value: '$_currency — ${_currencyName(l, _currency)}',
               showChevron: true,
               onTap: () async {
-                final v = await pickOption(context, title: 'Currency', options: {
-                  for (final e in _currencies.entries) e.key: '${e.key} — ${e.value}',
+                final v = await pickOption(context, title: l.fieldCurrency, options: {
+                  for (final c in _currencyCodes) c: '$c — ${_currencyName(l, c)}',
                 }, selected: _currency);
                 if (v != null) setState(() => _currency = v);
               },
             ),
-            FieldRow(controller: _details, label: 'Details', maxLines: 3),
+            FieldRow(controller: _details, label: l.fieldDetails, maxLines: 3),
             FormRow(
-              label: 'Stage',
+              label: l.fieldStage,
               value: _stage,
               required: true,
               showChevron: true,
               onTap: () async {
-                final v = await pickOption(context, title: 'Stage',
+                final v = await pickOption(context, title: l.fieldStage,
                     options: {for (final s in _stages) s['name'] as String: '${s['name']} (${s['probability'] ?? 0}%)'},
                     selected: _stage);
                 if (v != null) setState(() => _stage = v);
               },
             ),
-            FormRow(label: 'Probability', value: stage == null ? null : '${stage['probability']}%'),
+            FormRow(label: l.fieldProbability, value: stage == null ? null : '${stage['probability']}%'),
             FormRow(
-              label: 'Expected closing date',
+              label: l.fieldExpectedClosingDate,
               value: _closeDate == null ? null : shortDate(_closeDate!.toIso8601String()),
               showChevron: true,
               onTap: () async {
@@ -344,10 +357,10 @@ class _OpportunityFormPageState extends State<OpportunityFormPage> {
               },
             ),
             if (editing) ...[
-              const SectionLabel('Access rights'),
+              SectionLabel(l.sectionAccessRights),
               ListTile(
                 leading: const Icon(Icons.lock_outline, color: AppColors.access),
-                title: const Text('Who may access this record?'),
+                title: Text(l.whoMayAccess),
                 trailing: const Icon(Icons.chevron_right, color: AppColors.muted),
                 onTap: () => Navigator.of(context).push(slideRoute(
                   AccessRightsPage(recordType: 'opportunity', recordId: widget.existing!.id, title: widget.existing!.name),

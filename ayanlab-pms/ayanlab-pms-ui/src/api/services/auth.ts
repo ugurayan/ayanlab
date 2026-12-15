@@ -56,7 +56,7 @@ function mapRoles(codes: string[]): PmsPersona[] {
 }
 
 /**
- * Login against ayanlab-platform-backend (`POST /core/api/login`).
+ * Login via this app's backend (`POST /pms/api/auth/login`), which forwards to the platform.
  * App identity is only via `X-App-Id` (UUID) on authHttp — never in the body.
  */
 export async function apiLogin(email: string, password: string, language?: string): Promise<AuthSession> {
@@ -111,7 +111,7 @@ export async function apiLogin(email: string, password: string, language?: strin
       throw new Error(err.response.data?.message || err.response.statusText || "Login failed");
     }
     if (err.request) {
-      throw new Error("No response from auth service. Is platform backend running on :8102?");
+      throw new Error("No response from auth service. Is the PMS backend running on :8105?");
     }
     if (err.message) {
       throw new Error(err.message);

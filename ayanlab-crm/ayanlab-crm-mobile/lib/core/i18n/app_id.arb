@@ -1,6 +1,482 @@
 {
   "@@locale": "id",
-  "appName": "AyanLab CRM",
+  "appName": "ayanlab CRM",
+  "loginTagline": "Penjualan, kontak, dan penawaran di satu tempat",
+  "fieldEmail": "E-mail",
+  "fieldPassword": "Kata sandi",
+  "enterValidEmail": "Masukkan email yang valid",
+  "enterPassword": "Masukkan kata sandi Anda",
+  "signIn": "Masuk",
+  "demoAccounts": "Akun demo",
+  "language": "Language",
+  "systemDefault": "Default sistem",
+  "logout": "Keluar",
+  "fieldRequired": "{label} wajib diisi",
+  "@fieldRequired": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "drawerSearch": "Cari",
+  "roleMember": "Anggota",
+  "navHome": "Rumah",
+  "navQuotes": "Kutipan",
+  "navOrders": "Pesanan pelanggan",
+  "navOpportunities": "Peluang",
+  "navLeads": "Memimpin",
+  "navContracts": "Kontrak",
+  "navContacts": "Kontak",
+  "navCompanies": "Perusahaan",
+  "navProducts": "Produk",
+  "navTags": "Tag",
+  "navActivities": "Aktivitas",
+  "navFeed": "Umpan berita",
+  "navGoals": "Tujuan",
+  "navTickets": "Meja bantuan",
+  "navForms": "Formulir",
+  "navUsers": "Pengguna",
+  "navDepartments": "Departemen",
+  "navAccessProfiles": "Akses profil",
+  "navSettings": "Pengaturan",
+  "groupOverview": "Ringkasan",
+  "groupSales": "Sales",
+  "groupDatabase": "Database",
+  "groupWorkspace": "Ruang Kerja",
+  "groupService": "Layanan",
+  "groupGeneral": "Umum",
+  "groupOther": "Lainnya",
+  "homeHello": "Halo, {name}",
+  "@homeHello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeFullAccess": "Akses penuh · {role}",
+  "@homeFullAccess": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "homeRestricted": "{count} modul di profil akses Anda",
+  "@homeRestricted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeYourModules": "Modul Anda",
+  "homeNoModules": "Profil akses Anda belum menyertakan modul apa pun. Tanyakan kepada administrator perusahaan Anda.",
+  "refresh": "Menyegarkan",
+  "kpiOpenPipeline": "Pipa terbuka",
+  "kpiWeighted": "Pipa berbobot",
+  "kpiWon": "Nilai kemenangan",
+  "kpiOpenQuotes": "Buka kutipan",
+  "kpiOrdersMonth": "Pesanan bulan ini",
+  "kpiContacts": "Kontak",
+  "errorGeneric": "Ada yang tidak beres",
+  "tryAgain": "Coba lagi",
+  "errorNoServer": "Tidak dapat menjangkau server. Periksa apakah backend sedang berjalan.",
+  "errorNoPermission": "Profil akses Anda tidak mengizinkan tindakan ini.",
+  "errorRequestFailed": "Permintaan gagal ({code}).",
+  "@errorRequestFailed": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingHere": "Belum ada apa pun di sini",
+  "noMatches": "Tidak ada kecocokan",
+  "untitled": "(tanpa judul)",
+  "noName": "(tanpa nama)",
+  "all": "Semua",
+  "search": "Cari",
+  "save": "Menyimpan",
+  "cancel": "Membatalkan",
+  "delete": "Menghapus",
+  "edit": "Sunting",
+  "add": "Tambahkan",
+  "done": "Done",
+  "none": "Tidak ada",
+  "nothingFound": "Tidak ada yang ditemukan",
+  "yes": "Ya",
+  "no": "Tidak",
+  "inactive": "Tidak aktif",
+  "published": "Diterbitkan",
+  "draft": "Draf",
+  "star": "Bintang",
+  "unstar": "Hapus bintang",
+  "starred": "Starred",
+  "starredOnly": "Hanya berbintang",
+  "send": "Send",
+  "manageTags": "Kelola tag",
+  "settingsTitle": "Pengaturan",
+  "settingsAccess": "Akses",
+  "settingsAccessFull": "Akses penuh untuk peran Anda",
+  "settingsAccessProfile": "{count} modul melalui profil akses Anda",
+  "@settingsAccessProfile": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sectionAccounts": "Akun",
+  "sectionNotes": "Catatan",
+  "sectionOther": "Lainnya",
+  "addLocationToNotes": "Tambahkan lokasi ke catatan",
+  "sendFeedback": "Kirim masukan",
+  "notificationSettings": "Pengaturan pemberitahuan",
+  "notificationSettingsHint": "Untuk menerima notifikasi, izinkan notifikasi untuk ayanlab CRM di aplikasi Pengaturan iOS.",
+  "feedbackTitle": "Umpan Balik",
+  "feedbackHint": "Masukkan komentar Anda di sini.",
+  "feedbackSent": "Terima kasih — masukan telah dikirim",
+  "sectionAccessRights": "Hak akses",
+  "whoMayAccess": "Siapa yang boleh mengakses catatan ini?",
+  "sectionOtherInfo": "Informasi lainnya",
+  "sectionAddress": "Alamat",
+  "sectionLocation": "Location",
+  "sectionCustomer": "Pelanggan",
+  "sectionName": "Nama",
+  "sectionContact": "Kontak",
+  "sectionContactDetails": "Rincian kontak",
+  "sectionBusinessAddress": "Alamat bisnis",
+  "sectionCompany": "Company",
+  "sectionProduct": "Produk",
+  "sectionProfile": "Profil",
+  "sectionPeople": "Orang",
+  "sectionOrders": "Pesanan",
+  "sectionOrderItems": "Pesan barang",
+  "sectionOpportunity": "Peluang",
+  "sectionTotalPrice": "Harga total",
+  "fieldName": "Nama",
+  "fieldDescription": "Deskripsi",
+  "fieldNotes": "Catatan",
+  "fieldSubject": "Subject",
+  "fieldQuantity": "Kuantitas",
+  "fieldUnitPrice": "Harga satuan",
+  "fieldProduct": "Produk",
+  "fieldCompany": "Company",
+  "fieldCustomer": "Pelanggan",
+  "fieldPrimaryContact": "Kontak utama",
+  "fieldCurrency": "Mata uang",
+  "fieldStatus": "Status",
+  "fieldStage": "Panggung",
+  "fieldDetails": "Detail",
+  "fieldProbability": "Probabilitas",
+  "fieldCity": "Kota",
+  "fieldCountry": "Negara",
+  "fieldPostalCode": "Kode pos",
+  "fieldStateRegion": "Negara bagian / wilayah",
+  "fieldWebsite": "Situs Web",
+  "fieldWorkPhone": "Telepon kerja",
+  "fieldMobilePhone": "Ponsel",
+  "fieldFax": "Faks",
+  "fieldAddress": "Alamat",
+  "fieldAddressLine": "Baris alamat",
+  "fieldBusinessAddress": "Alamat bisnis",
+  "fieldBusinessEmail": "Email bisnis",
+  "fieldPaymentDueDays": "Hari jatuh tempo pembayaran",
+  "fieldCodeOptional": "Kode (opsional)",
+  "fieldActive": "Aktif",
+  "fieldSku": "SKU",
+  "fieldTaxRate": "Tarif pajak%",
+  "fieldTaxNo": "Nomor pajak",
+  "fieldTradingName": "Nama dagang",
+  "fieldCompanyName": "Company name",
+  "fieldWhatsapp": "WhatsApp",
+  "fieldWorkFax": "Faks kerja",
+  "fieldFirstName": "Nama depan",
+  "fieldLastName": "Nama belakang",
+  "fieldJobTitle": "Job title",
+  "fieldDueDate": "Tanggal jatuh tempo",
+  "fieldOrderDate": "Tanggal pemesanan",
+  "fieldExpectedAmount": "Jumlah yang diharapkan",
+  "fieldExpectedClosingDate": "Tanggal penutupan yang diharapkan",
+  "fieldOpportunityName": "Nama peluang",
+  "fieldRelatedOpportunity": "Peluang terkait",
+  "fieldDiscount": "Diskon",
+  "fieldDiscountType": "Jenis diskon",
+  "fieldPricesAre": "Harga adalah",
+  "priceExclTax": "Kecuali. pajak",
+  "priceInclTax": "Termasuk. pajak",
+  "discountPercent": "%",
+  "discountAmount": "Amount",
+  "labelSubtotal": "Subtotal",
+  "labelEstimatedTotal": "Perkiraan total",
+  "taxNotice": "Pajak dan total akhir dihitung ulang oleh server saat Anda menyimpan.",
+  "statOpen": "Open",
+  "statOpenValue": "Nilai terbuka",
+  "fullAccess": "Akses penuh",
+  "fullAccessHint": "Setiap modul yang dimungkinkan oleh peran",
+  "profileFallback": "Profil",
+  "ownerLabel": "Pemilik",
+  "recordLabel": "Rekam",
+  "accessRightsTitle": "Hak akses",
+  "editors": "Editor",
+  "readers": "Pembaca",
+  "allUsers": "Semua pengguna",
+  "chooseCustomerFirst": "Pilih pelanggan terlebih dahulu",
+  "chooseProduct": "Pilih produk",
+  "chooseProductOptional": "Opsional — atau ketik item khusus di bawah",
+  "addItem": "Tambahkan item",
+  "itemLabel": "Barang",
+  "addNewItem": "Tambahkan item baru",
+  "addNewTitle": "Tambahkan judul baru",
+  "sectionTitle": "Judul bagian",
+  "sectionTitleHint": "mis. Instalasi",
+  "detailContact": "Kontak",
+  "detailEmail": "E-mail",
+  "detailPhone": "Telepon",
+  "detailSource": "Sumber",
+  "detailRating": "Peringkat",
+  "detailEstimatedValue": "Perkiraan nilai",
+  "detailStatus": "Status",
+  "detailType": "Jenis",
+  "detailDue": "Jatuh tempo",
+  "detailDurationMinutes": "Durasi (menit)",
+  "detailNotes": "Catatan",
+  "detailPriority": "Prioritas",
+  "detailCategory": "Kategori",
+  "detailDescription": "Deskripsi",
+  "detailStart": "Mulai",
+  "detailEnd": "Akhir",
+  "detailValue": "Nilai",
+  "detailMetric": "Metrik",
+  "detailPeriod": "Periode",
+  "detailTarget": "Sasaran",
+  "detailActive": "Aktif",
+  "detailPublished": "Diterbitkan",
+  "detailPosted": "Diposting",
+  "detailMessage": "Message",
+  "likesCount": "{count} suka",
+  "@likesCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "commentsCount": "{count} komentar",
+  "@commentsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "newCompany": "Perusahaan baru",
+  "editCompany": "Edit perusahaan",
+  "noCompanies": "Belum ada perusahaan",
+  "searchCompanies": "Cari perusahaan",
+  "deleteCompanyTitle": "Hapus perusahaan?",
+  "companyWillBeRemoved": "{name} akan dihapus.",
+  "@companyWillBeRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companyLogo": "Logo perusahaan",
+  "publishToFeed": "Publikasikan ini di umpan berita",
+  "newContact": "Kontak baru",
+  "editContact": "Edit kontak",
+  "addContact": "Tambahkan kontak",
+  "noContacts": "Belum ada kontak",
+  "addFirstContact": "Tambahkan kontak pertama Anda untuk mulai melacak orang.",
+  "searchContactsHint": "Nama, jabatan, perusahaan atau email",
+  "contactTitle": "Kontak",
+  "deleteContactTitle": "Hapus kontak?",
+  "contactWillBeRemoved": "{name} akan dihapus dari CRM.",
+  "@contactWillBeRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "newQuote": "Kutipan baru",
+  "addNewQuote": "Tambahkan kutipan baru",
+  "noQuotesFound": "Tidak ada kutipan ditemukan.",
+  "quoteFallback": "Kutipan",
+  "editQuote": "Edit kutipan",
+  "createQuote": "Buat kutipan",
+  "quoteNeedsRelated": "Penawaran membutuhkan peluang terkait dan pelanggan",
+  "statusAll": "Semua",
+  "statusDraft": "Draf",
+  "statusSent": "Sent",
+  "statusAccepted": "Diterima",
+  "statusRejected": "Ditolak",
+  "statusExpired": "Kedaluwarsa",
+  "newOrder": "Pesanan baru",
+  "openOrders": "Buka pesanan",
+  "allOrders": "Semua pesanan",
+  "noOrdersHere": "Tidak ada pesanan di sini",
+  "ordersEmptyHint": "Pesanan muncul di sini setelah penawaran diterima atau dibuat secara langsung.",
+  "orderFallback": "Pesanan",
+  "newCustomerOrder": "Pesanan pelanggan baru",
+  "statusNew": "Baru",
+  "statusConfirmed": "Dikonfirmasi",
+  "statusShipped": "Dikirim",
+  "statusClosed": "Closed",
+  "statusCancelled": "Dibatalkan",
+  "newOpportunity": "Peluang baru",
+  "noOpportunities": "Belum ada peluang",
+  "opportunitiesEmptyHint": "Peluang melacak kesepakatan melalui tahapan penjualan Anda.",
+  "editOpportunity": "Edit peluang",
+  "createOpportunity": "Ciptakan peluang",
+  "currencyUsd": "Dolar AS",
+  "currencyEur": "Euro",
+  "currencyGbp": "Pound Inggris",
+  "currencyTry": "Lira Turki",
+  "newProduct": "Produk baru",
+  "editProduct": "Edit produk",
+  "noProducts": "Belum ada produk",
+  "productSearchHint": "Nama atau SKU",
+  "tagInputHint": "Ketik tag di sini dan ketuk kembali",
+  "noTags": "Belum ada tag",
+  "tagsEmptyHint": "Tag membantu Anda mengelompokkan kontak, perusahaan, dan penawaran.",
+  "newProfile": "Profil baru",
+  "editProfile": "Edit profil",
+  "noAccessProfiles": "Tidak ada profil akses",
+  "accessProfilesEmptyHint": "Tanpa profil, pengguna melihat setiap modul yang dimungkinkan oleh peran mereka.",
+  "chooseAtLeastOneModule": "Pilih setidaknya satu modul",
+  "profileSummary": "{modules} modul · {members} anggota",
+  "@profileSummary": {
+    "placeholders": {
+      "modules": {
+        "type": "String"
+      },
+      "members": {
+        "type": "String"
+      }
+    }
+  },
+  "newDepartment": "Departemen baru",
+  "editDepartment": "Edit departemen",
+  "noDepartments": "Belum ada departemen",
+  "noUsers": "Belum ada pengguna",
+  "usersEmptyHint": "Pengguna bergabung melalui pendaftaran platform dan muncul di sini.",
+  "usersTapHint": "Ketuk pengguna untuk mengubah profil akses yang membatasi modulnya.",
+  "accessProfileFor": "Akses profil untuk {name}",
+  "@accessProfileFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "actNewActivity": "Aktivitas baru",
+  "actType": "Jenis aktivitas",
+  "actKindTask": "Tugas",
+  "actKindCall": "Panggilan",
+  "actKindMeeting": "Pertemuan",
+  "actKindVisit": "Kunjungi",
+  "actKindEvent": "Acara",
+  "actKindOther": "Lainnya",
+  "actSubject": "Subject",
+  "actSubjectRequired": "Subjek wajib diisi.",
+  "actDetails": "Detail",
+  "actAssignedTo": "Ditugaskan ke",
+  "actAssigneeRequired": "Pilih setidaknya satu penerima tugas.",
+  "actNoMembers": "Tidak ada anggota tim yang tersedia. Aktivitas tersebut akan ditugaskan kepada Anda.",
+  "actScheduledStart": "Mulai terjadwal",
+  "actShowTime": "Tampilkan waktu dalam sehari",
+  "actDueDate": "Tanggal jatuh tempo",
+  "actRepeat": "Ulangi",
+  "actRepeatNone": "Jangan ulangi",
+  "actRepeatDaily": "Setiap hari",
+  "actRepeatWeekly": "Mingguan",
+  "actRepeatMonthly": "Bulanan",
+  "actRepeatYearly": "Tahunan",
+  "actPrimaryRelation": "Hubungan utama (pelanggan)",
+  "actCompanyBadge": "Company",
+  "actContactBadge": "Kontak",
+  "actSeparatePerRelation": "Buat aktivitas terpisah untuk setiap relasi utama",
+  "actChecklist": "Daftar Periksa",
+  "actChecklistHint": "Tambahkan item daftar periksa",
+  "actAddItem": "Tambahkan",
+  "actRelations": "Hubungan",
+  "actRelationCount": "{count} tertaut",
+  "@actRelationCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "actSaved": "Aktivitas disimpan.",
+  "prodBrand": "Merek",
+  "prodModel": "Model",
+  "prodMeasurementUnit": "Satuan pengukuran",
+  "prodCategory": "Kategori produk",
+  "prodNoCategory": "Tidak ada kategori",
+  "prodCreateCategory": "Buat kategori produk baru",
+  "prodNewCategoryName": "Nama kategori",
+  "prodImageNote": "Gambar produk ditambahkan di aplikasi web.",
+  "presenceAvailable": "Tersedia",
+  "presenceBusy": "Sibuk",
+  "presenceInMeeting": "Saat pertemuan",
+  "presenceNotAvailable": "Tidak tersedia",
+  "presenceSetStatus": "Tetapkan status Anda",
+  "presenceSoundHint": "Suara obrolan hanya diputar bila status Anda Tersedia.",
+  "inboxNotifications": "Pemberitahuan",
+  "inboxNoNotifications": "Tidak ada notifikasi baru.",
+  "inboxMarkRead": "Tandai sebagai telah dibaca",
+  "inboxMarkAllRead": "Tandai semua sebagai telah dibaca",
+  "inboxExpiresOn": "Tampil hingga {date}",
+  "@inboxExpiresOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxChat": "Obrolan",
+  "inboxTeam": "Team",
+  "inboxMailbox": "Mailbox",
+  "inboxOnline": "Online",
+  "inboxOffline": "Luring",
+  "inboxNoColleagues": "Belum ada kolega yang bisa diajak ngobrol.",
+  "inboxChatHint": "Tulis pesan…",
+  "inboxSend": "Send",
+  "inboxNoMessages": "Belum ada pesan.",
+  "inboxFolderInbox": "Kotak masuk",
+  "inboxFolderSent": "Sent",
+  "inboxCompose": "New message",
+  "inboxReply": "Reply",
+  "inboxDelete": "Menghapus",
+  "inboxSubject": "Subject",
+  "inboxBody": "Message",
+  "inboxRecipients": "To",
+  "inboxRecipientRequired": "Pilih setidaknya satu penerima.",
+  "inboxBodyRequired": "Tulis pesan.",
+  "inboxNoSubject": "(tanpa subjek)",
+  "inboxFrom": "From",
+  "inboxTo": "To",
+  "inboxUnknown": "Anggota tidak dikenal",
+  "inboxNew": "Baru",
+  "retentionTitle": "Durasi notifikasi dalam aplikasi",
+  "retentionSubtitle": "Berapa lama notifikasi baru berada di panel kanan atas",
+  "retentionHint": "Pemberitahuan baru tetap ada di panel selama beberapa hari kecuali seseorang membacanya terlebih dahulu. Berlaku untuk notifikasi yang dibuat mulai sekarang.",
+  "retentionDays": "Hari di panel",
+  "retentionRange": "Masukkan jumlah hari dari 1 hingga {max}.",
+  "@retentionRange": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "retentionSaved": "Tersimpan.",
   "tabHome": "Rumah",
   "tabSearch": "Jelajahi",
   "tabNotifications": "Pemberitahuan",
@@ -12,7 +488,6 @@
   "confirmPasswordHint": "Konfirmasi kata sandi",
   "phoneHint": "Telepon",
   "nameHint": "Nama lengkap",
-  "signIn": "Masuk",
   "signUp": "Daftar",
   "forgotPassword": "Lupa kata sandi?",
   "noAccountPrompt": "Belum punya akun?",
@@ -36,7 +511,9 @@
   "homeGreeting": "Selamat datang kembali, {name}",
   "@homeGreeting": {
     "placeholders": {
-      "name": {}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "homeQuickActions": "Tindakan cepat",
@@ -50,11 +527,7 @@
   "profileEdit": "Edit profil",
   "profileMemberSince": "Anggota sejak itu",
   "editProfileTitle": "Edit profil",
-  "save": "Menyimpan",
   "changePhoto": "Ubah foto",
-  "settingsTitle": "Pengaturan",
-  "language": "Language",
-  "systemDefault": "Default sistem",
   "theme": "Tema",
   "themeLight": "Lampu",
   "themeDark": "Gelap",
@@ -72,6 +545,5 @@
   "termsTitle": "Ketentuan layanan",
   "termsBody": "Ini adalah teks ketentuan layanan tiruan. Konten nyata akan ditambahkan nanti.",
   "privacyTitle": "Kebijakan privasi",
-  "logout": "Keluar",
   "mockNotice": "Data tiruan — tidak ada koneksi API"
 }
