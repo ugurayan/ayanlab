@@ -1050,4 +1050,131 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get navGroupStock => 'স্টক';
+
+  @override
+  String get loginTitle => 'সাইন ইন করুন';
+
+  @override
+  String get loginSubtitle =>
+      'আপনার আয়ানল্যাব প্ল্যাটফর্ম অ্যাকাউন্ট ব্যবহার করুন।';
+
+  @override
+  String get loginEmail => 'ইমেইল';
+
+  @override
+  String get loginPassword => 'পাসওয়ার্ড';
+
+  @override
+  String get loginSubmit => 'সাইন ইন করুন';
+
+  @override
+  String get loginSigningIn => 'সাইন ইন করা হচ্ছে...';
+
+  @override
+  String get loginFailed => 'অবৈধ ইমেল বা পাসওয়ার্ড।';
+
+  @override
+  String get loginLoadingPermissions => 'আপনার অ্যাক্সেস লোড হচ্ছে...';
+
+  @override
+  String get navLogout => 'সাইন আউট করুন';
+
+  @override
+  String get authCreateAccount => 'অ্যাকাউন্ট তৈরি করুন';
+
+  @override
+  String get authHaveAccount => 'ইতিমধ্যে একটি অ্যাকাউন্ট আছে? সাইন ইন করুন';
+
+  @override
+  String get authForgotPassword => 'Forgot password?';
+
+  @override
+  String get authForgotUsername => 'ব্যবহারকারীর নাম ভুলে গেছেন?';
+
+  @override
+  String get authSignupTitle => 'আপনার অ্যাকাউন্ট তৈরি করুন';
+
+  @override
+  String get authSignupSub =>
+      'আপনি যোগদানের পর আপনার অ্যাডমিনিস্ট্রেটর আপনার অ্যাক্সেস বরাদ্দ করে।';
+
+  @override
+  String get authFirstName => 'প্রথম নাম';
+
+  @override
+  String get authLastName => 'পদবি';
+
+  @override
+  String get authPhone => 'মোবাইল ফোন (মার্কিন যুক্তরাষ্ট্র)';
+
+  @override
+  String get authConfirmPassword => 'পাসওয়ার্ড নিশ্চিত করুন';
+
+  @override
+  String get authPasswordShort => 'কমপক্ষে 8টি অক্ষর ব্যবহার করুন।';
+
+  @override
+  String get authPasswordMismatch => 'Passwords do not match.';
+
+  @override
+  String get authSignupDone =>
+      'অ্যাকাউন্ট তৈরি করা হয়েছে। এটি নিশ্চিত করতে আপনার ইমেল চেক করুন, তারপর সাইন ইন করুন।';
+
+  @override
+  String get authForgotTitle => 'আপনার পাসওয়ার্ড রিসেট করুন';
+
+  @override
+  String get authForgotSub =>
+      'আপনার ইমেইল বা মোবাইল লিখুন। যদি একটি অ্যাকাউন্ট বিদ্যমান থাকে, আমরা একটি রিসেট লিঙ্ক পাঠাই।';
+
+  @override
+  String get authSendLink => 'রিসেট লিঙ্ক পাঠান';
+
+  @override
+  String get authSentGeneric =>
+      'যদি কোনো অ্যাকাউন্ট থাকে, আমরা সেটিতে নির্দেশনা পাঠিয়েছি। আপনার ইমেলে লিঙ্কটি খুলুন, বা নীচের কোডটি পেস্ট করুন।';
+
+  @override
+  String get authEmailOrPhone => 'ইমেইল বা মোবাইল';
+
+  @override
+  String get authBackToLogin => 'সাইন ইন করতে ফিরে যান';
+
+  @override
+  String get authResetTitle => 'একটি নতুন পাসওয়ার্ড চয়ন করুন৷';
+
+  @override
+  String get authResetSub =>
+      'আপনার ইমেল থেকে কোড পেস্ট করুন এবং একটি নতুন পাসওয়ার্ড চয়ন করুন৷';
+
+  @override
+  String get authResetToken => 'কোড রিসেট করুন';
+
+  @override
+  String get authNewPassword => 'নতুন পাসওয়ার্ড';
+
+  @override
+  String get authResetSubmit => 'নতুন পাসওয়ার্ড সেট করুন';
+
+  @override
+  String get authResetDone =>
+      'পাসওয়ার্ড আপডেট করা হয়েছে। আপনার নতুন পাসওয়ার্ড দিয়ে সাইন ইন করুন.';
+
+  @override
+  String get authUsernameTitle => 'আপনার ব্যবহারকারীর নাম ভুলে গেছেন?';
+
+  @override
+  String get authUsernameSub =>
+      'আপনার ইমেল বা মোবাইল লিখুন। আমরা ফাইলের ঠিকানায় আপনার সাইন-ইন ইমেল পাঠাই।';
+
+  @override
+  String get authUsernameSubmit => 'ব্যবহারকারীর নাম পাঠান';
+
+  @override
+  String get authUsernameSent =>
+      'যদি একটি অ্যাকাউন্ট বিদ্যমান থাকে, আমরা এতে ব্যবহারকারীর নাম পাঠিয়েছি।';
+
+  @override
+  String get authPendingAccess =>
+      'আপনার অ্যাকাউন্টে এখনো কোনো অ্যাক্সেস নেই। আপনার প্রতিষ্ঠানের প্রশাসককে একটি ভূমিকা বরাদ্দ করতে বলুন।';
 }

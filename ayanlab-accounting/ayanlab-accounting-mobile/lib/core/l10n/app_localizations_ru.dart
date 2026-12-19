@@ -1047,4 +1047,131 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get navGroupStock => 'Акции';
+
+  @override
+  String get loginTitle => 'Войти';
+
+  @override
+  String get loginSubtitle =>
+      'Используйте свою учетную запись на платформе Ayanlab.';
+
+  @override
+  String get loginEmail => 'Электронная почта';
+
+  @override
+  String get loginPassword => 'Пароль';
+
+  @override
+  String get loginSubmit => 'Войти';
+
+  @override
+  String get loginSigningIn => 'Вход в систему…';
+
+  @override
+  String get loginFailed => 'Неверный адрес электронной почты или пароль.';
+
+  @override
+  String get loginLoadingPermissions => 'Загрузка доступа…';
+
+  @override
+  String get navLogout => 'выход';
+
+  @override
+  String get authCreateAccount => 'Зарегистрироваться';
+
+  @override
+  String get authHaveAccount => 'У вас уже есть аккаунт? Войти';
+
+  @override
+  String get authForgotPassword => 'Забыли пароль?';
+
+  @override
+  String get authForgotUsername => 'Забыли имя пользователя?';
+
+  @override
+  String get authSignupTitle => 'Создайте свою учетную запись';
+
+  @override
+  String get authSignupSub =>
+      'Ваш администратор назначает вам доступ после того, как вы присоединитесь.';
+
+  @override
+  String get authFirstName => 'Имя';
+
+  @override
+  String get authLastName => 'Фамилия';
+
+  @override
+  String get authPhone => 'Мобильный телефон (США)';
+
+  @override
+  String get authConfirmPassword => 'Подтвердите пароль';
+
+  @override
+  String get authPasswordShort => 'Используйте не менее 8 символов.';
+
+  @override
+  String get authPasswordMismatch => 'Пароли не совпадают.';
+
+  @override
+  String get authSignupDone =>
+      'Аккаунт создан. Проверьте свою электронную почту, чтобы подтвердить ее, а затем войдите в систему.';
+
+  @override
+  String get authForgotTitle => 'Сбросить пароль';
+
+  @override
+  String get authForgotSub =>
+      'Введите свой адрес электронной почты или мобильный телефон. Если учетная запись существует, мы отправляем ссылку для сброса.';
+
+  @override
+  String get authSendLink => 'Отправить ссылку для сброса';
+
+  @override
+  String get authSentGeneric =>
+      'Если аккаунт существует, мы отправили ему инструкции. Откройте ссылку в своем электронном письме или вставьте код ниже.';
+
+  @override
+  String get authEmailOrPhone => 'Электронная почта или мобильный телефон';
+
+  @override
+  String get authBackToLogin => 'Назад для входа в систему';
+
+  @override
+  String get authResetTitle => 'Выберите новый пароль.';
+
+  @override
+  String get authResetSub =>
+      'Вставьте код из своей электронной почты и выберите новый пароль.';
+
+  @override
+  String get authResetToken => 'Код сброса';
+
+  @override
+  String get authNewPassword => 'Новый пароль';
+
+  @override
+  String get authResetSubmit => 'Установить новый пароль';
+
+  @override
+  String get authResetDone =>
+      'Пароль обновлен. Войдите в систему, используя новый пароль.';
+
+  @override
+  String get authUsernameTitle => 'Забыли свое имя пользователя?';
+
+  @override
+  String get authUsernameSub =>
+      'Введите свой адрес электронной почты или мобильный телефон. Мы отправим вам электронное письмо для входа на адрес, указанный в файле.';
+
+  @override
+  String get authUsernameSubmit => 'Отправить имя пользователя';
+
+  @override
+  String get authUsernameSent =>
+      'Если учетная запись существует, мы отправили ей имя пользователя.';
+
+  @override
+  String get authPendingAccess =>
+      'К вашей учетной записи пока нет доступа. Попросите администратора вашей организации назначить роль.';
 }

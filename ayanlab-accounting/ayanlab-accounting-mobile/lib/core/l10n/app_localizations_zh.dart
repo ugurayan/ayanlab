@@ -1044,4 +1044,121 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get navGroupStock => '库存';
+
+  @override
+  String get loginTitle => '登入';
+
+  @override
+  String get loginSubtitle => '使用您的Ayanlab平台帐户。';
+
+  @override
+  String get loginEmail => '电子邮件';
+
+  @override
+  String get loginPassword => '密码';
+
+  @override
+  String get loginSubmit => '登入';
+
+  @override
+  String get loginSigningIn => '正在登录...';
+
+  @override
+  String get loginFailed => '电子邮件或密码无效。';
+
+  @override
+  String get loginLoadingPermissions => '正在加载您的访问权限...';
+
+  @override
+  String get navLogout => '登出';
+
+  @override
+  String get authCreateAccount => '创建账户';
+
+  @override
+  String get authHaveAccount => '已有账户？登录';
+
+  @override
+  String get authForgotPassword => 'Forgot password?';
+
+  @override
+  String get authForgotUsername => '忘记用户名？';
+
+  @override
+  String get authSignupTitle => '创建您的帐户';
+
+  @override
+  String get authSignupSub => '您的管理员会在您加入后分配您的访问权限。';
+
+  @override
+  String get authFirstName => '名';
+
+  @override
+  String get authLastName => '姓';
+
+  @override
+  String get authPhone => '手机（美国）';
+
+  @override
+  String get authConfirmPassword => '确认密码';
+
+  @override
+  String get authPasswordShort => '使用至少 8 个字符。';
+
+  @override
+  String get authPasswordMismatch => 'Passwords do not match.';
+
+  @override
+  String get authSignupDone => '帐户已创建。检查您的电子邮件进行确认，然后登录。';
+
+  @override
+  String get authForgotTitle => '重置密码';
+
+  @override
+  String get authForgotSub => '输入您的电子邮件或手机。如果帐户存在，我们会发送重置链接。';
+
+  @override
+  String get authSendLink => '发送重置链接';
+
+  @override
+  String get authSentGeneric => '如果帐户存在，我们会向其发送指令。打开电子邮件中的链接，或粘贴下面的代码。';
+
+  @override
+  String get authEmailOrPhone => '电子邮件或手机';
+
+  @override
+  String get authBackToLogin => '返回登录';
+
+  @override
+  String get authResetTitle => '选择新密码';
+
+  @override
+  String get authResetSub => '粘贴电子邮件中的代码并选择新密码。';
+
+  @override
+  String get authResetToken => '重置密码';
+
+  @override
+  String get authNewPassword => '新密码';
+
+  @override
+  String get authResetSubmit => '设置新密码';
+
+  @override
+  String get authResetDone => '密码已更新。使用您的新密码登录。';
+
+  @override
+  String get authUsernameTitle => '忘记用户名？';
+
+  @override
+  String get authUsernameSub => '输入您的电子邮件或手机。我们会将您的登录电子邮件发送到存档的地址。';
+
+  @override
+  String get authUsernameSubmit => '发送用户名';
+
+  @override
+  String get authUsernameSent => '如果帐户存在，我们会将用户名发送给它。';
+
+  @override
+  String get authPendingAccess => '您的帐户还没有访问权限。请您的组织管理员分配角色。';
 }

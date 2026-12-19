@@ -1052,4 +1052,130 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get navGroupStock => 'స్టాక్';
+
+  @override
+  String get loginTitle => 'సైన్ ఇన్ చేయండి';
+
+  @override
+  String get loginSubtitle => 'మీ Ayanlab ప్లాట్‌ఫారమ్ ఖాతాను ఉపయోగించండి.';
+
+  @override
+  String get loginEmail => 'ఇమెయిల్';
+
+  @override
+  String get loginPassword => 'పాస్వర్డ్';
+
+  @override
+  String get loginSubmit => 'సైన్ ఇన్ చేయండి';
+
+  @override
+  String get loginSigningIn => 'సైన్ ఇన్ చేస్తోంది...';
+
+  @override
+  String get loginFailed => 'చెల్లని ఇమెయిల్ లేదా పాస్‌వర్డ్.';
+
+  @override
+  String get loginLoadingPermissions => 'మీ యాక్సెస్‌ని లోడ్ చేస్తోంది…';
+
+  @override
+  String get navLogout => 'సైన్ అవుట్ చేయండి';
+
+  @override
+  String get authCreateAccount => 'ఖాతాను సృష్టించండి';
+
+  @override
+  String get authHaveAccount => 'ఇప్పటికే ఖాతా ఉందా? సైన్ ఇన్ చేయండి';
+
+  @override
+  String get authForgotPassword => 'పాస్‌వర్డ్ మర్చిపోయారా?';
+
+  @override
+  String get authForgotUsername => 'వినియోగదారు పేరు మర్చిపోయారా?';
+
+  @override
+  String get authSignupTitle => 'మీ ఖాతాను సృష్టించండి';
+
+  @override
+  String get authSignupSub =>
+      'మీరు చేరిన తర్వాత మీ అడ్మినిస్ట్రేటర్ మీ యాక్సెస్‌ను కేటాయిస్తారు.';
+
+  @override
+  String get authFirstName => 'మొదటి పేరు';
+
+  @override
+  String get authLastName => 'ఇంటిపేరు';
+
+  @override
+  String get authPhone => 'మొబైల్ ఫోన్ (US)';
+
+  @override
+  String get authConfirmPassword => 'పాస్‌వర్డ్‌ని నిర్ధారించండి';
+
+  @override
+  String get authPasswordShort => 'కనీసం 8 అక్షరాలను ఉపయోగించండి.';
+
+  @override
+  String get authPasswordMismatch => 'పాస్‌వర్డ్‌లు సరిపోలడం లేదు.';
+
+  @override
+  String get authSignupDone =>
+      'ఖాతా సృష్టించబడింది. దాన్ని నిర్ధారించడానికి మీ ఇమెయిల్‌ని తనిఖీ చేసి, ఆపై సైన్ ఇన్ చేయండి.';
+
+  @override
+  String get authForgotTitle => 'మీ పాస్‌వర్డ్‌ని రీసెట్ చేయండి';
+
+  @override
+  String get authForgotSub =>
+      'మీ ఇమెయిల్ లేదా మొబైల్‌ని నమోదు చేయండి. ఖాతా ఉన్నట్లయితే, మేము రీసెట్ లింక్‌ని పంపుతాము.';
+
+  @override
+  String get authSendLink => 'రీసెట్ లింక్‌ని పంపండి';
+
+  @override
+  String get authSentGeneric =>
+      'ఒక ఖాతా ఉన్నట్లయితే, మేము దానికి సూచనలను పంపాము. మీ ఇమెయిల్‌లో లింక్‌ను తెరవండి లేదా దిగువ కోడ్‌ను అతికించండి.';
+
+  @override
+  String get authEmailOrPhone => 'ఇమెయిల్ లేదా మొబైల్';
+
+  @override
+  String get authBackToLogin => 'సైన్ ఇన్ చేయడానికి తిరిగి వెళ్లండి';
+
+  @override
+  String get authResetTitle => 'కొత్త పాస్‌వర్డ్‌ను ఎంచుకోండి';
+
+  @override
+  String get authResetSub =>
+      'మీ ఇమెయిల్ నుండి కోడ్‌ను అతికించి, కొత్త పాస్‌వర్డ్‌ను ఎంచుకోండి.';
+
+  @override
+  String get authResetToken => 'కోడ్‌ని రీసెట్ చేయండి';
+
+  @override
+  String get authNewPassword => 'కొత్త పాస్‌వర్డ్';
+
+  @override
+  String get authResetSubmit => 'కొత్త పాస్‌వర్డ్‌ని సెట్ చేయండి';
+
+  @override
+  String get authResetDone =>
+      'పాస్‌వర్డ్ నవీకరించబడింది. మీ కొత్త పాస్‌వర్డ్‌తో సైన్ ఇన్ చేయండి.';
+
+  @override
+  String get authUsernameTitle => 'మీ వినియోగదారు పేరును మర్చిపోయారా?';
+
+  @override
+  String get authUsernameSub =>
+      'మీ ఇమెయిల్ లేదా మొబైల్‌ని నమోదు చేయండి. మేము మీ సైన్-ఇన్ ఇమెయిల్‌ను ఫైల్‌లోని చిరునామాకు పంపుతాము.';
+
+  @override
+  String get authUsernameSubmit => 'వినియోగదారు పేరును పంపండి';
+
+  @override
+  String get authUsernameSent =>
+      'ఒక ఖాతా ఉన్నట్లయితే, మేము దానికి వినియోగదారు పేరును పంపాము.';
+
+  @override
+  String get authPendingAccess =>
+      'మీ ఖాతాకు ఇంకా యాక్సెస్ లేదు. పాత్రను కేటాయించమని మీ సంస్థ నిర్వాహకుడిని అడగండి.';
 }

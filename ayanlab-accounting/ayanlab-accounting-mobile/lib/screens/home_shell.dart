@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../accounting/api_api.dart';
+import '../api/accounting_api.dart';
 import '../core/i18n/l10n_context.dart';
 import '../core/i18n/locale_notifier.dart';
 import '../core/widgets/language_sheet.dart';
@@ -18,10 +18,13 @@ import 'templates_screen.dart';
 
 /// Ana kabuk: üstte başlık + dil, solda drawer (tüm bölümler), altta sekme çubuğu (ana 5 bölüm).
 class HomeShell extends StatefulWidget {
-  const HomeShell({super.key, required this.api, required this.locale});
+  const HomeShell({super.key, required this.api, required this.locale, required this.can, required this.onSignOut});
 
   final AccountingApi api;
   final LocaleNotifier locale;
+  /// Platform izin kontrolü: `accounting:<kaynak>:<işlem>`.
+  final bool Function(String permission) can;
+  final VoidCallback onSignOut;
 
   @override
   State<HomeShell> createState() => _HomeShellState();
@@ -48,6 +51,25 @@ class _HomeShellState extends State<HomeShell> {
     _addSignal.dispose();
     super.dispose();
   }
+
+  /// Sekmenin gerektirdiği izin (authz/accounting.json ile aynı).
+  static String _permissionFor(_Section s) => switch (s) {
+        _Section.dashboard => 'accounting:dashboard:read',
+        _Section.invoices => 'accounting:invoices:read',
+        _Section.quotes => 'accounting:quotes:read',
+        _Section.customers => 'accounting:customers:read',
+        _Section.products => 'accounting:products:read',
+        _Section.cash => 'accounting:cash-accounts:read',
+        _Section.templates => 'accounting:document-templates:read',
+        _Section.reportsHub || _Section.reports => 'accounting:reports:read',
+        _Section.settings => 'accounting:business:read',
+      };
+
+  bool _allowed(_Section s) => widget.can(_permissionFor(s));
+
+  /// Seçili bölüm izinli değilse ilk izinli bölüm gösterilir.
+  _Section get _effective =>
+      _allowed(_section) ? _section : _Section.values.firstWhere(_allowed, orElse: () => _Section.dashboard);
 
   void _go(_Section s) {
     setState(() => _section = s);
@@ -98,19 +120,22 @@ class _HomeShellState extends State<HomeShell> {
 
   /// Açılır-kapanır menü grubu; aktif bölüm bu grupta ise grup açık başlar.
   Widget _drawerGroup(BuildContext context, String title, List<_Section> items) {
+    final visible = items.where(_allowed).toList();
+    if (visible.isEmpty) return const SizedBox.shrink();
     return ExpansionTile(
       title: Text(title),
-      initiallyExpanded: items.contains(_section),
-      children: [for (final s in items) _drawerItem(context, s)],
+      initiallyExpanded: visible.contains(_effective),
+      children: [for (final s in visible) _drawerItem(context, s)],
     );
   }
 
   Widget _drawerItem(BuildContext context, _Section s) {
+    if (!_allowed(s)) return const SizedBox.shrink();
     return ListTile(
       contentPadding: const EdgeInsets.only(left: 24, right: 16),
-      leading: Icon(_section == s ? _iconSelected(s) : _icon(s)),
+      leading: Icon(_effective == s ? _iconSelected(s) : _icon(s)),
       title: Text(_title(context, s)),
-      selected: _section == s,
+      selected: _effective == s,
       onTap: () => _go(s),
     );
   }
@@ -118,7 +143,7 @@ class _HomeShellState extends State<HomeShell> {
   Widget _body() {
     final api = widget.api;
     final locale = widget.locale;
-    return switch (_section) {
+    return switch (_effective) {
       _Section.dashboard => DashboardSection(api: api),
       _Section.invoices => InvoicesSection(api: api, locale: locale, addSignal: _addSignal),
       _Section.quotes => QuotesSection(api: api, addSignal: _addSignal),
@@ -134,7 +159,7 @@ class _HomeShellState extends State<HomeShell> {
 
   Widget? _fab(BuildContext context) {
     final l = context.l10n;
-    return switch (_section) {
+    return switch (_effective) {
       _Section.invoices => FloatingActionButton.extended(
           onPressed: () => _addSignal.value++,
           icon: const Icon(Icons.add),
@@ -172,12 +197,18 @@ class _HomeShellState extends State<HomeShell> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final bottomIndex = _bottomSections.indexOf(_section);
+    final bottom = _bottomSections.where(_allowed).toList();
+    final bottomIndex = bottom.indexOf(_effective);
     return Scaffold(
       appBar: AppBar(
-        title: Text(_title(context, _section)),
+        title: Text(_title(context, _effective)),
         actions: [
           OverdueNotifications(api: widget.api),
+          IconButton(
+            tooltip: l.navLogout,
+            icon: const Icon(Icons.logout),
+            onPressed: widget.onSignOut,
+          ),
           IconButton(
             tooltip: l.commonLanguage,
             icon: const Icon(Icons.language),
@@ -221,13 +252,13 @@ class _HomeShellState extends State<HomeShell> {
           ),
         ),
       ),
-      body: KeyedSubtree(key: ValueKey(_section), child: _body()),
-      bottomNavigationBar: NavigationBar(
+      body: KeyedSubtree(key: ValueKey(_effective), child: _body()),
+      bottomNavigationBar: bottom.length < 2 ? null : NavigationBar(
         // Ayarlar alt çubukta yok; drawer'dan açılır, bu durumda çubuk son seçimi gösterir.
         selectedIndex: bottomIndex < 0 ? 0 : bottomIndex,
-        onDestinationSelected: (i) => setState(() => _section = _bottomSections[i]),
+        onDestinationSelected: (i) => setState(() => _section = bottom[i]),
         destinations: [
-          for (final s in _bottomSections)
+          for (final s in bottom)
             NavigationDestination(
               icon: Icon(_icon(s)),
               selectedIcon: Icon(_iconSelected(s)),

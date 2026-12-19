@@ -2195,6 +2195,240 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stock'**
   String get navGroupStock;
+
+  /// No description provided for @loginTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get loginTitle;
+
+  /// No description provided for @loginSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use your Ayanlab platform account.'**
+  String get loginSubtitle;
+
+  /// No description provided for @loginEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get loginEmail;
+
+  /// No description provided for @loginPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get loginPassword;
+
+  /// No description provided for @loginSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get loginSubmit;
+
+  /// No description provided for @loginSigningIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing in…'**
+  String get loginSigningIn;
+
+  /// No description provided for @loginFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid email or password.'**
+  String get loginFailed;
+
+  /// No description provided for @loginLoadingPermissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your access…'**
+  String get loginLoadingPermissions;
+
+  /// No description provided for @navLogout.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get navLogout;
+
+  /// No description provided for @authCreateAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get authCreateAccount;
+
+  /// No description provided for @authHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? Sign in'**
+  String get authHaveAccount;
+
+  /// No description provided for @authForgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get authForgotPassword;
+
+  /// No description provided for @authForgotUsername.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot username?'**
+  String get authForgotUsername;
+
+  /// No description provided for @authSignupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your account'**
+  String get authSignupTitle;
+
+  /// No description provided for @authSignupSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Your administrator assigns your access after you join.'**
+  String get authSignupSub;
+
+  /// No description provided for @authFirstName.
+  ///
+  /// In en, this message translates to:
+  /// **'First name'**
+  String get authFirstName;
+
+  /// No description provided for @authLastName.
+  ///
+  /// In en, this message translates to:
+  /// **'Last name'**
+  String get authLastName;
+
+  /// No description provided for @authPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile phone (US)'**
+  String get authPhone;
+
+  /// No description provided for @authConfirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get authConfirmPassword;
+
+  /// No description provided for @authPasswordShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 8 characters.'**
+  String get authPasswordShort;
+
+  /// No description provided for @authPasswordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match.'**
+  String get authPasswordMismatch;
+
+  /// No description provided for @authSignupDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Account created. Check your email to confirm it, then sign in.'**
+  String get authSignupDone;
+
+  /// No description provided for @authForgotTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset your password'**
+  String get authForgotTitle;
+
+  /// No description provided for @authForgotSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email or mobile. If an account exists, we send a reset link.'**
+  String get authForgotSub;
+
+  /// No description provided for @authSendLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Send reset link'**
+  String get authSendLink;
+
+  /// No description provided for @authSentGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'If an account exists, we sent instructions to it. Open the link in your email, or paste the code below.'**
+  String get authSentGeneric;
+
+  /// No description provided for @authEmailOrPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Email or mobile'**
+  String get authEmailOrPhone;
+
+  /// No description provided for @authBackToLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to sign in'**
+  String get authBackToLogin;
+
+  /// No description provided for @authResetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a new password'**
+  String get authResetTitle;
+
+  /// No description provided for @authResetSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste the code from your email and choose a new password.'**
+  String get authResetSub;
+
+  /// No description provided for @authResetToken.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset code'**
+  String get authResetToken;
+
+  /// No description provided for @authNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get authNewPassword;
+
+  /// No description provided for @authResetSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Set new password'**
+  String get authResetSubmit;
+
+  /// No description provided for @authResetDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Password updated. Sign in with your new password.'**
+  String get authResetDone;
+
+  /// No description provided for @authUsernameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot your username?'**
+  String get authUsernameTitle;
+
+  /// No description provided for @authUsernameSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email or mobile. We send your sign-in email to the address on file.'**
+  String get authUsernameSub;
+
+  /// No description provided for @authUsernameSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Send username'**
+  String get authUsernameSubmit;
+
+  /// No description provided for @authUsernameSent.
+  ///
+  /// In en, this message translates to:
+  /// **'If an account exists, we sent the username to it.'**
+  String get authUsernameSent;
+
+  /// No description provided for @authPendingAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account has no access yet. Ask your organization administrator to assign a role.'**
+  String get authPendingAccess;
 }
 
 class _AppLocalizationsDelegate

@@ -1050,4 +1050,130 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get navGroupStock => 'Hifadhi';
+
+  @override
+  String get loginTitle => 'Ingia';
+
+  @override
+  String get loginSubtitle => 'Tumia akaunti yako ya jukwaa la Ayanlab.';
+
+  @override
+  String get loginEmail => 'Barua pepe';
+
+  @override
+  String get loginPassword => 'Nenosiri';
+
+  @override
+  String get loginSubmit => 'Ingia';
+
+  @override
+  String get loginSigningIn => 'Inaingia...';
+
+  @override
+  String get loginFailed => 'Barua pepe au nenosiri batili.';
+
+  @override
+  String get loginLoadingPermissions => 'Inapakia ufikiaji wako...';
+
+  @override
+  String get navLogout => 'Ondoka';
+
+  @override
+  String get authCreateAccount => 'Fungua akaunti';
+
+  @override
+  String get authHaveAccount => 'Je, tayari una akaunti? Ingia';
+
+  @override
+  String get authForgotPassword => 'Umesahau nenosiri?';
+
+  @override
+  String get authForgotUsername => 'Umesahau jina la mtumiaji?';
+
+  @override
+  String get authSignupTitle => 'Fungua akaunti yako';
+
+  @override
+  String get authSignupSub =>
+      'Msimamizi wako anakupa ufikiaji baada ya kujiunga.';
+
+  @override
+  String get authFirstName => 'Jina la kwanza';
+
+  @override
+  String get authLastName => 'Jina la mwisho';
+
+  @override
+  String get authPhone => 'Simu ya rununu (Marekani)';
+
+  @override
+  String get authConfirmPassword => 'Thibitisha nenosiri';
+
+  @override
+  String get authPasswordShort => 'Tumia angalau vibambo 8.';
+
+  @override
+  String get authPasswordMismatch => 'Nenosiri hazilingani.';
+
+  @override
+  String get authSignupDone =>
+      'Akaunti imeundwa. Angalia barua pepe yako ili kuithibitisha, kisha ingia.';
+
+  @override
+  String get authForgotTitle => 'Weka upya nenosiri lako';
+
+  @override
+  String get authForgotSub =>
+      'Ingiza barua pepe yako au simu ya mkononi. Ikiwa kuna akaunti, tunatuma kiungo cha kuweka upya.';
+
+  @override
+  String get authSendLink => 'Tuma kiungo cha kuweka upya';
+
+  @override
+  String get authSentGeneric =>
+      'Ikiwa kuna akaunti, tulituma maagizo kwake. Fungua kiungo katika barua pepe yako, au ubandike msimbo ulio hapa chini.';
+
+  @override
+  String get authEmailOrPhone => 'Barua pepe au simu ya mkononi';
+
+  @override
+  String get authBackToLogin => 'Rudi ili uingie';
+
+  @override
+  String get authResetTitle => 'Chagua nenosiri jipya';
+
+  @override
+  String get authResetSub =>
+      'Bandika msimbo kutoka kwa barua pepe yako na uchague nenosiri jipya.';
+
+  @override
+  String get authResetToken => 'Weka upya msimbo';
+
+  @override
+  String get authNewPassword => 'Nenosiri jipya';
+
+  @override
+  String get authResetSubmit => 'Weka nenosiri jipya';
+
+  @override
+  String get authResetDone =>
+      'Nenosiri limesasishwa. Ingia kwa kutumia nenosiri lako jipya.';
+
+  @override
+  String get authUsernameTitle => 'Umesahau jina lako la mtumiaji?';
+
+  @override
+  String get authUsernameSub =>
+      'Ingiza barua pepe yako au simu ya mkononi. Tunatuma barua pepe yako ya kuingia kwa anwani iliyo kwenye faili.';
+
+  @override
+  String get authUsernameSubmit => 'Tuma jina la mtumiaji';
+
+  @override
+  String get authUsernameSent =>
+      'Ikiwa kuna akaunti, tulituma jina la mtumiaji kwake.';
+
+  @override
+  String get authPendingAccess =>
+      'Akaunti yako bado haina ufikiaji. Uliza msimamizi wa shirika lako kugawa jukumu.';
 }

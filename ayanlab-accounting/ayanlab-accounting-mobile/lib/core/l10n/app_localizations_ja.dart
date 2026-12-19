@@ -1043,4 +1043,125 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get navGroupStock => '在庫';
+
+  @override
+  String get loginTitle => 'サインイン';
+
+  @override
+  String get loginSubtitle => 'Ayanlab プラットフォーム アカウントを使用します。';
+
+  @override
+  String get loginEmail => '電子メール';
+
+  @override
+  String get loginPassword => 'パスワード';
+
+  @override
+  String get loginSubmit => 'サインイン';
+
+  @override
+  String get loginSigningIn => 'サインイン中…';
+
+  @override
+  String get loginFailed => 'メールアドレスまたはパスワードが無効です。';
+
+  @override
+  String get loginLoadingPermissions => 'アクセスを読み込んでいます…';
+
+  @override
+  String get navLogout => 'サインアウト';
+
+  @override
+  String get authCreateAccount => 'アカウントを作成する';
+
+  @override
+  String get authHaveAccount => 'すでにアカウントをお持ちですか?サインイン';
+
+  @override
+  String get authForgotPassword => 'パスワードをお忘れですか?';
+
+  @override
+  String get authForgotUsername => 'ユーザー名をお忘れですか?';
+
+  @override
+  String get authSignupTitle => 'アカウントを作成する';
+
+  @override
+  String get authSignupSub => '参加後、管理者がアクセス権を割り当てます。';
+
+  @override
+  String get authFirstName => 'ファーストネーム';
+
+  @override
+  String get authLastName => '苗字';
+
+  @override
+  String get authPhone => '携帯電話（米国）';
+
+  @override
+  String get authConfirmPassword => 'パスワードの確認';
+
+  @override
+  String get authPasswordShort => '少なくとも 8 文字を使用してください。';
+
+  @override
+  String get authPasswordMismatch => 'パスワードが一致しません。';
+
+  @override
+  String get authSignupDone => 'アカウントが作成されました。メールをチェックして確認し、サインインします。';
+
+  @override
+  String get authForgotTitle => 'パスワードをリセットする';
+
+  @override
+  String get authForgotSub =>
+      'メールアドレスまたは携帯電話を入力します。アカウントが存在する場合は、リセット リンクが送信されます。';
+
+  @override
+  String get authSendLink => 'リセットリンクを送信';
+
+  @override
+  String get authSentGeneric =>
+      'アカウントが存在する場合は、そのアカウントに指示を送信しました。メール内のリンクを開くか、以下のコードを貼り付けてください。';
+
+  @override
+  String get authEmailOrPhone => '電子メールまたは携帯電話';
+
+  @override
+  String get authBackToLogin => 'サインインに戻る';
+
+  @override
+  String get authResetTitle => '新しいパスワードを選択してください';
+
+  @override
+  String get authResetSub => 'メールからコードを貼り付け、新しいパスワードを選択します。';
+
+  @override
+  String get authResetToken => 'リセットコード';
+
+  @override
+  String get authNewPassword => '新しいパスワード';
+
+  @override
+  String get authResetSubmit => '新しいパスワードを設定します';
+
+  @override
+  String get authResetDone => 'パスワードが更新されました。新しいパスワードでサインインします。';
+
+  @override
+  String get authUsernameTitle => 'ユーザー名をお忘れですか?';
+
+  @override
+  String get authUsernameSub =>
+      'メールアドレスまたは携帯電話を入力してください。登録されているアドレスにサインイン電子メールを送信します。';
+
+  @override
+  String get authUsernameSubmit => 'ユーザー名を送信';
+
+  @override
+  String get authUsernameSent => 'アカウントが存在する場合は、そのアカウントにユーザー名を送信します。';
+
+  @override
+  String get authPendingAccess =>
+      'あなたのアカウントにはまだアクセス権がありません。組織管理者に役割を割り当てるよう依頼してください。';
 }

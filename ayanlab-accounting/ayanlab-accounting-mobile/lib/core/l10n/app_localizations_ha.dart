@@ -1057,4 +1057,131 @@ class AppLocalizationsHa extends AppLocalizations {
 
   @override
   String get navGroupStock => 'Hannun jari';
+
+  @override
+  String get loginTitle => 'Shiga';
+
+  @override
+  String get loginSubtitle => 'Yi amfani da dandalin dandalin Ayanlab.';
+
+  @override
+  String get loginEmail => 'Imel';
+
+  @override
+  String get loginPassword => 'Kalmar wucewa';
+
+  @override
+  String get loginSubmit => 'Shiga';
+
+  @override
+  String get loginSigningIn => 'Ana shiga…';
+
+  @override
+  String get loginFailed => 'Imel ko kalmar sirri mara inganci.';
+
+  @override
+  String get loginLoadingPermissions => 'Loading your access…';
+
+  @override
+  String get navLogout => 'Fita';
+
+  @override
+  String get authCreateAccount => 'Ƙirƙiri asusu';
+
+  @override
+  String get authHaveAccount => 'Tuni kuna da asusu? Shiga';
+
+  @override
+  String get authForgotPassword => 'Manta kalmar sirri?';
+
+  @override
+  String get authForgotUsername => 'An manta sunan mai amfani?';
+
+  @override
+  String get authSignupTitle => 'Create your account';
+
+  @override
+  String get authSignupSub =>
+      'Mai sarrafa ku ne ke ba da damar shiga ku bayan kun shiga.';
+
+  @override
+  String get authFirstName => 'Sunan farko';
+
+  @override
+  String get authLastName => 'Sunan karshe';
+
+  @override
+  String get authPhone => 'wayar hannu (US)';
+
+  @override
+  String get authConfirmPassword => 'Tabbatar da kalmar sirri';
+
+  @override
+  String get authPasswordShort => 'Yi amfani da aƙalla haruffa 8.';
+
+  @override
+  String get authPasswordMismatch => 'Password ba sa daidaita.';
+
+  @override
+  String get authSignupDone =>
+      'An ƙirƙira Account. Duba imel ɗin ku don tabbatar da shi, sannan ku shiga.';
+
+  @override
+  String get authForgotTitle => 'Sake saita kalmar wucewa';
+
+  @override
+  String get authForgotSub =>
+      'Shigar da imel ko wayar hannu. Idan akwai asusu, muna aika hanyar haɗin sake saiti.';
+
+  @override
+  String get authSendLink => 'Aika hanyar sake saiti';
+
+  @override
+  String get authSentGeneric =>
+      'Idan akwai asusu, mun aika umarni zuwa gare shi. Bude hanyar haɗi a cikin imel ɗinku, ko liƙa lambar da ke ƙasa.';
+
+  @override
+  String get authEmailOrPhone => 'Imel ko wayar hannu';
+
+  @override
+  String get authBackToLogin => 'Komawa don shiga';
+
+  @override
+  String get authResetTitle => 'Zaɓi sabon kalmar sirri';
+
+  @override
+  String get authResetSub =>
+      'Manna lambar daga imel ɗin ku kuma zaɓi sabon kalmar sirri.';
+
+  @override
+  String get authResetToken => 'Sake saitin code';
+
+  @override
+  String get authNewPassword => 'Sabon kalmar sirri';
+
+  @override
+  String get authResetSubmit => 'Sabuwar kalmar sirri';
+
+  @override
+  String get authResetDone =>
+      'An sabunta kalmar sirri. Shiga tare da sabon kalmar sirrinku.';
+
+  @override
+  String get authUsernameTitle =>
+      'Manta sunan mai amfani?\n⟦18 Shigar da imel ko wayar hannu. Muna aika imel ɗin shiga ku zuwa adireshin da ke kan fayil.';
+
+  @override
+  String get authUsernameSub =>
+      'Shigar da imel ko wayar hannu. Muna aika imel ɗin shiga ku zuwa adireshin da ke kan fayil.';
+
+  @override
+  String get authUsernameSubmit => 'Aika username';
+
+  @override
+  String get authUsernameSent =>
+      'Idan akwai asusu, mun aika da sunan mai amfani gare shi.';
+
+  @override
+  String get authPendingAccess =>
+      'Asusun ku ba shi da hanyar shiga tukuna. Tambayi mai kula da kungiyar ku don sanya rawar.';
 }

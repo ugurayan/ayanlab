@@ -1048,4 +1048,129 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get navGroupStock => 'Có hàng';
+
+  @override
+  String get loginTitle => 'Đăng nhập';
+
+  @override
+  String get loginSubtitle => 'Sử dụng tài khoản nền tảng Ayanlab của bạn.';
+
+  @override
+  String get loginEmail => 'Email';
+
+  @override
+  String get loginPassword => 'Mật khẩu';
+
+  @override
+  String get loginSubmit => 'Đăng nhập';
+
+  @override
+  String get loginSigningIn => 'Đang đăng nhập…';
+
+  @override
+  String get loginFailed => 'Email hoặc mật khẩu không hợp lệ.';
+
+  @override
+  String get loginLoadingPermissions => 'Đang tải quyền truy cập của bạn…';
+
+  @override
+  String get navLogout => 'Đăng xuất';
+
+  @override
+  String get authCreateAccount => 'Tạo tài khoản';
+
+  @override
+  String get authHaveAccount => 'Bạn đã có tài khoản? Đăng nhập';
+
+  @override
+  String get authForgotPassword => 'Quên mật khẩu?';
+
+  @override
+  String get authForgotUsername => 'Quên tên người dùng?';
+
+  @override
+  String get authSignupTitle => 'Tạo tài khoản của bạn';
+
+  @override
+  String get authSignupSub =>
+      'Quản trị viên của bạn chỉ định quyền truy cập của bạn sau khi bạn tham gia.';
+
+  @override
+  String get authFirstName => 'Tên';
+
+  @override
+  String get authLastName => 'Họ';
+
+  @override
+  String get authPhone => 'Điện thoại di động (Mỹ)';
+
+  @override
+  String get authConfirmPassword => 'Xác nhận mật khẩu';
+
+  @override
+  String get authPasswordShort => 'Sử dụng ít nhất 8 ký tự.';
+
+  @override
+  String get authPasswordMismatch => 'Mật khẩu không khớp.';
+
+  @override
+  String get authSignupDone =>
+      'Tài khoản đã được tạo. Kiểm tra email của bạn để xác nhận nó, sau đó đăng nhập.';
+
+  @override
+  String get authForgotTitle => 'Đặt lại mật khẩu của bạn';
+
+  @override
+  String get authForgotSub =>
+      'Nhập email hoặc điện thoại di động của bạn. Nếu tài khoản tồn tại, chúng tôi sẽ gửi liên kết đặt lại.';
+
+  @override
+  String get authSendLink => 'Gửi liên kết đặt lại';
+
+  @override
+  String get authSentGeneric =>
+      'Nếu tài khoản tồn tại, chúng tôi đã gửi hướng dẫn tới tài khoản đó. Mở liên kết trong email của bạn hoặc dán mã bên dưới.';
+
+  @override
+  String get authEmailOrPhone => 'Email hoặc điện thoại di động';
+
+  @override
+  String get authBackToLogin => 'Quay lại để đăng nhập';
+
+  @override
+  String get authResetTitle => 'Chọn mật khẩu mới';
+
+  @override
+  String get authResetSub => 'Dán mã từ email của bạn và chọn mật khẩu mới.';
+
+  @override
+  String get authResetToken => 'Đặt lại mã';
+
+  @override
+  String get authNewPassword => 'Mật khẩu mới';
+
+  @override
+  String get authResetSubmit => 'Đặt mật khẩu mới';
+
+  @override
+  String get authResetDone =>
+      'Mật khẩu đã được cập nhật. Đăng nhập bằng mật khẩu mới của bạn.';
+
+  @override
+  String get authUsernameTitle => 'Quên tên người dùng của bạn?';
+
+  @override
+  String get authUsernameSub =>
+      'Nhập email hoặc số điện thoại di động của bạn. Chúng tôi gửi email đăng nhập của bạn đến địa chỉ trong hồ sơ.';
+
+  @override
+  String get authUsernameSubmit => 'Gửi tên người dùng';
+
+  @override
+  String get authUsernameSent =>
+      'Nếu tài khoản tồn tại, chúng tôi đã gửi tên người dùng cho tài khoản đó.';
+
+  @override
+  String get authPendingAccess =>
+      'Tài khoản của bạn chưa có quyền truy cập. Hãy yêu cầu quản trị viên tổ chức của bạn chỉ định một vai trò.';
 }

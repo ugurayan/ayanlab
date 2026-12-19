@@ -17,22 +17,41 @@ class ApiException implements Exception {
 
 /// Backend ile konuşan ince istemci. Auth henüz yok (platform entegrasyonu TODO).
 class AccountingApi {
-  AccountingApi({http.Client? client, String? baseUrl})
+  AccountingApi({http.Client? client, String? baseUrl, this.accessToken, this.onUnauthorized})
       : _client = client ?? http.Client(),
         _base = '${baseUrl ?? apiBase}/accounting/api';
+
+  /// Platform token (oturum yoksa null). Her istekte Authorization başlığı olarak gider.
+  final String? Function()? accessToken;
+  /// 401 gelince çağrılır: oturum geçersiz, kullanıcı girişe döner.
+  final void Function()? onUnauthorized;
 
   final http.Client _client;
   final String _base;
 
+  Map<String, String> _headers() {
+    final token = accessToken?.call();
+    return {
+      'Content-Type': 'application/json',
+      if (token != null && token.isNotEmpty) 'Authorization': 'Bearer $token',
+    };
+  }
+
+  /// Oturumdaki kullanıcının izinleri (`accounting:kaynak:islem`).
+  Future<List<String>> authPermissions() async {
+    final m = await _get('/authorization/context') as Map<String, dynamic>;
+    return ((m['permissions'] as List?) ?? const []).map((e) => e.toString()).toList();
+  }
+
   Future<dynamic> _get(String path) async {
-    final res = await _client.get(Uri.parse('$_base$path'));
+    final res = await _client.get(Uri.parse('$_base$path'), headers: _headers());
     return _decode(res);
   }
 
   Future<dynamic> _post(String path, Object body) async {
     final res = await _client.post(
       Uri.parse('$_base$path'),
-      headers: {'Content-Type': 'application/json'},
+      headers: _headers(),
       body: jsonEncode(body),
     );
     return _decode(res);
@@ -41,13 +60,14 @@ class AccountingApi {
   Future<dynamic> _put(String path, Object body) async {
     final res = await _client.put(
       Uri.parse('$_base$path'),
-      headers: {'Content-Type': 'application/json'},
+      headers: _headers(),
       body: jsonEncode(body),
     );
     return _decode(res);
   }
 
   dynamic _decode(http.Response res) {
+    if (res.statusCode == 401) onUnauthorized?.call();
     final body = res.body.isEmpty ? <String, dynamic>{} : jsonDecode(res.body);
     if (res.statusCode >= 400) {
       final msg = body is Map && body['error'] != null ? body['error'] as String : 'HTTP ${res.statusCode}';

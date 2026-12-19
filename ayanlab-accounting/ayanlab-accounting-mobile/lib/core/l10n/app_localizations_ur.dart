@@ -1050,4 +1050,130 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get navGroupStock => 'اسٹاک';
+
+  @override
+  String get loginTitle => 'سائن ان کریں۔';
+
+  @override
+  String get loginSubtitle => 'اپنا Ayanlab پلیٹ فارم اکاؤنٹ استعمال کریں۔';
+
+  @override
+  String get loginEmail => 'ای میل';
+
+  @override
+  String get loginPassword => 'پاس ورڈ';
+
+  @override
+  String get loginSubmit => 'سائن ان کریں۔';
+
+  @override
+  String get loginSigningIn => 'سائن ان ہو رہا ہے…';
+
+  @override
+  String get loginFailed => 'غلط ای میل یا پاس ورڈ۔';
+
+  @override
+  String get loginLoadingPermissions => 'آپ کی رسائی لوڈ ہو رہی ہے…';
+
+  @override
+  String get navLogout => 'سائن آؤٹ کریں۔';
+
+  @override
+  String get authCreateAccount => 'اکاؤنٹ بنائیں';
+
+  @override
+  String get authHaveAccount => 'پہلے سے ہی اکاؤنٹ ہے؟ سائن ان کریں۔';
+
+  @override
+  String get authForgotPassword => 'پاس ورڈ بھول گئے؟';
+
+  @override
+  String get authForgotUsername => 'صارف نام بھول گئے؟';
+
+  @override
+  String get authSignupTitle => 'اپنا اکاؤنٹ بنائیں';
+
+  @override
+  String get authSignupSub =>
+      'آپ کے شامل ہونے کے بعد آپ کا منتظم آپ کی رسائی تفویض کرتا ہے۔';
+
+  @override
+  String get authFirstName => 'پہلا نام';
+
+  @override
+  String get authLastName => 'آخری نام';
+
+  @override
+  String get authPhone => 'موبائل فون (امریکہ)';
+
+  @override
+  String get authConfirmPassword => 'پاس ورڈ کی تصدیق کریں۔';
+
+  @override
+  String get authPasswordShort => 'کم از کم 8 حروف استعمال کریں۔';
+
+  @override
+  String get authPasswordMismatch => 'پاس ورڈز مماثل نہیں ہیں۔';
+
+  @override
+  String get authSignupDone =>
+      'اکاؤنٹ بنایا گیا۔ اس کی تصدیق کرنے کے لیے اپنا ای میل چیک کریں، پھر سائن ان کریں۔';
+
+  @override
+  String get authForgotTitle => 'اپنا پاس ورڈ ری سیٹ کریں۔';
+
+  @override
+  String get authForgotSub =>
+      'اپنا ای میل یا موبائل درج کریں۔ اگر کوئی اکاؤنٹ موجود ہے تو ہم ایک ری سیٹ لنک بھیجتے ہیں۔';
+
+  @override
+  String get authSendLink => 'ری سیٹ لنک بھیجیں۔';
+
+  @override
+  String get authSentGeneric =>
+      'اگر کوئی اکاؤنٹ موجود ہے تو ہم نے اسے ہدایات بھیجیں۔ اپنے ای میل میں لنک کھولیں، یا نیچے کوڈ چسپاں کریں۔';
+
+  @override
+  String get authEmailOrPhone => 'ای میل یا موبائل';
+
+  @override
+  String get authBackToLogin => 'واپس سائن ان کرنے کے لیے';
+
+  @override
+  String get authResetTitle => 'ایک نیا پاس ورڈ منتخب کریں۔';
+
+  @override
+  String get authResetSub =>
+      'اپنے ای میل سے کوڈ پیسٹ کریں اور نیا پاس ورڈ منتخب کریں۔';
+
+  @override
+  String get authResetToken => 'کوڈ ری سیٹ کریں۔';
+
+  @override
+  String get authNewPassword => 'نیا پاس ورڈ';
+
+  @override
+  String get authResetSubmit => 'نیا پاس ورڈ سیٹ کریں۔';
+
+  @override
+  String get authResetDone =>
+      'پاس ورڈ اپ ڈیٹ ہو گیا۔ اپنے نئے پاس ورڈ کے ساتھ سائن ان کریں۔';
+
+  @override
+  String get authUsernameTitle => 'اپنا صارف نام بھول گئے؟';
+
+  @override
+  String get authUsernameSub =>
+      'اپنا ای میل یا موبائل درج کریں۔ ہم آپ کا سائن ان ای میل فائل پر موجود پتے پر بھیجتے ہیں۔';
+
+  @override
+  String get authUsernameSubmit => 'صارف نام بھیجیں۔';
+
+  @override
+  String get authUsernameSent =>
+      'اگر کوئی اکاؤنٹ موجود ہے تو ہم نے اس پر صارف نام بھیج دیا۔';
+
+  @override
+  String get authPendingAccess =>
+      'آپ کے اکاؤنٹ تک ابھی تک رسائی نہیں ہے۔ اپنی تنظیم کے منتظم سے ایک کردار تفویض کرنے کو کہیں۔';
 }

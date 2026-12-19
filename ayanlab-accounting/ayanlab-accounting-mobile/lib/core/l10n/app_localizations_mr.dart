@@ -1047,4 +1047,130 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get navGroupStock => 'स्टॉक';
+
+  @override
+  String get loginTitle => 'साइन इन करा';
+
+  @override
+  String get loginSubtitle => 'तुमचे Ayanlab प्लॅटफॉर्म खाते वापरा.';
+
+  @override
+  String get loginEmail => 'ईमेल';
+
+  @override
+  String get loginPassword => 'पासवर्ड';
+
+  @override
+  String get loginSubmit => 'साइन इन करा';
+
+  @override
+  String get loginSigningIn => 'साइन इन करत आहे...';
+
+  @override
+  String get loginFailed => 'अवैध ईमेल किंवा पासवर्ड.';
+
+  @override
+  String get loginLoadingPermissions => 'तुमचा प्रवेश लोड करत आहे...';
+
+  @override
+  String get navLogout => 'साइन आउट करा';
+
+  @override
+  String get authCreateAccount => 'खाते तयार करा';
+
+  @override
+  String get authHaveAccount => 'आधीपासूनच खाते आहे? साइन इन करा';
+
+  @override
+  String get authForgotPassword => 'पासवर्ड विसरलात?';
+
+  @override
+  String get authForgotUsername => 'वापरकर्तानाव विसरलात?';
+
+  @override
+  String get authSignupTitle => 'तुमचे खाते तयार करा';
+
+  @override
+  String get authSignupSub =>
+      'तुम्ही सामील झाल्यानंतर तुमचा प्रशासक तुमचा प्रवेश नियुक्त करतो.';
+
+  @override
+  String get authFirstName => 'नाव';
+
+  @override
+  String get authLastName => 'आडनाव';
+
+  @override
+  String get authPhone => 'मोबाइल फोन (यूएस)';
+
+  @override
+  String get authConfirmPassword => 'पासवर्डची पुष्टी करा';
+
+  @override
+  String get authPasswordShort => 'किमान 8 वर्ण वापरा.';
+
+  @override
+  String get authPasswordMismatch => 'पासवर्ड जुळत नाहीत.';
+
+  @override
+  String get authSignupDone =>
+      'खाते तयार केले. त्याची पुष्टी करण्यासाठी तुमचा ईमेल तपासा, नंतर साइन इन करा.';
+
+  @override
+  String get authForgotTitle => 'तुमचा पासवर्ड रीसेट करा';
+
+  @override
+  String get authForgotSub =>
+      'तुमचा ईमेल किंवा मोबाईल टाका. खाते अस्तित्वात असल्यास, आम्ही एक रीसेट लिंक पाठवतो.';
+
+  @override
+  String get authSendLink => 'रीसेट लिंक पाठवा';
+
+  @override
+  String get authSentGeneric =>
+      'खाते अस्तित्वात असल्यास, आम्ही त्यास सूचना पाठवल्या आहेत. तुमच्या ईमेलमधील लिंक उघडा किंवा खालील कोड पेस्ट करा.';
+
+  @override
+  String get authEmailOrPhone => 'ईमेल किंवा मोबाईल';
+
+  @override
+  String get authBackToLogin => 'साइन इन करण्यासाठी परत या';
+
+  @override
+  String get authResetTitle => 'नवीन पासवर्ड निवडा';
+
+  @override
+  String get authResetSub =>
+      'तुमच्या ईमेलवरून कोड पेस्ट करा आणि नवीन पासवर्ड निवडा.';
+
+  @override
+  String get authResetToken => 'कोड रीसेट करा';
+
+  @override
+  String get authNewPassword => 'नवीन पासवर्ड';
+
+  @override
+  String get authResetSubmit => 'नवीन पासवर्ड सेट करा';
+
+  @override
+  String get authResetDone =>
+      'पासवर्ड अपडेट केला. तुमच्या नवीन पासवर्डने साइन इन करा.';
+
+  @override
+  String get authUsernameTitle => 'तुमचे वापरकर्तानाव विसरलात?';
+
+  @override
+  String get authUsernameSub =>
+      'तुमचा ईमेल किंवा मोबाईल टाका. आम्ही तुमचा साइन-इन ईमेल फाइलवरील पत्त्यावर पाठवतो.';
+
+  @override
+  String get authUsernameSubmit => 'वापरकर्तानाव पाठवा';
+
+  @override
+  String get authUsernameSent =>
+      'खाते अस्तित्वात असल्यास, आम्ही त्यावर वापरकर्तानाव पाठवले.';
+
+  @override
+  String get authPendingAccess =>
+      'तुमच्या खात्यात अजून प्रवेश नाही. तुमच्या संस्थेच्या प्रशासकाला भूमिका नियुक्त करण्यास सांगा.';
 }

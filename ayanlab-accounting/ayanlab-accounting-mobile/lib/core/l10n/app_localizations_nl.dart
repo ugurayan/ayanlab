@@ -1050,4 +1050,130 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get navGroupStock => 'Voorraad';
+
+  @override
+  String get loginTitle => 'Log in';
+
+  @override
+  String get loginSubtitle => 'Gebruik uw Ayanlab-platformaccount.';
+
+  @override
+  String get loginEmail => 'E-mail';
+
+  @override
+  String get loginPassword => 'Wachtwoord';
+
+  @override
+  String get loginSubmit => 'Log in';
+
+  @override
+  String get loginSigningIn => 'Inloggen…';
+
+  @override
+  String get loginFailed => 'Ongeldig e-mailadres of wachtwoord.';
+
+  @override
+  String get loginLoadingPermissions => 'Je toegang laden…';
+
+  @override
+  String get navLogout => 'Meld u af';
+
+  @override
+  String get authCreateAccount => 'Account aanmaken';
+
+  @override
+  String get authHaveAccount => 'Heb je al een account? Log in';
+
+  @override
+  String get authForgotPassword => 'Wachtwoord vergeten?';
+
+  @override
+  String get authForgotUsername => 'Gebruikersnaam vergeten?';
+
+  @override
+  String get authSignupTitle => 'Maak uw account aan';
+
+  @override
+  String get authSignupSub =>
+      'Uw beheerder wijst uw toegang toe nadat u lid bent geworden.';
+
+  @override
+  String get authFirstName => 'Voornaam';
+
+  @override
+  String get authLastName => 'Achternaam';
+
+  @override
+  String get authPhone => 'Mobiele telefoon (VS)';
+
+  @override
+  String get authConfirmPassword => 'Bevestig wachtwoord';
+
+  @override
+  String get authPasswordShort => 'Gebruik minimaal 8 tekens.';
+
+  @override
+  String get authPasswordMismatch => 'Wachtwoorden komen niet overeen.';
+
+  @override
+  String get authSignupDone =>
+      'Account aangemaakt. Controleer uw e-mail om deze te bevestigen en log vervolgens in.';
+
+  @override
+  String get authForgotTitle => 'Stel uw wachtwoord opnieuw in';
+
+  @override
+  String get authForgotSub =>
+      'Voer uw e-mailadres of mobiel in. Als er een account bestaat, sturen we een resetlink.';
+
+  @override
+  String get authSendLink => 'Resetlink verzenden';
+
+  @override
+  String get authSentGeneric =>
+      'Als er een account bestaat, hebben we er instructies naartoe gestuurd. Open de link in uw e-mail of plak de code hieronder.';
+
+  @override
+  String get authEmailOrPhone => 'E-mail of mobiel';
+
+  @override
+  String get authBackToLogin => 'Terug naar inloggen';
+
+  @override
+  String get authResetTitle => 'Kies een nieuw wachtwoord';
+
+  @override
+  String get authResetSub =>
+      'Plak de code uit uw e-mail en kies een nieuw wachtwoord.';
+
+  @override
+  String get authResetToken => 'Resetcode';
+
+  @override
+  String get authNewPassword => 'Nieuw wachtwoord';
+
+  @override
+  String get authResetSubmit => 'Nieuw wachtwoord instellen';
+
+  @override
+  String get authResetDone =>
+      'Wachtwoord bijgewerkt. Meld u aan met uw nieuwe wachtwoord.';
+
+  @override
+  String get authUsernameTitle => 'Je gebruikersnaam vergeten?';
+
+  @override
+  String get authUsernameSub =>
+      'Voer uw e-mailadres of mobiel in. We sturen uw aanmeldings-e-mail naar het adres dat in ons bestand staat.';
+
+  @override
+  String get authUsernameSubmit => 'Gebruikersnaam verzenden';
+
+  @override
+  String get authUsernameSent =>
+      'Als er een account bestaat, hebben we de gebruikersnaam ernaar gestuurd.';
+
+  @override
+  String get authPendingAccess =>
+      'Je account heeft nog geen toegang. Vraag uw organisatiebeheerder om een ​​rol toe te wijzen.';
 }

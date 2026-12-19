@@ -1046,4 +1046,130 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get navGroupStock => 'Stock';
+
+  @override
+  String get loginTitle => 'Sign in';
+
+  @override
+  String get loginSubtitle => 'Use your Ayanlab platform account.';
+
+  @override
+  String get loginEmail => 'Email';
+
+  @override
+  String get loginPassword => 'Password';
+
+  @override
+  String get loginSubmit => 'Sign in';
+
+  @override
+  String get loginSigningIn => 'Signing in…';
+
+  @override
+  String get loginFailed => 'Invalid email or password.';
+
+  @override
+  String get loginLoadingPermissions => 'Loading your access…';
+
+  @override
+  String get navLogout => 'Sign out';
+
+  @override
+  String get authCreateAccount => 'Create account';
+
+  @override
+  String get authHaveAccount => 'Already have an account? Sign in';
+
+  @override
+  String get authForgotPassword => 'Forgot password?';
+
+  @override
+  String get authForgotUsername => 'Forgot username?';
+
+  @override
+  String get authSignupTitle => 'Create your account';
+
+  @override
+  String get authSignupSub =>
+      'Your administrator assigns your access after you join.';
+
+  @override
+  String get authFirstName => 'First name';
+
+  @override
+  String get authLastName => 'Last name';
+
+  @override
+  String get authPhone => 'Mobile phone (US)';
+
+  @override
+  String get authConfirmPassword => 'Confirm password';
+
+  @override
+  String get authPasswordShort => 'Use at least 8 characters.';
+
+  @override
+  String get authPasswordMismatch => 'Passwords do not match.';
+
+  @override
+  String get authSignupDone =>
+      'Account created. Check your email to confirm it, then sign in.';
+
+  @override
+  String get authForgotTitle => 'Reset your password';
+
+  @override
+  String get authForgotSub =>
+      'Enter your email or mobile. If an account exists, we send a reset link.';
+
+  @override
+  String get authSendLink => 'Send reset link';
+
+  @override
+  String get authSentGeneric =>
+      'If an account exists, we sent instructions to it. Open the link in your email, or paste the code below.';
+
+  @override
+  String get authEmailOrPhone => 'Email or mobile';
+
+  @override
+  String get authBackToLogin => 'Back to sign in';
+
+  @override
+  String get authResetTitle => 'Choose a new password';
+
+  @override
+  String get authResetSub =>
+      'Paste the code from your email and choose a new password.';
+
+  @override
+  String get authResetToken => 'Reset code';
+
+  @override
+  String get authNewPassword => 'New password';
+
+  @override
+  String get authResetSubmit => 'Set new password';
+
+  @override
+  String get authResetDone =>
+      'Password updated. Sign in with your new password.';
+
+  @override
+  String get authUsernameTitle => 'Forgot your username?';
+
+  @override
+  String get authUsernameSub =>
+      'Enter your email or mobile. We send your sign-in email to the address on file.';
+
+  @override
+  String get authUsernameSubmit => 'Send username';
+
+  @override
+  String get authUsernameSent =>
+      'If an account exists, we sent the username to it.';
+
+  @override
+  String get authPendingAccess =>
+      'Your account has no access yet. Ask your organization administrator to assign a role.';
 }

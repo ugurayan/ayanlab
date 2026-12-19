@@ -69,3 +69,52 @@ export function can(grants: string[] | null, permission: string): boolean {
       && (x[1] === '*' || x[1] === p[1]) && (x[2] === '*' || x[2] === p[2]);
   });
 }
+
+/** Platform kimlik uçlarına JSON POST. Başarısızlıkta platformun mesajıyla LoginError fırlatır. */
+async function platformPost<T = unknown>(path: string, body: unknown): Promise<T | undefined> {
+  const res = await fetch(`/core/api${path}`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-App-Id': APP_ID,
+      'X-Client-Type': 'Web',
+      'X-Client-Language': 'en',
+    },
+    body: JSON.stringify(body),
+  });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok || json.success === false) {
+    throw new LoginError(json.message ?? 'Request failed.');
+  }
+  return json.data as T | undefined;
+}
+
+export type SignupInput = { email: string; password: string; firstName: string; lastName: string; phone: string };
+
+/** Yeni hesap. Platform oturum açıyorsa token saklanır; açmıyorsa kullanıcı girişe yönlendirilir. */
+export async function signup(input: SignupInput): Promise<boolean> {
+  const data = await platformPost<{ accessToken?: string; refreshToken?: string }>('/register', {
+    ...input,
+    phoneCountryIso: 'US',
+    sendEmail: true,
+  });
+  if (data?.accessToken) {
+    localStorage.setItem(KEY, JSON.stringify({ accessToken: data.accessToken, refreshToken: data.refreshToken, email: input.email }));
+    return true;
+  }
+  return false;
+}
+
+/** Şifre sıfırlama bağlantısı. Yanıttaki veri (token) kullanılmaz; kullanıcı e-postadaki bağlantıyı kullanır. */
+export async function requestPasswordReset(emailOrMobile: string): Promise<void> {
+  await platformPost('/forgot-password', { emailOrMobile });
+}
+
+export async function resetPassword(token: string, newPassword: string): Promise<void> {
+  await platformPost('/reset-password', { token, newPassword });
+}
+
+/** Kullanıcı adı (e-posta) hatırlatma. Varlık bilgisi sızdırmamak için sonuç her zaman aynı mesajla gösterilir. */
+export async function requestUsernameReminder(emailOrMobile: string): Promise<void> {
+  await platformPost('/forgot-username', { emailOrMobile });
+}

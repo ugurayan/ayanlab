@@ -1048,4 +1048,129 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get navGroupStock => 'Stok';
+
+  @override
+  String get loginTitle => 'Oturum aç';
+
+  @override
+  String get loginSubtitle => 'Ayanlab platform hesabınızı kullanın.';
+
+  @override
+  String get loginEmail => 'E-posta';
+
+  @override
+  String get loginPassword => 'Şifre';
+
+  @override
+  String get loginSubmit => 'Oturum aç';
+
+  @override
+  String get loginSigningIn => 'Oturum açılıyor…';
+
+  @override
+  String get loginFailed => 'Geçersiz e-posta veya şifre.';
+
+  @override
+  String get loginLoadingPermissions => 'Erişiminiz yükleniyor…';
+
+  @override
+  String get navLogout => 'Oturumu kapat';
+
+  @override
+  String get authCreateAccount => 'Hesap oluştur';
+
+  @override
+  String get authHaveAccount => 'Zaten bir hesabınız var mı? Oturum aç';
+
+  @override
+  String get authForgotPassword => 'Şifrenizi mi unuttunuz?';
+
+  @override
+  String get authForgotUsername => 'Kullanıcı adınızı mı unuttunuz?';
+
+  @override
+  String get authSignupTitle => 'Hesabınızı oluşturun';
+
+  @override
+  String get authSignupSub =>
+      'Yöneticiniz, siz katıldıktan sonra erişiminizi atar.';
+
+  @override
+  String get authFirstName => 'Ad';
+
+  @override
+  String get authLastName => 'Soyadı';
+
+  @override
+  String get authPhone => 'Cep telefonu (ABD)';
+
+  @override
+  String get authConfirmPassword => 'Şifreyi onayla';
+
+  @override
+  String get authPasswordShort => 'En az 8 karakter kullanın.';
+
+  @override
+  String get authPasswordMismatch => 'Şifreler eşleşmiyor.';
+
+  @override
+  String get authSignupDone =>
+      'Hesap oluşturuldu. Onaylamak için e-postanızı kontrol edin ve ardından oturum açın.';
+
+  @override
+  String get authForgotTitle => 'Şifrenizi sıfırlayın';
+
+  @override
+  String get authForgotSub =>
+      'E-postanızı veya cep telefonunuzu girin. Bir hesap mevcutsa sıfırlama bağlantısı göndeririz.';
+
+  @override
+  String get authSendLink => 'Sıfırlama bağlantısını gönder';
+
+  @override
+  String get authSentGeneric =>
+      'Bir hesap varsa ona talimat gönderdik. E-postanızdaki bağlantıyı açın veya aşağıdaki kodu yapıştırın.';
+
+  @override
+  String get authEmailOrPhone => 'E-posta veya mobil';
+
+  @override
+  String get authBackToLogin => 'Oturum açmaya geri dön';
+
+  @override
+  String get authResetTitle => 'Yeni bir şifre seçin';
+
+  @override
+  String get authResetSub =>
+      'E-postanızdaki kodu yapıştırın ve yeni bir şifre seçin.';
+
+  @override
+  String get authResetToken => 'Kodu sıfırla';
+
+  @override
+  String get authNewPassword => 'Yeni şifre';
+
+  @override
+  String get authResetSubmit => 'Yeni şifre belirle';
+
+  @override
+  String get authResetDone => 'Şifre güncellendi. Yeni şifrenizle oturum açın.';
+
+  @override
+  String get authUsernameTitle => 'Kullanıcı adınızı mı unuttunuz?';
+
+  @override
+  String get authUsernameSub =>
+      'E-postanızı veya cep telefonunuzu girin. Oturum açma e-postanızı kayıtlı adrese gönderiyoruz.';
+
+  @override
+  String get authUsernameSubmit => 'Kullanıcı adını gönder';
+
+  @override
+  String get authUsernameSent =>
+      'Eğer bir hesap varsa kullanıcı adını ona gönderdik.';
+
+  @override
+  String get authPendingAccess =>
+      'Hesabınıza henüz erişim yok. Kuruluş yöneticinizden bir rol atamasını isteyin.';
 }

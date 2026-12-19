@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { api, ApiError, Business, Customer, Invoice, Product, StateRow, TaxEstimate } from './api';
 import { can, getSession, logout, Session, SESSION_EXPIRED_EVENT } from './auth';
-import { Login } from './Login';
+import { AuthPages } from './AuthPages';
 import { useT } from './i18n/locale';
 import { INTL_TAG } from './i18n/localeCatalog';
 import { LanguageSelect } from './i18n/LanguageSelect';
@@ -98,7 +98,7 @@ export function App() {
     window.addEventListener(SESSION_EXPIRED_EVENT, expired);
     return () => window.removeEventListener(SESSION_EXPIRED_EVENT, expired);
   }, []);
-  if (!session) return <Login onSignedIn={setSession} />;
+  if (!session) return <AuthPages onSignedIn={setSession} />;
   return <SignedIn onLogout={() => { logout(); setSession(null); }} />;
 }
 
@@ -115,6 +115,17 @@ function SignedIn({ onLogout }: { onLogout: () => void }) {
   }, []);
   if (grantError) return <div className="login-wrap"><div className="login-error" role="alert">{t('common.unexpected_error')}</div></div>;
   if (!grants) return <div className="login-wrap"><p className="login-sub">{t('login.loading_permissions')}</p></div>;
+  if (grants.length === 0) {
+    return (
+      <div className="login-wrap">
+        <div className="login-card">
+          <div className="login-brand">{t('app.name')}</div>
+          <p className="login-info" role="status">{t('auth.pending_access')}</p>
+          <button type="button" className="logout-btn" onClick={onLogout}>{t('nav.logout')}</button>
+        </div>
+      </div>
+    );
+  }
   return <Workspace grants={grants} onLogout={onLogout} />;
 }
 

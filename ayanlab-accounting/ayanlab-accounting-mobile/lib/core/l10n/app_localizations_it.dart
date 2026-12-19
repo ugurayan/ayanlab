@@ -1053,4 +1053,131 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get navGroupStock => 'Azione';
+
+  @override
+  String get loginTitle => 'Accedi';
+
+  @override
+  String get loginSubtitle =>
+      'Utilizza il tuo account della piattaforma Ayanlab.';
+
+  @override
+  String get loginEmail => 'E-mail';
+
+  @override
+  String get loginPassword => 'Parola d\'\'ordine';
+
+  @override
+  String get loginSubmit => 'Accedi';
+
+  @override
+  String get loginSigningIn => 'Accesso…';
+
+  @override
+  String get loginFailed => 'E-mail o password non valide.';
+
+  @override
+  String get loginLoadingPermissions => 'Caricamento del tuo accesso…';
+
+  @override
+  String get navLogout => 'Esci';
+
+  @override
+  String get authCreateAccount => 'Crea un account';
+
+  @override
+  String get authHaveAccount => 'Hai già un account? Accedi';
+
+  @override
+  String get authForgotPassword => 'Password dimenticata?';
+
+  @override
+  String get authForgotUsername => 'Hai dimenticato il nome utente?';
+
+  @override
+  String get authSignupTitle => 'Crea il tuo account';
+
+  @override
+  String get authSignupSub =>
+      'L\'\'amministratore assegna il tuo accesso dopo l\'\'iscrizione.';
+
+  @override
+  String get authFirstName => 'Nome';
+
+  @override
+  String get authLastName => 'Cognome';
+
+  @override
+  String get authPhone => 'Telefono cellulare (Stati Uniti)';
+
+  @override
+  String get authConfirmPassword => 'Conferma password';
+
+  @override
+  String get authPasswordShort => 'Utilizza almeno 8 caratteri.';
+
+  @override
+  String get authPasswordMismatch => 'Le password non corrispondono.';
+
+  @override
+  String get authSignupDone =>
+      'Account creato. Controlla la tua email per confermarla, quindi accedi.';
+
+  @override
+  String get authForgotTitle => 'Reimposta la tua password';
+
+  @override
+  String get authForgotSub =>
+      'Inserisci la tua email o il tuo cellulare. Se esiste un account, inviamo un collegamento di reimpostazione.';
+
+  @override
+  String get authSendLink => 'Invia link di ripristino';
+
+  @override
+  String get authSentGeneric =>
+      'Se esiste un account, gli abbiamo inviato istruzioni. Apri il collegamento nella tua email o incolla il codice qui sotto.';
+
+  @override
+  String get authEmailOrPhone => 'E-mail o cellulare';
+
+  @override
+  String get authBackToLogin => 'Torna per accedere';
+
+  @override
+  String get authResetTitle => 'Scegli una nuova password';
+
+  @override
+  String get authResetSub =>
+      'Incolla il codice dalla tua email e scegli una nuova password.';
+
+  @override
+  String get authResetToken => 'Reimposta codice';
+
+  @override
+  String get authNewPassword => 'Nuova password';
+
+  @override
+  String get authResetSubmit => 'Imposta nuova password';
+
+  @override
+  String get authResetDone =>
+      'Password aggiornata. Accedi con la tua nuova password.';
+
+  @override
+  String get authUsernameTitle => 'Hai dimenticato il tuo nome utente?';
+
+  @override
+  String get authUsernameSub =>
+      'Inserisci la tua email o il tuo cellulare. Inviamo la tua email di accesso all\'\'indirizzo registrato.';
+
+  @override
+  String get authUsernameSubmit => 'Invia nome utente';
+
+  @override
+  String get authUsernameSent =>
+      'Se esiste un account, gli abbiamo inviato il nome utente.';
+
+  @override
+  String get authPendingAccess =>
+      'Il tuo account non ha ancora accesso. Chiedi all\'\'amministratore della tua organizzazione di assegnare un ruolo.';
 }

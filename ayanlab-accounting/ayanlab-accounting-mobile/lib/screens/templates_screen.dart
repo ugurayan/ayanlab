@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../accounting/api_api.dart';
+import '../api/accounting_api.dart';
 import '../core/i18n/l10n_context.dart';
 import '../models/cash_template_models.dart';
 import 'add_signal.dart';

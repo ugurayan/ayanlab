@@ -321,3 +321,12 @@ img, svg { max-width: 100%; }
 .logout-btn { padding: 7px 14px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--surface); color: var(--ink-2); font: inherit; font-size: 13px; cursor: pointer; }
 .logout-btn:hover { color: var(--ink); }
 @media (prefers-reduced-motion: reduce) { .login-field input, .login-submit { transition: none; } }
+
+.login-card { display: grid; gap: 14px; }
+.login-form { display: grid; gap: 14px; }
+.login-info { padding: 10px 12px; border-radius: 10px; background: #e9f6ef; color: var(--pos); font-size: 14px; }
+.login-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.login-links { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: center; }
+.link-btn { padding: 4px 2px; border: 0; background: none; color: var(--accent, #3b6fd8); font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.link-btn:hover { filter: brightness(0.9); }
+@media (max-width: 520px) { .login-row { grid-template-columns: 1fr; } }

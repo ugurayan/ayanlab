@@ -1048,4 +1048,129 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get navGroupStock => 'المخزون';
+
+  @override
+  String get loginTitle => 'تسجيل الدخول';
+
+  @override
+  String get loginSubtitle => 'استخدم حساب منصة Ayanlab الخاص بك.';
+
+  @override
+  String get loginEmail => 'بريد إلكتروني';
+
+  @override
+  String get loginPassword => 'كلمة المرور';
+
+  @override
+  String get loginSubmit => 'تسجيل الدخول';
+
+  @override
+  String get loginSigningIn => 'تسجيل الدخول...';
+
+  @override
+  String get loginFailed => 'البريد الإلكتروني أو كلمة المرور غير صالحة.';
+
+  @override
+  String get loginLoadingPermissions => 'جارٍ تحميل وصولك...';
+
+  @override
+  String get navLogout => 'تسجيل الخروج';
+
+  @override
+  String get authCreateAccount => 'إنشاء حساب';
+
+  @override
+  String get authHaveAccount => 'هل لديك حساب؟ تسجيل الدخول';
+
+  @override
+  String get authForgotPassword => 'Forgot password?';
+
+  @override
+  String get authForgotUsername => 'هل نسيت اسم المستخدم؟';
+
+  @override
+  String get authSignupTitle => 'إنشاء حسابك';
+
+  @override
+  String get authSignupSub => 'يقوم المسؤول الخاص بك بتعيين وصولك بعد انضمامك.';
+
+  @override
+  String get authFirstName => 'الاسم الأول';
+
+  @override
+  String get authLastName => 'اسم العائلة';
+
+  @override
+  String get authPhone => 'الهاتف المحمول (الولايات المتحدة)';
+
+  @override
+  String get authConfirmPassword => 'تأكيد كلمة المرور';
+
+  @override
+  String get authPasswordShort => 'استخدم 8 أحرف على الأقل.';
+
+  @override
+  String get authPasswordMismatch => 'Passwords do not match.';
+
+  @override
+  String get authSignupDone =>
+      'تم إنشاء الحساب. تحقق من بريدك الإلكتروني لتأكيده، ثم قم بتسجيل الدخول.';
+
+  @override
+  String get authForgotTitle => 'إعادة تعيين كلمة المرور الخاصة بك';
+
+  @override
+  String get authForgotSub =>
+      'أدخل بريدك الإلكتروني أو هاتفك المحمول. في حالة وجود حساب، نرسل رابط إعادة التعيين.';
+
+  @override
+  String get authSendLink => 'أرسل رابط إعادة التعيين';
+
+  @override
+  String get authSentGeneric =>
+      'في حالة وجود حساب، أرسلنا التعليمات إليه. افتح الرابط في بريدك الإلكتروني، أو الصق الرمز أدناه.';
+
+  @override
+  String get authEmailOrPhone => 'البريد الإلكتروني أو المحمول';
+
+  @override
+  String get authBackToLogin => 'الرجوع لتسجيل الدخول';
+
+  @override
+  String get authResetTitle => 'اختر كلمة مرور جديدة';
+
+  @override
+  String get authResetSub =>
+      'الصق الرمز من بريدك الإلكتروني واختر كلمة مرور جديدة.';
+
+  @override
+  String get authResetToken => 'إعادة تعيين الرمز';
+
+  @override
+  String get authNewPassword => 'كلمة المرور الجديدة';
+
+  @override
+  String get authResetSubmit => 'تعيين كلمة مرور جديدة';
+
+  @override
+  String get authResetDone =>
+      'تم تحديث كلمة المرور. قم بتسجيل الدخول باستخدام كلمة المرور الجديدة الخاصة بك.';
+
+  @override
+  String get authUsernameTitle => 'هل نسيت اسم المستخدم الخاص بك؟';
+
+  @override
+  String get authUsernameSub =>
+      'أدخل بريدك الإلكتروني أو هاتفك المحمول. نرسل بريدك الإلكتروني لتسجيل الدخول إلى العنوان الموجود في الملف.';
+
+  @override
+  String get authUsernameSubmit => 'أرسل اسم المستخدم';
+
+  @override
+  String get authUsernameSent =>
+      'في حالة وجود حساب، نقوم بإرسال اسم المستخدم إليه.';
+
+  @override
+  String get authPendingAccess =>
+      'حسابك ليس لديه حق الوصول بعد. اطلب من مسؤول مؤسستك تعيين دور.';
 }

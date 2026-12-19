@@ -1051,4 +1051,130 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get navGroupStock => 'Stoc';
+
+  @override
+  String get loginTitle => 'Conectați-vă';
+
+  @override
+  String get loginSubtitle => 'Utilizați contul platformei Ayanlab.';
+
+  @override
+  String get loginEmail => 'E-mail';
+
+  @override
+  String get loginPassword => 'Parolă';
+
+  @override
+  String get loginSubmit => 'Conectați-vă';
+
+  @override
+  String get loginSigningIn => 'Se conectează...';
+
+  @override
+  String get loginFailed => 'E-mail sau parolă nevalidă.';
+
+  @override
+  String get loginLoadingPermissions => 'Se încarcă accesul...';
+
+  @override
+  String get navLogout => 'Deconectați-vă';
+
+  @override
+  String get authCreateAccount => 'Creați cont';
+
+  @override
+  String get authHaveAccount => 'Ai deja un cont? Conectați-vă';
+
+  @override
+  String get authForgotPassword => 'Ați uitat parola?';
+
+  @override
+  String get authForgotUsername => 'Ați uitat numele de utilizator?';
+
+  @override
+  String get authSignupTitle => 'Creează-ți contul';
+
+  @override
+  String get authSignupSub =>
+      'Administratorul dvs. vă atribuie accesul după ce vă alăturați.';
+
+  @override
+  String get authFirstName => 'Prenume';
+
+  @override
+  String get authLastName => 'Nume de familie';
+
+  @override
+  String get authPhone => 'Telefon mobil (SUA)';
+
+  @override
+  String get authConfirmPassword => 'Confirmați parola';
+
+  @override
+  String get authPasswordShort => 'Folosiți cel puțin 8 caractere.';
+
+  @override
+  String get authPasswordMismatch => 'Parolele nu se potrivesc.';
+
+  @override
+  String get authSignupDone =>
+      'Cont creat. Verificați e-mailul pentru a o confirma, apoi conectați-vă.';
+
+  @override
+  String get authForgotTitle => 'Resetați parola';
+
+  @override
+  String get authForgotSub =>
+      'Introduceți e-mailul sau mobilul dvs. Dacă există un cont, trimitem un link de resetare.';
+
+  @override
+  String get authSendLink => 'Trimite linkul de resetare';
+
+  @override
+  String get authSentGeneric =>
+      'Dacă există un cont, i-am trimis instrucțiuni. Deschideți linkul în e-mailul dvs. sau inserați codul de mai jos.';
+
+  @override
+  String get authEmailOrPhone => 'E-mail sau mobil';
+
+  @override
+  String get authBackToLogin => 'Înapoi pentru a vă conecta';
+
+  @override
+  String get authResetTitle => 'Alegeți o nouă parolă';
+
+  @override
+  String get authResetSub =>
+      'Inserați codul din e-mailul dvs. și alegeți o nouă parolă.';
+
+  @override
+  String get authResetToken => 'Resetați codul';
+
+  @override
+  String get authNewPassword => 'Parolă nouă';
+
+  @override
+  String get authResetSubmit => 'Setați o nouă parolă';
+
+  @override
+  String get authResetDone =>
+      'Parola a fost actualizată. Conectați-vă cu noua parolă.';
+
+  @override
+  String get authUsernameTitle => 'V-ați uitat numele de utilizator?';
+
+  @override
+  String get authUsernameSub =>
+      'Introduceți adresa de e-mail sau mobilul dvs. Vă trimitem e-mailul de conectare la adresa din dosar.';
+
+  @override
+  String get authUsernameSubmit => 'Trimite numele de utilizator';
+
+  @override
+  String get authUsernameSent =>
+      'Dacă există un cont, i-am trimis numele de utilizator.';
+
+  @override
+  String get authPendingAccess =>
+      'Contul tău nu are încă acces. Solicitați administratorului organizației dvs. să atribuie un rol.';
 }

@@ -1046,4 +1046,131 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get navGroupStock => 'Запас';
+
+  @override
+  String get loginTitle => 'Увійдіть';
+
+  @override
+  String get loginSubtitle =>
+      'Використовуйте свій обліковий запис на платформі Ayanlab.';
+
+  @override
+  String get loginEmail => 'Електронна пошта';
+
+  @override
+  String get loginPassword => 'Пароль';
+
+  @override
+  String get loginSubmit => 'Увійдіть';
+
+  @override
+  String get loginSigningIn => 'Вхід…';
+
+  @override
+  String get loginFailed => 'Недійсна адреса електронної пошти або пароль.';
+
+  @override
+  String get loginLoadingPermissions => 'Завантаження доступу…';
+
+  @override
+  String get navLogout => 'Вийти';
+
+  @override
+  String get authCreateAccount => 'Створити акаунт';
+
+  @override
+  String get authHaveAccount => 'Уже є акаунт? Увійдіть';
+
+  @override
+  String get authForgotPassword => 'Забули пароль?';
+
+  @override
+  String get authForgotUsername => 'Забули ім\'\'я користувача?';
+
+  @override
+  String get authSignupTitle => 'Створіть свій обліковий запис';
+
+  @override
+  String get authSignupSub =>
+      'Ваш адміністратор надає вам доступ після того, як ви приєднаєтесь.';
+
+  @override
+  String get authFirstName => 'ім\'\'я';
+
+  @override
+  String get authLastName => 'Прізвище';
+
+  @override
+  String get authPhone => 'Мобільний телефон (США)';
+
+  @override
+  String get authConfirmPassword => 'Підтвердьте пароль';
+
+  @override
+  String get authPasswordShort => 'Використовуйте щонайменше 8 символів.';
+
+  @override
+  String get authPasswordMismatch => 'Паролі не збігаються.';
+
+  @override
+  String get authSignupDone =>
+      'Акаунт створено. Перевірте свою електронну пошту, щоб підтвердити це, а потім увійдіть.';
+
+  @override
+  String get authForgotTitle => 'Скинути свій пароль';
+
+  @override
+  String get authForgotSub =>
+      'Введіть свою електронну адресу або мобільний телефон. Якщо обліковий запис існує, ми надсилаємо посилання для скидання.';
+
+  @override
+  String get authSendLink => 'Надіслати посилання для скидання';
+
+  @override
+  String get authSentGeneric =>
+      'Якщо обліковий запис існує, ми надсилаємо йому інструкції. Відкрийте посилання у своєму електронному листі або вставте код нижче.';
+
+  @override
+  String get authEmailOrPhone => 'Електронна пошта або мобільний';
+
+  @override
+  String get authBackToLogin => 'Повернутися до входу';
+
+  @override
+  String get authResetTitle => 'Виберіть новий пароль';
+
+  @override
+  String get authResetSub =>
+      'Вставте код зі своєї електронної пошти та виберіть новий пароль.';
+
+  @override
+  String get authResetToken => 'Скинути код';
+
+  @override
+  String get authNewPassword => 'Новий пароль';
+
+  @override
+  String get authResetSubmit => 'Установіть новий пароль';
+
+  @override
+  String get authResetDone =>
+      'Пароль оновлено. Увійдіть за допомогою нового пароля.';
+
+  @override
+  String get authUsernameTitle => 'Забули своє ім\'\'я користувача?';
+
+  @override
+  String get authUsernameSub =>
+      'Введіть свою електронну адресу або мобільний телефон. Ми надсилаємо вашу електронну адресу для входу на зареєстровану адресу.';
+
+  @override
+  String get authUsernameSubmit => 'Надіслати ім\'\'я користувача';
+
+  @override
+  String get authUsernameSent =>
+      'Якщо обліковий запис існує, ми надсилаємо йому ім’я користувача.';
+
+  @override
+  String get authPendingAccess =>
+      'До вашого облікового запису ще немає доступу. Попросіть адміністратора організації призначити роль.';
 }

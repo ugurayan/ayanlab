@@ -1050,4 +1050,130 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get navGroupStock => 'Stok';
+
+  @override
+  String get loginTitle => 'Masuk';
+
+  @override
+  String get loginSubtitle => 'Gunakan akun platform Ayanlab Anda.';
+
+  @override
+  String get loginEmail => 'E-mail';
+
+  @override
+  String get loginPassword => 'Kata sandi';
+
+  @override
+  String get loginSubmit => 'Masuk';
+
+  @override
+  String get loginSigningIn => 'Masuk…';
+
+  @override
+  String get loginFailed => 'Email atau kata sandi tidak valid.';
+
+  @override
+  String get loginLoadingPermissions => 'Memuat akses Anda…';
+
+  @override
+  String get navLogout => 'Keluar';
+
+  @override
+  String get authCreateAccount => 'Buat akun';
+
+  @override
+  String get authHaveAccount => 'Sudah punya akun? Masuk';
+
+  @override
+  String get authForgotPassword => 'Lupa kata sandi?';
+
+  @override
+  String get authForgotUsername => 'Lupa nama pengguna?';
+
+  @override
+  String get authSignupTitle => 'Buat akun Anda';
+
+  @override
+  String get authSignupSub =>
+      'Administrator Anda memberikan akses Anda setelah Anda bergabung.';
+
+  @override
+  String get authFirstName => 'Nama depan';
+
+  @override
+  String get authLastName => 'Nama belakang';
+
+  @override
+  String get authPhone => 'Ponsel (AS)';
+
+  @override
+  String get authConfirmPassword => 'Konfirmasi kata sandi';
+
+  @override
+  String get authPasswordShort => 'Gunakan minimal 8 karakter.';
+
+  @override
+  String get authPasswordMismatch => 'Kata sandi tidak cocok.';
+
+  @override
+  String get authSignupDone =>
+      'Akun dibuat. Periksa email Anda untuk mengonfirmasinya, lalu masuk.';
+
+  @override
+  String get authForgotTitle => 'Setel ulang kata sandi Anda';
+
+  @override
+  String get authForgotSub =>
+      'Masukkan email atau ponsel Anda. Jika akun ada, kami mengirimkan tautan reset.';
+
+  @override
+  String get authSendLink => 'Kirim tautan setel ulang';
+
+  @override
+  String get authSentGeneric =>
+      'Jika ada akun, kami mengirimkan instruksi ke sana. Buka tautan di email Anda, atau tempelkan kode di bawah ini.';
+
+  @override
+  String get authEmailOrPhone => 'Email atau ponsel';
+
+  @override
+  String get authBackToLogin => 'Kembali untuk masuk';
+
+  @override
+  String get authResetTitle => 'Pilih kata sandi baru';
+
+  @override
+  String get authResetSub =>
+      'Tempel kode dari email Anda dan pilih kata sandi baru.';
+
+  @override
+  String get authResetToken => 'Setel ulang kode';
+
+  @override
+  String get authNewPassword => 'Kata sandi baru';
+
+  @override
+  String get authResetSubmit => 'Tetapkan kata sandi baru';
+
+  @override
+  String get authResetDone =>
+      'Kata sandi diperbarui. Masuk dengan kata sandi baru Anda.';
+
+  @override
+  String get authUsernameTitle => 'Lupa nama pengguna Anda?';
+
+  @override
+  String get authUsernameSub =>
+      'Masukkan email atau ponsel Anda. Kami mengirimkan email masuk Anda ke alamat yang tercatat.';
+
+  @override
+  String get authUsernameSubmit => 'Kirim nama pengguna';
+
+  @override
+  String get authUsernameSent =>
+      'Jika ada akun, kami mengirimkan nama penggunanya.';
+
+  @override
+  String get authPendingAccess =>
+      'Akun Anda belum memiliki akses. Minta administrator organisasi Anda untuk menetapkan peran.';
 }

@@ -172,6 +172,26 @@
         "accounting:*:read",
         "accounting:reports:export"
       ]
+    },
+    {
+      "code": "ACCOUNTING_MANAGER",
+      "name": "Manager",
+      "description": "Runs daily operations; cannot change business settings",
+      "permissions": [
+        "accounting:dashboard:read",
+        "accounting:business:read",
+        "accounting:customers:*",
+        "accounting:products:*",
+        "accounting:invoices:*",
+        "accounting:quotes:*",
+        "accounting:payments:*",
+        "accounting:document-templates:*",
+        "accounting:cash-accounts:*",
+        "accounting:stock:*",
+        "accounting:tax:read",
+        "accounting:reports:read",
+        "accounting:reports:export"
+      ]
     }
   ],
   "roles": [
@@ -198,6 +218,14 @@
       "policyGroups": [
         "ACCOUNTING_VIEWER"
       ]
+    },
+    {
+      "code": "MANAGER",
+      "name": "Manager",
+      "description": "Operations manager: sales, stock, cash and reports",
+      "policyGroups": [
+        "ACCOUNTING_MANAGER"
+      ]
     }
   ],
   "users": [
@@ -215,6 +243,23 @@
       "registrationStatus": "Approved",
       "roles": [
         "ORGANIZATION_ADMINISTRATOR"
+      ],
+      "demo": true
+    },
+    {
+      "email": "manager@accounting.test",
+      "password": "Demo123!",
+      "firstName": "Jordan",
+      "lastName": "Lee",
+      "mobile": "+12125550203",
+      "birthDate": "1988-03-07",
+      "profileSlug": "manager",
+      "profileName": "Jordan Lee",
+      "tenancy": "ORGANIZATION",
+      "organizationCode": "ACME_DEMO_ACCOUNTING",
+      "registrationStatus": "Approved",
+      "roles": [
+        "MANAGER"
       ],
       "demo": true
     },

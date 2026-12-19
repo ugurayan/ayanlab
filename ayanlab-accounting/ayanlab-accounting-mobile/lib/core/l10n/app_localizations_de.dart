@@ -1051,4 +1051,132 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get navGroupStock => 'Lager';
+
+  @override
+  String get loginTitle => 'anmelden';
+
+  @override
+  String get loginSubtitle => 'Verwenden Sie Ihr Ayanlab-Plattformkonto.';
+
+  @override
+  String get loginEmail => 'E-Mail';
+
+  @override
+  String get loginPassword => 'Passwort';
+
+  @override
+  String get loginSubmit => 'anmelden';
+
+  @override
+  String get loginSigningIn => 'Anmelden…';
+
+  @override
+  String get loginFailed =>
+      'Ungültige E-Mail-Adresse oder ungültiges Passwort.';
+
+  @override
+  String get loginLoadingPermissions => 'Ihr Zugang wird geladen…';
+
+  @override
+  String get navLogout => 'Abmelden';
+
+  @override
+  String get authCreateAccount => 'Benutzerkonto erstellen';
+
+  @override
+  String get authHaveAccount =>
+      'Haben Sie bereits ein Konto? Melden Sie sich an';
+
+  @override
+  String get authForgotPassword => 'Passwort vergessen?';
+
+  @override
+  String get authForgotUsername => 'Benutzernamen vergessen?';
+
+  @override
+  String get authSignupTitle => 'Erstellen Sie Ihr Konto';
+
+  @override
+  String get authSignupSub =>
+      'Ihr Administrator weist Ihren Zugriff zu, nachdem Sie beigetreten sind.';
+
+  @override
+  String get authFirstName => 'Vorname';
+
+  @override
+  String get authLastName => 'Nachname';
+
+  @override
+  String get authPhone => 'Mobiltelefon (USA)';
+
+  @override
+  String get authConfirmPassword => 'Passwort bestätigen';
+
+  @override
+  String get authPasswordShort => 'Verwenden Sie mindestens 8 Zeichen.';
+
+  @override
+  String get authPasswordMismatch => 'Passwörter stimmen nicht überein.';
+
+  @override
+  String get authSignupDone =>
+      'Konto erstellt. Überprüfen Sie Ihre E-Mails, um dies zu bestätigen, und melden Sie sich dann an.';
+
+  @override
+  String get authForgotTitle => 'Setzen Sie Ihr Passwort zurück';
+
+  @override
+  String get authForgotSub =>
+      'Geben Sie Ihre E-Mail-Adresse oder Ihr Mobiltelefon ein. Wenn ein Konto vorhanden ist, senden wir einen Link zum Zurücksetzen.';
+
+  @override
+  String get authSendLink => 'Link zum Zurücksetzen senden';
+
+  @override
+  String get authSentGeneric =>
+      'Wenn ein Konto vorhanden ist, haben wir ihm Anweisungen gesendet. Öffnen Sie den Link in Ihrer E-Mail oder fügen Sie den Code unten ein.';
+
+  @override
+  String get authEmailOrPhone => 'E-Mail oder Handy';
+
+  @override
+  String get authBackToLogin => 'Zurück zur Anmeldung';
+
+  @override
+  String get authResetTitle => 'Wählen Sie ein neues Passwort';
+
+  @override
+  String get authResetSub =>
+      'Fügen Sie den Code aus Ihrer E-Mail ein und wählen Sie ein neues Passwort.';
+
+  @override
+  String get authResetToken => 'Code zurücksetzen';
+
+  @override
+  String get authNewPassword => 'Neues Passwort';
+
+  @override
+  String get authResetSubmit => 'Neues Passwort festlegen';
+
+  @override
+  String get authResetDone =>
+      'Passwort aktualisiert. Melden Sie sich mit Ihrem neuen Passwort an.';
+
+  @override
+  String get authUsernameTitle => 'Benutzernamen vergessen?';
+
+  @override
+  String get authUsernameSub =>
+      'Geben Sie Ihre E-Mail-Adresse oder Ihr Mobiltelefon ein. Wir senden Ihre Anmelde-E-Mail an die hinterlegte Adresse.';
+
+  @override
+  String get authUsernameSubmit => 'Benutzernamen senden';
+
+  @override
+  String get authUsernameSent =>
+      'Wenn ein Konto vorhanden ist, haben wir ihm den Benutzernamen gesendet.';
+
+  @override
+  String get authPendingAccess =>
+      'Ihr Konto hat noch keinen Zugriff. Bitten Sie Ihren Organisationsadministrator, eine Rolle zuzuweisen.';
 }
