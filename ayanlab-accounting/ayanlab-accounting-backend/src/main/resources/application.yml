@@ -1,0 +1,65 @@
+spring:
+  application:
+    name: ayanlab-accounting-backend
+  datasource:
+    url: ${ACCOUNTING_DB_URL:jdbc:postgresql://localhost:5433/ayanlab_accounting}
+    username: ${ACCOUNTING_DB_USER:ayanlab}
+    password: ${ACCOUNTING_DB_PASSWORD:ayanlab}
+  jpa:
+    open-in-view: true
+    properties:
+      hibernate:
+        # Tüm tablolar kendi şemasında (paylaşılan veritabanında diğer servislerle çakışmaz)
+        default_schema: ${ACCOUNTING_DB_SCHEMA:accounting}
+    hibernate:
+      # Şema yalnızca Flyway ile yönetilir. create/create-drop KULLANMA.
+      ddl-auto: validate
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    # Şema yoksa Flyway oluşturur ve migration'ları bu şemada çalıştırır
+    schemas: ${ACCOUNTING_DB_SCHEMA:accounting}
+    default-schema: ${ACCOUNTING_DB_SCHEMA:accounting}
+    create-schemas: true
+
+server:
+  port: ${PORT:8090}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+# Platform bağlantısı: uygulama kataloğu (authz/accounting.json) açılışta platforma yayınlanır.
+# Değerler .env.remote'tan gelir (run-local.sh ortamı export eder).
+platform:
+  api-url: ${AYANLAB_PLATFORM_URL:http://localhost:8102}
+  internal-token: ${PLATFORM_INTERNAL_TOKEN:}
+  # Reject access tokens whose roles/permissions changed since they were issued (same as CRM/HRM).
+  authz:
+    version-check:
+      mode: ${AUTHZ_VERSION_CHECK_MODE:remote}
+
+accounting:
+  authz:
+    publish:
+      enabled: ${ACCOUNTING_AUTHZ_PUBLISH:true}
+  demo:
+    # Her açılışta demo işletmesi/müşteri/ürün/faturaları yeniden kurulur (CRM ile aynı yaklaşım).
+    # Gerçek veri tutulacaksa false yap.
+    reset-on-startup: ${ACCOUNTING_DEMO_RESET:true}
+
+# Platform JWT (issued by ayanlab-platform /core/api/login) — validated by ayanlab-platform-core's filter.
+jwt:
+  secret: ${JWT_SECRET:}
+  access-token-expiry-for-web: ${JWT_ACCESS_TOKEN_EXPIRY_WEB:86400}
+  access-token-expiry-for-mobile: ${JWT_ACCESS_TOKEN_EXPIRY_MOBILE:1296000}
+  refresh-token-expiry: ${JWT_REFRESH_TOKEN_EXPIRY:5184000}
+authz-cache:
+  enabled: ${AUTHZ_CACHE_ENABLED:false}
+  key-prefix: accounting
+  ttl: ${AUTHZ_CACHE_TTL:1h}
+  api-base: /accounting/api
+  source: remote
+  platform-api-url: ${AYANLAB_PLATFORM_URL:http://localhost:8102}

@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 2,
+  "appCode": "accounting",
+  "organizations": [
+    {
+      "code": "ACME_DEMO_ACCOUNTING",
+      "name": "Ayan Demo Studio",
+      "description": "US small-business accounting demo organization"
+    }
+  ],
+  "resources": [
+    {
+      "code": "dashboard",
+      "module": "dashboard",
+      "name": "Dashboard",
+      "actions": [
+        "read"
+      ]
+    },
+    {
+      "code": "business",
+      "module": "settings",
+      "name": "Business settings",
+      "actions": [
+        "read",
+        "update"
+      ]
+    },
+    {
+      "code": "customers",
+      "module": "sales",
+      "name": "Customers",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete"
+      ]
+    },
+    {
+      "code": "products",
+      "module": "sales",
+      "name": "Products & services",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete"
+      ]
+    },
+    {
+      "code": "invoices",
+      "module": "sales",
+      "name": "Invoices",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete",
+        "approve",
+        "manage"
+      ]
+    },
+    {
+      "code": "payments",
+      "module": "sales",
+      "name": "Payments",
+      "actions": [
+        "read",
+        "create"
+      ]
+    },
+    {
+      "code": "tax",
+      "module": "tax",
+      "name": "Sales tax",
+      "actions": [
+        "read"
+      ]
+    },
+    {
+      "code": "reports",
+      "module": "reports",
+      "name": "Reports",
+      "actions": [
+        "read",
+        "export"
+      ]
+    },
+    {
+      "code": "quotes",
+      "module": "sales",
+      "name": "Quotes",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete",
+        "approve",
+        "manage"
+      ]
+    },
+    {
+      "code": "document-templates",
+      "module": "settings",
+      "name": "Document templates",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete"
+      ]
+    },
+    {
+      "code": "cash-accounts",
+      "module": "finance",
+      "name": "Cash & banks",
+      "actions": [
+        "read",
+        "create",
+        "update"
+      ]
+    },
+    {
+      "code": "stock",
+      "module": "stock",
+      "name": "Stock",
+      "actions": [
+        "read",
+        "create"
+      ]
+    }
+  ],
+  "policyGroups": [
+    {
+      "code": "ACCOUNTING_ALL",
+      "name": "Full Access",
+      "description": "Every accounting permission (organization administrator)",
+      "permissions": [
+        "accounting:*:*"
+      ]
+    },
+    {
+      "code": "ACCOUNTING_BOOKKEEPER",
+      "name": "Bookkeeper",
+      "description": "Creates and sends invoices (approve), records payments, manages customers and products; cannot void (manage) or change business settings",
+      "permissions": [
+        "accounting:dashboard:read",
+        "accounting:business:read",
+        "accounting:customers:*",
+        "accounting:products:*",
+        "accounting:invoices:read",
+        "accounting:invoices:create",
+        "accounting:invoices:update",
+        "accounting:invoices:delete",
+        "accounting:invoices:approve",
+        "accounting:payments:*",
+        "accounting:tax:read",
+        "accounting:reports:read",
+        "accounting:reports:export",
+        "accounting:quotes:*",
+        "accounting:document-templates:read",
+        "accounting:cash-accounts:*",
+        "accounting:stock:*"
+      ]
+    },
+    {
+      "code": "ACCOUNTING_VIEWER",
+      "name": "Read Only",
+      "description": "Read-only access to invoices, customers, products and reports",
+      "permissions": [
+        "accounting:*:read",
+        "accounting:reports:export"
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "code": "ORGANIZATION_ADMINISTRATOR",
+      "name": "Organization Administrator",
+      "description": "Full access including business settings",
+      "policyGroups": [
+        "ACCOUNTING_ALL"
+      ]
+    },
+    {
+      "code": "BOOKKEEPER",
+      "name": "Bookkeeper",
+      "description": "Day-to-day invoicing and payments",
+      "policyGroups": [
+        "ACCOUNTING_BOOKKEEPER"
+      ]
+    },
+    {
+      "code": "VIEWER",
+      "name": "Viewer",
+      "description": "Read-only (accountant review, owner view)",
+      "policyGroups": [
+        "ACCOUNTING_VIEWER"
+      ]
+    }
+  ],
+  "users": [
+    {
+      "email": "owner@accounting.test",
+      "password": "Demo123!",
+      "firstName": "Alex",
+      "lastName": "Rivera",
+      "mobile": "+12125550201",
+      "birthDate": "1984-06-02",
+      "profileSlug": "owner",
+      "profileName": "Alex Rivera",
+      "tenancy": "ORGANIZATION",
+      "organizationCode": "ACME_DEMO_ACCOUNTING",
+      "registrationStatus": "Approved",
+      "roles": [
+        "ORGANIZATION_ADMINISTRATOR"
+      ],
+      "demo": true
+    },
+    {
+      "email": "bookkeeper@accounting.test",
+      "password": "Demo123!",
+      "firstName": "Mina",
+      "lastName": "Kaya",
+      "mobile": "+12125550202",
+      "birthDate": "1990-11-19",
+      "profileSlug": "bookkeeper",
+      "profileName": "Mina Kaya",
+      "tenancy": "ORGANIZATION",
+      "organizationCode": "ACME_DEMO_ACCOUNTING",
+      "registrationStatus": "Approved",
+      "roles": [
+        "BOOKKEEPER"
+      ],
+      "demo": true
+    },
+    {
+      "email": "viewer@accounting.test",
+      "password": "Demo123!",
+      "firstName": "Sam",
+      "lastName": "Patel",
+      "mobile": "+12125550203",
+      "birthDate": "1988-02-27",
+      "profileSlug": "viewer",
+      "profileName": "Sam Patel",
+      "tenancy": "ORGANIZATION",
+      "organizationCode": "ACME_DEMO_ACCOUNTING",
+      "registrationStatus": "Approved",
+      "roles": [
+        "VIEWER"
+      ],
+      "demo": true
+    }
+  ]
+}

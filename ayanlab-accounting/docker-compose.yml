@@ -1,0 +1,22 @@
+# Yerel geliştirme veritabanı. Başlatma: ./run-local.sh db
+services:
+  accounting-db:
+    image: postgres:17
+    container_name: ayanlab-accounting-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${ACCOUNTING_DB_USER:-ayanlab}
+      POSTGRES_PASSWORD: ${ACCOUNTING_DB_PASSWORD:-ayanlab}
+      POSTGRES_DB: ${ACCOUNTING_DB_NAME:-ayanlab_accounting}
+    ports:
+      - "${ACCOUNTING_DB_PORT:-5433}:5432"
+    volumes:
+      - accounting-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${ACCOUNTING_DB_USER:-ayanlab} -d ${ACCOUNTING_DB_NAME:-ayanlab_accounting}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  accounting-db-data:
