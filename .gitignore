@@ -4,6 +4,10 @@
 .env.prod
 .env.remote
 
+# Graphify knowledge-graph output and per-service demo auth notes (local only)
+graphify-out/
+**/demo-auth.md
+
 config/secrets/
 secrets/
 
