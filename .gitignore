@@ -78,3 +78,6 @@ ayanlab-accounting/*.png
 !.env.example
 !.env.local.example
 
+
+**/graphify-out/
+**/demo-auth.md 
