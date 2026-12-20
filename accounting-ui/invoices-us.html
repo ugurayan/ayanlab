@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledger · Invoices</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Schibsted+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; margin: 24px 0 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .kpi { padding: 16px 20px 16px 0; }
+  .kpi + .kpi { border-left: 1px solid var(--line); padding-left: 20px; }
+  .kpi .label { margin-bottom: 2px; }
+  .summary .big { font-family: "Schibsted Grotesk"; font-weight: 700; font-size: 24px; letter-spacing: -0.01em; }
+
+  .toolbar { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin: 24px 0 8px; }
+  .toolbar input[type="search"] { max-width: 320px; }
+  .toolbar .segments { order: -1; }
+  tr.overdue-row td:first-child { box-shadow: inset 2px 0 0 var(--neg); }
+  td a { text-decoration: none; font-weight: 600; }
+  td a:hover { text-decoration: underline; }
+  .empty-note { padding: 18px 0; color: var(--ink-2); border-bottom: 1px solid var(--line); }
+  @media (max-width: 760px) {
+    .kpi + .kpi { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
+    .toolbar input[type="search"] { max-width: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="side" aria-label="Main">
+  <div class="brand">Ledger</div>
+  <a href="dashboard-us.html">Home</a>
+  <a href="invoices-us.html" aria-current="page">Invoices</a>
+  <a href="#">Bills</a>
+  <a href="#">Customers</a>
+  <a href="banking-us.html">Banking</a>
+  <a href="#">Inventory</a>
+  <a href="#">Reports</a>
+</nav>
+
+<main>
+  <header class="page-head">
+    <div>
+      <h1>Invoices</h1>
+      <p>Everything you have billed, and what is still open</p>
+    </div>
+    <div class="actions">
+      <a class="btn primary" href="invoice-us.html">New invoice</a>
+    </div>
+  </header>
+
+  <div class="summary" aria-label="Invoice totals">
+    <div class="kpi">
+      <div class="label">Open</div>
+      <div class="big">$38,240.00</div>
+      <div class="muted" style="font-size:14px">7 invoices</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Overdue</div>
+      <div class="big neg">$4,200.00</div>
+      <div class="muted" style="font-size:14px">1 invoice, 1 day late</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Paid this month</div>
+      <div class="big pos">$22,900.00</div>
+      <div class="muted" style="font-size:14px">9 invoices</div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="segments" role="group" aria-label="Filter by status" id="filter">
+      <button type="button" aria-pressed="true" data-f="all">All</button>
+      <button type="button" aria-pressed="false" data-f="open">Open</button>
+      <button type="button" aria-pressed="false" data-f="overdue">Overdue</button>
+      <button type="button" aria-pressed="false" data-f="paid">Paid</button>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;flex:1;justify-content:flex-end;flex-wrap:wrap">
+      <label for="q" class="sr-only" style="position:absolute;left:-9999px">Search invoices</label>
+      <input id="q" type="search" placeholder="Search customer or invoice #" style="max-width:280px">
+    </div>
+  </div>
+
+  <table class="resp" id="list">
+    <thead>
+      <tr>
+        <th scope="col">Invoice</th>
+        <th scope="col">Issued</th>
+        <th scope="col">Due</th>
+        <th scope="col">Status</th>
+        <th scope="col" class="num">Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr data-status="overdue" class="overdue-row">
+        <td class="primary-cell"><a href="#">#1042 · Acme Dental LLC</a><small>Net 30</small></td>
+        <td data-label="Issued">Nov 17, 2026</td>
+        <td data-label="Due">Dec 17, 2026</td>
+        <td data-label="Status"><span class="status overdue">Overdue 1 day</span></td>
+        <td class="num" data-label="Amount">$4,200.00</td>
+      </tr>
+      <tr data-status="open">
+        <td class="primary-cell"><a href="#">#1043 · Brightline Media</a><small>Net 15</small></td>
+        <td data-label="Issued">Dec 7, 2026</td>
+        <td data-label="Due">Dec 22, 2026</td>
+        <td data-label="Status"><span class="status open">Open</span></td>
+        <td class="num" data-label="Amount">$7,800.00</td>
+      </tr>
+      <tr data-status="open">
+        <td class="primary-cell"><a href="#">#1044 · Lakeside Textiles</a><small>Net 30</small></td>
+        <td data-label="Issued">Dec 15, 2026</td>
+        <td data-label="Due">Dec 29, 2026</td>
+        <td data-label="Status"><span class="status open">Open</span></td>
+        <td class="num" data-label="Amount">$15,000.00</td>
+      </tr>
+      <tr data-status="open">
+        <td class="primary-cell"><a href="#">#1045 · Summit Fitness Co.</a><small>Due on receipt</small></td>
+        <td data-label="Issued">Dec 18, 2026</td>
+        <td data-label="Due">Dec 18, 2026</td>
+        <td data-label="Status"><span class="status open">Open</span></td>
+        <td class="num" data-label="Amount">$1,240.00</td>
+      </tr>
+      <tr data-status="paid">
+        <td class="primary-cell"><a href="#">#1041 · Redwood Realty</a><small>Net 30</small></td>
+        <td data-label="Issued">Nov 10, 2026</td>
+        <td data-label="Due">Dec 10, 2026</td>
+        <td data-label="Status"><span class="status paid">Paid Dec 9</span></td>
+        <td class="num" data-label="Amount">$6,150.00</td>
+      </tr>
+      <tr data-status="paid">
+        <td class="primary-cell"><a href="#">#1040 · Bayview Clinic</a><small>Net 15</small></td>
+        <td data-label="Issued">Nov 3, 2026</td>
+        <td data-label="Due">Nov 18, 2026</td>
+        <td data-label="Status"><span class="status paid">Paid Nov 16</span></td>
+        <td class="num" data-label="Amount">$2,980.00</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="empty-note" id="empty" hidden>No invoices match this filter. <a href="invoice-us.html">Create an invoice</a>.</p>
+</main>
+
+<script>
+  const buttons = document.querySelectorAll("#filter button");
+  const rows = document.querySelectorAll("#list tbody tr");
+  const q = document.getElementById("q");
+  const empty = document.getElementById("empty");
+  let current = "all";
+
+  function apply() {
+    const term = q.value.trim().toLowerCase();
+    let shown = 0;
+    rows.forEach(r => {
+      const matchStatus = current === "all" || r.dataset.status === current;
+      const matchText = !term || r.textContent.toLowerCase().includes(term);
+      const on = matchStatus && matchText;
+      r.hidden = !on;
+      if (on) shown++;
+    });
+    empty.hidden = shown > 0;
+  }
+
+  buttons.forEach(b => b.addEventListener("click", () => {
+    buttons.forEach(x => x.setAttribute("aria-pressed", "false"));
+    b.setAttribute("aria-pressed", "true");
+    current = b.dataset.f;
+    apply();
+  }));
+  q.addEventListener("input", apply);
+</script>
+</body>
+</html>

@@ -37,6 +37,12 @@ class AppSession extends ChangeNotifier {
   List<ModuleInfo> catalog = [];
   bool restricted = false;
 
+  /// Home and tab set for this person: SYSTEM_ADMIN, ORG_ADMIN or ORG_MEMBER (from the server context).
+  String profileKind = 'ORG_MEMBER';
+
+  bool get isSystemAdmin => profileKind == 'SYSTEM_ADMIN';
+  bool get isOrgAdmin => profileKind == 'ORG_ADMIN';
+
   bool get isSignedIn => accessToken != null && profileId != null && orgId != null;
 
   bool canOpen(String module) => modules.contains(module);
@@ -103,6 +109,7 @@ class AppSession extends ChangeNotifier {
     // Older backends do not send `modules`; treat them as unrestricted.
     modules = mods is List ? _strings(mods) : AccessModulesDefault.all;
     restricted = ctx['restricted'] == true;
+    profileKind = (ctx['profileKind'] as String?) ?? 'ORG_MEMBER';
     final cat = ctx['moduleCatalog'];
     if (cat is List) {
       catalog = cat.whereType<Map<String, dynamic>>().map(ModuleInfo.fromJson).toList();
@@ -135,6 +142,7 @@ class AppSession extends ChangeNotifier {
     modules = [];
     roles = [];
     restricted = false;
+    profileKind = 'ORG_MEMBER';
     ApiClient.instance.auth = null;
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_prefsKey);
@@ -160,6 +168,7 @@ class AppSession extends ChangeNotifier {
     modules = _strings(j['modules']);
     roles = _strings(j['roles']);
     restricted = j['restricted'] == true;
+    profileKind = (j['profileKind'] as String?) ?? 'ORG_MEMBER';
     catalog = (j['catalog'] as List? ?? const [])
         .whereType<Map<String, dynamic>>()
         .map(ModuleInfo.fromJson)
@@ -180,6 +189,7 @@ class AppSession extends ChangeNotifier {
       'modules': modules,
       'roles': roles,
       'restricted': restricted,
+      'profileKind': profileKind,
       'catalog': catalog.map((m) => {'key': m.key, 'label': m.label, 'group': m.group}).toList(),
     }));
   }

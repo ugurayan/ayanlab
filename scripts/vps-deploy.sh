@@ -37,7 +37,8 @@ SSH_OPTS=(-o StrictHostKeyChecking=accept-new)
 TARGET="${VPS_USER}@${VPS_HOST}"
 
 run() { if [[ "$DRY_RUN" == "1" ]]; then echo "[dry-run] $*"; else "$@"; fi; }
-remote() { if [[ "$DRY_RUN" == "1" ]]; then echo "[dry-run] ssh ${TARGET}: $*"; else ssh "${SSH_OPTS[@]}" "$TARGET" "$@"; fi; }
+# -n: ssh must not read stdin, otherwise it swallows the product list of the calling while-loop
+remote() { if [[ "$DRY_RUN" == "1" ]]; then echo "[dry-run] ssh ${TARGET}: $*"; else ssh -n "${SSH_OPTS[@]}" "$TARGET" "$@"; fi; }
 
 all_products() { awk -F'\t' '!/^#/ && NF {print $1}' "$TABLE"; }
 product_field() { awk -F'\t' -v p="$1" '$1==p {print $'"$2"'}' "$TABLE"; } # col: 4=ui_dir 5=backend_dir

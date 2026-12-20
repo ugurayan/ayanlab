@@ -16,6 +16,7 @@ interface Draft {
   measurementUnit: string;
   categoryId: string;
   unitPrice: string;
+  unitCost: string;
   currency: string;
   taxRate: string;
   description: string;
@@ -40,6 +41,7 @@ export function ProductForm({ session, product, onClose, onSaved }: {
     measurementUnit: product?.measurementUnit ?? "",
     categoryId: product?.categoryId ?? "",
     unitPrice: product ? String(product.unitPrice) : "",
+    unitCost: product?.unitCost != null ? String(product.unitCost) : "0",
     currency: product?.currency ?? "USD",
     taxRate: product ? String(product.taxRate) : "20",
     description: product?.description ?? "",
@@ -82,6 +84,7 @@ export function ProductForm({ session, product, onClose, onSaved }: {
         measurementUnit: draft.measurementUnit.trim() || null,
         categoryId,
         unitPrice: Number(draft.unitPrice),
+        unitCost: Number(draft.unitCost || 0),
         currency: draft.currency,
         taxRate: Number(draft.taxRate || 0),
         description: draft.description.trim() || null,
@@ -168,6 +171,9 @@ export function ProductForm({ session, product, onClose, onSaved }: {
               {CURRENCIES.map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </div>
+        </Field>
+        <Field label={t("productForm.unitCost")}>
+          <input type="number" min={0} step="0.01" value={draft.unitCost} onChange={(e) => set("unitCost", e.target.value)} />
         </Field>
         <Field label={t("productForm.taxRate")}>
           <input type="number" min={0} max={100} step="0.01" value={draft.taxRate} onChange={(e) => set("taxRate", e.target.value)} />

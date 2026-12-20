@@ -13,7 +13,7 @@ const LEAD_TONE: Record<string, "neutral" | "good" | "warn" | "bad" | "info"> = 
 const RATING_TONE: Record<string, "neutral" | "good" | "warn" | "bad" | "info"> = { HOT: "bad", WARM: "warn", COLD: "info" };
 const LEAD_STATUSES = ["NEW", "CONTACTED", "QUALIFIED", "CONVERTED", "DISQUALIFIED"];
 const ACTIVITY_KINDS = ACTIVITY_TYPES;
-const CONTRACT_STATUSES = ["DRAFT", "ACTIVE", "EXPIRED", "TERMINATED"];
+const CONTRACT_STATUSES = ["DRAFT", "PREPARING", "WAITING_FOR_SIGNATURE", "SIGNED", "ACTIVE", "EXECUTED", "EXPIRED", "TERMINATED"];
 
 export function Leads({ session }: { session: Session }) {
   const { t, tOr } = useT();

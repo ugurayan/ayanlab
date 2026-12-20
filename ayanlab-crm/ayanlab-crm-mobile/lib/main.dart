@@ -9,19 +9,24 @@ import 'features/inbox/inbox_widgets.dart';
 import 'app/nav/transitions.dart';
 import 'app/session/session.dart';
 import 'app/theme/app_theme.dart';
+import 'app/theme/theme_controller.dart';
 import 'core/l10n/app_localizations.dart';
 import 'core/state/app_state.dart';
 import 'features/auth/login_page.dart';
-import 'features/home/home_page.dart';
+import 'features/shell/app_tabs.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final prefs = await SharedPreferences.getInstance();
   await initializeDateFormatting();
   final locale = LocaleNotifier(prefs)..restore();
+  final theme = ThemeController(prefs);
   runApp(
-    ChangeNotifierProvider.value(
-      value: locale,
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider.value(value: locale),
+        ChangeNotifierProvider.value(value: theme),
+      ],
       child: const CrmApp(),
     ),
   );
@@ -33,10 +38,16 @@ class CrmApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final locale = context.watch<LocaleNotifier>();
+    final theme = context.watch<ThemeController>();
     return MaterialApp(
       title: 'ayanlab CRM',
       debugShowCheckedModeBanner: false,
-      theme: buildTheme(),
+      theme: buildLightTheme(),
+      darkTheme: buildDarkTheme(),
+      themeMode: theme.themeMode,
+      // Cross-fades the Material theme when the appearance changes.
+      themeAnimationDuration: const Duration(milliseconds: 280),
+      themeAnimationCurve: Curves.easeOutCubic,
       locale: locale.locale,
       localizationsDelegates: const [
         AppLocalizations.delegate,
@@ -90,7 +101,7 @@ class _GateState extends State<_Gate> {
           return const Scaffold(body: Center(child: CircularProgressIndicator()));
         }
         return AppSession.instance.isSignedIn
-            ? const PresenceHeartbeat(child: HomePage())
+            ? const PresenceHeartbeat(child: AppTabs())
             : const LoginPage();
       },
     );

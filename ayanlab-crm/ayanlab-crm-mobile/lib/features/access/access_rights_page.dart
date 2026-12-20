@@ -121,14 +121,14 @@ class _AccessRightsPageState extends State<AccessRightsPage> with SingleTickerPr
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        iconTheme: const IconThemeData(color: AppColors.access),
+        iconTheme: IconThemeData(color: AppColors.access),
         title: Text(context.l10n.accessRightsTitle),
         actions: [
           TextButton(
             onPressed: _loading || _saving ? null : _save,
             child: _saving
                 ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                : Text(context.l10n.save, style: const TextStyle(color: AppColors.access, fontWeight: FontWeight.w700)),
+                : Text(context.l10n.save, style: TextStyle(color: AppColors.access, fontWeight: FontWeight.w700)),
           ),
         ],
       ),
@@ -139,13 +139,13 @@ class _AccessRightsPageState extends State<AccessRightsPage> with SingleTickerPr
               : ListView(
                   children: [
                     ListTile(
-                      title: Text(widget.title, style: const TextStyle(color: AppColors.muted)),
+                      title: Text(widget.title, style: TextStyle(color: AppColors.muted)),
                       subtitle: Text(context.l10n.recordLabel),
                     ),
                     ListTile(
-                      leading: const Icon(Icons.badge_outlined, color: AppColors.muted),
+                      leading: Icon(Icons.badge_outlined, color: AppColors.muted),
                       title: Text(context.l10n.ownerLabel),
-                      trailing: Text(_owner, style: const TextStyle(color: AppColors.muted)),
+                      trailing: Text(_owner, style: TextStyle(color: AppColors.muted)),
                     ),
                     Container(height: 10, color: AppColors.surface),
                     TabBar(

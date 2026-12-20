@@ -84,7 +84,7 @@ class _AccessProfilesPageState extends State<AccessProfilesPage> {
                               leading: IconBubble(icon: Icons.badge_outlined, color: AppColors.access),
                               title: p.name,
                               subtitle: context.l10n.profileSummary('${p.modules.length}', '${p.memberCount}'),
-                              trailing: const Icon(Icons.chevron_right, color: AppColors.muted),
+                              trailing: Icon(Icons.chevron_right, color: AppColors.muted),
                               onTap: canManage ? () => _open(p) : null,
                             ),
                           );
@@ -167,7 +167,7 @@ class _AccessProfileFormPageState extends State<AccessProfileFormPage> {
       appBar: AppBar(
         leading: TextButton(
           onPressed: () => Navigator.pop(context),
-          child: Text(context.l10n.cancel, style: const TextStyle(color: AppColors.access)),
+          child: Text(context.l10n.cancel, style: TextStyle(color: AppColors.access)),
         ),
         leadingWidth: 96,
         title: Text(editing ? context.l10n.editProfile : context.l10n.newProfile),
@@ -175,7 +175,7 @@ class _AccessProfileFormPageState extends State<AccessProfileFormPage> {
           if (editing) IconButton(icon: const Icon(Icons.delete_outline), onPressed: _delete),
           TextButton(
             onPressed: _saving ? null : _save,
-            child: Text(context.l10n.save, style: const TextStyle(color: AppColors.access, fontWeight: FontWeight.w700)),
+            child: Text(context.l10n.save, style: TextStyle(color: AppColors.access, fontWeight: FontWeight.w700)),
           ),
         ],
       ),

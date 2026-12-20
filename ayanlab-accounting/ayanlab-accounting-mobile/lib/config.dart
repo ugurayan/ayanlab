@@ -1,6 +1,6 @@
 /// Backend ve platform adresleri. Derleme sırasında değiştirilebilir:
-///   flutter run --dart-define=API_BASE=http://10.0.2.2:8090 --dart-define=PLATFORM_BASE=http://10.0.2.2:8102
-const String apiBase = String.fromEnvironment('API_BASE', defaultValue: 'http://localhost:8090');
+///   flutter run --dart-define=API_BASE=http://10.0.2.2:8109 --dart-define=PLATFORM_BASE=http://10.0.2.2:8102
+const String apiBase = String.fromEnvironment('API_BASE', defaultValue: 'http://localhost:8109');
 
 /// ayanlab-platform: giriş, kayıt, şifre sıfırlama ve izinler burada (CRM/HRM ile aynı).
 const String platformBase = String.fromEnvironment('PLATFORM_BASE', defaultValue: 'http://localhost:8102');

@@ -11,4 +11,5 @@ import java.util.UUID;
 @Repository
 public interface AttachmentRepository extends JpaRepository<Attachment, UUID> {
     List<Attachment> findByOrgIdAndRecordTypeAndRecordIdOrderByCreatedAtDesc(UUID orgId, RecordType recordType, UUID recordId);
+    List<Attachment> findByOrgIdOrderByCreatedAtDesc(UUID orgId);
 }

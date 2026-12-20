@@ -7,6 +7,8 @@ import { useT } from "../i18n/locale";
 
 // Stage values are stored by the backend; only their labels are translated.
 const STAGES = ["Lead", "Qualified", "Proposal", "Negotiation", "Closed Won", "Closed Lost"];
+// Teamgram statuses beyond the stage: on hold, abandoned and cancelled keep the stage.
+const OPP_STATUSES = ["OPEN", "ON_HOLD", "WON", "LOST", "ABANDONED", "CANCELLED"];
 
 export function Opportunities({ session }: { session: Session }) {
   const { t, tOr } = useT();
@@ -29,6 +31,16 @@ export function Opportunities({ session }: { session: Session }) {
       setMoveError((e as Error).message);
     } finally {
       setDragging(null);
+    }
+  }
+
+  async function setStatus(id: string, status: string) {
+    setMoveError(null);
+    try {
+      await api(`/crm/api/opportunities/${id}/status`, { method: "PATCH", json: { status } }, session);
+      opps.reload();
+    } catch (e) {
+      setMoveError((e as Error).message);
     }
   }
 
@@ -66,6 +78,11 @@ export function Opportunities({ session }: { session: Session }) {
                   <Badge tone={o.status === "WON" ? "good" : o.status === "LOST" ? "bad" : "info"}>{o.probability}%</Badge>
                 </div>
                 <span className="muted small">{t("opportunities.closeOn", { date: shortDate(o.expectedCloseDate) })}</span>
+                {can("crm:opportunities:update") && (
+                  <select value={o.status} onClick={(e) => e.stopPropagation()} onChange={(e) => setStatus(o.id, e.target.value)}>
+                    {OPP_STATUSES.map((s) => <option key={s} value={s}>{tOr(`oppStatus.${s}`, s)}</option>)}
+                  </select>
+                )}
               </article>
             ))}
           </div>
@@ -89,7 +106,7 @@ function NewOpportunity({ session, companies, contacts, onClose, onSaved }: {
   session: Session; companies: Company[]; contacts: Contact[]; onClose: () => void; onSaved: () => void;
 }) {
   const { t, tOr } = useT();
-  const [f, setF] = useState({ name: "", companyId: "", contactId: "", expectedAmount: "", currency: "USD", stage: "Lead", expectedCloseDate: "" });
+  const [f, setF] = useState({ name: "", companyId: "", contactId: "", expectedAmount: "", currency: "USD", stage: "Lead", expectedCloseDate: "", startDate: "" });
   const [error, setError] = useState<string | null>(null);
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setF({ ...f, [k]: e.target.value });
 
@@ -105,7 +122,8 @@ function NewOpportunity({ session, companies, contacts, onClose, onSaved }: {
           expectedAmount: f.expectedAmount ? Number(f.expectedAmount) : 0,
           currency: f.currency,
           stage: f.stage,
-          expectedCloseDate: f.expectedCloseDate || null
+          expectedCloseDate: f.expectedCloseDate || null,
+          startDate: f.startDate || null
         }
       }, session);
       onSaved();
@@ -123,6 +141,7 @@ function NewOpportunity({ session, companies, contacts, onClose, onSaved }: {
         <Field label={t("field.expectedAmount")}><input type="number" value={f.expectedAmount} onChange={set("expectedAmount")} /></Field>
         <Field label={t("field.stage")}><select value={f.stage} onChange={set("stage")}>{STAGES.map((s) => <option key={s} value={s}>{tOr(`stage.${s}`, s)}</option>)}</select></Field>
         <Field label={t("field.expectedClose")}><input type="date" value={f.expectedCloseDate} onChange={set("expectedCloseDate")} /></Field>
+        <Field label={t("field.startDate")}><input type="date" value={f.startDate} onChange={set("startDate")} /></Field>
       </div>
       <ErrorBox message={error} />
     </Modal>

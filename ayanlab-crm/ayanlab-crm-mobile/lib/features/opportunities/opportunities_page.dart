@@ -115,7 +115,7 @@ class _OpportunitiesPageState extends State<OpportunitiesPage> {
                               _items[i].stage,
                               money(_items[i].expectedAmount, _items[i].currency),
                             ].where((s) => s != null && s.isNotEmpty).join(' · '),
-                            trailing: const Icon(Icons.chevron_right, color: AppColors.muted),
+                            trailing: Icon(Icons.chevron_right, color: AppColors.muted),
                             onTap: () => _open(_items[i]),
                           ),
                         ),
@@ -135,7 +135,7 @@ class _Stat extends StatelessWidget {
   Widget build(BuildContext context) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label, style: const TextStyle(color: AppColors.muted, fontSize: 12)),
+          Text(label, style: TextStyle(color: AppColors.muted, fontSize: 12)),
           Text(value, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
         ],
       );
@@ -258,7 +258,7 @@ class _OpportunityFormPageState extends State<OpportunityFormPage> {
       appBar: AppBar(
         leading: TextButton(
           onPressed: () => Navigator.pop(context),
-          child: Text(l.cancel, style: const TextStyle(color: AppColors.brand)),
+          child: Text(l.cancel, style: TextStyle(color: AppColors.brand)),
         ),
         leadingWidth: 96,
         title: Text(editing ? l.editOpportunity : l.createOpportunity),
@@ -267,7 +267,7 @@ class _OpportunityFormPageState extends State<OpportunityFormPage> {
             onPressed: _saving ? null : _save,
             child: _saving
                 ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                : Text(l.save, style: const TextStyle(color: AppColors.brand, fontWeight: FontWeight.w700)),
+                : Text(l.save, style: TextStyle(color: AppColors.brand, fontWeight: FontWeight.w700)),
           ),
         ],
       ),
@@ -359,9 +359,9 @@ class _OpportunityFormPageState extends State<OpportunityFormPage> {
             if (editing) ...[
               SectionLabel(l.sectionAccessRights),
               ListTile(
-                leading: const Icon(Icons.lock_outline, color: AppColors.access),
+                leading: Icon(Icons.lock_outline, color: AppColors.access),
                 title: Text(l.whoMayAccess),
-                trailing: const Icon(Icons.chevron_right, color: AppColors.muted),
+                trailing: Icon(Icons.chevron_right, color: AppColors.muted),
                 onTap: () => Navigator.of(context).push(slideRoute(
                   AccessRightsPage(recordType: 'opportunity', recordId: widget.existing!.id, title: widget.existing!.name),
                 )),

@@ -109,7 +109,7 @@ class _QuotesPageState extends State<QuotesPage> {
                                 _filter == 'ALL'
                                     ? l.statusAll.toUpperCase()
                                     : _quoteStatusLabel(l, _filter).toUpperCase(),
-                                style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.muted)),
+                                style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.muted)),
                             Text(money(total), style: const TextStyle(fontWeight: FontWeight.w700)),
                           ],
                         ),
@@ -132,7 +132,7 @@ class _QuotesPageState extends State<QuotesPage> {
                               width: 40,
                               height: 40,
                               decoration: BoxDecoration(color: AppColors.brandSoft, shape: BoxShape.circle),
-                              child: const Icon(Icons.verified_outlined, color: AppColors.brand),
+                              child: Icon(Icons.verified_outlined, color: AppColors.brand),
                             ),
                             title: visible[i].subject?.isNotEmpty == true
                                 ? visible[i].subject!
@@ -305,7 +305,7 @@ class _QuoteFormPageState extends State<QuoteFormPage> {
       appBar: AppBar(
         leading: TextButton(
           onPressed: () => Navigator.pop(context),
-          child: Text(l.cancel, style: const TextStyle(color: AppColors.brand)),
+          child: Text(l.cancel, style: TextStyle(color: AppColors.brand)),
         ),
         leadingWidth: 96,
         title: Text(editing ? l.editQuote : l.createQuote),
@@ -314,7 +314,7 @@ class _QuoteFormPageState extends State<QuoteFormPage> {
             onPressed: _saving || _loading ? null : _save,
             child: _saving
                 ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                : Text(l.save, style: const TextStyle(color: AppColors.brand, fontWeight: FontWeight.w700)),
+                : Text(l.save, style: TextStyle(color: AppColors.brand, fontWeight: FontWeight.w700)),
           ),
         ],
       ),
@@ -430,14 +430,14 @@ class _QuoteFormPageState extends State<QuoteFormPage> {
                   _TotalsRow(label: l.labelEstimatedTotal, value: money(_subtotal - _discountAmount), strong: true),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
-                    child: Text(l.taxNotice, style: const TextStyle(color: AppColors.muted, fontSize: 12)),
+                    child: Text(l.taxNotice, style: TextStyle(color: AppColors.muted, fontSize: 12)),
                   ),
                   if (editing) ...[
                     SectionLabel(l.sectionAccessRights),
                     ListTile(
-                      leading: const Icon(Icons.lock_outline, color: AppColors.access),
+                      leading: Icon(Icons.lock_outline, color: AppColors.access),
                       title: Text(l.whoMayAccess),
-                      trailing: const Icon(Icons.chevron_right, color: AppColors.muted),
+                      trailing: Icon(Icons.chevron_right, color: AppColors.muted),
                       onTap: () => Navigator.of(context).push(slideRoute(
                         AccessRightsPage(recordType: 'quote', recordId: widget.existing!.id,
                             title: widget.existing!.subject ?? l.quoteFallback),

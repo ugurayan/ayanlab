@@ -78,6 +78,15 @@
       "subscriptionMode": "ORGANIZATION",
       "personas": ["SCHOOL_ADMIN", "PARENT", "STUDENT", "STAFF"],
       "description": "Multi-language email/SMS to parents, students, staff"
+    },
+    {
+      "id": "b7d2c9a4-3e1f-4f6b-9a8e-2c5d7f10a6e3",
+      "code": "accounting",
+      "name": "Accounting (US)",
+      "apiBasePath": "/accounting/api",
+      "subscriptionMode": "ORGANIZATION",
+      "personas": ["ORG_ADMIN", "BOOKKEEPER", "VIEWER"],
+      "description": "Invoicing and US sales tax for small businesses"
     }
   ]
 }

@@ -13,7 +13,7 @@ import '../../core/i18n/l10n_context.dart';
 import '../access/access_rights_page.dart';
 import '../companies/companies_page.dart' show companyNameMap;
 
-const _rowExtent = 68.0;
+const _rowExtent = 72.0; // 12 + 12 padding + 48 content (fits the star button and two text lines)
 
 class ContactsPage extends StatefulWidget {
   const ContactsPage({super.key});
@@ -229,7 +229,7 @@ class _ContactRow extends StatelessWidget {
                 color: contact.starred ? AppColors.quotes : AppColors.muted),
             onPressed: onStar,
           ),
-          const Icon(Icons.chevron_right, color: AppColors.muted),
+          Icon(Icons.chevron_right, color: AppColors.muted),
         ],
       ),
     );
@@ -340,11 +340,11 @@ class _ContactDetailPageState extends State<ContactDetailPage> {
                   ),
                   const SizedBox(height: 12),
                   Text(_c.fullName, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
-                  if (_c.jobTitle != null) Text(_c.jobTitle!, style: const TextStyle(color: AppColors.muted)),
+                  if (_c.jobTitle != null) Text(_c.jobTitle!, style: TextStyle(color: AppColors.muted)),
                   if (_companyName != null)
                     Padding(
                       padding: const EdgeInsets.only(top: 4),
-                      child: Text(_companyName!, style: const TextStyle(color: AppColors.brand, fontWeight: FontWeight.w600)),
+                      child: Text(_companyName!, style: TextStyle(color: AppColors.brand, fontWeight: FontWeight.w600)),
                     ),
                 ],
               ),
@@ -364,9 +364,9 @@ class _ContactDetailPageState extends State<ContactDetailPage> {
             _DetailRow(icon: Icons.notes_outlined, label: l.fieldDescription, value: _c.description),
             SectionLabel(l.sectionAccessRights),
             ListTile(
-              leading: const Icon(Icons.lock_outline, color: AppColors.access),
+              leading: Icon(Icons.lock_outline, color: AppColors.access),
               title: Text(l.whoMayAccess),
-              trailing: const Icon(Icons.chevron_right, color: AppColors.muted),
+              trailing: Icon(Icons.chevron_right, color: AppColors.muted),
               onTap: () => Navigator.of(context).push(slideRoute(
                 AccessRightsPage(recordType: 'contact', recordId: _c.id, title: _c.fullName),
               )),
@@ -522,7 +522,7 @@ class _ContactFormPageState extends State<ContactFormPage> {
       appBar: AppBar(
         leading: TextButton(
           onPressed: () => Navigator.pop(context),
-          child: Text(l.cancel, style: const TextStyle(color: AppColors.brand)),
+          child: Text(l.cancel, style: TextStyle(color: AppColors.brand)),
         ),
         leadingWidth: 96,
         title: Text(editing ? l.editContact : l.newContact),
@@ -531,7 +531,7 @@ class _ContactFormPageState extends State<ContactFormPage> {
             onPressed: _saving ? null : _save,
             child: _saving
                 ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                : Text(l.save, style: const TextStyle(color: AppColors.brand, fontWeight: FontWeight.w700)),
+                : Text(l.save, style: TextStyle(color: AppColors.brand, fontWeight: FontWeight.w700)),
           ),
         ],
       ),
@@ -588,9 +588,9 @@ class _ContactFormPageState extends State<ContactFormPage> {
             if (editing) ...[
               SectionLabel(l.sectionAccessRights),
               ListTile(
-                leading: const Icon(Icons.lock_outline, color: AppColors.access),
+                leading: Icon(Icons.lock_outline, color: AppColors.access),
                 title: Text(l.whoMayAccess),
-                trailing: const Icon(Icons.chevron_right, color: AppColors.muted),
+                trailing: Icon(Icons.chevron_right, color: AppColors.muted),
                 onTap: () => Navigator.of(context).push(slideRoute(
                   AccessRightsPage(recordType: 'contact', recordId: widget.existing!.id, title: widget.existing!.fullName),
                 )),

@@ -17,6 +17,12 @@ import com.ayanlab.crm.backend.domain.CrmEnums.*;
 @Table(name = "crm_opportunity")
 public class Opportunity extends CrmBaseEntity {
 
+    /** Start date of the opportunity (Teamgram: Start date). */
+
+    @Column private LocalDate startDate;
+
+    /** Related contacts/companies and products are stored in RecordLink. */
+
     @Column(nullable = false, length = 200)
     private String name;
 

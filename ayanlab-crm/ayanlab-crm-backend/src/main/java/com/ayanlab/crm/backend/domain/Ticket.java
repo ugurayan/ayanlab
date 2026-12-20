@@ -14,6 +14,16 @@ import lombok.Setter;
 @Table(name = "crm_ticket")
 public class Ticket extends CrmBaseEntity {
 
+    // Requester details when the requester is not (yet) a contact (Teamgram: New request form).
+
+    @Column(length = 200) private String requesterName;
+
+    @Column(length = 200) private String requesterCompany;
+
+    @Column(length = 200) private String requesterEmail;
+
+    @Column(length = 60) private String requesterPhone;
+
     @Column(nullable=false, length = 200)
     private String subject;
 

@@ -177,7 +177,7 @@ class _ActivityFormPageState extends State<ActivityFormPage> {
             onPressed: _saving ? null : _save,
             child: _saving
                 ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                : Text(l.save, style: const TextStyle(color: AppColors.brand, fontWeight: FontWeight.w700)),
+                : Text(l.save, style: TextStyle(color: AppColors.brand, fontWeight: FontWeight.w700)),
           ),
         ],
       ),
@@ -209,7 +209,7 @@ class _ActivityFormPageState extends State<ActivityFormPage> {
                   if (_members.isEmpty)
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                      child: Text(l.actNoMembers, style: const TextStyle(color: AppColors.muted)),
+                      child: Text(l.actNoMembers, style: TextStyle(color: AppColors.muted)),
                     ),
                   for (final m in _members.where((m) => m.profileId.isNotEmpty))
                     CheckboxListTile(
@@ -285,7 +285,7 @@ class _ActivityFormPageState extends State<ActivityFormPage> {
                       title: Text(_checklist[i].$1),
                       controlAffinity: ListTileControlAffinity.leading,
                       secondary: IconButton(
-                        icon: const Icon(Icons.close, color: AppColors.muted),
+                        icon: Icon(Icons.close, color: AppColors.muted),
                         onPressed: () => setState(() => _checklist.removeAt(i)),
                       ),
                       onChanged: (v) => setState(() => _checklist[i] = (_checklist[i].$1, v == true)),

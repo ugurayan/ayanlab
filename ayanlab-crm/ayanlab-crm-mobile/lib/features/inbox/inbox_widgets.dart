@@ -113,7 +113,7 @@ class _Badged extends StatelessWidget {
           top: 4,
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
-            decoration: const BoxDecoration(color: AppColors.danger, borderRadius: BorderRadius.all(Radius.circular(10))),
+            decoration: BoxDecoration(color: AppColors.danger, borderRadius: BorderRadius.all(Radius.circular(10))),
             child: Text(count > 99 ? '99+' : '$count', style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w700)),
           ),
         ),
@@ -219,7 +219,7 @@ class _NotificationsSheetState extends State<NotificationsSheet> {
                                   isThreeLine: n.body != null && n.body!.isNotEmpty,
                                   trailing: IconButton(
                                     tooltip: l.inboxMarkRead,
-                                    icon: const Icon(Icons.check_circle_outline, color: AppColors.success),
+                                    icon: Icon(Icons.check_circle_outline, color: AppColors.success),
                                     onPressed: () => _markRead(n),
                                   ),
                                 );

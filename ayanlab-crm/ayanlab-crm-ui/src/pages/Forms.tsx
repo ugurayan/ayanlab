@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { api, shortDate } from "../api";
 import { useData, useCan } from "../useData";
-import type { FormTemplate, Goal, Session } from "../types";
+import type { Department, FormTemplate, Goal, Member, Session } from "../types";
+import { FormSubmissionsModal } from "../components/FormSubmissionsModal";
 import { Badge, Button, Card, ErrorBox, Field, Modal, PageHeader, Table, Empty } from "../components/ui";
 import { RecordForm } from "./Sales";
 import { useT } from "../i18n/locale";
@@ -23,6 +24,7 @@ export function Forms({ session }: { session: Session }) {
   const [q, setQ] = useState("");
   const [editing, setEditing] = useState<Partial<FormTemplate> | null>(null);
   const [fill, setFill] = useState<FormTemplate | null>(null);
+  const [reviewing, setReviewing] = useState<FormTemplate | null>(null);
   const [error, setError] = useState<string | null>(null);
   const forms = useData<FormTemplate[]>(`/crm/api/forms${q ? `?q=${encodeURIComponent(q)}` : ""}`, session, []);
 
@@ -72,6 +74,7 @@ export function Forms({ session }: { session: Session }) {
                   <td>{shortDate((f as any).updatedAt)}</td>
                   <td className="right actions-cell">
                     {f.published && <Button variant="ghost" onClick={() => setFill(f)}>{t("action.fillIn")}</Button>}
+                    <Button variant="ghost" onClick={() => setReviewing(f)}>{t("forms.submissions")}</Button>
                     {can("crm:forms:update") && <Button variant="ghost" onClick={() => setEditing(f)}>{t("common.edit")}</Button>}
                   </td>
                 </tr>
@@ -88,9 +91,10 @@ export function Forms({ session }: { session: Session }) {
             { key: "description", label: t("field.description") },
             { key: "category", label: t("col.category") },
             { key: "fieldsJson", label: t("field.fieldsJson") },
+            { key: "approvalMode", label: t("field.approval"), options: ["NONE", "REQUIRED", "MUST_BE_APPROVED_FIRST"].map((v) => ({ value: v, label: t(`approvalMode.${v}`) })) },
             { key: "published", label: t("field.published"), options: [{ value: "true", label: t("common.yes") }, { value: "false", label: t("common.no") }] }
           ]}
-          initial={{ name: editing.name ?? "", description: editing.description ?? "", category: editing.category ?? "", fieldsJson: editing.fieldsJson ?? "[]", published: String(editing.published ?? true) }}
+          initial={{ name: editing.name ?? "", description: editing.description ?? "", category: editing.category ?? "", fieldsJson: editing.fieldsJson ?? "[]", published: String(editing.published ?? true), approvalMode: editing.approvalMode ?? "NONE" }}
           session={session}
           path={editing.id ? `/crm/api/forms/${editing.id}` : "/crm/api/forms"}
           method={editing.id ? "PUT" : "POST"}
@@ -99,6 +103,7 @@ export function Forms({ session }: { session: Session }) {
         />
       )}
       {fill && <FillForm form={fill} session={session} onClose={() => setFill(null)} />}
+      {reviewing && <FormSubmissionsModal session={session} form={reviewing} onClose={() => setReviewing(null)} />}
     </>
   );
 }
@@ -148,6 +153,8 @@ export function Goals({ session }: { session: Session }) {
   const can = useCan(session);
   const [editing, setEditing] = useState(false);
   const goals = useData<Goal[]>("/crm/api/goals", session, []);
+  const departments = useData<Department[]>("/crm/api/departments", session, []);
+  const members = useData<Member[]>("/crm/api/members", session, []);
   return (
     <>
       <PageHeader title={t("goals.title")} subtitle={t("goals.subtitle")} actions={
@@ -176,9 +183,16 @@ export function Goals({ session }: { session: Session }) {
             { key: "name", label: t("field.goalName"), required: true },
             { key: "metric", label: t("field.metric"), options: METRICS.map((m) => ({ value: m, label: t(`metric.${m}`) })) },
             { key: "target", label: t("field.target"), type: "number", required: true },
-            { key: "period", label: t("field.period"), options: PERIODS.map((p) => ({ value: p, label: t(`period.${p}`) })) }
+            { key: "period", label: t("field.period"), options: PERIODS.map((p) => ({ value: p, label: t(`period.${p}`) })) },
+            { key: "scopeId", label: t("field.scope"), options: [
+              ...departments.data.map((d) => ({ value: d.id, label: `${t("extras.departmentOption")}: ${d.name}` })),
+              ...members.data.map((m) => ({ value: m.id, label: `${t("extras.memberOption")}: ${m.displayName}` }))
+            ] },
+            { key: "startDate", label: t("field.startDate"), type: "date" },
+            { key: "tagFilter", label: t("field.tagFilter") },
+            { key: "tagMode", label: t("field.tagMode"), options: [{ value: "ANY", label: t("tagMode.ANY") }, { value: "ALL", label: t("tagMode.ALL") }] }
           ]}
-          initial={{ name: "", metric: "WON_VALUE", target: "", period: "MONTHLY" }}
+          initial={{ name: "", metric: "WON_VALUE", target: "", period: "MONTHLY", scopeId: "", startDate: "", tagFilter: "", tagMode: "ALL" }}
           session={session}
           path="/crm/api/goals"
           method="POST"

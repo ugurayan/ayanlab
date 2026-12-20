@@ -16,6 +16,7 @@ import { Settings } from "./pages/Settings";
 import { Leads, Activities, Contracts } from "./pages/Leads";
 import { Helpdesk, Feed } from "./pages/Helpdesk";
 import { Forms, Goals } from "./pages/Forms";
+import { Automation } from "./pages/Automation";
 import { ControlPanel } from "./pages/ControlPanel";
 import { Messages } from "./pages/Messages";
 import { Notes } from "./pages/Notes";
@@ -75,6 +76,7 @@ export default function App() {
     case "control": content = <ControlPanel session={session} />; break;
     case "messages": content = <Messages session={session} />; break;
     case "notes": content = <Notes session={session} />; break;
+    case "automation": content = <Automation session={session} />; break;
     case "team": content = <Team session={session} />; break;
     case "settings": content = <Settings session={session} />; break;
   }
@@ -116,7 +118,7 @@ export default function App() {
       </aside>
       <div className="main-col">
         <Topbar session={session} can={can} onNavigate={navigate} onMenu={() => setNavOpen((o) => !o)} />
-        <main className="content">{content}</main>
+        <main key={page} className="content page-view">{content}</main>
       </div>
     </div>
   );

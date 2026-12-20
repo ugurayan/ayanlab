@@ -12,6 +12,7 @@ Tüm Maven backend’ler **[springdoc-openapi](https://springdoc.org/)** kullan�
 | crm | 8106 | http://localhost:8106/swagger-ui/index.html | http://localhost:8106/v3/api-docs |
 | booking | 8107 | http://localhost:8107/swagger-ui/index.html | http://localhost:8107/v3/api-docs |
 | comm | 8108 | http://localhost:8108/swagger-ui/index.html | http://localhost:8108/v3/api-docs |
+| accounting | 8109 | http://localhost:8109/swagger-ui/index.html | http://localhost:8109/v3/api-docs |
 
 `/swagger-ui.html` çoğu serviste `/swagger-ui/index.html` adresine yönlendirir. Spring Security’de `/swagger-ui/**`, `/v3/api-docs/**` ve `/webjars/**` public olmalıdır (`ayanlab-platform-core` `SecurityConfig`).
 

@@ -157,13 +157,13 @@ class _LineTile extends StatelessWidget {
         width: double.infinity,
         color: AppColors.surface,
         padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
-        child: Text(line.title.toUpperCase(), style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.muted)),
+        child: Text(line.title.toUpperCase(), style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.muted)),
       );
     }
     final product = products.where((p) => p.id == line.productId).firstOrNull;
     final name = product?.name ?? (line.title.isEmpty ? context.l10n.itemLabel : line.title);
     return RecordTile(
-      leading: const Icon(Icons.drag_indicator, color: AppColors.muted),
+      leading: Icon(Icons.drag_indicator, color: AppColors.muted),
       title: name,
       subtitle: '${_qty(line.quantity)} × ${money(line.unitPrice)}',
       trailing: Text(money(line.lineTotal), style: const TextStyle(fontWeight: FontWeight.w700)),

@@ -1,5 +1,6 @@
 package com.ayanlab.crm.backend.service;
 
+import java.util.Set;
 import com.ayanlab.core.exception.ResourceNotFoundException;
 import com.ayanlab.crm.backend.domain.FormSubmission;
 import com.ayanlab.crm.backend.domain.FormTemplate;
@@ -75,6 +76,9 @@ public class FormService {
         sub.setFormId(formId);
         sub.setSubmittedByProfileId(s.profileId());
         sub.setPayloadJson(required(r.payloadJson(), "Payload"));
+        if (f.getApprovalMode() != null && !"NONE".equals(f.getApprovalMode())) {
+            sub.setApprovalStatus("PENDING");
+        }
         return submissions.save(sub);
     }
 
@@ -95,5 +99,10 @@ public class FormService {
         f.setCategory(trimOrNull(r.category()));
         f.setFieldsJson(trimOrNull(r.fieldsJson()) == null ? "[]" : r.fieldsJson());
         f.setPublished(Boolean.TRUE.equals(r.published()));
+        String mode = r.approvalMode() == null || r.approvalMode().isBlank() ? "NONE" : r.approvalMode().trim().toUpperCase();
+        if (!Set.of("NONE", "REQUIRED", "MUST_BE_APPROVED_FIRST").contains(mode)) {
+            throw new com.ayanlab.core.exception.BadRequestException("Unknown approval mode: " + mode);
+        }
+        f.setApprovalMode(mode);
     }
 }

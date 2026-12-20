@@ -64,7 +64,7 @@ class SectionLabel extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 18, 16, 8),
       child: Text(
         text.toUpperCase(),
-        style: const TextStyle(color: AppColors.muted, fontSize: 12, fontWeight: FontWeight.w600, letterSpacing: 0.4),
+        style: TextStyle(color: AppColors.muted, fontSize: 12, fontWeight: FontWeight.w600, letterSpacing: 0.4),
       ),
     );
   }
@@ -111,7 +111,7 @@ class FormRow extends StatelessWidget {
                 ],
               ),
             ),
-            if (onTap != null || showChevron) const Icon(Icons.chevron_right, color: AppColors.muted),
+            if (onTap != null || showChevron) Icon(Icons.chevron_right, color: AppColors.muted),
           ],
         ),
       ),
@@ -192,14 +192,14 @@ class EmptyState extends StatelessWidget {
             Container(
               width: 96,
               height: 96,
-              decoration: const BoxDecoration(color: AppColors.surface, shape: BoxShape.circle),
+              decoration: BoxDecoration(color: AppColors.surface, shape: BoxShape.circle),
               child: Icon(icon, size: 40, color: AppColors.muted),
             ),
             const SizedBox(height: 18),
             Text(title, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
             if (message != null) ...[
               const SizedBox(height: 6),
-              Text(message!, textAlign: TextAlign.center, style: const TextStyle(color: AppColors.muted)),
+              Text(message!, textAlign: TextAlign.center, style: TextStyle(color: AppColors.muted)),
             ],
             if (actionLabel != null && onAction != null) ...[
               const SizedBox(height: 20),
@@ -285,7 +285,7 @@ class RecordTile extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.only(top: 2),
                       child: Text(subtitle!, maxLines: 1, overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(color: AppColors.muted, fontSize: 14)),
+                          style: TextStyle(color: AppColors.muted, fontSize: 14)),
                     ),
                 ],
               ),

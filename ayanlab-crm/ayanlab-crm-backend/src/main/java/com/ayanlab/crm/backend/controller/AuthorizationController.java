@@ -11,6 +11,7 @@ import com.ayanlab.crm.backend.service.AccessModules;
 import com.ayanlab.crm.backend.service.AccessProfileService;
 import com.ayanlab.crm.backend.service.CrmScope;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Set;
@@ -35,6 +36,19 @@ public class AuthorizationController extends BaseController {
         this.accessProfiles = accessProfiles;
     }
 
+    /**
+     * Which home the signed-in person gets: SYSTEM_ADMIN (platform super administrator), ORG_ADMIN
+     * (organization administrator inside the CRM) or ORG_MEMBER (everyone else, including sales managers and viewers).
+     */
+    static String profileKind(Map<String, Object> principal, CrmScope scope) {
+        Set<String> roles = new java.util.HashSet<>();
+        Object raw = principal.get("roles");
+        if (raw instanceof Collection<?> c) c.forEach(r -> roles.add(String.valueOf(r)));
+        if (roles.contains("SUPER_ADMIN") || roles.contains("ADMIN")) return "SYSTEM_ADMIN";
+        if (scope.admin() || roles.contains("ORGANIZATION_ADMINISTRATOR")) return "ORG_ADMIN";
+        return "ORG_MEMBER";
+    }
+
     @GetMapping("/context")
     public ResponseEntity<ApiResponse<Map<String, Object>>> context(
             @ClientHeaders ClientHeadersPayload headers) {
@@ -48,6 +62,7 @@ public class AuthorizationController extends BaseController {
             data.put("modules", new ArrayList<>(modules));
             data.put("restricted", allowed != null);
             data.put("moduleCatalog", AccessModules.CATALOG);
+            data.put("profileKind", profileKind(data, scope));
             ResponseEntity<ApiResponse<Map<String, Object>>> response = okBody(data, call.context());
             call.trace().success(Map.of("success", true));
             return response;

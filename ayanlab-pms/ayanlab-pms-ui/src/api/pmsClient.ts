@@ -3,7 +3,8 @@ import { MOCK_ONLY } from "../env";
 
 /** PMS product API (`ayanlab-pms-backend`). */
 export const pmsApiBaseUrl =
-  import.meta.env.VITE_PMS_API_BASE_URL ?? "http://localhost:8105/pms/api";
+  // Same-origin by default: nginx in the UI image proxies /pms/api/ to the backend (deploy/vps/pms/ui-nginx.conf).
+  import.meta.env.VITE_PMS_API_BASE_URL ?? "/pms/api";
 
 /** PMS backend API (`/pms/api/**`), proxied in dev via Vite. Identity goes through `/pms/api/auth/**`. */
 export const authApiBaseUrl = import.meta.env.VITE_AUTH_API_BASE_URL ?? "";

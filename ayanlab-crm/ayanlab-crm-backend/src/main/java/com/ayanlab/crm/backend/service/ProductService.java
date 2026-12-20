@@ -101,6 +101,8 @@ public class ProductService {
         p.setModel(trimOrNull(r.model()));
         p.setMeasurementUnit(trimOrNull(r.measurementUnit()));
         p.setUnitPrice(nz(r.unitPrice(), BigDecimal.ZERO));
+        p.setUnitCost(nz(r.unitCost(), BigDecimal.ZERO));
+        p.setCostCurrency(trimOrNull(r.costCurrency()) != null ? r.costCurrency().trim().toUpperCase() : "USD");
         if (p.getUnitPrice().signum() < 0) throw new BadRequestException("Unit price cannot be negative");
         p.setCurrency(trimOrNull(r.currency()) != null ? r.currency().trim().toUpperCase(Locale.ROOT) : "USD");
         BigDecimal tax = nz(r.taxRate(), BigDecimal.ZERO);

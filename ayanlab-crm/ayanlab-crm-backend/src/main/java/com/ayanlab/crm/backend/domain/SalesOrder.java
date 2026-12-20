@@ -17,6 +17,20 @@ import com.ayanlab.crm.backend.domain.CrmEnums.*;
 @Table(name = "crm_sales_order")
 public class SalesOrder extends CrmBaseEntity {
 
+    @Column private UUID contactId;
+
+    @Column private UUID opportunityId;
+
+    @Column(columnDefinition = "text") private String openingText;
+
+    @Column(columnDefinition = "text") private String closingText;
+
+    @Column private LocalDate scheduledFulfillmentDate;
+
+    /** PENDING, PROCESSING or SHIPPED (Teamgram order stage). */
+
+    @Column(length = 20) private String fulfillmentStage = "PENDING";
+
     @Column(nullable = false, length = 40)
     private String orderNumber;
 

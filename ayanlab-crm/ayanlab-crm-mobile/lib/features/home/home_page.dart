@@ -11,6 +11,8 @@ import '../../app/session/session.dart';
 import '../../app/theme/app_theme.dart';
 import '../../app/widgets/kit.dart';
 import '../../core/i18n/l10n_context.dart';
+import 'dashboard_cards.dart';
+import 'system_home_page.dart';
 
 /// Landing page after sign-in: headline figures the profile may see, and launcher tiles for its modules.
 class HomePage extends StatefulWidget {
@@ -55,6 +57,7 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final session = AppSession.instance;
+    if (session.isSystemAdmin) return const SystemHomePage();
     final tiles = appModules.where((m) => m.key != 'dashboard' && session.canOpen(m.key)).toList();
     final fullName = session.displayName ?? session.email ?? '';
     final firstName = fullName.split(' ').first;
@@ -75,33 +78,24 @@ class _HomePageState extends State<HomePage> {
             Text(l.homeHello(firstName),
                 style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
             const SizedBox(height: 4),
-            Text(_profileSummary(context, session), style: const TextStyle(color: AppColors.muted)),
+            Text(_profileSummary(context, session), style: TextStyle(color: AppColors.muted)),
             const SizedBox(height: 18),
+            // Widgets follow the profile: administrators see the team, members see their own work.
+            if (session.isOrgAdmin) const TeamOverviewCard() else const MyWorkCard(),
+            const SizedBox(height: 12),
+            const FeedPreviewCard(),
+            const SizedBox(height: 12),
             if (_loading) const Center(child: Padding(padding: EdgeInsets.all(24), child: CircularProgressIndicator())),
-            if (_error != null) Text(_error!, style: const TextStyle(color: AppColors.danger)),
+            if (_error != null) Text(_error!, style: TextStyle(color: AppColors.danger)),
             if (_dashboard != null) _Kpis(data: _dashboard!),
             const SizedBox(height: 22),
             Text(l.homeYourModules, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
-            const SizedBox(height: 12),
-            GridView.count(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              crossAxisCount: 3,
-              mainAxisSpacing: 12,
-              crossAxisSpacing: 12,
-              childAspectRatio: 0.95,
-              children: [
-                for (var i = 0; i < tiles.length; i++)
-                  StaggeredFadeIn(
-                    index: i,
-                    child: _Tile(module: tiles[i]),
-                  ),
-              ],
-            ),
+            const SizedBox(height: 4),
+            ModuleGroups(modules: tiles),
             if (tiles.isEmpty)
               Padding(
                 padding: const EdgeInsets.only(top: 24),
-                child: Text(l.homeNoModules, style: const TextStyle(color: AppColors.muted)),
+                child: Text(l.homeNoModules, style: TextStyle(color: AppColors.muted)),
               ),
           ],
         ),
@@ -126,14 +120,17 @@ class _Kpis extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final items = <(String, String, Color)>[
-      (l.kpiOpenPipeline, money(_n(data['openPipelineValue'])), AppColors.opportunities),
-      (l.kpiWeighted, money(_n(data['weightedPipelineValue'])), AppColors.brand),
-      (l.kpiWon, money(_n(data['wonValue'])), AppColors.success),
-      (l.kpiOpenQuotes, '${_n(data['openQuotes']).toInt()}', AppColors.quotes),
-      (l.kpiOrdersMonth, '${_n(data['ordersThisMonth']).toInt()}', AppColors.orders),
-      (l.kpiContacts, '${_n(data['contacts']).toInt()}', AppColors.contacts),
+    final session = AppSession.instance;
+    final all = <(String, String, Color, String)>[
+      (l.kpiOpenPipeline, money(_n(data['openPipelineValue'])), AppColors.opportunities, 'opportunities'),
+      (l.kpiWeighted, money(_n(data['weightedPipelineValue'])), AppColors.brand, 'opportunities'),
+      (l.kpiWon, money(_n(data['wonValue'])), AppColors.success, 'opportunities'),
+      (l.kpiOpenQuotes, '${_n(data['openQuotes']).toInt()}', AppColors.quotes, 'quotes'),
+      (l.kpiOrdersMonth, '${_n(data['ordersThisMonth']).toInt()}', AppColors.orders, 'orders'),
+      (l.kpiContacts, '${_n(data['contacts']).toInt()}', AppColors.contacts, 'contacts'),
     ];
+    final items = all.where((k) => session.canOpen(k.$4)).toList();
+    if (items.isEmpty) return const SizedBox.shrink();
     return GridView.count(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
@@ -148,7 +145,7 @@ class _Kpis extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
-                color: AppColors.surface,
+                color: AppColors.card,
                 borderRadius: BorderRadius.circular(16),
                 border: Border(left: BorderSide(color: items[i].$3, width: 4)),
               ),
@@ -156,7 +153,7 @@ class _Kpis extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text(items[i].$1, style: const TextStyle(color: AppColors.muted, fontSize: 13)),
+                  Text(items[i].$1, style: TextStyle(color: AppColors.muted, fontSize: 13)),
                   const SizedBox(height: 6),
                   FittedBox(
                     fit: BoxFit.scaleDown,
@@ -185,7 +182,7 @@ class _Tile extends StatelessWidget {
       onTap: () => Navigator.of(context).push(slideRoute(module.page())),
       child: Container(
         padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(16)),
+        decoration: BoxDecoration(color: AppColors.card, borderRadius: BorderRadius.circular(16)),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -196,6 +193,48 @@ class _Tile extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Module launcher grouped by area (Sales, Database, Workspace, Service, General). Only areas the profile reaches are shown.
+class ModuleGroups extends StatelessWidget {
+  final List<AppModule> modules;
+  const ModuleGroups({super.key, required this.modules});
+
+  static Map<ModuleGroup, List<AppModule>> groupedTiles(List<AppModule> tiles) {
+    final out = <ModuleGroup, List<AppModule>>{};
+    for (final g in ModuleGroup.values) {
+      final items = tiles.where((m) => m.group == g).toList();
+      if (items.isNotEmpty) out[g] = items;
+    }
+    return out;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final entry in groupedTiles(modules).entries) ...[
+          const SizedBox(height: 14),
+          Text(groupLabel(l, entry.key), style: TextStyle(color: AppColors.muted, fontSize: 13, fontWeight: FontWeight.w600)),
+          const SizedBox(height: 10),
+          GridView.count(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            crossAxisCount: 3,
+            mainAxisSpacing: 12,
+            crossAxisSpacing: 12,
+            childAspectRatio: 0.95,
+            children: [
+              for (var i = 0; i < entry.value.length; i++)
+                StaggeredFadeIn(index: i, child: _Tile(module: entry.value[i])),
+            ],
+          ),
+        ],
+      ],
     );
   }
 }

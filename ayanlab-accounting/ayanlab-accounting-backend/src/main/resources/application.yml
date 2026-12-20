@@ -13,7 +13,7 @@ spring:
         default_schema: ${ACCOUNTING_DB_SCHEMA:accounting}
     hibernate:
       # Şema yalnızca Flyway ile yönetilir. create/create-drop KULLANMA.
-      ddl-auto: validate
+      ddl-auto: update
   flyway:
     enabled: true
     locations: classpath:db/migration
@@ -23,7 +23,7 @@ spring:
     create-schemas: true
 
 server:
-  port: ${PORT:8090}
+  port: ${SERVER_PORT:8109}
 
 management:
   endpoints:

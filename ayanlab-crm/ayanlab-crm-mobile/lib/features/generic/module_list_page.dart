@@ -240,7 +240,7 @@ class _ModuleListPageState extends State<ModuleListPage> {
                               leading: IconBubble(icon: widget.icon, color: widget.color),
                               title: name.isEmpty ? l.untitled : name,
                               subtitle: widget.subtitleOf(item, l),
-                              trailing: const Icon(Icons.chevron_right, color: AppColors.muted),
+                              trailing: Icon(Icons.chevron_right, color: AppColors.muted),
                               onTap: () => _show(item),
                             ),
                           );

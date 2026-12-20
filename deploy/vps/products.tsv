@@ -6,3 +6,4 @@ pms	pms.ayanlab.com	pms-api.ayanlab.com	ayanlab-pms/ayanlab-pms-ui	ayanlab-pms/a
 crm	crm.ayanlab.com	crm-api.ayanlab.com	ayanlab-crm/ayanlab-crm-ui	ayanlab-crm/ayanlab-crm-backend	/crm/api/
 booking	booking.ayanlab.com	booking-api.ayanlab.com	ayanlab-booking/ayanlab-booking-ui	ayanlab-booking/ayanlab-booking-backend	/booking/api/
 comm	comm.ayanlab.com	comm-api.ayanlab.com	ayanlab-comm/ayanlab-comm-ui	ayanlab-comm/ayanlab-comm-backend	/api/comm/
+accounting	accounting.ayanlab.com	accounting-api.ayanlab.com	ayanlab-accounting/ayanlab-accounting-ui	ayanlab-accounting/ayanlab-accounting-backend	/accounting/api/

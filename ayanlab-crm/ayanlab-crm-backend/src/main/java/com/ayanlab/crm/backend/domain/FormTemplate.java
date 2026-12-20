@@ -12,6 +12,10 @@ import lombok.Setter;
 @Table(name = "crm_form_template")
 public class FormTemplate extends CrmBaseEntity {
 
+    /** NONE, REQUIRED or MUST_BE_APPROVED_FIRST. */
+
+    @Column(length = 30) private String approvalMode = "NONE";
+
     @Column(nullable=false, length = 200)
     private String name;
 

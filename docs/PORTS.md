@@ -18,6 +18,8 @@ Swagger UI (tüm backend’ler): `http://localhost:<port>/swagger-ui.html` — b
 | ayanlab-booking-ui | 3107 |
 | ayanlab-comm-backend | 8108 |
 | ayanlab-comm-ui | 3108 |
+| ayanlab-accounting-backend | 8109 |
+| ayanlab-accounting-ui | 3109 |
 | PostgreSQL (host) | 5433 |
 | Redis (host) | 6380 |
 | Kafka | 9092 |

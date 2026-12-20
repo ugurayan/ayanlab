@@ -1,4 +1,3 @@
-# syntax=docker/dockerfile:1
 # Maven build from repo root:
 #   docker build -f docker/Dockerfile.backend \
 #     --build-arg BACKEND_DIR=ayanlab-auth/ayanlab-auth-backend \
@@ -10,9 +9,10 @@ ARG BACKEND_DIR
 WORKDIR /workspace
 COPY ayanlab-platform/pom.xml ayanlab-platform/pom.xml
 # parent pom lists ayanlab-platform-backend as a module; its pom must exist even though only core is built here
-COPY ayanlab-platform/ayanlab-platform-backend/pom.xml ayanlab-platform/ayanlab-platform-backend/pom.xml
+COPY ayanlab-platform/ayanlab-platform-backend ayanlab-platform/ayanlab-platform-backend
 COPY ayanlab-platform/ayanlab-platform-core ayanlab-platform/ayanlab-platform-core
-RUN mvn -f ayanlab-platform/pom.xml install -pl ayanlab-platform-core -am -DskipTests -q
+# core + platform-backend are installed to the local Maven repo: some products (e.g. pms) depend on the platform-backend jar
+RUN mvn -f ayanlab-platform/pom.xml install -pl ayanlab-platform-core,ayanlab-platform-backend -am -DskipTests -q
 COPY ${BACKEND_DIR}/pom.xml ${BACKEND_DIR}/pom.xml
 RUN mvn -f ${BACKEND_DIR}/pom.xml dependency:go-offline -B -q || true
 COPY ${BACKEND_DIR}/src ${BACKEND_DIR}/src

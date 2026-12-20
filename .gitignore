@@ -36,9 +36,45 @@ docker/data/
 logs/
 *.pid
 
-# PostgreSQL
+# PostgreSQL dumps (migrations and sources under src/ are tracked)
 *.sql
+!**/src/**/*.sql
+!**/db/migration/*.sql
 
 README.local.md
 # i18n machine-translation cache (generated)
 scripts/i18n/.cache/
+
+# Frontend build / test artifacts
+**/*.tsbuildinfo
+**/.vite/
+**/coverage/
+**/out/
+
+# iOS / macOS mobile build output
+**/Pods/
+**/ios/Flutter/Generated.xcconfig
+**/macos/Flutter/ephemeral/
+**/ios/Flutter/ephemeral/
+**/android/.gradle/
+**/android/local.properties
+**/build/macos/
+**/ios/.symlinks/
+
+# Logs, editor, agent and browser-tool output
+*.log
+.playwright-mcp/
+.claude/settings.local.json
+.vscode/
+*.swp
+
+# Personal screenshots and exports (never commit; may contain private data)
+ayanlab-accounting/*.png
+**/parasut-*.png
+**/check-*.png
+
+# Env files: keep examples, ignore everything else
+.env.*
+!.env.example
+!.env.local.example
+

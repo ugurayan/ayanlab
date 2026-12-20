@@ -143,6 +143,15 @@ public class OrderService {
         return prefix + Year.now().getValue() + "-" + String.format("%04d", seq);
     }
 
+    private static String fulfillmentStage(String raw, String current) {
+        if (raw == null || raw.isBlank()) return current == null ? "PENDING" : current;
+        String v = raw.trim().toUpperCase(java.util.Locale.ROOT);
+        if (!RecordExtrasService.FULFILLMENT_STAGES.contains(v)) {
+            throw new BadRequestException("Unknown order stage: " + v);
+        }
+        return v;
+    }
+
     private DocumentCalculator.Totals apply(CrmScope s, SalesOrder o, OrderRequest r) {
         if (r.companyId() != null) {
             companies.findById(r.companyId()).filter(c -> c.getOrgId().equals(s.orgId()))
@@ -157,6 +166,12 @@ public class OrderService {
         o.setOrderDate(r.orderDate() != null ? r.orderDate() : LocalDate.now());
         o.setDueDate(r.dueDate());
         o.setNotes(trimOrNull(r.notes()));
+        o.setContactId(r.contactId());
+        o.setOpportunityId(r.opportunityId());
+        o.setOpeningText(trimOrNull(r.openingText()));
+        o.setClosingText(trimOrNull(r.closingText()));
+        o.setScheduledFulfillmentDate(r.scheduledFulfillmentDate());
+        o.setFulfillmentStage(fulfillmentStage(r.fulfillmentStage(), o.getFulfillmentStage()));
         o.setSubtotal(totals.subtotal());
         o.setDiscountAmount(BigDecimal.ZERO);
         o.setTaxTotal(totals.tax());

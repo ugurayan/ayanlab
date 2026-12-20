@@ -21,7 +21,7 @@ import static com.ayanlab.crm.backend.service.CrmValidation.*;
 @RequiredArgsConstructor
 public class ContractService {
 
-    static final Set<String> STATUSES = Set.of("DRAFT", "ACTIVE", "EXPIRED", "TERMINATED");
+    static final Set<String> STATUSES = Set.of("DRAFT", "PREPARING", "WAITING_FOR_SIGNATURE", "SIGNED", "ACTIVE", "EXECUTED", "EXPIRED", "TERMINATED");
 
     private final ContractRepository contracts;
 

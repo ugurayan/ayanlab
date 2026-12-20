@@ -3,7 +3,8 @@ import { clearProfileAuthz } from "../auth/profileAuthz";
 import { getToken, setToken, setUser } from "../state/authStorage";
 
 /** HRM product API (mock or ayanlab-hrm-backend). */
-export const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8104/hrm/api";
+// Same-origin by default: nginx in the UI image proxies /hrm/api/ to the backend (deploy/vps/hrm/ui-nginx.conf).
+export const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? "/hrm/api";
 
 /**
  * @deprecated Product UI must not call Core. Kept as alias of `http` (HRM backend)

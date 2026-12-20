@@ -38,6 +38,15 @@ source "${ROOT}/scripts/lib/resolve-env-file.sh"
 CMD="${1:-deploy}"
 shift || true
 
+# Retired: this flow rsyncs the whole repo to the VPS (rsync --delete), builds on the VPS and uses a
+# different network and infra stack than the current one. Use ./scripts/vps-deploy.sh instead
+# (images are built locally and shipped; nothing is built on the VPS).
+if [[ "${CMD}" != "help" && "${CMD}" != "-h" && "${CMD}" != "--help" && "${ALLOW_LEGACY_DEPLOY:-0}" != "1" ]]; then
+  echo "deploy-remote-vps.sh is retired. Use ./scripts/vps-deploy.sh (see docs/DEPLOY.md)." >&2
+  echo "Set ALLOW_LEGACY_DEPLOY=1 only if you really want the old source-sync flow." >&2
+  exit 1
+fi
+
 export ENV="${ENV:-remote}"
 ENV_REL="$(resolve_env_file)"
 ENV_PATH="${ROOT}/${ENV_REL}"
@@ -84,7 +93,7 @@ SKIP_SYNC="${SKIP_SYNC:-0}"
 SKIP_INFRA="${SKIP_INFRA:-0}"
 DRY_RUN="${DRY_RUN:-0}"
 
-ALL_PRODUCTS=(ayanlab-platform ayanlab-vault ayanlab-hrm ayanlab-pms ayanlab-crm ayanlab-booking ayanlab-comm)
+ALL_PRODUCTS=(ayanlab-platform ayanlab-vault ayanlab-hrm ayanlab-pms ayanlab-crm ayanlab-booking ayanlab-comm ayanlab-accounting)
 
 usage() {
   sed -n '2,35p' "$0" | sed 's/^# \{0,1\}//'
@@ -149,6 +158,7 @@ products_to_build() {
       crm) echo ayanlab-crm ;;
       booking) echo ayanlab-booking ;;
       comm) echo ayanlab-comm ;;
+      accounting) echo ayanlab-accounting ;;
       ayanlab-*) echo "${p}" ;;
       *) echo "Unknown product: ${p}" >&2; exit 1 ;;
     esac

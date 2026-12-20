@@ -19,23 +19,30 @@ public final class CrmDtos {
                                  String email, String website, String addressLine1, String addressLine2,
                                  String city, String state, String postalCode, String country, String taxId,
                                  Integer paymentDueDays, String description, String industry,
-                                 Boolean publishToFeed, List<String> tags) {}
+                                 Boolean publishToFeed, List<String> tags,
+                                 String taxOffice, String facebookUrl, String xUsername, String linkedinUrl,
+                                 String instagramUrl, BigDecimal geoLat, BigDecimal geoLng, String leadSource) {}
 
     public record ContactRequest(String firstName, String lastName, String jobTitle, String email, String mobile,
                                  String whatsapp, String workPhone, String fax, String website, String addressLine1,
                                  String city, String state, String postalCode, String country, String description,
                                  String externalId, Boolean starred, Integer paymentDueDays, UUID companyId,
-                                 List<String> tags) {}
+                                 List<String> tags, String identityNumber, String taxOffice, String consentSource,
+                                 LocalDate consentDate, String facebookUrl, String xUsername, String linkedinUrl,
+                                 String instagramUrl, String gender, BigDecimal geoLat, BigDecimal geoLng,
+                                 String leadSource) {}
 
     public record OpportunityRequest(String name, UUID companyId, UUID contactId, BigDecimal expectedAmount,
                                      String currency, String stage, LocalDate expectedCloseDate, String details,
-                                     List<String> tags) {}
+                                     List<String> tags, LocalDate startDate) {}
+
+    public record OpportunityStatusRequest(String status) {}
 
     public record StageRequest(String stage) {}
 
     public record ProductRequest(String sku, String name, String brand, String model, String measurementUnit,
                                  UUID categoryId, UUID imageAttachmentId, BigDecimal unitPrice, String currency,
-                                 BigDecimal taxRate, String description, Boolean active) {}
+                                 BigDecimal taxRate, String description, Boolean active, BigDecimal unitCost, String costCurrency) {}
     public record ProductCategoryRequest(String name) {}
     public record MessageRequest(List<UUID> recipientProfileIds, String subject, String body, UUID parentId) {}
     public record NotificationSettingRequest(Integer retentionDays) {}
@@ -50,7 +57,8 @@ public final class CrmDtos {
 
     public record OrderRequest(OrderDirection direction, OrderStatus status, UUID companyId, String currency,
                                LocalDate orderDate, LocalDate dueDate, String notes, List<LineRequest> lines,
-                               List<String> tags) {}
+                               List<String> tags, UUID contactId, UUID opportunityId, String openingText,
+                               String closingText, LocalDate scheduledFulfillmentDate, String fulfillmentStage) {}
 
     public record StatusRequest(String status) {}
 
@@ -107,15 +115,38 @@ public final class CrmDtos {
                                       java.time.Instant remindAt, List<String> labels, List<ChecklistItemRequest> checklist) {}
     public record TicketRequest(String subject, String description, String status, String priority, String source,
                                 String type, String category, UUID companyId, UUID contactId,
-                                UUID assigneeProfileId) {}
-    public record PostRequest(String body, String relatedType, UUID relatedId, Boolean pinned) {}
+                                UUID assigneeProfileId,
+                                String requesterName, String requesterCompany, String requesterEmail,
+                                String requesterPhone) {}
+    /** A record picked in the composer: contact, company, attachment, quote, order, tag or task. */
+    public record AttachmentRef(RecordType type, UUID id) {}
+
+    public record PostRequest(String body, String relatedType, UUID relatedId, Boolean pinned,
+                              List<AttachmentRef> attachments) {
+        public PostRequest(String body, String relatedType, UUID relatedId, Boolean pinned) {
+            this(body, relatedType, relatedId, pinned, List.of());
+        }
+    }
     public record CommentRequest(String body) {}
     public record ContractRequest(String title, String status, UUID companyId, UUID contactId, LocalDate startDate,
                                   LocalDate endDate, BigDecimal value, String currency, String notes) {}
-    public record FormRequest(String name, String description, String category, String fieldsJson, Boolean published) {}
+    public record FormRequest(String name, String description, String category, String fieldsJson, Boolean published,
+                              String approvalMode) {}
     public record FormSubmitRequest(String payloadJson) {}
     public record LookupRequest(String kind, String code, String label, Integer sortOrder, Boolean active) {}
     public record EmailTemplateRequest(String name, String subject, String body) {}
     public record WebhookRequest(String name, String url, String eventType, Boolean active) {}
-    public record GoalRequest(String name, String metric, BigDecimal target, String period, Boolean active) {}
+    public record GoalRequest(String name, String metric, BigDecimal target, String period, Boolean active,
+                              String scopeType, UUID scopeId, LocalDate startDate, String tagFilter, String tagMode) {}
+
+    public record AddressRequest(AddressType addressType, String line1, String line2, String city, String state,
+                                 String postalCode, String country, Boolean primaryAddress) {}
+    public record ContactPointRequest(ContactPointChannel channel, String label, String value, String countryCode,
+                                      String extension, Boolean primaryPoint) {}
+    public record SpecialDateRequest(String label, LocalDate dateValue) {}
+    public record RecordLinkRequest(RecordType targetType, UUID targetId, String role) {}
+    public record FulfillmentRequest(LocalDate scheduledDate, String status, String notes) {}
+    public record AutomationRequest(String name, String trigger, String conditionsJson, String actionsJson, Boolean active) {}
+    public record InvoiceDraftRequest(DocumentType documentType, UUID documentId, String provider) {}
+    public record ApprovalDecisionRequest(String decision, String comment) {}
 }

@@ -7,6 +7,7 @@ import '../../app/data/crm_repo.dart';
 import '../../app/nav/transitions.dart';
 import '../../app/session/session.dart';
 import '../../app/theme/app_theme.dart';
+import '../../app/theme/theme_controller.dart';
 import '../../app/widgets/app_scaffold.dart';
 import '../../app/widgets/kit.dart';
 import '../../core/i18n/l10n_context.dart';
@@ -68,7 +69,7 @@ class _SettingsPageState extends State<SettingsPage> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(l.retentionHint, style: const TextStyle(color: AppColors.muted)),
+            Text(l.retentionHint, style: TextStyle(color: AppColors.muted)),
             const SizedBox(height: 12),
             TextField(
               controller: controller,
@@ -108,6 +109,7 @@ class _SettingsPageState extends State<SettingsPage> {
     final l = context.l10n;
     final s = AppSession.instance;
     final locale = context.watch<LocaleNotifier>();
+    final theme = context.watch<ThemeController>();
     final languageName = locale.tag == null
         ? l.systemDefault
         : (LocaleNotifier.displayNames[locale.tag!] ?? locale.tag!);
@@ -125,47 +127,72 @@ class _SettingsPageState extends State<SettingsPage> {
             ),
             title: Text(s.displayName ?? s.email ?? ''),
             subtitle: Text(s.email ?? ''),
-            trailing: const Icon(Icons.check, color: AppColors.success),
+            trailing: Icon(Icons.check, color: AppColors.success),
           ),
           ListTile(
-            leading: const Icon(Icons.badge_outlined, color: AppColors.muted),
+            leading: Icon(Icons.badge_outlined, color: AppColors.muted),
             title: Text(l.settingsAccess),
             subtitle: Text(s.restricted ? l.settingsAccessProfile(s.modules.length) : l.settingsAccessFull),
           ),
           SectionLabel(l.language),
           ListTile(
-            leading: const Icon(Icons.language, color: AppColors.muted),
+            leading: Icon(Icons.language, color: AppColors.muted),
             title: Text(l.language),
             subtitle: Text(languageName),
-            trailing: const Icon(Icons.chevron_right, color: AppColors.muted),
+            trailing: Icon(Icons.chevron_right, color: AppColors.muted),
             onTap: () => showLanguageSheet(context),
+          ),
+          SectionLabel(l.theme),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+            child: SegmentedButton<bool>(
+              style: SegmentedButton.styleFrom(
+                selectedBackgroundColor: AppColors.brandSoft,
+                selectedForegroundColor: AppColors.brand,
+              ),
+              showSelectedIcon: false,
+              segments: [
+                ButtonSegment<bool>(
+                  value: false,
+                  icon: const Icon(Icons.light_mode_outlined),
+                  label: Text(l.themeLight),
+                ),
+                ButtonSegment<bool>(
+                  value: true,
+                  icon: const Icon(Icons.dark_mode_outlined),
+                  label: Text(l.themeDark),
+                ),
+              ],
+              selected: {theme.isDark},
+              onSelectionChanged: (s) => theme.setDark(s.first),
+            ),
           ),
           SectionLabel(l.sectionNotes),
           SwitchRow(label: l.addLocationToNotes, value: _location, onChanged: _setLocation),
           SectionLabel(l.sectionOther),
           ListTile(
-            leading: const Icon(Icons.chat_bubble_outline, color: AppColors.muted),
+            leading: Icon(Icons.chat_bubble_outline, color: AppColors.muted),
             title: Text(l.sendFeedback),
-            trailing: const Icon(Icons.chevron_right, color: AppColors.muted),
+            trailing: Icon(Icons.chevron_right, color: AppColors.muted),
             onTap: () => Navigator.of(context).push(slideRoute(const FeedbackPage())),
           ),
           ListTile(
-            leading: const Icon(Icons.notifications_none, color: AppColors.muted),
+            leading: Icon(Icons.notifications_none, color: AppColors.muted),
             title: Text(l.notificationSettings),
-            trailing: const Icon(Icons.chevron_right, color: AppColors.muted),
+            trailing: Icon(Icons.chevron_right, color: AppColors.muted),
             onTap: () => Navigator.of(context).push(slideRoute(const NotificationSettingsPage())),
           ),
           if (AppSession.instance.can('crm:settings:update'))
             ListTile(
-              leading: const Icon(Icons.timer_outlined, color: AppColors.muted),
+              leading: Icon(Icons.timer_outlined, color: AppColors.muted),
               title: Text(context.l10n.retentionTitle),
               subtitle: Text(context.l10n.retentionSubtitle),
-              trailing: const Icon(Icons.chevron_right, color: AppColors.muted),
+              trailing: Icon(Icons.chevron_right, color: AppColors.muted),
               onTap: _editRetention,
             ),
           ListTile(
-            leading: const Icon(Icons.power_settings_new, color: AppColors.danger),
-            title: Text(l.logout, style: const TextStyle(color: AppColors.danger)),
+            leading: Icon(Icons.power_settings_new, color: AppColors.danger),
+            title: Text(l.logout, style: TextStyle(color: AppColors.danger)),
             onTap: _logout,
           ),
         ],
@@ -214,14 +241,14 @@ class _FeedbackPageState extends State<FeedbackPage> {
       appBar: AppBar(
         leading: TextButton(
           onPressed: () => Navigator.pop(context),
-          child: Text(l.cancel, style: const TextStyle(color: AppColors.brand)),
+          child: Text(l.cancel, style: TextStyle(color: AppColors.brand)),
         ),
         leadingWidth: 96,
         title: Text(l.feedbackTitle),
         actions: [
           TextButton(
             onPressed: _sending ? null : _send,
-            child: Text(l.send, style: const TextStyle(color: AppColors.brand, fontWeight: FontWeight.w700)),
+            child: Text(l.send, style: TextStyle(color: AppColors.brand, fontWeight: FontWeight.w700)),
           ),
         ],
       ),
@@ -279,7 +306,7 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
           ),
           Padding(
             padding: const EdgeInsets.all(16),
-            child: Text(l.notificationSettingsHint, style: const TextStyle(color: AppColors.muted)),
+            child: Text(l.notificationSettingsHint, style: TextStyle(color: AppColors.muted)),
           ),
         ],
       ),

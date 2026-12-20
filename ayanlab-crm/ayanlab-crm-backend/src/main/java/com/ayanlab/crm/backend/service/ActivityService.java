@@ -129,6 +129,21 @@ public class ActivityService {
                 .stream().map(ActivityService::view).toList();
     }
 
+    /** Every attachment the caller may read, newest first. Used by the feed's file picker. */
+    @Transactional(readOnly = true)
+    public List<AttachmentView> visibleAttachments(CrmScope s) {
+        return attachments.findByOrgIdOrderByCreatedAtDesc(s.orgId()).stream()
+                .filter(a -> {
+                    try {
+                        return access.canView(s, a.getRecordType(), a.getRecordId(),
+                                lookup.ownerOf(s, a.getRecordType(), a.getRecordId()));
+                    } catch (com.ayanlab.core.exception.ResourceNotFoundException gone) {
+                        return false;
+                    }
+                })
+                .map(ActivityService::view).toList();
+    }
+
     @Transactional
     public AttachmentView upload(CrmScope s, RecordType type, UUID recordId, String fileName,
                                  String contentType, byte[] content) {

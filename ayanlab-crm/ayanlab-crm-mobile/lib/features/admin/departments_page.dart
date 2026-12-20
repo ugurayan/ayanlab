@@ -116,7 +116,7 @@ class _DepartmentsPageState extends State<DepartmentsPage> {
                               subtitle: d.code,
                               onTap: canManage ? () => _edit(existing: d) : null,
                               trailing: canManage
-                                  ? IconButton(icon: const Icon(Icons.delete_outline, color: AppColors.muted),
+                                  ? IconButton(icon: Icon(Icons.delete_outline, color: AppColors.muted),
                                       onPressed: () => _remove(d))
                                   : null,
                             ),

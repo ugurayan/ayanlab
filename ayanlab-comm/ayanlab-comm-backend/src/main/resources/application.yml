@@ -116,7 +116,7 @@ springdoc:
     operationsSorter: alpha
 
 server:
-  port: 8080
+  port: ${SERVER_PORT:8108}
   # Access tokens embed large permission lists; default 8KB Tomcat limit returns opaque 400s.
   max-http-request-header-size: 64KB
 

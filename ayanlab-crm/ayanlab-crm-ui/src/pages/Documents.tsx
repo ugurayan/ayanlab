@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { OrderExtrasModal } from "../components/OrderExtrasModal";
 import { api, money, shortDate } from "../api";
 import { useData, useCan } from "../useData";
 import type { Company, Product, Quote, SalesOrder, Session } from "../types";
@@ -16,6 +17,7 @@ export function Quotes({ session }: { session: Session }) {
   const { t, tOr } = useT();
   const can = useCan(session);
   const [creating, setCreating] = useState(false);
+  const [extras, setExtras] = useState<{ id: string; title: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const quotes = useData<Quote[]>("/crm/api/quotes", session, []);
   const companies = useData<Company[]>("/crm/api/companies", session, []);
@@ -37,6 +39,7 @@ export function Quotes({ session }: { session: Session }) {
         can("crm:quotes:create") && <Button onClick={() => setCreating(true)}>{t("quotes.new")}</Button>
       } />
       <ErrorBox message={quotes.error ?? error} />
+      {extras && <OrderExtrasModal session={session} kind="quote" record={{ id: extras.id, title: extras.title }} canEdit={can("crm:quotes:update")} onClose={() => setExtras(null)} />}
       <Card>
         {quotes.data.length === 0 && !quotes.loading ? <Empty text={t("quotes.empty")} /> : (
           <Table headers={[t("col.number"), t("col.subject"), t("col.company"), t("col.status"), t("col.total"), t("col.validUntil"), ""]}>
@@ -49,6 +52,7 @@ export function Quotes({ session }: { session: Session }) {
                 <td>{money(q.total, q.currency)}</td>
                 <td>{shortDate(q.validUntil)}</td>
                 <td className="right actions-cell">
+                  <Button variant="ghost" onClick={() => setExtras({ id: q.id, title: q.quoteNumber })}>{t("extras.invoice")}</Button>
                   {can("crm:quotes:update") && q.status === "DRAFT" && <Button variant="ghost" onClick={() => act(`/crm/api/quotes/${q.id}/status`, "PATCH", { status: "SENT" })}>{t("action.markSent")}</Button>}
                   {can("crm:quotes:update") && q.status === "SENT" && <Button variant="ghost" onClick={() => act(`/crm/api/quotes/${q.id}/status`, "PATCH", { status: "ACCEPTED" })}>{t("action.accept")}</Button>}
                   {can("crm:orders:create") && q.status === "ACCEPTED" && <Button variant="ghost" onClick={() => act(`/crm/api/quotes/${q.id}/order`, "POST")}>{t("action.createOrder")}</Button>}
@@ -142,6 +146,7 @@ export function Orders({ session }: { session: Session }) {
   const { t, tOr } = useT();
   const can = useCan(session);
   const [direction, setDirection] = useState("");
+  const [extras, setExtras] = useState<{ id: string; title: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const path = `/crm/api/orders${direction ? `?direction=${direction}` : ""}`;
   const orders = useData<SalesOrder[]>(path, session, []);
@@ -168,6 +173,7 @@ export function Orders({ session }: { session: Session }) {
         </select>
       } />
       <ErrorBox message={orders.error ?? error} />
+      {extras && <OrderExtrasModal session={session} kind="order" record={{ id: extras.id, title: extras.title }} canEdit={can("crm:orders:update")} onClose={() => setExtras(null)} />}
       <Card>
         {orders.data.length === 0 && !orders.loading ? <Empty text={t("orders.empty")} /> : (
           <Table headers={[t("col.number"), t("col.type"), t("col.company"), t("col.status"), t("col.total"), t("col.due"), t("col.update")]}>
@@ -180,6 +186,7 @@ export function Orders({ session }: { session: Session }) {
                 <td>{money(o.total, o.currency)}</td>
                 <td>{shortDate(o.dueDate)}</td>
                 <td>
+                  <Button variant="ghost" onClick={() => setExtras({ id: o.id, title: o.orderNumber })}>{t("extras.details")}</Button>
                   {can("crm:orders:update") && (
                     <select value={o.status} onChange={(e) => setStatus(o.id, e.target.value)}>
                       {ORDER_STATUSES.map((s) => <option key={s} value={s}>{t(`status.${s}`)}</option>)}

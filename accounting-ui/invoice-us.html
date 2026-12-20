@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledger · New invoice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Schibsted+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 56px; margin-top: 28px; align-items: start; }
+  aside.summary { position: sticky; top: 24px; border-top: 1px solid var(--ink); padding-top: 16px; }
+  aside.summary h2 { font-size: 15px; font-weight: 600; color: var(--ink-2); margin-bottom: 12px; }
+  .grand { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--ink); }
+  .grand dt { color: var(--ink); font-weight: 600; }
+  .grand dd { font-family: "Schibsted Grotesk"; font-weight: 700; font-size: 26px; line-height: 1; letter-spacing: -0.02em; }
+  .tax-note { font-size: 13px; color: var(--ink-2); margin: 14px 0 0; }
+  .exempt { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; margin-top: 14px; }
+  .exempt input { width: auto; margin-top: 3px; }
+  .exempt label { margin: 0; font-size: 14px; color: var(--ink); font-weight: 500; }
+  .summary-actions { display: grid; gap: 8px; margin-top: 20px; }
+  .summary-actions .btn { width: 100%; }
+  .add-line { margin-top: 12px; background: none; border: 1px dashed #A9B1A6; color: var(--accent); font: inherit; font-weight: 600; padding: 9px 12px; border-radius: 6px; cursor: pointer; width: 100%; }
+  .add-line:hover { background: var(--accent-soft); }
+  .mobile-total { display: none; }
+
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; gap: 28px; }
+    aside.summary { position: static; }
+  }
+  @media (max-width: 760px) {
+    .mobile-total { display: flex; justify-content: space-between; align-items: baseline; position: sticky; bottom: 0; background: var(--paper); border-top: 1px solid var(--ink); padding: 12px 0; margin: 0 -16px; padding-left: 16px; padding-right: 16px; }
+    .mobile-total strong { font-family: "Schibsted Grotesk"; font-size: 22px; font-variant-numeric: tabular-nums; }
+    aside.summary { order: -1; }
+    .summary-actions { grid-template-columns: 1fr 1fr; }
+    .summary-actions .btn { width: 100%; }
+    .exempt { margin-top: 10px; }
+    .hide-mobile { display: none; }
+    /* Kalem kartları */
+    table.resp tr { position: relative; }
+    table.resp td.line-remove { position: absolute; top: 10px; right: 0; border: 0; padding: 0; display: block; }
+    table.resp td.line-remove::before { content: none; }
+    table.resp td.line-amount { font-weight: 600; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="side" aria-label="Main">
+  <div class="brand">Ledger</div>
+  <a href="dashboard-us.html">Home</a>
+  <a href="invoices-us.html" aria-current="page">Invoices</a>
+  <a href="#">Bills</a>
+  <a href="#">Customers</a>
+  <a href="banking-us.html">Banking</a>
+  <a href="#">Inventory</a>
+  <a href="#">Reports</a>
+</nav>
+
+<main>
+  <header class="page-head">
+    <div>
+      <p class="crumb muted"><a href="invoices-us.html">Invoices</a> / New</p>
+      <h1>New invoice</h1>
+      <p>Invoice INV-2026-0142 · Saved as draft until you send it</p>
+    </div>
+    <div class="actions">
+      <button class="btn" type="button">Save draft</button>
+      <button class="btn primary" type="button">Save and send</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <form id="inv" autocomplete="off" onsubmit="return false">
+
+      <fieldset>
+        <legend>Customer</legend>
+        <p class="lede">Pick a saved customer, or type a new name to create one.</p>
+        <div class="row">
+          <div class="span-2">
+            <label for="cust">Customer name</label>
+            <input id="cust" type="text" placeholder="Search by name, email or company">
+            <p class="hint">New customers are saved after you send the first invoice.</p>
+          </div>
+          <div class="span-2">
+            <label for="email">Billing email</label>
+            <input id="email" type="email" placeholder="billing@example.com">
+          </div>
+          <div class="span-full">
+            <label for="street">Street address</label>
+            <input id="street" type="text" placeholder="123 Main St, Suite 4">
+          </div>
+          <div>
+            <label for="city">City</label>
+            <input id="city" type="text">
+          </div>
+          <div>
+            <label for="state">State</label>
+            <select id="state"><option value="">Select state</option></select>
+          </div>
+          <div>
+            <label for="zip">ZIP code</label>
+            <input id="zip" type="text" inputmode="numeric" maxlength="10" placeholder="00000">
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Dates and terms</legend>
+        <p class="lede">The due date follows the payment terms. You can change it any time.</p>
+        <div class="row">
+          <div>
+            <label for="issue">Invoice date</label>
+            <input id="issue" type="date">
+          </div>
+          <div class="span-2">
+            <span class="label">Payment terms</span>
+            <div class="segments" role="group" aria-label="Payment terms" id="terms">
+              <button type="button" data-days="0">Due on receipt</button>
+              <button type="button" data-days="15">Net 15</button>
+              <button type="button" data-days="30" aria-pressed="true">Net 30</button>
+              <button type="button" data-days="60">Net 60</button>
+            </div>
+          </div>
+          <div>
+            <label for="due">Due date</label>
+            <input id="due" type="date">
+          </div>
+          <div>
+            <label for="ref">Reference / PO number</label>
+            <input id="ref" type="text" placeholder="Optional">
+          </div>
+          <div>
+            <span class="label">Status</span>
+            <div class="segments" role="group" aria-label="Payment status" id="status">
+              <button type="button" aria-pressed="true">Unpaid</button>
+              <button type="button" aria-pressed="false">Paid</button>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Line items</legend>
+        <p class="lede">Each line can be taxable or not. The state above sets the sales tax rate.</p>
+        <table class="resp">
+          <thead>
+            <tr>
+              <th scope="col">Item or service</th>
+              <th scope="col" class="num">Qty</th>
+              <th scope="col" class="num">Price</th>
+              <th scope="col">Taxable</th>
+              <th scope="col" class="num">Amount</th>
+              <th scope="col"><span class="hide-mobile">Remove</span></th>
+            </tr>
+          </thead>
+          <tbody id="lines"></tbody>
+        </table>
+        <button type="button" class="add-line" id="addLine">+ Add line</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Notes and categories</legend>
+        <div class="row">
+          <div class="span-2">
+            <label for="notes">Memo shown on invoice</label>
+            <textarea id="notes" rows="3" placeholder="Thank you for your business. Pay by ACH or check."></textarea>
+          </div>
+          <div>
+            <label for="cat">Category</label>
+            <select id="cat">
+              <option>Uncategorized</option>
+              <option>Consulting</option>
+              <option>Product sales</option>
+              <option>Subscriptions</option>
+            </select>
+            <p class="hint">Used in the sales report.</p>
+          </div>
+        </div>
+      </fieldset>
+
+    </form>
+
+    <aside class="summary" aria-labelledby="sum-h">
+      <h2 id="sum-h">Summary</h2>
+      <dl class="kv">
+        <dt>Subtotal</dt><dd id="sub">$0.00</dd>
+        <dt>Sales tax <span id="rateLabel" class="muted" style="font-size:13px"></span></dt><dd id="tax">$0.00</dd>
+      </dl>
+      <div class="grand">
+        <dl class="kv">
+          <dt>Total due</dt><dd id="total">$0.00</dd>
+        </dl>
+      </div>
+      <p class="tax-note" id="taxNote">Choose a state to calculate sales tax.</p>
+
+      <div class="exempt">
+        <input type="checkbox" id="exempt">
+        <label for="exempt">Customer is tax exempt (resale certificate on file)</label>
+      </div>
+
+      <div class="summary-actions">
+        <button class="btn primary" type="button">Save and send</button>
+        <button class="btn" type="button">Preview</button>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<script>
+  // Eyalet satış vergisi oranları (örnek). Gerçek kullanımda yerel oranlar dahil
+  // bir vergi hesaplama servisinden alınmalıdır; oranlar değişir.
+  const STATES = {
+    AL:["Alabama",4.0], AK:["Alaska",0], AZ:["Arizona",5.6], AR:["Arkansas",6.5],
+    CA:["California",7.25], CO:["Colorado",2.9], CT:["Connecticut",6.35], DE:["Delaware",0],
+    FL:["Florida",6.0], GA:["Georgia",4.0], HI:["Hawaii",4.0], ID:["Idaho",6.0],
+    IL:["Illinois",6.25], IN:["Indiana",7.0], IA:["Iowa",6.0], KS:["Kansas",6.5],
+    KY:["Kentucky",6.0], LA:["Louisiana",4.45], ME:["Maine",5.5], MD:["Maryland",6.0],
+    MA:["Massachusetts",6.25], MI:["Michigan",6.0], MN:["Minnesota",6.875], MS:["Mississippi",7.0],
+    MO:["Missouri",4.225], MT:["Montana",0], NE:["Nebraska",5.5], NV:["Nevada",6.85],
+    NH:["New Hampshire",0], NJ:["New Jersey",6.625], NM:["New Mexico",4.875], NY:["New York",4.0],
+    NC:["North Carolina",4.75], ND:["North Dakota",5.0], OH:["Ohio",5.75], OK:["Oklahoma",4.5],
+    OR:["Oregon",0], PA:["Pennsylvania",6.0], RI:["Rhode Island",7.0], SC:["South Carolina",6.0],
+    SD:["South Dakota",4.2], TN:["Tennessee",7.0], TX:["Texas",6.25], UT:["Utah",6.1],
+    VT:["Vermont",6.0], VA:["Virginia",4.3], WA:["Washington",6.5], WV:["West Virginia",6.0],
+    WI:["Wisconsin",5.0], WY:["Wyoming",4.0], DC:["District of Columbia",6.0]
+  };
+
+  const fmt = n => n.toLocaleString("en-US", { style: "currency", currency: "USD" });
+  const $ = id => document.getElementById(id);
+  const num = s => parseFloat(String(s).replace(/,/g, "")) || 0;
+
+  const stateSel = $("state");
+  Object.entries(STATES).sort((a, b) => a[1][0].localeCompare(b[1][0])).forEach(([code, [name]]) => {
+    const o = document.createElement("option");
+    o.value = code; o.textContent = name;
+    stateSel.appendChild(o);
+  });
+
+  let lineCount = 0;
+  function addLine(data = {}) {
+    lineCount++;
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td class="primary-cell"><input type="text" class="desc desc-input" aria-label="Item ${lineCount}" placeholder="Description" value="${data.desc || ""}"></td>
+      <td data-label="Qty"><input type="text" inputmode="decimal" aria-label="Quantity ${lineCount}" class="num qty" value="${data.qty ?? 1}"></td>
+      <td data-label="Price"><input type="text" inputmode="decimal" aria-label="Unit price ${lineCount}" class="num price" value="${data.price ?? "0.00"}"></td>
+      <td data-label="Taxable"><input type="checkbox" aria-label="Taxable ${lineCount}" class="taxable" ${data.taxable === false ? "" : "checked"}></td>
+      <td class="num line-amount" data-label="Amount"><span class="line-total">$0.00</span></td>
+      <td class="line-remove"><button type="button" class="icon-btn" aria-label="Remove line ${lineCount}">✕</button></td>`;
+    $("lines").appendChild(tr);
+    tr.addEventListener("input", recalc);
+    tr.addEventListener("change", recalc);
+    tr.querySelector(".icon-btn").addEventListener("click", () => {
+      if ($("lines").children.length > 1) { tr.remove(); recalc(); }
+    });
+    recalc();
+  }
+
+  function recalc() {
+    let subtotal = 0, taxable = 0;
+    document.querySelectorAll("#lines tr").forEach(tr => {
+      const amt = num(tr.querySelector(".qty").value) * num(tr.querySelector(".price").value);
+      tr.querySelector(".line-total").textContent = fmt(amt);
+      subtotal += amt;
+      if (tr.querySelector(".taxable").checked) taxable += amt;
+    });
+
+    const code = stateSel.value;
+    const rate = code ? STATES[code][1] / 100 : 0;
+    const exempt = $("exempt").checked;
+    const tax = exempt ? 0 : taxable * rate;
+
+    $("sub").textContent = fmt(subtotal);
+    $("tax").textContent = fmt(tax);
+    $("total").textContent = fmt(subtotal + tax);
+    $("rateLabel").textContent = code && !exempt ? `(${(rate * 100).toFixed(2)}%)` : "";
+    $("taxNote").textContent = !code
+      ? "Choose a state to calculate sales tax."
+      : exempt
+        ? "Tax exempt. No sales tax is charged."
+        : STATES[code][1] === 0
+          ? `${STATES[code][0]} has no state sales tax.`
+          : `Taxable lines use the ${STATES[code][0]} state rate. Local rates are not included.`;
+  }
+
+  function setDue(days) {
+    const base = $("issue").value ? new Date($("issue").value + "T00:00:00") : new Date();
+    base.setDate(base.getDate() + days);
+    $("due").value = base.toISOString().slice(0, 10);
+  }
+  function pressOne(group, btn) {
+    group.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", "false"));
+    btn.setAttribute("aria-pressed", "true");
+  }
+  $("terms").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    pressOne($("terms"), b); setDue(Number(b.dataset.days));
+  });
+  $("status").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    pressOne($("status"), b);
+  });
+
+  $("issue").value = new Date().toISOString().slice(0, 10);
+  setDue(30);
+  stateSel.addEventListener("change", recalc);
+  $("exempt").addEventListener("change", recalc);
+  $("addLine").addEventListener("click", () => addLine());
+  $("zip").addEventListener("input", e => { e.target.value = e.target.value.replace(/[^\d-]/g, ""); });
+
+  addLine({ desc: "Monthly bookkeeping", qty: 1, price: "450.00" });
+  addLine({ desc: "Setup fee", qty: 1, price: "120.00", taxable: false });
+  stateSel.value = "CA";
+  recalc();
+</script>
+</body>
+</html>

@@ -119,7 +119,7 @@ class _OrdersPageState extends State<OrdersPage> {
                             leading: Container(
                               width: 40,
                               height: 40,
-                              decoration: const BoxDecoration(color: AppColors.brand, shape: BoxShape.circle),
+                              decoration: BoxDecoration(color: AppColors.brand, shape: BoxShape.circle),
                               child: const Icon(Icons.receipt_long_outlined, color: Colors.white, size: 20),
                             ),
                             title: visible[i].orderNumber ?? l.orderFallback,
@@ -208,7 +208,7 @@ class _OrderFormPageState extends State<OrderFormPage> {
       appBar: AppBar(
         leading: TextButton(
           onPressed: () => Navigator.pop(context),
-          child: Text(l.cancel, style: const TextStyle(color: AppColors.brand)),
+          child: Text(l.cancel, style: TextStyle(color: AppColors.brand)),
         ),
         leadingWidth: 96,
         title: Text(l.newCustomerOrder),
@@ -217,7 +217,7 @@ class _OrderFormPageState extends State<OrderFormPage> {
             onPressed: _saving ? null : _save,
             child: _saving
                 ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                : Text(l.save, style: const TextStyle(color: AppColors.brand, fontWeight: FontWeight.w700)),
+                : Text(l.save, style: TextStyle(color: AppColors.brand, fontWeight: FontWeight.w700)),
           ),
         ],
       ),

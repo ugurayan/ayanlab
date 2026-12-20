@@ -17,6 +17,24 @@ import com.ayanlab.crm.backend.domain.CrmEnums.*;
 @Table(name = "crm_company")
 public class Company extends CrmBaseEntity {
 
+    // Teamgram company fields not yet modelled.
+
+    @Column(length = 120) private String taxOffice;
+
+    @Column(length = 120) private String facebookUrl;
+
+    @Column(length = 120) private String xUsername;
+
+    @Column(length = 200) private String linkedinUrl;
+
+    @Column(length = 200) private String instagramUrl;
+
+    @Column(precision = 10, scale = 7) private BigDecimal geoLat;
+
+    @Column(precision = 10, scale = 7) private BigDecimal geoLng;
+
+    @Column(length = 40) private String leadSource;
+
     @Column(nullable = false, length = 200)
     private String name;
 

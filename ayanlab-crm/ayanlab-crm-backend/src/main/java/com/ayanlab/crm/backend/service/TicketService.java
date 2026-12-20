@@ -22,7 +22,7 @@ import static com.ayanlab.crm.backend.service.CrmValidation.*;
 public class TicketService {
 
     static final Set<String> STATUSES = Set.of("INBOX", "IN_PROGRESS", "WAITING", "RESOLVED", "CLOSED");
-    static final Set<String> PRIORITIES = Set.of("LOW", "NORMAL", "HIGH", "URGENT");
+    static final Set<String> PRIORITIES = Set.of("LOW", "NORMAL", "HIGH", "URGENT", "CRITICAL");
 
     private final TicketRepository tickets;
     private final NotificationService notifications;
@@ -101,6 +101,10 @@ public class TicketService {
         t.setCompanyId(r.companyId());
         t.setContactId(r.contactId());
         t.setAssigneeProfileId(r.assigneeProfileId());
+        t.setRequesterName(trimOrNull(r.requesterName()));
+        t.setRequesterCompany(trimOrNull(r.requesterCompany()));
+        t.setRequesterEmail(trimOrNull(r.requesterEmail()));
+        t.setRequesterPhone(trimOrNull(r.requesterPhone()));
     }
 
     /** Notifies a newly assigned member (not the caller, and not when the assignee did not change). */

@@ -26,6 +26,8 @@
 #      ./run-apps.sh .env.remote hrm backend
 #      ./run-apps.sh .env.remote hrm ui
 #      ./run-apps.sh remote vault ui
+#      ./run-apps.sh .env.remote accounting backend
+#      ./run-apps.sh .env.remote accounting ui
 #
 # 3) Özel env yolu:
 #      ./run-apps.sh --env-file /path/to/.env.prod crm backend
@@ -34,7 +36,7 @@
 # 4) Yardım:
 #      ./run-apps.sh --help
 #
-# Ürün adları: platform | hrm | vault | pms | crm | booking | comm
+# Ürün adları: platform | hrm | vault | pms | crm | booking | comm | accounting
 # Bileşenler:   backend | ui | mobile
 #
 # Menüde 1–2 Docker (infra / platform stack); 3–9 lokal JVM veya UI.
@@ -48,6 +50,7 @@
 #   crm       API 8106   UI 3106
 #   booking   API 8107   UI 3107
 #   comm      API 8108   UI 3108
+#   accounting API 8109  UI 3109
 #   (8080 kullanılmaz)
 #
 # HRM UI: auth proxy → localhost:8102, API → localhost:8104/hrm/api
@@ -101,7 +104,7 @@ while [[ $# -gt 0 ]]; do
     *)
       lower="$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]')"
       case "$lower" in
-        platform|hrm|vault|pms|crm|booking|comm)
+        platform|hrm|vault|pms|crm|booking|comm|accounting)
           CLI_PRODUCT="$lower"
           shift
           ;;
@@ -124,7 +127,7 @@ if [[ -z "${ENV_FILE:-}" ]]; then
   export ENV_FILE
 fi
 
-PRODUCTS=(platform hrm vault pms crm booking comm)
+PRODUCTS=(platform hrm vault pms crm booking comm accounting)
 
 # --- portlar (host; asla 8080 yok) ----------------------------------------
 
@@ -137,6 +140,7 @@ ui_port() {
     crm)      echo 3106 ;;
     booking)  echo 3107 ;;
     comm)     echo 3108 ;;
+    accounting) echo 3109 ;;
     *)        echo 0 ;;
   esac
 }
@@ -150,6 +154,7 @@ api_port() {
     crm)      echo 8106 ;;
     booking)  echo 8107 ;;
     comm)     echo 8108 ;;
+    accounting) echo 8109 ;;
     *)        echo 0 ;;
   esac
 }
@@ -333,6 +338,8 @@ run_ui() {
     )
   elif [[ "$p" == "platform" ]]; then
     env_extra+=("VITE_PROXY_TARGET=http://localhost:${api}")
+  elif [[ "$p" == "accounting" ]]; then
+    env_extra+=("ACCOUNTING_API_URL=http://localhost:${api}")
   else
     env_extra+=("VITE_API_BASE_URL=http://localhost:${api}")
   fi
@@ -444,6 +451,7 @@ main_menu() {
   echo "  7) CRM"
   echo "  8) Booking"
   echo "  9) Comm"
+  echo " 13) Accounting (US)"
   echo " 10) Demo kullanıcıları seed (platform backend, ön plan)"
   echo " 11) Tüm lokal app'leri kill et"
   echo " 12) Hepsini kill et (lokal + Docker)"
@@ -481,6 +489,7 @@ while true; do
     7)  pick_component crm ;;
     8)  pick_component booking ;;
     9)  pick_component comm ;;
+    13) pick_component accounting ;;
     10) seed_demo_users ;;
     11) stop_all_local ;;
     12) stop_all ;;

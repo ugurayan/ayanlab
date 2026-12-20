@@ -1,5 +1,7 @@
 package com.ayanlab.crm.backend.service;
 
+import com.ayanlab.crm.backend.repository.MemberRepository;
+import com.ayanlab.crm.backend.repository.DepartmentRepository;
 import com.ayanlab.core.exception.BadRequestException;
 import com.ayanlab.core.exception.ResourceNotFoundException;
 import com.ayanlab.crm.backend.domain.EmailTemplate;
@@ -41,11 +43,14 @@ public class ConfigService {
             "lead.created", "opportunity.won", "opportunity.lost", "quote.accepted", "order.created", "ticket.created");
     static final Set<String> GOAL_METRICS = Set.of("WON_VALUE", "WON_COUNT", "ACTIVITIES_DONE", "LEADS_CONVERTED");
     static final Set<String> GOAL_PERIODS = Set.of("MONTHLY", "QUARTERLY", "YEARLY");
+    static final Set<String> GOAL_SCOPES = Set.of("COMPANY", "DEPARTMENT", "USER");
 
     private final LookupValueRepository lookups;
     private final EmailTemplateRepository emailTemplates;
     private final WebhookRepository webhooks;
     private final GoalRepository goals;
+    private final DepartmentRepository departments;
+    private final MemberRepository members;
 
     // ----- lookups -----
 
@@ -161,6 +166,7 @@ public class ConfigService {
         String metric = required(r.metric(), "Metric").toUpperCase();
         if (!GOAL_METRICS.contains(metric)) throw new BadRequestException("Unknown metric: " + metric);
         String period = required(r.period(), "Period").toUpperCase();
+        if ("ANNUALLY".equals(period)) period = "YEARLY";
         if (!GOAL_PERIODS.contains(period)) throw new BadRequestException("Unknown period: " + period);
         if (r.target() == null || r.target().compareTo(BigDecimal.ZERO) < 0) throw new BadRequestException("Target must be zero or more");
         g.setName(required(r.name(), "Goal name"));
@@ -168,6 +174,28 @@ public class ConfigService {
         g.setTarget(r.target());
         g.setPeriod(period);
         g.setActive(r.active() == null || r.active());
+        // The scope is inferred from the chosen id: a department or a member of this organization; no id means the whole company.
+        String scopeType = "COMPANY";
+        UUID scopeId = null;
+        if (r.scopeId() != null) {
+            UUID candidate = r.scopeId();
+            if (departments.findById(candidate).filter(d -> d.getOrgId().equals(s.orgId())).isPresent()) {
+                scopeType = "DEPARTMENT";
+            } else if (members.findById(candidate).filter(m -> m.getOrgId().equals(s.orgId())).isPresent()) {
+                scopeType = "USER";
+            } else {
+                throw new BadRequestException("Goal scope must be a department or member of this organization");
+            }
+            scopeId = candidate;
+        }
+        if (!GOAL_SCOPES.contains(scopeType)) throw new BadRequestException("Unknown goal scope: " + scopeType);
+        g.setScopeType(scopeType);
+        g.setScopeId(scopeId);
+        g.setStartDate(r.startDate() != null ? r.startDate() : java.time.LocalDate.now().withDayOfMonth(1));
+        g.setTagFilter(trimOrNull(r.tagFilter()));
+        String tagMode = r.tagMode() == null || r.tagMode().isBlank() ? "ALL" : r.tagMode().trim().toUpperCase();
+        if (!Set.of("ANY", "ALL").contains(tagMode)) throw new BadRequestException("Tag mode must be ANY or ALL");
+        g.setTagMode(tagMode);
         g.setUpdatedBy(s.profileId());
         return goals.save(g);
     }

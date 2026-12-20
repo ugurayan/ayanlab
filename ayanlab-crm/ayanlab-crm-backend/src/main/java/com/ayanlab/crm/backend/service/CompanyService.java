@@ -102,5 +102,13 @@ public class CompanyService {
         c.setDescription(trimOrNull(r.description()));
         c.setIndustry(trimOrNull(r.industry()));
         c.setPublishToFeed(Boolean.TRUE.equals(r.publishToFeed()));
+        c.setTaxOffice(trimOrNull(r.taxOffice()));
+        c.setFacebookUrl(trimOrNull(r.facebookUrl()));
+        c.setXUsername(trimOrNull(r.xUsername()));
+        c.setLinkedinUrl(trimOrNull(r.linkedinUrl()));
+        c.setInstagramUrl(trimOrNull(r.instagramUrl()));
+        c.setGeoLat(r.geoLat());
+        c.setGeoLng(r.geoLng());
+        c.setLeadSource(trimOrNull(r.leadSource()));
     }
 }

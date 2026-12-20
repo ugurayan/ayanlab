@@ -104,8 +104,8 @@
 - Testlerde `AutoConfigureMockMvc` paketi Boot 4'te değişti: `org.springframework.boot.webmvc.test.autoconfigure`.
 - Lombok kullanılıyor (repodaki CRM ile tutarlı).
 - Şema yalnızca Flyway ile yönetilir. `ddl-auto` `validate`. `create`/`create-drop` **kullanılmamalı**.
-- Mobil `API_BASE` derleme parametresi ile ayarlanır. Android emülatörde `http://10.0.2.2:8090`.
-- UI geliştirme proxy'si: `/api` → `http://localhost:8090` (`ACCOUNTING_API_URL` ile değiştirilebilir).
+- Mobil `API_BASE` derleme parametresi ile ayarlanır. Android emülatörde `http://10.0.2.2:8109`.
+- UI geliştirme proxy'si: `/api` → `http://localhost:8109` (`ACCOUNTING_API_URL` ile değiştirilebilir).
 - Flutter SDK yolu bu makinede `/Users/ugurayan/flutter/bin/flutter` (PATH'te değil).
 
 ## Kaynaklar

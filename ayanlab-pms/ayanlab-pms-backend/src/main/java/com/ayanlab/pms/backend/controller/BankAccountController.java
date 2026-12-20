@@ -21,7 +21,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-@RestController
+// Explicit name: platform core registers a bean called "bankAccountController" too.
+@RestController("ipmsBankAccountController")
 @RequestMapping("/pms/api/bank-accounts")
 @Tag(name = "IPMS · BankAccountController", description = "BankAccount management (Buildium-style CRUD)")
 @RequiredArgsConstructor

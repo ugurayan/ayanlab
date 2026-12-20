@@ -22,7 +22,7 @@ const POLL_MS = 30_000;
 /** Top bar: menu, page search, language, theme, notifications, chat, guide and full screen. */
 export function Topbar({ session, can, onNavigate, onMenu }: Props) {
   const { t } = useT();
-  const { theme, toggleTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
   const [notifOpen, setNotifOpen] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -136,9 +136,26 @@ export function Topbar({ session, can, onNavigate, onMenu }: Props) {
         <div className="topbar-actions">
           <LanguageSelect className="lang-select topbar-lang" />
 
-          <button className="topbar-btn" onClick={toggleTheme} title={theme === "dark" ? t("topbar.themeLight") : t("topbar.themeDark")} aria-label={theme === "dark" ? t("topbar.themeLight") : t("topbar.themeDark")}>
-            <Icon name={theme === "dark" ? "sun" : "moon"} />
-          </button>
+          <div className="theme-seg" role="group">
+            <button
+              className={`theme-seg-btn${theme === "light" ? " on" : ""}`}
+              onClick={() => setTheme("light")}
+              aria-pressed={theme === "light"}
+              title={t("topbar.themeLight")}
+              aria-label={t("topbar.themeLight")}
+            >
+              <Icon name="sun" size={15} />
+            </button>
+            <button
+              className={`theme-seg-btn${theme === "dark" ? " on" : ""}`}
+              onClick={() => setTheme("dark")}
+              aria-pressed={theme === "dark"}
+              title={t("topbar.themeDark")}
+              aria-label={t("topbar.themeDark")}
+            >
+              <Icon name="moon" size={15} />
+            </button>
+          </div>
 
           <div className="topbar-pop">
             <button className="topbar-btn" onClick={toggleNotifications} title={t("topbar.notifications")} aria-label={t("topbar.notifications")}>

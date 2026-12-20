@@ -113,7 +113,7 @@ class _CompaniesPageState extends State<CompaniesPage> {
                                         heroTag: 'company-${c.id}'),
                                     title: c.name,
                                     subtitle: [c.city, c.industry].where((s) => s != null && s.isNotEmpty).join(' · '),
-                                    trailing: const Icon(Icons.chevron_right, color: AppColors.muted),
+                                    trailing: Icon(Icons.chevron_right, color: AppColors.muted),
                                     onTap: () => _open(c),
                                   ),
                                 );
@@ -252,7 +252,7 @@ class _CompanyFormPageState extends State<CompanyFormPage> {
       appBar: AppBar(
         leading: TextButton(
           onPressed: () => Navigator.pop(context),
-          child: Text(l.cancel, style: const TextStyle(color: AppColors.companies)),
+          child: Text(l.cancel, style: TextStyle(color: AppColors.companies)),
         ),
         leadingWidth: 96,
         title: Text(editing ? l.editCompany : l.newCompany),
@@ -263,7 +263,7 @@ class _CompanyFormPageState extends State<CompanyFormPage> {
             onPressed: _saving ? null : _save,
             child: _saving
                 ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                : Text(l.save, style: const TextStyle(color: AppColors.companies, fontWeight: FontWeight.w700)),
+                : Text(l.save, style: TextStyle(color: AppColors.companies, fontWeight: FontWeight.w700)),
           ),
         ],
       ),
@@ -278,7 +278,7 @@ class _CompanyFormPageState extends State<CompanyFormPage> {
                 Avatar(text: Avatar.initialsOf(_c['name']!.text.isEmpty ? '?' : _c['name']!.text), color: AppColors.companies,
                     radius: 34),
                 const SizedBox(width: 16),
-                Text(l.companyLogo, style: const TextStyle(color: AppColors.muted)),
+                Text(l.companyLogo, style: TextStyle(color: AppColors.muted)),
               ]),
             ),
             SectionLabel(l.sectionCompany),
@@ -291,9 +291,9 @@ class _CompanyFormPageState extends State<CompanyFormPage> {
             if (editing) ...[
               SectionLabel(l.sectionAccessRights),
               ListTile(
-                leading: const Icon(Icons.lock_outline, color: AppColors.access),
+                leading: Icon(Icons.lock_outline, color: AppColors.access),
                 title: Text(l.whoMayAccess),
-                trailing: const Icon(Icons.chevron_right, color: AppColors.muted),
+                trailing: Icon(Icons.chevron_right, color: AppColors.muted),
                 onTap: () => Navigator.of(context).push(slideRoute(
                   AccessRightsPage(recordType: 'company', recordId: widget.existing!.id, title: widget.existing!.name),
                 )),

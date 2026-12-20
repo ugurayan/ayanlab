@@ -239,7 +239,7 @@ class _ProductFormPageState extends State<ProductFormPage> {
       appBar: AppBar(
         leading: TextButton(
           onPressed: () => Navigator.pop(context),
-          child: Text(context.l10n.cancel, style: const TextStyle(color: AppColors.products)),
+          child: Text(context.l10n.cancel, style: TextStyle(color: AppColors.products)),
         ),
         leadingWidth: 96,
         title: Text(editing ? context.l10n.editProduct : context.l10n.newProduct),
@@ -248,7 +248,7 @@ class _ProductFormPageState extends State<ProductFormPage> {
             IconButton(icon: const Icon(Icons.delete_outline), onPressed: _delete),
           TextButton(
             onPressed: _saving ? null : _save,
-            child: Text(context.l10n.save, style: const TextStyle(color: AppColors.products, fontWeight: FontWeight.w700)),
+            child: Text(context.l10n.save, style: TextStyle(color: AppColors.products, fontWeight: FontWeight.w700)),
           ),
         ],
       ),
@@ -285,7 +285,7 @@ class _ProductFormPageState extends State<ProductFormPage> {
             if (widget.existing?.imageAttachmentId != null)
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-                child: Text(context.l10n.prodImageNote, style: const TextStyle(color: AppColors.muted, fontSize: 12)),
+                child: Text(context.l10n.prodImageNote, style: TextStyle(color: AppColors.muted, fontSize: 12)),
               ),
             FieldRow(controller: _price, label: context.l10n.fieldUnitPrice, required: true,
                 keyboard: const TextInputType.numberWithOptions(decimal: true)),

@@ -23,7 +23,7 @@ import static com.ayanlab.crm.backend.service.CrmValidation.*;
 @RequiredArgsConstructor
 public class LeadService {
 
-    static final Set<String> STATUSES = Set.of("NEW", "CONTACTED", "QUALIFIED", "CONVERTED", "DISQUALIFIED");
+    static final Set<String> STATUSES = Set.of("NEW", "CONTACTED", "QUALIFYING", "QUALIFIED", "UNKNOWN", "DUPLICATE", "CONVERTED", "DISQUALIFIED");
     static final Set<String> RATINGS = Set.of("HOT", "WARM", "COLD");
 
     private final LeadRepository leads;

@@ -142,6 +142,35 @@ public class OpportunityService {
         o.setCurrency(trimOrNull(r.currency()) != null ? r.currency().trim().toUpperCase() : "USD");
         o.setExpectedCloseDate(r.expectedCloseDate());
         o.setDetails(trimOrNull(r.details()));
+        o.setStartDate(r.startDate());
         applyStage(o, r.stage() != null && !r.stage().isBlank() ? r.stage() : "Lead");
+    }
+
+    /** Teamgram status change: open, on hold, won, lost, abandoned or cancelled. Won/lost move the stage too. */
+    @Transactional
+    public Opportunity changeStatus(CrmScope s, UUID id, String raw) {
+        Opportunity o = opportunities.findById(id).filter(x -> x.getOrgId().equals(s.orgId()))
+                .orElseThrow(() -> new ResourceNotFoundException("Opportunity", "id", id));
+        access.requireEdit(s, RecordType.OPPORTUNITY, id, o.getOwnerProfileId());
+        OpportunityStatus status;
+        try {
+            status = OpportunityStatus.valueOf(required(raw, "Status").trim().toUpperCase(java.util.Locale.ROOT));
+        } catch (IllegalArgumentException e) {
+            throw new com.ayanlab.core.exception.BadRequestException("Unknown opportunity status: " + raw);
+        }
+        o.setStatus(status);
+        switch (status) {
+            case WON -> { o.setStage("Closed Won"); o.setProbability(100); }
+            case LOST -> { o.setStage("Closed Lost"); o.setProbability(0); }
+            case OPEN -> {
+                if (o.getStage() == null || o.getStage().startsWith("Closed")) {
+                    o.setStage("Negotiation");
+                    o.setProbability(75);
+                }
+            }
+            default -> { }
+        }
+        o.setUpdatedBy(s.profileId());
+        return opportunities.save(o);
     }
 }

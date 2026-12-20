@@ -21,6 +21,12 @@ services:
       AYANLAB_CORS_ALLOWED_ORIGINS: "https://vault.ayanlab.com"
       SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
       AYANLAB_PLATFORM_URL: http://ayanlab-platform-backend:8080
+      POSTGIS_DB: ${VAULT_DB_NAME}
+      POSTGIS_USER: ${VAULT_DB_USER}
+      POSTGIS_PASSWORD: ${VAULT_DB_PASSWORD}
+      POSTGIS_SCHEMA: ${VAULT_DB_SCHEMA}
+      SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: "5"
+      SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE: "1"
     networks:
       - dockers_proxy
       - dockers_internal

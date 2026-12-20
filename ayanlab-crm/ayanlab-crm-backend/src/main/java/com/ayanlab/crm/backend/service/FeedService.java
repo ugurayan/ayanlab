@@ -2,11 +2,16 @@ package com.ayanlab.crm.backend.service;
 
 import com.ayanlab.core.exception.BadRequestException;
 import com.ayanlab.core.exception.ResourceNotFoundException;
+import com.ayanlab.core.exception.ResourceNotFoundException;
 import com.ayanlab.crm.backend.domain.Post;
+import com.ayanlab.crm.backend.domain.PostAttachment;
 import com.ayanlab.crm.backend.domain.PostComment;
 import com.ayanlab.crm.backend.domain.PostLike;
 import com.ayanlab.crm.backend.dto.CrmDtos.CommentRequest;
+import com.ayanlab.crm.backend.dto.CrmDtos.AttachmentRef;
 import com.ayanlab.crm.backend.dto.CrmDtos.PostRequest;
+import com.ayanlab.crm.backend.domain.CrmEnums.RecordType;
+import com.ayanlab.crm.backend.repository.PostAttachmentRepository;
 import com.ayanlab.crm.backend.repository.PostCommentRepository;
 import com.ayanlab.crm.backend.repository.PostLikeRepository;
 import com.ayanlab.crm.backend.repository.PostRepository;
@@ -14,6 +19,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -32,6 +38,9 @@ public class FeedService {
     private final PostRepository posts;
     private final PostCommentRepository comments;
     private final PostLikeRepository likes;
+    private final PostAttachmentRepository attachments;
+    private final RecordLookup lookup;
+    private final AccessService access;
 
     @Transactional(readOnly = true)
     public List<Map<String, Object>> feed(CrmScope s) {
@@ -42,6 +51,7 @@ public class FeedService {
                 .collect(Collectors.groupingBy(PostLike::getPostId, Collectors.counting()));
         Set<UUID> likedByMe = likes.findByOrgIdAndProfileId(s.orgId(), s.profileId()).stream()
                 .map(PostLike::getPostId).collect(Collectors.toSet());
+        Map<UUID, List<Map<String, Object>>> attached = visibleAttachments(s, all.stream().map(Post::getId).toList());
         return all.stream()
                 .sorted((a, b) -> Boolean.compare(Boolean.TRUE.equals(b.getPinned()), Boolean.TRUE.equals(a.getPinned())))
                 .map(p -> {
@@ -56,6 +66,7 @@ public class FeedService {
                     row.put("commentCount", commentCounts.getOrDefault(p.getId(), 0L));
                     row.put("likeCount", likeCounts.getOrDefault(p.getId(), 0L));
                     row.put("likedByMe", likedByMe.contains(p.getId()));
+                    row.put("attachments", attached.getOrDefault(p.getId(), List.of()));
                     return row;
                 }).toList();
     }
@@ -72,7 +83,45 @@ public class FeedService {
         p.setRelatedType(trimOrNull(r.relatedType()));
         p.setRelatedId(r.relatedId());
         p.setPinned(Boolean.TRUE.equals(r.pinned()));
-        return posts.save(p);
+        Post saved = posts.save(p);
+        // Every attached record must exist and be readable by the author; otherwise the post is refused.
+        if (r.attachments() != null) {
+            for (AttachmentRef ref : r.attachments()) {
+                if (ref == null || ref.type() == null || ref.id() == null) continue;
+                UUID owner = lookup.ownerOf(s, ref.type(), ref.id());
+                access.requireView(s, ref.type(), ref.id(), owner);
+                PostAttachment a = new PostAttachment();
+                a.setOrgId(s.orgId());
+                a.setOwnerProfileId(s.profileId());
+                a.setCreatedBy(s.profileId());
+                a.setUpdatedBy(s.profileId());
+                a.setPostId(saved.getId());
+                a.setRecordType(ref.type());
+                a.setRecordId(ref.id());
+                attachments.save(a);
+            }
+        }
+        return saved;
+    }
+
+    /** Attachments per post, keeping only records the caller can read. Records that were deleted are skipped. */
+    private Map<UUID, List<Map<String, Object>>> visibleAttachments(CrmScope s, List<UUID> postIds) {
+        Map<UUID, List<Map<String, Object>>> out = new HashMap<>();
+        if (postIds.isEmpty()) return out;
+        for (PostAttachment a : attachments.findByOrgIdAndPostIdIn(s.orgId(), postIds)) {
+            try {
+                UUID owner = lookup.ownerOf(s, a.getRecordType(), a.getRecordId());
+                if (!access.canView(s, a.getRecordType(), a.getRecordId(), owner)) continue;
+                Map<String, Object> item = new HashMap<>();
+                item.put("type", a.getRecordType());
+                item.put("id", a.getRecordId());
+                item.put("label", lookup.label(s, a.getRecordType(), a.getRecordId()));
+                out.computeIfAbsent(a.getPostId(), k -> new ArrayList<>()).add(item);
+            } catch (ResourceNotFoundException gone) {
+                // The attached record was deleted; the post stays, the chip disappears.
+            }
+        }
+        return out;
     }
 
     @Transactional
@@ -83,6 +132,7 @@ public class FeedService {
         }
         comments.deleteByOrgIdAndPostId(s.orgId(), id);
         likes.deleteByOrgIdAndPostId(s.orgId(), id);
+        attachments.deleteByOrgIdAndPostId(s.orgId(), id);
         posts.delete(p);
     }
 

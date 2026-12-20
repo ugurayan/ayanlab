@@ -61,6 +61,12 @@ public class RecordActivityController extends CrmController {
         });
     }
 
+    @GetMapping("/attachments")
+    @RequirePermission("crm:attachments:read")
+    public ResponseEntity<ApiResponse<List<AttachmentView>>> visibleAttachments(@ClientHeaders ClientHeadersPayload headers) {
+        return exec("list-visible-attachments", "GET", "/crm/api/attachments", headers, null, s -> activity.visibleAttachments(s));
+    }
+
     @GetMapping("/records/{type}/{id}/attachments")
     @RequirePermission("crm:attachments:read")
     public ResponseEntity<ApiResponse<List<AttachmentView>>> attachments(@ClientHeaders ClientHeadersPayload headers,
@@ -168,6 +174,13 @@ public class RecordActivityController extends CrmController {
             case QUOTE -> "quotes";
             case ORDER -> "orders";
             case PRODUCT -> "products";
+            case CONTRACT -> "contracts";
+            case TICKET -> "tickets";
+            case LEAD -> "leads";
+            case ACTIVITY -> "activities";
+            case TAG -> "tags";
+            case ATTACHMENT -> "attachments";
+            case POST -> "feed";
         };
         return "crm:" + module + ":" + action;
     }

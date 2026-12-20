@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../core/i18n/l10n_context.dart';
+import '../../features/auth/login_page.dart';
+import '../../features/settings/settings_page.dart';
 import '../session/session.dart';
 import '../theme/app_theme.dart';
 import 'modules.dart';
@@ -24,7 +26,9 @@ class _AppDrawerState extends State<AppDrawer> {
     final l = context.l10n;
     final session = AppSession.instance;
     final q = _query.trim().toLowerCase();
+    // Settings and sign-out sit in the fixed footer below, whatever the access profile.
     final visible = appModules
+        .where((m) => m.key != 'settings')
         .where((m) => session.canOpen(m.key))
         .where((m) => q.isEmpty || m.label(l).toLowerCase().contains(q))
         .toList();
@@ -72,6 +76,14 @@ class _AppDrawerState extends State<AppDrawer> {
               ),
             ),
             const Divider(color: AppColors.navDivider, height: 1),
+            _FooterItem(
+              icon: Icons.settings_outlined,
+              label: l.settingsTitle,
+              onTap: () {
+                Navigator.of(context).pop();
+                Navigator.of(context).push(slideRoute(const SettingsPage()));
+              },
+            ),
             ListTile(
               leading: CircleAvatar(
                 backgroundColor: AppColors.brand,
@@ -82,6 +94,19 @@ class _AppDrawerState extends State<AppDrawer> {
                   style: const TextStyle(color: AppColors.navText), overflow: TextOverflow.ellipsis),
               subtitle: Text(roleText, style: const TextStyle(color: AppColors.navIcon)),
             ),
+            _FooterItem(
+              icon: Icons.logout_rounded,
+              label: l.logout,
+              danger: true,
+              onTap: () async {
+                await AppSession.instance.signOut();
+                if (!context.mounted) return;
+                // Root navigator: clears the tab shell as well as any drill-down inside it.
+                Navigator.of(context, rootNavigator: true)
+                    .pushAndRemoveUntil(slideRoute(const LoginPage()), (_) => false);
+              },
+            ),
+            const SizedBox(height: 4),
           ],
         ),
       ),
@@ -136,6 +161,35 @@ class _DrawerItem extends StatelessWidget {
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Fixed footer row (settings, sign-out). Not tied to the access profile.
+class _FooterItem extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+  final bool danger;
+  const _FooterItem({required this.icon, required this.label, required this.onTap, this.danger = false});
+
+  @override
+  Widget build(BuildContext context) {
+    final color = danger ? const Color(0xFFF97066) : AppColors.navText;
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        child: Row(
+          children: [
+            Icon(icon, color: danger ? color : AppColors.navIcon, size: 22),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Text(label, style: TextStyle(color: color, fontSize: 15, fontWeight: FontWeight.w500)),
+            ),
+          ],
         ),
       ),
     );

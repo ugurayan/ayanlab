@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledger · Today</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Schibsted+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .position { margin-top: 28px; padding: 26px 0 22px; border-bottom: 1px solid var(--line); }
+  .position .label { color: var(--ink-2); font-size: 14px; }
+  .position .amount { font-family: "Schibsted Grotesk"; font-weight: 700; font-size: clamp(38px, 6vw, 60px); line-height: 1.05; letter-spacing: -0.02em; margin: 6px 0 12px; }
+  .position .sentence { font-size: 17px; max-width: 60ch; margin: 0; }
+  .position .sentence b { font-weight: 600; }
+  .flow { margin-top: 20px; }
+  .flow-bar { display: flex; height: 10px; border-radius: 2px; overflow: hidden; background: var(--line); }
+  .flow-bar span { display: block; height: 100%; }
+  .flow-legend { display: flex; justify-content: space-between; font-size: 14px; margin-top: 8px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+  .grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; margin-top: 40px; align-items: start; }
+  section h2 { font-size: 18px; margin-bottom: 4px; }
+  section .hint { color: var(--ink-2); font-size: 14px; margin: 0 0 12px; }
+  ol.todo { list-style: none; padding: 0; margin: 0; counter-reset: t; }
+  ol.todo li { display: grid; grid-template-columns: 28px 1fr auto; gap: 12px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  ol.todo li::before { counter-increment: t; content: counter(t); font-variant-numeric: tabular-nums; color: var(--ink-2); font-size: 14px; }
+  ol.todo .what { font-weight: 600; }
+  ol.todo .why { color: var(--ink-2); font-size: 14px; display: block; font-weight: 400; }
+
+  .side-stats { margin-top: 40px; display: grid; gap: 14px; }
+  .stat { border-top: 1px solid var(--line); padding-top: 12px; }
+  .stat .big { font-family: "Schibsted Grotesk"; font-weight: 700; font-size: 24px; letter-spacing: -0.01em; }
+  .stat .small { color: var(--ink-2); font-size: 14px; }
+
+  .banks { margin-top: 40px; border-top: 1px solid var(--ink); padding-top: 16px; }
+  .banks-list { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 12px 0 0; padding: 0; list-style: none; color: var(--ink-2); font-size: 14px; }
+
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; gap: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="side" aria-label="Main">
+  <div class="brand">Ledger</div>
+  <a href="dashboard-us.html" aria-current="page">Home</a>
+  <a href="invoices-us.html">Invoices</a>
+  <a href="#">Bills</a>
+  <a href="#">Customers</a>
+  <a href="banking-us.html">Banking</a>
+  <a href="#">Inventory</a>
+  <a href="#">Reports</a>
+</nav>
+
+<main>
+  <header class="page-head">
+    <div>
+      <h1>Today</h1>
+      <p>Friday, December 18, 2026 · Your trial ends in 15 days</p>
+    </div>
+    <div class="actions">
+      <a class="btn" href="invoice-us.html">New invoice</a>
+    </div>
+  </header>
+
+  <div class="position">
+    <div class="label">Total cash in your bank accounts</div>
+    <div class="amount">$184,320.50</div>
+    <p class="sentence">
+      Over the next <b>12 weeks</b>, you expect <span class="pos">$96,400.00</span> in and
+      <span class="neg">$71,150.00</span> out. Projected balance at period end:
+      <b>$209,570.00</b>.
+    </p>
+    <div class="flow" role="img" aria-label="Expected 12-week cash flow: 57 percent money in, 43 percent money out">
+      <div class="flow-bar">
+        <span style="width:57%; background: var(--pos)"></span>
+        <span style="width:43%; background: var(--neg)"></span>
+      </div>
+      <div class="flow-legend">
+        <span>Money in · 57%</span>
+        <span>Money out · 43%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <section aria-labelledby="todo-h">
+      <h2 id="todo-h">To do today</h2>
+      <p class="hint">Work top to bottom. Each step is ready once the one above is done.</p>
+      <ol class="todo">
+        <li>
+          <div><span class="what">Collect $4,200.00 from Acme Dental, invoice #1042</span>
+            <span class="why">Overdue since yesterday</span></div>
+          <a class="btn small" href="#">Record payment</a>
+        </li>
+        <li>
+          <div><span class="what">Approve office rent payment</span>
+            <span class="why">Due tomorrow · $18,500.00</span></div>
+          <a class="btn small" href="#">Approve</a>
+        </li>
+        <li>
+          <div><span class="what">Review California sales tax return</span>
+            <span class="why">Due January 31 · $3,412.80 collected in Q4</span></div>
+          <a class="btn small" href="#">Open report</a>
+        </li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="due-h">
+      <h2 id="due-h">Coming up</h2>
+      <p class="hint">Payments and invoices due this week and next.</p>
+      <table class="resp">
+        <thead>
+          <tr><th scope="col">Customer or vendor</th><th scope="col" class="num">Amount</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="primary-cell">Brightline Media<small>Money in · Dec 22</small></td>
+            <td class="num pos" data-label="Amount">+$7,800.00</td>
+          </tr>
+          <tr>
+            <td class="primary-cell">Harbor Freight Logistics<small>Money out · Dec 23</small></td>
+            <td class="num neg" data-label="Amount">−$12,340.00</td>
+          </tr>
+          <tr>
+            <td class="primary-cell">Pacific Power &amp; Light<small>Money out · Dec 27</small></td>
+            <td class="num neg" data-label="Amount">−$1,126.40</td>
+          </tr>
+          <tr>
+            <td class="primary-cell">Lakeside Textiles<small>Money in · Dec 29</small></td>
+            <td class="num pos" data-label="Amount">+$15,000.00</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="muted" style="margin-top:12px;font-size:14px">Need next month’s dates? <a href="#">Open the payment calendar</a>.</p>
+    </section>
+  </div>
+
+  <div class="side-stats" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+    <div class="stat">
+      <div class="big">$0.00</div>
+      <div class="small">Unpaid invoices past due</div>
+    </div>
+    <div class="stat">
+      <div class="big">$3,412.80</div>
+      <div class="small">Sales tax collected this month (CA, TX, NY)</div>
+    </div>
+    <div class="stat">
+      <div class="big">$18,500.00</div>
+      <div class="small">Rent and fixed costs this month</div>
+    </div>
+  </div>
+
+  <section class="banks" aria-labelledby="bank-h">
+    <div class="actions" style="justify-content: space-between; align-items: baseline;">
+      <h2 id="bank-h">Connected bank accounts</h2>
+      <a href="banking-us.html">Go to Banking</a>
+    </div>
+    <p class="hint">Balances and transactions update automatically over a secure connection.</p>
+    <ul class="banks-list" aria-label="Supported banks">
+      <li>Chase</li><li>Bank of America</li><li>Wells Fargo</li><li>Citi</li><li>Capital One</li><li>U.S. Bank</li><li>PNC</li><li>Truist</li>
+    </ul>
+    <div style="margin-top:16px"><a class="btn primary" href="banking-us.html">Connect a bank account</a></div>
+  </section>
+</main>
+
+</body>
+</html>

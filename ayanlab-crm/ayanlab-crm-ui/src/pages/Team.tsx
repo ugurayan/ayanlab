@@ -151,15 +151,17 @@ export function Reminders({ session }: { session: Session }) {
           </div>
         )}
         {reminders.data.length === 0 && !reminders.loading ? <Empty text={t("reminders.empty")} /> : (
-          <ul className="list">
+          <Table headers={[t("col.title"), t("col.due"), ""]}>
             {reminders.data.map((r) => (
-              <li key={r.id}>
-                <span className={r.done ? "done" : ""}>{r.title}</span>
-                <span className="muted small">{dateTime(r.dueAt)}</span>
-                {can("crm:reminders:update") && <Button variant="ghost" onClick={() => toggle(r)}>{r.done ? t("action.reopen") : t("action.done")}</Button>}
-              </li>
+              <tr key={r.id}>
+                <td className={r.done ? "done" : undefined}>{r.title}</td>
+                <td className="muted small" style={{ whiteSpace: "nowrap" }}>{dateTime(r.dueAt)}</td>
+                <td className="right actions-cell">
+                  {can("crm:reminders:update") && <Button variant="ghost" onClick={() => toggle(r)}>{r.done ? t("action.reopen") : t("action.done")}</Button>}
+                </td>
+              </tr>
             ))}
-          </ul>
+          </Table>
         )}
       </Card>
     </>

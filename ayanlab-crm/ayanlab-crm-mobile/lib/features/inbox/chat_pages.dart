@@ -92,12 +92,12 @@ class _ChatPageState extends State<ChatPage> with SingleTickerProviderStateMixin
               ListTile(
                 leading: CircleAvatar(radius: 6, backgroundColor: _statusColor(s, true)),
                 title: Text(_statusLabel(ctx, s)),
-                trailing: s == _myStatus ? const Icon(Icons.check, color: AppColors.brand) : null,
+                trailing: s == _myStatus ? Icon(Icons.check, color: AppColors.brand) : null,
                 onTap: () => Navigator.pop(ctx, s),
               ),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-              child: Text(ctx.l10n.presenceSoundHint, style: const TextStyle(color: AppColors.muted, fontSize: 12)),
+              child: Text(ctx.l10n.presenceSoundHint, style: TextStyle(color: AppColors.muted, fontSize: 12)),
             ),
           ],
         ),
@@ -246,7 +246,7 @@ class _ConversationPageState extends State<ConversationPage> {
         children: [
           Expanded(
             child: _thread.isEmpty
-                ? Center(child: Text(l.inboxNoMessages, style: const TextStyle(color: AppColors.muted)))
+                ? Center(child: Text(l.inboxNoMessages, style: TextStyle(color: AppColors.muted)))
                 : ListView.builder(
                     controller: _scroll,
                     padding: const EdgeInsets.all(12),
@@ -293,7 +293,7 @@ class _ConversationPageState extends State<ConversationPage> {
                 ),
                 IconButton(
                   onPressed: _sending ? null : _send,
-                  icon: const Icon(Icons.send, color: AppColors.brand),
+                  icon: Icon(Icons.send, color: AppColors.brand),
                   tooltip: l.inboxSend,
                 ),
               ]),
@@ -416,7 +416,7 @@ class _MailboxPageState extends State<MailboxPage> {
                                       ? Container(
                                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                                           decoration: BoxDecoration(color: AppColors.brandSoft, borderRadius: BorderRadius.circular(10)),
-                                          child: Text(l.inboxNew, style: const TextStyle(fontSize: 11, color: AppColors.brand)),
+                                          child: Text(l.inboxNew, style: TextStyle(fontSize: 11, color: AppColors.brand)),
                                         )
                                       : null,
                                   onTap: () async {
@@ -481,7 +481,7 @@ class _MessageDetailPageState extends State<MessageDetailPage> {
         children: [
           Text('${inbox ? l.inboxFrom : l.inboxTo} ${widget.names[other] ?? l.inboxUnknown}',
               style: const TextStyle(fontWeight: FontWeight.w700)),
-          Text(_when(m.createdAt, locale), style: const TextStyle(color: AppColors.muted, fontSize: 12)),
+          Text(_when(m.createdAt, locale), style: TextStyle(color: AppColors.muted, fontSize: 12)),
           const SizedBox(height: 16),
           Text(m.body),
           const SizedBox(height: 20),
@@ -573,7 +573,7 @@ class _ComposePageState extends State<ComposePage> {
         actions: [
           TextButton(
             onPressed: _saving ? null : _send,
-            child: Text(l.inboxSend, style: const TextStyle(color: AppColors.brand, fontWeight: FontWeight.w700)),
+            child: Text(l.inboxSend, style: TextStyle(color: AppColors.brand, fontWeight: FontWeight.w700)),
           ),
         ],
       ),

@@ -119,7 +119,7 @@ class _TagsPageState extends State<TagsPage> {
                                     title: Text(t.name),
                                     trailing: canEdit
                                         ? IconButton(
-                                            icon: const Icon(Icons.close, color: AppColors.muted),
+                                            icon: Icon(Icons.close, color: AppColors.muted),
                                             onPressed: () => _remove(t),
                                           )
                                         : null,

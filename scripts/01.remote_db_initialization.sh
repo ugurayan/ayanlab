@@ -18,7 +18,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ENV_FILE="${ROOT}/.env.remote"
 
-SERVICE_PREFIXES=(PLATFORM BOOKING CRM HRM PMS VAULT COMM)
+SERVICE_PREFIXES=(PLATFORM BOOKING CRM HRM PMS VAULT COMM ACCOUNTING)
 
 usage() {
   sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'

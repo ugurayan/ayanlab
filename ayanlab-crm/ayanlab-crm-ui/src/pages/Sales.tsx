@@ -4,6 +4,7 @@ import { useData, useCan } from "../useData";
 import type { Company, Contact, Session } from "../types";
 import { Badge, Button, Card, ErrorBox, Field, Modal, PageHeader, Table, Empty } from "../components/ui";
 import { useT } from "../i18n/locale";
+import { RelatedRecordModal } from "../components/RecordExtrasPanel";
 
 type FormState = Record<string, string>;
 
@@ -76,6 +77,7 @@ export function Companies({ session }: { session: Session }) {
   const can = useCan(session);
   const [q, setQ] = useState("");
   const [editing, setEditing] = useState<Partial<Company> | null>(null);
+  const [related, setRelated] = useState<{ id: string; title: string } | null>(null);
   const path = `/crm/api/companies${q ? `?q=${encodeURIComponent(q)}` : ""}`;
   const { data, loading, error, reload } = useData<Company[]>(path, session, []);
   const fields = [
@@ -86,7 +88,24 @@ export function Companies({ session }: { session: Session }) {
     { key: "industry", label: t("field.industry") },
     { key: "city", label: t("field.city") },
     { key: "state", label: t("field.state") },
-    { key: "country", label: t("field.country") }
+    { key: "country", label: t("field.country") },
+    { key: "tradingName", label: t("field.tradingName") },
+    { key: "mobile", label: t("field.mobile") },
+    { key: "fax", label: t("field.fax") },
+    { key: "addressLine1", label: t("field.addressLine1") },
+    { key: "addressLine2", label: t("field.addressLine2") },
+    { key: "postalCode", label: t("field.postalCode") },
+    { key: "taxId", label: t("field.taxId") },
+    { key: "taxOffice", label: t("field.taxOffice") },
+    { key: "paymentDueDays", label: t("field.paymentDueDays"), type: "number" },
+    { key: "leadSource", label: t("field.source") },
+    { key: "facebookUrl", label: t("field.facebook") },
+    { key: "linkedinUrl", label: t("field.linkedin") },
+    { key: "instagramUrl", label: t("field.instagram") },
+    { key: "xUsername", label: t("field.xUsername") },
+    { key: "geoLat", label: t("field.latitude"), type: "number" },
+    { key: "geoLng", label: t("field.longitude"), type: "number" },
+    { key: "description", label: t("field.notes") }
   ];
   return (
     <>
@@ -107,12 +126,13 @@ export function Companies({ session }: { session: Session }) {
                 <td>{c.email ?? t("common.dash")}</td>
                 <td>{c.phone ?? t("common.dash")}</td>
                 <td>{[c.city, c.country].filter(Boolean).join(", ") || t("common.dash")}</td>
-                <td className="right">{can("crm:companies:update") && <Button variant="ghost" onClick={() => setEditing(c)}>{t("common.edit")}</Button>}</td>
+                <td className="right"><Button variant="ghost" onClick={() => setRelated({ id: c.id, title: c.name })}>{t("extras.details")}</Button>{can("crm:companies:update") && <Button variant="ghost" onClick={() => setEditing(c)}>{t("common.edit")}</Button>}</td>
               </tr>
             ))}
           </Table>
         )}
       </Card>
+      {related && <RelatedRecordModal session={session} recordType="COMPANY" recordId={related.id} title={related.title} canEdit={can("crm:companies:update")} onClose={() => setRelated(null)} />}
       {editing && (
         <RecordForm
           title={editing.id ? t("companies.edit") : t("companies.newTitle")}
@@ -134,6 +154,7 @@ export function Contacts({ session }: { session: Session }) {
   const can = useCan(session);
   const [q, setQ] = useState("");
   const [editing, setEditing] = useState<Partial<Contact> | null>(null);
+  const [related, setRelated] = useState<{ id: string; title: string } | null>(null);
   const companies = useData<Company[]>("/crm/api/companies", session, []);
   const companyName = new Map(companies.data.map((c) => [c.id, c.name]));
   const path = `/crm/api/contacts${q ? `?q=${encodeURIComponent(q)}` : ""}`;
@@ -144,7 +165,31 @@ export function Contacts({ session }: { session: Session }) {
     { key: "jobTitle", label: t("field.jobTitle") },
     { key: "email", label: t("field.email") },
     { key: "mobile", label: t("field.mobile") },
-    { key: "companyId", label: t("field.company"), options: companies.data.map((c) => ({ value: c.id, label: c.name })) }
+    { key: "companyId", label: t("field.company"), options: companies.data.map((c) => ({ value: c.id, label: c.name })) },
+    { key: "whatsapp", label: t("field.whatsapp") },
+    { key: "workPhone", label: t("field.workPhone") },
+    { key: "fax", label: t("field.fax") },
+    { key: "website", label: t("field.website") },
+    { key: "addressLine1", label: t("field.addressLine1") },
+    { key: "city", label: t("field.city") },
+    { key: "state", label: t("field.state") },
+    { key: "postalCode", label: t("field.postalCode") },
+    { key: "country", label: t("field.country") },
+    { key: "identityNumber", label: t("field.identityNumber") },
+    { key: "taxOffice", label: t("field.taxOffice") },
+    { key: "gender", label: t("field.gender") },
+    { key: "leadSource", label: t("field.source") },
+    { key: "consentSource", label: t("field.consentSource") },
+    { key: "consentDate", label: t("field.consentDate"), type: "date" },
+    { key: "facebookUrl", label: t("field.facebook") },
+    { key: "linkedinUrl", label: t("field.linkedin") },
+    { key: "instagramUrl", label: t("field.instagram") },
+    { key: "xUsername", label: t("field.xUsername") },
+    { key: "geoLat", label: t("field.latitude"), type: "number" },
+    { key: "geoLng", label: t("field.longitude"), type: "number" },
+    { key: "paymentDueDays", label: t("field.paymentDueDays"), type: "number" },
+    { key: "starred", label: t("contacts.starred"), options: [{ value: "true", label: t("common.yes") }, { value: "false", label: t("common.no") }] },
+    { key: "description", label: t("field.notes") }
   ];
   return (
     <>
@@ -165,12 +210,13 @@ export function Contacts({ session }: { session: Session }) {
                 <td>{c.companyId ? companyName.get(c.companyId) ?? t("common.dash") : t("common.dash")}</td>
                 <td>{c.email ?? t("common.dash")}</td>
                 <td>{c.mobile ?? t("common.dash")}</td>
-                <td className="right">{can("crm:contacts:update") && <Button variant="ghost" onClick={() => setEditing(c)}>{t("common.edit")}</Button>}</td>
+                <td className="right"><Button variant="ghost" onClick={() => setRelated({ id: c.id, title: `${c.firstName} ${c.lastName}` })}>{t("extras.details")}</Button>{can("crm:contacts:update") && <Button variant="ghost" onClick={() => setEditing(c)}>{t("common.edit")}</Button>}</td>
               </tr>
             ))}
           </Table>
         )}
       </Card>
+      {related && <RelatedRecordModal session={session} recordType="CONTACT" recordId={related.id} title={related.title} canEdit={can("crm:contacts:update")} onClose={() => setRelated(null)} />}
       {editing && (
         <RecordForm
           title={editing.id ? t("contacts.edit") : t("contacts.newTitle")}

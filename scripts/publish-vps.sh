@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Backward-compatible wrapper. Prefer: ./scripts/deploy-remote-vps.sh
+# Local mode only (MODE=local). The VPS path is retired: use ./scripts/vps-deploy.sh.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
@@ -23,6 +23,7 @@ if [[ "${MODE}" == "local" ]]; then
         crm) products+=(ayanlab-crm) ;;
         booking) products+=(ayanlab-booking) ;;
         comm) products+=(ayanlab-comm) ;;
+        accounting) products+=(ayanlab-accounting) ;;
         ayanlab-*) products+=("${p}") ;;
       esac
     done

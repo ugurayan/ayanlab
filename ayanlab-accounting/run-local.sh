@@ -4,8 +4,8 @@
 # Kullanım:
 #   ./run-local.sh db              Yerel Postgres (Docker) başlat
 #   ./run-local.sh db-stop         Yerel Postgres'i durdur
-#   ./run-local.sh backend         Spring Boot (http://localhost:8090)
-#   ./run-local.sh ui              Vite dev sunucusu (http://localhost:5180)
+#   ./run-local.sh backend         Spring Boot (http://localhost:8109)
+#   ./run-local.sh ui              Vite dev sunucusu (http://localhost:3109)
 #   ./run-local.sh mobile [args]   Flutter (FLUTTER_DEVICE=macos|ios|android-id)
 #   ./run-local.sh test            Backend + UI build + Flutter testleri
 #   ./run-local.sh all             db + backend + ui (arka planda, loglar logs/ altında)
@@ -119,7 +119,7 @@ cmd_ui() {
   require npm "Node.js 20+ kurulu olmalı."
   cd "$UI_DIR"
   [[ -d node_modules ]] || npm install
-  echo "UI başlatılıyor: http://localhost:5180 (API: ${ACCOUNTING_API_URL:-http://localhost:8090})"
+  echo "UI başlatılıyor: http://localhost:3109 (API: ${ACCOUNTING_API_URL:-http://localhost:8109})"
   exec npm run dev
 }
 
@@ -128,7 +128,7 @@ cmd_mobile() {
   cd "$MOBILE_DIR"
   "$FLUTTER_BIN" pub get >/dev/null
   local device="${FLUTTER_DEVICE:-macos}"
-  local api="${API_BASE:-http://localhost:8090}"
+  local api="${API_BASE:-http://localhost:8109}"
   echo "Flutter başlatılıyor: device=$device API_BASE=$api"
   exec "$FLUTTER_BIN" run -d "$device" --dart-define=API_BASE="$api" "$@"
 }
@@ -153,8 +153,8 @@ cmd_all() {
   (cd "$BACKEND_DIR" && nohup mvn -q spring-boot:run >"$LOG_DIR/backend.log" 2>&1 &)
   (cd "$UI_DIR" && { [[ -d node_modules ]] || npm install; } && nohup npm run dev >"$LOG_DIR/ui.log" 2>&1 &)
   echo "Başlatıldı:"
-  echo "  backend  http://localhost:8090   log: $LOG_DIR/backend.log"
-  echo "  ui       http://localhost:5180   log: $LOG_DIR/ui.log"
+  echo "  backend  http://localhost:8109   log: $LOG_DIR/backend.log"
+  echo "  ui       http://localhost:3109   log: $LOG_DIR/ui.log"
   echo "Mobil için: ./run-local.sh mobile"
 }
 

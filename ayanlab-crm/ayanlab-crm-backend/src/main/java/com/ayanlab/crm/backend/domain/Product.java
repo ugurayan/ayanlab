@@ -17,6 +17,12 @@ import com.ayanlab.crm.backend.domain.CrmEnums.*;
 @Table(name = "crm_product")
 public class Product extends CrmBaseEntity {
 
+    /** Purchase cost, excl. tax (Teamgram: Unit cost). */
+
+    @Column(precision = 14, scale = 2) private BigDecimal unitCost = BigDecimal.ZERO;
+
+    @Column(length = 3) private String costCurrency = "USD";
+
     @Column(length = 60)
     private String sku;
 

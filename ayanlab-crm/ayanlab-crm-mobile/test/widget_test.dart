@@ -1,6 +1,7 @@
 import 'package:ayanlab_crm_mobile/core/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:ayanlab_crm_mobile/core/state/app_state.dart';
+import 'package:ayanlab_crm_mobile/app/theme/theme_controller.dart';
 import 'package:ayanlab_crm_mobile/features/auth/login_page.dart';
 import 'package:ayanlab_crm_mobile/main.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -14,8 +15,11 @@ void main() {
     final locale = LocaleNotifier(prefs)..restore();
 
     await tester.pumpWidget(
-      ChangeNotifierProvider.value(
-        value: locale,
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider.value(value: locale),
+          ChangeNotifierProvider.value(value: ThemeController(prefs)),
+        ],
         child: const CrmApp(),
       ),
     );
@@ -32,7 +36,13 @@ void main() {
     final locale = LocaleNotifier(prefs)..restore();
 
     await tester.pumpWidget(
-      ChangeNotifierProvider.value(value: locale, child: const CrmApp()),
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider.value(value: locale),
+          ChangeNotifierProvider.value(value: ThemeController(prefs)),
+        ],
+        child: const CrmApp(),
+      ),
     );
     await tester.pumpAndSettle();
 

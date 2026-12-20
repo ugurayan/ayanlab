@@ -17,6 +17,32 @@ import com.ayanlab.crm.backend.domain.CrmEnums.*;
 @Table(name = "crm_contact")
 public class Contact extends CrmBaseEntity {
 
+    // Turkish identity / tax and consent fields (Teamgram: Identity number, Tax office, Consent).
+
+    @Column(length = 20) private String identityNumber;
+
+    @Column(length = 120) private String taxOffice;
+
+    @Column(length = 80) private String consentSource;
+
+    @Column private LocalDate consentDate;
+
+    @Column(length = 120) private String facebookUrl;
+
+    @Column(length = 120) private String xUsername;
+
+    @Column(length = 200) private String linkedinUrl;
+
+    @Column(length = 200) private String instagramUrl;
+
+    @Column(length = 20) private String gender;
+
+    @Column(precision = 10, scale = 7) private BigDecimal geoLat;
+
+    @Column(precision = 10, scale = 7) private BigDecimal geoLng;
+
+    @Column(length = 40) private String leadSource;
+
     @Column(nullable = false, length = 100)
     private String firstName;
 

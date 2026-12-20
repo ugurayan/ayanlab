@@ -76,7 +76,7 @@ server {{
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto $scheme;
     }}
-
+{platform_location}
     location / {{
         try_files $uri $uri/ /index.html;
     }}
@@ -84,6 +84,17 @@ server {{
 """
 
 PLATFORM_ENV = "      AYANLAB_PLATFORM_URL: http://ayanlab-platform-backend:8080\n"
+
+# Login, tokens and permissions live in the platform backend; every other UI calls it at /core/api (same origin).
+PLATFORM_LOCATION = """
+    location /core/api/ {
+        proxy_pass http://ayanlab-platform-backend:8080;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+"""
 
 # .env.remote uses PLATFORM_DB_* names; the platform backend reads POSTGIS_* names.
 # Compose interpolates these from --env-file (see scripts/vps-deploy.sh up).
@@ -95,6 +106,20 @@ PLATFORM_DB_ENV = (
 )
 
 
+def db_env_for(name):
+    """Each product's DB settings come from its own <PREFIX>_DB_* variables in .env.remote."""
+    prefix = name.upper()
+    return (
+        f"      POSTGIS_DB: ${{{prefix}_DB_NAME}}\n"
+        f"      POSTGIS_USER: ${{{prefix}_DB_USER}}\n"
+        f"      POSTGIS_PASSWORD: ${{{prefix}_DB_PASSWORD}}\n"
+        f"      POSTGIS_SCHEMA: ${{{prefix}_DB_SCHEMA}}\n"
+        # Shared Postgres has max_connections=100 and 7 services; Spring's default pool of 10 each exhausts it.
+        "      SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: \"5\"\n"
+        "      SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE: \"1\"\n"
+    )
+
+
 def main():
     rows = [l.rstrip("\n").split("\t") for l in (VPS / "products.tsv").read_text(encoding="utf-8").splitlines()
             if l.strip() and not l.startswith("#")]
@@ -103,9 +128,13 @@ def main():
         d.mkdir(parents=True, exist_ok=True)
         # the platform backend is the one others call; it does not call itself
         platform_env = "" if name == "platform" else PLATFORM_ENV
-        db_env = PLATFORM_DB_ENV if name == "platform" else ""
+        db_env = db_env_for(name)
+        platform_location = "" if name == "platform" else PLATFORM_LOCATION
+        # accounting reads ACCOUNTING_DB_URL (not POSTGIS_*); point it at the shared postgis service.
+        if name == "accounting":
+            db_env += "      ACCOUNTING_DB_URL: jdbc:postgresql://postgis:5432/${ACCOUNTING_DB_NAME}\n"
         kw = dict(name=name, ui_host=ui_host, api_host=api_host, api_prefix=api_prefix,
-                  platform_env=platform_env + db_env)
+                  platform_env=platform_env + db_env, platform_location=platform_location)
         (d / "compose.yml").write_text(COMPOSE.format(**kw), encoding="utf-8")
         (d / "ui-nginx.conf").write_text(NGINX.format(**kw), encoding="utf-8")
         print("generated", name)

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-const COLORS = ["#2f5bea", "#8a4fd6", "#d6457a", "#15967a", "#c77d12", "#2e86c1", "#6b7a8f", "#b5542c"];
+const COLORS = ["#0f766e", "#3b5b8c", "#6d4c9a", "#9a4f2c", "#2f7046", "#7d5a12", "#4a6572", "#953f5a"];
 
 /** Two-letter initials from a display name. */
 export function initialsOf(name: string): string {

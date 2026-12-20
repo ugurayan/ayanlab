@@ -124,5 +124,17 @@ public class ContactService {
         c.setStarred(Boolean.TRUE.equals(r.starred()));
         c.setPaymentDueDays(r.paymentDueDays());
         c.setCompanyId(r.companyId());
+        c.setIdentityNumber(trimOrNull(r.identityNumber()));
+        c.setTaxOffice(trimOrNull(r.taxOffice()));
+        c.setConsentSource(trimOrNull(r.consentSource()));
+        c.setConsentDate(r.consentDate());
+        c.setFacebookUrl(trimOrNull(r.facebookUrl()));
+        c.setXUsername(trimOrNull(r.xUsername()));
+        c.setLinkedinUrl(trimOrNull(r.linkedinUrl()));
+        c.setInstagramUrl(trimOrNull(r.instagramUrl()));
+        c.setGender(trimOrNull(r.gender()));
+        c.setGeoLat(r.geoLat());
+        c.setGeoLng(r.geoLng());
+        c.setLeadSource(trimOrNull(r.leadSource()));
     }
 }

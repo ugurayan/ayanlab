@@ -13,6 +13,10 @@ import lombok.Setter;
 @Table(name = "crm_form_submission")
 public class FormSubmission extends CrmBaseEntity {
 
+    /** PENDING, APPROVED or REJECTED when the form requires approval; null otherwise. */
+
+    @Column(length = 20) private String approvalStatus;
+
     @Column(nullable=false)
     private UUID formId;
 

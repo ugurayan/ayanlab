@@ -6,7 +6,8 @@ import com.ayanlab.pms.backend.service.IBankAccountService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-@Service
+// Explicit name: the platform core also registers a bean called "bankAccountService" (scanned via com.ayanlab.core).
+@Service("ipmsBankAccountService")
 @Transactional
 public class BankAccountService extends AbstractIpmsOrgService<BankAccount, IpmsBankAccountRepository> implements IBankAccountService {
 

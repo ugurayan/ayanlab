@@ -53,8 +53,8 @@ Future<T?> pickFromList<T>(
                     children: [
                       if (allowClear)
                         ListTile(
-                          leading: const Icon(Icons.clear, color: AppColors.muted),
-                          title: Text(ctx.l10n.none, style: const TextStyle(color: AppColors.muted)),
+                          leading: Icon(Icons.clear, color: AppColors.muted),
+                          title: Text(ctx.l10n.none, style: TextStyle(color: AppColors.muted)),
                           onTap: () => Navigator.pop(ctx, null),
                         ),
                       for (final item in shown)
@@ -62,14 +62,14 @@ Future<T?> pickFromList<T>(
                           title: Text(labelOf(item)),
                           subtitle: subtitleOf == null ? null : Text(subtitleOf(item) ?? ''),
                           trailing: idOf(item) == selectedId
-                              ? const Icon(Icons.check, color: AppColors.success)
+                              ? Icon(Icons.check, color: AppColors.success)
                               : null,
                           onTap: () => Navigator.pop(ctx, item),
                         ),
                       if (shown.isEmpty)
                         Padding(
                           padding: const EdgeInsets.all(24),
-                          child: Center(child: Text(ctx.l10n.nothingFound, style: const TextStyle(color: AppColors.muted))),
+                          child: Center(child: Text(ctx.l10n.nothingFound, style: TextStyle(color: AppColors.muted))),
                         ),
                     ],
                   ),
@@ -105,7 +105,7 @@ Future<String?> pickOption(
           for (final e in options.entries)
             ListTile(
               title: Text(e.value),
-              trailing: e.key == selected ? const Icon(Icons.check, color: AppColors.success) : null,
+              trailing: e.key == selected ? Icon(Icons.check, color: AppColors.success) : null,
               onTap: () => Navigator.pop(ctx, e.key),
             ),
           const SizedBox(height: 8),

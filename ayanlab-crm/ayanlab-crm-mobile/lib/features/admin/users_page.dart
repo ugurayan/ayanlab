@@ -67,10 +67,10 @@ class _UsersPageState extends State<UsersPage> {
                   style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
             ),
             ListTile(
-              leading: const Icon(Icons.all_inclusive, color: AppColors.success),
+              leading: Icon(Icons.all_inclusive, color: AppColors.success),
               title: Text(context.l10n.fullAccess),
               subtitle: Text(context.l10n.fullAccessHint),
-              trailing: m.accessProfileId == null ? const Icon(Icons.check, color: AppColors.success) : null,
+              trailing: m.accessProfileId == null ? Icon(Icons.check, color: AppColors.success) : null,
               onTap: () => Navigator.pop(ctx, const _Choice(null)),
             ),
             for (final p in profiles)
@@ -78,7 +78,7 @@ class _UsersPageState extends State<UsersPage> {
                 leading: const Icon(Icons.badge_outlined),
                 title: Text(p.name),
                 subtitle: Text(context.l10n.profileSummary('${p.modules.length}', '${p.memberCount}')),
-                trailing: m.accessProfileId == p.id ? const Icon(Icons.check, color: AppColors.success) : null,
+                trailing: m.accessProfileId == p.id ? Icon(Icons.check, color: AppColors.success) : null,
                 onTap: () => Navigator.pop(ctx, _Choice(p.id)),
               ),
           ],

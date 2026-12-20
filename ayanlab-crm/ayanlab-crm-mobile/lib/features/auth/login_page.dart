@@ -61,7 +61,7 @@ class _LoginPageState extends State<LoginPage> {
                 alignment: Alignment.centerRight,
                 child: IconButton(
                   tooltip: l.language,
-                  icon: const Icon(Icons.language, color: AppColors.brand),
+                  icon: Icon(Icons.language, color: AppColors.brand),
                   onPressed: () => showLanguageSheet(context),
                 ),
               ),
@@ -122,7 +122,7 @@ class _LoginPageState extends State<LoginPage> {
               ),
               if (_error != null) ...[
                 const SizedBox(height: 12),
-                Text(_error!, style: const TextStyle(color: AppColors.danger)),
+                Text(_error!, style: TextStyle(color: AppColors.danger)),
               ],
               const SizedBox(height: 18),
               FilledButton(
