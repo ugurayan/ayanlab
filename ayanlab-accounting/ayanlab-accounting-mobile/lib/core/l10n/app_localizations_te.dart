@@ -1178,4 +1178,1146 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String get authPendingAccess =>
       'మీ ఖాతాకు ఇంకా యాక్సెస్ లేదు. పాత్రను కేటాయించమని మీ సంస్థ నిర్వాహకుడిని అడగండి.';
+
+  @override
+  String get customersColCompany => 'కంపెనీ';
+
+  @override
+  String get customersColTaxId => 'EIN / SSN';
+
+  @override
+  String get customersColCurrency => 'కరెన్సీ';
+
+  @override
+  String get quotesConvertUsdOnly =>
+      'ప్రస్తుతం USD కోట్‌లు మాత్రమే మార్చబడతాయి';
+
+  @override
+  String get quoteFormNamePlaceholder => 'e.g. వార్షిక లైసెన్స్ కోట్';
+
+  @override
+  String get quoteFormCustomer => 'కస్టమర్';
+
+  @override
+  String get quoteFormCustomerPlaceholder =>
+      'కస్టమర్‌లను శోధించడానికి కనీసం 3 అక్షరాలను టైప్ చేయండి';
+
+  @override
+  String get quoteFormCustomerHint =>
+      'పేరు, కంపెనీ, ఇమెయిల్ లేదా పన్ను ID ద్వారా శోధించండి.';
+
+  @override
+  String get quoteFormTypeMore => 'శోధించడానికి కనీసం 3 అక్షరాలను టైప్ చేయండి.';
+
+  @override
+  String get quoteFormNoMatch =>
+      'సరిపోలే కస్టమర్ కనుగొనబడలేదు. ప్యానెల్ నుండి కొత్తదాన్ని జోడించండి.';
+
+  @override
+  String get quoteFormAddNewCustomer => 'కొత్త కస్టమర్‌ని జోడించండి';
+
+  @override
+  String get quoteFormChangeCustomer => 'మార్చు';
+
+  @override
+  String get quoteFormTerms => 'నిబంధనలు';
+
+  @override
+  String get quoteFormTermSameDay => 'అదే రోజు';
+
+  @override
+  String quoteFormTermDays(String days) {
+    return 'Net $days';
+  }
+
+  @override
+  String get quoteFormCurrency => 'కరెన్సీ';
+
+  @override
+  String get quoteFormChangeCurrency => 'కరెన్సీని మార్చండి';
+
+  @override
+  String quoteFormExchangeRate(String code) {
+    return 'మార్పిడి రేటు (USD ప్రతి 1 $code)';
+  }
+
+  @override
+  String get quoteFormNeedRate => 'ఈ కరెన్సీకి మారకం రేటును నమోదు చేయండి.';
+
+  @override
+  String get quoteFormConditionsPlaceholder =>
+      'కస్టమర్ కోసం చెల్లుబాటు వ్యవధి, చెల్లింపు నిబంధనలు మరియు ఇతర గమనికలు.';
+
+  @override
+  String get quoteFormColAmount => 'Amount';
+
+  @override
+  String get quoteFormSubtotal => 'ఉపమొత్తం';
+
+  @override
+  String get quoteFormTaxNote => 'అమ్మకం పన్ను (పొదుపుపై లెక్కించబడుతుంది)';
+
+  @override
+  String get quoteFormUsdEquivalent => 'USD సమానం';
+
+  @override
+  String get customerDrawerTitle => 'కస్టమర్ సమాచారాన్ని జోడించండి';
+
+  @override
+  String get customerDrawerType => 'రకం';
+
+  @override
+  String get customerDrawerTypeBusiness => 'వ్యాపారం';
+
+  @override
+  String get customerDrawerTypeIndividual => 'వ్యక్తిగతం';
+
+  @override
+  String get customerDrawerTypeBusinessNote =>
+      'LLCలు, కార్పొరేషన్‌లు, భాగస్వామ్యాలు మరియు అన్ని ఇతర కంపెనీలను కలిగి ఉంటుంది.';
+
+  @override
+  String get customerDrawerTypeIndividualNote =>
+      'ఒక వ్యక్తి వారి స్వంత పేరుతో వ్యవహరిస్తున్నారు.';
+
+  @override
+  String get customerDrawerTaxIdEin => 'EIN';
+
+  @override
+  String get customerDrawerTaxIdSsn => 'SSN';
+
+  @override
+  String get customerDrawerTaxIdInvalid => '9 అంకెలను నమోదు చేయండి.';
+
+  @override
+  String get customerDrawerCompanyName => 'కంపెనీ పేరు';
+
+  @override
+  String get customerDrawerShortName => 'ప్రదర్శన పేరు';
+
+  @override
+  String get customerDrawerFullName => 'పూర్తి పేరు';
+
+  @override
+  String get customerDrawerPhone => 'ఫోన్';
+
+  @override
+  String get customerDrawerEmail => 'ఇమెయిల్';
+
+  @override
+  String get customerDrawerAddress => 'చిరునామా';
+
+  @override
+  String get customerDrawerForeignAddress =>
+      'అడ్రస్ యునైటెడ్ స్టేట్స్ వెలుపల ఉంది';
+
+  @override
+  String get customerDrawerZip => 'జిప్ కోడ్';
+
+  @override
+  String get customerDrawerCity => 'నగరం';
+
+  @override
+  String get customerDrawerStateCounty => 'రాష్ట్రం, కౌంటీ';
+
+  @override
+  String get customerDrawerState => 'రాష్ట్రం';
+
+  @override
+  String get customerDrawerCounty => 'కౌంటీ';
+
+  @override
+  String get customerDrawerExemption => 'సేల్స్ పన్ను మినహాయింపు సర్టిఫికేట్';
+
+  @override
+  String get customerDrawerCurrency => 'కరెన్సీ';
+
+  @override
+  String get customerDrawerRateType => 'మార్పిడి రేటు';
+
+  @override
+  String get customerDrawerRateBuy => 'కొనుగోలు చేయండి';
+
+  @override
+  String get customerDrawerRateSell => 'అమ్మండి';
+
+  @override
+  String get customerDrawerOk => 'సరే';
+
+  @override
+  String get commonLoading => 'లోడ్ అవుతోంది...';
+
+  @override
+  String get navTransferApprovals => 'బదిలీ ఆమోదాలు';
+
+  @override
+  String get whTitle => 'గోదాములు';
+
+  @override
+  String get whAdd => 'గిడ్డంగిని జోడించండి';
+
+  @override
+  String get whSearch => 'పేరు లేదా చిరునామా ద్వారా శోధించండి';
+
+  @override
+  String get whColName => 'వేర్‌హౌస్';
+
+  @override
+  String get whColAddress => 'చిరునామా';
+
+  @override
+  String get whColProducts => 'ఉత్పత్తులు';
+
+  @override
+  String get whColUnits => 'యూనిట్‌లు స్టాక్‌లో ఉన్నాయి';
+
+  @override
+  String get whColValue => 'అమ్మకపు విలువ (పన్ను మినహాయించి)';
+
+  @override
+  String get whEmpty => 'ఇంకా గిడ్డంగులు లేవు.';
+
+  @override
+  String get whNoMatch => 'మీ శోధనకు ఏ గిడ్డంగులు సరిపోలలేదు.';
+
+  @override
+  String get whDefaultBadge => 'డిఫాల్ట్';
+
+  @override
+  String get whInactiveBadge => 'నిష్క్రియ';
+
+  @override
+  String get whNewTitle => 'కొత్త గిడ్డంగి';
+
+  @override
+  String get whEditTitle => 'వేర్‌హౌస్‌ని సవరించండి';
+
+  @override
+  String get whEdit => 'సవరించు';
+
+  @override
+  String get whBack => 'వెనుకకు';
+
+  @override
+  String get whCancel => 'రద్దు చేయి';
+
+  @override
+  String get whSave => 'సేవ్ చేయండి';
+
+  @override
+  String get whSectionInfo => 'వేర్‌హౌస్';
+
+  @override
+  String get whFieldName => 'అధికారిక పేరు';
+
+  @override
+  String get whFieldDisplayName => 'ప్రదర్శన పేరు';
+
+  @override
+  String get whFieldDisplayHint =>
+      'జాబితాలలో చూపబడింది. అధికారిక పేరును ఉపయోగించడానికి ఖాళీగా ఉంచండి.';
+
+  @override
+  String get whSectionAddress => 'చిరునామా';
+
+  @override
+  String get whSearchLabel => 'శోధన చిరునామా (Google)';
+
+  @override
+  String get whSearchPlaceholder => 'వీధి చిరునామాను టైప్ చేయడం ప్రారంభించండి…';
+
+  @override
+  String get whSearchHint =>
+      'కనీసం 3 అక్షరాలను టైప్ చేయండి. చిరునామా ఫీల్డ్‌లను పూరించడానికి ఫలితాన్ని ఎంచుకోండి.';
+
+  @override
+  String get whFieldAddress1 => 'అడ్రస్ లైన్ 1';
+
+  @override
+  String get whFieldAddress2 => 'అడ్రస్ లైన్ 2';
+
+  @override
+  String get whFieldAddress2Hint => 'గది, నేల, సూట్ మొదలైనవి.';
+
+  @override
+  String get whFieldCity => 'నగరం';
+
+  @override
+  String get whFieldState => 'రాష్ట్రం';
+
+  @override
+  String get whFieldZip => 'జిప్ కోడ్';
+
+  @override
+  String get whSectionMore => 'వేర్‌హౌస్ వివరాలు';
+
+  @override
+  String get whFieldDescription => 'వివరణ';
+
+  @override
+  String get whFieldDefault =>
+      'డిఫాల్ట్ గిడ్డంగి (లావాదేవీకి గిడ్డంగి లేనప్పుడు ఉపయోగించబడుతుంది)';
+
+  @override
+  String get whFieldActive => 'చురుకుగా';
+
+  @override
+  String get whAddressHeading => 'చిరునామా';
+
+  @override
+  String get whNoAddress => 'ఫైల్‌లో చిరునామా లేదు.';
+
+  @override
+  String get whTabProducts => 'ఉత్పత్తులు';
+
+  @override
+  String get whTabHistory => 'స్టాక్ చరిత్ర';
+
+  @override
+  String get whColProduct => 'ఉత్పత్తి పేరు';
+
+  @override
+  String get whColOnHand => 'స్టాక్ పరిమాణం';
+
+  @override
+  String get whColCost => 'కొనుగోలు (పన్ను మినహాయించి)';
+
+  @override
+  String get whColSale => 'అమ్మకం (పన్ను మినహాయించి)';
+
+  @override
+  String get whProductsEmpty => 'ఈ గిడ్డంగిలో ఉత్పత్తులు ఏవీ లేవు.';
+
+  @override
+  String get whColDate => 'తేదీ';
+
+  @override
+  String get whColMovement => 'కదలిక';
+
+  @override
+  String get whColQuantity => 'పరిమాణం';
+
+  @override
+  String get whColReference => 'Reference';
+
+  @override
+  String get whHistoryEmpty => 'ఇంకా స్టాక్ కదలికలు లేవు.';
+
+  @override
+  String get trNew => 'కొత్త బదిలీ';
+
+  @override
+  String get trNewTitle => 'కొత్త గిడ్డంగి బదిలీ';
+
+  @override
+  String get trEditTitle => 'వేర్‌హౌస్ బదిలీని సవరించండి';
+
+  @override
+  String get trBack => 'వెనుకకు';
+
+  @override
+  String get trEdit => 'సవరించు';
+
+  @override
+  String get trPrint => 'ముద్రించు';
+
+  @override
+  String get trSaveNew => 'బదిలీని సేవ్ చేయండి';
+
+  @override
+  String get trSaveEdit => 'మార్పులను సేవ్ చేయండి';
+
+  @override
+  String get trApprovalsTitle => 'బదిలీ ఆమోదాలు';
+
+  @override
+  String get trFilterLabel => 'స్థితి ఆధారంగా బదిలీలను ఫిల్టర్ చేయండి';
+
+  @override
+  String get trFilterAll => 'అన్నీ';
+
+  @override
+  String get trEmpty => 'ఈ ఫిల్టర్‌కు ఏ బదిలీలు సరిపోలలేదు.';
+
+  @override
+  String get trColTitle => 'శీర్షిక';
+
+  @override
+  String get trColStatus => 'స్థితి';
+
+  @override
+  String get trFieldTitle => 'బదిలీ పేరు';
+
+  @override
+  String get trFieldIssueDate => 'న రూపొందించబడింది';
+
+  @override
+  String get trFieldShipAt => 'లో రవాణా చేయబడింది';
+
+  @override
+  String get trStatusInProgress => 'ప్రోగ్రెస్‌లో ఉంది';
+
+  @override
+  String get trStatusChangesRequested => 'మార్పులు అభ్యర్థించబడ్డాయి';
+
+  @override
+  String get trStatusApproved => 'ఆమోదించబడింది';
+
+  @override
+  String get trStatusCompleted => 'Completed';
+
+  @override
+  String get trStatusRejected => 'తిరస్కరించబడింది';
+
+  @override
+  String get trApprove => 'ఆమోదించండి';
+
+  @override
+  String get trRequestChanges => 'మార్పులను అభ్యర్థించండి';
+
+  @override
+  String get trReject => 'తిరస్కరించు';
+
+  @override
+  String get trComplete => 'షిప్ చేయబడినట్లు గుర్తించండి (పూర్తయింది)';
+
+  @override
+  String get trCompleteHint =>
+      'ఆమోదించబడింది. వస్తువులు మూలాధార గిడ్డంగి నుండి నిష్క్రమించినప్పుడు, స్టాక్‌ను అప్‌డేట్ చేయడానికి బదిలీ పూర్తయినట్లు గుర్తు పెట్టండి.';
+
+  @override
+  String get trNoteLabel => 'గమనిక (మార్పులు లేదా తిరస్కరణకు అవసరం)';
+
+  @override
+  String get trNoteRequiredChanges => 'ఏవి సరిచేయాలో వివరించండి.';
+
+  @override
+  String get trNoteRequiredReject =>
+      'బదిలీని తిరస్కరించడానికి కారణాన్ని తెలియజేయండి.';
+
+  @override
+  String get trLastNote => 'చివరి గమనిక';
+
+  @override
+  String get trResubmitHint =>
+      'బదిలీని ఆమోదం కోసం తిరిగి పంపడానికి దాన్ని సవరించండి మరియు సేవ్ చేయండి.';
+
+  @override
+  String get trEventsHeading => 'చరిత్ర';
+
+  @override
+  String get trEventCreated => 'సృష్టించబడింది';
+
+  @override
+  String get trEventUpdated => 'ఎడిట్ చేయబడింది';
+
+  @override
+  String get trEventResubmitted => 'ఆమోదం కోసం మళ్లీ సమర్పించబడింది';
+
+  @override
+  String get trEventApproved => 'ఆమోదించబడింది';
+
+  @override
+  String get trEventChangesRequested => 'మార్పులు అభ్యర్థించబడ్డాయి';
+
+  @override
+  String get trEventRejected => 'తిరస్కరించబడింది';
+
+  @override
+  String get trEventCompleted => 'పూర్తయింది (స్టాక్ తరలించబడింది)';
+
+  @override
+  String get trSlipTitle => 'వేర్‌హౌస్ బదిలీ స్లిప్';
+
+  @override
+  String get trApprovedBy => 'న ఆమోదించబడింది';
+
+  @override
+  String get navDeliveryApprovals => 'డెలివరీ ఆమోదాలు';
+
+  @override
+  String get whFieldCode => 'వేర్‌హౌస్ కోడ్';
+
+  @override
+  String get whFieldCodeHint =>
+      'చిన్న ప్రత్యేక కోడ్, ఉదాహరణకు WH-001. ఒకదాన్ని రూపొందించడానికి ఖాళీగా ఉంచండి.';
+
+  @override
+  String get whFieldType => 'వేర్‌హౌస్ రకం';
+
+  @override
+  String get whFieldContactName => 'వ్యక్తిని సంప్రదించండి';
+
+  @override
+  String get whFieldContactPhone => 'సంప్రదింపు ఫోన్';
+
+  @override
+  String get whFieldNegative =>
+      'స్టాక్ ప్రతికూలంగా మారడానికి అనుమతించండి (షిప్‌మెంట్‌లు బ్లాక్ చేయబడవు)';
+
+  @override
+  String get whNegativeAllowed => 'ప్రతికూల స్టాక్ అనుమతించబడింది';
+
+  @override
+  String get whTypeOwn => 'సొంత గిడ్డంగి';
+
+  @override
+  String get whTypeWarehouseOnly => 'వేర్‌హౌస్ మాత్రమే';
+
+  @override
+  String get whTypeThirdParty => 'మూడవ పక్షం (3PL)';
+
+  @override
+  String get whTypeTransit => 'రవాణా / సరుకు';
+
+  @override
+  String get dlApprovalsTitle => 'డెలివరీ నోట్ ఆమోదాలు';
+
+  @override
+  String get dlNewOut => 'కొత్త అవుట్‌గోయింగ్ డెలివరీ నోట్';
+
+  @override
+  String get dlNewIn => 'కొత్త ఇన్‌కమింగ్ డెలివరీ నోట్';
+
+  @override
+  String get dlColDirection => 'Direction';
+
+  @override
+  String get dlDirOut => 'అవుట్‌గోయింగ్';
+
+  @override
+  String get dlDirIn => 'ఇన్‌కమింగ్';
+
+  @override
+  String get dlFormOut => 'అవుట్‌గోయింగ్ డెలివరీ నోట్';
+
+  @override
+  String get dlFormIn => 'ఇన్‌కమింగ్ డెలివరీ నోట్';
+
+  @override
+  String get dlSaveNew => 'డెలివరీ నోట్‌ను సేవ్ చేయండి';
+
+  @override
+  String get dlSaveEdit => 'మార్పులను సేవ్ చేయండి';
+
+  @override
+  String get dlCompletedHint => 'పూర్తయింది. స్టాక్ కదలికలు నమోదయ్యాయి.';
+
+  @override
+  String get dlCompleteHintOut =>
+      'ఆమోదించబడింది. వస్తువులు గిడ్డంగి నుండి నిష్క్రమించినప్పుడు, స్టాక్‌ను తగ్గించడానికి నోట్ పూర్తయినట్లు గుర్తు పెట్టండి.';
+
+  @override
+  String get dlCompleteHintIn =>
+      'ఆమోదించబడింది. వస్తువులు వచ్చినప్పుడు, స్టాక్‌ని జోడించడానికి నోట్ పూర్తయినట్లు గుర్తు పెట్టండి.';
+
+  @override
+  String get dlCompleteOut => 'షిప్ చేయబడినట్లు గుర్తించండి (పూర్తయింది)';
+
+  @override
+  String get dlCompleteIn => 'అందుకున్నట్లు గుర్తించండి (పూర్తయింది)';
+
+  @override
+  String get dlSlipTitle => 'డెలివరీ నోట్';
+
+  @override
+  String get dlSignSender => 'పంపినవారు';
+
+  @override
+  String get dlSignReceiver => 'ద్వారా స్వీకరించబడింది';
+
+  @override
+  String get navGroupExpenses => 'ఖర్చులు';
+
+  @override
+  String get navGroupCash => 'నగదు';
+
+  @override
+  String get navStockCount => 'స్టాక్ కౌంట్';
+
+  @override
+  String get navExpenses => 'ఖర్చులు';
+
+  @override
+  String get navSuppliers => 'సరఫరాదారులు';
+
+  @override
+  String get navEmployees => 'ఉద్యోగులు';
+
+  @override
+  String get navExpenseReport => 'ఖర్చుల నివేదిక';
+
+  @override
+  String get navPaymentReport => 'చెల్లింపుల నివేదిక';
+
+  @override
+  String get navChecks => 'తనిఖీలు';
+
+  @override
+  String get navCashBankReport => 'నగదు & బ్యాంక్ నివేదిక';
+
+  @override
+  String get navCashFlow => 'నగదు ప్రవాహ నివేదిక';
+
+  @override
+  String get commonEdit => 'సవరించు';
+
+  @override
+  String get supTitle => 'సరఫరాదారులు';
+
+  @override
+  String get supSearch => 'పేరు, కంపెనీ లేదా EINని శోధించండి';
+
+  @override
+  String get supEdit => 'సవరించు సరఫరాదారు';
+
+  @override
+  String get supNew => 'కొత్త సరఫరాదారు';
+
+  @override
+  String get supName => 'పేరు';
+
+  @override
+  String get supCompanyName => 'కంపెనీ పేరు';
+
+  @override
+  String get supType => 'రకం';
+
+  @override
+  String get supTypeBusiness => 'వ్యాపారం';
+
+  @override
+  String get supTypeIndividual => 'వ్యక్తిగతం';
+
+  @override
+  String get supEin => 'EIN';
+
+  @override
+  String get supSsn => 'SSN';
+
+  @override
+  String get supEmail => 'ఇమెయిల్';
+
+  @override
+  String get supPhone => 'ఫోన్';
+
+  @override
+  String get supFax => 'ఫ్యాక్స్';
+
+  @override
+  String get supAddress => 'చిరునామా';
+
+  @override
+  String get supCity => 'నగరం';
+
+  @override
+  String get supState => 'రాష్ట్రం';
+
+  @override
+  String get supZip => 'ZIP';
+
+  @override
+  String get supRouting => 'రూటింగ్ నంబర్';
+
+  @override
+  String get supAccount => 'ఖాతా నంబర్';
+
+  @override
+  String get supCurrency => 'కరెన్సీ';
+
+  @override
+  String get supPriceList => 'ధర జాబితా';
+
+  @override
+  String get supPriceListBuy => 'కొనుగోలు (కొనుగోలు)';
+
+  @override
+  String get supPriceListSell => 'అమ్మకం (అమ్మకం)';
+
+  @override
+  String get supOpeningBalance => 'ఓపెనింగ్ బ్యాలెన్స్';
+
+  @override
+  String get supContacts => 'పరిచయాలు';
+
+  @override
+  String get supContactName => 'సంప్రదింపు పేరు';
+
+  @override
+  String get supAddContact => 'పరిచయాన్ని జోడించండి';
+
+  @override
+  String get supEmpty => 'ఇంకా సరఫరాదారులు లేరు.';
+
+  @override
+  String get empTitle => 'ఉద్యోగులు';
+
+  @override
+  String get empEdit => 'ఉద్యోగిని సవరించండి';
+
+  @override
+  String get empNew => 'కొత్త ఉద్యోగి';
+
+  @override
+  String get empFullName => 'పూర్తి పేరు';
+
+  @override
+  String get empEmail => 'ఇమెయిల్';
+
+  @override
+  String get empSsn => 'SSN';
+
+  @override
+  String get empSsnHint => 'చివరి 4 అంకెలు మాత్రమే నిల్వ చేయబడతాయి.';
+
+  @override
+  String get empRouting => 'రూటింగ్ నంబర్';
+
+  @override
+  String get empAccount => 'ఖాతా నంబర్';
+
+  @override
+  String get empCategory => 'వర్గం';
+
+  @override
+  String get empActive => 'చురుకుగా';
+
+  @override
+  String get empInactive => 'క్రియారహితం';
+
+  @override
+  String get empEmpty => 'ఇంకా ఉద్యోగులు లేరు.';
+
+  @override
+  String get expTitle => 'ఖర్చులు';
+
+  @override
+  String get expNew => 'కొత్త ఖర్చు';
+
+  @override
+  String get expEdit => 'ఎడిట్ ఖర్చు';
+
+  @override
+  String get expFilter => 'చెల్లింపు స్థితి ద్వారా ఫిల్టర్ చేయండి';
+
+  @override
+  String get expFilterAll => 'అన్నీ';
+
+  @override
+  String get expTitleField => 'శీర్షిక';
+
+  @override
+  String get expSupplier => 'సరఫరాదారు';
+
+  @override
+  String get expEmployee => 'ఉద్యోగి (జేబు నుండి చెల్లించబడుతుంది)';
+
+  @override
+  String get expCategory => 'వర్గం';
+
+  @override
+  String get expTags => 'ట్యాగ్‌లు';
+
+  @override
+  String get expDate => 'ఖర్చు తేదీ';
+
+  @override
+  String get expDueDate => 'గడువు తేదీ';
+
+  @override
+  String get expTotalWithTax => 'మొత్తం (పన్ను సహా)';
+
+  @override
+  String get expTaxRate => 'అమ్మకపు పన్ను రేటు %';
+
+  @override
+  String expPreview(String subtotal, String tax) {
+    return 'ఉపమొత్తం $subtotal · పన్ను $tax';
+  }
+
+  @override
+  String get expPaymentStatus => 'చెల్లింపు స్థితి';
+
+  @override
+  String get expPayAccount => 'ఖాతా నుండి చెల్లించబడింది';
+
+  @override
+  String get expPayMethod => 'పద్ధతి';
+
+  @override
+  String get expPayDate => 'చెల్లింపు తేదీ';
+
+  @override
+  String get expPayAmount => 'Amount';
+
+  @override
+  String get expRecordPayment => 'రికార్డ్ చెల్లింపు';
+
+  @override
+  String get expNumber => 'సం.';
+
+  @override
+  String get expPayee => 'సప్లయర్ / ఉద్యోగి';
+
+  @override
+  String get expStatus => 'స్థితి';
+
+  @override
+  String get expTotal => 'మొత్తం';
+
+  @override
+  String get expOpen => 'ఓపెన్ మొత్తం';
+
+  @override
+  String get expSubtotal => 'ఉపమొత్తం';
+
+  @override
+  String get expTax => 'అమ్మకం పన్ను';
+
+  @override
+  String get expPayments => 'చెల్లింపులు';
+
+  @override
+  String get expNoPayments => 'ఇంకా చెల్లింపులు లేవు.';
+
+  @override
+  String get expEmpty => 'ఈ వీక్షణలో ఖర్చులు లేవు.';
+
+  @override
+  String get expStatusUnpaid => 'చెల్లించాలి';
+
+  @override
+  String get expStatusPaid => 'చెల్లించబడింది';
+
+  @override
+  String get expStatusEmployeePaid => 'ఉద్యోగి ద్వారా చెల్లించబడింది';
+
+  @override
+  String get chkTitle => 'తనిఖీలు';
+
+  @override
+  String get chkDirection => 'Direction';
+
+  @override
+  String get chkDirReceived => 'అందుకుంది';
+
+  @override
+  String get chkDirIssued => 'జారీ చేయబడింది';
+
+  @override
+  String get chkNumber => 'చెక్ నెం.';
+
+  @override
+  String get chkBank => 'బ్యాంక్';
+
+  @override
+  String get chkFrom => 'నుండి స్వీకరించబడింది';
+
+  @override
+  String get chkTo => 'కి జారీ చేయబడింది';
+
+  @override
+  String get chkAmount => 'Amount';
+
+  @override
+  String get chkDueDate => 'గడువు తేదీ';
+
+  @override
+  String get chkAccount => 'ఖాతా';
+
+  @override
+  String get chkAdd => 'చెక్‌ని జోడించండి';
+
+  @override
+  String get chkStatus => 'స్థితి';
+
+  @override
+  String get chkActions => 'చర్యలు';
+
+  @override
+  String get chkClear => 'క్లియర్';
+
+  @override
+  String get chkBounce => 'బౌన్స్ అయింది';
+
+  @override
+  String get chkChooseAccount => 'చెక్ క్లియర్ అయ్యే నగదు ఖాతాను ఎంచుకోండి.';
+
+  @override
+  String get chkEmpty => 'ఈ వీక్షణలో తనిఖీలు లేవు.';
+
+  @override
+  String get chkStatusPending => 'Pending';
+
+  @override
+  String get chkStatusCleared => 'క్లియర్ చేయబడింది';
+
+  @override
+  String get chkStatusBounced => 'బౌన్స్ అయింది';
+
+  @override
+  String get cashMovementsTitle => 'మాన్యువల్ నగదు కదలికలు';
+
+  @override
+  String get cashAccount => 'ఖాతా';
+
+  @override
+  String get cashDirection => 'Direction';
+
+  @override
+  String get cashDirIn => 'In';
+
+  @override
+  String get cashDirOut => 'అవుట్';
+
+  @override
+  String get cashAmount => 'Amount';
+
+  @override
+  String get cashDate => 'తేదీ';
+
+  @override
+  String get cashDescription => 'వివరణ';
+
+  @override
+  String get cashAddMovement => 'కదలికను జోడించండి';
+
+  @override
+  String get cashNoMovements => 'ఈ ఖాతా కోసం కదలికలు లేవు.';
+
+  @override
+  String get rptExpenseTitle => 'ఖర్చుల నివేదిక';
+
+  @override
+  String get rptPaymentTitle => 'చెల్లింపుల నివేదిక';
+
+  @override
+  String get rptCashBankTitle => 'నగదు & బ్యాంక్ నివేదిక';
+
+  @override
+  String get rptCashFlowTitle => 'నగదు ప్రవాహ సూచన';
+
+  @override
+  String get rptCashFlowMode => 'సూచన కాలం';
+
+  @override
+  String get rptCategory => 'వర్గం';
+
+  @override
+  String get rptCount => 'గణన';
+
+  @override
+  String get rptPaid => 'చెల్లించబడింది';
+
+  @override
+  String get rptOpen => 'Open';
+
+  @override
+  String get rptTotal => 'మొత్తం';
+
+  @override
+  String get rptTotalPaid => 'మొత్తం చెల్లించబడింది';
+
+  @override
+  String get rptMethod => 'పద్ధతి';
+
+  @override
+  String get rptInflow => 'ప్రవాహం';
+
+  @override
+  String get rptOutflow => 'అవుట్‌ఫ్లో';
+
+  @override
+  String get rptNet => 'Net\nకోట్ కరెన్సీ యొక్క 1 యూనిట్‌కు ⟦4⟧USD';
+
+  @override
+  String get rptEmpty => 'ఈ కాలానికి డేటా లేదు.';
+
+  @override
+  String get rptTodayBalance => 'ఈరోజు బ్యాలెన్స్';
+
+  @override
+  String get rptOverdueReceipts => 'గడువు ముగిసిన రసీదులు';
+
+  @override
+  String get rptOverduePayments => 'మీరిన చెల్లింపులు';
+
+  @override
+  String get rptTwelveWeeks => '12 వారాలు';
+
+  @override
+  String get rptTwelveMonths => '12 నెలలు';
+
+  @override
+  String get rptPeriod => 'కాలం';
+
+  @override
+  String get rptReceipts => 'రసీదులు';
+
+  @override
+  String get rptPayments => 'చెల్లింపులు';
+
+  @override
+  String get rptClosing => 'క్లోజింగ్ బ్యాలెన్స్';
+
+  @override
+  String get scTitle => 'స్టాక్ కౌంట్';
+
+  @override
+  String get scWarehouse => 'వేర్‌హౌస్';
+
+  @override
+  String get scNote => 'కౌంట్ నోట్ (ఐచ్ఛికం)';
+
+  @override
+  String get scSave => 'సేవ్ కౌంట్';
+
+  @override
+  String get scSystem => 'సిస్టమ్ qty';
+
+  @override
+  String get scCounted => 'గణించబడిన qty';
+
+  @override
+  String get scDifference => 'భేదం';
+
+  @override
+  String get scEmpty => 'ట్రాక్ చేయబడిన ఉత్పత్తులు లేవు.';
+
+  @override
+  String scSaved(String lines, String net) {
+    return 'కౌంట్ సేవ్ చేయబడింది: $lines సర్దుబాటు చేసిన లైన్(లు), నికర మార్పు $net.';
+  }
+
+  @override
+  String get pdOpen => 'వివరాలు';
+
+  @override
+  String get pdTabStock => 'స్టాక్ చరిత్ర';
+
+  @override
+  String get pdTabPrices => 'ధర చరిత్ర';
+
+  @override
+  String get pdTabSales => 'అమ్మకాలు';
+
+  @override
+  String get pdTabPurchases => 'కొనుగోళ్లు';
+
+  @override
+  String get pdWhen => 'తేదీ';
+
+  @override
+  String get pdWarehouse => 'వేర్‌హౌస్';
+
+  @override
+  String get pdType => 'రకం';
+
+  @override
+  String get pdQuantity => 'పరిమాణం';
+
+  @override
+  String get pdReference => 'Reference';
+
+  @override
+  String get pdBy => 'ద్వారా';
+
+  @override
+  String get pdInvoice => 'ఇన్వాయిస్';
+
+  @override
+  String get pdUnitPrice => 'యూనిట్ ధర';
+
+  @override
+  String get pdAmount => 'Amount';
+
+  @override
+  String get pdDeliveryNote => 'డెలివరీ నోట్';
+
+  @override
+  String get pdCounterparty => 'కౌంటర్పార్టీ';
+
+  @override
+  String get pdEmpty => 'ఇంకా చరిత్ర లేదు.';
+
+  @override
+  String get quoteFormUsdPerUnit => 'USD';
+
+  @override
+  String get authEmailInvalid =>
+      'Enter a valid email address, for example name@example.com.';
+
+  @override
+  String get authNameShort => 'Use at least 2 characters.';
+
+  @override
+  String get authPhoneInvalid => 'Enter a valid 10-digit US mobile number.';
+
+  @override
+  String get authPasswordRules =>
+      'Password must have at least 8 characters, with an uppercase letter, a lowercase letter and a number.';
+
+  @override
+  String get authRuleLength => 'At least 8 characters';
+
+  @override
+  String get authRuleUpper => 'One uppercase letter';
+
+  @override
+  String get authRuleLower => 'One lowercase letter';
+
+  @override
+  String get authRuleDigit => 'One number';
+
+  @override
+  String get authVerifyTitle => 'Verify your contact details';
+
+  @override
+  String get authVerifySub =>
+      'We send a 6-digit code to your email and to your mobile. Enter each code to continue.';
+
+  @override
+  String get authVerifyEmailLabel => 'Email';
+
+  @override
+  String get authVerifySmsLabel => 'Mobile';
+
+  @override
+  String get authVerifySendEmail => 'Send email code';
+
+  @override
+  String get authVerifySendSms => 'Send SMS code';
+
+  @override
+  String get authVerifyResend => 'Send a new code';
+
+  @override
+  String get authVerifyCode => '6-digit code';
+
+  @override
+  String get authVerifyConfirm => 'Verify';
+
+  @override
+  String get authVerifySent => 'Code sent. It expires in 10 minutes.';
+
+  @override
+  String get authVerifyNotDelivered =>
+      'We could not deliver the code right now. Try again in a few minutes.';
+
+  @override
+  String get authVerifyWrongCode =>
+      'The code is wrong or has expired. Request a new one.';
+
+  @override
+  String get authVerifyDone => 'Verified';
+
+  @override
+  String get authVerifyContinue => 'Continue';
+
+  @override
+  String get authVerifyNeedBoth =>
+      'Verify both your email and mobile to continue.';
+
+  @override
+  String get authRuleMatch => 'Passwords match';
 }

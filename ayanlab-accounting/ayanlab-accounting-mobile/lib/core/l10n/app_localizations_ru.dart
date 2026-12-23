@@ -1174,4 +1174,1149 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get authPendingAccess =>
       'К вашей учетной записи пока нет доступа. Попросите администратора вашей организации назначить роль.';
+
+  @override
+  String get customersColCompany => 'Компания';
+
+  @override
+  String get customersColTaxId => 'EIN/SSN';
+
+  @override
+  String get customersColCurrency => 'Валюта';
+
+  @override
+  String get quotesConvertUsdOnly =>
+      'На данный момент конвертировать можно только котировки долларов США.';
+
+  @override
+  String get quoteFormNamePlaceholder => 'напр. Стоимость годовой лицензии';
+
+  @override
+  String get quoteFormCustomer => 'Клиент';
+
+  @override
+  String get quoteFormCustomerPlaceholder =>
+      'Введите не менее 3 букв для поиска клиентов.';
+
+  @override
+  String get quoteFormCustomerHint =>
+      'Поиск по имени, компании, адресу электронной почты или налоговому идентификатору.';
+
+  @override
+  String get quoteFormTypeMore => 'Введите не менее 3 букв для поиска.';
+
+  @override
+  String get quoteFormNoMatch =>
+      'Нет подходящего клиента. Добавьте новый из панели.';
+
+  @override
+  String get quoteFormAddNewCustomer => 'Добавить нового клиента';
+
+  @override
+  String get quoteFormChangeCustomer => 'Изменить';
+
+  @override
+  String get quoteFormTerms => 'Условия';
+
+  @override
+  String get quoteFormTermSameDay => 'В тот же день';
+
+  @override
+  String quoteFormTermDays(String days) {
+    return 'Сеть $days';
+  }
+
+  @override
+  String get quoteFormCurrency => 'Валюта';
+
+  @override
+  String get quoteFormChangeCurrency => 'Изменить валюту';
+
+  @override
+  String quoteFormExchangeRate(String code) {
+    return 'Курс обмена (долларов США за 1 $code)';
+  }
+
+  @override
+  String get quoteFormNeedRate => 'Введите курс обмена этой валюты.';
+
+  @override
+  String get quoteFormConditionsPlaceholder =>
+      'Срок действия, условия оплаты и другие примечания для клиента.';
+
+  @override
+  String get quoteFormColAmount => 'Amount';
+
+  @override
+  String get quoteFormSubtotal => 'Промежуточный итог';
+
+  @override
+  String get quoteFormTaxNote =>
+      'Налог с продаж (рассчитывается при сохранении)';
+
+  @override
+  String get quoteFormUsdEquivalent => 'эквивалент долларов США';
+
+  @override
+  String get customerDrawerTitle => 'Добавить информацию о клиенте';
+
+  @override
+  String get customerDrawerType => 'Тип';
+
+  @override
+  String get customerDrawerTypeBusiness => 'Бизнес';
+
+  @override
+  String get customerDrawerTypeIndividual => 'Индивидуальный';
+
+  @override
+  String get customerDrawerTypeBusinessNote =>
+      'Включает ООО, корпорации, товарищества и все другие компании.';
+
+  @override
+  String get customerDrawerTypeIndividualNote =>
+      'Лицо, действующее от своего имени.';
+
+  @override
+  String get customerDrawerTaxIdEin => 'ЭИН';
+
+  @override
+  String get customerDrawerTaxIdSsn => 'ССН';
+
+  @override
+  String get customerDrawerTaxIdInvalid => 'Введите 9 цифр.';
+
+  @override
+  String get customerDrawerCompanyName => 'Название компании';
+
+  @override
+  String get customerDrawerShortName => 'Отображаемое имя';
+
+  @override
+  String get customerDrawerFullName => 'Полное имя';
+
+  @override
+  String get customerDrawerPhone => 'Телефон';
+
+  @override
+  String get customerDrawerEmail => 'Электронная почта';
+
+  @override
+  String get customerDrawerAddress => 'Адрес';
+
+  @override
+  String get customerDrawerForeignAddress =>
+      'Адрес находится за пределами США.';
+
+  @override
+  String get customerDrawerZip => 'Почтовый индекс';
+
+  @override
+  String get customerDrawerCity => 'Город';
+
+  @override
+  String get customerDrawerStateCounty => 'Штат, округ';
+
+  @override
+  String get customerDrawerState => 'Государство';
+
+  @override
+  String get customerDrawerCounty => 'Округ';
+
+  @override
+  String get customerDrawerExemption =>
+      'Свидетельство об освобождении от налога с продаж';
+
+  @override
+  String get customerDrawerCurrency => 'Валюта';
+
+  @override
+  String get customerDrawerRateType => 'Курс обмена';
+
+  @override
+  String get customerDrawerRateBuy => 'Купить';
+
+  @override
+  String get customerDrawerRateSell => 'Продать';
+
+  @override
+  String get customerDrawerOk => 'ОК';
+
+  @override
+  String get commonLoading => 'Загрузка…';
+
+  @override
+  String get navTransferApprovals => 'Одобрение передачи';
+
+  @override
+  String get whTitle => 'Склады';
+
+  @override
+  String get whAdd => 'Добавить склад';
+
+  @override
+  String get whSearch => 'Поиск по имени или адресу';
+
+  @override
+  String get whColName => 'Склад';
+
+  @override
+  String get whColAddress => 'Адрес';
+
+  @override
+  String get whColProducts => 'Продукты';
+
+  @override
+  String get whColUnits => 'Единиц в наличии';
+
+  @override
+  String get whColValue => 'Продажная стоимость (без налога)';
+
+  @override
+  String get whEmpty => 'Складов пока нет.';
+
+  @override
+  String get whNoMatch => 'Нет складов, соответствующих вашему запросу.';
+
+  @override
+  String get whDefaultBadge => 'По умолчанию';
+
+  @override
+  String get whInactiveBadge => 'Неактивный';
+
+  @override
+  String get whNewTitle => 'Новый склад';
+
+  @override
+  String get whEditTitle => 'Редактировать склад';
+
+  @override
+  String get whEdit => 'Редактировать';
+
+  @override
+  String get whBack => 'Назад';
+
+  @override
+  String get whCancel => 'Отмена';
+
+  @override
+  String get whSave => 'Сохранять';
+
+  @override
+  String get whSectionInfo => 'Склад';
+
+  @override
+  String get whFieldName => 'Официальное название';
+
+  @override
+  String get whFieldDisplayName => 'Отображаемое имя';
+
+  @override
+  String get whFieldDisplayHint =>
+      'Показаны в списках. Оставьте пустым, чтобы использовать официальное название.';
+
+  @override
+  String get whSectionAddress => 'Адрес';
+
+  @override
+  String get whSearchLabel => 'Поиск адреса (Google)';
+
+  @override
+  String get whSearchPlaceholder => 'Начните вводить адрес…';
+
+  @override
+  String get whSearchHint =>
+      'Введите не менее 3 символов. Выберите результат, чтобы заполнить поля адреса.';
+
+  @override
+  String get whFieldAddress1 => 'Адресная строка 1';
+
+  @override
+  String get whFieldAddress2 => 'Адресная строка 2';
+
+  @override
+  String get whFieldAddress2Hint => 'Номер, этаж, люкс и т. д.';
+
+  @override
+  String get whFieldCity => 'Город';
+
+  @override
+  String get whFieldState => 'Государство';
+
+  @override
+  String get whFieldZip => 'Почтовый индекс';
+
+  @override
+  String get whSectionMore => 'Информация о складе';
+
+  @override
+  String get whFieldDescription => 'Описание';
+
+  @override
+  String get whFieldDefault =>
+      'Склад по умолчанию (используется, когда у транзакции нет склада)';
+
+  @override
+  String get whFieldActive => 'Активный';
+
+  @override
+  String get whAddressHeading => 'Адрес';
+
+  @override
+  String get whNoAddress => 'Нет адреса в деле.';
+
+  @override
+  String get whTabProducts => 'Продукты';
+
+  @override
+  String get whTabHistory => 'История акций';
+
+  @override
+  String get whColProduct => 'Название продукта';
+
+  @override
+  String get whColOnHand => 'Количество на складе';
+
+  @override
+  String get whColCost => 'Покупка (без налога)';
+
+  @override
+  String get whColSale => 'Распродажа (без налога)';
+
+  @override
+  String get whProductsEmpty => 'На этом складе нет товаров.';
+
+  @override
+  String get whColDate => 'Дата';
+
+  @override
+  String get whColMovement => 'Движение';
+
+  @override
+  String get whColQuantity => 'Количество';
+
+  @override
+  String get whColReference => 'Reference';
+
+  @override
+  String get whHistoryEmpty => 'Движения акций пока нет.';
+
+  @override
+  String get trNew => 'Новый трансфер';
+
+  @override
+  String get trNewTitle => 'Новый складской перенос';
+
+  @override
+  String get trEditTitle => 'Редактировать складской перенос';
+
+  @override
+  String get trBack => 'Назад';
+
+  @override
+  String get trEdit => 'Редактировать';
+
+  @override
+  String get trPrint => 'Распечатать';
+
+  @override
+  String get trSaveNew => 'Сохранить передачу';
+
+  @override
+  String get trSaveEdit => 'Сохранить изменения';
+
+  @override
+  String get trApprovalsTitle => 'Одобрение передачи';
+
+  @override
+  String get trFilterLabel => 'Фильтрация переводов по статусу';
+
+  @override
+  String get trFilterAll => 'Все';
+
+  @override
+  String get trEmpty => 'Нет трансферов, соответствующих этому фильтру.';
+
+  @override
+  String get trColTitle => 'Название';
+
+  @override
+  String get trColStatus => 'Статус';
+
+  @override
+  String get trFieldTitle => 'Имя передачи';
+
+  @override
+  String get trFieldIssueDate => 'Создано';
+
+  @override
+  String get trFieldShipAt => 'Доставка в';
+
+  @override
+  String get trStatusInProgress => 'В процессе';
+
+  @override
+  String get trStatusChangesRequested => 'Запрошены изменения';
+
+  @override
+  String get trStatusApproved => 'Одобрено';
+
+  @override
+  String get trStatusCompleted => 'Completed';
+
+  @override
+  String get trStatusRejected => 'Отклонено';
+
+  @override
+  String get trApprove => 'Одобрить';
+
+  @override
+  String get trRequestChanges => 'Запросить изменения';
+
+  @override
+  String get trReject => 'Отклонить';
+
+  @override
+  String get trComplete => 'Отметить как отгруженное (завершено)';
+
+  @override
+  String get trCompleteHint =>
+      'Одобрено. Когда товары покинут исходный склад, отметьте перемещение как завершенное, чтобы обновить запасы.';
+
+  @override
+  String get trNoteLabel =>
+      'Примечание (обязательно для внесения изменений или отклонения)';
+
+  @override
+  String get trNoteRequiredChanges => 'Опишите, что необходимо исправить.';
+
+  @override
+  String get trNoteRequiredReject => 'Укажите причину отклонения перевода.';
+
+  @override
+  String get trLastNote => 'Последнее примечание.';
+
+  @override
+  String get trResubmitHint =>
+      'Отредактируйте и сохраните перевод, чтобы отправить его обратно на утверждение.';
+
+  @override
+  String get trEventsHeading => 'История';
+
+  @override
+  String get trEventCreated => 'Созданный';
+
+  @override
+  String get trEventUpdated => 'Отредактировано';
+
+  @override
+  String get trEventResubmitted => 'Повторно отправлено на утверждение';
+
+  @override
+  String get trEventApproved => 'Одобрено';
+
+  @override
+  String get trEventChangesRequested => 'Запрошены изменения';
+
+  @override
+  String get trEventRejected => 'Отклонено';
+
+  @override
+  String get trEventCompleted => 'Завершено (запас перемещен)';
+
+  @override
+  String get trSlipTitle => 'Накладная на складскую передачу';
+
+  @override
+  String get trApprovedBy => 'Утверждено';
+
+  @override
+  String get navDeliveryApprovals => 'Одобрения доставки';
+
+  @override
+  String get whFieldCode => 'Код склада';
+
+  @override
+  String get whFieldCodeHint =>
+      'Короткий уникальный код, например WH-001. Оставьте пустым, чтобы создать его.';
+
+  @override
+  String get whFieldType => 'Тип склада';
+
+  @override
+  String get whFieldContactName => 'Контактное лицо';
+
+  @override
+  String get whFieldContactPhone => 'Контактный телефон';
+
+  @override
+  String get whFieldNegative =>
+      'Разрешить снижение запасов до отрицательного значения (отгрузки не блокируются)';
+
+  @override
+  String get whNegativeAllowed => 'Допускаются отрицательные запасы';
+
+  @override
+  String get whTypeOwn => 'Собственный склад';
+
+  @override
+  String get whTypeWarehouseOnly => 'Только склад';
+
+  @override
+  String get whTypeThirdParty => 'Сторонние (3PL)';
+
+  @override
+  String get whTypeTransit => 'Транзит/отправка';
+
+  @override
+  String get dlApprovalsTitle => 'Утверждение накладной';
+
+  @override
+  String get dlNewOut => 'Новая исходящая накладная';
+
+  @override
+  String get dlNewIn => 'Новая входящая накладная';
+
+  @override
+  String get dlColDirection => 'Direction';
+
+  @override
+  String get dlDirOut => 'Исходящие';
+
+  @override
+  String get dlDirIn => 'Входящие';
+
+  @override
+  String get dlFormOut => 'Исходящая накладная';
+
+  @override
+  String get dlFormIn => 'Входящая накладная';
+
+  @override
+  String get dlSaveNew => 'Сохранить накладную.';
+
+  @override
+  String get dlSaveEdit => 'Сохранить изменения';
+
+  @override
+  String get dlCompletedHint => 'Завершено. Движение запасов зафиксировано.';
+
+  @override
+  String get dlCompleteHintOut =>
+      'Одобрено. Когда товары покинут склад, отметьте записку завершенной, чтобы уменьшить запасы.';
+
+  @override
+  String get dlCompleteHintIn =>
+      'Одобрено. Когда товар будет доставлен, отметьте примечание завершенным, чтобы добавить товар на склад.';
+
+  @override
+  String get dlCompleteOut => 'Отметить как отгруженное (завершено)';
+
+  @override
+  String get dlCompleteIn => 'Отметить как полученное (завершенное)';
+
+  @override
+  String get dlSlipTitle => 'Накладная';
+
+  @override
+  String get dlSignSender => 'Отправлено';
+
+  @override
+  String get dlSignReceiver => 'Получено';
+
+  @override
+  String get navGroupExpenses => 'Расходы';
+
+  @override
+  String get navGroupCash => 'Наличные';
+
+  @override
+  String get navStockCount => 'Количество запасов';
+
+  @override
+  String get navExpenses => 'Расходы';
+
+  @override
+  String get navSuppliers => 'Поставщики';
+
+  @override
+  String get navEmployees => 'Сотрудники';
+
+  @override
+  String get navExpenseReport => 'Отчет о расходах';
+
+  @override
+  String get navPaymentReport => 'Отчет о платежах';
+
+  @override
+  String get navChecks => 'Проверки';
+
+  @override
+  String get navCashBankReport => 'Кассовый и банковский отчет';
+
+  @override
+  String get navCashFlow => 'Отчет о движении денежных средств';
+
+  @override
+  String get commonEdit => 'Редактировать';
+
+  @override
+  String get supTitle => 'Поставщики';
+
+  @override
+  String get supSearch => 'Искать имя, компанию или EIN';
+
+  @override
+  String get supEdit => 'Редактировать поставщика';
+
+  @override
+  String get supNew => 'Новый поставщик';
+
+  @override
+  String get supName => 'Имя';
+
+  @override
+  String get supCompanyName => 'Название компании';
+
+  @override
+  String get supType => 'Тип';
+
+  @override
+  String get supTypeBusiness => 'Бизнес';
+
+  @override
+  String get supTypeIndividual => 'Индивидуальный';
+
+  @override
+  String get supEin => 'ЭИН';
+
+  @override
+  String get supSsn => 'ССН';
+
+  @override
+  String get supEmail => 'Электронная почта';
+
+  @override
+  String get supPhone => 'Телефон';
+
+  @override
+  String get supFax => 'Факс';
+
+  @override
+  String get supAddress => 'Адрес';
+
+  @override
+  String get supCity => 'Город';
+
+  @override
+  String get supState => 'Государство';
+
+  @override
+  String get supZip => 'Почтовый индекс';
+
+  @override
+  String get supRouting => 'Номер маршрута';
+
+  @override
+  String get supAccount => 'Номер счета';
+
+  @override
+  String get supCurrency => 'Валюта';
+
+  @override
+  String get supPriceList => 'Прайс-лист';
+
+  @override
+  String get supPriceListBuy => 'Купить (КУПИТЬ)';
+
+  @override
+  String get supPriceListSell => 'Распродажа (ПРОДАТЬ)';
+
+  @override
+  String get supOpeningBalance => 'Вступительный баланс';
+
+  @override
+  String get supContacts => 'Контакты';
+
+  @override
+  String get supContactName => 'Имя контактного лица';
+
+  @override
+  String get supAddContact => 'Добавить контакт';
+
+  @override
+  String get supEmpty => 'Поставщиков пока нет.';
+
+  @override
+  String get empTitle => 'Сотрудники';
+
+  @override
+  String get empEdit => 'Редактировать сотрудника';
+
+  @override
+  String get empNew => 'Новый сотрудник';
+
+  @override
+  String get empFullName => 'Полное имя';
+
+  @override
+  String get empEmail => 'Электронная почта';
+
+  @override
+  String get empSsn => 'ССН';
+
+  @override
+  String get empSsnHint => 'Сохраняются только последние 4 цифры.';
+
+  @override
+  String get empRouting => 'Номер маршрута';
+
+  @override
+  String get empAccount => 'Номер счета';
+
+  @override
+  String get empCategory => 'Категория';
+
+  @override
+  String get empActive => 'Активный';
+
+  @override
+  String get empInactive => 'неактивный';
+
+  @override
+  String get empEmpty => 'Сотрудников пока нет.';
+
+  @override
+  String get expTitle => 'Расходы';
+
+  @override
+  String get expNew => 'Новый расход';
+
+  @override
+  String get expEdit => 'Редактировать расходы';
+
+  @override
+  String get expFilter => 'Фильтр по статусу платежа';
+
+  @override
+  String get expFilterAll => 'Все';
+
+  @override
+  String get expTitleField => 'Название';
+
+  @override
+  String get expSupplier => 'Поставщик';
+
+  @override
+  String get expEmployee => 'Сотрудник (оплачивается из кармана)';
+
+  @override
+  String get expCategory => 'Категория';
+
+  @override
+  String get expTags => 'Теги';
+
+  @override
+  String get expDate => 'Дата расходов';
+
+  @override
+  String get expDueDate => 'Срок сдачи';
+
+  @override
+  String get expTotalWithTax => 'Всего (включая налоги)';
+
+  @override
+  String get expTaxRate => 'Ставка налога с продаж %';
+
+  @override
+  String expPreview(String subtotal, String tax) {
+    return 'Промежуточный итог $subtotal · Налог $tax';
+  }
+
+  @override
+  String get expPaymentStatus => 'Статус платежа';
+
+  @override
+  String get expPayAccount => 'Оплачивается со счета';
+
+  @override
+  String get expPayMethod => 'Метод';
+
+  @override
+  String get expPayDate => 'Дата платежа';
+
+  @override
+  String get expPayAmount => 'Amount';
+
+  @override
+  String get expRecordPayment => 'Записать платеж';
+
+  @override
+  String get expNumber => 'Нет.';
+
+  @override
+  String get expPayee => 'Поставщик/сотрудник';
+
+  @override
+  String get expStatus => 'Статус';
+
+  @override
+  String get expTotal => 'Всего';
+
+  @override
+  String get expOpen => 'Открытая сумма';
+
+  @override
+  String get expSubtotal => 'Промежуточный итог';
+
+  @override
+  String get expTax => 'Налог с продаж';
+
+  @override
+  String get expPayments => 'Платежи';
+
+  @override
+  String get expNoPayments => 'Выплат пока нет.';
+
+  @override
+  String get expEmpty => 'В этом виде расходов нет.';
+
+  @override
+  String get expStatusUnpaid => 'Оплатить';
+
+  @override
+  String get expStatusPaid => 'Платный';
+
+  @override
+  String get expStatusEmployeePaid => 'Оплачивается сотрудником';
+
+  @override
+  String get chkTitle => 'Проверки';
+
+  @override
+  String get chkDirection => 'Direction';
+
+  @override
+  String get chkDirReceived => 'Получено';
+
+  @override
+  String get chkDirIssued => 'Выпущено';
+
+  @override
+  String get chkNumber => 'Проверьте номер.';
+
+  @override
+  String get chkBank => 'Банк';
+
+  @override
+  String get chkFrom => 'Получено от';
+
+  @override
+  String get chkTo => 'Выдано';
+
+  @override
+  String get chkAmount => 'Amount';
+
+  @override
+  String get chkDueDate => 'Срок сдачи';
+
+  @override
+  String get chkAccount => 'Счет';
+
+  @override
+  String get chkAdd => 'Добавить чек';
+
+  @override
+  String get chkStatus => 'Статус';
+
+  @override
+  String get chkActions => 'Действия';
+
+  @override
+  String get chkClear => 'Очистить';
+
+  @override
+  String get chkBounce => 'Отскочил';
+
+  @override
+  String get chkChooseAccount =>
+      'Выберите денежный счет, на который будет зачислен чек.';
+
+  @override
+  String get chkEmpty => 'В этом представлении нет проверок.';
+
+  @override
+  String get chkStatusPending => 'Pending';
+
+  @override
+  String get chkStatusCleared => 'Очищено';
+
+  @override
+  String get chkStatusBounced => 'Отскочил';
+
+  @override
+  String get cashMovementsTitle => 'Ручное движение денежных средств';
+
+  @override
+  String get cashAccount => 'Счет';
+
+  @override
+  String get cashDirection => 'Direction';
+
+  @override
+  String get cashDirIn => 'В';
+
+  @override
+  String get cashDirOut => 'Выход';
+
+  @override
+  String get cashAmount => 'Amount';
+
+  @override
+  String get cashDate => 'Дата';
+
+  @override
+  String get cashDescription => 'Описание';
+
+  @override
+  String get cashAddMovement => 'Добавить движение';
+
+  @override
+  String get cashNoMovements => 'Движения по этому аккаунту отсутствуют.';
+
+  @override
+  String get rptExpenseTitle => 'Отчет о расходах';
+
+  @override
+  String get rptPaymentTitle => 'Отчет о платежах';
+
+  @override
+  String get rptCashBankTitle => 'Кассовый и банковский отчет';
+
+  @override
+  String get rptCashFlowTitle => 'Прогноз движения денежных средств';
+
+  @override
+  String get rptCashFlowMode => 'Период прогноза';
+
+  @override
+  String get rptCategory => 'Категория';
+
+  @override
+  String get rptCount => 'Счет';
+
+  @override
+  String get rptPaid => 'Платный';
+
+  @override
+  String get rptOpen => 'Open';
+
+  @override
+  String get rptTotal => 'Всего';
+
+  @override
+  String get rptTotalPaid => 'Всего оплачено';
+
+  @override
+  String get rptMethod => 'Метод';
+
+  @override
+  String get rptInflow => 'Приток';
+
+  @override
+  String get rptOutflow => 'Отток';
+
+  @override
+  String get rptNet => 'Сеть';
+
+  @override
+  String get rptEmpty => 'Нет данных за этот период.';
+
+  @override
+  String get rptTodayBalance => 'Баланс сегодня';
+
+  @override
+  String get rptOverdueReceipts => 'Просроченные поступления';
+
+  @override
+  String get rptOverduePayments => 'Просроченные платежи';
+
+  @override
+  String get rptTwelveWeeks => '12 недель';
+
+  @override
+  String get rptTwelveMonths => '12 месяцев';
+
+  @override
+  String get rptPeriod => 'Период';
+
+  @override
+  String get rptReceipts => 'Квитанции';
+
+  @override
+  String get rptPayments => 'Платежи';
+
+  @override
+  String get rptClosing => 'Итоговый баланс';
+
+  @override
+  String get scTitle => 'Количество запасов';
+
+  @override
+  String get scWarehouse => 'Склад';
+
+  @override
+  String get scNote => 'Счетная запись (необязательно)';
+
+  @override
+  String get scSave => 'Счетчик сохранений';
+
+  @override
+  String get scSystem => 'Кол-во системы';
+
+  @override
+  String get scCounted => 'Подсчитанное количество';
+
+  @override
+  String get scDifference => 'Разница';
+
+  @override
+  String get scEmpty => 'Нет отслеживаемых товаров.';
+
+  @override
+  String scSaved(String lines, String net) {
+    return 'Количество сохранено: $lines скорректированные строки, чистое изменение $net.';
+  }
+
+  @override
+  String get pdOpen => 'Подробности';
+
+  @override
+  String get pdTabStock => 'История акций';
+
+  @override
+  String get pdTabPrices => 'История цен';
+
+  @override
+  String get pdTabSales => 'Продажи';
+
+  @override
+  String get pdTabPurchases => 'Покупки';
+
+  @override
+  String get pdWhen => 'Дата';
+
+  @override
+  String get pdWarehouse => 'Склад';
+
+  @override
+  String get pdType => 'Тип';
+
+  @override
+  String get pdQuantity => 'Количество';
+
+  @override
+  String get pdReference => 'Reference';
+
+  @override
+  String get pdBy => 'От';
+
+  @override
+  String get pdInvoice => 'Счет';
+
+  @override
+  String get pdUnitPrice => 'Цена за единицу';
+
+  @override
+  String get pdAmount => 'Amount';
+
+  @override
+  String get pdDeliveryNote => 'Накладная';
+
+  @override
+  String get pdCounterparty => 'Контрагент';
+
+  @override
+  String get pdEmpty => 'Истории пока нет.';
+
+  @override
+  String get quoteFormUsdPerUnit => 'долларов США за 1 единицу';
+
+  @override
+  String get authEmailInvalid =>
+      'Enter a valid email address, for example name@example.com.';
+
+  @override
+  String get authNameShort => 'Use at least 2 characters.';
+
+  @override
+  String get authPhoneInvalid => 'Enter a valid 10-digit US mobile number.';
+
+  @override
+  String get authPasswordRules =>
+      'Password must have at least 8 characters, with an uppercase letter, a lowercase letter and a number.';
+
+  @override
+  String get authRuleLength => 'At least 8 characters';
+
+  @override
+  String get authRuleUpper => 'One uppercase letter';
+
+  @override
+  String get authRuleLower => 'One lowercase letter';
+
+  @override
+  String get authRuleDigit => 'One number';
+
+  @override
+  String get authVerifyTitle => 'Verify your contact details';
+
+  @override
+  String get authVerifySub =>
+      'We send a 6-digit code to your email and to your mobile. Enter each code to continue.';
+
+  @override
+  String get authVerifyEmailLabel => 'Email';
+
+  @override
+  String get authVerifySmsLabel => 'Mobile';
+
+  @override
+  String get authVerifySendEmail => 'Send email code';
+
+  @override
+  String get authVerifySendSms => 'Send SMS code';
+
+  @override
+  String get authVerifyResend => 'Send a new code';
+
+  @override
+  String get authVerifyCode => '6-digit code';
+
+  @override
+  String get authVerifyConfirm => 'Verify';
+
+  @override
+  String get authVerifySent => 'Code sent. It expires in 10 minutes.';
+
+  @override
+  String get authVerifyNotDelivered =>
+      'We could not deliver the code right now. Try again in a few minutes.';
+
+  @override
+  String get authVerifyWrongCode =>
+      'The code is wrong or has expired. Request a new one.';
+
+  @override
+  String get authVerifyDone => 'Verified';
+
+  @override
+  String get authVerifyContinue => 'Continue';
+
+  @override
+  String get authVerifyNeedBoth =>
+      'Verify both your email and mobile to continue.';
+
+  @override
+  String get authRuleMatch => 'Passwords match';
 }

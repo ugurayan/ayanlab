@@ -1173,4 +1173,1144 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get authPendingAccess =>
       'Tài khoản của bạn chưa có quyền truy cập. Hãy yêu cầu quản trị viên tổ chức của bạn chỉ định một vai trò.';
+
+  @override
+  String get customersColCompany => 'Công ty';
+
+  @override
+  String get customersColTaxId => 'EIN / SSN';
+
+  @override
+  String get customersColCurrency => 'Tiền tệ';
+
+  @override
+  String get quotesConvertUsdOnly =>
+      'Hiện tại chỉ có thể chuyển đổi báo giá USD';
+
+  @override
+  String get quoteFormNamePlaceholder => 'e.g. Báo giá giấy phép hàng năm';
+
+  @override
+  String get quoteFormCustomer => 'Khách hàng';
+
+  @override
+  String get quoteFormCustomerPlaceholder =>
+      'Nhập ít nhất 3 chữ cái để tìm kiếm khách hàng';
+
+  @override
+  String get quoteFormCustomerHint =>
+      'Tìm kiếm theo tên, công ty, email hoặc mã số thuế.';
+
+  @override
+  String get quoteFormTypeMore => 'Nhập ít nhất 3 chữ cái để tìm kiếm.';
+
+  @override
+  String get quoteFormNoMatch =>
+      'Không tìm thấy khách hàng phù hợp. Thêm một cái mới từ bảng điều khiển.';
+
+  @override
+  String get quoteFormAddNewCustomer => 'Thêm khách hàng mới';
+
+  @override
+  String get quoteFormChangeCustomer => 'Thay đổi';
+
+  @override
+  String get quoteFormTerms => 'Điều khoản';
+
+  @override
+  String get quoteFormTermSameDay => 'Cùng ngày';
+
+  @override
+  String quoteFormTermDays(String days) {
+    return 'Net $days';
+  }
+
+  @override
+  String get quoteFormCurrency => 'Tiền tệ';
+
+  @override
+  String get quoteFormChangeCurrency => 'Đổi tiền tệ';
+
+  @override
+  String quoteFormExchangeRate(String code) {
+    return 'Tỷ giá hối đoái (USD trên 1 $code)';
+  }
+
+  @override
+  String get quoteFormNeedRate => 'Nhập tỷ giá hối đoái cho loại tiền tệ này.';
+
+  @override
+  String get quoteFormConditionsPlaceholder =>
+      'Thời hạn hiệu lực, điều khoản thanh toán và các lưu ý khác dành cho khách hàng.';
+
+  @override
+  String get quoteFormColAmount => 'Amount';
+
+  @override
+  String get quoteFormSubtotal => 'Tổng phụ';
+
+  @override
+  String get quoteFormTaxNote => 'Thuế bán hàng (tính trên tiền tiết kiệm)';
+
+  @override
+  String get quoteFormUsdEquivalent => 'USD tương đương';
+
+  @override
+  String get customerDrawerTitle => 'Thêm thông tin khách hàng';
+
+  @override
+  String get customerDrawerType => 'Loại';
+
+  @override
+  String get customerDrawerTypeBusiness => 'Kinh doanh';
+
+  @override
+  String get customerDrawerTypeIndividual => 'Cá nhân';
+
+  @override
+  String get customerDrawerTypeBusinessNote =>
+      'Bao gồm LLC, tập đoàn, công ty hợp danh và tất cả các công ty khác.';
+
+  @override
+  String get customerDrawerTypeIndividualNote =>
+      'Một người hành động dưới danh nghĩa của chính mình.';
+
+  @override
+  String get customerDrawerTaxIdEin => 'EIN';
+
+  @override
+  String get customerDrawerTaxIdSsn => 'SSN';
+
+  @override
+  String get customerDrawerTaxIdInvalid => 'Nhập 9 chữ số.';
+
+  @override
+  String get customerDrawerCompanyName => 'Tên công ty';
+
+  @override
+  String get customerDrawerShortName => 'Tên hiển thị';
+
+  @override
+  String get customerDrawerFullName => 'Họ tên đầy đủ';
+
+  @override
+  String get customerDrawerPhone => 'Điện thoại';
+
+  @override
+  String get customerDrawerEmail => 'Email';
+
+  @override
+  String get customerDrawerAddress => 'Địa chỉ';
+
+  @override
+  String get customerDrawerForeignAddress => 'Địa chỉ ở bên ngoài Hoa Kỳ';
+
+  @override
+  String get customerDrawerZip => 'Mã ZIP';
+
+  @override
+  String get customerDrawerCity => 'Thành phố';
+
+  @override
+  String get customerDrawerStateCounty => 'Tiểu bang, quận';
+
+  @override
+  String get customerDrawerState => 'Tiểu bang';
+
+  @override
+  String get customerDrawerCounty => 'Quận';
+
+  @override
+  String get customerDrawerExemption => 'Giấy chứng nhận miễn thuế bán hàng';
+
+  @override
+  String get customerDrawerCurrency => 'Tiền tệ';
+
+  @override
+  String get customerDrawerRateType => 'Tỷ giá hối đoái';
+
+  @override
+  String get customerDrawerRateBuy => 'Mua';
+
+  @override
+  String get customerDrawerRateSell => 'Bán';
+
+  @override
+  String get customerDrawerOk => 'Được';
+
+  @override
+  String get commonLoading => 'Đang tải…';
+
+  @override
+  String get navTransferApprovals => 'Chuyển phê duyệt';
+
+  @override
+  String get whTitle => 'Nhà kho';
+
+  @override
+  String get whAdd => 'Thêm kho';
+
+  @override
+  String get whSearch => 'Tìm kiếm theo tên hoặc địa chỉ';
+
+  @override
+  String get whColName => 'Kho hàng';
+
+  @override
+  String get whColAddress => 'Địa chỉ';
+
+  @override
+  String get whColProducts => 'Sản phẩm';
+
+  @override
+  String get whColUnits => 'Đơn vị còn hàng';
+
+  @override
+  String get whColValue => 'Giá trị bán hàng (chưa bao gồm thuế)';
+
+  @override
+  String get whEmpty => 'Chưa có kho.';
+
+  @override
+  String get whNoMatch => 'Không có kho nào phù hợp với tìm kiếm của bạn.';
+
+  @override
+  String get whDefaultBadge => 'Mặc định';
+
+  @override
+  String get whInactiveBadge => 'Không hoạt động';
+
+  @override
+  String get whNewTitle => 'Kho mới';
+
+  @override
+  String get whEditTitle => 'Chỉnh sửa kho';
+
+  @override
+  String get whEdit => 'Chỉnh sửa';
+
+  @override
+  String get whBack => 'Quay lại';
+
+  @override
+  String get whCancel => 'Hủy bỏ';
+
+  @override
+  String get whSave => 'Lưu';
+
+  @override
+  String get whSectionInfo => 'Kho hàng';
+
+  @override
+  String get whFieldName => 'Tên chính thức';
+
+  @override
+  String get whFieldDisplayName => 'Tên hiển thị';
+
+  @override
+  String get whFieldDisplayHint =>
+      'Hiển thị trong danh sách. Để trống để sử dụng tên chính thức.';
+
+  @override
+  String get whSectionAddress => 'Địa chỉ';
+
+  @override
+  String get whSearchLabel => 'Địa chỉ tìm kiếm (Google)';
+
+  @override
+  String get whSearchPlaceholder => 'Bắt đầu nhập địa chỉ đường phố…';
+
+  @override
+  String get whSearchHint =>
+      'Nhập ít nhất 3 ký tự. Chọn một kết quả để điền vào các trường địa chỉ.';
+
+  @override
+  String get whFieldAddress1 => 'Dòng địa chỉ 1';
+
+  @override
+  String get whFieldAddress2 => 'Dòng địa chỉ 2';
+
+  @override
+  String get whFieldAddress2Hint => 'Phòng, tầng, dãy phòng, v.v.';
+
+  @override
+  String get whFieldCity => 'Thành phố';
+
+  @override
+  String get whFieldState => 'Tiểu bang';
+
+  @override
+  String get whFieldZip => 'Mã ZIP';
+
+  @override
+  String get whSectionMore => 'Chi tiết kho hàng';
+
+  @override
+  String get whFieldDescription => 'Mô tả';
+
+  @override
+  String get whFieldDefault => 'Kho mặc định (dùng khi giao dịch không có kho)';
+
+  @override
+  String get whFieldActive => 'Đang hoạt động';
+
+  @override
+  String get whAddressHeading => 'Địa chỉ';
+
+  @override
+  String get whNoAddress => 'Không có địa chỉ trong hồ sơ.';
+
+  @override
+  String get whTabProducts => 'Sản phẩm';
+
+  @override
+  String get whTabHistory => 'Lịch sử chứng khoán';
+
+  @override
+  String get whColProduct => 'Tên sản phẩm';
+
+  @override
+  String get whColOnHand => 'Số lượng còn hàng';
+
+  @override
+  String get whColCost => 'Mua hàng (chưa bao gồm thuế)';
+
+  @override
+  String get whColSale => 'Giảm giá (chưa bao gồm thuế)';
+
+  @override
+  String get whProductsEmpty => 'Không có sản phẩm nào trong kho này.';
+
+  @override
+  String get whColDate => 'Ngày';
+
+  @override
+  String get whColMovement => 'Chuyển động';
+
+  @override
+  String get whColQuantity => 'Số lượng';
+
+  @override
+  String get whColReference => 'Reference';
+
+  @override
+  String get whHistoryEmpty => 'Chưa có biến động hàng tồn kho.';
+
+  @override
+  String get trNew => 'Chuyển khoản mới';
+
+  @override
+  String get trNewTitle => 'Chuyển kho mới';
+
+  @override
+  String get trEditTitle => 'Chỉnh sửa chuyển kho';
+
+  @override
+  String get trBack => 'Quay lại';
+
+  @override
+  String get trEdit => 'Chỉnh sửa';
+
+  @override
+  String get trPrint => 'In';
+
+  @override
+  String get trSaveNew => 'Lưu chuyển khoản';
+
+  @override
+  String get trSaveEdit => 'Lưu thay đổi';
+
+  @override
+  String get trApprovalsTitle => 'Chuyển phê duyệt';
+
+  @override
+  String get trFilterLabel => 'Lọc chuyển theo trạng thái';
+
+  @override
+  String get trFilterAll => 'Tất cả';
+
+  @override
+  String get trEmpty => 'Không có chuyển khoản nào phù hợp với bộ lọc này.';
+
+  @override
+  String get trColTitle => 'Tiêu đề';
+
+  @override
+  String get trColStatus => 'Trạng thái';
+
+  @override
+  String get trFieldTitle => 'Chuyển tên';
+
+  @override
+  String get trFieldIssueDate => 'Được tạo vào';
+
+  @override
+  String get trFieldShipAt => 'Giao hàng tại';
+
+  @override
+  String get trStatusInProgress => 'Đang tiến hành';
+
+  @override
+  String get trStatusChangesRequested => 'Yêu cầu thay đổi';
+
+  @override
+  String get trStatusApproved => 'Đã được phê duyệt';
+
+  @override
+  String get trStatusCompleted => 'Completed';
+
+  @override
+  String get trStatusRejected => 'Bị từ chối';
+
+  @override
+  String get trApprove => 'Phê duyệt';
+
+  @override
+  String get trRequestChanges => 'Yêu cầu thay đổi';
+
+  @override
+  String get trReject => 'Từ chối';
+
+  @override
+  String get trComplete => 'Đánh dấu là đã vận chuyển (đã hoàn thành)';
+
+  @override
+  String get trCompleteHint =>
+      'Đã được phê duyệt. Khi hàng đã rời kho nguồn, đánh dấu việc chuyển hoàn tất để cập nhật hàng.';
+
+  @override
+  String get trNoteLabel => 'Lưu ý (bắt buộc khi thay đổi hoặc từ chối)';
+
+  @override
+  String get trNoteRequiredChanges => 'Mô tả những gì cần sửa.';
+
+  @override
+  String get trNoteRequiredReject => 'Nêu lý do từ chối chuyển khoản.';
+
+  @override
+  String get trLastNote => 'Lưu ý cuối cùng';
+
+  @override
+  String get trResubmitHint =>
+      'Chỉnh sửa và lưu chuyển khoản để gửi lại phê duyệt.';
+
+  @override
+  String get trEventsHeading => 'Lịch sử';
+
+  @override
+  String get trEventCreated => 'Đã tạo';
+
+  @override
+  String get trEventUpdated => 'Đã chỉnh sửa';
+
+  @override
+  String get trEventResubmitted => 'Gửi lại để phê duyệt';
+
+  @override
+  String get trEventApproved => 'Đã được phê duyệt';
+
+  @override
+  String get trEventChangesRequested => 'Yêu cầu thay đổi';
+
+  @override
+  String get trEventRejected => 'Bị từ chối';
+
+  @override
+  String get trEventCompleted => 'Đã hoàn thành (hàng đã chuyển)';
+
+  @override
+  String get trSlipTitle => 'Phiếu chuyển kho';
+
+  @override
+  String get trApprovedBy => 'Đã phê duyệt vào';
+
+  @override
+  String get navDeliveryApprovals => 'Phê duyệt giao hàng';
+
+  @override
+  String get whFieldCode => 'Mã kho';
+
+  @override
+  String get whFieldCodeHint =>
+      'Mã ngắn gọn duy nhất, ví dụ WH-001. Để trống để tạo một cái.';
+
+  @override
+  String get whFieldType => 'Loại nhà kho';
+
+  @override
+  String get whFieldContactName => 'Người liên hệ';
+
+  @override
+  String get whFieldContactPhone => 'Điện thoại liên hệ';
+
+  @override
+  String get whFieldNegative => 'Cho phép tồn kho âm (lô hàng không bị chặn)';
+
+  @override
+  String get whNegativeAllowed => 'Cho phép tồn kho âm';
+
+  @override
+  String get whTypeOwn => 'Có kho riêng';
+
+  @override
+  String get whTypeWarehouseOnly => 'Chỉ có kho';
+
+  @override
+  String get whTypeThirdParty => 'Bên thứ ba (3PL)';
+
+  @override
+  String get whTypeTransit => 'Chuyển tải/gửi hàng';
+
+  @override
+  String get dlApprovalsTitle => 'Phê duyệt phiếu giao hàng';
+
+  @override
+  String get dlNewOut => 'Phiếu giao hàng mới gửi đi';
+
+  @override
+  String get dlNewIn => 'Phiếu giao hàng mới đến';
+
+  @override
+  String get dlColDirection => 'Direction';
+
+  @override
+  String get dlDirOut => 'Đi';
+
+  @override
+  String get dlDirIn => 'Đang đến';
+
+  @override
+  String get dlFormOut => 'Phiếu giao hàng đi';
+
+  @override
+  String get dlFormIn => 'Phiếu giao hàng đến';
+
+  @override
+  String get dlSaveNew => 'Lưu phiếu giao hàng';
+
+  @override
+  String get dlSaveEdit => 'Lưu thay đổi';
+
+  @override
+  String get dlCompletedHint =>
+      'Đã hoàn thành. Biến động chứng khoán đã được ghi lại.';
+
+  @override
+  String get dlCompleteHintOut =>
+      'Đã được phê duyệt. Khi hàng đã ra khỏi kho, đánh dấu ghi chú hoàn thành để giảm tồn kho.';
+
+  @override
+  String get dlCompleteHintIn =>
+      'Đã được phê duyệt. Khi hàng đã về, đánh dấu vào ghi chú là đã hoàn thành để bổ sung hàng.';
+
+  @override
+  String get dlCompleteOut => 'Đánh dấu là đã vận chuyển (đã hoàn thành)';
+
+  @override
+  String get dlCompleteIn => 'Đánh dấu là đã nhận (đã hoàn thành)';
+
+  @override
+  String get dlSlipTitle => 'Phiếu giao hàng';
+
+  @override
+  String get dlSignSender => 'Gửi bởi';
+
+  @override
+  String get dlSignReceiver => 'Nhận được bởi';
+
+  @override
+  String get navGroupExpenses => 'Chi phí';
+
+  @override
+  String get navGroupCash => 'Tiền mặt';
+
+  @override
+  String get navStockCount => 'Số lượng hàng tồn kho';
+
+  @override
+  String get navExpenses => 'Chi phí';
+
+  @override
+  String get navSuppliers => 'Nhà cung cấp';
+
+  @override
+  String get navEmployees => 'Nhân viên';
+
+  @override
+  String get navExpenseReport => 'Báo cáo chi phí';
+
+  @override
+  String get navPaymentReport => 'Báo cáo thanh toán';
+
+  @override
+  String get navChecks => 'Séc';
+
+  @override
+  String get navCashBankReport => 'Báo cáo tiền mặt & ngân hàng';
+
+  @override
+  String get navCashFlow => 'Báo cáo dòng tiền';
+
+  @override
+  String get commonEdit => 'Chỉnh sửa';
+
+  @override
+  String get supTitle => 'Nhà cung cấp';
+
+  @override
+  String get supSearch => 'Tìm kiếm tên, công ty hoặc EIN';
+
+  @override
+  String get supEdit => 'Chỉnh sửa nhà cung cấp';
+
+  @override
+  String get supNew => 'Nhà cung cấp mới';
+
+  @override
+  String get supName => 'Tên';
+
+  @override
+  String get supCompanyName => 'Tên công ty';
+
+  @override
+  String get supType => 'Loại';
+
+  @override
+  String get supTypeBusiness => 'Kinh doanh';
+
+  @override
+  String get supTypeIndividual => 'Cá nhân';
+
+  @override
+  String get supEin => 'EIN';
+
+  @override
+  String get supSsn => 'SSN';
+
+  @override
+  String get supEmail => 'Email';
+
+  @override
+  String get supPhone => 'Điện thoại';
+
+  @override
+  String get supFax => 'Fax';
+
+  @override
+  String get supAddress => 'Địa chỉ';
+
+  @override
+  String get supCity => 'Thành phố';
+
+  @override
+  String get supState => 'Tiểu bang';
+
+  @override
+  String get supZip => 'ZIP';
+
+  @override
+  String get supRouting => 'Số định tuyến';
+
+  @override
+  String get supAccount => 'Số tài khoản';
+
+  @override
+  String get supCurrency => 'Tiền tệ';
+
+  @override
+  String get supPriceList => 'Bảng giá';
+
+  @override
+  String get supPriceListBuy => 'Mua hàng (MUA)';
+
+  @override
+  String get supPriceListSell => 'Bán (SELL)';
+
+  @override
+  String get supOpeningBalance => 'Số dư đầu kỳ';
+
+  @override
+  String get supContacts => 'Liên hệ';
+
+  @override
+  String get supContactName => 'Tên liên hệ';
+
+  @override
+  String get supAddContact => 'Thêm liên hệ';
+
+  @override
+  String get supEmpty => 'Chưa có nhà cung cấp.';
+
+  @override
+  String get empTitle => 'Nhân viên';
+
+  @override
+  String get empEdit => 'Chỉnh sửa nhân viên';
+
+  @override
+  String get empNew => 'Nhân viên mới';
+
+  @override
+  String get empFullName => 'Họ tên đầy đủ';
+
+  @override
+  String get empEmail => 'Email';
+
+  @override
+  String get empSsn => 'SSN';
+
+  @override
+  String get empSsnHint => 'Chỉ có 4 chữ số cuối được lưu trữ.';
+
+  @override
+  String get empRouting => 'Số định tuyến';
+
+  @override
+  String get empAccount => 'Số tài khoản';
+
+  @override
+  String get empCategory => 'Danh mục';
+
+  @override
+  String get empActive => 'Đang hoạt động';
+
+  @override
+  String get empInactive => 'không hoạt động';
+
+  @override
+  String get empEmpty => 'Chưa có nhân viên.';
+
+  @override
+  String get expTitle => 'Chi phí';
+
+  @override
+  String get expNew => 'Chi phí mới';
+
+  @override
+  String get expEdit => 'Chỉnh sửa chi phí';
+
+  @override
+  String get expFilter => 'Lọc theo trạng thái thanh toán';
+
+  @override
+  String get expFilterAll => 'Tất cả';
+
+  @override
+  String get expTitleField => 'Tiêu đề';
+
+  @override
+  String get expSupplier => 'Nhà cung cấp';
+
+  @override
+  String get expEmployee => 'Nhân viên (được trả từ tiền túi)';
+
+  @override
+  String get expCategory => 'Danh mục';
+
+  @override
+  String get expTags => 'Thẻ';
+
+  @override
+  String get expDate => 'Ngày chi phí';
+
+  @override
+  String get expDueDate => 'Ngày đến hạn';
+
+  @override
+  String get expTotalWithTax => 'Tổng cộng (đã bao gồm thuế)';
+
+  @override
+  String get expTaxRate => 'Thuế suất thuế doanh thu %';
+
+  @override
+  String expPreview(String subtotal, String tax) {
+    return 'Tổng phụ $subtotal · Thuế $tax';
+  }
+
+  @override
+  String get expPaymentStatus => 'Trạng thái thanh toán';
+
+  @override
+  String get expPayAccount => 'Thanh toán từ tài khoản';
+
+  @override
+  String get expPayMethod => 'Phương pháp';
+
+  @override
+  String get expPayDate => 'Ngày thanh toán';
+
+  @override
+  String get expPayAmount => 'Amount';
+
+  @override
+  String get expRecordPayment => 'Ghi nhận thanh toán';
+
+  @override
+  String get expNumber => 'Không.';
+
+  @override
+  String get expPayee => 'Nhà cung cấp / nhân viên';
+
+  @override
+  String get expStatus => 'Trạng thái';
+
+  @override
+  String get expTotal => 'Tổng cộng';
+
+  @override
+  String get expOpen => 'Số tiền mở';
+
+  @override
+  String get expSubtotal => 'Tổng phụ';
+
+  @override
+  String get expTax => 'Thuế bán hàng';
+
+  @override
+  String get expPayments => 'Thanh toán';
+
+  @override
+  String get expNoPayments => 'Chưa có khoản thanh toán nào.';
+
+  @override
+  String get expEmpty => 'Không có chi phí trong quan điểm này.';
+
+  @override
+  String get expStatusUnpaid => 'Để thanh toán';
+
+  @override
+  String get expStatusPaid => 'Đã trả tiền';
+
+  @override
+  String get expStatusEmployeePaid => 'Được nhân viên trả lương';
+
+  @override
+  String get chkTitle => 'Séc';
+
+  @override
+  String get chkDirection => 'Direction';
+
+  @override
+  String get chkDirReceived => 'Đã nhận';
+
+  @override
+  String get chkDirIssued => 'Đã phát hành';
+
+  @override
+  String get chkNumber => 'Kiểm tra không.';
+
+  @override
+  String get chkBank => 'Ngân hàng';
+
+  @override
+  String get chkFrom => 'Nhận được từ';
+
+  @override
+  String get chkTo => 'Cấp cho';
+
+  @override
+  String get chkAmount => 'Amount';
+
+  @override
+  String get chkDueDate => 'Ngày đến hạn';
+
+  @override
+  String get chkAccount => 'Tài khoản';
+
+  @override
+  String get chkAdd => 'Thêm séc';
+
+  @override
+  String get chkStatus => 'Trạng thái';
+
+  @override
+  String get chkActions => 'hành động';
+
+  @override
+  String get chkClear => 'Xóa';
+
+  @override
+  String get chkBounce => 'Bị trả lại';
+
+  @override
+  String get chkChooseAccount =>
+      'Chọn tài khoản tiền mặt mà séc sẽ được chuyển vào.';
+
+  @override
+  String get chkEmpty => 'Không kiểm tra trong chế độ xem này.';
+
+  @override
+  String get chkStatusPending => 'Pending';
+
+  @override
+  String get chkStatusCleared => 'Đã xóa';
+
+  @override
+  String get chkStatusBounced => 'Bị trả lại';
+
+  @override
+  String get cashMovementsTitle => 'Chuyển tiền mặt thủ công';
+
+  @override
+  String get cashAccount => 'Tài khoản';
+
+  @override
+  String get cashDirection => 'Direction';
+
+  @override
+  String get cashDirIn => 'Trong';
+
+  @override
+  String get cashDirOut => 'Ra ngoài';
+
+  @override
+  String get cashAmount => 'Amount';
+
+  @override
+  String get cashDate => 'Ngày';
+
+  @override
+  String get cashDescription => 'Mô tả';
+
+  @override
+  String get cashAddMovement => 'Thêm chuyển động';
+
+  @override
+  String get cashNoMovements => 'Không có chuyển động nào cho tài khoản này.';
+
+  @override
+  String get rptExpenseTitle => 'Báo cáo chi phí';
+
+  @override
+  String get rptPaymentTitle => 'Báo cáo thanh toán';
+
+  @override
+  String get rptCashBankTitle => 'Báo cáo tiền mặt & ngân hàng';
+
+  @override
+  String get rptCashFlowTitle => 'Dự báo dòng tiền';
+
+  @override
+  String get rptCashFlowMode => 'Thời gian dự báo';
+
+  @override
+  String get rptCategory => 'Danh mục';
+
+  @override
+  String get rptCount => 'Đếm';
+
+  @override
+  String get rptPaid => 'Đã trả tiền';
+
+  @override
+  String get rptOpen => 'Open';
+
+  @override
+  String get rptTotal => 'Tổng cộng';
+
+  @override
+  String get rptTotalPaid => 'Tổng số tiền đã thanh toán';
+
+  @override
+  String get rptMethod => 'Phương pháp';
+
+  @override
+  String get rptInflow => 'Dòng vào';
+
+  @override
+  String get rptOutflow => 'Dòng chảy ra';
+
+  @override
+  String get rptNet => 'Mạng';
+
+  @override
+  String get rptEmpty => 'Không có dữ liệu cho giai đoạn này.';
+
+  @override
+  String get rptTodayBalance => 'Số dư hôm nay';
+
+  @override
+  String get rptOverdueReceipts => 'Các khoản thu quá hạn';
+
+  @override
+  String get rptOverduePayments => 'Thanh toán quá hạn';
+
+  @override
+  String get rptTwelveWeeks => '12 tuần';
+
+  @override
+  String get rptTwelveMonths => '12 tháng';
+
+  @override
+  String get rptPeriod => 'Thời gian';
+
+  @override
+  String get rptReceipts => 'Biên lai';
+
+  @override
+  String get rptPayments => 'Thanh toán';
+
+  @override
+  String get rptClosing => 'Số dư cuối kỳ';
+
+  @override
+  String get scTitle => 'Số lượng hàng tồn kho';
+
+  @override
+  String get scWarehouse => 'Kho hàng';
+
+  @override
+  String get scNote => 'Đếm nốt (tùy chọn)';
+
+  @override
+  String get scSave => 'Lưu số lượng';
+
+  @override
+  String get scSystem => 'Số lượng hệ thống';
+
+  @override
+  String get scCounted => 'Số lượng đã đếm';
+
+  @override
+  String get scDifference => 'Sự khác biệt';
+
+  @override
+  String get scEmpty => 'Không có sản phẩm nào được theo dõi.';
+
+  @override
+  String scSaved(String lines, String net) {
+    return 'Số lượng đã lưu: $lines (các) dòng đã điều chỉnh, thay đổi ròng $net.';
+  }
+
+  @override
+  String get pdOpen => 'Chi tiết';
+
+  @override
+  String get pdTabStock => 'Lịch sử chứng khoán';
+
+  @override
+  String get pdTabPrices => 'Lịch sử giá';
+
+  @override
+  String get pdTabSales => 'Bán hàng';
+
+  @override
+  String get pdTabPurchases => 'Mua hàng';
+
+  @override
+  String get pdWhen => 'Ngày';
+
+  @override
+  String get pdWarehouse => 'Kho hàng';
+
+  @override
+  String get pdType => 'Loại';
+
+  @override
+  String get pdQuantity => 'Số lượng';
+
+  @override
+  String get pdReference => 'Reference';
+
+  @override
+  String get pdBy => 'Bởi';
+
+  @override
+  String get pdInvoice => 'Hóa đơn';
+
+  @override
+  String get pdUnitPrice => 'Đơn giá';
+
+  @override
+  String get pdAmount => 'Amount';
+
+  @override
+  String get pdDeliveryNote => 'Phiếu giao hàng';
+
+  @override
+  String get pdCounterparty => 'Bữa tiệc đối tác';
+
+  @override
+  String get pdEmpty => 'Chưa có lịch sử.';
+
+  @override
+  String get quoteFormUsdPerUnit => 'USD trên 1 đơn vị';
+
+  @override
+  String get authEmailInvalid =>
+      'Enter a valid email address, for example name@example.com.';
+
+  @override
+  String get authNameShort => 'Use at least 2 characters.';
+
+  @override
+  String get authPhoneInvalid => 'Enter a valid 10-digit US mobile number.';
+
+  @override
+  String get authPasswordRules =>
+      'Password must have at least 8 characters, with an uppercase letter, a lowercase letter and a number.';
+
+  @override
+  String get authRuleLength => 'At least 8 characters';
+
+  @override
+  String get authRuleUpper => 'One uppercase letter';
+
+  @override
+  String get authRuleLower => 'One lowercase letter';
+
+  @override
+  String get authRuleDigit => 'One number';
+
+  @override
+  String get authVerifyTitle => 'Verify your contact details';
+
+  @override
+  String get authVerifySub =>
+      'We send a 6-digit code to your email and to your mobile. Enter each code to continue.';
+
+  @override
+  String get authVerifyEmailLabel => 'Email';
+
+  @override
+  String get authVerifySmsLabel => 'Mobile';
+
+  @override
+  String get authVerifySendEmail => 'Send email code';
+
+  @override
+  String get authVerifySendSms => 'Send SMS code';
+
+  @override
+  String get authVerifyResend => 'Send a new code';
+
+  @override
+  String get authVerifyCode => '6-digit code';
+
+  @override
+  String get authVerifyConfirm => 'Verify';
+
+  @override
+  String get authVerifySent => 'Code sent. It expires in 10 minutes.';
+
+  @override
+  String get authVerifyNotDelivered =>
+      'We could not deliver the code right now. Try again in a few minutes.';
+
+  @override
+  String get authVerifyWrongCode =>
+      'The code is wrong or has expired. Request a new one.';
+
+  @override
+  String get authVerifyDone => 'Verified';
+
+  @override
+  String get authVerifyContinue => 'Continue';
+
+  @override
+  String get authVerifyNeedBoth =>
+      'Verify both your email and mobile to continue.';
+
+  @override
+  String get authRuleMatch => 'Passwords match';
 }

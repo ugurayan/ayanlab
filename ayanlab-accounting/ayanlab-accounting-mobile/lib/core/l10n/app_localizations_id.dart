@@ -1176,4 +1176,1148 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get authPendingAccess =>
       'Akun Anda belum memiliki akses. Minta administrator organisasi Anda untuk menetapkan peran.';
+
+  @override
+  String get customersColCompany => 'Company';
+
+  @override
+  String get customersColTaxId => 'EIN / SSN';
+
+  @override
+  String get customersColCurrency => 'Mata uang';
+
+  @override
+  String get quotesConvertUsdOnly =>
+      'Hanya kuotasi USD yang dapat dikonversi untuk saat ini';
+
+  @override
+  String get quoteFormNamePlaceholder => 'mis. Penawaran lisensi tahunan';
+
+  @override
+  String get quoteFormCustomer => 'Pelanggan';
+
+  @override
+  String get quoteFormCustomerPlaceholder =>
+      'Ketikkan minimal 3 huruf untuk mencari pelanggan';
+
+  @override
+  String get quoteFormCustomerHint =>
+      'Cari berdasarkan nama, perusahaan, email atau nomor pajak.';
+
+  @override
+  String get quoteFormTypeMore => 'Ketikkan setidaknya 3 huruf untuk dicari.';
+
+  @override
+  String get quoteFormNoMatch =>
+      'Tidak ditemukan pelanggan yang cocok. Tambahkan yang baru dari panel.';
+
+  @override
+  String get quoteFormAddNewCustomer => 'Tambahkan pelanggan baru';
+
+  @override
+  String get quoteFormChangeCustomer => 'Ubah';
+
+  @override
+  String get quoteFormTerms => 'Syarat';
+
+  @override
+  String get quoteFormTermSameDay => 'Hari yang sama';
+
+  @override
+  String quoteFormTermDays(String days) {
+    return 'Bersih $days';
+  }
+
+  @override
+  String get quoteFormCurrency => 'Mata uang';
+
+  @override
+  String get quoteFormChangeCurrency => 'Ubah mata uang';
+
+  @override
+  String quoteFormExchangeRate(String code) {
+    return 'Nilai tukar (USD per 1 $code)';
+  }
+
+  @override
+  String get quoteFormNeedRate => 'Masukkan nilai tukar untuk mata uang ini.';
+
+  @override
+  String get quoteFormConditionsPlaceholder =>
+      'Masa berlaku, syarat pembayaran dan catatan lainnya untuk pelanggan.';
+
+  @override
+  String get quoteFormColAmount => 'Amount';
+
+  @override
+  String get quoteFormSubtotal => 'Subtotal';
+
+  @override
+  String get quoteFormTaxNote =>
+      'Pajak penjualan (dihitung berdasarkan penghematan)';
+
+  @override
+  String get quoteFormUsdEquivalent => 'USD setara';
+
+  @override
+  String get customerDrawerTitle => 'Tambahkan informasi pelanggan';
+
+  @override
+  String get customerDrawerType => 'Jenis';
+
+  @override
+  String get customerDrawerTypeBusiness => 'Bisnis';
+
+  @override
+  String get customerDrawerTypeIndividual => 'Individu';
+
+  @override
+  String get customerDrawerTypeBusinessNote =>
+      'Termasuk LLC, korporasi, kemitraan, dan semua perusahaan lainnya.';
+
+  @override
+  String get customerDrawerTypeIndividualNote =>
+      'Seseorang bertindak atas namanya sendiri.';
+
+  @override
+  String get customerDrawerTaxIdEin => 'EIN';
+
+  @override
+  String get customerDrawerTaxIdSsn => 'SSN';
+
+  @override
+  String get customerDrawerTaxIdInvalid => 'Masukkan 9 digit.';
+
+  @override
+  String get customerDrawerCompanyName => 'Company name';
+
+  @override
+  String get customerDrawerShortName => 'Nama tampilan';
+
+  @override
+  String get customerDrawerFullName => 'Nama lengkap';
+
+  @override
+  String get customerDrawerPhone => 'Telepon';
+
+  @override
+  String get customerDrawerEmail => 'E-mail';
+
+  @override
+  String get customerDrawerAddress => 'Alamat';
+
+  @override
+  String get customerDrawerForeignAddress =>
+      'Alamat berada di luar Amerika Serikat';
+
+  @override
+  String get customerDrawerZip => 'Kode pos';
+
+  @override
+  String get customerDrawerCity => 'Kota';
+
+  @override
+  String get customerDrawerStateCounty => 'Negara bagian, kabupaten';
+
+  @override
+  String get customerDrawerState => 'Negara Bagian';
+
+  @override
+  String get customerDrawerCounty => 'Kabupaten';
+
+  @override
+  String get customerDrawerExemption => 'Sertifikat pembebasan pajak penjualan';
+
+  @override
+  String get customerDrawerCurrency => 'Mata uang';
+
+  @override
+  String get customerDrawerRateType => 'Nilai tukar';
+
+  @override
+  String get customerDrawerRateBuy => 'Beli';
+
+  @override
+  String get customerDrawerRateSell => 'Jual';
+
+  @override
+  String get customerDrawerOk => 'Oke';
+
+  @override
+  String get commonLoading => 'Memuat…';
+
+  @override
+  String get navTransferApprovals => 'Persetujuan transfer';
+
+  @override
+  String get whTitle => 'Gudang';
+
+  @override
+  String get whAdd => 'Tambahkan gudang';
+
+  @override
+  String get whSearch => 'Cari berdasarkan nama atau alamat';
+
+  @override
+  String get whColName => 'Gudang';
+
+  @override
+  String get whColAddress => 'Alamat';
+
+  @override
+  String get whColProducts => 'Produk';
+
+  @override
+  String get whColUnits => 'Unit tersedia';
+
+  @override
+  String get whColValue => 'Nilai jual (belum termasuk pajak)';
+
+  @override
+  String get whEmpty => 'Belum ada gudang.';
+
+  @override
+  String get whNoMatch => 'Tidak ada gudang yang cocok dengan pencarian Anda.';
+
+  @override
+  String get whDefaultBadge => 'Bawaan';
+
+  @override
+  String get whInactiveBadge => 'Tidak aktif';
+
+  @override
+  String get whNewTitle => 'Gudang baru';
+
+  @override
+  String get whEditTitle => 'Edit gudang';
+
+  @override
+  String get whEdit => 'Sunting';
+
+  @override
+  String get whBack => 'Kembali';
+
+  @override
+  String get whCancel => 'Membatalkan';
+
+  @override
+  String get whSave => 'Menyimpan';
+
+  @override
+  String get whSectionInfo => 'Gudang';
+
+  @override
+  String get whFieldName => 'Nama resmi';
+
+  @override
+  String get whFieldDisplayName => 'Nama tampilan';
+
+  @override
+  String get whFieldDisplayHint =>
+      'Ditampilkan dalam daftar. Biarkan kosong untuk menggunakan nama resmi.';
+
+  @override
+  String get whSectionAddress => 'Alamat';
+
+  @override
+  String get whSearchLabel => 'Alamat pencarian (Google)';
+
+  @override
+  String get whSearchPlaceholder => 'Mulai mengetik alamat jalan…';
+
+  @override
+  String get whSearchHint =>
+      'Ketik minimal 3 karakter. Pilih hasil untuk mengisi kolom alamat.';
+
+  @override
+  String get whFieldAddress1 => 'Baris alamat 1';
+
+  @override
+  String get whFieldAddress2 => 'Baris alamat 2';
+
+  @override
+  String get whFieldAddress2Hint => 'Kamar, lantai, suite, dll.';
+
+  @override
+  String get whFieldCity => 'Kota';
+
+  @override
+  String get whFieldState => 'Negara Bagian';
+
+  @override
+  String get whFieldZip => 'Kode pos';
+
+  @override
+  String get whSectionMore => 'Rincian gudang';
+
+  @override
+  String get whFieldDescription => 'Deskripsi';
+
+  @override
+  String get whFieldDefault =>
+      'Gudang default (digunakan bila transaksi tidak memiliki gudang)';
+
+  @override
+  String get whFieldActive => 'Aktif';
+
+  @override
+  String get whAddressHeading => 'Alamat';
+
+  @override
+  String get whNoAddress => 'Tidak ada alamat dalam catatan.';
+
+  @override
+  String get whTabProducts => 'Produk';
+
+  @override
+  String get whTabHistory => 'Riwayat stok';
+
+  @override
+  String get whColProduct => 'Nama produk';
+
+  @override
+  String get whColOnHand => 'Jumlah stok';
+
+  @override
+  String get whColCost => 'Pembelian (belum termasuk pajak)';
+
+  @override
+  String get whColSale => 'Penjualan (belum termasuk pajak)';
+
+  @override
+  String get whProductsEmpty => 'Tidak ada produk di gudang ini.';
+
+  @override
+  String get whColDate => 'Tanggal';
+
+  @override
+  String get whColMovement => 'Gerakan';
+
+  @override
+  String get whColQuantity => 'Kuantitas';
+
+  @override
+  String get whColReference => 'Reference';
+
+  @override
+  String get whHistoryEmpty => 'Belum ada pergerakan stok.';
+
+  @override
+  String get trNew => 'Pemindahan baru';
+
+  @override
+  String get trNewTitle => 'Pemindahan gudang baru';
+
+  @override
+  String get trEditTitle => 'Edit transfer gudang';
+
+  @override
+  String get trBack => 'Kembali';
+
+  @override
+  String get trEdit => 'Sunting';
+
+  @override
+  String get trPrint => 'Cetak';
+
+  @override
+  String get trSaveNew => 'Simpan transfer';
+
+  @override
+  String get trSaveEdit => 'Simpan perubahan';
+
+  @override
+  String get trApprovalsTitle => 'Persetujuan transfer';
+
+  @override
+  String get trFilterLabel => 'Filter transfer berdasarkan status';
+
+  @override
+  String get trFilterAll => 'Semua';
+
+  @override
+  String get trEmpty => 'Tidak ada transfer yang cocok dengan filter ini.';
+
+  @override
+  String get trColTitle => 'Judul';
+
+  @override
+  String get trColStatus => 'Status';
+
+  @override
+  String get trFieldTitle => 'Nama transfer';
+
+  @override
+  String get trFieldIssueDate => 'Dibuat pada';
+
+  @override
+  String get trFieldShipAt => 'Dikirim pada';
+
+  @override
+  String get trStatusInProgress => 'Sedang berlangsung';
+
+  @override
+  String get trStatusChangesRequested => 'Perubahan diminta';
+
+  @override
+  String get trStatusApproved => 'Disetujui';
+
+  @override
+  String get trStatusCompleted => 'Completed';
+
+  @override
+  String get trStatusRejected => 'Ditolak';
+
+  @override
+  String get trApprove => 'Setuju';
+
+  @override
+  String get trRequestChanges => 'Permintaan perubahan';
+
+  @override
+  String get trReject => 'Tolak';
+
+  @override
+  String get trComplete => 'Tandai sebagai terkirim (selesai)';
+
+  @override
+  String get trCompleteHint =>
+      'Disetujui. Apabila barang sudah keluar dari gudang sumber, tandai transfer telah selesai untuk mengupdate stok.';
+
+  @override
+  String get trNoteLabel =>
+      'Catatan (diperlukan untuk perubahan atau penolakan)';
+
+  @override
+  String get trNoteRequiredChanges => 'Jelaskan apa yang perlu diperbaiki.';
+
+  @override
+  String get trNoteRequiredReject => 'Berikan alasan penolakan transfer.';
+
+  @override
+  String get trLastNote => 'Catatan terakhir';
+
+  @override
+  String get trResubmitHint =>
+      'Edit dan simpan transfer untuk dikirim kembali untuk disetujui.';
+
+  @override
+  String get trEventsHeading => 'Sejarah';
+
+  @override
+  String get trEventCreated => 'Dibuat';
+
+  @override
+  String get trEventUpdated => 'Diedit';
+
+  @override
+  String get trEventResubmitted => 'Dikirim ulang untuk disetujui';
+
+  @override
+  String get trEventApproved => 'Disetujui';
+
+  @override
+  String get trEventChangesRequested => 'Perubahan diminta';
+
+  @override
+  String get trEventRejected => 'Ditolak';
+
+  @override
+  String get trEventCompleted => 'Selesai (stok dipindahkan)';
+
+  @override
+  String get trSlipTitle => 'Slip transfer gudang';
+
+  @override
+  String get trApprovedBy => 'Disetujui pada';
+
+  @override
+  String get navDeliveryApprovals => 'Persetujuan pengiriman';
+
+  @override
+  String get whFieldCode => 'Kode gudang';
+
+  @override
+  String get whFieldCodeHint =>
+      'Kode unik pendek, misalnya WH-001. Biarkan kosong untuk menghasilkan satu.';
+
+  @override
+  String get whFieldType => 'Jenis gudang';
+
+  @override
+  String get whFieldContactName => 'Hubungi orang';
+
+  @override
+  String get whFieldContactPhone => 'Hubungi telepon';
+
+  @override
+  String get whFieldNegative =>
+      'Biarkan stok menjadi negatif (pengiriman tidak diblokir)';
+
+  @override
+  String get whNegativeAllowed => 'Stok negatif diperbolehkan';
+
+  @override
+  String get whTypeOwn => 'Gudang sendiri';
+
+  @override
+  String get whTypeWarehouseOnly => 'Hanya gudang';
+
+  @override
+  String get whTypeThirdParty => 'Pihak ketiga (3PL)';
+
+  @override
+  String get whTypeTransit => 'Transit / konsinyasi';
+
+  @override
+  String get dlApprovalsTitle => 'Persetujuan nota pengiriman';
+
+  @override
+  String get dlNewOut => 'Catatan pengiriman keluar baru';
+
+  @override
+  String get dlNewIn => 'Catatan pengiriman masuk baru';
+
+  @override
+  String get dlColDirection => 'Direction';
+
+  @override
+  String get dlDirOut => 'Keluar';
+
+  @override
+  String get dlDirIn => 'Masuk';
+
+  @override
+  String get dlFormOut => 'Catatan pengiriman keluar';
+
+  @override
+  String get dlFormIn => 'Catatan pengiriman masuk';
+
+  @override
+  String get dlSaveNew => 'Simpan catatan pengiriman';
+
+  @override
+  String get dlSaveEdit => 'Simpan perubahan';
+
+  @override
+  String get dlCompletedHint => 'Selesai. Pergerakan saham telah dicatat.';
+
+  @override
+  String get dlCompleteHintOut =>
+      'Disetujui. Apabila barang sudah keluar dari gudang, tandai catatan selesai untuk mengurangi stok.';
+
+  @override
+  String get dlCompleteHintIn =>
+      'Disetujui. Jika barang sudah sampai, tandai catatan selesai untuk menambah stok.';
+
+  @override
+  String get dlCompleteOut => 'Tandai sebagai terkirim (selesai)';
+
+  @override
+  String get dlCompleteIn => 'Tandai sebagai diterima (selesai)';
+
+  @override
+  String get dlSlipTitle => 'Catatan pengiriman';
+
+  @override
+  String get dlSignSender => 'Dikirim oleh';
+
+  @override
+  String get dlSignReceiver => 'Diterima oleh';
+
+  @override
+  String get navGroupExpenses => 'Biaya';
+
+  @override
+  String get navGroupCash => 'Uang tunai';
+
+  @override
+  String get navStockCount => 'Jumlah stok';
+
+  @override
+  String get navExpenses => 'Biaya';
+
+  @override
+  String get navSuppliers => 'Pemasok';
+
+  @override
+  String get navEmployees => 'Karyawan';
+
+  @override
+  String get navExpenseReport => 'Laporan pengeluaran';
+
+  @override
+  String get navPaymentReport => 'Laporan pembayaran';
+
+  @override
+  String get navChecks => 'Pemeriksaan';
+
+  @override
+  String get navCashBankReport => 'Laporan uang tunai & bank';
+
+  @override
+  String get navCashFlow => 'Laporan arus kas';
+
+  @override
+  String get commonEdit => 'Sunting';
+
+  @override
+  String get supTitle => 'Pemasok';
+
+  @override
+  String get supSearch => 'Cari nama, perusahaan atau EIN';
+
+  @override
+  String get supEdit => 'Edit pemasok';
+
+  @override
+  String get supNew => 'Pemasok baru';
+
+  @override
+  String get supName => 'Nama';
+
+  @override
+  String get supCompanyName => 'Company name';
+
+  @override
+  String get supType => 'Jenis';
+
+  @override
+  String get supTypeBusiness => 'Bisnis';
+
+  @override
+  String get supTypeIndividual => 'Individu';
+
+  @override
+  String get supEin => 'EIN';
+
+  @override
+  String get supSsn => 'SSN';
+
+  @override
+  String get supEmail => 'E-mail';
+
+  @override
+  String get supPhone => 'Telepon';
+
+  @override
+  String get supFax => 'Faks';
+
+  @override
+  String get supAddress => 'Alamat';
+
+  @override
+  String get supCity => 'Kota';
+
+  @override
+  String get supState => 'Negara Bagian';
+
+  @override
+  String get supZip => 'ZIP';
+
+  @override
+  String get supRouting => 'Nomor perutean';
+
+  @override
+  String get supAccount => 'Nomor rekening';
+
+  @override
+  String get supCurrency => 'Mata uang';
+
+  @override
+  String get supPriceList => 'Daftar harga';
+
+  @override
+  String get supPriceListBuy => 'Pembelian (BELI)';
+
+  @override
+  String get supPriceListSell => 'Penjualan (JUAL)';
+
+  @override
+  String get supOpeningBalance => 'Saldo pembukaan';
+
+  @override
+  String get supContacts => 'Kontak';
+
+  @override
+  String get supContactName => 'Nama kontak';
+
+  @override
+  String get supAddContact => 'Tambahkan kontak';
+
+  @override
+  String get supEmpty => 'Belum ada pemasok.';
+
+  @override
+  String get empTitle => 'Karyawan';
+
+  @override
+  String get empEdit => 'Edit karyawan';
+
+  @override
+  String get empNew => 'Karyawan baru';
+
+  @override
+  String get empFullName => 'Nama lengkap';
+
+  @override
+  String get empEmail => 'E-mail';
+
+  @override
+  String get empSsn => 'SSN';
+
+  @override
+  String get empSsnHint => 'Hanya 4 digit terakhir yang disimpan.';
+
+  @override
+  String get empRouting => 'Nomor perutean';
+
+  @override
+  String get empAccount => 'Nomor rekening';
+
+  @override
+  String get empCategory => 'Kategori';
+
+  @override
+  String get empActive => 'Aktif';
+
+  @override
+  String get empInactive => 'tidak aktif';
+
+  @override
+  String get empEmpty => 'Belum ada karyawan.';
+
+  @override
+  String get expTitle => 'Biaya';
+
+  @override
+  String get expNew => 'Pengeluaran baru';
+
+  @override
+  String get expEdit => 'Edit biaya';
+
+  @override
+  String get expFilter => 'Filter berdasarkan status pembayaran';
+
+  @override
+  String get expFilterAll => 'Semua';
+
+  @override
+  String get expTitleField => 'Judul';
+
+  @override
+  String get expSupplier => 'Pemasok';
+
+  @override
+  String get expEmployee => 'Karyawan (dibayar dari saku)';
+
+  @override
+  String get expCategory => 'Kategori';
+
+  @override
+  String get expTags => 'Tag';
+
+  @override
+  String get expDate => 'Tanggal pengeluaran';
+
+  @override
+  String get expDueDate => 'Tanggal jatuh tempo';
+
+  @override
+  String get expTotalWithTax => 'Total (termasuk pajak)';
+
+  @override
+  String get expTaxRate => 'Tarif pajak penjualan%';
+
+  @override
+  String expPreview(String subtotal, String tax) {
+    return 'Subtotal $subtotal · Pajak $tax';
+  }
+
+  @override
+  String get expPaymentStatus => 'Status pembayaran';
+
+  @override
+  String get expPayAccount => 'Dibayar dari akun';
+
+  @override
+  String get expPayMethod => 'Metode';
+
+  @override
+  String get expPayDate => 'Tanggal pembayaran';
+
+  @override
+  String get expPayAmount => 'Amount';
+
+  @override
+  String get expRecordPayment => 'Catatan pembayaran';
+
+  @override
+  String get expNumber => 'Tidak.';
+
+  @override
+  String get expPayee => 'Pemasok / karyawan';
+
+  @override
+  String get expStatus => 'Status';
+
+  @override
+  String get expTotal => 'Jumlah';
+
+  @override
+  String get expOpen => 'Jumlah terbuka';
+
+  @override
+  String get expSubtotal => 'Subtotal';
+
+  @override
+  String get expTax => 'Pajak penjualan';
+
+  @override
+  String get expPayments => 'Pembayaran';
+
+  @override
+  String get expNoPayments => 'Belum ada pembayaran.';
+
+  @override
+  String get expEmpty => 'Tidak ada biaya dalam tampilan ini.';
+
+  @override
+  String get expStatusUnpaid => 'Untuk membayar';
+
+  @override
+  String get expStatusPaid => 'Berbayar';
+
+  @override
+  String get expStatusEmployeePaid => 'Dibayar oleh karyawan';
+
+  @override
+  String get chkTitle => 'Pemeriksaan';
+
+  @override
+  String get chkDirection => 'Direction';
+
+  @override
+  String get chkDirReceived => 'Diterima';
+
+  @override
+  String get chkDirIssued => 'Dikeluarkan';
+
+  @override
+  String get chkNumber => 'Periksa no.';
+
+  @override
+  String get chkBank => 'Bank';
+
+  @override
+  String get chkFrom => 'Diterima dari';
+
+  @override
+  String get chkTo => 'Dikeluarkan ke';
+
+  @override
+  String get chkAmount => 'Amount';
+
+  @override
+  String get chkDueDate => 'Tanggal jatuh tempo';
+
+  @override
+  String get chkAccount => 'Akun';
+
+  @override
+  String get chkAdd => 'Tambahkan cek';
+
+  @override
+  String get chkStatus => 'Status';
+
+  @override
+  String get chkActions => 'Tindakan';
+
+  @override
+  String get chkClear => 'Bersih';
+
+  @override
+  String get chkBounce => 'Terpental';
+
+  @override
+  String get chkChooseAccount =>
+      'Pilih rekening tunai tempat cek tersebut dicairkan.';
+
+  @override
+  String get chkEmpty => 'Tidak ada pemeriksaan dalam tampilan ini.';
+
+  @override
+  String get chkStatusPending => 'Pending';
+
+  @override
+  String get chkStatusCleared => 'Dibersihkan';
+
+  @override
+  String get chkStatusBounced => 'Terpental';
+
+  @override
+  String get cashMovementsTitle => 'Pergerakan uang tunai secara manual';
+
+  @override
+  String get cashAccount => 'Akun';
+
+  @override
+  String get cashDirection => 'Direction';
+
+  @override
+  String get cashDirIn => 'Masuk';
+
+  @override
+  String get cashDirOut => 'Keluar';
+
+  @override
+  String get cashAmount => 'Amount';
+
+  @override
+  String get cashDate => 'Tanggal';
+
+  @override
+  String get cashDescription => 'Deskripsi';
+
+  @override
+  String get cashAddMovement => 'Tambahkan gerakan';
+
+  @override
+  String get cashNoMovements => 'Tidak ada pergerakan untuk akun ini.';
+
+  @override
+  String get rptExpenseTitle => 'Laporan pengeluaran';
+
+  @override
+  String get rptPaymentTitle => 'Laporan pembayaran';
+
+  @override
+  String get rptCashBankTitle => 'Laporan uang tunai & bank';
+
+  @override
+  String get rptCashFlowTitle => 'Perkiraan arus kas';
+
+  @override
+  String get rptCashFlowMode => 'Periode perkiraan';
+
+  @override
+  String get rptCategory => 'Kategori';
+
+  @override
+  String get rptCount => 'Hitung';
+
+  @override
+  String get rptPaid => 'Berbayar';
+
+  @override
+  String get rptOpen => 'Open';
+
+  @override
+  String get rptTotal => 'Jumlah';
+
+  @override
+  String get rptTotalPaid => 'Jumlah yang dibayar';
+
+  @override
+  String get rptMethod => 'Metode';
+
+  @override
+  String get rptInflow => 'Aliran masuk';
+
+  @override
+  String get rptOutflow => 'Aliran keluar';
+
+  @override
+  String get rptNet => 'Bersih';
+
+  @override
+  String get rptEmpty => 'Tidak ada data untuk periode ini.';
+
+  @override
+  String get rptTodayBalance => 'Seimbang hari ini';
+
+  @override
+  String get rptOverdueReceipts => 'Penerimaan yang sudah lewat jatuh tempo';
+
+  @override
+  String get rptOverduePayments => 'Pembayaran yang telah jatuh tempo';
+
+  @override
+  String get rptTwelveWeeks => '12 minggu';
+
+  @override
+  String get rptTwelveMonths => '12 bulan';
+
+  @override
+  String get rptPeriod => 'Periode';
+
+  @override
+  String get rptReceipts => 'Kwitansi';
+
+  @override
+  String get rptPayments => 'Pembayaran';
+
+  @override
+  String get rptClosing => 'Menutup saldo';
+
+  @override
+  String get scTitle => 'Jumlah stok';
+
+  @override
+  String get scWarehouse => 'Gudang';
+
+  @override
+  String get scNote => 'Hitung catatan (opsional)';
+
+  @override
+  String get scSave => 'Simpan hitungan';
+
+  @override
+  String get scSystem => 'Jumlah sistem';
+
+  @override
+  String get scCounted => 'Jumlah terhitung';
+
+  @override
+  String get scDifference => 'Perbedaan';
+
+  @override
+  String get scEmpty => 'Tidak ada produk yang dilacak.';
+
+  @override
+  String scSaved(String lines, String net) {
+    return 'Jumlah yang disimpan: $lines garis yang disesuaikan, perubahan bersih $net.';
+  }
+
+  @override
+  String get pdOpen => 'Detail';
+
+  @override
+  String get pdTabStock => 'Riwayat stok';
+
+  @override
+  String get pdTabPrices => 'Riwayat harga';
+
+  @override
+  String get pdTabSales => 'Sales';
+
+  @override
+  String get pdTabPurchases => 'Pembelian';
+
+  @override
+  String get pdWhen => 'Tanggal';
+
+  @override
+  String get pdWarehouse => 'Gudang';
+
+  @override
+  String get pdType => 'Jenis';
+
+  @override
+  String get pdQuantity => 'Kuantitas';
+
+  @override
+  String get pdReference => 'Reference';
+
+  @override
+  String get pdBy => 'Oleh';
+
+  @override
+  String get pdInvoice => 'Faktur';
+
+  @override
+  String get pdUnitPrice => 'Harga satuan';
+
+  @override
+  String get pdAmount => 'Amount';
+
+  @override
+  String get pdDeliveryNote => 'Catatan pengiriman';
+
+  @override
+  String get pdCounterparty => 'Pihak lawan';
+
+  @override
+  String get pdEmpty => 'Belum ada riwayat.';
+
+  @override
+  String get quoteFormUsdPerUnit => 'USD per 1 unit';
+
+  @override
+  String get authEmailInvalid =>
+      'Enter a valid email address, for example name@example.com.';
+
+  @override
+  String get authNameShort => 'Use at least 2 characters.';
+
+  @override
+  String get authPhoneInvalid => 'Enter a valid 10-digit US mobile number.';
+
+  @override
+  String get authPasswordRules =>
+      'Password must have at least 8 characters, with an uppercase letter, a lowercase letter and a number.';
+
+  @override
+  String get authRuleLength => 'At least 8 characters';
+
+  @override
+  String get authRuleUpper => 'One uppercase letter';
+
+  @override
+  String get authRuleLower => 'One lowercase letter';
+
+  @override
+  String get authRuleDigit => 'One number';
+
+  @override
+  String get authVerifyTitle => 'Verify your contact details';
+
+  @override
+  String get authVerifySub =>
+      'We send a 6-digit code to your email and to your mobile. Enter each code to continue.';
+
+  @override
+  String get authVerifyEmailLabel => 'Email';
+
+  @override
+  String get authVerifySmsLabel => 'Mobile';
+
+  @override
+  String get authVerifySendEmail => 'Send email code';
+
+  @override
+  String get authVerifySendSms => 'Send SMS code';
+
+  @override
+  String get authVerifyResend => 'Send a new code';
+
+  @override
+  String get authVerifyCode => '6-digit code';
+
+  @override
+  String get authVerifyConfirm => 'Verify';
+
+  @override
+  String get authVerifySent => 'Code sent. It expires in 10 minutes.';
+
+  @override
+  String get authVerifyNotDelivered =>
+      'We could not deliver the code right now. Try again in a few minutes.';
+
+  @override
+  String get authVerifyWrongCode =>
+      'The code is wrong or has expired. Request a new one.';
+
+  @override
+  String get authVerifyDone => 'Verified';
+
+  @override
+  String get authVerifyContinue => 'Continue';
+
+  @override
+  String get authVerifyNeedBoth =>
+      'Verify both your email and mobile to continue.';
+
+  @override
+  String get authRuleMatch => 'Passwords match';
 }

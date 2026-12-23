@@ -359,6 +359,20 @@
       "roles": [
         "ADMIN"
       ]
+    },
+    {
+      "email": "app.admin@platform.test",
+      "password": "Demo123!",
+      "firstName": "App",
+      "lastName": "Admin",
+      "mobile": "+10000009103",
+      "birthDate": "1980-03-01",
+      "profileSlug": "app-admin",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "ADMIN"
+      ]
     }
   ]
 }

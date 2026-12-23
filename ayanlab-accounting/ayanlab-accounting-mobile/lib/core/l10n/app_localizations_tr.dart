@@ -1173,4 +1173,1147 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get authPendingAccess =>
       'Hesabınıza henüz erişim yok. Kuruluş yöneticinizden bir rol atamasını isteyin.';
+
+  @override
+  String get customersColCompany => 'Şirket';
+
+  @override
+  String get customersColTaxId => 'EIN / SSN';
+
+  @override
+  String get customersColCurrency => 'Para birimi';
+
+  @override
+  String get quotesConvertUsdOnly =>
+      'Şimdilik yalnızca USD kotasyonları dönüştürülebilir';
+
+  @override
+  String get quoteFormNamePlaceholder => 'ör. Yıllık lisans teklifi';
+
+  @override
+  String get quoteFormCustomer => 'Müşteri';
+
+  @override
+  String get quoteFormCustomerPlaceholder =>
+      'Müşterileri aramak için en az 3 harf yazın';
+
+  @override
+  String get quoteFormCustomerHint =>
+      'İsme, şirkete, e-postaya veya vergi numarasına göre arama yapın.';
+
+  @override
+  String get quoteFormTypeMore => 'Aramak için en az 3 harf yazın.';
+
+  @override
+  String get quoteFormNoMatch =>
+      'Eşleşen müşteri bulunamadı. Panelden yeni bir tane ekleyin.';
+
+  @override
+  String get quoteFormAddNewCustomer => 'Yeni müşteri ekle';
+
+  @override
+  String get quoteFormChangeCustomer => 'Değiştir';
+
+  @override
+  String get quoteFormTerms => 'Şartlar';
+
+  @override
+  String get quoteFormTermSameDay => 'Aynı gün';
+
+  @override
+  String quoteFormTermDays(String days) {
+    return 'Net $days';
+  }
+
+  @override
+  String get quoteFormCurrency => 'Para birimi';
+
+  @override
+  String get quoteFormChangeCurrency => 'Para birimini değiştir';
+
+  @override
+  String quoteFormExchangeRate(String code) {
+    return 'Döviz kuru (1 ABD doları $code)';
+  }
+
+  @override
+  String get quoteFormNeedRate => 'Bu para birimi için bir döviz kuru girin.';
+
+  @override
+  String get quoteFormConditionsPlaceholder =>
+      'Müşteriye ait geçerlilik süresi, ödeme koşulları ve diğer notlar.';
+
+  @override
+  String get quoteFormColAmount => 'Tutar';
+
+  @override
+  String get quoteFormSubtotal => 'Ara toplam';
+
+  @override
+  String get quoteFormTaxNote =>
+      'Satış vergisi (tasarruf üzerinden hesaplanır)';
+
+  @override
+  String get quoteFormUsdEquivalent => 'USD eşdeğeri';
+
+  @override
+  String get customerDrawerTitle => 'Müşteri bilgilerini ekleyin';
+
+  @override
+  String get customerDrawerType => 'Tür';
+
+  @override
+  String get customerDrawerTypeBusiness => 'Business';
+
+  @override
+  String get customerDrawerTypeIndividual => 'Bireysel';
+
+  @override
+  String get customerDrawerTypeBusinessNote =>
+      'LLC\'\'leri, şirketleri, ortaklıkları ve diğer tüm şirketleri içerir.';
+
+  @override
+  String get customerDrawerTypeIndividualNote =>
+      'Kendi adına hareket eden kişi.';
+
+  @override
+  String get customerDrawerTaxIdEin => 'EIN';
+
+  @override
+  String get customerDrawerTaxIdSsn => 'SSN';
+
+  @override
+  String get customerDrawerTaxIdInvalid => '9 haneyi girin.';
+
+  @override
+  String get customerDrawerCompanyName => 'Şirket adı';
+
+  @override
+  String get customerDrawerShortName => 'Görünen ad';
+
+  @override
+  String get customerDrawerFullName => 'Tam ad';
+
+  @override
+  String get customerDrawerPhone => 'Telefon';
+
+  @override
+  String get customerDrawerEmail => 'E-posta';
+
+  @override
+  String get customerDrawerAddress => 'Address';
+
+  @override
+  String get customerDrawerForeignAddress =>
+      'Adres Amerika Birleşik Devletleri dışındadır';
+
+  @override
+  String get customerDrawerZip => 'Posta kodu';
+
+  @override
+  String get customerDrawerCity => 'City';
+
+  @override
+  String get customerDrawerStateCounty => 'Eyalet, ilçe';
+
+  @override
+  String get customerDrawerState => 'Devlet';
+
+  @override
+  String get customerDrawerCounty => 'İlçe';
+
+  @override
+  String get customerDrawerExemption => 'Satış vergisi muafiyet belgesi';
+
+  @override
+  String get customerDrawerCurrency => 'Para birimi';
+
+  @override
+  String get customerDrawerRateType => 'Döviz kuru';
+
+  @override
+  String get customerDrawerRateBuy => 'Satın Al';
+
+  @override
+  String get customerDrawerRateSell => 'Satış';
+
+  @override
+  String get customerDrawerOk => 'Tamam';
+
+  @override
+  String get commonLoading => 'Yükleniyor…';
+
+  @override
+  String get navTransferApprovals => 'Aktarım onayları';
+
+  @override
+  String get whTitle => 'Depolar';
+
+  @override
+  String get whAdd => 'Depo ekle';
+
+  @override
+  String get whSearch => 'İsme veya adrese göre arama yapın';
+
+  @override
+  String get whColName => 'Depo';
+
+  @override
+  String get whColAddress => 'Address';
+
+  @override
+  String get whColProducts => 'Ürünler';
+
+  @override
+  String get whColUnits => 'Stokta bulunan adetler';
+
+  @override
+  String get whColValue => 'Satış değeri (vergi hariç)';
+
+  @override
+  String get whEmpty => 'Henüz depo yok.';
+
+  @override
+  String get whNoMatch => 'Aramanızla eşleşen depo yok.';
+
+  @override
+  String get whDefaultBadge => 'Varsayılan';
+
+  @override
+  String get whInactiveBadge => 'Etkin değil';
+
+  @override
+  String get whNewTitle => 'Yeni depo';
+
+  @override
+  String get whEditTitle => 'Depoyu düzenle';
+
+  @override
+  String get whEdit => 'Düzenle';
+
+  @override
+  String get whBack => 'Back';
+
+  @override
+  String get whCancel => 'İptal';
+
+  @override
+  String get whSave => 'Kaydet';
+
+  @override
+  String get whSectionInfo => 'Depo';
+
+  @override
+  String get whFieldName => 'Resmi ad';
+
+  @override
+  String get whFieldDisplayName => 'Görünen ad';
+
+  @override
+  String get whFieldDisplayHint =>
+      'Listelerde gösterilir. Resmi adı kullanmak için boş bırakın.';
+
+  @override
+  String get whSectionAddress => 'Address';
+
+  @override
+  String get whSearchLabel => 'Adresi ara (Google)';
+
+  @override
+  String get whSearchPlaceholder => 'Bir sokak adresi yazmaya başlayın…';
+
+  @override
+  String get whSearchHint =>
+      'En az 3 karakter yazın. Adres alanlarını doldurmak için bir sonuç seçin.';
+
+  @override
+  String get whFieldAddress1 => 'Adres satırı 1';
+
+  @override
+  String get whFieldAddress2 => 'Adres satırı 2';
+
+  @override
+  String get whFieldAddress2Hint => 'Oda, kat, süit vb.';
+
+  @override
+  String get whFieldCity => 'City';
+
+  @override
+  String get whFieldState => 'Devlet';
+
+  @override
+  String get whFieldZip => 'Posta kodu';
+
+  @override
+  String get whSectionMore => 'Depo detayları';
+
+  @override
+  String get whFieldDescription => 'Açıklama';
+
+  @override
+  String get whFieldDefault =>
+      'Varsayılan depo (bir işlemin deposu olmadığında kullanılır)';
+
+  @override
+  String get whFieldActive => 'Aktif';
+
+  @override
+  String get whAddressHeading => 'Address';
+
+  @override
+  String get whNoAddress => 'Dosyada adres yok.';
+
+  @override
+  String get whTabProducts => 'Ürünler';
+
+  @override
+  String get whTabHistory => 'Hisse geçmişi';
+
+  @override
+  String get whColProduct => 'Ürün adı';
+
+  @override
+  String get whColOnHand => 'Stok miktarı';
+
+  @override
+  String get whColCost => 'Satın Alma (vergi hariç)';
+
+  @override
+  String get whColSale => 'İndirim (vergi hariç)';
+
+  @override
+  String get whProductsEmpty => 'Bu depoda ürün bulunmamaktadır.';
+
+  @override
+  String get whColDate => 'Date';
+
+  @override
+  String get whColMovement => 'Hareket';
+
+  @override
+  String get whColQuantity => 'Miktar';
+
+  @override
+  String get whColReference => 'Referans';
+
+  @override
+  String get whHistoryEmpty => 'Henüz stok hareketi yok.';
+
+  @override
+  String get trNew => 'Yeni transfer';
+
+  @override
+  String get trNewTitle => 'Yeni depo transferi';
+
+  @override
+  String get trEditTitle => 'Depo transferini düzenle';
+
+  @override
+  String get trBack => 'Back';
+
+  @override
+  String get trEdit => 'Düzenle';
+
+  @override
+  String get trPrint => 'Yazdır';
+
+  @override
+  String get trSaveNew => 'Aktarımı kaydet';
+
+  @override
+  String get trSaveEdit => 'Değişiklikleri kaydet';
+
+  @override
+  String get trApprovalsTitle => 'Aktarım onayları';
+
+  @override
+  String get trFilterLabel => 'Transferleri duruma göre filtreleyin';
+
+  @override
+  String get trFilterAll => 'Tümü';
+
+  @override
+  String get trEmpty => 'Bu filtreyle eşleşen transfer yok.';
+
+  @override
+  String get trColTitle => 'Başlık';
+
+  @override
+  String get trColStatus => 'Durum';
+
+  @override
+  String get trFieldTitle => 'Transfer adı';
+
+  @override
+  String get trFieldIssueDate => 'Oluşturulma tarihi';
+
+  @override
+  String get trFieldShipAt => 'Gönderilme tarihi';
+
+  @override
+  String get trStatusInProgress => 'Devam ediyor';
+
+  @override
+  String get trStatusChangesRequested => 'Değişiklik talep edildi';
+
+  @override
+  String get trStatusApproved => 'Onaylandı';
+
+  @override
+  String get trStatusCompleted => 'Tamamlandı';
+
+  @override
+  String get trStatusRejected => 'Reddedildi';
+
+  @override
+  String get trApprove => 'Onayla';
+
+  @override
+  String get trRequestChanges => 'Değişiklik isteği';
+
+  @override
+  String get trReject => 'Reddet';
+
+  @override
+  String get trComplete => 'Gönderildi olarak işaretle (tamamlandı)';
+
+  @override
+  String get trCompleteHint =>
+      'Onaylandı. Mallar kaynak depodan ayrıldığında stoğu güncellemek için aktarımın tamamlandı olarak işaretleyin.';
+
+  @override
+  String get trNoteLabel => 'Not (değişiklik veya ret için gereklidir)';
+
+  @override
+  String get trNoteRequiredChanges =>
+      'Neyin düzeltilmesi gerektiğini açıklayın.';
+
+  @override
+  String get trNoteRequiredReject => 'Transferi reddetme nedeninizi belirtin.';
+
+  @override
+  String get trLastNote => 'Son not';
+
+  @override
+  String get trResubmitHint =>
+      'Transferi düzenleyip kaydedin ve onaya geri gönderin.';
+
+  @override
+  String get trEventsHeading => 'Tarih';
+
+  @override
+  String get trEventCreated => 'Oluşturuldu';
+
+  @override
+  String get trEventUpdated => 'Düzenlendi';
+
+  @override
+  String get trEventResubmitted => 'Onay için yeniden gönderildi';
+
+  @override
+  String get trEventApproved => 'Onaylandı';
+
+  @override
+  String get trEventChangesRequested => 'Değişiklik talep edildi';
+
+  @override
+  String get trEventRejected => 'Reddedildi';
+
+  @override
+  String get trEventCompleted => 'Tamamlandı (stok taşındı)';
+
+  @override
+  String get trSlipTitle => 'Depo transfer fişi';
+
+  @override
+  String get trApprovedBy => 'Onaylanma tarihi';
+
+  @override
+  String get navDeliveryApprovals => 'Teslimat onayları';
+
+  @override
+  String get whFieldCode => 'Depo kodu';
+
+  @override
+  String get whFieldCodeHint =>
+      'Kısa benzersiz kod, örneğin WH-001. Bir tane oluşturmak için boş bırakın.';
+
+  @override
+  String get whFieldType => 'Depo tipi';
+
+  @override
+  String get whFieldContactName => 'İrtibat kurulacak kişi';
+
+  @override
+  String get whFieldContactPhone => 'İletişim telefonu';
+
+  @override
+  String get whFieldNegative =>
+      'Stokların negatife düşmesine izin ver (sevkiyatlar engellenmez)';
+
+  @override
+  String get whNegativeAllowed => 'Negatif stoklara izin verilir';
+
+  @override
+  String get whTypeOwn => 'Kendi deposu';
+
+  @override
+  String get whTypeWarehouseOnly => 'Yalnızca depo';
+
+  @override
+  String get whTypeThirdParty => 'Üçüncü taraf (3PL)';
+
+  @override
+  String get whTypeTransit => 'Transit / konsinye';
+
+  @override
+  String get dlApprovalsTitle => 'İrsaliye onayları';
+
+  @override
+  String get dlNewOut => 'Yeni giden teslimat notu';
+
+  @override
+  String get dlNewIn => 'Yeni gelen irsaliye';
+
+  @override
+  String get dlColDirection => 'Yön';
+
+  @override
+  String get dlDirOut => 'Giden';
+
+  @override
+  String get dlDirIn => 'Gelen';
+
+  @override
+  String get dlFormOut => 'Giden teslimat notu';
+
+  @override
+  String get dlFormIn => 'Gelen teslimat notu';
+
+  @override
+  String get dlSaveNew => 'Teslimat notunu kaydet';
+
+  @override
+  String get dlSaveEdit => 'Değişiklikleri kaydet';
+
+  @override
+  String get dlCompletedHint => 'Tamamlandı. Stok hareketleri kaydedildi.';
+
+  @override
+  String get dlCompleteHintOut =>
+      'Onaylandı. Mallar depodan çıktığında stoğu azaltmak için tamamlandı notunu işaretleyin.';
+
+  @override
+  String get dlCompleteHintIn =>
+      'Onaylandı. Mallar ulaştığında stok eklemek için tamamlandı notunu işaretleyin.';
+
+  @override
+  String get dlCompleteOut => 'Gönderildi olarak işaretle (tamamlandı)';
+
+  @override
+  String get dlCompleteIn => 'Alındı olarak işaretle (tamamlandı)';
+
+  @override
+  String get dlSlipTitle => 'Teslimat notu';
+
+  @override
+  String get dlSignSender => 'Gönderen';
+
+  @override
+  String get dlSignReceiver => 'Alınan kişi';
+
+  @override
+  String get navGroupExpenses => 'Giderler';
+
+  @override
+  String get navGroupCash => 'Nakit';
+
+  @override
+  String get navStockCount => 'Stok sayımı';
+
+  @override
+  String get navExpenses => 'Giderler';
+
+  @override
+  String get navSuppliers => 'Tedarikçiler';
+
+  @override
+  String get navEmployees => 'Çalışanlar';
+
+  @override
+  String get navExpenseReport => 'Gider raporu';
+
+  @override
+  String get navPaymentReport => 'Ödeme raporu';
+
+  @override
+  String get navChecks => 'Çekler';
+
+  @override
+  String get navCashBankReport => 'Kasa ve banka raporu';
+
+  @override
+  String get navCashFlow => 'Nakit akış raporu';
+
+  @override
+  String get commonEdit => 'Düzenle';
+
+  @override
+  String get supTitle => 'Tedarikçiler';
+
+  @override
+  String get supSearch => 'Ad, şirket veya EIN\'\'yi arayın';
+
+  @override
+  String get supEdit => 'Tedarikçiyi düzenle';
+
+  @override
+  String get supNew => 'Yeni tedarikçi';
+
+  @override
+  String get supName => 'İsim';
+
+  @override
+  String get supCompanyName => 'Şirket adı';
+
+  @override
+  String get supType => 'Tür';
+
+  @override
+  String get supTypeBusiness => 'Business';
+
+  @override
+  String get supTypeIndividual => 'Bireysel';
+
+  @override
+  String get supEin => 'EIN';
+
+  @override
+  String get supSsn => 'SSN';
+
+  @override
+  String get supEmail => 'E-posta';
+
+  @override
+  String get supPhone => 'Telefon';
+
+  @override
+  String get supFax => 'Faks';
+
+  @override
+  String get supAddress => 'Address';
+
+  @override
+  String get supCity => 'City';
+
+  @override
+  String get supState => 'Devlet';
+
+  @override
+  String get supZip => 'ZIP';
+
+  @override
+  String get supRouting => 'Yönlendirme numarası';
+
+  @override
+  String get supAccount => 'Hesap numarası';
+
+  @override
+  String get supCurrency => 'Para birimi';
+
+  @override
+  String get supPriceList => 'Fiyat listesi';
+
+  @override
+  String get supPriceListBuy => 'Satın Al (SATIN AL)';
+
+  @override
+  String get supPriceListSell => 'İndirim (SAT)';
+
+  @override
+  String get supOpeningBalance => 'Açılış bakiyesi';
+
+  @override
+  String get supContacts => 'Kişiler';
+
+  @override
+  String get supContactName => 'Kişi adı';
+
+  @override
+  String get supAddContact => 'Kişi ekle';
+
+  @override
+  String get supEmpty => 'Henüz tedarikçi yok.';
+
+  @override
+  String get empTitle => 'Çalışanlar';
+
+  @override
+  String get empEdit => 'Çalışanı düzenle';
+
+  @override
+  String get empNew => 'Yeni çalışan';
+
+  @override
+  String get empFullName => 'Tam ad';
+
+  @override
+  String get empEmail => 'E-posta';
+
+  @override
+  String get empSsn => 'SSN';
+
+  @override
+  String get empSsnHint => 'Sadece son 4 hane saklanır.';
+
+  @override
+  String get empRouting => 'Yönlendirme numarası';
+
+  @override
+  String get empAccount => 'Hesap numarası';
+
+  @override
+  String get empCategory => 'Kategori';
+
+  @override
+  String get empActive => 'Aktif';
+
+  @override
+  String get empInactive => 'aktif değil';
+
+  @override
+  String get empEmpty => 'Henüz çalışan yok.';
+
+  @override
+  String get expTitle => 'Giderler';
+
+  @override
+  String get expNew => 'Yeni gider';
+
+  @override
+  String get expEdit => 'Gideri düzenle';
+
+  @override
+  String get expFilter => 'Ödeme durumuna göre filtrele';
+
+  @override
+  String get expFilterAll => 'Tümü';
+
+  @override
+  String get expTitleField => 'Başlık';
+
+  @override
+  String get expSupplier => 'Tedarikçi';
+
+  @override
+  String get expEmployee => 'Çalışan (cebinden ödenen)';
+
+  @override
+  String get expCategory => 'Kategori';
+
+  @override
+  String get expTags => 'Etiketler';
+
+  @override
+  String get expDate => 'Harcama tarihi';
+
+  @override
+  String get expDueDate => 'Son tarih';
+
+  @override
+  String get expTotalWithTax => 'Toplam (vergi dahil)';
+
+  @override
+  String get expTaxRate => 'Satış vergisi oranı %';
+
+  @override
+  String expPreview(String subtotal, String tax) {
+    return 'Ara toplam $subtotal · Vergi $tax';
+  }
+
+  @override
+  String get expPaymentStatus => 'Ödeme durumu';
+
+  @override
+  String get expPayAccount => 'Hesaptan ödendi';
+
+  @override
+  String get expPayMethod => 'Yöntem';
+
+  @override
+  String get expPayDate => 'Ödeme tarihi';
+
+  @override
+  String get expPayAmount => 'Tutar';
+
+  @override
+  String get expRecordPayment => 'Kayıt ödemesi';
+
+  @override
+  String get expNumber => 'Hayır.';
+
+  @override
+  String get expPayee => 'Tedarikçi / çalışan';
+
+  @override
+  String get expStatus => 'Durum';
+
+  @override
+  String get expTotal => 'Toplam';
+
+  @override
+  String get expOpen => 'Açık tutar';
+
+  @override
+  String get expSubtotal => 'Ara toplam';
+
+  @override
+  String get expTax => 'Satış vergisi';
+
+  @override
+  String get expPayments => 'Ödemeler';
+
+  @override
+  String get expNoPayments => 'Henüz ödeme yapılmadı.';
+
+  @override
+  String get expEmpty => 'Bu görünümde masraf yok.';
+
+  @override
+  String get expStatusUnpaid => 'Ödeme yapmak';
+
+  @override
+  String get expStatusPaid => 'Ücretli';
+
+  @override
+  String get expStatusEmployeePaid => 'Çalışan tarafından ödenir';
+
+  @override
+  String get chkTitle => 'Çekler';
+
+  @override
+  String get chkDirection => 'Yön';
+
+  @override
+  String get chkDirReceived => 'Alındı';
+
+  @override
+  String get chkDirIssued => 'Verildi';
+
+  @override
+  String get chkNumber => 'No\'\'yu kontrol edin.';
+
+  @override
+  String get chkBank => 'Banka';
+
+  @override
+  String get chkFrom => 'Alındığı yer';
+
+  @override
+  String get chkTo => 'Verildiği kişi';
+
+  @override
+  String get chkAmount => 'Tutar';
+
+  @override
+  String get chkDueDate => 'Son tarih';
+
+  @override
+  String get chkAccount => 'Hesap';
+
+  @override
+  String get chkAdd => 'Kontrol ekle';
+
+  @override
+  String get chkStatus => 'Durum';
+
+  @override
+  String get chkActions => 'Eylemler';
+
+  @override
+  String get chkClear => 'Temizle';
+
+  @override
+  String get chkBounce => 'Zıpladı';
+
+  @override
+  String get chkChooseAccount => 'Çekin takas edildiği nakit hesabını seçin.';
+
+  @override
+  String get chkEmpty => 'Bu görünümde kontrol yok.';
+
+  @override
+  String get chkStatusPending => 'Beklemede';
+
+  @override
+  String get chkStatusCleared => 'Temizlendi';
+
+  @override
+  String get chkStatusBounced => 'Zıpladı';
+
+  @override
+  String get cashMovementsTitle => 'Manuel nakit hareketleri';
+
+  @override
+  String get cashAccount => 'Hesap';
+
+  @override
+  String get cashDirection => 'Yön';
+
+  @override
+  String get cashDirIn => 'İçinde';
+
+  @override
+  String get cashDirOut => 'Çıkış';
+
+  @override
+  String get cashAmount => 'Tutar';
+
+  @override
+  String get cashDate => 'Date';
+
+  @override
+  String get cashDescription => 'Açıklama';
+
+  @override
+  String get cashAddMovement => 'Hareket ekle';
+
+  @override
+  String get cashNoMovements => 'Bu hesapta hareket yok.';
+
+  @override
+  String get rptExpenseTitle => 'Gider raporu';
+
+  @override
+  String get rptPaymentTitle => 'Ödeme raporu';
+
+  @override
+  String get rptCashBankTitle => 'Kasa ve banka raporu';
+
+  @override
+  String get rptCashFlowTitle => 'Nakit akışı tahmini';
+
+  @override
+  String get rptCashFlowMode => 'Tahmin dönemi';
+
+  @override
+  String get rptCategory => 'Kategori';
+
+  @override
+  String get rptCount => 'Sayı';
+
+  @override
+  String get rptPaid => 'Ücretli';
+
+  @override
+  String get rptOpen => 'Açık';
+
+  @override
+  String get rptTotal => 'Toplam';
+
+  @override
+  String get rptTotalPaid => 'Toplam ödenen';
+
+  @override
+  String get rptMethod => 'Yöntem';
+
+  @override
+  String get rptInflow => 'Giriş';
+
+  @override
+  String get rptOutflow => 'Çıkış';
+
+  @override
+  String get rptNet => 'Net';
+
+  @override
+  String get rptEmpty => 'Bu döneme ait veri yok.';
+
+  @override
+  String get rptTodayBalance => 'Bugün bakiye';
+
+  @override
+  String get rptOverdueReceipts => 'Vadesi geçmiş makbuzlar';
+
+  @override
+  String get rptOverduePayments => 'Vadesi geçmiş ödemeler';
+
+  @override
+  String get rptTwelveWeeks => '12 hafta';
+
+  @override
+  String get rptTwelveMonths => '12 ay';
+
+  @override
+  String get rptPeriod => 'Dönem';
+
+  @override
+  String get rptReceipts => 'Makbuzlar';
+
+  @override
+  String get rptPayments => 'Ödemeler';
+
+  @override
+  String get rptClosing => 'Kapanış bakiyesi';
+
+  @override
+  String get scTitle => 'Stok sayımı';
+
+  @override
+  String get scWarehouse => 'Depo';
+
+  @override
+  String get scNote => 'Sayım notu (isteğe bağlı)';
+
+  @override
+  String get scSave => 'Sayıyı kaydet';
+
+  @override
+  String get scSystem => 'Sistem adeti';
+
+  @override
+  String get scCounted => 'Sayılan miktar';
+
+  @override
+  String get scDifference => 'Fark';
+
+  @override
+  String get scEmpty => 'Takip edilen ürün yok.';
+
+  @override
+  String scSaved(String lines, String net) {
+    return 'Sayı kaydedildi: $lines satır(lar) düzeltildi, net değişiklik $net.';
+  }
+
+  @override
+  String get pdOpen => 'Ayrıntılar';
+
+  @override
+  String get pdTabStock => 'Hisse geçmişi';
+
+  @override
+  String get pdTabPrices => 'Fiyat geçmişi';
+
+  @override
+  String get pdTabSales => 'Satış';
+
+  @override
+  String get pdTabPurchases => 'Alımlar';
+
+  @override
+  String get pdWhen => 'Date';
+
+  @override
+  String get pdWarehouse => 'Depo';
+
+  @override
+  String get pdType => 'Tür';
+
+  @override
+  String get pdQuantity => 'Miktar';
+
+  @override
+  String get pdReference => 'Referans';
+
+  @override
+  String get pdBy => 'Yazar';
+
+  @override
+  String get pdInvoice => 'Fatura';
+
+  @override
+  String get pdUnitPrice => 'Birim fiyat';
+
+  @override
+  String get pdAmount => 'Tutar';
+
+  @override
+  String get pdDeliveryNote => 'Teslimat notu';
+
+  @override
+  String get pdCounterparty => 'Karşı taraf';
+
+  @override
+  String get pdEmpty => 'Henüz geçmiş yok.';
+
+  @override
+  String get quoteFormUsdPerUnit => 'USD başına 1 birim';
+
+  @override
+  String get authEmailInvalid =>
+      'Enter a valid email address, for example name@example.com.';
+
+  @override
+  String get authNameShort => 'Use at least 2 characters.';
+
+  @override
+  String get authPhoneInvalid => 'Enter a valid 10-digit US mobile number.';
+
+  @override
+  String get authPasswordRules =>
+      'Password must have at least 8 characters, with an uppercase letter, a lowercase letter and a number.';
+
+  @override
+  String get authRuleLength => 'At least 8 characters';
+
+  @override
+  String get authRuleUpper => 'One uppercase letter';
+
+  @override
+  String get authRuleLower => 'One lowercase letter';
+
+  @override
+  String get authRuleDigit => 'One number';
+
+  @override
+  String get authVerifyTitle => 'Verify your contact details';
+
+  @override
+  String get authVerifySub =>
+      'We send a 6-digit code to your email and to your mobile. Enter each code to continue.';
+
+  @override
+  String get authVerifyEmailLabel => 'Email';
+
+  @override
+  String get authVerifySmsLabel => 'Mobile';
+
+  @override
+  String get authVerifySendEmail => 'Send email code';
+
+  @override
+  String get authVerifySendSms => 'Send SMS code';
+
+  @override
+  String get authVerifyResend => 'Send a new code';
+
+  @override
+  String get authVerifyCode => '6-digit code';
+
+  @override
+  String get authVerifyConfirm => 'Verify';
+
+  @override
+  String get authVerifySent => 'Code sent. It expires in 10 minutes.';
+
+  @override
+  String get authVerifyNotDelivered =>
+      'We could not deliver the code right now. Try again in a few minutes.';
+
+  @override
+  String get authVerifyWrongCode =>
+      'The code is wrong or has expired. Request a new one.';
+
+  @override
+  String get authVerifyDone => 'Verified';
+
+  @override
+  String get authVerifyContinue => 'Continue';
+
+  @override
+  String get authVerifyNeedBoth =>
+      'Verify both your email and mobile to continue.';
+
+  @override
+  String get authRuleMatch => 'Passwords match';
 }

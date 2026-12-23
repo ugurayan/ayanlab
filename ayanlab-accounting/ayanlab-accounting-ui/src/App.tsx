@@ -1,7 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { CustomerDrawer } from './CustomerDrawer';
+import { formatTaxId } from './money';
 import { api, ApiError, Business, Customer, Invoice, Product, StateRow, TaxEstimate } from './api';
 import { can, getSession, logout, Session, SESSION_EXPIRED_EVENT } from './auth';
 import { AuthPages } from './AuthPages';
+import { Onboarding } from './Onboarding';
 import { useT } from './i18n/locale';
 import { INTL_TAG } from './i18n/localeCatalog';
 import { LanguageSelect } from './i18n/LanguageSelect';
@@ -11,32 +15,47 @@ import { TemplatesPage } from './TemplatesPage';
 import { QuotesPage } from './QuotesPage';
 import { SalesReportPage, CollectionsReportPage, IncomeExpenseReportPage } from './ReportsPages';
 import { StockPage, StockScreen } from './Stock';
+import { SuppliersPage, EmployeesPage, ExpensesPage, ChecksPage } from './FinancePages';
+import { ExpenseReportPage, PaymentReportPage, CashBankReportPage, CashFlowPage } from './FinanceReports';
+import { StockCountPage } from './StockCount';
 
-type Tab = 'dashboard' | 'invoices' | 'quotes' | 'customers' | 'cash' | 'templates' | 'sales-report' | 'collections-report' | 'income-report' | 'reports' | 'settings' | StockPage;
+type Tab = 'dashboard' | 'invoices' | 'quotes' | 'customers' | 'cash' | 'templates' | 'sales-report' | 'collections-report' | 'income-report' | 'reports' | 'settings'
+  | 'expenses' | 'suppliers' | 'employees' | 'expense-report' | 'payment-report' | 'checks' | 'cash-bank-report' | 'cash-flow' | 'stock-count' | StockPage;
 
 const STOCK_TABS: StockPage[] = [
-  'products', 'warehouses', 'transfers', 'deliveries-out', 'deliveries-in', 'price-lists', 'movements', 'stock-report',
+  'products', 'warehouses', 'transfers', 'transfer-approvals', 'deliveries-out', 'deliveries-in', 'delivery-approvals', 'price-lists', 'movements', 'stock-report',
 ];
 const TAB_ICON: Record<Tab, IconName> = {
   dashboard: 'dashboard',
   invoices: 'invoices',
+  quotes: 'tag',
   customers: 'customers',
-  quotes: 'list',
-  cash: 'reports',
-  templates: 'list',
+  cash: 'cash',
+  templates: 'layout',
   'sales-report': 'reports',
-  'collections-report': 'reports',
-  'income-report': 'reports',
-  reports: 'reports',
+  'collections-report': 'wave',
+  'income-report': 'pie',
+  reports: 'percent',
   settings: 'settings',
   products: 'products',
   warehouses: 'warehouse',
   transfers: 'transfer',
+  'transfer-approvals': 'shield',
   'deliveries-out': 'truck',
-  'deliveries-in': 'truck',
-  'price-lists': 'list',
+  'deliveries-in': 'package',
+  'delivery-approvals': 'shield',
+  'price-lists': 'tag',
   movements: 'history',
   'stock-report': 'stock',
+  'stock-count': 'clipboard',
+  expenses: 'receipt',
+  suppliers: 'store',
+  employees: 'badge',
+  'expense-report': 'pie',
+  'payment-report': 'cash',
+  checks: 'check',
+  'cash-bank-report': 'bank',
+  'cash-flow': 'wave',
 };
 const TAB_LABEL: Record<Tab, string> = {
   dashboard: 'nav.dashboard',
@@ -53,11 +72,22 @@ const TAB_LABEL: Record<Tab, string> = {
   products: 'nav.products',
   warehouses: 'nav.warehouses',
   transfers: 'nav.transfers',
+  'transfer-approvals': 'nav.transfer_approvals',
+  'delivery-approvals': 'nav.delivery_approvals',
   'deliveries-out': 'nav.deliveries_out',
   'deliveries-in': 'nav.deliveries_in',
   'price-lists': 'nav.price_lists',
   movements: 'nav.movements',
   'stock-report': 'nav.stock_report',
+  'stock-count': 'nav.stock_count',
+  expenses: 'nav.expenses',
+  suppliers: 'nav.suppliers',
+  employees: 'nav.employees',
+  'expense-report': 'nav.expense_report',
+  'payment-report': 'nav.payment_report',
+  checks: 'nav.checks',
+  'cash-bank-report': 'nav.cash_bank_report',
+  'cash-flow': 'nav.cash_flow',
 };
 /** Her sekmenin gerektirdiği platform izni (authz/accounting.json ile aynı kaynak:işlem adları). */
 const TAB_PERMISSION: Record<Tab, string> = {
@@ -65,8 +95,8 @@ const TAB_PERMISSION: Record<Tab, string> = {
   invoices: 'accounting:invoices:read',
   quotes: 'accounting:quotes:read',
   customers: 'accounting:customers:read',
-  cash: 'accounting:cash-accounts:read',
-  templates: 'accounting:document-templates:read',
+  cash: 'accounting:cash_accounts:read',
+  templates: 'accounting:document_templates:read',
   'sales-report': 'accounting:reports:read',
   'collections-report': 'accounting:reports:read',
   'income-report': 'accounting:reports:read',
@@ -75,20 +105,126 @@ const TAB_PERMISSION: Record<Tab, string> = {
   products: 'accounting:products:read',
   warehouses: 'accounting:stock:read',
   transfers: 'accounting:stock:read',
+  'transfer-approvals': 'accounting:stock_transfers:approve',
+  'delivery-approvals': 'accounting:stock_deliveries:approve',
   'deliveries-out': 'accounting:stock:read',
   'deliveries-in': 'accounting:stock:read',
   'price-lists': 'accounting:stock:read',
   movements: 'accounting:stock:read',
   'stock-report': 'accounting:stock:read',
+  'stock-count': 'accounting:stock_counts:read',
+  expenses: 'accounting:expenses:read',
+  suppliers: 'accounting:suppliers:read',
+  employees: 'accounting:employees:read',
+  'expense-report': 'accounting:reports:read',
+  'payment-report': 'accounting:reports:read',
+  checks: 'accounting:checks:read',
+  'cash-bank-report': 'accounting:reports:read',
+  'cash-flow': 'accounting:reports:read',
 };
 /** Sol menü: açılır-kapanır gruplar. Tek öğeli kayıtlar (label yok) düz listelenir. */
 const NAV_SECTIONS: { key: string; label?: string; icon?: IconName; tabs: Tab[] }[] = [
   { key: 'dashboard', tabs: ['dashboard'] },
-  { key: 'sales', label: 'nav.group_sales', icon: 'sales', tabs: ['invoices', 'quotes', 'customers', 'templates'] },
-  { key: 'stock', label: 'nav.stock_group', icon: 'stock', tabs: STOCK_TABS },
-  { key: 'finance', label: 'nav.group_finance', icon: 'cash', tabs: ['cash', 'sales-report', 'collections-report', 'income-report', 'reports'] },
+  { key: 'sales', label: 'nav.group_sales', icon: 'sales',
+    tabs: ['invoices', 'quotes', 'customers', 'templates', 'sales-report', 'collections-report', 'income-report'] },
+  { key: 'expenses', label: 'nav.group_expenses', icon: 'receipt',
+    tabs: ['expenses', 'suppliers', 'employees', 'expense-report', 'payment-report', 'reports'] },
+  { key: 'cash', label: 'nav.group_cash', icon: 'cash', tabs: ['cash', 'checks', 'cash-bank-report', 'cash-flow'] },
+  { key: 'stock', label: 'nav.stock_group', icon: 'stock', tabs: [...STOCK_TABS, 'stock-count'] },
   { key: 'settings', tabs: ['settings'] },
 ];
+
+/** Sol üstte yol bilgisi: Home › grup › sayfa. */
+function Breadcrumb({ tab, sections }: { tab: Tab; sections: { key: string; label?: string; tabs: Tab[] }[] }) {
+  const { t } = useT();
+  const group = sections.find((sec) => sec.label && sec.tabs.includes(tab));
+  const items: string[] = [t('breadcrumb.home')];
+  if (group?.label) items.push(t(group.label));
+  items.push(t(TAB_LABEL[tab]));
+  return (
+    <nav className="breadcrumb" aria-label={t('breadcrumb.label')}>
+      {items.map((label, i) => (
+        <span key={`${label}-${i}`} className="crumb">
+          {i > 0 && <span className="crumb-sep" aria-hidden="true">›</span>}
+          <span className={i === items.length - 1 ? 'crumb-current' : undefined}
+            aria-current={i === items.length - 1 ? 'page' : undefined}>{label}</span>
+        </span>
+      ))}
+    </nav>
+  );
+}
+
+const THEME_KEY = 'ayanlab.accounting.theme';
+
+/** Açık / koyu tema anahtarı (güneş / ay, segmentli). */
+function ThemeToggle() {
+  const { t } = useT();
+  const [theme, setTheme] = useState<'light' | 'dark'>(() =>
+    localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light');
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem(THEME_KEY, theme);
+  }, [theme]);
+  return (
+    <div className="theme-switch" role="group" aria-label={t('theme.label')}>
+      <button type="button" className={theme === 'light' ? 'on' : ''} aria-pressed={theme === 'light'}
+        onClick={() => setTheme('light')} title={t('theme.light')} aria-label={t('theme.light')}>
+        <Icon name="sun" />
+      </button>
+      <button type="button" className={theme === 'dark' ? 'on' : ''} aria-pressed={theme === 'dark'}
+        onClick={() => setTheme('dark')} title={t('theme.dark')} aria-label={t('theme.dark')}>
+        <Icon name="moon" />
+      </button>
+    </div>
+  );
+}
+
+/** Tam ekran düğmesi (Fullscreen API). */
+function FullscreenButton() {
+  const { t } = useT();
+  const [full, setFull] = useState<boolean>(() => !!document.fullscreenElement);
+  useEffect(() => {
+    const sync = () => setFull(!!document.fullscreenElement);
+    document.addEventListener('fullscreenchange', sync);
+    return () => document.removeEventListener('fullscreenchange', sync);
+  }, []);
+  const toggle = () => {
+    if (document.fullscreenElement) void document.exitFullscreen();
+    else void document.documentElement.requestFullscreen().catch(() => undefined);
+  };
+  const label = full ? t('fullscreen.exit') : t('fullscreen.enter');
+  return (
+    <button type="button" className="icon-btn" onClick={toggle} title={label} aria-label={label}>
+      <Icon name={full ? 'compress' : 'expand'} />
+    </button>
+  );
+}
+
+const FONT_SCALE_KEY = 'ayanlab.accounting.fontScale';
+const FONT_SCALE_STEPS = [0.75, 0.875, 1, 1.125, 1.25];
+const FONT_SCALE_DEFAULT = 1; // 0.875: varsayılan bir kademe küçük
+
+/** A- / A+ : içerik yazı boyutunu (zoom ile) değiştirir; tercih tarayıcıda saklanır. */
+function FontSizeControl() {
+  const { t } = useT();
+  const [index, setIndex] = useState<number>(() => {
+    const saved = Number(localStorage.getItem(FONT_SCALE_KEY));
+    const found = FONT_SCALE_STEPS.indexOf(saved);
+    return found === -1 ? FONT_SCALE_DEFAULT : found;
+  });
+  useEffect(() => {
+    document.documentElement.style.setProperty('--font-scale', String(FONT_SCALE_STEPS[index]));
+    localStorage.setItem(FONT_SCALE_KEY, String(FONT_SCALE_STEPS[index]));
+  }, [index]);
+  return (
+    <div className="font-size-control" role="group" aria-label={t('font.label')}>
+      <button type="button" onClick={() => setIndex((i) => Math.max(0, i - 1))} disabled={index === 0}
+        aria-label={t('font.smaller')} title={t('font.smaller')}>A−</button>
+      <button type="button" onClick={() => setIndex((i) => Math.min(FONT_SCALE_STEPS.length - 1, i + 1))}
+        disabled={index === FONT_SCALE_STEPS.length - 1} aria-label={t('font.larger')} title={t('font.larger')}>A+</button>
+    </div>
+  );
+}
 
 /** Oturum yoksa giriş; varsa izinleri yükleyip çalışma alanını açar. Kimlik platformdadır. */
 export function App() {
@@ -106,25 +242,19 @@ function SignedIn({ onLogout }: { onLogout: () => void }) {
   const { t } = useT();
   const [grants, setGrants] = useState<string[] | null>(null);
   const [grantError, setGrantError] = useState(false);
+  const [grantsVersion, setGrantsVersion] = useState(0);
   useEffect(() => {
     let alive = true;
     api.authContext()
       .then((c) => { if (alive) setGrants(c.permissions ?? []); })
       .catch(() => { if (alive) setGrantError(true); });
     return () => { alive = false; };
-  }, []);
+  }, [grantsVersion]);
   if (grantError) return <div className="login-wrap"><div className="login-error" role="alert">{t('common.unexpected_error')}</div></div>;
   if (!grants) return <div className="login-wrap"><p className="login-sub">{t('login.loading_permissions')}</p></div>;
   if (grants.length === 0) {
-    return (
-      <div className="login-wrap">
-        <div className="login-card">
-          <div className="login-brand">{t('app.name')}</div>
-          <p className="login-info" role="status">{t('auth.pending_access')}</p>
-          <button type="button" className="logout-btn" onClick={onLogout}>{t('nav.logout')}</button>
-        </div>
-      </div>
-    );
+    // No work access yet: the user creates or joins an organisation and waits for approval.
+    return <Onboarding onGranted={() => setGrantsVersion((v) => v + 1)} onLogout={onLogout} />;
   }
   return <Workspace grants={grants} onLogout={onLogout} />;
 }
@@ -142,14 +272,18 @@ function Workspace({ grants, onLogout }: { grants: string[]; onLogout: () => voi
   const [error, setError] = useState<string | null>(null);
   // Açık/kapalı durumu: kullanıcı ne seçtiyse o; seçmediyse aktif sekmenin grubu açık.
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
-  const isGroupOpen = (key: string, tabs: Tab[]) => openGroups[key] ?? tabs.includes(tab);
+  // Tüm menü grupları varsayılan olarak açık gelir; kullanıcı kapatabilir.
+  const isGroupOpen = (key: string) => openGroups[key] ?? true;
+  // Dar ekranda (tablet/telefon) menü kayan panel olur; bu durum onu açar/kapatır.
+  const [navOpen, setNavOpen] = useState(false);
 
   return (
-    <div className="shell">
-      <aside className="sidebar">
+    <div className={navOpen ? 'shell nav-open' : 'shell'}>
+      <div className="nav-scrim" onClick={() => setNavOpen(false)} aria-hidden="true" />
+      <aside className="sidebar" onClick={(e) => { if ((e.target as HTMLElement).closest('button.nav')) setNavOpen(false); }}>
         <div className="brand">{t('app.name')}</div>
         {NAV.map((section) => {
-          const open = section.label ? isGroupOpen(section.key, section.tabs) : true;
+          const open = section.label ? isGroupOpen(section.key) : true;
           return (
             <div key={section.key} className="nav-section">
               {section.label && (
@@ -176,8 +310,16 @@ function Workspace({ grants, onLogout }: { grants: string[]; onLogout: () => voi
       </aside>
       <main className="content">
         <header className="topbar">
+          <button type="button" className="nav-toggle" aria-label={t('nav.menu')} aria-expanded={navOpen}
+            onClick={() => setNavOpen((o) => !o)}>
+            <span aria-hidden="true">☰</span>
+          </button>
+          <Breadcrumb tab={tab} sections={NAV} />
           <Notifications onError={setError} />
+          <FontSizeControl />
           <LanguageSelect className="lang-select light" />
+          <ThemeToggle />
+          <FullscreenButton />
           <button type="button" className="logout-btn" onClick={onLogout}>{t('nav.logout')}</button>
         </header>
         {error && (
@@ -193,9 +335,18 @@ function Workspace({ grants, onLogout }: { grants: string[]; onLogout: () => voi
         {tab === 'collections-report' && <CollectionsReportPage onError={setError} />}
         {tab === 'income-report' && <IncomeExpenseReportPage onError={setError} />}
         {tab === 'reports' && <Reports onError={setError} />}
+        {tab === 'expenses' && <ExpensesPage onError={setError} />}
+        {tab === 'suppliers' && <SuppliersPage onError={setError} />}
+        {tab === 'employees' && <EmployeesPage onError={setError} />}
+        {tab === 'expense-report' && <ExpenseReportPage onError={setError} />}
+        {tab === 'payment-report' && <PaymentReportPage onError={setError} />}
+        {tab === 'checks' && <ChecksPage onError={setError} />}
+        {tab === 'cash-bank-report' && <CashBankReportPage onError={setError} />}
+        {tab === 'cash-flow' && <CashFlowPage onError={setError} />}
+        {tab === 'stock-count' && <StockCountPage onError={setError} />}
         {tab === 'settings' && <Settings onError={setError} />}
         {(STOCK_TABS as Tab[]).includes(tab) && (
-          <StockScreen key={tab} page={tab as StockPage} onError={setError} />
+          <StockScreen key={tab} page={tab as StockPage} grants={grants} onError={setError} />
         )}
       </main>
     </div>
@@ -328,24 +479,37 @@ function Dashboard({ onError }: Props) {
               share={billedTotal ? collected / billedTotal : 0} />
           </div>
           <div className="card-sub">{t('dashboard.chart_week_title')}</div>
-          <BarChart
-            data={weekly}
-            colors={['var(--neg)']}
-            legend={[t('dashboard.legend_expected')]}
+          <AreaChart
+            points={weekly.map((d) => ({ label: d.label, value: d.series[0] ?? 0 }))}
+            color="#E0603A"
             fmt={money}
             ariaLabel={t('dashboard.panel_collections')}
-            width={1000}
           />
         </div>
 
         <div className="card">
           <div className="card-head"><h2>{t('dashboard.panel_monthly')}</h2></div>
-          <BarChart
-            data={monthly}
-            colors={['#2F5DA8', 'var(--pos)']}
-            legend={[t('dashboard.legend_invoiced'), t('dashboard.legend_collected')]}
+          <LineChart
+            labels={monthly.map((d) => d.label)}
+            series={[
+              { name: t('dashboard.legend_invoiced'), color: '#2F5DA8', values: monthly.map((d) => d.series[0] ?? 0) },
+              { name: t('dashboard.legend_collected'), color: '#1E7A5C', values: monthly.map((d) => d.series[1] ?? 0) },
+            ]}
             fmt={money}
             ariaLabel={t('dashboard.panel_monthly')}
+          />
+        </div>
+
+        <div className="card">
+          <div className="card-head"><h2>{t('dashboard.panel_receivables')}</h2></div>
+          <DonutChart
+            segments={[
+              { label: t('dashboard.kpi_overdue'), value: overdueBalance, color: '#C2410C' },
+              { label: t('dashboard.kpi_unpaid'), value: Math.max(unpaid - overdueBalance, 0), color: '#3566d6' },
+              { label: t('dashboard.kpi_collected'), value: collected, color: '#1E7A5C' },
+            ]}
+            fmt={money}
+            ariaLabel={t('dashboard.panel_receivables')}
           />
         </div>
 
@@ -385,44 +549,117 @@ function Kpi({ label, value, share, tone = 'pos' }: { label: string; value: stri
   );
 }
 
-/** Rounded-corner grouped bar chart drawn in SVG. Values are scaled to the largest bar. */
-function BarChart({ data, colors, legend, fmt, ariaLabel, width = 640 }: {
-  data: Bucket[]; colors: string[]; legend: string[]; fmt: (n: number) => string; ariaLabel: string; width?: number;
+type ChartPoint = { label: string; value: number };
+
+const GRID_LEVELS = [0.25, 0.5, 0.75, 1];
+
+/** Tek seri için yumuşak çizgi ve gradyan dolgu (zaman serisi). */
+function AreaChart({ points, color, fmt, ariaLabel }: {
+  points: ChartPoint[]; color: string; fmt: (n: number) => string; ariaLabel: string;
 }) {
-  const W = width, H = 220, pad = { l: 8, r: 8, t: 12, b: 30 };
-  const max = Math.max(1, ...data.flatMap((d) => d.series));
-  const innerW = W - pad.l - pad.r;
+  const W = 1000, H = 260, pad = { l: 12, r: 12, t: 18, b: 34 };
   const innerH = H - pad.t - pad.b;
-  const group = innerW / data.length;
-  const barW = Math.min(22, (group * 0.7) / colors.length);
+  const max = Math.max(1, ...points.map((p) => p.value));
+  const xs = points.map((_, i) => pad.l + (points.length > 1 ? (i * (W - pad.l - pad.r)) / (points.length - 1) : (W - pad.l - pad.r) / 2));
+  const ys = points.map((p) => pad.t + innerH * (1 - p.value / max));
+  const line = points.map((_, i) => `${i === 0 ? 'M' : 'L'}${xs[i]},${ys[i]}`).join(' ');
+  const area = points.length ? `${line} L${xs[xs.length - 1]},${H - pad.b} L${xs[0]},${H - pad.b} Z` : '';
+  const gid = `area-${color.replace(/[^a-z0-9]/gi, '')}`;
   return (
     <figure className="chart">
-      <div className="chart-scroll">
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={ariaLabel}>
-        {data.map((d, i) => {
-          const cx = pad.l + i * group + group / 2;
-          const x0 = cx - (barW * colors.length) / 2;
-          return (
-            <g key={i}>
-              {d.series.map((v, s) => {
-                const h = (v / max) * innerH;
-                return (
-                  <rect key={s} x={x0 + s * barW} y={pad.t + innerH - h} width={barW - 3}
-                    height={Math.max(h, 0)} rx={7} fill={colors[s]}>
-                    <title>{`${d.label}: ${fmt(v)}`}</title>
-                  </rect>
-                );
-              })}
-              <text x={cx} y={H - 9} textAnchor="middle" className="axis">{d.label}</text>
-            </g>
-          );
-        })}
-      </svg>
-      </div>
-      <figcaption className="legend">
-        {legend.map((l, i) => (
-          <span key={l}><i style={{ background: colors[i] }} />{l}</span>
+        <defs>
+          <linearGradient id={gid} x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stopColor={color} stopOpacity="0.32" />
+            <stop offset="100%" stopColor={color} stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        {GRID_LEVELS.map((f) => (
+          <line key={f} className="grid-line" x1={pad.l} x2={W - pad.r}
+            y1={pad.t + innerH * (1 - f)} y2={pad.t + innerH * (1 - f)} />
         ))}
+        {area && <path d={area} fill={`url(#${gid})`} />}
+        {area && <path d={line} fill="none" stroke={color} strokeWidth={3} strokeLinejoin="round" strokeLinecap="round" />}
+        {points.map((p, i) => (
+          <g key={`${p.label}-${i}`}>
+            <circle cx={xs[i]} cy={ys[i]} r={5} fill="var(--surface)" stroke={color} strokeWidth={2.5}>
+              <title>{`${p.label}: ${fmt(p.value)}`}</title>
+            </circle>
+            <text x={xs[i]} y={H - 10} textAnchor="middle" className="axis">{p.label}</text>
+          </g>
+        ))}
+      </svg>
+    </figure>
+  );
+}
+
+/** Birden çok seriyi çizgi olarak gösterir (ay bazlı karşılaştırma). */
+function LineChart({ labels, series, fmt, ariaLabel }: {
+  labels: string[]; series: { name: string; color: string; values: number[] }[];
+  fmt: (n: number) => string; ariaLabel: string;
+}) {
+  const W = 1000, H = 260, pad = { l: 12, r: 12, t: 18, b: 34 };
+  const innerH = H - pad.t - pad.b;
+  const max = Math.max(1, ...series.flatMap((s) => s.values));
+  const step = labels.length > 1 ? (W - pad.l - pad.r) / (labels.length - 1) : 0;
+  const xs = labels.map((_, i) => pad.l + i * step);
+  const y = (v: number) => pad.t + innerH * (1 - v / max);
+  return (
+    <figure className="chart">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={ariaLabel}>
+        {GRID_LEVELS.map((f) => (
+          <line key={f} className="grid-line" x1={pad.l} x2={W - pad.r}
+            y1={pad.t + innerH * (1 - f)} y2={pad.t + innerH * (1 - f)} />
+        ))}
+        {series.map((s) => (
+          <g key={s.name}>
+            <polyline fill="none" stroke={s.color} strokeWidth={3} strokeLinejoin="round" strokeLinecap="round"
+              points={s.values.map((v, i) => `${xs[i]},${y(v)}`).join(' ')} />
+            {s.values.map((v, i) => (
+              <circle key={i} cx={xs[i]} cy={y(v)} r={4.5} fill={s.color}>
+                <title>{`${s.name} · ${labels[i]}: ${fmt(v)}`}</title>
+              </circle>
+            ))}
+          </g>
+        ))}
+        {labels.map((l, i) => (
+          <text key={`${l}-${i}`} x={xs[i]} y={H - 10} textAnchor="middle" className="axis">{l}</text>
+        ))}
+      </svg>
+      <figcaption className="legend">
+        {series.map((s) => (<span key={s.name}><i style={{ background: s.color }} />{s.name}</span>))}
+      </figcaption>
+    </figure>
+  );
+}
+
+/** Halka grafik: parçaların toplam içindeki payı. */
+function DonutChart({ segments, fmt, ariaLabel }: {
+  segments: { label: string; value: number; color: string }[]; fmt: (n: number) => string; ariaLabel: string;
+}) {
+  const R = 70, C = 2 * Math.PI * R;
+  const total = segments.reduce((sum, s) => sum + s.value, 0);
+  let offset = 0;
+  const arcs = segments.map((s) => {
+    const len = total > 0 ? (s.value / total) * C : 0;
+    const arc = { ...s, len, offset };
+    offset += len;
+    return arc;
+  });
+  return (
+    <figure className="chart donut">
+      <svg viewBox="0 0 200 200" role="img" aria-label={ariaLabel}>
+        <circle cx="100" cy="100" r={R} fill="none" stroke="var(--line)" strokeWidth={24} />
+        {arcs.map((a) => (
+          <circle key={a.label} cx="100" cy="100" r={R} fill="none" stroke={a.color} strokeWidth={24}
+            strokeDasharray={`${a.len} ${C - a.len}`} strokeDashoffset={-a.offset} transform="rotate(-90 100 100)">
+            <title>{`${a.label}: ${fmt(a.value)}`}</title>
+          </circle>
+        ))}
+        <text x="100" y="104" textAnchor="middle" className="donut-total">{fmt(total)}</text>
+      </svg>
+      <figcaption className="legend">
+        {segments.map((s) => (<span key={s.label}><i style={{ background: s.color }} />{s.label} · {fmt(s.value)}</span>))}
       </figcaption>
     </figure>
   );
@@ -652,58 +889,106 @@ function InvoiceForm({ customers, products, onError, onDone }: {
   );
 }
 
-const CUSTOMER_FIELDS = [
-  { key: 'name', label: 'customers.field_name' },
-  { key: 'email', label: 'customers.field_email' },
-  { key: 'shipState', label: 'customers.field_ship_state' },
-  { key: 'shipCity', label: 'customers.field_ship_city' },
-  { key: 'shipZip', label: 'customers.field_ship_zip' },
-  { key: 'exemptionCertificate', label: 'customers.field_exemption' },
-] as const;
-
 function Customers({ onError }: Props) {
   const { t } = useT();
   const fail = useFail(onError);
   const [customers, setCustomers] = useState<Customer[]>([]);
-  const [form, setForm] = useState({ name: '', email: '', shipState: '', shipCity: '', shipZip: '', exemptionCertificate: '' });
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [editing, setEditing] = useState<Customer | null>(null);
+  const [viewing, setViewing] = useState<Customer | null>(null);
+  /** Açık satır menüsü: hangi müşteri ve ekrandaki konumu (fixed menü kaydırma alanında kesilmesin diye). */
+  const [menu, setMenu] = useState<{ customer: Customer; x: number; y: number } | null>(null);
 
   const reload = () => api.customers().then(setCustomers).catch(fail);
   useEffect(() => { reload(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const toggleActive = (c: Customer) => {
+    setMenu(null);
+    if (c.active && !window.confirm(t('customers.confirm_deactivate'))) return;
+    api.setCustomerActive(c.id, !c.active).then(() => reload()).catch(fail);
+  };
+
   return (
     <section>
-      <h1>{t('customers.title')}</h1>
-      <div className="form">
-        {CUSTOMER_FIELDS.map((f) => (
-          <label key={f.key}>{t(f.label)}
-            <input value={form[f.key]} onChange={(e) => setForm({ ...form, [f.key]: e.target.value })} />
-          </label>
-        ))}
-        <button className="primary" disabled={!form.name} onClick={() =>
-          api.createCustomer(form).then(() => { setForm({ ...form, name: '' }); reload(); }).catch(fail)}>
-          {t('customers.add')}
-        </button>
+      <div className="row between">
+        <h1>{t('customers.title')}</h1>
+        <button className="primary" onClick={() => setDrawerOpen(true)}>{t('customers.add')}</button>
       </div>
-      <div className="table-wrap"><table>
+      <div className="table-wrap"><table className="customers-table">
         <thead>
           <tr>
             <th>{t('customers.col_name')}</th>
-            <th>{t('customers.col_email')}</th>
+            <th>{t('customers.col_company')}</th>
+            <th>{t('customers.col_tax_id')}</th>
             <th>{t('customers.col_ship_state')}</th>
+            <th>{t('customers.col_currency')}</th>
             <th>{t('customers.col_exempt')}</th>
+            <th>{t('customers.col_status')}</th>
+            <th aria-label={t('customers.col_actions')} />
           </tr>
         </thead>
         <tbody>
           {customers.map((c) => (
-            <tr key={c.id}>
+            <tr key={c.id} className={c.active ? undefined : 'inactive-row'}>
               <td>{c.name}</td>
-              <td>{c.email}</td>
+              <td>{c.companyName && c.companyName !== c.name ? c.companyName : t('common.none')}</td>
+              <td>{c.taxId ? formatTaxId(c.taxId, c.customerType) : t('common.none')}</td>
               <td>{c.shipState ?? t('common.none')}</td>
+              <td>{c.currencyCode}</td>
               <td>{c.exemptionCertificate ? t('common.on_file') : t('common.none')}</td>
+              <td><span className={c.active ? 'badge status-active' : 'badge status-inactive'}>
+                {c.active ? t('customers.status_active') : t('customers.status_inactive')}</span></td>
+              <td className="row-actions">
+                <button type="button" className="kebab" aria-haspopup="menu"
+                  aria-expanded={menu?.customer.id === c.id} aria-label={t('customers.actions')}
+                  onClick={(e) => {
+                    const r = e.currentTarget.getBoundingClientRect();
+                    setMenu(menu?.customer.id === c.id ? null : { customer: c, x: r.right, y: r.bottom });
+                  }}>⋯</button>
+              </td>
             </tr>
           ))}
         </tbody>
       </table></div>
+      {menu && createPortal(
+        <>
+          <div className="menu-backdrop" onClick={() => setMenu(null)} />
+          <ul className="row-menu" role="menu" style={{ top: menu.y + 4, left: Math.max(8, menu.x - 200) }}>
+            <li><button type="button" role="menuitem" onClick={() => { setEditing(menu.customer); setMenu(null); }}>
+              {t('customers.action_edit')}</button></li>
+            <li><button type="button" role="menuitem" onClick={() => { setViewing(menu.customer); setMenu(null); }}>
+              {t('customers.action_view')}</button></li>
+            <li><button type="button" role="menuitem" className={menu.customer.active ? 'danger' : undefined}
+              onClick={() => toggleActive(menu.customer)}>
+              {menu.customer.active ? t('customers.action_deactivate') : t('customers.action_activate')}</button></li>
+          </ul>
+        </>,
+        document.body,
+      )}
+      {drawerOpen && (
+        <CustomerDrawer
+          onSaved={() => { setDrawerOpen(false); reload(); }}
+          onClose={() => setDrawerOpen(false)}
+          onError={onError}
+        />
+      )}
+      {editing && (
+        <CustomerDrawer
+          customer={editing}
+          onSaved={() => { setEditing(null); reload(); }}
+          onClose={() => setEditing(null)}
+          onError={onError}
+        />
+      )}
+      {viewing && (
+        <CustomerDrawer
+          customer={viewing}
+          readOnly
+          onSaved={() => setViewing(null)}
+          onClose={() => setViewing(null)}
+          onError={onError}
+        />
+      )}
     </section>
   );
 }

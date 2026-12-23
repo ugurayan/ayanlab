@@ -15,6 +15,7 @@ import com.ayanlab.core.repository.AppRepository;
 import com.ayanlab.core.service.IAuthorizationResolverService;
 import com.ayanlab.core.service.IProfileService;
 import com.ayanlab.core.service.IUserService;
+import com.ayanlab.core.service.verification.SelfVerificationService;
 import com.ayanlab.security.service.AuthService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -25,6 +26,18 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
 
+/**
+ * Identity endpoints of the platform: sign-up, sign-in, token refresh, sign-out, e-mail and SMS
+ * confirmation, password reset and change, username reminder, enrolment in another app (/enroll), the "me"
+ * endpoint, the list of profiles, and the list and revoke of device sessions (/sessions).
+ *
+ * Each method reads the client headers, builds a CoreContext and calls AuthService. Public endpoints (sign-up,
+ * sign-in, refresh, reset) are allowed without a token in SecurityConfig. Others need a valid access token.
+ * The app catalog is public (GET /apps/catalog).
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-12-12
+ */
 @Slf4j
 @RestController
 @RequestMapping(ApiPathPrefixes.CORE)
@@ -35,6 +48,7 @@ public class AuthController extends BaseController {
     private static final String BASE_PATH = ApiPathPrefixes.CORE;
 
     private final AuthService authService;
+    private final SelfVerificationService selfVerificationService;
     private final AppRepository appRepository;
     private final IUserService userService;
     private final IProfileService profileService;
@@ -132,6 +146,43 @@ public class AuthController extends BaseController {
             String channel = body != null ? body.get("channel") : null;
             boolean data = authService.completeChannelVerification(channel, call.context());
             call.trace().success(Map.of("channel", channel == null ? "" : channel, "ok", data));
+            return okBody(data, call.context());
+        } catch (Exception e) {
+            call.trace().error(e);
+            throw e;
+        }
+    }
+
+    /** Sends a verification code to the signed-in user's own email or mobile through the platform OTP service. */
+    @PostMapping("/me/verification/send")
+    public ResponseEntity<ApiResponse<SelfVerificationService.SendResult>> sendMyVerification(
+            @ClientHeaders ClientHeadersPayload headers,
+            @RequestBody java.util.Map<String, String> body) {
+        TracedCall call = tracedCall(log, "me-verification-send", "POST",
+                BASE_PATH + "/me/verification/send", headers, body, null);
+        try {
+            SelfVerificationService.SendResult data = selfVerificationService.send(
+                    call.context().getUserId(), body != null ? body.get("channel") : null);
+            call.trace().success(Map.of("channel", data.channel(), "sent", data.sent()));
+            return okBody(data, call.context());
+        } catch (Exception e) {
+            call.trace().error(e);
+            throw e;
+        }
+    }
+
+    /** Confirms the code for the signed-in user's own email or mobile and marks that channel verified. */
+    @PostMapping("/me/verification/confirm")
+    public ResponseEntity<ApiResponse<Boolean>> confirmMyVerification(
+            @ClientHeaders ClientHeadersPayload headers,
+            @RequestBody java.util.Map<String, String> body) {
+        TracedCall call = tracedCall(log, "me-verification-confirm", "POST",
+                BASE_PATH + "/me/verification/confirm", headers, null, null);
+        try {
+            String channel = body != null ? body.get("channel") : null;
+            boolean data = selfVerificationService.confirm(
+                    call.context().getUserId(), channel, body != null ? body.get("code") : null);
+            call.trace().success(Map.of("channel", channel == null ? "" : channel, "verified", data));
             return okBody(data, call.context());
         } catch (Exception e) {
             call.trace().error(e);

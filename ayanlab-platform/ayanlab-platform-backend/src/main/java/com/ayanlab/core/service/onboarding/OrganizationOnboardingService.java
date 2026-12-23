@@ -1,0 +1,354 @@
+package com.ayanlab.core.service.onboarding;
+
+import com.ayanlab.core.entity.CloudFile;
+import com.ayanlab.core.entity.Organization;
+import com.ayanlab.core.entity.OrganizationMembership;
+import com.ayanlab.core.entity.OrganizationVerification;
+import com.ayanlab.core.entity.OrganizationVerificationEvent;
+import com.ayanlab.core.entity.UserProfile;
+import com.ayanlab.core.enums.FileStatusEnum;
+import com.ayanlab.core.enums.MembershipRole;
+import com.ayanlab.core.enums.MembershipStatus;
+import com.ayanlab.core.enums.OrganizationDecision;
+import com.ayanlab.core.enums.OrganizationDocumentRequirement;
+import com.ayanlab.core.enums.OrganizationVerificationStatus;
+import com.ayanlab.core.enums.ProfileTenancyEnum;
+import com.ayanlab.core.exception.ConflictException;
+import com.ayanlab.core.exception.ForbiddenException;
+import com.ayanlab.core.exception.ResourceNotFoundException;
+import com.ayanlab.core.repository.CloudFileRepository;
+import com.ayanlab.core.repository.OrganizationMembershipRepository;
+import com.ayanlab.core.repository.OrganizationRepository;
+import com.ayanlab.core.repository.OrganizationVerificationEventRepository;
+import com.ayanlab.core.repository.OrganizationUserRepository;
+import com.ayanlab.core.repository.OrganizationVerificationRepository;
+import com.ayanlab.core.repository.UserProfileRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.UUID;
+
+/**
+ * Organisation onboarding: create or join an organisation, documents, approvals and the access gate.
+ * Every state change goes through OnboardingTransitions. Organisation admins act on their own organisation;
+ * platform approvers (platformAdmin = true) may act on any organisation.
+ *
+ * @createdDate 2026-12-21
+ */
+@Service
+@RequiredArgsConstructor
+public class OrganizationOnboardingService {
+
+    /** CloudFile.entityType used for organisation documents. */
+    public static final String DOCUMENT_ENTITY = "ORGANIZATION_DOCUMENT";
+
+    private final OrganizationRepository organizations;
+    private final OrganizationMembershipRepository memberships;
+    private final OrganizationVerificationRepository verifications;
+    private final OrganizationVerificationEventRepository events;
+    private final UserProfileRepository profiles;
+    private final CloudFileRepository files;
+    private final OrganizationUserRepository organizationUsers;
+
+    /** A user creates an organisation. The organisation stays unapproved until a platform approver decides. */
+    @Transactional
+    public Organization createOrganization(UUID userId, UUID appId, String name, String code, String description) {
+        if (name == null || name.isBlank()) throw new ConflictException("Organisation name is required");
+        String normalized = (code == null || code.isBlank()) ? slug(name) : code.trim().toUpperCase(Locale.ROOT);
+        if (organizations.findFirstByCode(normalized).isPresent()) {
+            throw new ConflictException("Organisation code already exists: " + normalized);
+        }
+        var org = new Organization();
+        org.setId(UUID.randomUUID());
+        org.markNew();
+        org.setName(name.trim());
+        org.setCode(normalized);
+        org.setDescription(description);
+        org = organizations.save(org);
+
+        getOrCreateVerification(org.getId());
+        var m = newMembership(userId, org.getId(), appId, MembershipStatus.ACTIVE, MembershipRole.ORGANIZATION_ADMIN, null);
+        memberships.save(m);
+        attachProfiles(userId, appId, org.getId());
+        return org;
+    }
+
+    /** Approved organisations only, matched by name or code. Returns no address or tax data. */
+    @Transactional(readOnly = true)
+    public List<Organization> searchApproved(String query) {
+        List<UUID> approvedIds = verifications.findByStatusIn(List.of(OrganizationVerificationStatus.APPROVED)).stream()
+                .map(OrganizationVerification::getOrgId).toList();
+        if (approvedIds.isEmpty()) return List.of();
+        String needle = query == null ? "" : query.trim().toLowerCase(Locale.ROOT);
+        return organizations.findAllById(approvedIds).stream()
+                .filter(o -> needle.isEmpty()
+                        || (o.getName() != null && o.getName().toLowerCase(Locale.ROOT).contains(needle))
+                        || (o.getCode() != null && o.getCode().toLowerCase(Locale.ROOT).contains(needle)))
+                .limit(20)
+                .toList();
+    }
+
+    /** A user asks to join an approved organisation. Refused if any link already exists for that user. */
+    @Transactional
+    public OrganizationMembership requestJoin(UUID userId, UUID orgId, UUID appId, String message) {
+        requireApproved(orgId);
+        if (memberships.findByUserIdAndOrgId(userId, orgId).isPresent()) {
+            throw new ConflictException("A membership or join request already exists for this organisation");
+        }
+        return memberships.save(newMembership(userId, orgId, appId, MembershipStatus.REQUESTED, MembershipRole.MEMBER, message));
+    }
+
+    /** Join requests waiting for this organisation's admins. */
+    @Transactional(readOnly = true)
+    public List<OrganizationMembership> listJoinRequests(UUID orgId, UUID actorId, boolean platformAdmin) {
+        requireOrgAdmin(orgId, actorId, platformAdmin);
+        return memberships.findByOrgIdAndStatus(orgId, MembershipStatus.REQUESTED);
+    }
+
+    /** An organisation admin accepts or rejects a join request. Acceptance attaches the organisation to the user's profile. */
+    @Transactional
+    public OrganizationMembership decideJoin(UUID orgId, UUID userId, boolean approve, UUID actorId, boolean platformAdmin) {
+        requireOrgAdmin(orgId, actorId, platformAdmin);
+        var m = membership(orgId, userId);
+        MembershipStatus target = approve ? MembershipStatus.ACTIVE : MembershipStatus.REJECTED;
+        OnboardingTransitions.require(m.getStatus(), target);
+        m.setStatus(target);
+        m.setDecidedBy(actorId);
+        m.setDecidedAt(Instant.now());
+        var saved = memberships.save(m);
+        if (approve) attachProfiles(userId, m.getAppId(), orgId);
+        return saved;
+    }
+
+    /** Suspends an active member; the access gate closes for them immediately on the next login. */
+    @Transactional
+    public OrganizationMembership suspend(UUID orgId, UUID userId, UUID actorId, boolean platformAdmin) {
+        requireOrgAdmin(orgId, actorId, platformAdmin);
+        var m = membership(orgId, userId);
+        OnboardingTransitions.require(m.getStatus(), MembershipStatus.SUSPENDED);
+        m.setStatus(MembershipStatus.SUSPENDED);
+        m.setDecidedBy(actorId);
+        m.setDecidedAt(Instant.now());
+        return memberships.save(m);
+    }
+
+    /** Sends the organisation for review. Every required document must be uploaded first. */
+    @Transactional
+    public OrganizationVerification submit(UUID orgId, UUID actorId, boolean platformAdmin) {
+        requireOrgAdmin(orgId, actorId, platformAdmin);
+        List<String> missing = missingRequiredDocuments(orgId, false);
+        if (!missing.isEmpty()) {
+            throw new ConflictException("Required documents missing: " + String.join(", ", missing));
+        }
+        return move(orgId, OrganizationVerificationStatus.SUBMITTED, actorId, null);
+    }
+
+    /** A platform approver takes the submission into review. */
+    @Transactional
+    public OrganizationVerification startReview(UUID orgId, UUID actorId) {
+        return move(orgId, OrganizationVerificationStatus.IN_REVIEW, actorId, null);
+    }
+
+    /** A platform approver approves, rejects, or asks for more documents. Approval needs every required document approved. */
+    @Transactional
+    public OrganizationVerification decide(UUID orgId, OrganizationDecision decision, String note, UUID actorId) {
+        OrganizationVerificationStatus target = switch (decision) {
+            case APPROVE -> OrganizationVerificationStatus.APPROVED;
+            case REJECT -> OrganizationVerificationStatus.REJECTED;
+            case REQUEST_DOCUMENTS -> OrganizationVerificationStatus.NEEDS_DOCUMENTS;
+        };
+        if (target == OrganizationVerificationStatus.APPROVED) {
+            List<String> unapproved = missingRequiredDocuments(orgId, true);
+            if (!unapproved.isEmpty()) {
+                throw new ConflictException("Required documents not approved yet: " + String.join(", ", unapproved));
+            }
+        }
+        return move(orgId, target, actorId, note);
+    }
+
+    /** Required documents still missing, either not uploaded (approvedOnly = false) or not yet approved (true). */
+    @Transactional(readOnly = true)
+    public List<String> missingRequiredDocuments(UUID orgId, boolean approvedOnly) {
+        List<CloudFile> docs = files.findByEntityTypeAndEntityIdAndIsActiveTrue(DOCUMENT_ENTITY, orgId);
+        List<String> missing = new ArrayList<>();
+        for (OrganizationDocumentRequirement req : OrganizationDocumentRequirement.values()) {
+            if (!req.isRequired()) continue;
+            boolean ok = docs.stream().anyMatch(d -> req.name().equals(d.getEntityName())
+                    && d.getStatus() == FileStatusEnum.UPLOADED
+                    && (!approvedOnly || Boolean.TRUE.equals(d.getIsApproved())));
+            if (!ok) missing.add(req.name());
+        }
+        return missing;
+    }
+
+    /**
+     * The access gate. A user may use work screens only when their membership is ACTIVE and the organisation
+     * is APPROVED. Requested, rejected, suspended, or unknown organisations are denied.
+     */
+    @Transactional(readOnly = true)
+    public boolean hasAccess(UUID userId, UUID orgId) {
+        if (userId == null || orgId == null) return false;
+        // Legacy rows: a user linked before onboarding existed (OrganizationUser) counts as active.
+        boolean active = memberships.findByUserIdAndOrgId(userId, orgId)
+                .map(m -> m.getStatus() == MembershipStatus.ACTIVE)
+                .orElseGet(() -> organizationUsers.existsByUserIdAndOrgId(userId, orgId));
+        if (!active) return false;
+        // Legacy rows: an organisation without a verification row existed before onboarding and counts as approved.
+        // Organisations created through onboarding always get a verification row, so they are never treated this way.
+        return verifications.findByOrgId(orgId)
+                .map(v -> v.getStatus() == OrganizationVerificationStatus.APPROVED)
+                .orElseGet(() -> organizations.existsById(orgId));
+    }
+
+    /** One row per organisation the user is linked to, with what they may do right now. */
+    @Transactional(readOnly = true)
+    public List<OrgStatusView> myStatus(UUID userId) {
+        return memberships.findByUserId(userId).stream().map(m -> {
+            var org = organizations.findById(m.getOrgId()).orElse(null);
+            var verification = verifications.findByOrgId(m.getOrgId()).orElse(null);
+            var vStatus = verification == null ? null : verification.getStatus();
+            return new OrgStatusView(
+                    m.getOrgId(),
+                    org == null ? null : org.getName(),
+                    org == null ? null : org.getCode(),
+                    m.getStatus(),
+                    m.getRole(),
+                    vStatus,
+                    hasAccess(userId, m.getOrgId()),
+                    missingRequiredDocuments(m.getOrgId(), false));
+        }).toList();
+    }
+
+    /** Admin queue: organisations in the given verification states, oldest decision first. */
+    @Transactional(readOnly = true)
+    public List<AdminQueueItem> adminQueue(List<OrganizationVerificationStatus> statuses) {
+        var list = verifications.findByStatusIn(statuses);
+        var orgs = organizations.findAllById(list.stream().map(OrganizationVerification::getOrgId).toList());
+        return list.stream().map(v -> {
+            var org = orgs.stream().filter(o -> o.getId().equals(v.getOrgId())).findFirst().orElse(null);
+            return new AdminQueueItem(v.getOrgId(), org == null ? null : org.getName(),
+                    org == null ? null : org.getCode(), v.getStatus(), v.getUpdatedAt());
+        }).toList();
+    }
+
+    /** Everything an approver needs on one screen: the organisation, its history, documents and pending requests. */
+    @Transactional(readOnly = true)
+    public AdminOrgDetail adminDetail(UUID orgId) {
+        var org = organizations.findById(orgId)
+                .orElseThrow(() -> new ResourceNotFoundException("Organization", "id", orgId.toString()));
+        return new AdminOrgDetail(
+                org,
+                verifications.findByOrgId(orgId).orElse(null),
+                events.findByOrgIdOrderByCreatedAtAsc(orgId),
+                files.findByEntityTypeAndEntityIdAndIsActiveTrue(DOCUMENT_ENTITY, orgId),
+                memberships.findByOrgIdAndStatus(orgId, MembershipStatus.REQUESTED),
+                missingRequiredDocuments(orgId, true));
+    }
+
+    public record OrgStatusView(UUID orgId, String orgName, String orgCode, MembershipStatus membershipStatus,
+                                MembershipRole role, OrganizationVerificationStatus verificationStatus,
+                                boolean accessAllowed, List<String> missingDocuments) {}
+
+    public record AdminQueueItem(UUID orgId, String orgName, String orgCode, OrganizationVerificationStatus status,
+                                 Instant updatedAt) {}
+
+    public record AdminOrgDetail(Organization organization, OrganizationVerification verification,
+                                 List<OrganizationVerificationEvent> events, List<CloudFile> documents,
+                                 List<OrganizationMembership> joinRequests, List<String> unapprovedRequiredDocuments) {}
+
+    private void requireOrgAdmin(UUID orgId, UUID actorId, boolean platformAdmin) {
+        if (platformAdmin) return;
+        boolean admin = actorId != null && memberships.findByUserIdAndOrgId(actorId, orgId)
+                .map(m -> m.getStatus() == MembershipStatus.ACTIVE && m.getRole() == MembershipRole.ORGANIZATION_ADMIN)
+                .orElse(false);
+        if (!admin) throw new ForbiddenException("Organisation administrator rights are required");
+    }
+
+    private void requireApproved(UUID orgId) {
+        boolean approved = verifications.findByOrgId(orgId)
+                .map(v -> v.getStatus() == OrganizationVerificationStatus.APPROVED).orElse(false);
+        if (!approved) throw new ConflictException("Organisation is not approved");
+    }
+
+    private OrganizationMembership membership(UUID orgId, UUID userId) {
+        return memberships.findByUserIdAndOrgId(userId, orgId)
+                .orElseThrow(() -> new ResourceNotFoundException("Membership", "userId", userId.toString()));
+    }
+
+    /** Attaches the organisation to the user's profile for the given app, so the access gate applies to it. */
+    private void attachProfiles(UUID userId, UUID appId, UUID orgId) {
+        for (UserProfile p : profiles.findByUserIdAndIsActiveTrueOrderByCreatedAtDesc(userId)) {
+            if (appId != null && !appId.equals(p.getAppId())) continue;
+            p.setOrganizationId(orgId);
+            p.setTenancy(ProfileTenancyEnum.ORGANIZATION);
+            profiles.save(p);
+        }
+    }
+
+    private OrganizationMembership newMembership(UUID userId, UUID orgId, UUID appId, MembershipStatus status,
+                                                 MembershipRole role, String message) {
+        var m = new OrganizationMembership();
+        m.setId(UUID.randomUUID());
+        m.markNew();
+        m.setUserId(userId);
+        m.setOrgId(orgId);
+        m.setAppId(appId);
+        m.setStatus(status);
+        m.setRole(role);
+        m.setRequestMessage(message);
+        return m;
+    }
+
+    private OrganizationVerification getOrCreateVerification(UUID orgId) {
+        return verifications.findByOrgId(orgId).orElseGet(() -> verifications.save(newVerification(orgId)));
+    }
+
+    private OrganizationVerification newVerification(UUID orgId) {
+        var v = new OrganizationVerification();
+        v.setId(UUID.randomUUID());
+        v.markNew();
+        v.setOrgId(orgId);
+        v.setStatus(OrganizationVerificationStatus.DRAFT);
+        return v;
+    }
+
+    private OrganizationVerification move(UUID orgId, OrganizationVerificationStatus target, UUID actorId, String note) {
+        var v = verifications.findByOrgId(orgId).orElseGet(() -> newVerification(orgId));
+        var from = v.getStatus();
+        OnboardingTransitions.require(from, target);
+        v.setStatus(target);
+        if (target == OrganizationVerificationStatus.APPROVED
+                || target == OrganizationVerificationStatus.REJECTED
+                || target == OrganizationVerificationStatus.NEEDS_DOCUMENTS) {
+            v.setDecidedBy(actorId);
+            v.setDecidedAt(Instant.now());
+            v.setDecisionNote(note);
+        }
+        var saved = verifications.save(v);
+        recordEvent(orgId, from, target, actorId, note);
+        return saved;
+    }
+
+    private void recordEvent(UUID orgId, OrganizationVerificationStatus from, OrganizationVerificationStatus to,
+                             UUID actorId, String note) {
+        var e = new OrganizationVerificationEvent();
+        e.setId(UUID.randomUUID());
+        e.markNew();
+        e.setOrgId(orgId);
+        e.setFromStatus(from);
+        e.setToStatus(to);
+        e.setActorId(actorId);
+        e.setNote(note);
+        events.save(e);
+    }
+
+    static String slug(String name) {
+        String s = name.trim().toUpperCase(Locale.ROOT).replaceAll("[^A-Z0-9]+", "-").replaceAll("^-|-$", "");
+        return s.isEmpty() ? "ORG" : s.length() > 40 ? s.substring(0, 40) : s;
+    }
+}

@@ -1184,4 +1184,1154 @@ class AppLocalizationsHa extends AppLocalizations {
   @override
   String get authPendingAccess =>
       'Asusun ku ba shi da hanyar shiga tukuna. Tambayi mai kula da kungiyar ku don sanya rawar.';
+
+  @override
+  String get customersColCompany => 'Kamfani';
+
+  @override
+  String get customersColTaxId => 'EIN/SSN';
+
+  @override
+  String get customersColCurrency => 'Kudi';
+
+  @override
+  String get quotesConvertUsdOnly =>
+      'Dalar Amurka kawai za\'\'a iya canzawa a yanzu\n⟦2 misali. Ƙimar lasisi na shekara';
+
+  @override
+  String get quoteFormNamePlaceholder => 'misali Ƙimar lasisi na shekara';
+
+  @override
+  String get quoteFormCustomer => 'Abokin ciniki';
+
+  @override
+  String get quoteFormCustomerPlaceholder =>
+      'Buga aƙalla haruffa 3 don bincika abokan ciniki';
+
+  @override
+  String get quoteFormCustomerHint =>
+      'Bincika da suna, kamfani, imel ko ID na haraji.';
+
+  @override
+  String get quoteFormTypeMore => 'Buga akalla haruffa 3 don bincika.';
+
+  @override
+  String get quoteFormNoMatch =>
+      'Ba a sami abokin ciniki da ya dace ba. Ƙara sabon daga cikin kwamitin.';
+
+  @override
+  String get quoteFormAddNewCustomer => 'Ƙara sabon abokin ciniki\n⟦8. Canji';
+
+  @override
+  String get quoteFormChangeCustomer => 'Canza';
+
+  @override
+  String get quoteFormTerms => 'Sharuɗɗa';
+
+  @override
+  String get quoteFormTermSameDay => 'Rana guda\n11 Net ⟪0⟫';
+
+  @override
+  String quoteFormTermDays(String days) {
+    return 'Net $days';
+  }
+
+  @override
+  String get quoteFormCurrency => 'Kudi';
+
+  @override
+  String get quoteFormChangeCurrency => 'Canjin kudi';
+
+  @override
+  String quoteFormExchangeRate(String code) {
+    return 'Yawan canjin kuɗi (USD akan 1 $code)';
+  }
+
+  @override
+  String get quoteFormNeedRate => 'Shigar da canjin kudin wannan kudin.';
+
+  @override
+  String get quoteFormConditionsPlaceholder =>
+      'Lokacin inganci, sharuɗɗan biyan kuɗi da sauran bayanan kula ga abokin ciniki.';
+
+  @override
+  String get quoteFormColAmount => 'Adadin';
+
+  @override
+  String get quoteFormSubtotal => 'Takaitaccen bayani';
+
+  @override
+  String get quoteFormTaxNote =>
+      'Harajin tallace-tallace (ƙididdigewa akan ajiya)\n⟦17 daidai da USD';
+
+  @override
+  String get quoteFormUsdEquivalent => 'USD daidai';
+
+  @override
+  String get customerDrawerTitle => 'Ƙara bayanin abokin ciniki';
+
+  @override
+  String get customerDrawerType => 'Nau\'\'i';
+
+  @override
+  String get customerDrawerTypeBusiness => 'Kasuwanci';
+
+  @override
+  String get customerDrawerTypeIndividual => 'Mai Mutum';
+
+  @override
+  String get customerDrawerTypeBusinessNote =>
+      'Ya haɗa da LLCs, kamfanoni, haɗin gwiwa da duk sauran kamfanoni.';
+
+  @override
+  String get customerDrawerTypeIndividualNote =>
+      'Mutumin da yake yin aiki da sunansa.';
+
+  @override
+  String get customerDrawerTaxIdEin => 'EIN';
+
+  @override
+  String get customerDrawerTaxIdSsn => 'SSN';
+
+  @override
+  String get customerDrawerTaxIdInvalid =>
+      'Shiga lambobi 9.\nAdireshin yana wajen Amurka';
+
+  @override
+  String get customerDrawerCompanyName => 'Sunan kamfani';
+
+  @override
+  String get customerDrawerShortName =>
+      'Nuni sunan\nCanja kalmar sirri ta hanyar dandali account (ba\'\'a) ⟦11';
+
+  @override
+  String get customerDrawerFullName => 'Cikakken suna';
+
+  @override
+  String get customerDrawerPhone => 'Waya';
+
+  @override
+  String get customerDrawerEmail => 'Imel';
+
+  @override
+  String get customerDrawerAddress => 'Adireshi';
+
+  @override
+  String get customerDrawerForeignAddress => 'Adireshin yana wajen Amurka';
+
+  @override
+  String get customerDrawerZip => 'Lambar titi';
+
+  @override
+  String get customerDrawerCity => 'City';
+
+  @override
+  String get customerDrawerStateCounty => 'State, County\n⟦1 ⟧ County';
+
+  @override
+  String get customerDrawerState => 'Jiha';
+
+  @override
+  String get customerDrawerCounty => 'Karamar hukuma';
+
+  @override
+  String get customerDrawerExemption => 'Takardar keɓe harajin tallace-tallace';
+
+  @override
+  String get customerDrawerCurrency => 'Kudi';
+
+  @override
+  String get customerDrawerRateType => 'Yawan canjin kudi';
+
+  @override
+  String get customerDrawerRateBuy => 'Saya';
+
+  @override
+  String get customerDrawerRateSell => 'Sayarwa';
+
+  @override
+  String get customerDrawerOk => 'Ok';
+
+  @override
+  String get commonLoading => 'Ana lodawa…';
+
+  @override
+  String get navTransferApprovals => 'Canja wurin yarda';
+
+  @override
+  String get whTitle => 'Warehouses';
+
+  @override
+  String get whAdd => 'Ƙara sito';
+
+  @override
+  String get whSearch => 'Bincika da suna ko adreshi';
+
+  @override
+  String get whColName => 'Warehouse\n⟦8';
+
+  @override
+  String get whColAddress => 'Adireshi';
+
+  @override
+  String get whColProducts => 'Kayayyaki';
+
+  @override
+  String get whColUnits => 'Raka\'\'a a hannun jari';
+
+  @override
+  String get whColValue => 'Kimanin siyarwa (ban da haraji)';
+
+  @override
+  String get whEmpty => 'Babu sito tukuna.';
+
+  @override
+  String get whNoMatch => 'Babu ɗakunan ajiya da suka dace da bincikenku.';
+
+  @override
+  String get whDefaultBadge => 'Default';
+
+  @override
+  String get whInactiveBadge => 'Mara aiki';
+
+  @override
+  String get whNewTitle => 'Sabon sito';
+
+  @override
+  String get whEditTitle => 'Gyara sito\nSunan hukuma ⟦8';
+
+  @override
+  String get whEdit => 'Gyara';
+
+  @override
+  String get whBack => 'Back';
+
+  @override
+  String get whCancel => 'Soke';
+
+  @override
+  String get whSave => 'Ajiye';
+
+  @override
+  String get whSectionInfo => 'Warehouse\n⟦8';
+
+  @override
+  String get whFieldName => 'Sunan hukuma';
+
+  @override
+  String get whFieldDisplayName =>
+      'Nuni sunan\nCanja kalmar sirri ta hanyar dandali account (ba\'\'a) ⟦11';
+
+  @override
+  String get whFieldDisplayHint =>
+      'An nuna a lissafin. Bar komai don amfani da sunan hukuma.\nAdireshin Bincike (Google) ⟦10';
+
+  @override
+  String get whSectionAddress => 'Adireshi';
+
+  @override
+  String get whSearchLabel => 'Neman adireshin (Google)';
+
+  @override
+  String get whSearchPlaceholder => 'Fara buga adireshin titi…';
+
+  @override
+  String get whSearchHint =>
+      'Buga akalla haruffa 3. Zaɓi sakamako don cike filayen adireshi.\nLayin adireshi 13\nLayin Adireshi 2. 14';
+
+  @override
+  String get whFieldAddress1 => 'Layin adireshi 1';
+
+  @override
+  String get whFieldAddress2 => 'Layin adireshi 2';
+
+  @override
+  String get whFieldAddress2Hint => 'Daki, bene, suite, da dai sauransu.';
+
+  @override
+  String get whFieldCity => 'City';
+
+  @override
+  String get whFieldState => 'Jiha';
+
+  @override
+  String get whFieldZip => 'Lambar titi';
+
+  @override
+  String get whSectionMore => 'Bayanan Warehouse';
+
+  @override
+  String get whFieldDescription => 'Bayani';
+
+  @override
+  String get whFieldDefault =>
+      'Tsoffin sito (ana amfani da shi lokacin da ma\'\'amala ba ta da sito)';
+
+  @override
+  String get whFieldActive => 'Mai aiki';
+
+  @override
+  String get whAddressHeading => 'Adireshi';
+
+  @override
+  String get whNoAddress => 'Babu adireshi akan fayil.';
+
+  @override
+  String get whTabProducts => 'Kayayyaki';
+
+  @override
+  String get whTabHistory => 'Tarihin haja';
+
+  @override
+  String get whColProduct => 'Sunan samfur';
+
+  @override
+  String get whColOnHand => 'Yawan jari';
+
+  @override
+  String get whColCost => 'Sai (ban da haraji)';
+
+  @override
+  String get whColSale => 'Sale (ban da haraji)';
+
+  @override
+  String get whProductsEmpty => 'Babu samfura a cikin wannan sito.';
+
+  @override
+  String get whColDate => 'Date';
+
+  @override
+  String get whColMovement => 'Motsi';
+
+  @override
+  String get whColQuantity => 'Yawa';
+
+  @override
+  String get whColReference => 'Magana';
+
+  @override
+  String get whHistoryEmpty =>
+      'Babu motsin hannun jari tukuna.\nLambar code 17';
+
+  @override
+  String get trNew => 'Sabon canja wuri';
+
+  @override
+  String get trNewTitle => 'Sabon canja wurin sito';
+
+  @override
+  String get trEditTitle => 'Gyara canja wurin sito';
+
+  @override
+  String get trBack => 'Back';
+
+  @override
+  String get trEdit => 'Gyara';
+
+  @override
+  String get trPrint => 'Buga';
+
+  @override
+  String get trSaveNew => 'Ajiye canja wuri';
+
+  @override
+  String get trSaveEdit => 'A adana canje-canje';
+
+  @override
+  String get trApprovalsTitle => 'Canja wurin yarda';
+
+  @override
+  String get trFilterLabel => 'Tace canja wuri ta matsayi';
+
+  @override
+  String get trFilterAll => 'Duk';
+
+  @override
+  String get trEmpty => 'Babu canja wuri da ya dace da wannan tace.';
+
+  @override
+  String get trColTitle => 'Take';
+
+  @override
+  String get trColStatus => 'Matsayi';
+
+  @override
+  String get trFieldTitle => 'Canja wurin suna';
+
+  @override
+  String get trFieldIssueDate => 'An ƙirƙira akan';
+
+  @override
+  String get trFieldShipAt => 'An aika a';
+
+  @override
+  String get trStatusInProgress => 'A ci gaba';
+
+  @override
+  String get trStatusChangesRequested => 'Canje-canje da ake nema';
+
+  @override
+  String get trStatusApproved => 'An Amince';
+
+  @override
+  String get trStatusCompleted => 'An kammala';
+
+  @override
+  String get trStatusRejected => 'An ƙi';
+
+  @override
+  String get trApprove => 'Amincewa';
+
+  @override
+  String get trRequestChanges => 'Nemi canje-canje';
+
+  @override
+  String get trReject => 'Ƙi';
+
+  @override
+  String get trComplete =>
+      'Alama kamar yadda aka aika (kammala)\n⟦15 ⟧An Amince. Lokacin da kayan sun bar rumbun ajiyar tushe, yi alama an kammala canja wurin don sabunta haja.';
+
+  @override
+  String get trCompleteHint =>
+      'An amince. Lokacin da kayan sun bar rumbun ajiyar tushe, yi alama an kammala canja wurin don sabunta haja.';
+
+  @override
+  String get trNoteLabel => 'Note (ana buƙatar canje-canje ko ƙi)';
+
+  @override
+  String get trNoteRequiredChanges => 'Bayyana abin da ya kamata a gyara.';
+
+  @override
+  String get trNoteRequiredReject => 'Bayan dalilin kin transfer.';
+
+  @override
+  String get trLastNote => 'Labarin ƙarshe';
+
+  @override
+  String get trResubmitHint =>
+      'Edit da ajiye transfer don mayar da shi domin amincewa.';
+
+  @override
+  String get trEventsHeading => 'Tarihi\n⟦22 An gyara';
+
+  @override
+  String get trEventCreated => 'Ƙirƙiri';
+
+  @override
+  String get trEventUpdated => 'Gyara';
+
+  @override
+  String get trEventResubmitted => 'An sake gabatar da shi don amincewa';
+
+  @override
+  String get trEventApproved => 'An Amince';
+
+  @override
+  String get trEventChangesRequested => 'Canje-canje da ake nema';
+
+  @override
+  String get trEventRejected => 'An ƙi';
+
+  @override
+  String get trEventCompleted => 'An kammala (akwai kaya)';
+
+  @override
+  String get trSlipTitle => 'warehouse transfer slip';
+
+  @override
+  String get trApprovedBy => 'An amince akan';
+
+  @override
+  String get navDeliveryApprovals => 'Amincewar isarwa';
+
+  @override
+  String get whFieldCode => 'warehouse code';
+
+  @override
+  String get whFieldCodeHint =>
+      'Gajeren lambar musamman, misali WH-001. Bar komai don samar da ɗaya.';
+
+  @override
+  String get whFieldType => 'Nau\'\'in Warehouse';
+
+  @override
+  String get whFieldContactName => 'A tuntube mutum';
+
+  @override
+  String get whFieldContactPhone => 'Tuntuɓi waya';
+
+  @override
+  String get whFieldNegative =>
+      'Ba da izinin haja zuwa mara kyau (ba a toshe jigilar kaya)';
+
+  @override
+  String get whNegativeAllowed => 'Negative stock halatta';
+
+  @override
+  String get whTypeOwn => 'Taskokin kansa';
+
+  @override
+  String get whTypeWarehouseOnly => 'Warehouse kawai\nƘungiya ta uku (3PL)';
+
+  @override
+  String get whTypeThirdParty => 'Na uku (3PL)';
+
+  @override
+  String get whTypeTransit => 'Transit / kaya';
+
+  @override
+  String get dlApprovalsTitle => 'Amincewar bayanin isarwa';
+
+  @override
+  String get dlNewOut => 'Sabuwar bayanin isarwa mai fita';
+
+  @override
+  String get dlNewIn =>
+      'Sabuwar bayanin isarwa mai shigowa\n⟦14 ⟧Mai fita\n⟦15 ⟧ Mai shigowa';
+
+  @override
+  String get dlColDirection => 'Hanyar';
+
+  @override
+  String get dlDirOut => 'Mai fita';
+
+  @override
+  String get dlDirIn => 'Mai shigowa';
+
+  @override
+  String get dlFormOut => 'wa bayanin isarwa mai fita';
+
+  @override
+  String get dlFormIn => 'Takardun isarwa mai shigowa';
+
+  @override
+  String get dlSaveNew => 'Ajiye bayanin isarwa';
+
+  @override
+  String get dlSaveEdit => 'A adana canje-canje';
+
+  @override
+  String get dlCompletedHint => 'An kammala. An yi rikodin motsin hannun jari.';
+
+  @override
+  String get dlCompleteHintOut =>
+      'An Amince. Lokacin da kayan sun bar wurin ajiyar kaya, yi alama ga bayanin da aka kammala don rage haja.\n⟦21 An Amince. Lokacin da kaya suka iso, yiwa alamar bayanin da aka kammala don ƙara haja.';
+
+  @override
+  String get dlCompleteHintIn =>
+      'An amince. Lokacin da kaya suka iso, yiwa alamar bayanin da aka kammala don ƙara haja.';
+
+  @override
+  String get dlCompleteOut =>
+      'Alama kamar yadda aka aika (kammala)\n⟦15 ⟧An Amince. Lokacin da kayan sun bar rumbun ajiyar tushe, yi alama an kammala canja wurin don sabunta haja.';
+
+  @override
+  String get dlCompleteIn => 'Yi alama kamar yadda aka karɓa (kammala)';
+
+  @override
+  String get dlSlipTitle => 'Bayanan bayarwa';
+
+  @override
+  String get dlSignSender => 'A aiko ta';
+
+  @override
+  String get dlSignReceiver => 'An karɓe ta';
+
+  @override
+  String get navGroupExpenses => 'Takarda';
+
+  @override
+  String get navGroupCash => 'Kuɗi';
+
+  @override
+  String get navStockCount => 'Kirga hannun jari';
+
+  @override
+  String get navExpenses => 'Takarda';
+
+  @override
+  String get navSuppliers => 'Masu kawo kaya\nSunan bincike, kamfani ko EIN';
+
+  @override
+  String get navEmployees => 'Ma\'\'aikata';
+
+  @override
+  String get navExpenseReport => 'Rahoton kashe kudi';
+
+  @override
+  String get navPaymentReport => 'Rahoton biyan kuɗi';
+
+  @override
+  String get navChecks => 'Check';
+
+  @override
+  String get navCashBankReport => 'Cash & rahoton banki';
+
+  @override
+  String get navCashFlow => 'Rahoton tsabar kudi';
+
+  @override
+  String get commonEdit => 'Gyara';
+
+  @override
+  String get supTitle => 'Masu kawo kaya\nSunan bincike, kamfani ko EIN';
+
+  @override
+  String get supSearch => 'Sunan bincike, kamfani ko EIN';
+
+  @override
+  String get supEdit => 'Gyaran kaya';
+
+  @override
+  String get supNew => 'Sabon mai kaya\n⟦12⃣ZIP\n⟦13 ⟧ Jerin farashin';
+
+  @override
+  String get supName => 'Suna';
+
+  @override
+  String get supCompanyName => 'Sunan kamfani';
+
+  @override
+  String get supType => 'Nau\'\'i';
+
+  @override
+  String get supTypeBusiness => 'Kasuwanci';
+
+  @override
+  String get supTypeIndividual => 'Mai Mutum';
+
+  @override
+  String get supEin => 'EIN';
+
+  @override
+  String get supSsn => 'SSN';
+
+  @override
+  String get supEmail => 'Imel';
+
+  @override
+  String get supPhone => 'Waya';
+
+  @override
+  String get supFax => 'Fax';
+
+  @override
+  String get supAddress => 'Adireshi';
+
+  @override
+  String get supCity => 'City';
+
+  @override
+  String get supState => 'Jiha';
+
+  @override
+  String get supZip => 'ZIP';
+
+  @override
+  String get supRouting => 'Lambar hanya';
+
+  @override
+  String get supAccount => 'Account number';
+
+  @override
+  String get supCurrency => 'Kudi';
+
+  @override
+  String get supPriceList => 'Jerin farashin';
+
+  @override
+  String get supPriceListBuy => 'Saya (SAY)';
+
+  @override
+  String get supPriceListSell => 'Sayarwa (SELL)';
+
+  @override
+  String get supOpeningBalance => 'Ma\'\'auni na buɗewa';
+
+  @override
+  String get supContacts => 'Lambobi';
+
+  @override
+  String get supContactName => 'Sunan lamba';
+
+  @override
+  String get supAddContact => 'Ƙara lamba';
+
+  @override
+  String get supEmpty => 'Babu masu kaya tukuna.';
+
+  @override
+  String get empTitle => 'Ma\'\'aikata';
+
+  @override
+  String get empEdit => 'Editan ma\'\'aikaci';
+
+  @override
+  String get empNew => 'Sabon ma\'\'aikaci';
+
+  @override
+  String get empFullName => 'Cikakken suna';
+
+  @override
+  String get empEmail => 'Imel';
+
+  @override
+  String get empSsn => 'SSN';
+
+  @override
+  String get empSsnHint =>
+      'Lambobi 4 na ƙarshe ne kawai aka adana.\n⟦22 ⟧ban aiki';
+
+  @override
+  String get empRouting => 'Lambar hanya';
+
+  @override
+  String get empAccount => 'Account number';
+
+  @override
+  String get empCategory => 'Kashi';
+
+  @override
+  String get empActive => 'Mai aiki';
+
+  @override
+  String get empInactive => 'rashin aiki';
+
+  @override
+  String get empEmpty => 'Babu ma\'\'aikata tukuna.';
+
+  @override
+  String get expTitle => 'Takarda';
+
+  @override
+  String get expNew => 'Sabon kudi';
+
+  @override
+  String get expEdit => 'Kudin gyara';
+
+  @override
+  String get expFilter => 'Tace ta halin biya';
+
+  @override
+  String get expFilterAll => 'Duk';
+
+  @override
+  String get expTitleField => 'Take';
+
+  @override
+  String get expSupplier => 'Mai kawowa';
+
+  @override
+  String get expEmployee => 'Ma\'\'aikaci (an biya daga aljihu)';
+
+  @override
+  String get expCategory => 'Kashi';
+
+  @override
+  String get expTags => 'Tags';
+
+  @override
+  String get expDate => 'Ranar kashe kudi';
+
+  @override
+  String get expDueDate => 'wa ranar ƙarshe';
+
+  @override
+  String get expTotalWithTax => 'Total (ciki har da haraji)';
+
+  @override
+  String get expTaxRate => 'Yawan harajin tallace-tallace %';
+
+  @override
+  String expPreview(String subtotal, String tax) {
+    return 'Takaitaccen bayani';
+  }
+
+  @override
+  String get expPaymentStatus => 'Halin biyan kuɗi';
+
+  @override
+  String get expPayAccount => 'An biya daga account';
+
+  @override
+  String get expPayMethod => 'Hanyar';
+
+  @override
+  String get expPayDate => 'Ranar biya';
+
+  @override
+  String get expPayAmount => 'Adadin';
+
+  @override
+  String get expRecordPayment => 'Biyan kuɗi';
+
+  @override
+  String get expNumber => 'No.';
+
+  @override
+  String get expPayee => 'Mai bayarwa/ma\'\'aikaci';
+
+  @override
+  String get expStatus => 'Matsayi';
+
+  @override
+  String get expTotal => 'Total\n⟦16 ⟧Mai inganci har zuwa';
+
+  @override
+  String get expOpen => 'Bude adadin';
+
+  @override
+  String get expSubtotal => 'Takaitaccen bayani';
+
+  @override
+  String get expTax => 'harajin tallace-tallace';
+
+  @override
+  String get expPayments => 'Biyan kuɗi';
+
+  @override
+  String get expNoPayments => 'Babu biyan kuɗi tukuna.';
+
+  @override
+  String get expEmpty => 'Babu kudi a wannan ra\'\'ayi.';
+
+  @override
+  String get expStatusUnpaid => 'Don biya';
+
+  @override
+  String get expStatusPaid => 'An biya\n⟦11 ⟧Babu';
+
+  @override
+  String get expStatusEmployeePaid => 'Ma\'\'aikaci ya biya';
+
+  @override
+  String get chkTitle => 'Check';
+
+  @override
+  String get chkDirection => 'Hanyar';
+
+  @override
+  String get chkDirReceived => 'An karɓa\n⟦20 An fitar';
+
+  @override
+  String get chkDirIssued => 'Bayar';
+
+  @override
+  String get chkNumber => 'Duba no.';
+
+  @override
+  String get chkBank => 'Banki';
+
+  @override
+  String get chkFrom => 'An karbo daga\n⟦23 An bayar da shi';
+
+  @override
+  String get chkTo => 'Bayar zuwa';
+
+  @override
+  String get chkAmount => 'Adadin';
+
+  @override
+  String get chkDueDate => 'wa ranar ƙarshe';
+
+  @override
+  String get chkAccount => 'Asusu';
+
+  @override
+  String get chkAdd => 'Ƙara cak';
+
+  @override
+  String get chkStatus => 'Matsayi';
+
+  @override
+  String get chkActions => 'Ayyuka';
+
+  @override
+  String get chkClear => 'A share\n⟦1 ⟧Bawul';
+
+  @override
+  String get chkBounce => 'Bounced';
+
+  @override
+  String get chkChooseAccount => 'Zaɓi asusun kuɗi da cak ɗin ya share cikin.';
+
+  @override
+  String get chkEmpty => 'Babu cak a wannan ra\'\'ayi.';
+
+  @override
+  String get chkStatusPending => 'Ana jiran';
+
+  @override
+  String get chkStatusCleared => 'An share\n⟦5 ⟧Bawul';
+
+  @override
+  String get chkStatusBounced => 'Bounced';
+
+  @override
+  String get cashMovementsTitle => 'Tashin kuɗi na hannu';
+
+  @override
+  String get cashAccount => 'Asusu';
+
+  @override
+  String get cashDirection => 'Hanyar';
+
+  @override
+  String get cashDirIn => 'In\n⟦8 ⟧Fita';
+
+  @override
+  String get cashDirOut => 'Fita';
+
+  @override
+  String get cashAmount => 'Adadin';
+
+  @override
+  String get cashDate => 'Date';
+
+  @override
+  String get cashDescription => 'Bayani';
+
+  @override
+  String get cashAddMovement => 'Ƙara motsi';
+
+  @override
+  String get cashNoMovements => 'Babu motsi don wannan asusu.';
+
+  @override
+  String get rptExpenseTitle => 'Rahoton kashe kudi';
+
+  @override
+  String get rptPaymentTitle => 'Rahoton biyan kuɗi';
+
+  @override
+  String get rptCashBankTitle => 'Cash & rahoton banki';
+
+  @override
+  String get rptCashFlowTitle => 'Kashi na kwarara Hasashen';
+
+  @override
+  String get rptCashFlowMode => 'Lokacin hasashen\n⟦16';
+
+  @override
+  String get rptCategory => 'Kashi';
+
+  @override
+  String get rptCount => 'Kidaya';
+
+  @override
+  String get rptPaid => 'An biya\n⟦11 ⟧Babu';
+
+  @override
+  String get rptOpen => 'Open';
+
+  @override
+  String get rptTotal => 'Total\n⟦16 ⟧Mai inganci har zuwa';
+
+  @override
+  String get rptTotalPaid => 'Jimlar da aka biya\nHanyar ⟦18\n⟦19\n⟦20 ⟧Fitowa';
+
+  @override
+  String get rptMethod => 'Hanyar';
+
+  @override
+  String get rptInflow => 'shigowa';
+
+  @override
+  String get rptOutflow => 'Fitowa';
+
+  @override
+  String get rptNet => 'net';
+
+  @override
+  String get rptEmpty => 'Babu bayanai na wannan lokacin.';
+
+  @override
+  String get rptTodayBalance => 'Balance a yau';
+
+  @override
+  String get rptOverdueReceipts => 'Rasitun da suka wuce';
+
+  @override
+  String get rptOverduePayments => 'Biyan kuɗi da suka wuce';
+
+  @override
+  String get rptTwelveWeeks => '12 makonni';
+
+  @override
+  String get rptTwelveMonths => '12 months';
+
+  @override
+  String get rptPeriod => 'Lokaci';
+
+  @override
+  String get rptReceipts => 'Rasit';
+
+  @override
+  String get rptPayments => 'Biyan kuɗi';
+
+  @override
+  String get rptClosing => 'Rufe ma\'\'auni';
+
+  @override
+  String get scTitle => 'Kirga hannun jari';
+
+  @override
+  String get scWarehouse => 'Warehouse\n⟦8';
+
+  @override
+  String get scNote => 'Kirga bayanin kula (na zaɓi)';
+
+  @override
+  String get scSave => 'Ajiye kirga';
+
+  @override
+  String get scSystem => 'System qty';
+
+  @override
+  String get scCounted => 'Kidaya qty';
+
+  @override
+  String get scDifference => 'Bambanci';
+
+  @override
+  String get scEmpty =>
+      'Babu samfuran da aka sa ido.\nAn adana ƙidaya: ⟪0⟫ madaidaiciyar layi (s), canjin net ⟪1⟫.';
+
+  @override
+  String scSaved(String lines, String net) {
+    return 'Adadin ƙidayar: $lines daidaitacce layi (s), canjin gidan yanar gizo $net.';
+  }
+
+  @override
+  String get pdOpen => 'Cikakkun bayanai';
+
+  @override
+  String get pdTabStock => 'Tarihin haja';
+
+  @override
+  String get pdTabPrices => 'Tarihin farashi';
+
+  @override
+  String get pdTabSales => 'Tallace-tallace';
+
+  @override
+  String get pdTabPurchases => 'Sayayya';
+
+  @override
+  String get pdWhen => 'Date';
+
+  @override
+  String get pdWarehouse => 'Warehouse\n⟦8';
+
+  @override
+  String get pdType => 'Nau\'\'i';
+
+  @override
+  String get pdQuantity => 'Yawa';
+
+  @override
+  String get pdReference => 'Magana';
+
+  @override
+  String get pdBy => 'Ta\n⟦14. Invoice';
+
+  @override
+  String get pdInvoice => 'Daftari';
+
+  @override
+  String get pdUnitPrice => 'Farashin raka\'\'a';
+
+  @override
+  String get pdAmount => 'Adadin';
+
+  @override
+  String get pdDeliveryNote => 'Bayanan bayarwa';
+
+  @override
+  String get pdCounterparty => 'Jam\'\'iyya';
+
+  @override
+  String get pdEmpty => 'Babu tarihi tukuna.';
+
+  @override
+  String get quoteFormUsdPerUnit => 'USD akan raka\'\'a 1';
+
+  @override
+  String get authEmailInvalid =>
+      'Enter a valid email address, for example name@example.com.';
+
+  @override
+  String get authNameShort => 'Use at least 2 characters.';
+
+  @override
+  String get authPhoneInvalid => 'Enter a valid 10-digit US mobile number.';
+
+  @override
+  String get authPasswordRules =>
+      'Password must have at least 8 characters, with an uppercase letter, a lowercase letter and a number.';
+
+  @override
+  String get authRuleLength => 'At least 8 characters';
+
+  @override
+  String get authRuleUpper => 'One uppercase letter';
+
+  @override
+  String get authRuleLower => 'One lowercase letter';
+
+  @override
+  String get authRuleDigit => 'One number';
+
+  @override
+  String get authVerifyTitle => 'Verify your contact details';
+
+  @override
+  String get authVerifySub =>
+      'We send a 6-digit code to your email and to your mobile. Enter each code to continue.';
+
+  @override
+  String get authVerifyEmailLabel => 'Email';
+
+  @override
+  String get authVerifySmsLabel => 'Mobile';
+
+  @override
+  String get authVerifySendEmail => 'Send email code';
+
+  @override
+  String get authVerifySendSms => 'Send SMS code';
+
+  @override
+  String get authVerifyResend => 'Send a new code';
+
+  @override
+  String get authVerifyCode => '6-digit code';
+
+  @override
+  String get authVerifyConfirm => 'Verify';
+
+  @override
+  String get authVerifySent => 'Code sent. It expires in 10 minutes.';
+
+  @override
+  String get authVerifyNotDelivered =>
+      'We could not deliver the code right now. Try again in a few minutes.';
+
+  @override
+  String get authVerifyWrongCode =>
+      'The code is wrong or has expired. Request a new one.';
+
+  @override
+  String get authVerifyDone => 'Verified';
+
+  @override
+  String get authVerifyContinue => 'Continue';
+
+  @override
+  String get authVerifyNeedBoth =>
+      'Verify both your email and mobile to continue.';
+
+  @override
+  String get authRuleMatch => 'Passwords match';
 }
