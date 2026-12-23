@@ -107,7 +107,8 @@ public class OrganizationOnboardingService {
 
     /**
      * A user asks to join an approved organisation. The agreements, when sent, are checked and stored on the link.
-     * A join request that is still waiting may be sent again with agreements to record them; any other existing link is refused.
+     * An existing link that has no agreement stamp yet (waiting or active) may be sent again with agreements to record them;
+     * any other existing link is refused.
      */
     @Transactional
     public OrganizationMembership requestJoin(UUID userId, UUID orgId, UUID appId, String message, Agreements agreements) {
@@ -121,7 +122,8 @@ public class OrganizationOnboardingService {
         var existing = memberships.findByUserIdAndOrgId(userId, orgId);
         if (existing.isPresent()) {
             var m = existing.get();
-            if (agreedAt != null && m.getStatus() == MembershipStatus.REQUESTED) {
+            boolean open = m.getStatus() == MembershipStatus.REQUESTED || m.getStatus() == MembershipStatus.ACTIVE;
+            if (agreedAt != null && open && m.getAgreementsAcceptedAt() == null) {
                 m.setAgreementsAcceptedAt(agreedAt);
                 return memberships.save(m);
             }
@@ -311,7 +313,8 @@ public class OrganizationOnboardingService {
                     vStatus,
                     hasAccess(userId, m.getOrgId()),
                     missingRequiredDocuments(m.getOrgId(), false),
-                    org != null && org.getProfileCompletedAt() != null);
+                    org != null && org.getProfileCompletedAt() != null,
+                    m.getAgreementsAcceptedAt() != null);
         }).toList();
     }
 
@@ -343,7 +346,8 @@ public class OrganizationOnboardingService {
 
     public record OrgStatusView(UUID orgId, String orgName, String orgCode, MembershipStatus membershipStatus,
                                 MembershipRole role, OrganizationVerificationStatus verificationStatus,
-                                boolean accessAllowed, List<String> missingDocuments, boolean profileComplete) {}
+                                boolean accessAllowed, List<String> missingDocuments, boolean profileComplete,
+                                boolean agreementsAccepted) {}
 
     public record AdminQueueItem(UUID orgId, String orgName, String orgCode, OrganizationVerificationStatus status,
                                  Instant updatedAt) {}

@@ -234,6 +234,18 @@ class OrganizationOnboardingServiceTest {
     }
 
     @Test
+    void activeLinkWithoutAgreementsCanBeStamped() {
+        var org = approvedOrg();
+        service.requestJoin(user, org.getId(), app, null, null);
+        service.decideJoin(org.getId(), user, true, admin, false);
+        assertFalse(service.hasAcceptedAgreements(user));
+        var all = new OrganizationOnboardingService.Agreements(true, true, true, true, true);
+        service.requestJoin(user, org.getId(), app, null, all);
+        assertTrue(service.hasAcceptedAgreements(user));
+        assertTrue(service.myStatus(user).get(0).agreementsAccepted());
+    }
+
+    @Test
     void joinWithoutAgreementsLeavesTheFlagUnset() {
         var org = approvedOrg();
         var m = service.requestJoin(user, org.getId(), app, null, null);
