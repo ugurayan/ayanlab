@@ -261,6 +261,7 @@ function WizardFlow({ initial, onDone, onLogout }: { initial: OrgStatus[]; onDon
   const [form, setForm] = useState<Form>(initialDraft?.form ?? emptyForm);
   const [agree, setAgree] = useState<Agreements>(initialDraft?.agree ?? noAgreements);
   const [touched, setTouched] = useState(false);
+  const [dir, setDir] = useState<'fwd' | 'back'>('fwd');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [profileReady, setProfileReady] = useState(!adminIncomplete);
@@ -286,6 +287,12 @@ function WizardFlow({ initial, onDone, onLogout }: { initial: OrgStatus[]; onDon
 
   const errors: FormErrors = touched ? step1Errors(form, t) : {};
 
+  // Moves to another step and remembers the direction, so the new step slides in from the side it belongs to.
+  function goTo(next: Step) {
+    setDir(STEP_ORDER.indexOf(next) >= STEP_ORDER.indexOf(step) ? 'fwd' : 'back');
+    setStep(next);
+  }
+
   async function search(e: FormEvent) {
     e.preventDefault();
     const q = query.trim();
@@ -303,7 +310,7 @@ function WizardFlow({ initial, onDone, onLogout }: { initial: OrgStatus[]; onDon
   function companyNext(e: FormEvent) {
     e.preventDefault();
     setTouched(true);
-    if (Object.keys(step1Errors(form, t)).length === 0) setStep('agreements');
+    if (Object.keys(step1Errors(form, t)).length === 0) goTo('agreements');
   }
 
   /**
@@ -354,6 +361,7 @@ function WizardFlow({ initial, onDone, onLogout }: { initial: OrgStatus[]; onDon
           <button type="button" className="wiz-logout" onClick={onLogout}>{t('nav.logout')}</button>
         </header>
 
+        <div key={step} className="wiz-step" data-dir={dir}>
         {step === 'org' && (
           <>
             <h1 id="wiz-title" className="wiz-title">{t('gs.org_title')}</h1>
@@ -400,7 +408,7 @@ function WizardFlow({ initial, onDone, onLogout }: { initial: OrgStatus[]; onDon
             <footer className="wiz-actions">
               <span />
               <button type="button" className="primary wiz-next" disabled={!orgReady}
-                onClick={() => setStep(path === 'create' ? 'company' : 'agreements')}>
+                onClick={() => goTo(path === 'create' ? 'company' : 'agreements')}>
                 {t('gs.continue')}
               </button>
             </footer>
@@ -417,7 +425,7 @@ function WizardFlow({ initial, onDone, onLogout }: { initial: OrgStatus[]; onDon
               </div>
               {touched && Object.keys(errors).length > 0 && <div className="login-error" role="alert">{t('gs.fix_errors')}</div>}
               <footer className="wiz-actions">
-                <button type="button" onClick={() => setStep('org')}>{t('gs.back')}</button>
+                <button type="button" onClick={() => goTo('org')}>{t('gs.back')}</button>
                 <button type="submit" className="primary">{t('gs.continue')}</button>
               </footer>
             </form>
@@ -431,11 +439,12 @@ function WizardFlow({ initial, onDone, onLogout }: { initial: OrgStatus[]; onDon
             <AgreementFields agree={agree} setAgree={setAgree} />
             {error && <div className="login-error" role="alert">{error}</div>}
             <footer className="wiz-actions">
-              <button type="button" onClick={() => setStep(backFromAgreements)} disabled={busy}>{t('gs.back')}</button>
+              <button type="button" onClick={() => goTo(backFromAgreements)} disabled={busy}>{t('gs.back')}</button>
               <button type="submit" className="primary" disabled={!isAllAgreed(agree) || busy}>{t('gs.save_continue')}</button>
             </footer>
           </form>
         )}
+        </div>
       </section>
     </div>
   );

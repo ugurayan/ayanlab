@@ -748,3 +748,71 @@ tr.inactive-row td { opacity: 0.55; }
   .wiz .wiz-row { grid-template-columns: 1fr; }
   .wiz-search { grid-template-columns: 1fr; }
 }
+
+/* ---- Sign-up wizard motion + progress (v3). Transform and opacity only; reduced motion turns it all off. ---- */
+.wiz-card { animation: wiz-card-in 420ms cubic-bezier(.22, .7, .2, 1) both; }
+@keyframes wiz-card-in { from { opacity: 0; transform: translate3d(0, 10px, 0); } to { opacity: 1; transform: none; } }
+
+.wiz-step { --sx: 1; animation: wiz-step-in 340ms cubic-bezier(.22, .7, .2, 1) both; }
+.wiz-step[data-dir="back"] { --sx: -1; }
+[dir="rtl"] .wiz-step { --sx: -1; }
+[dir="rtl"] .wiz-step[data-dir="back"] { --sx: 1; }
+@keyframes wiz-step-in { from { opacity: 0; transform: translate3d(calc(var(--sx) * 28px), 0, 0); } to { opacity: 1; transform: none; } }
+
+.wiz-progress li { position: relative; padding-top: 0; }
+.wiz-progress li::before,
+.wiz-progress li::after { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 3px; border-radius: 999px; }
+.wiz-progress li { margin-top: 12px; }
+.wiz-progress li::before { background: var(--line); }
+.wiz-progress li::after { background: var(--accent); transform: scaleX(0); transform-origin: left center; transition: transform 520ms cubic-bezier(.22, .7, .2, 1), opacity 260ms ease; }
+[dir="rtl"] .wiz-progress li::after { transform-origin: right center; }
+.wiz-progress li.done::after { transform: scaleX(1); opacity: .45; }
+.wiz-progress li.current::after { transform: scaleX(1); opacity: 1; }
+.wiz-progress li { transition: color 260ms ease; }
+.wiz-progress li.current { font-weight: 600; }
+
+.wiz .wiz-option,
+.wiz .wiz-result,
+.wiz .wiz-agree,
+.wiz .wiz-actions > button,
+.wiz .gs-field input,
+.wiz .gs-field select { transition: border-color 200ms ease, background-color 200ms ease, box-shadow 200ms ease, color 200ms ease, transform 140ms ease; }
+.wiz .wiz-option:active,
+.wiz .wiz-actions > button:not(:disabled):active { transform: scale(.985); }
+.wiz .wiz-actions > button.primary:not(:disabled):hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.wiz-logout:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+/* ---- Sign-in / sign-up screens: one clear card, one control height, calm motion ---- */
+.login-wrap { background: var(--bg); }
+.login-card { width: min(420px, 100%); gap: 20px; padding: 36px 32px 30px; border: 1px solid var(--line); border-radius: var(--r-xl); box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 16px 40px rgba(16, 24, 40, 0.08); }
+.login-brand { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 650; color: var(--ink); letter-spacing: 0.005em; }
+.login-brand::before { content: "A"; width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; background: var(--accent); color: #fff; font-size: 15px; font-weight: 700; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.14); flex: none; }
+.login-card h1 { font-size: 22px; line-height: 1.25; font-weight: 650; letter-spacing: -0.01em; color: var(--ink); }
+.login-sub { font-size: 14px; line-height: 1.55; color: var(--muted); }
+.login-form { gap: 16px; animation: login-in 380ms cubic-bezier(.22, .7, .2, 1) both; }
+@keyframes login-in { from { opacity: 0; transform: translate3d(0, 8px, 0); } to { opacity: 1; transform: none; } }
+.login-field { gap: 6px; font-size: 13px; font-weight: 500; color: var(--ink-2); }
+.login-field input { height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid var(--line-2); border-radius: var(--r-md); background: var(--surface); font-size: 14.5px; transition: border-color 180ms ease, box-shadow 180ms ease; }
+.login-field input:hover { border-color: #b4bccb; }
+.login-field input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus); }
+.login-field input[aria-invalid="true"] { border-color: #d92d20; }
+.login-field-error { color: #b42318; font-size: 12px; }
+button.login-submit { height: 44px; padding: 0 16px; border: 0; border-radius: var(--r-md); background: var(--accent); color: #fff; font-size: 14.5px; font-weight: 600; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.14); transition: background-color 180ms ease, transform 120ms ease, opacity 180ms ease; }
+button.login-submit:not(:disabled):hover { background: var(--accent-hover); }
+button.login-submit:not(:disabled):active { transform: scale(0.985); }
+button.login-submit:disabled { opacity: 0.5; }
+.login-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; font-size: 13px; }
+.login-links .link-btn { color: var(--muted); transition: color 180ms ease; }
+.login-links .link-btn:hover { color: var(--accent-ink); }
+.login-error { border: 1px solid #f3c9c3; background: #fdf3f2; }
+.login-info { border: 1px solid #bfe3cf; background: #f1faf5; }
+.login-rules { font-size: 12.5px; }
+
+/* ---- Respect reduced motion: no slides, no fades, no progress animation ---- */
+@media (prefers-reduced-motion: reduce) {
+  .wiz-card, .wiz-step, .login-form { animation: none !important; }
+  .wiz-progress li::after, .wiz-progress li { transition: none !important; }
+  .wiz .wiz-option, .wiz .wiz-result, .wiz .wiz-agree, .wiz .wiz-actions > button, .wiz .gs-field input, .wiz .gs-field select,
+  button.login-submit, .login-field input, .login-links .link-btn { transition: none !important; }
+  .wiz .wiz-option:active, .wiz .wiz-actions > button:active, button.login-submit:active { transform: none !important; }
+}
