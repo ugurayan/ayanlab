@@ -49,6 +49,7 @@ public class OnboardingController extends BaseController {
     public record AgreementsBody(boolean termsAccepted, boolean privacyAccepted, boolean eSignAccepted,
                                  boolean communicationsAccepted, boolean accuracyCertified) {}
 
+    // Consumers: ayanlab-accounting-ui (src/platform.ts), ayanlab-accounting-mobile (lib/auth/platform_auth.dart). Other apps (HRM, PMS, CRM, comm, booking) do not call /core/api/onboarding.
     @GetMapping(value = "/me", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<ApiResponse<List<OrgStatusView>>> me(@ClientHeaders ClientHeadersPayload headers) {
         var call = tracedCall(log, "onboarding-me", "GET", "/core/api/onboarding/me", headers, null, null);
@@ -60,6 +61,7 @@ public class OnboardingController extends BaseController {
         }
     }
 
+    // Consumers: ayanlab-accounting-ui (src/platform.ts), ayanlab-accounting-mobile (lib/auth/platform_auth.dart). Other apps (HRM, PMS, CRM, comm, booking) do not call /core/api/onboarding.
     @GetMapping(value = "/organizations/search", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<ApiResponse<List<Organization>>> search(
             @RequestParam(value = "q", required = false) String q,
@@ -73,6 +75,7 @@ public class OnboardingController extends BaseController {
         }
     }
 
+    // Consumers: ayanlab-accounting-ui (src/platform.ts), ayanlab-accounting-mobile (lib/auth/platform_auth.dart). Other apps (HRM, PMS, CRM, comm, booking) do not call /core/api/onboarding.
     @GetMapping(value = "/organizations/document-requirements", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<ApiResponse<List<Map<String, Object>>>> requirements(@ClientHeaders ClientHeadersPayload headers) {
         var call = tracedCall(log, "onboarding-document-requirements", "GET", "/core/api/onboarding/organizations/document-requirements", headers, null, null);
@@ -88,6 +91,7 @@ public class OnboardingController extends BaseController {
         }
     }
 
+    // Consumers: ayanlab-accounting-ui (src/platform.ts), ayanlab-accounting-mobile (lib/auth/platform_auth.dart). Other apps (HRM, PMS, CRM, comm, booking) do not call /core/api/onboarding.
     @PostMapping(value = "/agreements", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<ApiResponse<Map<String, Object>>> acceptAgreements(
             @RequestBody AgreementsBody body,
@@ -103,6 +107,7 @@ public class OnboardingController extends BaseController {
         }
     }
 
+    // Consumers: ayanlab-accounting-ui (src/platform.ts), ayanlab-accounting-mobile (lib/auth/platform_auth.dart). Other apps (HRM, PMS, CRM, comm, booking) do not call /core/api/onboarding.
     @PostMapping(value = "/organizations", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<ApiResponse<Organization>> create(
             @Valid @RequestBody CreateOrganizationRequest body,
@@ -118,6 +123,7 @@ public class OnboardingController extends BaseController {
         }
     }
 
+    // Consumers: ayanlab-accounting-ui (src/platform.ts), ayanlab-accounting-mobile (lib/auth/platform_auth.dart). Other apps (HRM, PMS, CRM, comm, booking) do not call /core/api/onboarding.
     @PostMapping(value = "/organizations/{orgId}/join-requests", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<ApiResponse<OrganizationMembership>> requestJoin(
             @PathVariable UUID orgId,
@@ -163,6 +169,7 @@ public class OnboardingController extends BaseController {
         }
     }
 
+    // Consumers: ayanlab-accounting-ui (src/platform.ts), ayanlab-accounting-mobile (lib/auth/platform_auth.dart). Other apps (HRM, PMS, CRM, comm, booking) do not call /core/api/onboarding.
     @GetMapping(value = "/organizations/{orgId}/profile", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<ApiResponse<Organization>> profile(
             @PathVariable UUID orgId,
@@ -176,6 +183,7 @@ public class OnboardingController extends BaseController {
         }
     }
 
+    // Consumers: ayanlab-accounting-ui (src/platform.ts), ayanlab-accounting-mobile (lib/auth/platform_auth.dart). Other apps (HRM, PMS, CRM, comm, booking) do not call /core/api/onboarding.
     @PutMapping(value = "/organizations/{orgId}/profile", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<ApiResponse<Organization>> saveProfile(
             @PathVariable UUID orgId,
@@ -190,6 +198,7 @@ public class OnboardingController extends BaseController {
         }
     }
 
+    // Consumers: ayanlab-accounting-ui (src/platform.ts), ayanlab-accounting-mobile (lib/auth/platform_auth.dart). Other apps (HRM, PMS, CRM, comm, booking) do not call /core/api/onboarding.
     @PostMapping(value = "/organizations/{orgId}/submit", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<ApiResponse<OrganizationVerification>> submit(
             @PathVariable UUID orgId,

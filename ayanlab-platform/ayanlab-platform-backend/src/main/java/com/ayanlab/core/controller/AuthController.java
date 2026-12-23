@@ -306,6 +306,7 @@ public class AuthController extends BaseController {
         }
     }
 
+    // Consumers: ayanlab-accounting-ui, ayanlab-accounting-mobile, ayanlab-pms-ui/backend, ayanlab-hrm-backend (PlatformIdentityClient), ayanlab-platform-ui (AuthContext). Only add fields here; never rename or remove one.
     @GetMapping("/me")
     public ResponseEntity<ApiResponse<CurrentSessionResponse>> me(
             @ClientHeaders ClientHeadersPayload headers) {
