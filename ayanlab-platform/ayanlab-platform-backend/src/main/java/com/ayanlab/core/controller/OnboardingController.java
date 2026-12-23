@@ -7,6 +7,7 @@ import com.ayanlab.core.dto.response.ApiResponse;
 import com.ayanlab.core.entity.Organization;
 import com.ayanlab.core.entity.OrganizationMembership;
 import com.ayanlab.core.entity.OrganizationVerification;
+import com.ayanlab.core.dto.request.OrganizationProfileRequest;
 import com.ayanlab.core.enums.OrganizationDocumentRequirement;
 import com.ayanlab.core.provider.AppSecurityContext;
 import com.ayanlab.core.service.onboarding.OrganizationOnboardingService;
@@ -139,6 +140,33 @@ public class OnboardingController extends BaseController {
         try {
             var m = onboarding.decideJoin(orgId, userId, body.approve(), AppSecurityContext.currentUserId(), isPlatformAdmin());
             return ok(m, call.context());
+        } catch (Exception e) {
+            call.trace().error(e);
+            throw e;
+        }
+    }
+
+    @GetMapping(value = "/organizations/{orgId}/profile", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<ApiResponse<Organization>> profile(
+            @PathVariable UUID orgId,
+            @ClientHeaders ClientHeadersPayload headers) {
+        var call = tracedCall(log, "onboarding-get-profile", "GET", "/core/api/onboarding/organizations/" + orgId + "/profile", headers, null, null);
+        try {
+            return ok(onboarding.getProfile(orgId, AppSecurityContext.currentUserId(), isPlatformAdmin()), call.context());
+        } catch (Exception e) {
+            call.trace().error(e);
+            throw e;
+        }
+    }
+
+    @PutMapping(value = "/organizations/{orgId}/profile", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<ApiResponse<Organization>> saveProfile(
+            @PathVariable UUID orgId,
+            @RequestBody OrganizationProfileRequest body,
+            @ClientHeaders ClientHeadersPayload headers) {
+        var call = tracedCall(log, "onboarding-save-profile", "PUT", "/core/api/onboarding/organizations/" + orgId + "/profile", headers, body, null);
+        try {
+            return ok(onboarding.updateProfile(orgId, AppSecurityContext.currentUserId(), isPlatformAdmin(), body), call.context());
         } catch (Exception e) {
             call.trace().error(e);
             throw e;

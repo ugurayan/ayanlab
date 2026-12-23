@@ -7,6 +7,13 @@ import lombok.Data;
 import java.util.List;
 import java.util.UUID;
 
+/**
+ * Reply of the "who am I" endpoint: the user's basic details, the current app, profile and organisation,
+ * the profiles the user can switch to, and their effective authorization.
+ *
+ * @createdDate 2026-11-16
+ * @updateDate 2026-11-25
+ */
 @Data
 @Builder
 public class CurrentSessionResponse {
@@ -20,6 +27,8 @@ public class CurrentSessionResponse {
     private UUID orgId;
     private List<ProfileSummary> profiles;
     private EffectiveAuthorization authorization;
+    private Boolean emailVerified;
+    private Boolean mobileVerified;
 
     @Data
     @Builder

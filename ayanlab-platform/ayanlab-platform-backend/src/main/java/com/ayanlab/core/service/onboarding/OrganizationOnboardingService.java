@@ -6,7 +6,9 @@ import com.ayanlab.core.entity.OrganizationMembership;
 import com.ayanlab.core.entity.OrganizationVerification;
 import com.ayanlab.core.entity.OrganizationVerificationEvent;
 import com.ayanlab.core.entity.UserProfile;
+import com.ayanlab.core.dto.request.OrganizationProfileRequest;
 import com.ayanlab.core.enums.FileStatusEnum;
+import com.ayanlab.core.enums.OrganizationEntityType;
 import com.ayanlab.core.enums.MembershipRole;
 import com.ayanlab.core.enums.MembershipStatus;
 import com.ayanlab.core.enums.OrganizationDecision;
@@ -137,6 +139,59 @@ public class OrganizationOnboardingService {
         return memberships.save(m);
     }
 
+    /** Saves the company profile and the legal acceptances. Only an organisation admin may write it. */
+    @Transactional
+    public Organization updateProfile(UUID orgId, UUID actorId, boolean platformAdmin, OrganizationProfileRequest r) {
+        requireOrgAdmin(orgId, actorId, platformAdmin);
+        OrganizationProfileRules.validate(r);
+        var org = organizations.findById(orgId)
+                .orElseThrow(() -> new ResourceNotFoundException("Organization", "id", orgId.toString()));
+        var verification = verifications.findByOrgId(orgId).orElse(null);
+        boolean approved = verification != null && verification.getStatus() == OrganizationVerificationStatus.APPROVED;
+        String ein = r.ein().trim();
+        if (approved && org.getEin() != null && !org.getEin().equals(ein)) {
+            throw new ConflictException("EIN cannot be changed after approval");
+        }
+        Instant now = Instant.now();
+        org.setLegalName(r.legalName().trim());
+        org.setDbaName(blankToNull(r.dbaName()));
+        org.setEntityType(OrganizationEntityType.valueOf(r.entityType().trim()));
+        org.setEin(ein);
+        org.setStateOfFormation(r.stateOfFormation().trim().toUpperCase(Locale.ROOT));
+        org.setAddressLine1(r.addressLine1().trim());
+        org.setAddressLine2(blankToNull(r.addressLine2()));
+        org.setCity(r.city().trim());
+        org.setStateCode(r.stateCode().trim().toUpperCase(Locale.ROOT));
+        org.setPostalCode(r.postalCode().trim());
+        org.setBusinessPhone(r.businessPhone().trim());
+        org.setBusinessEmail(blankToNull(r.businessEmail()));
+        org.setWebsiteUrl(blankToNull(r.websiteUrl()));
+        org.setIndustry(blankToNull(r.industry()));
+        org.setOwnerName(r.ownerName().trim());
+        org.setOwnerTitle(r.ownerTitle().trim());
+        org.setOwnerOwnershipPercent(r.ownerOwnershipPercent());
+        org.setTermsAcceptedAt(now);
+        org.setPrivacyAcceptedAt(now);
+        org.setESignAcceptedAt(now);
+        org.setCommunicationsAcceptedAt(now);
+        org.setAccuracyCertifiedAt(now);
+        org.setAcceptedByUserId(actorId);
+        org.setProfileCompletedAt(now);
+        return organizations.save(org);
+    }
+
+    /** The company profile for an organisation admin. */
+    @Transactional(readOnly = true)
+    public Organization getProfile(UUID orgId, UUID actorId, boolean platformAdmin) {
+        requireOrgAdmin(orgId, actorId, platformAdmin);
+        return organizations.findById(orgId)
+                .orElseThrow(() -> new ResourceNotFoundException("Organization", "id", orgId.toString()));
+    }
+
+    private static String blankToNull(String value) {
+        return value == null || value.isBlank() ? null : value.trim();
+    }
+
     /** Sends the organisation for review. Every required document must be uploaded first. */
     @Transactional
     public OrganizationVerification submit(UUID orgId, UUID actorId, boolean platformAdmin) {
@@ -220,7 +275,8 @@ public class OrganizationOnboardingService {
                     m.getRole(),
                     vStatus,
                     hasAccess(userId, m.getOrgId()),
-                    missingRequiredDocuments(m.getOrgId(), false));
+                    missingRequiredDocuments(m.getOrgId(), false),
+                    org != null && org.getProfileCompletedAt() != null);
         }).toList();
     }
 
@@ -252,7 +308,7 @@ public class OrganizationOnboardingService {
 
     public record OrgStatusView(UUID orgId, String orgName, String orgCode, MembershipStatus membershipStatus,
                                 MembershipRole role, OrganizationVerificationStatus verificationStatus,
-                                boolean accessAllowed, List<String> missingDocuments) {}
+                                boolean accessAllowed, List<String> missingDocuments, boolean profileComplete) {}
 
     public record AdminQueueItem(UUID orgId, String orgName, String orgCode, OrganizationVerificationStatus status,
                                  Instant updatedAt) {}
