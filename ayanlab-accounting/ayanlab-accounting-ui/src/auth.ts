@@ -22,7 +22,7 @@ export function clearSession(): void {
 export class LoginError extends Error {}
 
 /** Platform every identity request needs an X-Correlation-Id header (400 "Missing required header" otherwise). */
-function correlationId(): string {
+export function correlationId(): string {
   if (typeof crypto !== 'undefined' && 'randomUUID' in crypto) return crypto.randomUUID();
   return `${Date.now().toString(16)}-${Math.random().toString(16).slice(2)}`;
 }
