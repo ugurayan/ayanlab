@@ -478,3 +478,5 @@ td, .stat strong, .bar-label, .kanban-meta, .mail-count { font-variant-numeric: 
 .picker-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
 .picker-list { list-style: none; margin: 0; padding: 0; max-height: 200px; overflow: auto; }
 .picker-list li { padding: 4px 0; }
+
+.field-error { color: #b42318; font-size: 12px; }

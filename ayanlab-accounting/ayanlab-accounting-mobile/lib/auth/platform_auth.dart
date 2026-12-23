@@ -136,6 +136,14 @@ class PlatformAuth {
   Future<void> requestUsernameReminder(String emailOrMobile) =>
       _post('/forgot-username', {'emailOrMobile': emailOrMobile});
 
+  /// Sign-up check: is this email or mobile already registered for this app? Called when the field loses focus.
+  Future<({bool emailTaken, bool mobileTaken})> checkAvailability({String? email, String? mobile}) async {
+    final body = <String, dynamic>{'email': ?email, 'mobile': ?mobile};
+    final data = await _post('/availability', body);
+    final map = data is Map ? data : const <String, dynamic>{};
+    return (emailTaken: map['emailTaken'] == true, mobileTaken: map['mobileTaken'] == true);
+  }
+
   /// Sends a code to the signed-in user's own email ("email") or mobile ("sms") through the platform.
   Future<bool> sendVerification(String token, String channel) async {
     final data = await _post('/me/verification/send', {'channel': channel}, token: token);

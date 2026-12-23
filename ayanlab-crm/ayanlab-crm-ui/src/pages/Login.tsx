@@ -4,6 +4,7 @@ import type { Session } from "../types";
 import { Button, ErrorBox } from "../components/ui";
 import { LanguageSelect } from "../components/LanguageSelect";
 import { useT } from "../i18n/locale";
+import { isValidEmail } from "../authValidation";
 
 interface LoginData { accessToken: string; refreshToken: string; userId: string; profileId: string; orgId: string; email?: string; name?: string }
 interface Context { permissions: string[]; roles: string[] }
@@ -15,8 +16,12 @@ export function Login({ onLogin }: { onLogin: (s: Session) => void }) {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
+  // Giriş butonu yalnızca geçerli e-posta ve dolu şifre ile açılır.
+  const valid = isValidEmail(email) && password.length > 0;
+
   async function submit(e: FormEvent) {
     e.preventDefault();
+    if (!valid) return;
     setBusy(true);
     setError(null);
     try {
@@ -56,14 +61,15 @@ export function Login({ onLogin }: { onLogin: (s: Session) => void }) {
         <form onSubmit={submit} className="login-form">
           <label className="field full">
             <span>{t("login.email")}</span>
-            <input value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="username" />
+            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="username" aria-invalid={!!email && !isValidEmail(email)} />
+            {email && !isValidEmail(email) && <small className="field-error">{t("auth.email_invalid")}</small>}
           </label>
           <label className="field full">
             <span>{t("login.password")}</span>
             <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" />
           </label>
           <ErrorBox message={error} />
-          <Button type="submit" disabled={busy}>{busy ? t("login.signingIn") : t("login.signIn")}</Button>
+          <Button type="submit" disabled={busy || !valid}>{busy ? t("login.signingIn") : t("login.signIn")}</Button>
         </form>
       </div>
     </div>

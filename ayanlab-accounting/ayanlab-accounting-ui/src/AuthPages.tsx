@@ -3,9 +3,9 @@ import {
   getSession, LoginError, login, requestPasswordReset, requestUsernameReminder, resetPassword, Session, signup,
 } from './auth';
 import {
-  checkPassword, formatUsPhone, isStrongPassword, isValidEmail, isValidName, isValidUsPhone,
+  checkPassword, formatUsPhone, isStrongPassword, isValidEmail, isValidName, isValidUsPhone, phoneDigits,
 } from './authValidation';
-import { platformRequest } from './platform';
+import { checkAvailability, platformRequest } from './platform';
 import { useT } from './i18n/locale';
 import { LanguageSelect } from './i18n/LanguageSelect';
 
@@ -131,18 +131,43 @@ function SignupForm({ onSignedIn, go, setNotice }: Props & { onSignedIn: (s: Ses
   const set = (k: keyof typeof f) => (e: ChangeEvent<HTMLInputElement>) => setF({ ...f, [k]: e.target.value });
   const setPhone = (e: ChangeEvent<HTMLInputElement>) => setF({ ...f, phone: formatUsPhone(e.target.value) });
   const [verifying, setVerifying] = useState(false);
+  // Son kontrol edilen değer ve sonucu. Değer değişirse yeniden kontrol gerekir.
+  const [avail, setAvail] = useState<{ email?: { value: string; taken: boolean }; mobile?: { value: string; taken: boolean } }>({});
+  const emailKey = f.email.trim();
+  const mobileKey = phoneDigits(f.phone);
+  const emailChecked = avail.email?.value === emailKey;
+  const mobileChecked = avail.mobile?.value === mobileKey;
+  const emailTaken = emailChecked && avail.email?.taken === true;
+  const mobileTaken = mobileChecked && avail.mobile?.taken === true;
+
+  // Alan odağı kaybedildiğinde (blur) geçerli değeri platformda kontrol eder.
+  async function checkField(kind: 'email' | 'mobile') {
+    if (kind === 'email' ? !isValidEmail(f.email) : !isValidUsPhone(f.phone)) return;
+    try {
+      const r = kind === 'email'
+        ? await checkAvailability({ email: emailKey })
+        : await checkAvailability({ mobile: mobileKey });
+      setAvail((a) => ({ ...a, [kind]: kind === 'email'
+        ? { value: emailKey, taken: r.emailTaken === true }
+        : { value: mobileKey, taken: r.mobileTaken === true } }));
+    } catch {
+      // Ağ hatasında kontrol yapılmamış sayılır; buton açılmaz.
+    }
+  }
 
   // Her alan kendi kuralını taşır; hata yalnızca alan doluyken gösterilir, buton hepsi geçene kadar kapalıdır.
   const errors = {
     firstName: f.firstName && !isValidName(f.firstName) ? t('auth.name_short') : null,
     lastName: f.lastName && !isValidName(f.lastName) ? t('auth.name_short') : null,
-    email: f.email && !isValidEmail(f.email) ? t('auth.email_invalid') : null,
-    phone: f.phone && !isValidUsPhone(f.phone) ? t('auth.phone_invalid') : null,
+    email: f.email && !isValidEmail(f.email) ? t('auth.email_invalid') : emailTaken ? t('auth.email_taken') : null,
+    phone: f.phone && !isValidUsPhone(f.phone) ? t('auth.phone_invalid') : mobileTaken ? t('auth.mobile_taken') : null,
     password: f.password && !isStrongPassword(f.password) ? t('auth.password_rules') : null,
     confirm: f.confirm && f.confirm !== f.password ? t('auth.password_mismatch') : null,
   };
+  // Buton yalnızca e-posta ve telefon platformda kontrol edilip boş çıktığında açılır.
   const valid = isValidName(f.firstName) && isValidName(f.lastName) && isValidEmail(f.email)
-    && isValidUsPhone(f.phone) && isStrongPassword(f.password) && f.confirm === f.password;
+    && isValidUsPhone(f.phone) && isStrongPassword(f.password) && f.confirm === f.password
+    && emailChecked && !emailTaken && mobileChecked && !mobileTaken;
 
   if (verifying) {
     return <VerifyPanel email={f.email.trim()} phone={f.phone} onDone={() => { const s = getSession(); if (s) onSignedIn(s); }} />;
@@ -169,9 +194,10 @@ function SignupForm({ onSignedIn, go, setNotice }: Props & { onSignedIn: (s: Ses
         <Field label={t('auth.first_name')} required autoComplete="given-name" value={f.firstName} error={errors.firstName} onChange={set('firstName')} />
         <Field label={t('auth.last_name')} required autoComplete="family-name" value={f.lastName} error={errors.lastName} onChange={set('lastName')} />
       </div>
-      <Field label={t('login.email')} type="email" required autoComplete="email" value={f.email} error={errors.email} onChange={set('email')} />
+      <Field label={t('login.email')} type="email" required autoComplete="email" value={f.email} error={errors.email} onChange={set('email')}
+        onBlur={() => void checkField('email')} />
       <Field label={t('auth.phone')} type="tel" inputMode="tel" required autoComplete="tel" placeholder="(555) 555-5555"
-        value={f.phone} error={errors.phone} onChange={setPhone} />
+        value={f.phone} error={errors.phone} onChange={setPhone} onBlur={() => void checkField('mobile')} />
       <Field label={t('login.password')} type="password" required autoComplete="new-password" value={f.password} error={errors.password} onChange={set('password')} />
       <PasswordRules password={f.password} />
       <Field label={t('auth.confirm_password')} type="password" required autoComplete="new-password" value={f.confirm} error={errors.confirm} onChange={set('confirm')} />

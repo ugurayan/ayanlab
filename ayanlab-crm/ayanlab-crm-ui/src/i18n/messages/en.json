@@ -51,6 +51,7 @@
   "login.email": "Email",
   "login.password": "Password",
   "login.signIn": "Sign in",
+  "auth.email_invalid": "Enter a valid email address, for example name@example.com.",
   "login.signingIn": "Signing in…",
   "login.demoAccounts": "Demo accounts",
   "login.demoNote": "Password for all: Demo123!  (app {app}…)",
