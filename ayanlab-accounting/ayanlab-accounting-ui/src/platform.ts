@@ -1,4 +1,4 @@
-import { APP_ID, getSession } from './auth';
+import { APP_ID, correlationId, getSession } from './auth';
 
 /**
  * Platform (ayanlab-platform, /core/api) client for the signed-in user. Unlike api.ts, platform responses come in
@@ -15,6 +15,7 @@ export async function platformRequest<T>(path: string, init: RequestInit = {}): 
       'X-App-Id': APP_ID,
       'X-Client-Type': 'Web',
       'X-Client-Language': 'en',
+      'X-Correlation-Id': correlationId(),
       ...(session ? { Authorization: `Bearer ${session.accessToken}` } : {}),
       ...(init.headers ?? {}),
     },
