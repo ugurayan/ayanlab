@@ -16,7 +16,13 @@ export async function platformRequest<T>(path: string, init: RequestInit = {}): 
       'X-Client-Type': 'Web',
       'X-Client-Language': 'en',
       'X-Correlation-Id': correlationId(),
-      ...(session ? { Authorization: `Bearer ${session.accessToken}` } : {}),
+      ...(session
+        ? {
+            Authorization: `Bearer ${session.accessToken}`,
+            'X-Client-Token': session.accessToken,
+            ...(session.refreshToken ? { 'X-Client-Refresh-Token': session.refreshToken } : {}),
+          }
+        : {}),
       ...(init.headers ?? {}),
     },
   });

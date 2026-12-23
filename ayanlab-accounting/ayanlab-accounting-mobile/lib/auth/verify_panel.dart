@@ -70,7 +70,7 @@ class _VerifyPanelState extends State<VerifyPanel> {
 
   Future<void> _send(String channel) => _run(channel, (c) async {
         final l = context.l10n;
-        final sent = await widget.auth.sendVerification(widget.session.accessToken, channel);
+        final sent = await widget.auth.sendVerification(widget.session.accessToken, widget.session.refreshToken, channel);
         if (!mounted) return;
         setState(() {
           c.sent = true;
@@ -80,7 +80,7 @@ class _VerifyPanelState extends State<VerifyPanel> {
 
   Future<void> _confirm(String channel) => _run(channel, (c) async {
         final l = context.l10n;
-        final ok = await widget.auth.confirmVerification(widget.session.accessToken, channel, c.code.text.trim());
+        final ok = await widget.auth.confirmVerification(widget.session.accessToken, widget.session.refreshToken, channel, c.code.text.trim());
         if (!mounted) return;
         setState(() {
           if (ok) {

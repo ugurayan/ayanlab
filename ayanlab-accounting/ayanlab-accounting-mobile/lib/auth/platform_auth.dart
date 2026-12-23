@@ -16,17 +16,24 @@ class AuthException implements Exception {
 
 /// Platform token'ı. Kimlik platformda; uygulama yalnızca token'ı saklar.
 class AuthSession {
-  const AuthSession({required this.accessToken, required this.email});
+  const AuthSession({required this.accessToken, required this.email, this.refreshToken});
   final String accessToken;
   final String email;
+  /// Platform refresh token. Token-protected identity endpoints need it in X-Client-Refresh-Token.
+  final String? refreshToken;
 
-  Map<String, dynamic> toJson() => {'accessToken': accessToken, 'email': email};
+  Map<String, dynamic> toJson() => {'accessToken': accessToken, 'email': email, 'refreshToken': refreshToken};
 
   static AuthSession? fromJson(Object? raw) {
     if (raw is! Map) return null;
     final token = raw['accessToken'];
     if (token is! String || token.isEmpty) return null;
-    return AuthSession(accessToken: token, email: (raw['email'] as String?) ?? '');
+    final refresh = raw['refreshToken'];
+    return AuthSession(
+      accessToken: token,
+      email: (raw['email'] as String?) ?? '',
+      refreshToken: refresh is String && refresh.isNotEmpty ? refresh : null,
+    );
   }
 }
 
@@ -87,8 +94,15 @@ class PlatformAuth {
     return '${hex(8)}-${hex(4)}-4${hex(3)}-${(8 + r.nextInt(4)).toRadixString(16)}${hex(3)}-${hex(12)}';
   }
 
-  Future<dynamic> _post(String path, Map<String, dynamic> body, {String? token}) async {
-    final headers = token == null ? _headers : {..._headers, 'Authorization': 'Bearer $token'};
+  Future<dynamic> _post(String path, Map<String, dynamic> body, {String? token, String? refreshToken}) async {
+    final headers = token == null
+        ? _headers
+        : {
+            ..._headers,
+            'Authorization': 'Bearer $token',
+            'X-Client-Token': token,
+            'X-Client-Refresh-Token': ?refreshToken,
+          };
     final res = await _client.post(Uri.parse('$_base$path'), headers: headers, body: jsonEncode(body));
     final decoded = res.body.isEmpty ? <String, dynamic>{} : jsonDecode(res.body);
     final map = decoded is Map ? decoded : <String, dynamic>{};
@@ -101,7 +115,11 @@ class PlatformAuth {
   /// Giriş. Platform token dönmezse kullanıcıya genel hata gösterilir.
   Future<AuthSession> login(String email, String password) async {
     final data = await _post('/login', {'email': email, 'password': password});
-    final session = AuthSession.fromJson({'accessToken': data is Map ? data['accessToken'] : null, 'email': email});
+    final session = AuthSession.fromJson({
+      'accessToken': data is Map ? data['accessToken'] : null,
+      'refreshToken': data is Map ? data['refreshToken'] : null,
+      'email': email,
+    });
     if (session == null) throw AuthException('Invalid email or password.');
     return session;
   }
@@ -123,7 +141,11 @@ class PlatformAuth {
       'phoneCountryIso': 'US',
       'sendEmail': true,
     });
-    return AuthSession.fromJson({'accessToken': data is Map ? data['accessToken'] : null, 'email': email});
+    return AuthSession.fromJson({
+      'accessToken': data is Map ? data['accessToken'] : null,
+      'refreshToken': data is Map ? data['refreshToken'] : null,
+      'email': email,
+    });
   }
 
   /// Sonuç her zaman aynıdır; platform hesap varlığını sızdırmaz. Yanıttaki veri kullanılmaz.
@@ -145,14 +167,14 @@ class PlatformAuth {
   }
 
   /// Sends a code to the signed-in user's own email ("email") or mobile ("sms") through the platform.
-  Future<bool> sendVerification(String token, String channel) async {
-    final data = await _post('/me/verification/send', {'channel': channel}, token: token);
+  Future<bool> sendVerification(String token, String? refreshToken, String channel) async {
+    final data = await _post('/me/verification/send', {'channel': channel}, token: token, refreshToken: refreshToken);
     return data is Map && data['sent'] == true;
   }
 
   /// Confirms the code. Returns true only when the platform accepted it.
-  Future<bool> confirmVerification(String token, String channel, String code) async {
-    final data = await _post('/me/verification/confirm', {'channel': channel, 'code': code}, token: token);
+  Future<bool> confirmVerification(String token, String? refreshToken, String channel, String code) async {
+    final data = await _post('/me/verification/confirm', {'channel': channel, 'code': code}, token: token, refreshToken: refreshToken);
     return data == true;
   }
 }
