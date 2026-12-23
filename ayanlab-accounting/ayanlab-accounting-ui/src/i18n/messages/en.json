@@ -375,6 +375,7 @@
   "auth.email_taken": "This email already has an account. Sign in instead.",
   "auth.mobile_taken": "This mobile number already has an account. Sign in instead.",
   "auth.checking": "Checking…",
+  "auth.check_failed": "We could not check this now. Leave the field again to retry.",
   "auth.verify_title": "Verify your contact details",
   "auth.verify_sub": "We send a 6-digit code to your email and to your mobile. Enter each code to continue.",
   "auth.verify_email_label": "Email",

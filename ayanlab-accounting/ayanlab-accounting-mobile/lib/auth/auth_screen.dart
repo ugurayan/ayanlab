@@ -266,6 +266,9 @@ class _SignupFormState extends State<_SignupForm> {
   bool _emailTaken = false;
   String? _mobileChecked;
   bool _mobileTaken = false;
+  // Kontrol isteği başarısız olduysa alanın altında söylenir; buton açılmaz.
+  String? _emailFailedFor;
+  String? _mobileFailedFor;
 
   @override
   void initState() {
@@ -297,9 +300,10 @@ class _SignupFormState extends State<_SignupForm> {
       setState(() {
         _emailChecked = value;
         _emailTaken = r.emailTaken;
+        _emailFailedFor = null;
       });
     } catch (_) {
-      // Ağ hatasında kontrol yapılmamış sayılır; buton açılmaz.
+      if (mounted) setState(() => _emailFailedFor = value);
     }
   }
 
@@ -312,9 +316,10 @@ class _SignupFormState extends State<_SignupForm> {
       setState(() {
         _mobileChecked = value;
         _mobileTaken = r.mobileTaken;
+        _mobileFailedFor = null;
       });
     } catch (_) {
-      // Ağ hatasında kontrol yapılmamış sayılır; buton açılmaz.
+      if (mounted) setState(() => _mobileFailedFor = value);
     }
   }
 
@@ -368,7 +373,9 @@ class _SignupFormState extends State<_SignupForm> {
           focus: _emailFocus,
           error: _email.text.isNotEmpty && !isValidEmail(_email.text)
               ? l.authEmailInvalid
-              : (_emailChecked == _email.text.trim() && _emailTaken ? l.authEmailTaken : null),
+              : (_emailChecked == _email.text.trim() && _emailTaken
+                  ? l.authEmailTaken
+                  : (_emailFailedFor == _email.text.trim() ? l.authCheckFailed : null)),
         ),
         const SizedBox(height: 12),
         _field(
@@ -380,7 +387,9 @@ class _SignupFormState extends State<_SignupForm> {
           focus: _phoneFocus,
           error: _phone.text.isNotEmpty && !isValidUsPhone(_phone.text)
               ? l.authPhoneInvalid
-              : (_mobileChecked == phoneDigits(_phone.text) && _mobileTaken ? l.authMobileTaken : null),
+              : (_mobileChecked == phoneDigits(_phone.text) && _mobileTaken
+                  ? l.authMobileTaken
+                  : (_mobileFailedFor == phoneDigits(_phone.text) ? l.authCheckFailed : null)),
         ),
         const SizedBox(height: 12),
         _field(
