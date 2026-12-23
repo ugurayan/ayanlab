@@ -264,7 +264,7 @@ function WizardFlow({ initial, onDone, onLogout }: { initial: OrgStatus[]; onDon
   const [dir, setDir] = useState<'fwd' | 'back'>('fwd');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [profileReady, setProfileReady] = useState(!adminIncomplete);
+  const [profileReady, setProfileReady] = useState(!adminOrgId);
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<FoundOrg[] | null>(null);
   const finished = useRef(false);
@@ -275,15 +275,16 @@ function WizardFlow({ initial, onDone, onLogout }: { initial: OrgStatus[]; onDon
     writeDraft({ step, path, joinOrg, form, agree });
   }, [step, path, joinOrg, form, agree]);
 
-  // Only for an organisation that is missing its company details: load what was saved.
+  // For an organisation the user administers: load the saved company details. The final submit saves the
+  // profile again, which also records the agreements on the admin's link, so the form must hold the saved values.
   useEffect(() => {
-    if (!adminIncomplete || !adminOrgId) return;
+    if (!adminOrgId) return;
     let alive = true;
     onboardingApi.profile(adminOrgId)
       .then((p) => { if (alive) { setForm(formFromProfile(p)); setProfileReady(true); } })
       .catch((e) => { if (alive) { setError(e instanceof Error ? e.message : t('common.unexpected_error')); setProfileReady(true); } });
     return () => { alive = false; };
-  }, [adminIncomplete, adminOrgId, t]);
+  }, [adminOrgId, t]);
 
   const errors: FormErrors = touched ? step1Errors(form, t) : {};
 
@@ -327,14 +328,15 @@ function WizardFlow({ initial, onDone, onLogout }: { initial: OrgStatus[]; onDon
       if (path === 'create') {
         const orgId = existingAdmin?.orgId ?? (await onboardingApi.createOrganization({ name: form.legalName.trim(), appId: APP_ID })).id;
         await onboardingApi.saveProfile(orgId, toProfileInput(form, agree));
-      } else if (existingAdmin && !existingAdmin.profileComplete) {
+      } else if (existingAdmin) {
+        // Saving the profile also records the agreements on the admin's link.
         await onboardingApi.saveProfile(existingAdmin.orgId, toProfileInput(form, agree));
       }
       // The join request carries the agreements, so they are stored on the link to the organisation.
       // A request that is still waiting may be sent again to record them; any other existing link is left alone.
       if (path === 'join' && joinOrg) {
         const link = current.find((s) => s.orgId === joinOrg.id);
-        if (!link || link.membershipStatus === 'REQUESTED') {
+        if (!link || (!link.agreementsAccepted && (link.membershipStatus === 'REQUESTED' || link.membershipStatus === 'ACTIVE'))) {
           await onboardingApi.requestJoin(joinOrg.id, {
             appId: APP_ID,
             termsAccepted: agree.terms,

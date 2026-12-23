@@ -47,6 +47,7 @@ export interface OrgStatus {
   accessAllowed: boolean;
   missingDocuments: string[];
   profileComplete: boolean;
+  agreementsAccepted: boolean;
 }
 
 export interface Requirement { key: string; label: string; required: boolean; documentType: string }
