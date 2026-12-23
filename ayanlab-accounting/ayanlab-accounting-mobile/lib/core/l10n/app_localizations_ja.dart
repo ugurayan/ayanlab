@@ -2213,80 +2213,360 @@ class AppLocalizationsJa extends AppLocalizations {
   String get quoteFormUsdPerUnit => 'USD';
 
   @override
-  String get authEmailInvalid =>
-      'Enter a valid email address, for example name@example.com.';
+  String get authEmailInvalid => '有効なメールアドレスを入力してください（例: name@example.com）。';
 
   @override
-  String get authNameShort => 'Use at least 2 characters.';
+  String get authNameShort => '2文字以上で入力してください。';
 
   @override
-  String get authPhoneInvalid => 'Enter a valid 10-digit US mobile number.';
+  String get authPhoneInvalid => '10桁の有効な米国の携帯電話番号を入力してください。';
 
   @override
-  String get authPasswordRules =>
-      'Password must have at least 8 characters, with an uppercase letter, a lowercase letter and a number.';
+  String get authPasswordRules => 'パスワードは8文字以上で、英大文字・英小文字・数字をそれぞれ1つ以上含めてください。';
 
   @override
-  String get authRuleLength => 'At least 8 characters';
+  String get authRuleLength => '8文字以上';
 
   @override
-  String get authRuleUpper => 'One uppercase letter';
+  String get authRuleUpper => '英大文字を1つ';
 
   @override
-  String get authRuleLower => 'One lowercase letter';
+  String get authRuleLower => '英小文字を1つ';
 
   @override
-  String get authRuleDigit => 'One number';
+  String get authRuleDigit => '数字を1つ';
 
   @override
-  String get authVerifyTitle => 'Verify your contact details';
+  String get authVerifyTitle => '連絡先を確認してください';
 
   @override
-  String get authVerifySub =>
-      'We send a 6-digit code to your email and to your mobile. Enter each code to continue.';
+  String get authVerifySub => 'メールアドレスと携帯電話に6桁のコードを送信します。各コードを入力して続けてください。';
 
   @override
-  String get authVerifyEmailLabel => 'Email';
+  String get authVerifyEmailLabel => 'メール';
 
   @override
-  String get authVerifySmsLabel => 'Mobile';
+  String get authVerifySmsLabel => '携帯電話';
 
   @override
-  String get authVerifySendEmail => 'Send email code';
+  String get authVerifySendEmail => 'メールでコードを送信';
 
   @override
-  String get authVerifySendSms => 'Send SMS code';
+  String get authVerifySendSms => 'SMSでコードを送信';
 
   @override
-  String get authVerifyResend => 'Send a new code';
+  String get authVerifyResend => '新しいコードを送信';
 
   @override
-  String get authVerifyCode => '6-digit code';
+  String get authVerifyCode => '6桁のコード';
 
   @override
-  String get authVerifyConfirm => 'Verify';
+  String get authVerifyConfirm => '確認';
 
   @override
-  String get authVerifySent => 'Code sent. It expires in 10 minutes.';
+  String get authVerifySent => 'コードを送信しました。10分間有効です。';
 
   @override
-  String get authVerifyNotDelivered =>
-      'We could not deliver the code right now. Try again in a few minutes.';
+  String get authVerifyNotDelivered => '現在コードを送信できません。数分後にもう一度お試しください。';
 
   @override
-  String get authVerifyWrongCode =>
-      'The code is wrong or has expired. Request a new one.';
+  String get authVerifyWrongCode => 'コードが正しくないか、期限が切れています。新しいコードを請求してください。';
 
   @override
-  String get authVerifyDone => 'Verified';
+  String get authVerifyDone => '確認済み';
 
   @override
-  String get authVerifyContinue => 'Continue';
+  String get authVerifyContinue => '続ける';
 
   @override
-  String get authVerifyNeedBoth =>
-      'Verify both your email and mobile to continue.';
+  String get authVerifyNeedBoth => '続けるにはメールと携帯電話の両方を確認してください。';
 
   @override
-  String get authRuleMatch => 'Passwords match';
+  String get authEmailTaken => 'このメールアドレスのアカウントは既に存在します。ログインしてください。';
+
+  @override
+  String get authMobileTaken => 'この番号のアカウントは既に存在します。ログインしてください。';
+
+  @override
+  String get authCheckFailed => '現在確認できません。項目から離れてもう一度お試しください。';
+
+  @override
+  String get authRuleMatch => 'パスワードが一致しています';
+
+  @override
+  String get gsAgreeAccuracyText =>
+      '入力した会社情報が正確であり、この組織を代表して行動する権限があることを証明します。';
+
+  @override
+  String get gsAgreeCommLink => '電子通信への同意';
+
+  @override
+  String get gsAgreeCommText =>
+      'アカウントと税務申告に関して、Ayanlab からメール、テキストメッセージ、アプリ内通知を受け取ることに同意します。';
+
+  @override
+  String get gsAgreeEsignLink => '電子署名への同意';
+
+  @override
+  String get gsAgreeEsignText =>
+      'E-Sign 同意書に記載のとおり、記録を電子的に受け取り、電子署名することに同意します。';
+
+  @override
+  String get gsAgreementsSub =>
+      '各書類を読み、チェックを入れると次に進めます。5 つすべてにチェックを入れるとボタンが有効になります。';
+
+  @override
+  String get gsAgreementsTitle => '最後のステップ';
+
+  @override
+  String get gsAgreePrivacyLink => 'プライバシー通知';
+
+  @override
+  String get gsAgreePrivacyText => 'プライバシー通知を読み、そこに記載のとおり個人情報の取り扱いと共有に同意します。';
+
+  @override
+  String get gsAgreeTermsLink => '利用規約';
+
+  @override
+  String get gsAgreeTermsText => '利用規約を読み、同意します。';
+
+  @override
+  String get gsBack => '戻る';
+
+  @override
+  String get gsCheckApproval => '組織が承認されました';
+
+  @override
+  String get gsCheckCompany => '会社プロフィールを保存しました';
+
+  @override
+  String get gsCheckDocuments => '必要な書類をアップロードしました';
+
+  @override
+  String get gsCheckEmail => 'メールを確認しました';
+
+  @override
+  String get gsCheckMobile => '携帯電話を確認しました';
+
+  @override
+  String get gsCompanySub => 'IRS や州に提出した書類と同じ正式な事業情報を入力してください。';
+
+  @override
+  String get gsCompanyTitle => '会社情報';
+
+  @override
+  String get gsContinue => '次へ';
+
+  @override
+  String get gsDocOptional => '任意';
+
+  @override
+  String get gsDocRequired => '必須';
+
+  @override
+  String get gsDocsWebOnly => '現在、書類は Web アプリでのみアップロードできます。';
+
+  @override
+  String get gsDocumentsNeedCompany => '先に会社情報を保存してください。';
+
+  @override
+  String get gsDocumentsSub => '必要な書類は Web アプリでアップロードしてから、組織を審査に提出してください。';
+
+  @override
+  String get gsDocumentsTitle => '書類と承認';
+
+  @override
+  String get gsEinLocked => '承認後は EIN を変更できません。';
+
+  @override
+  String get gsEntityCCorporation => 'C コーポレーション';
+
+  @override
+  String get gsEntityLLC => '合同会社（LLC）';
+
+  @override
+  String get gsEntityNonprofit => '非営利団体';
+
+  @override
+  String get gsEntityPartnership => 'パートナーシップ';
+
+  @override
+  String get gsEntitySCorporation => 'S コーポレーション';
+
+  @override
+  String get gsEntitySoleProprietorship => '個人事業主';
+
+  @override
+  String get gsErrEin => '9 桁の EIN を入力してください（例：12-3456789）。';
+
+  @override
+  String get gsErrEmail => '有効なメールアドレスを入力してください。';
+
+  @override
+  String gsErrLength(int min, int max) {
+    return '$min〜$max 文字で入力してください。';
+  }
+
+  @override
+  String get gsErrPercent => '1〜100 の整数を入力してください。';
+
+  @override
+  String get gsErrPhone => '有効な米国の 10 桁の電話番号を入力してください。';
+
+  @override
+  String get gsErrRequired => 'この項目は必須です。';
+
+  @override
+  String get gsErrUrl => 'http:// または https:// で始めてください。';
+
+  @override
+  String get gsErrZip => '5 桁の郵便番号または ZIP+4 を入力してください。';
+
+  @override
+  String get gsFAddress1 => '番地';
+
+  @override
+  String get gsFAddress2 => '建物名・部屋番号（任意）';
+
+  @override
+  String get gsFBusinessEmail => '事業用メール（任意）';
+
+  @override
+  String get gsFCity => '市区町村';
+
+  @override
+  String get gsFDba => 'DBA / 屋号（任意）';
+
+  @override
+  String get gsFEin => 'EIN（雇用主識別番号）';
+
+  @override
+  String get gsFEntityType => '事業形態';
+
+  @override
+  String get gsFIndustry => '業種（任意）';
+
+  @override
+  String get gsFLegalName => '正式な会社名';
+
+  @override
+  String get gsFOwnerName => '氏名';
+
+  @override
+  String get gsFOwnerPercent => '持分比率';
+
+  @override
+  String get gsFOwnerTitle => '役職（例：Owner、CEO、Managing Member）';
+
+  @override
+  String get gsFPhone => '事業用電話番号（米国）';
+
+  @override
+  String get gsFState => '州';
+
+  @override
+  String get gsFStateFormed => '設立州';
+
+  @override
+  String get gsFWebsite => 'ウェブサイト（任意）';
+
+  @override
+  String get gsFZip => '郵便番号';
+
+  @override
+  String get gsHomeOpening => 'すべて承認されました。次回アプリを開くとワークスペースが開きます。';
+
+  @override
+  String get gsHomeSub => 'これらの手順を完了してください。すべて完了すると他の画面が開きます。';
+
+  @override
+  String gsHomeTitle(String name) {
+    return 'ようこそ、$nameさん';
+  }
+
+  @override
+  String get gsHomeWaiting => '組織の承認をお待ちください。承認されるとアクセスできます。';
+
+  @override
+  String get gsLockedHint => 'メール・携帯電話・会社の確認と承認が完了すると開きます';
+
+  @override
+  String get gsNavCompany => '会社';
+
+  @override
+  String get gsNavDocuments => '書類と承認';
+
+  @override
+  String get gsNavHome => 'はじめに';
+
+  @override
+  String get gsNavProfile => 'プロフィール';
+
+  @override
+  String get gsNavVerifyEmail => 'メール認証';
+
+  @override
+  String get gsNavVerifyMobile => '携帯電話認証';
+
+  @override
+  String get gsNo => 'いいえ';
+
+  @override
+  String get gsOpen => '開く';
+
+  @override
+  String get gsProfileName => '名前';
+
+  @override
+  String get gsProfileOrg => '組織';
+
+  @override
+  String get gsProfileSub => 'アカウントの詳細と確認状況です。';
+
+  @override
+  String get gsProfileTitle => 'プロフィール';
+
+  @override
+  String gsReviewStatus(String status) {
+    return '審査状況: $status';
+  }
+
+  @override
+  String get gsSaveContinue => '保存して次へ';
+
+  @override
+  String get gsSectionAddress => '事業所の住所';
+
+  @override
+  String get gsSectionContact => '連絡先';
+
+  @override
+  String get gsSectionOwner => 'オーナーまたは署名者';
+
+  @override
+  String get gsStepAgreements => '2. 同意事項';
+
+  @override
+  String get gsStepCompany => '1. 会社';
+
+  @override
+  String get gsSubmitReview => '審査に提出';
+
+  @override
+  String get gsVerifyEmailLabel => 'メール';
+
+  @override
+  String get gsVerifyEmailSub => 'メールに送信した6桁のコードを入力してください。';
+
+  @override
+  String get gsVerifyMobileLabel => '携帯電話';
+
+  @override
+  String get gsVerifyMobileSub => '携帯電話に送信した6桁のコードを入力してください。';
+
+  @override
+  String get gsYes => 'はい';
+
+  @override
+  String get authEmailLabel => 'メール';
 }

@@ -2249,79 +2249,380 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get authEmailInvalid =>
-      'Enter a valid email address, for example name@example.com.';
+      'Introdu o adresă de e-mail validă, de exemplu nume@exemplu.com.';
 
   @override
-  String get authNameShort => 'Use at least 2 characters.';
+  String get authNameShort => 'Folosește cel puțin 2 caractere.';
 
   @override
-  String get authPhoneInvalid => 'Enter a valid 10-digit US mobile number.';
+  String get authPhoneInvalid =>
+      'Introdu un număr de mobil american valid, cu 10 cifre.';
 
   @override
   String get authPasswordRules =>
-      'Password must have at least 8 characters, with an uppercase letter, a lowercase letter and a number.';
+      'Parola trebuie să aibă cel puțin 8 caractere, cu o literă mare, o literă mică și o cifră.';
 
   @override
-  String get authRuleLength => 'At least 8 characters';
+  String get authRuleLength => 'Cel puțin 8 caractere';
 
   @override
-  String get authRuleUpper => 'One uppercase letter';
+  String get authRuleUpper => 'O literă mare';
 
   @override
-  String get authRuleLower => 'One lowercase letter';
+  String get authRuleLower => 'O literă mică';
 
   @override
-  String get authRuleDigit => 'One number';
+  String get authRuleDigit => 'O cifră';
 
   @override
-  String get authVerifyTitle => 'Verify your contact details';
+  String get authVerifyTitle => 'Verifică datele de contact';
 
   @override
   String get authVerifySub =>
-      'We send a 6-digit code to your email and to your mobile. Enter each code to continue.';
+      'Trimitem un cod de 6 cifre la e-mail și la mobil. Introdu fiecare cod pentru a continua.';
 
   @override
-  String get authVerifyEmailLabel => 'Email';
+  String get authVerifyEmailLabel => 'E-mail';
 
   @override
-  String get authVerifySmsLabel => 'Mobile';
+  String get authVerifySmsLabel => 'Mobil';
 
   @override
-  String get authVerifySendEmail => 'Send email code';
+  String get authVerifySendEmail => 'Trimite codul pe e-mail';
 
   @override
-  String get authVerifySendSms => 'Send SMS code';
+  String get authVerifySendSms => 'Trimite codul prin SMS';
 
   @override
-  String get authVerifyResend => 'Send a new code';
+  String get authVerifyResend => 'Trimite un cod nou';
 
   @override
-  String get authVerifyCode => '6-digit code';
+  String get authVerifyCode => 'Cod de 6 cifre';
 
   @override
-  String get authVerifyConfirm => 'Verify';
+  String get authVerifyConfirm => 'Verifică';
 
   @override
-  String get authVerifySent => 'Code sent. It expires in 10 minutes.';
+  String get authVerifySent => 'Cod trimis. Expiră în 10 minute.';
 
   @override
   String get authVerifyNotDelivered =>
-      'We could not deliver the code right now. Try again in a few minutes.';
+      'Nu am putut trimite codul acum. Încearcă din nou peste câteva minute.';
 
   @override
   String get authVerifyWrongCode =>
-      'The code is wrong or has expired. Request a new one.';
+      'Codul este greșit sau a expirat. Cere unul nou.';
 
   @override
-  String get authVerifyDone => 'Verified';
+  String get authVerifyDone => 'Verificat';
 
   @override
-  String get authVerifyContinue => 'Continue';
+  String get authVerifyContinue => 'Continuă';
 
   @override
   String get authVerifyNeedBoth =>
-      'Verify both your email and mobile to continue.';
+      'Verifică e-mailul și mobilul pentru a continua.';
 
   @override
-  String get authRuleMatch => 'Passwords match';
+  String get authEmailTaken =>
+      'Există deja un cont cu acest e-mail. Autentifică-te în schimb.';
+
+  @override
+  String get authMobileTaken =>
+      'Există deja un cont cu acest număr. Autentifică-te în schimb.';
+
+  @override
+  String get authCheckFailed =>
+      'Nu putem verifica acum. Părăsește câmpul și încearcă din nou.';
+
+  @override
+  String get authRuleMatch => 'Parolele se potrivesc';
+
+  @override
+  String get gsAgreeAccuracyText =>
+      'Certific că informațiile despre companie pe care le-am introdus sunt corecte și că sunt autorizat să acționez în numele acestei organizații.';
+
+  @override
+  String get gsAgreeCommLink => 'Consimțământ pentru comunicări electronice';
+
+  @override
+  String get gsAgreeCommText =>
+      'Sunt de acord să primesc e-mailuri, mesaje text și notificări din aplicație de la Ayanlab despre contul meu și declarațiile fiscale.';
+
+  @override
+  String get gsAgreeEsignLink => 'Consimțământ pentru semnătura electronică';
+
+  @override
+  String get gsAgreeEsignText =>
+      'Sunt de acord să primesc și să semnez documente în format electronic, așa cum este descris în Consimțământul E-Sign.';
+
+  @override
+  String get gsAgreementsSub =>
+      'Citește fiecare document și bifează-l pentru a continua. Butonul se activează când toate cele cinci sunt bifate.';
+
+  @override
+  String get gsAgreementsTitle => 'Un ultim pas';
+
+  @override
+  String get gsAgreePrivacyLink => 'Notificare de confidențialitate';
+
+  @override
+  String get gsAgreePrivacyText =>
+      'Am citit Notificarea de confidențialitate și sunt de acord cu prelucrarea și partajarea datelor mele personale, așa cum este descris în ea.';
+
+  @override
+  String get gsAgreeTermsLink => 'Termeni și condiții';
+
+  @override
+  String get gsAgreeTermsText => 'Am citit și accept Termenii și condițiile.';
+
+  @override
+  String get gsBack => 'Înapoi';
+
+  @override
+  String get gsCheckApproval => 'Organizație aprobată';
+
+  @override
+  String get gsCheckCompany => 'Profilul companiei a fost salvat';
+
+  @override
+  String get gsCheckDocuments => 'Documentele obligatorii au fost încărcate';
+
+  @override
+  String get gsCheckEmail => 'E-mail verificat';
+
+  @override
+  String get gsCheckMobile => 'Telefon verificat';
+
+  @override
+  String get gsCompanySub =>
+      'Introdu datele legale ale afacerii așa cum apar în documentele IRS și ale statului.';
+
+  @override
+  String get gsCompanyTitle => 'Informații despre companie';
+
+  @override
+  String get gsContinue => 'Continuă';
+
+  @override
+  String get gsDocOptional => 'Opțional';
+
+  @override
+  String get gsDocRequired => 'Obligatoriu';
+
+  @override
+  String get gsDocsWebOnly =>
+      'Deocamdată, documentele se încarcă doar în aplicația web.';
+
+  @override
+  String get gsDocumentsNeedCompany =>
+      'Salvează mai întâi informațiile companiei.';
+
+  @override
+  String get gsDocumentsSub =>
+      'Încarcă documentele obligatorii în aplicația web, apoi trimite organizația spre analiză.';
+
+  @override
+  String get gsDocumentsTitle => 'Documente și aprobare';
+
+  @override
+  String get gsEinLocked => 'EIN nu poate fi modificat după aprobare.';
+
+  @override
+  String get gsEntityCCorporation => 'Corporație C';
+
+  @override
+  String get gsEntityLLC => 'Companie cu răspundere limitată (LLC)';
+
+  @override
+  String get gsEntityNonprofit => 'Organizație nonprofit';
+
+  @override
+  String get gsEntityPartnership => 'Parteneriat';
+
+  @override
+  String get gsEntitySCorporation => 'Corporație S';
+
+  @override
+  String get gsEntitySoleProprietorship => 'Întreprindere individuală';
+
+  @override
+  String get gsErrEin => 'Introdu un EIN de 9 cifre, de exemplu 12-3456789.';
+
+  @override
+  String get gsErrEmail => 'Introdu o adresă de e-mail validă.';
+
+  @override
+  String gsErrLength(int min, int max) {
+    return 'Introdu între $min și $max caractere.';
+  }
+
+  @override
+  String get gsErrPercent => 'Introdu un număr întreg între 1 și 100.';
+
+  @override
+  String get gsErrPhone =>
+      'Introdu un număr de telefon american valid, cu 10 cifre.';
+
+  @override
+  String get gsErrRequired => 'Acest câmp este obligatoriu.';
+
+  @override
+  String get gsErrUrl => 'Începe cu http:// sau https://';
+
+  @override
+  String get gsErrZip => 'Introdu un cod poștal de 5 cifre sau ZIP+4.';
+
+  @override
+  String get gsFAddress1 => 'Adresa';
+
+  @override
+  String get gsFAddress2 => 'Apartament / unitate (opțional)';
+
+  @override
+  String get gsFBusinessEmail => 'E-mail de business (opțional)';
+
+  @override
+  String get gsFCity => 'Oraș';
+
+  @override
+  String get gsFDba => 'DBA / nume comercial (opțional)';
+
+  @override
+  String get gsFEin => 'EIN (număr de identificare a angajatorului)';
+
+  @override
+  String get gsFEntityType => 'Tip de entitate';
+
+  @override
+  String get gsFIndustry => 'Industrie (opțional)';
+
+  @override
+  String get gsFLegalName => 'Denumire legală';
+
+  @override
+  String get gsFOwnerName => 'Nume complet';
+
+  @override
+  String get gsFOwnerPercent => 'Procent de proprietate';
+
+  @override
+  String get gsFOwnerTitle =>
+      'Funcție (de exemplu Owner, CEO sau Managing Member)';
+
+  @override
+  String get gsFPhone => 'Telefon de business (SUA)';
+
+  @override
+  String get gsFState => 'Stat';
+
+  @override
+  String get gsFStateFormed => 'Statul de înregistrare';
+
+  @override
+  String get gsFWebsite => 'Site web (opțional)';
+
+  @override
+  String get gsFZip => 'Cod poștal';
+
+  @override
+  String get gsHomeOpening =>
+      'Totul este aprobat. Spațiul de lucru se deschide la următoarea pornire a aplicației.';
+
+  @override
+  String get gsHomeSub =>
+      'Finalizează acești pași. Celelalte pagini se deschid când sunt gata toate.';
+
+  @override
+  String gsHomeTitle(String name) {
+    return 'Bun venit, $name';
+  }
+
+  @override
+  String get gsHomeWaiting =>
+      'Organizația ta așteaptă aprobarea. Vei avea acces imediat ce este aprobată.';
+
+  @override
+  String get gsLockedHint =>
+      'Se deschide când e-mailul, telefonul și compania sunt verificate și aprobate';
+
+  @override
+  String get gsNavCompany => 'Companie';
+
+  @override
+  String get gsNavDocuments => 'Documente și aprobare';
+
+  @override
+  String get gsNavHome => 'Primii pași';
+
+  @override
+  String get gsNavProfile => 'Profil';
+
+  @override
+  String get gsNavVerifyEmail => 'Verifică e-mailul';
+
+  @override
+  String get gsNavVerifyMobile => 'Verifică telefonul';
+
+  @override
+  String get gsNo => 'Nu';
+
+  @override
+  String get gsOpen => 'Deschide';
+
+  @override
+  String get gsProfileName => 'Nume';
+
+  @override
+  String get gsProfileOrg => 'Organizație';
+
+  @override
+  String get gsProfileSub => 'Detaliile contului și starea verificării.';
+
+  @override
+  String get gsProfileTitle => 'Profil';
+
+  @override
+  String gsReviewStatus(String status) {
+    return 'Starea analizei: $status';
+  }
+
+  @override
+  String get gsSaveContinue => 'Salvează și continuă';
+
+  @override
+  String get gsSectionAddress => 'Adresa afacerii';
+
+  @override
+  String get gsSectionContact => 'Contact';
+
+  @override
+  String get gsSectionOwner => 'Proprietar sau semnatar';
+
+  @override
+  String get gsStepAgreements => '2. Acorduri';
+
+  @override
+  String get gsStepCompany => '1. Companie';
+
+  @override
+  String get gsSubmitReview => 'Trimite spre analiză';
+
+  @override
+  String get gsVerifyEmailLabel => 'E-mail';
+
+  @override
+  String get gsVerifyEmailSub => 'Introdu codul de 6 cifre trimis pe e-mail.';
+
+  @override
+  String get gsVerifyMobileLabel => 'Telefon';
+
+  @override
+  String get gsVerifyMobileSub => 'Introdu codul de 6 cifre trimis pe telefon.';
+
+  @override
+  String get gsYes => 'Da';
+
+  @override
+  String get authEmailLabel => 'E-mail';
 }

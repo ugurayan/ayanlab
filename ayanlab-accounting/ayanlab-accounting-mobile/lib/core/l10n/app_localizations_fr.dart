@@ -2251,79 +2251,385 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get authEmailInvalid =>
-      'Enter a valid email address, for example name@example.com.';
+      'Saisissez une adresse e-mail valide, par exemple nom@exemple.com.';
 
   @override
-  String get authNameShort => 'Use at least 2 characters.';
+  String get authNameShort => 'Utilisez au moins 2 caractères.';
 
   @override
-  String get authPhoneInvalid => 'Enter a valid 10-digit US mobile number.';
+  String get authPhoneInvalid =>
+      'Saisissez un numéro de mobile américain valide à 10 chiffres.';
 
   @override
   String get authPasswordRules =>
-      'Password must have at least 8 characters, with an uppercase letter, a lowercase letter and a number.';
+      'Le mot de passe doit contenir au moins 8 caractères, une majuscule, une minuscule et un chiffre.';
 
   @override
-  String get authRuleLength => 'At least 8 characters';
+  String get authRuleLength => 'Au moins 8 caractères';
 
   @override
-  String get authRuleUpper => 'One uppercase letter';
+  String get authRuleUpper => 'Une lettre majuscule';
 
   @override
-  String get authRuleLower => 'One lowercase letter';
+  String get authRuleLower => 'Une lettre minuscule';
 
   @override
-  String get authRuleDigit => 'One number';
+  String get authRuleDigit => 'Un chiffre';
 
   @override
-  String get authVerifyTitle => 'Verify your contact details';
+  String get authVerifyTitle => 'Vérifiez vos coordonnées';
 
   @override
   String get authVerifySub =>
-      'We send a 6-digit code to your email and to your mobile. Enter each code to continue.';
+      'Nous envoyons un code à 6 chiffres à votre e-mail et à votre mobile. Saisissez chaque code pour continuer.';
 
   @override
-  String get authVerifyEmailLabel => 'Email';
+  String get authVerifyEmailLabel => 'E-mail';
 
   @override
   String get authVerifySmsLabel => 'Mobile';
 
   @override
-  String get authVerifySendEmail => 'Send email code';
+  String get authVerifySendEmail => 'Envoyer le code par e-mail';
 
   @override
-  String get authVerifySendSms => 'Send SMS code';
+  String get authVerifySendSms => 'Envoyer le code par SMS';
 
   @override
-  String get authVerifyResend => 'Send a new code';
+  String get authVerifyResend => 'Envoyer un nouveau code';
 
   @override
-  String get authVerifyCode => '6-digit code';
+  String get authVerifyCode => 'Code à 6 chiffres';
 
   @override
-  String get authVerifyConfirm => 'Verify';
+  String get authVerifyConfirm => 'Vérifier';
 
   @override
-  String get authVerifySent => 'Code sent. It expires in 10 minutes.';
+  String get authVerifySent => 'Code envoyé. Il expire dans 10 minutes.';
 
   @override
   String get authVerifyNotDelivered =>
-      'We could not deliver the code right now. Try again in a few minutes.';
+      'Impossible d\'envoyer le code pour le moment. Réessayez dans quelques minutes.';
 
   @override
   String get authVerifyWrongCode =>
-      'The code is wrong or has expired. Request a new one.';
+      'Le code est incorrect ou a expiré. Demandez-en un nouveau.';
 
   @override
-  String get authVerifyDone => 'Verified';
+  String get authVerifyDone => 'Vérifié';
 
   @override
-  String get authVerifyContinue => 'Continue';
+  String get authVerifyContinue => 'Continuer';
 
   @override
   String get authVerifyNeedBoth =>
-      'Verify both your email and mobile to continue.';
+      'Vérifiez votre e-mail et votre mobile pour continuer.';
 
   @override
-  String get authRuleMatch => 'Passwords match';
+  String get authEmailTaken =>
+      'Un compte existe déjà pour cet e-mail. Connectez-vous plutôt.';
+
+  @override
+  String get authMobileTaken =>
+      'Un compte existe déjà pour ce numéro. Connectez-vous plutôt.';
+
+  @override
+  String get authCheckFailed =>
+      'Vérification impossible pour le moment. Quittez le champ puis réessayez.';
+
+  @override
+  String get authRuleMatch => 'Les mots de passe correspondent';
+
+  @override
+  String get gsAgreeAccuracyText =>
+      'Je certifie que les informations de l\'entreprise que j\'ai saisies sont exactes et que je suis autorisé à agir pour cette organisation.';
+
+  @override
+  String get gsAgreeCommLink => 'Consentement aux communications électroniques';
+
+  @override
+  String get gsAgreeCommText =>
+      'J\'accepte de recevoir des e-mails, des SMS et des notifications de l\'application Ayanlab concernant mon compte et mes déclarations fiscales.';
+
+  @override
+  String get gsAgreeEsignLink => 'Consentement à la signature électronique';
+
+  @override
+  String get gsAgreeEsignText =>
+      'J\'accepte de recevoir et de signer des documents électroniquement, comme décrit dans le Consentement à la signature électronique.';
+
+  @override
+  String get gsAgreementsSub =>
+      'Lisez chaque document et cochez-le pour continuer. Le bouton s\'active lorsque les cinq sont cochés.';
+
+  @override
+  String get gsAgreementsTitle => 'Une dernière étape';
+
+  @override
+  String get gsAgreePrivacyLink => 'Avis de confidentialité';
+
+  @override
+  String get gsAgreePrivacyText =>
+      'J\'ai lu l\'Avis de confidentialité et j\'accepte le traitement et le partage de mes données personnelles tels qu\'ils y sont décrits.';
+
+  @override
+  String get gsAgreeTermsLink => 'Conditions d\'utilisation';
+
+  @override
+  String get gsAgreeTermsText =>
+      'J\'ai lu et j\'accepte les Conditions d\'utilisation.';
+
+  @override
+  String get gsBack => 'Retour';
+
+  @override
+  String get gsCheckApproval => 'Organisation validée';
+
+  @override
+  String get gsCheckCompany => 'Profil de l\'entreprise enregistré';
+
+  @override
+  String get gsCheckDocuments => 'Documents requis transmis';
+
+  @override
+  String get gsCheckEmail => 'E-mail vérifié';
+
+  @override
+  String get gsCheckMobile => 'Mobile vérifié';
+
+  @override
+  String get gsCompanySub =>
+      'Saisissez les informations légales de votre entreprise telles qu\'elles figurent dans vos déclarations à l\'IRS et à l\'État.';
+
+  @override
+  String get gsCompanyTitle => 'Informations sur l\'entreprise';
+
+  @override
+  String get gsContinue => 'Continuer';
+
+  @override
+  String get gsDocOptional => 'Facultatif';
+
+  @override
+  String get gsDocRequired => 'Requis';
+
+  @override
+  String get gsDocsWebOnly =>
+      'Pour l\'instant, les documents se transmettent uniquement dans l\'application web.';
+
+  @override
+  String get gsDocumentsNeedCompany =>
+      'Enregistrez d\'abord les informations de votre entreprise.';
+
+  @override
+  String get gsDocumentsSub =>
+      'Transmettez les documents requis dans l\'application web, puis soumettez l\'organisation à l\'examen.';
+
+  @override
+  String get gsDocumentsTitle => 'Documents et validation';
+
+  @override
+  String get gsEinLocked => 'L\'EIN ne peut pas être modifié après validation.';
+
+  @override
+  String get gsEntityCCorporation => 'Société C';
+
+  @override
+  String get gsEntityLLC => 'Société à responsabilité limitée (LLC)';
+
+  @override
+  String get gsEntityNonprofit => 'Organisation à but non lucratif';
+
+  @override
+  String get gsEntityPartnership => 'Société de personnes';
+
+  @override
+  String get gsEntitySCorporation => 'Société S';
+
+  @override
+  String get gsEntitySoleProprietorship => 'Entreprise individuelle';
+
+  @override
+  String get gsErrEin =>
+      'Saisissez un EIN à 9 chiffres, par exemple 12-3456789.';
+
+  @override
+  String get gsErrEmail => 'Saisissez une adresse e-mail valide.';
+
+  @override
+  String gsErrLength(int min, int max) {
+    return 'Saisissez entre $min et $max caractères.';
+  }
+
+  @override
+  String get gsErrPercent => 'Saisissez un nombre entier de 1 à 100.';
+
+  @override
+  String get gsErrPhone =>
+      'Saisissez un numéro de téléphone américain valide à 10 chiffres.';
+
+  @override
+  String get gsErrRequired => 'Ce champ est obligatoire.';
+
+  @override
+  String get gsErrUrl => 'Commencez par http:// ou https://';
+
+  @override
+  String get gsErrZip => 'Saisissez un code postal à 5 chiffres ou un ZIP+4.';
+
+  @override
+  String get gsFAddress1 => 'Adresse';
+
+  @override
+  String get gsFAddress2 => 'Appartement / bureau (facultatif)';
+
+  @override
+  String get gsFBusinessEmail => 'E-mail professionnel (facultatif)';
+
+  @override
+  String get gsFCity => 'Ville';
+
+  @override
+  String get gsFDba => 'Nom commercial (facultatif)';
+
+  @override
+  String get gsFEin => 'EIN (numéro d\'identification de l\'employeur)';
+
+  @override
+  String get gsFEntityType => 'Type d\'entité';
+
+  @override
+  String get gsFIndustry => 'Secteur (facultatif)';
+
+  @override
+  String get gsFLegalName => 'Raison sociale';
+
+  @override
+  String get gsFOwnerName => 'Nom complet';
+
+  @override
+  String get gsFOwnerPercent => 'Pourcentage de détention';
+
+  @override
+  String get gsFOwnerTitle =>
+      'Fonction (par exemple Propriétaire, PDG ou Managing Member)';
+
+  @override
+  String get gsFPhone => 'Téléphone professionnel (États-Unis)';
+
+  @override
+  String get gsFState => 'État';
+
+  @override
+  String get gsFStateFormed => 'État de constitution';
+
+  @override
+  String get gsFWebsite => 'Site web (facultatif)';
+
+  @override
+  String get gsFZip => 'Code postal';
+
+  @override
+  String get gsHomeOpening =>
+      'Tout est validé. L\'espace de travail s\'ouvre au prochain démarrage de l\'application.';
+
+  @override
+  String get gsHomeSub =>
+      'Terminez ces étapes. Les autres pages s\'ouvrent lorsque toutes sont faites.';
+
+  @override
+  String gsHomeTitle(String name) {
+    return 'Bienvenue, $name';
+  }
+
+  @override
+  String get gsHomeWaiting =>
+      'Votre organisation attend la validation. Vous aurez accès dès qu\'elle sera validée.';
+
+  @override
+  String get gsLockedHint =>
+      'S\'ouvre une fois l\'e-mail, le mobile et l\'entreprise vérifiés et validés';
+
+  @override
+  String get gsNavCompany => 'Entreprise';
+
+  @override
+  String get gsNavDocuments => 'Documents et validation';
+
+  @override
+  String get gsNavHome => 'Bien démarrer';
+
+  @override
+  String get gsNavProfile => 'Profil';
+
+  @override
+  String get gsNavVerifyEmail => 'Vérifier l\'e-mail';
+
+  @override
+  String get gsNavVerifyMobile => 'Vérifier le mobile';
+
+  @override
+  String get gsNo => 'Non';
+
+  @override
+  String get gsOpen => 'Ouvrir';
+
+  @override
+  String get gsProfileName => 'Nom';
+
+  @override
+  String get gsProfileOrg => 'Organisation';
+
+  @override
+  String get gsProfileSub =>
+      'Vos informations de compte et l\'état de vérification.';
+
+  @override
+  String get gsProfileTitle => 'Profil';
+
+  @override
+  String gsReviewStatus(String status) {
+    return 'État de l\'examen : $status';
+  }
+
+  @override
+  String get gsSaveContinue => 'Enregistrer et continuer';
+
+  @override
+  String get gsSectionAddress => 'Adresse de l\'entreprise';
+
+  @override
+  String get gsSectionContact => 'Contact';
+
+  @override
+  String get gsSectionOwner => 'Propriétaire ou signataire';
+
+  @override
+  String get gsStepAgreements => '2. Accords';
+
+  @override
+  String get gsStepCompany => '1. Entreprise';
+
+  @override
+  String get gsSubmitReview => 'Soumettre à l\'examen';
+
+  @override
+  String get gsVerifyEmailLabel => 'E-mail';
+
+  @override
+  String get gsVerifyEmailSub =>
+      'Saisissez le code à 6 chiffres que nous avons envoyé à votre adresse e-mail.';
+
+  @override
+  String get gsVerifyMobileLabel => 'Mobile';
+
+  @override
+  String get gsVerifyMobileSub =>
+      'Saisissez le code à 6 chiffres que nous avons envoyé à votre mobile.';
+
+  @override
+  String get gsYes => 'Oui';
+
+  @override
+  String get authEmailLabel => 'E-mail';
 }

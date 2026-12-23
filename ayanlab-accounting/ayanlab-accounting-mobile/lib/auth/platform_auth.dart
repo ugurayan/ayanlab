@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../config.dart';
+import '../onboarding/onboarding_models.dart';
 
 class AuthException implements Exception {
   AuthException(this.message);
@@ -166,15 +167,76 @@ class PlatformAuth {
     return (emailTaken: map['emailTaken'] == true, mobileTaken: map['mobileTaken'] == true);
   }
 
-  /// Sends a code to the signed-in user's own email ("email") or mobile ("sms") through the platform.
-  Future<bool> sendVerification(String token, String? refreshToken, String channel) async {
-    final data = await _post('/me/verification/send', {'channel': channel}, token: token, refreshToken: refreshToken);
+  /// Authenticated request for the signed-in user: sends both identity headers the platform requires.
+  Future<dynamic> request(String method, String path, {Map<String, dynamic>? body, required AuthSession session}) async {
+    final headers = {
+      ..._headers,
+      'Authorization': 'Bearer ${session.accessToken}',
+      'X-Client-Token': session.accessToken,
+      'X-Client-Refresh-Token': ?session.refreshToken,
+    };
+    final uri = Uri.parse('$_base$path');
+    final encoded = jsonEncode(body ?? <String, dynamic>{});
+    final http.Response res = switch (method) {
+      'GET' => await _client.get(uri, headers: headers),
+      'PUT' => await _client.put(uri, headers: headers, body: encoded),
+      _ => await _client.post(uri, headers: headers, body: encoded),
+    };
+    final decoded = res.body.isEmpty ? <String, dynamic>{} : jsonDecode(res.body);
+    final map = decoded is Map ? decoded : <String, dynamic>{};
+    if (res.statusCode >= 400 || map['success'] == false) {
+      throw AuthException((map['message'] as String?) ?? 'Request failed.');
+    }
+    return map['data'];
+  }
+
+  /// Sends the email and SMS codes in the background after sign-up. A failure is logged, never shown.
+  Future<void> sendVerificationQuietly(AuthSession session) async {
+    for (final channel in const ['email', 'sms']) {
+      try {
+        await request('POST', '/me/verification/send', body: {'channel': channel}, session: session);
+      } catch (e) {
+        debugPrint('verification code ($channel) not sent: $e');
+      }
+    }
+  }
+
+  /// Sends a code the user asked for. Returns true when the platform reports it was delivered.
+  Future<bool> sendVerification(AuthSession session, String channel) async {
+    final data = await request('POST', '/me/verification/send', body: {'channel': channel}, session: session);
     return data is Map && data['sent'] == true;
   }
 
-  /// Confirms the code. Returns true only when the platform accepted it.
-  Future<bool> confirmVerification(String token, String? refreshToken, String channel, String code) async {
-    final data = await _post('/me/verification/confirm', {'channel': channel, 'code': code}, token: token, refreshToken: refreshToken);
+  /// Confirms a code. Returns true only when the platform accepted it.
+  Future<bool> confirmVerification(AuthSession session, String channel, String code) async {
+    final data = await request('POST', '/me/verification/confirm', body: {'channel': channel, 'code': code}, session: session);
     return data == true;
   }
+
+  Future<MeInfo> me(AuthSession session) async =>
+      MeInfo.fromJson(Map<String, dynamic>.from(await request('GET', '/me', session: session) as Map));
+
+  Future<List<OrgStatus>> orgStatuses(AuthSession session) async {
+    final data = await request('GET', '/onboarding/me', session: session) as List;
+    return [for (final e in data) OrgStatus.fromJson(Map<String, dynamic>.from(e as Map))];
+  }
+
+  Future<List<DocRequirement>> documentRequirements(AuthSession session) async {
+    final data = await request('GET', '/onboarding/organizations/document-requirements', session: session) as List;
+    return [for (final e in data) DocRequirement.fromJson(Map<String, dynamic>.from(e as Map))];
+  }
+
+  Future<String> createOrganization(AuthSession session, String name) async {
+    final data = await request('POST', '/onboarding/organizations', body: {'name': name, 'appId': appId}, session: session);
+    return (data as Map)['id'] as String;
+  }
+
+  Future<Map<String, dynamic>> companyProfile(AuthSession session, String orgId) async =>
+      Map<String, dynamic>.from(await request('GET', '/onboarding/organizations/$orgId/profile', session: session) as Map);
+
+  Future<void> saveCompanyProfile(AuthSession session, String orgId, Map<String, dynamic> body) =>
+      request('PUT', '/onboarding/organizations/$orgId/profile', body: body, session: session);
+
+  Future<void> submitOrganization(AuthSession session, String orgId) =>
+      request('POST', '/onboarding/organizations/$orgId/submit', session: session);
 }

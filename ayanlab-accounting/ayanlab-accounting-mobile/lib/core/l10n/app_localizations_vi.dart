@@ -2238,79 +2238,376 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get authEmailInvalid =>
-      'Enter a valid email address, for example name@example.com.';
+      'Nhập địa chỉ email hợp lệ, ví dụ name@example.com.';
 
   @override
-  String get authNameShort => 'Use at least 2 characters.';
+  String get authNameShort => 'Dùng ít nhất 2 ký tự.';
 
   @override
-  String get authPhoneInvalid => 'Enter a valid 10-digit US mobile number.';
+  String get authPhoneInvalid => 'Nhập số di động Mỹ hợp lệ gồm 10 chữ số.';
 
   @override
   String get authPasswordRules =>
-      'Password must have at least 8 characters, with an uppercase letter, a lowercase letter and a number.';
+      'Mật khẩu phải có ít nhất 8 ký tự, gồm chữ hoa, chữ thường và chữ số.';
 
   @override
-  String get authRuleLength => 'At least 8 characters';
+  String get authRuleLength => 'Ít nhất 8 ký tự';
 
   @override
-  String get authRuleUpper => 'One uppercase letter';
+  String get authRuleUpper => 'Một chữ hoa';
 
   @override
-  String get authRuleLower => 'One lowercase letter';
+  String get authRuleLower => 'Một chữ thường';
 
   @override
-  String get authRuleDigit => 'One number';
+  String get authRuleDigit => 'Một chữ số';
 
   @override
-  String get authVerifyTitle => 'Verify your contact details';
+  String get authVerifyTitle => 'Xác minh thông tin liên hệ';
 
   @override
   String get authVerifySub =>
-      'We send a 6-digit code to your email and to your mobile. Enter each code to continue.';
+      'Chúng tôi sẽ gửi mã 6 chữ số tới email và số di động của bạn. Nhập từng mã để tiếp tục.';
 
   @override
   String get authVerifyEmailLabel => 'Email';
 
   @override
-  String get authVerifySmsLabel => 'Mobile';
+  String get authVerifySmsLabel => 'Di động';
 
   @override
-  String get authVerifySendEmail => 'Send email code';
+  String get authVerifySendEmail => 'Gửi mã qua email';
 
   @override
-  String get authVerifySendSms => 'Send SMS code';
+  String get authVerifySendSms => 'Gửi mã qua SMS';
 
   @override
-  String get authVerifyResend => 'Send a new code';
+  String get authVerifyResend => 'Gửi mã mới';
 
   @override
-  String get authVerifyCode => '6-digit code';
+  String get authVerifyCode => 'Mã 6 chữ số';
 
   @override
-  String get authVerifyConfirm => 'Verify';
+  String get authVerifyConfirm => 'Xác minh';
 
   @override
-  String get authVerifySent => 'Code sent. It expires in 10 minutes.';
+  String get authVerifySent => 'Đã gửi mã. Mã hết hạn sau 10 phút.';
 
   @override
   String get authVerifyNotDelivered =>
-      'We could not deliver the code right now. Try again in a few minutes.';
+      'Hiện chưa gửi được mã. Vui lòng thử lại sau vài phút.';
 
   @override
   String get authVerifyWrongCode =>
-      'The code is wrong or has expired. Request a new one.';
+      'Mã không đúng hoặc đã hết hạn. Hãy yêu cầu mã mới.';
 
   @override
-  String get authVerifyDone => 'Verified';
+  String get authVerifyDone => 'Đã xác minh';
 
   @override
-  String get authVerifyContinue => 'Continue';
+  String get authVerifyContinue => 'Tiếp tục';
 
   @override
-  String get authVerifyNeedBoth =>
-      'Verify both your email and mobile to continue.';
+  String get authVerifyNeedBoth => 'Xác minh cả email và di động để tiếp tục.';
 
   @override
-  String get authRuleMatch => 'Passwords match';
+  String get authEmailTaken => 'Email này đã có tài khoản. Hãy đăng nhập.';
+
+  @override
+  String get authMobileTaken => 'Số này đã có tài khoản. Hãy đăng nhập.';
+
+  @override
+  String get authCheckFailed =>
+      'Hiện chưa kiểm tra được. Rời khỏi ô này rồi thử lại.';
+
+  @override
+  String get authRuleMatch => 'Mật khẩu khớp nhau';
+
+  @override
+  String get gsAgreeAccuracyText =>
+      'Tôi xác nhận thông tin công ty đã nhập là chính xác và tôi được ủy quyền thay mặt tổ chức này.';
+
+  @override
+  String get gsAgreeCommLink => 'Đồng ý nhận thông tin điện tử';
+
+  @override
+  String get gsAgreeCommText =>
+      'Tôi đồng ý nhận email, tin nhắn và thông báo trong ứng dụng từ Ayanlab về tài khoản và việc nộp thuế của tôi.';
+
+  @override
+  String get gsAgreeEsignLink => 'Đồng ý ký điện tử';
+
+  @override
+  String get gsAgreeEsignText =>
+      'Tôi đồng ý nhận và ký các hồ sơ điện tử như đã mô tả trong Đồng ý E-Sign.';
+
+  @override
+  String get gsAgreementsSub =>
+      'Đọc từng tài liệu và đánh dấu để tiếp tục. Nút sẽ mở khi cả năm đã được đánh dấu.';
+
+  @override
+  String get gsAgreementsTitle => 'Bước cuối cùng';
+
+  @override
+  String get gsAgreePrivacyLink => 'Thông báo quyền riêng tư';
+
+  @override
+  String get gsAgreePrivacyText =>
+      'Tôi đã đọc Thông báo quyền riêng tư và đồng ý với việc xử lý và chia sẻ thông tin cá nhân của mình như đã mô tả.';
+
+  @override
+  String get gsAgreeTermsLink => 'Điều khoản dịch vụ';
+
+  @override
+  String get gsAgreeTermsText => 'Tôi đã đọc và chấp nhận Điều khoản dịch vụ.';
+
+  @override
+  String get gsBack => 'Quay lại';
+
+  @override
+  String get gsCheckApproval => 'Tổ chức đã được phê duyệt';
+
+  @override
+  String get gsCheckCompany => 'Đã lưu hồ sơ công ty';
+
+  @override
+  String get gsCheckDocuments => 'Đã tải lên các tài liệu bắt buộc';
+
+  @override
+  String get gsCheckEmail => 'Email đã xác minh';
+
+  @override
+  String get gsCheckMobile => 'Di động đã xác minh';
+
+  @override
+  String get gsCompanySub =>
+      'Nhập thông tin pháp lý của doanh nghiệp như trong hồ sơ IRS và tiểu bang.';
+
+  @override
+  String get gsCompanyTitle => 'Thông tin công ty';
+
+  @override
+  String get gsContinue => 'Tiếp tục';
+
+  @override
+  String get gsDocOptional => 'Tùy chọn';
+
+  @override
+  String get gsDocRequired => 'Bắt buộc';
+
+  @override
+  String get gsDocsWebOnly =>
+      'Hiện tại tài liệu chỉ có thể tải lên trên ứng dụng web.';
+
+  @override
+  String get gsDocumentsNeedCompany => 'Hãy lưu thông tin công ty trước.';
+
+  @override
+  String get gsDocumentsSub =>
+      'Tải các tài liệu bắt buộc lên ứng dụng web, sau đó gửi tổ chức để xem xét.';
+
+  @override
+  String get gsDocumentsTitle => 'Tài liệu và phê duyệt';
+
+  @override
+  String get gsEinLocked => 'Không thể thay đổi EIN sau khi được phê duyệt.';
+
+  @override
+  String get gsEntityCCorporation => 'Công ty C';
+
+  @override
+  String get gsEntityLLC => 'Công ty trách nhiệm hữu hạn (LLC)';
+
+  @override
+  String get gsEntityNonprofit => 'Tổ chức phi lợi nhuận';
+
+  @override
+  String get gsEntityPartnership => 'Công ty hợp danh';
+
+  @override
+  String get gsEntitySCorporation => 'Công ty S';
+
+  @override
+  String get gsEntitySoleProprietorship => 'Doanh nghiệp một chủ';
+
+  @override
+  String get gsErrEin => 'Nhập EIN 9 chữ số, ví dụ 12-3456789.';
+
+  @override
+  String get gsErrEmail => 'Nhập địa chỉ email hợp lệ.';
+
+  @override
+  String gsErrLength(int min, int max) {
+    return 'Nhập từ $min đến $max ký tự.';
+  }
+
+  @override
+  String get gsErrPercent => 'Nhập số nguyên từ 1 đến 100.';
+
+  @override
+  String get gsErrPhone => 'Nhập số điện thoại Hoa Kỳ hợp lệ gồm 10 chữ số.';
+
+  @override
+  String get gsErrRequired => 'Trường này là bắt buộc.';
+
+  @override
+  String get gsErrUrl => 'Bắt đầu bằng http:// hoặc https://';
+
+  @override
+  String get gsErrZip => 'Nhập mã ZIP 5 chữ số hoặc ZIP+4.';
+
+  @override
+  String get gsFAddress1 => 'Địa chỉ đường phố';
+
+  @override
+  String get gsFAddress2 => 'Căn hộ / đơn vị (tùy chọn)';
+
+  @override
+  String get gsFBusinessEmail => 'Email doanh nghiệp (tùy chọn)';
+
+  @override
+  String get gsFCity => 'Thành phố';
+
+  @override
+  String get gsFDba => 'DBA / tên thương mại (tùy chọn)';
+
+  @override
+  String get gsFEin => 'EIN (Số nhận dạng nhà tuyển dụng)';
+
+  @override
+  String get gsFEntityType => 'Loại hình pháp lý';
+
+  @override
+  String get gsFIndustry => 'Ngành (tùy chọn)';
+
+  @override
+  String get gsFLegalName => 'Tên pháp lý của doanh nghiệp';
+
+  @override
+  String get gsFOwnerName => 'Họ và tên';
+
+  @override
+  String get gsFOwnerPercent => 'Tỷ lệ sở hữu';
+
+  @override
+  String get gsFOwnerTitle =>
+      'Chức danh (ví dụ Owner, CEO hoặc Managing Member)';
+
+  @override
+  String get gsFPhone => 'Điện thoại doanh nghiệp (Hoa Kỳ)';
+
+  @override
+  String get gsFState => 'Tiểu bang';
+
+  @override
+  String get gsFStateFormed => 'Tiểu bang thành lập';
+
+  @override
+  String get gsFWebsite => 'Trang web (tùy chọn)';
+
+  @override
+  String get gsFZip => 'Mã ZIP';
+
+  @override
+  String get gsHomeOpening =>
+      'Mọi thứ đã được phê duyệt. Không gian làm việc sẽ mở khi bạn mở lại ứng dụng.';
+
+  @override
+  String get gsHomeSub =>
+      'Hoàn tất các bước này. Các trang khác sẽ mở khi tất cả đã xong.';
+
+  @override
+  String gsHomeTitle(String name) {
+    return 'Chào mừng, $name';
+  }
+
+  @override
+  String get gsHomeWaiting =>
+      'Tổ chức của bạn đang chờ phê duyệt. Bạn sẽ được cấp quyền truy cập ngay khi được phê duyệt.';
+
+  @override
+  String get gsLockedHint =>
+      'Sẽ mở sau khi email, di động và công ty được xác minh và phê duyệt';
+
+  @override
+  String get gsNavCompany => 'Công ty';
+
+  @override
+  String get gsNavDocuments => 'Tài liệu và phê duyệt';
+
+  @override
+  String get gsNavHome => 'Bắt đầu';
+
+  @override
+  String get gsNavProfile => 'Hồ sơ';
+
+  @override
+  String get gsNavVerifyEmail => 'Xác minh email';
+
+  @override
+  String get gsNavVerifyMobile => 'Xác minh di động';
+
+  @override
+  String get gsNo => 'Không';
+
+  @override
+  String get gsOpen => 'Mở';
+
+  @override
+  String get gsProfileName => 'Tên';
+
+  @override
+  String get gsProfileOrg => 'Tổ chức';
+
+  @override
+  String get gsProfileSub =>
+      'Thông tin tài khoản và trạng thái xác minh của bạn.';
+
+  @override
+  String get gsProfileTitle => 'Hồ sơ';
+
+  @override
+  String gsReviewStatus(String status) {
+    return 'Trạng thái xem xét: $status';
+  }
+
+  @override
+  String get gsSaveContinue => 'Lưu và tiếp tục';
+
+  @override
+  String get gsSectionAddress => 'Địa chỉ doanh nghiệp';
+
+  @override
+  String get gsSectionContact => 'Liên hệ';
+
+  @override
+  String get gsSectionOwner => 'Chủ sở hữu hoặc người ký';
+
+  @override
+  String get gsStepAgreements => '2. Thỏa thuận';
+
+  @override
+  String get gsStepCompany => '1. Công ty';
+
+  @override
+  String get gsSubmitReview => 'Gửi để xem xét';
+
+  @override
+  String get gsVerifyEmailLabel => 'Email';
+
+  @override
+  String get gsVerifyEmailSub => 'Nhập mã 6 chữ số đã gửi đến email của bạn.';
+
+  @override
+  String get gsVerifyMobileLabel => 'Di động';
+
+  @override
+  String get gsVerifyMobileSub =>
+      'Nhập mã 6 chữ số đã gửi đến số di động của bạn.';
+
+  @override
+  String get gsYes => 'Có';
+
+  @override
+  String get authEmailLabel => 'Email';
 }

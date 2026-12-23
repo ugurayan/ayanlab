@@ -2259,79 +2259,380 @@ class AppLocalizationsHa extends AppLocalizations {
 
   @override
   String get authEmailInvalid =>
-      'Enter a valid email address, for example name@example.com.';
+      'Shigar da ingantaccen adireshin imel, misali name@example.com.';
 
   @override
-  String get authNameShort => 'Use at least 2 characters.';
+  String get authNameShort => 'Yi amfani da akalla haruffa 2.';
 
   @override
-  String get authPhoneInvalid => 'Enter a valid 10-digit US mobile number.';
+  String get authPhoneInvalid =>
+      'Shigar da ingantacciyar lambar wayar hannu ta Amurka mai lambobi 10.';
 
   @override
   String get authPasswordRules =>
-      'Password must have at least 8 characters, with an uppercase letter, a lowercase letter and a number.';
+      'Kalmar sirri dole ta kasance tana da akalla haruffa 8, da babban harafi, karamin harafi da lamba.';
 
   @override
-  String get authRuleLength => 'At least 8 characters';
+  String get authRuleLength => 'Akalla haruffa 8';
 
   @override
-  String get authRuleUpper => 'One uppercase letter';
+  String get authRuleUpper => 'Babban harafi daya';
 
   @override
-  String get authRuleLower => 'One lowercase letter';
+  String get authRuleLower => 'Karamin harafi daya';
 
   @override
-  String get authRuleDigit => 'One number';
+  String get authRuleDigit => 'Lamba daya';
 
   @override
-  String get authVerifyTitle => 'Verify your contact details';
+  String get authVerifyTitle => 'Tabbatar da bayanan tuntuɓarka';
 
   @override
   String get authVerifySub =>
-      'We send a 6-digit code to your email and to your mobile. Enter each code to continue.';
+      'Za mu aika lambar lamba 6 zuwa imel da wayarka. Shigar da kowace lamba don ci gaba.';
 
   @override
-  String get authVerifyEmailLabel => 'Email';
+  String get authVerifyEmailLabel => 'Imel';
 
   @override
-  String get authVerifySmsLabel => 'Mobile';
+  String get authVerifySmsLabel => 'Waya';
 
   @override
-  String get authVerifySendEmail => 'Send email code';
+  String get authVerifySendEmail => 'Aika lambar imel';
 
   @override
-  String get authVerifySendSms => 'Send SMS code';
+  String get authVerifySendSms => 'Aika lambar SMS';
 
   @override
-  String get authVerifyResend => 'Send a new code';
+  String get authVerifyResend => 'Aika sabuwar lamba';
 
   @override
-  String get authVerifyCode => '6-digit code';
+  String get authVerifyCode => 'Lamba mai lambobi 6';
 
   @override
-  String get authVerifyConfirm => 'Verify';
+  String get authVerifyConfirm => 'Tabbatar';
 
   @override
-  String get authVerifySent => 'Code sent. It expires in 10 minutes.';
+  String get authVerifySent => 'An aika lambar. Za ta ƙare cikin mintuna 10.';
 
   @override
   String get authVerifyNotDelivered =>
-      'We could not deliver the code right now. Try again in a few minutes.';
+      'Ba a iya aika lambar yanzu ba. Sake gwadawa cikin \'yan mintuna.';
 
   @override
   String get authVerifyWrongCode =>
-      'The code is wrong or has expired. Request a new one.';
+      'Lambar ba daidai ba ce ko ta ƙare. Nemi sabuwa.';
 
   @override
-  String get authVerifyDone => 'Verified';
+  String get authVerifyDone => 'An tabbatar';
 
   @override
-  String get authVerifyContinue => 'Continue';
+  String get authVerifyContinue => 'Ci gaba';
 
   @override
-  String get authVerifyNeedBoth =>
-      'Verify both your email and mobile to continue.';
+  String get authVerifyNeedBoth => 'Tabbatar da imel da wayarka don ci gaba.';
 
   @override
-  String get authRuleMatch => 'Passwords match';
+  String get authEmailTaken =>
+      'Wannan imel yana da asusu. Shiga maimakon haka.';
+
+  @override
+  String get authMobileTaken =>
+      'Wannan lamba tana da asusu. Shiga maimakon haka.';
+
+  @override
+  String get authCheckFailed =>
+      'Ba a iya dubawa yanzu ba. Fita daga filin ka sake gwadawa.';
+
+  @override
+  String get authRuleMatch => 'Kalmomin sirri sun dace';
+
+  @override
+  String get gsAgreeAccuracyText =>
+      'Na tabbatar cewa bayanan kamfanin da na shigar daidai ne kuma ina da izinin yin aiki a madadin wannan ƙungiyar.';
+
+  @override
+  String get gsAgreeCommLink => 'Yarda da Sadarwa ta Lantarki';
+
+  @override
+  String get gsAgreeCommText =>
+      'Na amince in karɓi imel, saƙonnin rubutu da sanarwa na cikin manhaja daga Ayanlab game da asusuna da harajina.';
+
+  @override
+  String get gsAgreeEsignLink => 'Yarda da Sa hannu na Lantarki';
+
+  @override
+  String get gsAgreeEsignText =>
+      'Na amince in karɓa in sa hannu kan takardu ta hanyar lantarki kamar yadda aka bayyana a Yarda da E-Sign.';
+
+  @override
+  String get gsAgreementsSub =>
+      'Karanta kowane takarda sannan ka yi alama don ci gaba. Maɓallin zai buɗe idan an yi alama a duka biyar.';
+
+  @override
+  String get gsAgreementsTitle => 'Mataki na ƙarshe';
+
+  @override
+  String get gsAgreePrivacyLink => 'Sanarwar Sirri';
+
+  @override
+  String get gsAgreePrivacyText =>
+      'Na karanta Sanarwar Sirri kuma na amince da sarrafawa da raba bayanaina na sirri kamar yadda aka bayyana a ciki.';
+
+  @override
+  String get gsAgreeTermsLink => 'Sharuɗɗan Sabis';
+
+  @override
+  String get gsAgreeTermsText =>
+      'Na karanta kuma na amince da Sharuɗɗan Sabis.';
+
+  @override
+  String get gsBack => 'Koma baya';
+
+  @override
+  String get gsCheckApproval => 'An amince da ƙungiya';
+
+  @override
+  String get gsCheckCompany => 'An adana bayanan kamfani';
+
+  @override
+  String get gsCheckDocuments => 'An loda takardun da ake buƙata';
+
+  @override
+  String get gsCheckEmail => 'An tabbatar da imel';
+
+  @override
+  String get gsCheckMobile => 'An tabbatar da waya';
+
+  @override
+  String get gsCompanySub =>
+      'Shigar da cikakkun bayanan kasuwancinku na doka kamar yadda suke a takardun IRS da na jiha.';
+
+  @override
+  String get gsCompanyTitle => 'Bayanan kamfani';
+
+  @override
+  String get gsContinue => 'Ci gaba';
+
+  @override
+  String get gsDocOptional => 'Zaɓi';
+
+  @override
+  String get gsDocRequired => 'Dole';
+
+  @override
+  String get gsDocsWebOnly =>
+      'A yanzu ana loda takardu ne a manhajar yanar gizo kawai.';
+
+  @override
+  String get gsDocumentsNeedCompany => 'Da farko ku adana bayanan kamfaninku.';
+
+  @override
+  String get gsDocumentsSub =>
+      'Loda takardun da ake buƙata a manhajar yanar gizo, sannan ku aika ƙungiyar don dubawa.';
+
+  @override
+  String get gsDocumentsTitle => 'Takardu da amincewa';
+
+  @override
+  String get gsEinLocked => 'Ba za a iya canza EIN bayan amincewa ba.';
+
+  @override
+  String get gsEntityCCorporation => 'Kamfanin C';
+
+  @override
+  String get gsEntityLLC => 'Kamfanin iyakantaccen abin alhaki (LLC)';
+
+  @override
+  String get gsEntityNonprofit => 'Ƙungiyar da ba ta riba ba';
+
+  @override
+  String get gsEntityPartnership => 'Haɗin gwiwa';
+
+  @override
+  String get gsEntitySCorporation => 'Kamfanin S';
+
+  @override
+  String get gsEntitySoleProprietorship => 'Kasuwancin mutum ɗaya';
+
+  @override
+  String get gsErrEin => 'Shigar da EIN mai lambobi 9, misali 12-3456789.';
+
+  @override
+  String get gsErrEmail => 'Shigar da ingantaccen adireshin imel.';
+
+  @override
+  String gsErrLength(int min, int max) {
+    return 'Shigar da haruffa $min zuwa $max.';
+  }
+
+  @override
+  String get gsErrPercent => 'Shigar da lamba mai cikakke daga 1 zuwa 100.';
+
+  @override
+  String get gsErrPhone =>
+      'Shigar da ingantacciyar lambar wayar US mai lambobi 10.';
+
+  @override
+  String get gsErrRequired => 'Wannan filin yana da mahimmanci.';
+
+  @override
+  String get gsErrUrl => 'Fara da http:// ko https://';
+
+  @override
+  String get gsErrZip => 'Shigar da lambar ZIP mai lambobi 5 ko ZIP+4.';
+
+  @override
+  String get gsFAddress1 => 'Adireshin titi';
+
+  @override
+  String get gsFAddress2 => 'Suite / unit (zaɓi)';
+
+  @override
+  String get gsFBusinessEmail => 'Imel na kasuwanci (zaɓi)';
+
+  @override
+  String get gsFCity => 'Birni';
+
+  @override
+  String get gsFDba => 'DBA / sunan kasuwanci (zaɓi)';
+
+  @override
+  String get gsFEin => 'EIN (Lambar Gano Ma\'aikaci)';
+
+  @override
+  String get gsFEntityType => 'Nau\'in ƙungiya';
+
+  @override
+  String get gsFIndustry => 'Masana\'anta (zaɓi)';
+
+  @override
+  String get gsFLegalName => 'Sunan kasuwanci na doka';
+
+  @override
+  String get gsFOwnerName => 'Cikakken suna';
+
+  @override
+  String get gsFOwnerPercent => 'Kashi na mallaka';
+
+  @override
+  String get gsFOwnerTitle => 'Mukami (misali Owner, CEO ko Managing Member)';
+
+  @override
+  String get gsFPhone => 'Wayar kasuwanci (US)';
+
+  @override
+  String get gsFState => 'Jiha';
+
+  @override
+  String get gsFStateFormed => 'Jihar kafawa';
+
+  @override
+  String get gsFWebsite => 'Shafin yanar gizo (zaɓi)';
+
+  @override
+  String get gsFZip => 'Lambar ZIP';
+
+  @override
+  String get gsHomeOpening =>
+      'An amince da komai. Wurin aiki zai buɗe a lokacin da kuka sake buɗe manhajar.';
+
+  @override
+  String get gsHomeSub =>
+      'Kammala waɗannan matakan. Sauran shafuka za su buɗe idan duk sun cika.';
+
+  @override
+  String gsHomeTitle(String name) {
+    return 'Barka da zuwa, $name';
+  }
+
+  @override
+  String get gsHomeWaiting =>
+      'Ƙungiyarku tana jiran amincewa. Za ku sami shiga da zarar an amince da ita.';
+
+  @override
+  String get gsLockedHint =>
+      'Zai buɗe idan an tabbatar da imel, waya da kamfani kuma an amince da su';
+
+  @override
+  String get gsNavCompany => 'Kamfani';
+
+  @override
+  String get gsNavDocuments => 'Takardu da amincewa';
+
+  @override
+  String get gsNavHome => 'Fara';
+
+  @override
+  String get gsNavProfile => 'Bayanin martaba';
+
+  @override
+  String get gsNavVerifyEmail => 'Tabbatar da imel';
+
+  @override
+  String get gsNavVerifyMobile => 'Tabbatar da waya';
+
+  @override
+  String get gsNo => 'A\'a';
+
+  @override
+  String get gsOpen => 'Buɗe';
+
+  @override
+  String get gsProfileName => 'Suna';
+
+  @override
+  String get gsProfileOrg => 'Ƙungiya';
+
+  @override
+  String get gsProfileSub => 'Bayanan asusunku da matsayin tabbatarwa.';
+
+  @override
+  String get gsProfileTitle => 'Bayanin martaba';
+
+  @override
+  String gsReviewStatus(String status) {
+    return 'Matsayin dubawa: $status';
+  }
+
+  @override
+  String get gsSaveContinue => 'Ajiye kuma ci gaba';
+
+  @override
+  String get gsSectionAddress => 'Adireshin kasuwanci';
+
+  @override
+  String get gsSectionContact => 'Tuntuɓa';
+
+  @override
+  String get gsSectionOwner => 'Mai mallaka ko mai sa hannu';
+
+  @override
+  String get gsStepAgreements => '2. Yarjejeniyoyi';
+
+  @override
+  String get gsStepCompany => '1. Kamfani';
+
+  @override
+  String get gsSubmitReview => 'Aika don dubawa';
+
+  @override
+  String get gsVerifyEmailLabel => 'Imel';
+
+  @override
+  String get gsVerifyEmailSub =>
+      'Shigar da lambar lambobi 6 da muka aika zuwa imel ɗinku.';
+
+  @override
+  String get gsVerifyMobileLabel => 'Waya';
+
+  @override
+  String get gsVerifyMobileSub =>
+      'Shigar da lambar lambobi 6 da muka aika zuwa wayarku.';
+
+  @override
+  String get gsYes => 'Eh';
+
+  @override
+  String get authEmailLabel => 'Imel';
 }

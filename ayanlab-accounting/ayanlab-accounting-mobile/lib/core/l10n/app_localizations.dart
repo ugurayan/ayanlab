@@ -4644,11 +4644,563 @@ abstract class AppLocalizations {
   /// **'Verify both your email and mobile to continue.'**
   String get authVerifyNeedBoth;
 
+  /// No description provided for @authEmailTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'This email already has an account. Sign in instead.'**
+  String get authEmailTaken;
+
+  /// No description provided for @authMobileTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'This mobile number already has an account. Sign in instead.'**
+  String get authMobileTaken;
+
+  /// No description provided for @authCheckFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not check this now. Leave the field again to retry.'**
+  String get authCheckFailed;
+
   /// No description provided for @authRuleMatch.
   ///
   /// In en, this message translates to:
   /// **'Passwords match'**
   String get authRuleMatch;
+
+  /// No description provided for @gsAgreeAccuracyText.
+  ///
+  /// In en, this message translates to:
+  /// **'I certify that the company information I entered is accurate and that I am authorised to act for this organisation.'**
+  String get gsAgreeAccuracyText;
+
+  /// No description provided for @gsAgreeCommLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Electronic Communications Consent'**
+  String get gsAgreeCommLink;
+
+  /// No description provided for @gsAgreeCommText.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to receive email, text message and in-app notices from Ayanlab about my account and my tax filings.'**
+  String get gsAgreeCommText;
+
+  /// No description provided for @gsAgreeEsignLink.
+  ///
+  /// In en, this message translates to:
+  /// **'E-Sign Consent'**
+  String get gsAgreeEsignLink;
+
+  /// No description provided for @gsAgreeEsignText.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to receive and sign records electronically, as described in the E-Sign Consent.'**
+  String get gsAgreeEsignText;
+
+  /// No description provided for @gsAgreementsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Read each document and tick it to continue. The button opens when all five are ticked.'**
+  String get gsAgreementsSub;
+
+  /// No description provided for @gsAgreementsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'One last step'**
+  String get gsAgreementsTitle;
+
+  /// No description provided for @gsAgreePrivacyLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Notice'**
+  String get gsAgreePrivacyLink;
+
+  /// No description provided for @gsAgreePrivacyText.
+  ///
+  /// In en, this message translates to:
+  /// **'I have read the Privacy Notice and consent to the processing and sharing of my personal information as described in it.'**
+  String get gsAgreePrivacyText;
+
+  /// No description provided for @gsAgreeTermsLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Service'**
+  String get gsAgreeTermsLink;
+
+  /// No description provided for @gsAgreeTermsText.
+  ///
+  /// In en, this message translates to:
+  /// **'I have read and accept the Terms of Service.'**
+  String get gsAgreeTermsText;
+
+  /// No description provided for @gsBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get gsBack;
+
+  /// No description provided for @gsCheckApproval.
+  ///
+  /// In en, this message translates to:
+  /// **'Organisation approved'**
+  String get gsCheckApproval;
+
+  /// No description provided for @gsCheckCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'Company profile saved'**
+  String get gsCheckCompany;
+
+  /// No description provided for @gsCheckDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'Required documents uploaded'**
+  String get gsCheckDocuments;
+
+  /// No description provided for @gsCheckEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email verified'**
+  String get gsCheckEmail;
+
+  /// No description provided for @gsCheckMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile verified'**
+  String get gsCheckMobile;
+
+  /// No description provided for @gsCompanySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your legal business details as they appear on your IRS and state filings.'**
+  String get gsCompanySub;
+
+  /// No description provided for @gsCompanyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Company information'**
+  String get gsCompanyTitle;
+
+  /// No description provided for @gsContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get gsContinue;
+
+  /// No description provided for @gsDocOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get gsDocOptional;
+
+  /// No description provided for @gsDocRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get gsDocRequired;
+
+  /// No description provided for @gsDocsWebOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents are uploaded on the web app for now.'**
+  String get gsDocsWebOnly;
+
+  /// No description provided for @gsDocumentsNeedCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'Save your company information first.'**
+  String get gsDocumentsNeedCompany;
+
+  /// No description provided for @gsDocumentsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload the required documents on the web app, then submit the organisation for review.'**
+  String get gsDocumentsSub;
+
+  /// No description provided for @gsDocumentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents & approval'**
+  String get gsDocumentsTitle;
+
+  /// No description provided for @gsEinLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'The EIN cannot be changed after approval.'**
+  String get gsEinLocked;
+
+  /// No description provided for @gsEntityCCorporation.
+  ///
+  /// In en, this message translates to:
+  /// **'C corporation'**
+  String get gsEntityCCorporation;
+
+  /// No description provided for @gsEntityLLC.
+  ///
+  /// In en, this message translates to:
+  /// **'Limited liability company (LLC)'**
+  String get gsEntityLLC;
+
+  /// No description provided for @gsEntityNonprofit.
+  ///
+  /// In en, this message translates to:
+  /// **'Nonprofit organisation'**
+  String get gsEntityNonprofit;
+
+  /// No description provided for @gsEntityPartnership.
+  ///
+  /// In en, this message translates to:
+  /// **'Partnership'**
+  String get gsEntityPartnership;
+
+  /// No description provided for @gsEntitySCorporation.
+  ///
+  /// In en, this message translates to:
+  /// **'S corporation'**
+  String get gsEntitySCorporation;
+
+  /// No description provided for @gsEntitySoleProprietorship.
+  ///
+  /// In en, this message translates to:
+  /// **'Sole proprietorship'**
+  String get gsEntitySoleProprietorship;
+
+  /// No description provided for @gsErrEin.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a 9-digit EIN, for example 12-3456789.'**
+  String get gsErrEin;
+
+  /// No description provided for @gsErrEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get gsErrEmail;
+
+  /// No description provided for @gsErrLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter {min} to {max} characters.'**
+  String gsErrLength(int min, int max);
+
+  /// No description provided for @gsErrPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number from 1 to 100.'**
+  String get gsErrPercent;
+
+  /// No description provided for @gsErrPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid 10-digit US phone number.'**
+  String get gsErrPhone;
+
+  /// No description provided for @gsErrRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'This field is required.'**
+  String get gsErrRequired;
+
+  /// No description provided for @gsErrUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with http:// or https://'**
+  String get gsErrUrl;
+
+  /// No description provided for @gsErrZip.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a 5-digit ZIP code or ZIP+4.'**
+  String get gsErrZip;
+
+  /// No description provided for @gsFAddress1.
+  ///
+  /// In en, this message translates to:
+  /// **'Street address'**
+  String get gsFAddress1;
+
+  /// No description provided for @gsFAddress2.
+  ///
+  /// In en, this message translates to:
+  /// **'Suite / unit (optional)'**
+  String get gsFAddress2;
+
+  /// No description provided for @gsFBusinessEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Business email (optional)'**
+  String get gsFBusinessEmail;
+
+  /// No description provided for @gsFCity.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get gsFCity;
+
+  /// No description provided for @gsFDba.
+  ///
+  /// In en, this message translates to:
+  /// **'DBA / trade name (optional)'**
+  String get gsFDba;
+
+  /// No description provided for @gsFEin.
+  ///
+  /// In en, this message translates to:
+  /// **'EIN (Employer Identification Number)'**
+  String get gsFEin;
+
+  /// No description provided for @gsFEntityType.
+  ///
+  /// In en, this message translates to:
+  /// **'Entity type'**
+  String get gsFEntityType;
+
+  /// No description provided for @gsFIndustry.
+  ///
+  /// In en, this message translates to:
+  /// **'Industry (optional)'**
+  String get gsFIndustry;
+
+  /// No description provided for @gsFLegalName.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal business name'**
+  String get gsFLegalName;
+
+  /// No description provided for @gsFOwnerName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get gsFOwnerName;
+
+  /// No description provided for @gsFOwnerPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'Ownership percentage'**
+  String get gsFOwnerPercent;
+
+  /// No description provided for @gsFOwnerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title (for example Owner, CEO or Managing Member)'**
+  String get gsFOwnerTitle;
+
+  /// No description provided for @gsFPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Business phone (US)'**
+  String get gsFPhone;
+
+  /// No description provided for @gsFState.
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get gsFState;
+
+  /// No description provided for @gsFStateFormed.
+  ///
+  /// In en, this message translates to:
+  /// **'State of formation'**
+  String get gsFStateFormed;
+
+  /// No description provided for @gsFWebsite.
+  ///
+  /// In en, this message translates to:
+  /// **'Website (optional)'**
+  String get gsFWebsite;
+
+  /// No description provided for @gsFZip.
+  ///
+  /// In en, this message translates to:
+  /// **'ZIP code'**
+  String get gsFZip;
+
+  /// No description provided for @gsHomeOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is approved. The workspace opens on your next app start.'**
+  String get gsHomeOpening;
+
+  /// No description provided for @gsHomeSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish these steps. The other pages open when all of them are done.'**
+  String get gsHomeSub;
+
+  /// No description provided for @gsHomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome, {name}'**
+  String gsHomeTitle(String name);
+
+  /// No description provided for @gsHomeWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Your organisation is waiting for approval. You get access as soon as it is approved.'**
+  String get gsHomeWaiting;
+
+  /// No description provided for @gsLockedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens after your email, mobile and company are verified and approved'**
+  String get gsLockedHint;
+
+  /// No description provided for @gsNavCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'Company'**
+  String get gsNavCompany;
+
+  /// No description provided for @gsNavDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents & approval'**
+  String get gsNavDocuments;
+
+  /// No description provided for @gsNavHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting started'**
+  String get gsNavHome;
+
+  /// No description provided for @gsNavProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get gsNavProfile;
+
+  /// No description provided for @gsNavVerifyEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify email'**
+  String get gsNavVerifyEmail;
+
+  /// No description provided for @gsNavVerifyMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify mobile'**
+  String get gsNavVerifyMobile;
+
+  /// No description provided for @gsNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get gsNo;
+
+  /// No description provided for @gsOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get gsOpen;
+
+  /// No description provided for @gsProfileName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get gsProfileName;
+
+  /// No description provided for @gsProfileOrg.
+  ///
+  /// In en, this message translates to:
+  /// **'Organisation'**
+  String get gsProfileOrg;
+
+  /// No description provided for @gsProfileSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account details and verification status.'**
+  String get gsProfileSub;
+
+  /// No description provided for @gsProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get gsProfileTitle;
+
+  /// No description provided for @gsReviewStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Review status: {status}'**
+  String gsReviewStatus(String status);
+
+  /// No description provided for @gsSaveContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and continue'**
+  String get gsSaveContinue;
+
+  /// No description provided for @gsSectionAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Business address'**
+  String get gsSectionAddress;
+
+  /// No description provided for @gsSectionContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get gsSectionContact;
+
+  /// No description provided for @gsSectionOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner or signatory'**
+  String get gsSectionOwner;
+
+  /// No description provided for @gsStepAgreements.
+  ///
+  /// In en, this message translates to:
+  /// **'2. Agreements'**
+  String get gsStepAgreements;
+
+  /// No description provided for @gsStepCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Company'**
+  String get gsStepCompany;
+
+  /// No description provided for @gsSubmitReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit for review'**
+  String get gsSubmitReview;
+
+  /// No description provided for @gsVerifyEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get gsVerifyEmailLabel;
+
+  /// No description provided for @gsVerifyEmailSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code we sent to your email address.'**
+  String get gsVerifyEmailSub;
+
+  /// No description provided for @gsVerifyMobileLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile'**
+  String get gsVerifyMobileLabel;
+
+  /// No description provided for @gsVerifyMobileSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code we sent to your mobile phone.'**
+  String get gsVerifyMobileSub;
+
+  /// No description provided for @gsYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get gsYes;
+
+  /// No description provided for @authEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get authEmailLabel;
 }
 
 class _AppLocalizationsDelegate

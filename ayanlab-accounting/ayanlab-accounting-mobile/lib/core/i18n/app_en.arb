@@ -840,5 +840,118 @@
   "authEmailTaken": "This email already has an account. Sign in instead.",
   "authMobileTaken": "This mobile number already has an account. Sign in instead.",
   "authCheckFailed": "We could not check this now. Leave the field again to retry.",
-  "authRuleMatch": "Passwords match"
+  "authRuleMatch": "Passwords match",
+  "gsAgreeAccuracyText": "I certify that the company information I entered is accurate and that I am authorised to act for this organisation.",
+  "gsAgreeCommLink": "Electronic Communications Consent",
+  "gsAgreeCommText": "I agree to receive email, text message and in-app notices from Ayanlab about my account and my tax filings.",
+  "gsAgreeEsignLink": "E-Sign Consent",
+  "gsAgreeEsignText": "I agree to receive and sign records electronically, as described in the E-Sign Consent.",
+  "gsAgreementsSub": "Read each document and tick it to continue. The button opens when all five are ticked.",
+  "gsAgreementsTitle": "One last step",
+  "gsAgreePrivacyLink": "Privacy Notice",
+  "gsAgreePrivacyText": "I have read the Privacy Notice and consent to the processing and sharing of my personal information as described in it.",
+  "gsAgreeTermsLink": "Terms of Service",
+  "gsAgreeTermsText": "I have read and accept the Terms of Service.",
+  "gsBack": "Back",
+  "gsCheckApproval": "Organisation approved",
+  "gsCheckCompany": "Company profile saved",
+  "gsCheckDocuments": "Required documents uploaded",
+  "gsCheckEmail": "Email verified",
+  "gsCheckMobile": "Mobile verified",
+  "gsCompanySub": "Enter your legal business details as they appear on your IRS and state filings.",
+  "gsCompanyTitle": "Company information",
+  "gsContinue": "Continue",
+  "gsDocOptional": "Optional",
+  "gsDocRequired": "Required",
+  "gsDocsWebOnly": "Documents are uploaded on the web app for now.",
+  "gsDocumentsNeedCompany": "Save your company information first.",
+  "gsDocumentsSub": "Upload the required documents on the web app, then submit the organisation for review.",
+  "gsDocumentsTitle": "Documents & approval",
+  "gsEinLocked": "The EIN cannot be changed after approval.",
+  "gsEntityCCorporation": "C corporation",
+  "gsEntityLLC": "Limited liability company (LLC)",
+  "gsEntityNonprofit": "Nonprofit organisation",
+  "gsEntityPartnership": "Partnership",
+  "gsEntitySCorporation": "S corporation",
+  "gsEntitySoleProprietorship": "Sole proprietorship",
+  "gsErrEin": "Enter a 9-digit EIN, for example 12-3456789.",
+  "gsErrEmail": "Enter a valid email address.",
+  "gsErrLength": "Enter {min} to {max} characters.",
+  "@gsErrLength": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "gsErrPercent": "Enter a whole number from 1 to 100.",
+  "gsErrPhone": "Enter a valid 10-digit US phone number.",
+  "gsErrRequired": "This field is required.",
+  "gsErrUrl": "Start with http:// or https://",
+  "gsErrZip": "Enter a 5-digit ZIP code or ZIP+4.",
+  "gsFAddress1": "Street address",
+  "gsFAddress2": "Suite / unit (optional)",
+  "gsFBusinessEmail": "Business email (optional)",
+  "gsFCity": "City",
+  "gsFDba": "DBA / trade name (optional)",
+  "gsFEin": "EIN (Employer Identification Number)",
+  "gsFEntityType": "Entity type",
+  "gsFIndustry": "Industry (optional)",
+  "gsFLegalName": "Legal business name",
+  "gsFOwnerName": "Full name",
+  "gsFOwnerPercent": "Ownership percentage",
+  "gsFOwnerTitle": "Title (for example Owner, CEO or Managing Member)",
+  "gsFPhone": "Business phone (US)",
+  "gsFState": "State",
+  "gsFStateFormed": "State of formation",
+  "gsFWebsite": "Website (optional)",
+  "gsFZip": "ZIP code",
+  "gsHomeOpening": "Everything is approved. The workspace opens on your next app start.",
+  "gsHomeSub": "Finish these steps. The other pages open when all of them are done.",
+  "gsHomeTitle": "Welcome, {name}",
+  "@gsHomeTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gsHomeWaiting": "Your organisation is waiting for approval. You get access as soon as it is approved.",
+  "gsLockedHint": "Opens after your email, mobile and company are verified and approved",
+  "gsNavCompany": "Company",
+  "gsNavDocuments": "Documents & approval",
+  "gsNavHome": "Getting started",
+  "gsNavProfile": "Profile",
+  "gsNavVerifyEmail": "Verify email",
+  "gsNavVerifyMobile": "Verify mobile",
+  "gsNo": "No",
+  "gsOpen": "Open",
+  "gsProfileName": "Name",
+  "gsProfileOrg": "Organisation",
+  "gsProfileSub": "Your account details and verification status.",
+  "gsProfileTitle": "Profile",
+  "gsReviewStatus": "Review status: {status}",
+  "@gsReviewStatus": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "gsSaveContinue": "Save and continue",
+  "gsSectionAddress": "Business address",
+  "gsSectionContact": "Contact",
+  "gsSectionOwner": "Owner or signatory",
+  "gsStepAgreements": "2. Agreements",
+  "gsStepCompany": "1. Company",
+  "gsSubmitReview": "Submit for review",
+  "gsVerifyEmailLabel": "Email",
+  "gsVerifyEmailSub": "Enter the 6-digit code we sent to your email address.",
+  "gsVerifyMobileLabel": "Mobile",
+  "gsVerifyMobileSub": "Enter the 6-digit code we sent to your mobile phone.",
+  "gsYes": "Yes",
+  "authEmailLabel": "Email"
 }

@@ -2240,36 +2240,36 @@ class AppLocalizationsPcm extends AppLocalizations {
 
   @override
   String get authEmailInvalid =>
-      'Enter a valid email address, for example name@example.com.';
+      'Put correct email address, like name@example.com.';
 
   @override
   String get authNameShort => 'Use at least 2 characters.';
 
   @override
-  String get authPhoneInvalid => 'Enter a valid 10-digit US mobile number.';
+  String get authPhoneInvalid => 'Put correct 10-digit US mobile number.';
 
   @override
   String get authPasswordRules =>
-      'Password must have at least 8 characters, with an uppercase letter, a lowercase letter and a number.';
+      'Password must get at least 8 characters, one big letter, one small letter and one number.';
 
   @override
   String get authRuleLength => 'At least 8 characters';
 
   @override
-  String get authRuleUpper => 'One uppercase letter';
+  String get authRuleUpper => 'One big letter';
 
   @override
-  String get authRuleLower => 'One lowercase letter';
+  String get authRuleLower => 'One small letter';
 
   @override
   String get authRuleDigit => 'One number';
 
   @override
-  String get authVerifyTitle => 'Verify your contact details';
+  String get authVerifyTitle => 'Check your contact details';
 
   @override
   String get authVerifySub =>
-      'We send a 6-digit code to your email and to your mobile. Enter each code to continue.';
+      'We go send 6-digit code to your email and your mobile. Put each code make you fit continue.';
 
   @override
   String get authVerifyEmailLabel => 'Email';
@@ -2278,13 +2278,13 @@ class AppLocalizationsPcm extends AppLocalizations {
   String get authVerifySmsLabel => 'Mobile';
 
   @override
-  String get authVerifySendEmail => 'Send email code';
+  String get authVerifySendEmail => 'Send code to email';
 
   @override
-  String get authVerifySendSms => 'Send SMS code';
+  String get authVerifySendSms => 'Send code by SMS';
 
   @override
-  String get authVerifyResend => 'Send a new code';
+  String get authVerifyResend => 'Send new code';
 
   @override
   String get authVerifyCode => '6-digit code';
@@ -2293,15 +2293,15 @@ class AppLocalizationsPcm extends AppLocalizations {
   String get authVerifyConfirm => 'Verify';
 
   @override
-  String get authVerifySent => 'Code sent. It expires in 10 minutes.';
+  String get authVerifySent => 'Code don send. E go expire for 10 minutes.';
 
   @override
   String get authVerifyNotDelivered =>
-      'We could not deliver the code right now. Try again in a few minutes.';
+      'We no fit send the code now. Try again for few minutes.';
 
   @override
   String get authVerifyWrongCode =>
-      'The code is wrong or has expired. Request a new one.';
+      'The code no correct or e don expire. Ask for new one.';
 
   @override
   String get authVerifyDone => 'Verified';
@@ -2311,8 +2311,307 @@ class AppLocalizationsPcm extends AppLocalizations {
 
   @override
   String get authVerifyNeedBoth =>
-      'Verify both your email and mobile to continue.';
+      'Verify both your email and mobile make you fit continue.';
+
+  @override
+  String get authEmailTaken =>
+      'This email don already get account. Sign in instead.';
+
+  @override
+  String get authMobileTaken =>
+      'This number don already get account. Sign in instead.';
+
+  @override
+  String get authCheckFailed =>
+      'We no fit check am now. Leave the field try again.';
 
   @override
   String get authRuleMatch => 'Passwords match';
+
+  @override
+  String get gsAgreeAccuracyText =>
+      'I certify say the company information wey I put correct and say I get authority to act for this organisation.';
+
+  @override
+  String get gsAgreeCommLink => 'Electronic Communications Consent';
+
+  @override
+  String get gsAgreeCommText =>
+      'I agree to receive email, text message and in-app notices from Ayanlab about my account and my tax filings.';
+
+  @override
+  String get gsAgreeEsignLink => 'E-Sign Consent';
+
+  @override
+  String get gsAgreeEsignText =>
+      'I agree say I go receive and sign records electronically, as the E-Sign Consent explain.';
+
+  @override
+  String get gsAgreementsSub =>
+      'Read each document and tick am make you fit continue. The button go open when all five don tick.';
+
+  @override
+  String get gsAgreementsTitle => 'One last step';
+
+  @override
+  String get gsAgreePrivacyLink => 'Privacy Notice';
+
+  @override
+  String get gsAgreePrivacyText =>
+      'I don read the Privacy Notice and I agree say dem fit process and share my personal information as e write for there.';
+
+  @override
+  String get gsAgreeTermsLink => 'Terms of Service';
+
+  @override
+  String get gsAgreeTermsText => 'I don read and accept the Terms of Service.';
+
+  @override
+  String get gsBack => 'Back';
+
+  @override
+  String get gsCheckApproval => 'Organisation don approve';
+
+  @override
+  String get gsCheckCompany => 'Company profile don save';
+
+  @override
+  String get gsCheckDocuments => 'Required documents don upload';
+
+  @override
+  String get gsCheckEmail => 'Email don verify';
+
+  @override
+  String get gsCheckMobile => 'Mobile don verify';
+
+  @override
+  String get gsCompanySub =>
+      'Put your legal business details like dem dey on your IRS and state papers.';
+
+  @override
+  String get gsCompanyTitle => 'Company information';
+
+  @override
+  String get gsContinue => 'Continue';
+
+  @override
+  String get gsDocOptional => 'Optional';
+
+  @override
+  String get gsDocRequired => 'Required';
+
+  @override
+  String get gsDocsWebOnly =>
+      'For now, documents dey upload only for the web app.';
+
+  @override
+  String get gsDocumentsNeedCompany => 'Save your company information first.';
+
+  @override
+  String get gsDocumentsSub =>
+      'Upload the required documents for the web app, then send the organisation for review.';
+
+  @override
+  String get gsDocumentsTitle => 'Documents and approval';
+
+  @override
+  String get gsEinLocked => 'You no fit change the EIN after approval.';
+
+  @override
+  String get gsEntityCCorporation => 'C corporation';
+
+  @override
+  String get gsEntityLLC => 'Limited liability company (LLC)';
+
+  @override
+  String get gsEntityNonprofit => 'Nonprofit organisation';
+
+  @override
+  String get gsEntityPartnership => 'Partnership';
+
+  @override
+  String get gsEntitySCorporation => 'S corporation';
+
+  @override
+  String get gsEntitySoleProprietorship => 'Sole proprietorship';
+
+  @override
+  String get gsErrEin => 'Put 9-digit EIN, like 12-3456789.';
+
+  @override
+  String get gsErrEmail => 'Put correct email address.';
+
+  @override
+  String gsErrLength(int min, int max) {
+    return 'Put $min to $max characters.';
+  }
+
+  @override
+  String get gsErrPercent => 'Put whole number from 1 to 100.';
+
+  @override
+  String get gsErrPhone => 'Put correct 10-digit US phone number.';
+
+  @override
+  String get gsErrRequired => 'This field need to be filled.';
+
+  @override
+  String get gsErrUrl => 'Start with http:// or https://';
+
+  @override
+  String get gsErrZip => 'Put 5-digit ZIP code or ZIP+4.';
+
+  @override
+  String get gsFAddress1 => 'Street address';
+
+  @override
+  String get gsFAddress2 => 'Suite / unit (optional)';
+
+  @override
+  String get gsFBusinessEmail => 'Business email (optional)';
+
+  @override
+  String get gsFCity => 'City';
+
+  @override
+  String get gsFDba => 'DBA / trade name (optional)';
+
+  @override
+  String get gsFEin => 'EIN (Employer Identification Number)';
+
+  @override
+  String get gsFEntityType => 'Entity type';
+
+  @override
+  String get gsFIndustry => 'Industry (optional)';
+
+  @override
+  String get gsFLegalName => 'Legal business name';
+
+  @override
+  String get gsFOwnerName => 'Full name';
+
+  @override
+  String get gsFOwnerPercent => 'Ownership percentage';
+
+  @override
+  String get gsFOwnerTitle =>
+      'Title (for example Owner, CEO or Managing Member)';
+
+  @override
+  String get gsFPhone => 'Business phone (US)';
+
+  @override
+  String get gsFState => 'State';
+
+  @override
+  String get gsFStateFormed => 'State wey you form am';
+
+  @override
+  String get gsFWebsite => 'Website (optional)';
+
+  @override
+  String get gsFZip => 'ZIP code';
+
+  @override
+  String get gsHomeOpening =>
+      'Everything don approve. The workspace go open when you open the app again.';
+
+  @override
+  String get gsHomeSub =>
+      'Finish these steps. The other pages go open when everything don done.';
+
+  @override
+  String gsHomeTitle(String name) {
+    return 'Welcome, $name';
+  }
+
+  @override
+  String get gsHomeWaiting =>
+      'Your organisation dey wait for approval. You go get access as soon as dem approve am.';
+
+  @override
+  String get gsLockedHint =>
+      'E go open after your email, mobile and company don verify and approve';
+
+  @override
+  String get gsNavCompany => 'Company';
+
+  @override
+  String get gsNavDocuments => 'Documents and approval';
+
+  @override
+  String get gsNavHome => 'Start from here';
+
+  @override
+  String get gsNavProfile => 'Profile';
+
+  @override
+  String get gsNavVerifyEmail => 'Verify email';
+
+  @override
+  String get gsNavVerifyMobile => 'Verify mobile';
+
+  @override
+  String get gsNo => 'No';
+
+  @override
+  String get gsOpen => 'Open';
+
+  @override
+  String get gsProfileName => 'Name';
+
+  @override
+  String get gsProfileOrg => 'Organisation';
+
+  @override
+  String get gsProfileSub => 'Your account details and verification status.';
+
+  @override
+  String get gsProfileTitle => 'Profile';
+
+  @override
+  String gsReviewStatus(String status) {
+    return 'Review status: $status';
+  }
+
+  @override
+  String get gsSaveContinue => 'Save and continue';
+
+  @override
+  String get gsSectionAddress => 'Business address';
+
+  @override
+  String get gsSectionContact => 'Contact';
+
+  @override
+  String get gsSectionOwner => 'Owner or signatory';
+
+  @override
+  String get gsStepAgreements => '2. Agreements';
+
+  @override
+  String get gsStepCompany => '1. Company';
+
+  @override
+  String get gsSubmitReview => 'Send for review';
+
+  @override
+  String get gsVerifyEmailLabel => 'Email';
+
+  @override
+  String get gsVerifyEmailSub => 'Put the 6-digit code we send to your email.';
+
+  @override
+  String get gsVerifyMobileLabel => 'Mobile';
+
+  @override
+  String get gsVerifyMobileSub =>
+      'Put the 6-digit code we send to your mobile.';
+
+  @override
+  String get gsYes => 'Yes';
+
+  @override
+  String get authEmailLabel => 'Email';
 }

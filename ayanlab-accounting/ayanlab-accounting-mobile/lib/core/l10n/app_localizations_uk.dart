@@ -2241,79 +2241,383 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get authEmailInvalid =>
-      'Enter a valid email address, for example name@example.com.';
+      'Введіть коректну адресу е-пошти, наприклад name@example.com.';
 
   @override
-  String get authNameShort => 'Use at least 2 characters.';
+  String get authNameShort => 'Використовуйте щонайменше 2 символи.';
 
   @override
-  String get authPhoneInvalid => 'Enter a valid 10-digit US mobile number.';
+  String get authPhoneInvalid =>
+      'Введіть коректний 10-значний американський номер мобільного.';
 
   @override
   String get authPasswordRules =>
-      'Password must have at least 8 characters, with an uppercase letter, a lowercase letter and a number.';
+      'Пароль має містити щонайменше 8 символів, одну велику літеру, одну малу літеру та одну цифру.';
 
   @override
-  String get authRuleLength => 'At least 8 characters';
+  String get authRuleLength => 'Щонайменше 8 символів';
 
   @override
-  String get authRuleUpper => 'One uppercase letter';
+  String get authRuleUpper => 'Одна велика літера';
 
   @override
-  String get authRuleLower => 'One lowercase letter';
+  String get authRuleLower => 'Одна мала літера';
 
   @override
-  String get authRuleDigit => 'One number';
+  String get authRuleDigit => 'Одна цифра';
 
   @override
-  String get authVerifyTitle => 'Verify your contact details';
+  String get authVerifyTitle => 'Підтвердіть контактні дані';
 
   @override
   String get authVerifySub =>
-      'We send a 6-digit code to your email and to your mobile. Enter each code to continue.';
+      'Ми надішлемо 6-значний код на е-пошту та мобільний. Введіть кожен код, щоб продовжити.';
 
   @override
-  String get authVerifyEmailLabel => 'Email';
+  String get authVerifyEmailLabel => 'Е-пошта';
 
   @override
-  String get authVerifySmsLabel => 'Mobile';
+  String get authVerifySmsLabel => 'Мобільний';
 
   @override
-  String get authVerifySendEmail => 'Send email code';
+  String get authVerifySendEmail => 'Надіслати код на пошту';
 
   @override
-  String get authVerifySendSms => 'Send SMS code';
+  String get authVerifySendSms => 'Надіслати код SMS';
 
   @override
-  String get authVerifyResend => 'Send a new code';
+  String get authVerifyResend => 'Надіслати новий код';
 
   @override
-  String get authVerifyCode => '6-digit code';
+  String get authVerifyCode => '6-значний код';
 
   @override
-  String get authVerifyConfirm => 'Verify';
+  String get authVerifyConfirm => 'Підтвердити';
 
   @override
-  String get authVerifySent => 'Code sent. It expires in 10 minutes.';
+  String get authVerifySent => 'Код надіслано. Він дійсний 10 хвилин.';
 
   @override
   String get authVerifyNotDelivered =>
-      'We could not deliver the code right now. Try again in a few minutes.';
+      'Зараз не вдалося надіслати код. Спробуйте за кілька хвилин.';
 
   @override
   String get authVerifyWrongCode =>
-      'The code is wrong or has expired. Request a new one.';
+      'Код неправильний або минув. Запросіть новий.';
 
   @override
-  String get authVerifyDone => 'Verified';
+  String get authVerifyDone => 'Підтверджено';
 
   @override
-  String get authVerifyContinue => 'Continue';
+  String get authVerifyContinue => 'Продовжити';
 
   @override
   String get authVerifyNeedBoth =>
-      'Verify both your email and mobile to continue.';
+      'Підтвердіть е-пошту та мобільний, щоб продовжити.';
 
   @override
-  String get authRuleMatch => 'Passwords match';
+  String get authEmailTaken =>
+      'Обліковий запис із цією поштою вже є. Увійдіть.';
+
+  @override
+  String get authMobileTaken =>
+      'Обліковий запис із цим номером уже є. Увійдіть.';
+
+  @override
+  String get authCheckFailed =>
+      'Зараз перевірити не вдалося. Вийдіть з поля і спробуйте знову.';
+
+  @override
+  String get authRuleMatch => 'Паролі збігаються';
+
+  @override
+  String get gsAgreeAccuracyText =>
+      'Я підтверджую, що введені дані про компанію є точними і що я маю повноваження діяти від імені цієї організації.';
+
+  @override
+  String get gsAgreeCommLink => 'Згода на електронні комунікації';
+
+  @override
+  String get gsAgreeCommText =>
+      'Я погоджуюся отримувати від Ayanlab е-листи, SMS і повідомлення в застосунку щодо мого облікового запису та податкових декларацій.';
+
+  @override
+  String get gsAgreeEsignLink => 'Згода на електронний підпис';
+
+  @override
+  String get gsAgreeEsignText =>
+      'Я погоджуюся отримувати та підписувати документи в електронному вигляді, як описано в Згоді E-Sign.';
+
+  @override
+  String get gsAgreementsSub =>
+      'Прочитайте кожен документ і позначте його, щоб продовжити. Кнопка стане активною, коли позначено всі п\'ять.';
+
+  @override
+  String get gsAgreementsTitle => 'Останній крок';
+
+  @override
+  String get gsAgreePrivacyLink => 'Повідомлення про конфіденційність';
+
+  @override
+  String get gsAgreePrivacyText =>
+      'Я прочитав(ла) Повідомлення про конфіденційність і погоджуюся на обробку та передачу моїх персональних даних, як описано в ньому.';
+
+  @override
+  String get gsAgreeTermsLink => 'Умови використання';
+
+  @override
+  String get gsAgreeTermsText =>
+      'Я прочитав(ла) Умови використання і приймаю їх.';
+
+  @override
+  String get gsBack => 'Назад';
+
+  @override
+  String get gsCheckApproval => 'Організацію схвалено';
+
+  @override
+  String get gsCheckCompany => 'Профіль компанії збережено';
+
+  @override
+  String get gsCheckDocuments => 'Обов\'язкові документи завантажено';
+
+  @override
+  String get gsCheckEmail => 'E-mail підтверджено';
+
+  @override
+  String get gsCheckMobile => 'Телефон підтверджено';
+
+  @override
+  String get gsCompanySub =>
+      'Вкажіть юридичні дані вашого бізнесу так, як вони зазначені в документах IRS і штату.';
+
+  @override
+  String get gsCompanyTitle => 'Інформація про компанію';
+
+  @override
+  String get gsContinue => 'Продовжити';
+
+  @override
+  String get gsDocOptional => 'Необов\'язково';
+
+  @override
+  String get gsDocRequired => 'Обов\'язково';
+
+  @override
+  String get gsDocsWebOnly =>
+      'Наразі документи можна завантажити лише у веб-застосунку.';
+
+  @override
+  String get gsDocumentsNeedCompany => 'Спочатку збережіть дані компанії.';
+
+  @override
+  String get gsDocumentsSub =>
+      'Завантажте обов\'язкові документи у веб-застосунку, а потім надішліть організацію на перевірку.';
+
+  @override
+  String get gsDocumentsTitle => 'Документи та схвалення';
+
+  @override
+  String get gsEinLocked => 'EIN не можна змінити після схвалення.';
+
+  @override
+  String get gsEntityCCorporation => 'C-корпорація';
+
+  @override
+  String get gsEntityLLC => 'Товариство з обмеженою відповідальністю (LLC)';
+
+  @override
+  String get gsEntityNonprofit => 'Некомерційна організація';
+
+  @override
+  String get gsEntityPartnership => 'Партнерство';
+
+  @override
+  String get gsEntitySCorporation => 'S-корпорація';
+
+  @override
+  String get gsEntitySoleProprietorship => 'Фізична особа-підприємець';
+
+  @override
+  String get gsErrEin => 'Введіть 9-значний EIN, наприклад 12-3456789.';
+
+  @override
+  String get gsErrEmail => 'Введіть коректну е-пошту.';
+
+  @override
+  String gsErrLength(int min, int max) {
+    return 'Введіть від $min до $max символів.';
+  }
+
+  @override
+  String get gsErrPercent => 'Введіть ціле число від 1 до 100.';
+
+  @override
+  String get gsErrPhone =>
+      'Введіть коректний 10-значний американський номер телефону.';
+
+  @override
+  String get gsErrRequired => 'Це поле обов\'язкове.';
+
+  @override
+  String get gsErrUrl => 'Починається з http:// або https://';
+
+  @override
+  String get gsErrZip => 'Введіть 5-значний поштовий індекс або ZIP+4.';
+
+  @override
+  String get gsFAddress1 => 'Вулиця';
+
+  @override
+  String get gsFAddress2 => 'Офіс / квартира (необов\'язково)';
+
+  @override
+  String get gsFBusinessEmail => 'Робоча е-пошта (необов\'язково)';
+
+  @override
+  String get gsFCity => 'Місто';
+
+  @override
+  String get gsFDba => 'DBA / торгова назва (необов\'язково)';
+
+  @override
+  String get gsFEin => 'EIN (ідентифікаційний номер роботодавця)';
+
+  @override
+  String get gsFEntityType => 'Тип організації';
+
+  @override
+  String get gsFIndustry => 'Галузь (необов\'язково)';
+
+  @override
+  String get gsFLegalName => 'Юридична назва';
+
+  @override
+  String get gsFOwnerName => 'Повне ім\'я';
+
+  @override
+  String get gsFOwnerPercent => 'Відсоток володіння';
+
+  @override
+  String get gsFOwnerTitle =>
+      'Посада (наприклад Owner, CEO або Managing Member)';
+
+  @override
+  String get gsFPhone => 'Робочий телефон (США)';
+
+  @override
+  String get gsFState => 'Штат';
+
+  @override
+  String get gsFStateFormed => 'Штат реєстрації';
+
+  @override
+  String get gsFWebsite => 'Веб-сайт (необов\'язково)';
+
+  @override
+  String get gsFZip => 'Поштовий індекс';
+
+  @override
+  String get gsHomeOpening =>
+      'Все схвалено. Робочий простір відкриється під час наступного запуску застосунку.';
+
+  @override
+  String get gsHomeSub =>
+      'Виконайте ці кроки. Решта розділів відкриється, коли все буде готово.';
+
+  @override
+  String gsHomeTitle(String name) {
+    return 'Ласкаво просимо, $name';
+  }
+
+  @override
+  String get gsHomeWaiting =>
+      'Ваша організація очікує схвалення. Доступ з\'явиться одразу після схвалення.';
+
+  @override
+  String get gsLockedHint =>
+      'Відкриється, коли e-mail, телефон і компанію буде підтверджено й схвалено';
+
+  @override
+  String get gsNavCompany => 'Компанія';
+
+  @override
+  String get gsNavDocuments => 'Документи та схвалення';
+
+  @override
+  String get gsNavHome => 'Початок роботи';
+
+  @override
+  String get gsNavProfile => 'Профіль';
+
+  @override
+  String get gsNavVerifyEmail => 'Підтвердити e-mail';
+
+  @override
+  String get gsNavVerifyMobile => 'Підтвердити телефон';
+
+  @override
+  String get gsNo => 'Ні';
+
+  @override
+  String get gsOpen => 'Відкрити';
+
+  @override
+  String get gsProfileName => 'Ім\'я';
+
+  @override
+  String get gsProfileOrg => 'Організація';
+
+  @override
+  String get gsProfileSub =>
+      'Дані вашого облікового запису та статус підтвердження.';
+
+  @override
+  String get gsProfileTitle => 'Профіль';
+
+  @override
+  String gsReviewStatus(String status) {
+    return 'Статус перевірки: $status';
+  }
+
+  @override
+  String get gsSaveContinue => 'Зберегти і продовжити';
+
+  @override
+  String get gsSectionAddress => 'Адреса бізнесу';
+
+  @override
+  String get gsSectionContact => 'Контакти';
+
+  @override
+  String get gsSectionOwner => 'Власник або підписант';
+
+  @override
+  String get gsStepAgreements => '2. Угоди';
+
+  @override
+  String get gsStepCompany => '1. Компанія';
+
+  @override
+  String get gsSubmitReview => 'Надіслати на перевірку';
+
+  @override
+  String get gsVerifyEmailLabel => 'E-mail';
+
+  @override
+  String get gsVerifyEmailSub =>
+      'Введіть 6-значний код, надісланий на вашу е-пошту.';
+
+  @override
+  String get gsVerifyMobileLabel => 'Телефон';
+
+  @override
+  String get gsVerifyMobileSub =>
+      'Введіть 6-значний код, надісланий на ваш телефон.';
+
+  @override
+  String get gsYes => 'Так';
+
+  @override
+  String get authEmailLabel => 'E-mail';
 }

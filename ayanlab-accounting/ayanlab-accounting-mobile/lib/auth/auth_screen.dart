@@ -1,10 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../core/i18n/l10n_context.dart';
 import 'auth_validation.dart';
 import 'platform_auth.dart';
-import 'verify_panel.dart';
 
 enum AuthMode { login, signup, forgot, reset, username }
 
@@ -24,9 +25,6 @@ class _AuthScreenState extends State<AuthScreen> {
   String? _error;
   String? _notice;
   bool _busy = false;
-  AuthSession? _verifying;
-  String _verifyEmail = '';
-  String _verifyPhone = '';
 
   void _go(AuthMode m, {String? notice}) => setState(() {
         _mode = m;
@@ -66,15 +64,6 @@ class _AuthScreenState extends State<AuthScreen> {
               children: [
                 if (_notice != null) _Banner(text: _notice!, error: false),
                 if (_error != null) _Banner(text: _error!, error: true),
-                if (_verifying != null)
-                  VerifyPanel(
-                    auth: widget.auth,
-                    session: _verifying!,
-                    email: _verifyEmail,
-                    phone: _verifyPhone,
-                    onDone: () => widget.onSignedIn(_verifying!),
-                  )
-                else
                 switch (_mode) {
                   AuthMode.login => _LoginForm(busy: _busy, onSubmit: (e, p) => _run(() async {
                       await widget.onSignedIn(await widget.auth.login(e, p));
@@ -88,12 +77,9 @@ class _AuthScreenState extends State<AuthScreen> {
                         phone: input.phone,
                       );
                       if (session != null) {
-                        // Yeni hesap: e-posta ve telefon doğrulanmadan uygulamaya girilmez.
-                        setState(() {
-                          _verifying = session;
-                          _verifyEmail = input.email;
-                          _verifyPhone = input.phone;
-                        });
+                        // Codes go out in the background; the app's start screen asks for them again if needed.
+                        unawaited(widget.auth.sendVerificationQuietly(session));
+                        await widget.onSignedIn(session);
                       } else {
                         _go(AuthMode.login, notice: l.authSignupDone);
                       }

@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
 
 import '../api/accounting_api.dart';
-import '../core/i18n/l10n_context.dart';
 import '../core/i18n/locale_notifier.dart';
+import '../core/i18n/l10n_context.dart';
+import '../onboarding/getting_started.dart';
+import '../onboarding/onboarding_models.dart';
 import '../screens/home_shell.dart';
 import 'auth_screen.dart';
 import 'permissions.dart';
 import 'platform_auth.dart';
 
-/// Oturum yoksa giriş; varsa izinleri yükler: izin yoksa bekleme ekranı, varsa ana kabuk.
+/// Oturum yoksa giriş. Varsa izinler ve doğrulama durumu yüklenir: e-posta ve telefon doğrulanmamışsa ya da
+/// izin yoksa başlangıç ekranı açılır; ikisi de tamamsa ana kabuk.
 class AuthGate extends StatefulWidget {
   const AuthGate({super.key, required this.store, required this.auth, required this.api, required this.locale});
 
@@ -23,6 +26,7 @@ class AuthGate extends StatefulWidget {
 
 class _AuthGateState extends State<AuthGate> {
   List<String>? _grants;
+  MeInfo? _me;
   bool _failed = false;
 
   @override
@@ -42,6 +46,7 @@ class _AuthGateState extends State<AuthGate> {
     if (widget.store.current == null && mounted) {
       setState(() {
         _grants = null;
+        _me = null;
         _failed = false;
       });
     }
@@ -51,7 +56,14 @@ class _AuthGateState extends State<AuthGate> {
     setState(() => _failed = false);
     try {
       final grants = await widget.api.authPermissions();
-      if (mounted) setState(() => _grants = grants);
+      final session = widget.store.current;
+      final me = session == null ? null : await widget.auth.me(session);
+      if (mounted) {
+        setState(() {
+          _grants = grants;
+          _me = me;
+        });
+      }
     } catch (_) {
       if (mounted) setState(() => _failed = true);
     }
@@ -85,44 +97,24 @@ class _AuthGateState extends State<AuthGate> {
       );
     }
     final grants = _grants;
-    if (grants == null) {
+    final me = _me;
+    if (grants == null || me == null) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
-    if (grants.isEmpty) {
-      return _PendingAccess(onSignOut: _signOut);
+    final ready = grants.isNotEmpty && me.emailVerified && me.mobileVerified;
+    if (!ready) {
+      return GettingStartedScreen(
+        auth: widget.auth,
+        session: widget.store.current!,
+        onChanged: _loadGrants,
+        onSignOut: _signOut,
+      );
     }
     return HomeShell(
       api: widget.api,
       locale: widget.locale,
       can: (p) => canPermission(grants, p),
       onSignOut: _signOut,
-    );
-  }
-}
-
-/// Oturum açıldı ama hiçbir rol atanmadı: kullanıcı yöneticisinden erişim istemeli.
-class _PendingAccess extends StatelessWidget {
-  const _PendingAccess({required this.onSignOut});
-  final VoidCallback onSignOut;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = context.l10n;
-    return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(mainAxisSize: MainAxisSize.min, children: [
-              Icon(Icons.hourglass_empty, size: 48, color: Theme.of(context).colorScheme.primary),
-              const SizedBox(height: 16),
-              Text(l.authPendingAccess, textAlign: TextAlign.center),
-              const SizedBox(height: 16),
-              OutlinedButton(onPressed: onSignOut, child: Text(l.navLogout)),
-            ]),
-          ),
-        ),
-      ),
     );
   }
 }

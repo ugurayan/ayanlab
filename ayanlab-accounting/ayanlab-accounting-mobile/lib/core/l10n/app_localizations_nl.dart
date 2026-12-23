@@ -2248,79 +2248,384 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get authEmailInvalid =>
-      'Enter a valid email address, for example name@example.com.';
+      'Voer een geldig e-mailadres in, bijvoorbeeld naam@voorbeeld.com.';
 
   @override
-  String get authNameShort => 'Use at least 2 characters.';
+  String get authNameShort => 'Gebruik minimaal 2 tekens.';
 
   @override
-  String get authPhoneInvalid => 'Enter a valid 10-digit US mobile number.';
+  String get authPhoneInvalid =>
+      'Voer een geldig Amerikaans mobiel nummer van 10 cijfers in.';
 
   @override
   String get authPasswordRules =>
-      'Password must have at least 8 characters, with an uppercase letter, a lowercase letter and a number.';
+      'Het wachtwoord moet minimaal 8 tekens hebben, met een hoofdletter, een kleine letter en een cijfer.';
 
   @override
-  String get authRuleLength => 'At least 8 characters';
+  String get authRuleLength => 'Minimaal 8 tekens';
 
   @override
-  String get authRuleUpper => 'One uppercase letter';
+  String get authRuleUpper => 'Eén hoofdletter';
 
   @override
-  String get authRuleLower => 'One lowercase letter';
+  String get authRuleLower => 'Eén kleine letter';
 
   @override
-  String get authRuleDigit => 'One number';
+  String get authRuleDigit => 'Eén cijfer';
 
   @override
-  String get authVerifyTitle => 'Verify your contact details';
+  String get authVerifyTitle => 'Controleer je contactgegevens';
 
   @override
   String get authVerifySub =>
-      'We send a 6-digit code to your email and to your mobile. Enter each code to continue.';
+      'We sturen een code van 6 cijfers naar je e-mail en mobiele nummer. Voer elke code in om door te gaan.';
 
   @override
-  String get authVerifyEmailLabel => 'Email';
+  String get authVerifyEmailLabel => 'E-mail';
 
   @override
-  String get authVerifySmsLabel => 'Mobile';
+  String get authVerifySmsLabel => 'Mobiel';
 
   @override
-  String get authVerifySendEmail => 'Send email code';
+  String get authVerifySendEmail => 'E-mailcode versturen';
 
   @override
-  String get authVerifySendSms => 'Send SMS code';
+  String get authVerifySendSms => 'sms-code versturen';
 
   @override
-  String get authVerifyResend => 'Send a new code';
+  String get authVerifyResend => 'Nieuwe code versturen';
 
   @override
-  String get authVerifyCode => '6-digit code';
+  String get authVerifyCode => 'Code van 6 cijfers';
 
   @override
-  String get authVerifyConfirm => 'Verify';
+  String get authVerifyConfirm => 'Verifiëren';
 
   @override
-  String get authVerifySent => 'Code sent. It expires in 10 minutes.';
+  String get authVerifySent => 'Code verstuurd. Hij verloopt over 10 minuten.';
 
   @override
   String get authVerifyNotDelivered =>
-      'We could not deliver the code right now. Try again in a few minutes.';
+      'We konden de code nu niet versturen. Probeer het over een paar minuten opnieuw.';
 
   @override
   String get authVerifyWrongCode =>
-      'The code is wrong or has expired. Request a new one.';
+      'De code is onjuist of verlopen. Vraag een nieuwe aan.';
 
   @override
-  String get authVerifyDone => 'Verified';
+  String get authVerifyDone => 'Geverifieerd';
 
   @override
-  String get authVerifyContinue => 'Continue';
+  String get authVerifyContinue => 'Doorgaan';
 
   @override
   String get authVerifyNeedBoth =>
-      'Verify both your email and mobile to continue.';
+      'Verifieer je e-mail en mobiele nummer om door te gaan.';
 
   @override
-  String get authRuleMatch => 'Passwords match';
+  String get authEmailTaken =>
+      'Voor dit e-mailadres bestaat al een account. Log in.';
+
+  @override
+  String get authMobileTaken =>
+      'Voor dit nummer bestaat al een account. Log in.';
+
+  @override
+  String get authCheckFailed =>
+      'Controleren lukt nu niet. Verlaat het veld en probeer het opnieuw.';
+
+  @override
+  String get authRuleMatch => 'Wachtwoorden komen overeen';
+
+  @override
+  String get gsAgreeAccuracyText =>
+      'Ik verklaar dat de bedrijfsgegevens die ik heb ingevoerd juist zijn en dat ik bevoegd ben om namens deze organisatie te handelen.';
+
+  @override
+  String get gsAgreeCommLink => 'Toestemming elektronische communicatie';
+
+  @override
+  String get gsAgreeCommText =>
+      'Ik stem ermee in om e-mails, sms-berichten en meldingen in de app van Ayanlab te ontvangen over mijn account en belastingaangiften.';
+
+  @override
+  String get gsAgreeEsignLink => 'Toestemming elektronische handtekening';
+
+  @override
+  String get gsAgreeEsignText =>
+      'Ik stem ermee in om documenten elektronisch te ontvangen en te ondertekenen, zoals beschreven in de E-Sign-toestemming.';
+
+  @override
+  String get gsAgreementsSub =>
+      'Lees elk document en vink het aan om door te gaan. De knop wordt actief als alle vijf zijn aangevinkt.';
+
+  @override
+  String get gsAgreementsTitle => 'Nog één stap';
+
+  @override
+  String get gsAgreePrivacyLink => 'Privacyverklaring';
+
+  @override
+  String get gsAgreePrivacyText =>
+      'Ik heb de Privacyverklaring gelezen en stem in met de verwerking en het delen van mijn persoonsgegevens zoals daarin beschreven.';
+
+  @override
+  String get gsAgreeTermsLink => 'Algemene voorwaarden';
+
+  @override
+  String get gsAgreeTermsText =>
+      'Ik heb de Algemene voorwaarden gelezen en ga ermee akkoord.';
+
+  @override
+  String get gsBack => 'Terug';
+
+  @override
+  String get gsCheckApproval => 'Organisatie goedgekeurd';
+
+  @override
+  String get gsCheckCompany => 'Bedrijfsprofiel opgeslagen';
+
+  @override
+  String get gsCheckDocuments => 'Vereiste documenten geüpload';
+
+  @override
+  String get gsCheckEmail => 'E-mail geverifieerd';
+
+  @override
+  String get gsCheckMobile => 'Mobiel geverifieerd';
+
+  @override
+  String get gsCompanySub =>
+      'Vul je juridische bedrijfsgegevens in zoals ze staan in je IRS- en staatsdocumenten.';
+
+  @override
+  String get gsCompanyTitle => 'Bedrijfsgegevens';
+
+  @override
+  String get gsContinue => 'Doorgaan';
+
+  @override
+  String get gsDocOptional => 'Optioneel';
+
+  @override
+  String get gsDocRequired => 'Verplicht';
+
+  @override
+  String get gsDocsWebOnly =>
+      'Documenten kunnen voorlopig alleen in de webapp worden geüpload.';
+
+  @override
+  String get gsDocumentsNeedCompany => 'Sla eerst je bedrijfsgegevens op.';
+
+  @override
+  String get gsDocumentsSub =>
+      'Upload de vereiste documenten in de webapp en dien de organisatie daarna in voor beoordeling.';
+
+  @override
+  String get gsDocumentsTitle => 'Documenten en goedkeuring';
+
+  @override
+  String get gsEinLocked =>
+      'Het EIN kan na goedkeuring niet meer worden gewijzigd.';
+
+  @override
+  String get gsEntityCCorporation => 'C-corporatie';
+
+  @override
+  String get gsEntityLLC => 'Besloten vennootschap (LLC)';
+
+  @override
+  String get gsEntityNonprofit => 'Organisatie zonder winstoogmerk';
+
+  @override
+  String get gsEntityPartnership => 'Vennootschap onder firma';
+
+  @override
+  String get gsEntitySCorporation => 'S-corporatie';
+
+  @override
+  String get gsEntitySoleProprietorship => 'Eenmanszaak';
+
+  @override
+  String get gsErrEin =>
+      'Voer een EIN van 9 cijfers in, bijvoorbeeld 12-3456789.';
+
+  @override
+  String get gsErrEmail => 'Voer een geldig e-mailadres in.';
+
+  @override
+  String gsErrLength(int min, int max) {
+    return 'Voer $min tot $max tekens in.';
+  }
+
+  @override
+  String get gsErrPercent => 'Voer een geheel getal van 1 tot 100 in.';
+
+  @override
+  String get gsErrPhone =>
+      'Voer een geldig Amerikaans telefoonnummer van 10 cijfers in.';
+
+  @override
+  String get gsErrRequired => 'Dit veld is verplicht.';
+
+  @override
+  String get gsErrUrl => 'Begin met http:// of https://';
+
+  @override
+  String get gsErrZip => 'Voer een postcode van 5 cijfers of ZIP+4 in.';
+
+  @override
+  String get gsFAddress1 => 'Straatadres';
+
+  @override
+  String get gsFAddress2 => 'Appartement / unit (optioneel)';
+
+  @override
+  String get gsFBusinessEmail => 'Zakelijk e-mailadres (optioneel)';
+
+  @override
+  String get gsFCity => 'Plaats';
+
+  @override
+  String get gsFDba => 'DBA / handelsnaam (optioneel)';
+
+  @override
+  String get gsFEin => 'EIN (werkgeversidentificatienummer)';
+
+  @override
+  String get gsFEntityType => 'Type entiteit';
+
+  @override
+  String get gsFIndustry => 'Branche (optioneel)';
+
+  @override
+  String get gsFLegalName => 'Juridische bedrijfsnaam';
+
+  @override
+  String get gsFOwnerName => 'Volledige naam';
+
+  @override
+  String get gsFOwnerPercent => 'Eigendomspercentage';
+
+  @override
+  String get gsFOwnerTitle =>
+      'Functie (bijvoorbeeld Owner, CEO of Managing Member)';
+
+  @override
+  String get gsFPhone => 'Zakelijk telefoonnummer (VS)';
+
+  @override
+  String get gsFState => 'Staat';
+
+  @override
+  String get gsFStateFormed => 'Staat van oprichting';
+
+  @override
+  String get gsFWebsite => 'Website (optioneel)';
+
+  @override
+  String get gsFZip => 'Postcode';
+
+  @override
+  String get gsHomeOpening =>
+      'Alles is goedgekeurd. De werkruimte opent bij de volgende keer dat je de app start.';
+
+  @override
+  String get gsHomeSub =>
+      'Rond deze stappen af. De andere pagina\'s openen zodra alles klaar is.';
+
+  @override
+  String gsHomeTitle(String name) {
+    return 'Welkom, $name';
+  }
+
+  @override
+  String get gsHomeWaiting =>
+      'Je organisatie wacht op goedkeuring. Je krijgt toegang zodra die is goedgekeurd.';
+
+  @override
+  String get gsLockedHint =>
+      'Wordt geopend zodra e-mail, mobiel en bedrijf zijn geverifieerd en goedgekeurd';
+
+  @override
+  String get gsNavCompany => 'Bedrijf';
+
+  @override
+  String get gsNavDocuments => 'Documenten en goedkeuring';
+
+  @override
+  String get gsNavHome => 'Aan de slag';
+
+  @override
+  String get gsNavProfile => 'Profiel';
+
+  @override
+  String get gsNavVerifyEmail => 'E-mail verifiëren';
+
+  @override
+  String get gsNavVerifyMobile => 'Mobiel verifiëren';
+
+  @override
+  String get gsNo => 'Nee';
+
+  @override
+  String get gsOpen => 'Openen';
+
+  @override
+  String get gsProfileName => 'Naam';
+
+  @override
+  String get gsProfileOrg => 'Organisatie';
+
+  @override
+  String get gsProfileSub => 'Je accountgegevens en de verificatiestatus.';
+
+  @override
+  String get gsProfileTitle => 'Profiel';
+
+  @override
+  String gsReviewStatus(String status) {
+    return 'Beoordelingsstatus: $status';
+  }
+
+  @override
+  String get gsSaveContinue => 'Opslaan en doorgaan';
+
+  @override
+  String get gsSectionAddress => 'Bedrijfsadres';
+
+  @override
+  String get gsSectionContact => 'Contact';
+
+  @override
+  String get gsSectionOwner => 'Eigenaar of ondertekenaar';
+
+  @override
+  String get gsStepAgreements => '2. Overeenkomsten';
+
+  @override
+  String get gsStepCompany => '1. Bedrijf';
+
+  @override
+  String get gsSubmitReview => 'Indienen voor beoordeling';
+
+  @override
+  String get gsVerifyEmailLabel => 'E-mail';
+
+  @override
+  String get gsVerifyEmailSub =>
+      'Voer de 6-cijferige code in die we naar je e-mailadres hebben gestuurd.';
+
+  @override
+  String get gsVerifyMobileLabel => 'Mobiel';
+
+  @override
+  String get gsVerifyMobileSub =>
+      'Voer de 6-cijferige code in die we naar je mobiele nummer hebben gestuurd.';
+
+  @override
+  String get gsYes => 'Ja';
+
+  @override
+  String get authEmailLabel => 'E-mail';
 }

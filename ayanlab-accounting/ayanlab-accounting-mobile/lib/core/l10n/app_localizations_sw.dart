@@ -2243,79 +2243,380 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get authEmailInvalid =>
-      'Enter a valid email address, for example name@example.com.';
+      'Weka anwani sahihi ya barua pepe, kwa mfano jina@mfano.com.';
 
   @override
-  String get authNameShort => 'Use at least 2 characters.';
+  String get authNameShort => 'Tumia angalau herufi 2.';
 
   @override
-  String get authPhoneInvalid => 'Enter a valid 10-digit US mobile number.';
+  String get authPhoneInvalid =>
+      'Weka namba sahihi ya simu ya Marekani yenye tarakimu 10.';
 
   @override
   String get authPasswordRules =>
-      'Password must have at least 8 characters, with an uppercase letter, a lowercase letter and a number.';
+      'Nenosiri lazima liwe na angalau herufi 8, herufi kubwa moja, herufi ndogo moja na namba moja.';
 
   @override
-  String get authRuleLength => 'At least 8 characters';
+  String get authRuleLength => 'Angalau herufi 8';
 
   @override
-  String get authRuleUpper => 'One uppercase letter';
+  String get authRuleUpper => 'Herufi kubwa moja';
 
   @override
-  String get authRuleLower => 'One lowercase letter';
+  String get authRuleLower => 'Herufi ndogo moja';
 
   @override
-  String get authRuleDigit => 'One number';
+  String get authRuleDigit => 'Namba moja';
 
   @override
-  String get authVerifyTitle => 'Verify your contact details';
+  String get authVerifyTitle => 'Thibitisha taarifa zako za mawasiliano';
 
   @override
   String get authVerifySub =>
-      'We send a 6-digit code to your email and to your mobile. Enter each code to continue.';
+      'Tunatuma msimbo wa tarakimu 6 kwenye barua pepe na simu yako. Weka kila msimbo ili kuendelea.';
 
   @override
-  String get authVerifyEmailLabel => 'Email';
+  String get authVerifyEmailLabel => 'Barua pepe';
 
   @override
-  String get authVerifySmsLabel => 'Mobile';
+  String get authVerifySmsLabel => 'Simu';
 
   @override
-  String get authVerifySendEmail => 'Send email code';
+  String get authVerifySendEmail => 'Tuma msimbo kwa barua pepe';
 
   @override
-  String get authVerifySendSms => 'Send SMS code';
+  String get authVerifySendSms => 'Tuma msimbo kwa SMS';
 
   @override
-  String get authVerifyResend => 'Send a new code';
+  String get authVerifyResend => 'Tuma msimbo mpya';
 
   @override
-  String get authVerifyCode => '6-digit code';
+  String get authVerifyCode => 'Msimbo wa tarakimu 6';
 
   @override
-  String get authVerifyConfirm => 'Verify';
+  String get authVerifyConfirm => 'Thibitisha';
 
   @override
-  String get authVerifySent => 'Code sent. It expires in 10 minutes.';
+  String get authVerifySent => 'Msimbo umetumwa. Utaisha baada ya dakika 10.';
 
   @override
   String get authVerifyNotDelivered =>
-      'We could not deliver the code right now. Try again in a few minutes.';
+      'Hatukuweza kutuma msimbo sasa. Jaribu tena baada ya dakika chache.';
 
   @override
   String get authVerifyWrongCode =>
-      'The code is wrong or has expired. Request a new one.';
+      'Msimbo si sahihi au umeisha muda. Omba mpya.';
 
   @override
-  String get authVerifyDone => 'Verified';
+  String get authVerifyDone => 'Imethibitishwa';
 
   @override
-  String get authVerifyContinue => 'Continue';
+  String get authVerifyContinue => 'Endelea';
 
   @override
   String get authVerifyNeedBoth =>
-      'Verify both your email and mobile to continue.';
+      'Thibitisha barua pepe na simu yako ili kuendelea.';
 
   @override
-  String get authRuleMatch => 'Passwords match';
+  String get authEmailTaken =>
+      'Barua pepe hii tayari ina akaunti. Ingia badala yake.';
+
+  @override
+  String get authMobileTaken =>
+      'Namba hii tayari ina akaunti. Ingia badala yake.';
+
+  @override
+  String get authCheckFailed =>
+      'Hatukuweza kukagua sasa. Toka kwenye sehemu hiyo kisha ujaribu tena.';
+
+  @override
+  String get authRuleMatch => 'Manenosiri yanalingana';
+
+  @override
+  String get gsAgreeAccuracyText =>
+      'Ninathibitisha kuwa taarifa za kampuni nilizoweka ni sahihi na kwamba nina mamlaka ya kutenda kwa niaba ya shirika hili.';
+
+  @override
+  String get gsAgreeCommLink => 'Ridhaa ya Mawasiliano ya Kielektroniki';
+
+  @override
+  String get gsAgreeCommText =>
+      'Nakubali kupokea barua pepe, ujumbe wa maandishi na taarifa za ndani ya programu kutoka Ayanlab kuhusu akaunti yangu na kodi zangu.';
+
+  @override
+  String get gsAgreeEsignLink => 'Ridhaa ya Sahihi ya Kielektroniki';
+
+  @override
+  String get gsAgreeEsignText =>
+      'Nakubali kupokea na kutia sahihi nyaraka kielektroniki, kama ilivyoelezwa katika Ridhaa ya E-Sign.';
+
+  @override
+  String get gsAgreementsSub =>
+      'Soma kila hati na uweke alama ili kuendelea. Kitufe kitafunguka hati zote tano zikiwekwa alama.';
+
+  @override
+  String get gsAgreementsTitle => 'Hatua moja ya mwisho';
+
+  @override
+  String get gsAgreePrivacyLink => 'Notisi ya Faragha';
+
+  @override
+  String get gsAgreePrivacyText =>
+      'Nimesoma Notisi ya Faragha na ninakubali taarifa zangu binafsi kuchakatwa na kushirikiwa kama ilivyoelezwa humo.';
+
+  @override
+  String get gsAgreeTermsLink => 'Masharti ya Huduma';
+
+  @override
+  String get gsAgreeTermsText => 'Nimesoma na kukubali Masharti ya Huduma.';
+
+  @override
+  String get gsBack => 'Rudi';
+
+  @override
+  String get gsCheckApproval => 'Shirika limeidhinishwa';
+
+  @override
+  String get gsCheckCompany => 'Wasifu wa kampuni umehifadhiwa';
+
+  @override
+  String get gsCheckDocuments => 'Nyaraka zinazohitajika zimepakiwa';
+
+  @override
+  String get gsCheckEmail => 'Barua pepe imethibitishwa';
+
+  @override
+  String get gsCheckMobile => 'Simu imethibitishwa';
+
+  @override
+  String get gsCompanySub =>
+      'Weka taarifa rasmi za biashara yako kama zinavyoonekana kwenye nyaraka za IRS na jimbo.';
+
+  @override
+  String get gsCompanyTitle => 'Taarifa za kampuni';
+
+  @override
+  String get gsContinue => 'Endelea';
+
+  @override
+  String get gsDocOptional => 'Hiari';
+
+  @override
+  String get gsDocRequired => 'Inahitajika';
+
+  @override
+  String get gsDocsWebOnly =>
+      'Kwa sasa, nyaraka hupakiwa kwenye programu ya wavuti pekee.';
+
+  @override
+  String get gsDocumentsNeedCompany =>
+      'Hifadhi kwanza taarifa za kampuni yako.';
+
+  @override
+  String get gsDocumentsSub =>
+      'Pakia nyaraka zinazohitajika kwenye programu ya wavuti, kisha tuma shirika kwa ukaguzi.';
+
+  @override
+  String get gsDocumentsTitle => 'Nyaraka na idhini';
+
+  @override
+  String get gsEinLocked => 'EIN haiwezi kubadilishwa baada ya idhini.';
+
+  @override
+  String get gsEntityCCorporation => 'Kampuni C';
+
+  @override
+  String get gsEntityLLC => 'Kampuni ya dhima ndogo (LLC)';
+
+  @override
+  String get gsEntityNonprofit => 'Shirika lisilo la faida';
+
+  @override
+  String get gsEntityPartnership => 'Ushirika';
+
+  @override
+  String get gsEntitySCorporation => 'Kampuni S';
+
+  @override
+  String get gsEntitySoleProprietorship => 'Biashara ya mtu mmoja';
+
+  @override
+  String get gsErrEin => 'Weka EIN ya tarakimu 9, kwa mfano 12-3456789.';
+
+  @override
+  String get gsErrEmail => 'Weka barua pepe sahihi.';
+
+  @override
+  String gsErrLength(int min, int max) {
+    return 'Weka herufi $min hadi $max.';
+  }
+
+  @override
+  String get gsErrPercent => 'Weka namba kamili kutoka 1 hadi 100.';
+
+  @override
+  String get gsErrPhone => 'Weka namba sahihi ya simu ya US yenye tarakimu 10.';
+
+  @override
+  String get gsErrRequired => 'Sehemu hii inahitajika.';
+
+  @override
+  String get gsErrUrl => 'Anza na http:// au https://';
+
+  @override
+  String get gsErrZip => 'Weka msimbo wa posta wa tarakimu 5 au ZIP+4.';
+
+  @override
+  String get gsFAddress1 => 'Anwani ya mtaa';
+
+  @override
+  String get gsFAddress2 => 'Suite / unit (hiari)';
+
+  @override
+  String get gsFBusinessEmail => 'Barua pepe ya biashara (hiari)';
+
+  @override
+  String get gsFCity => 'Jiji';
+
+  @override
+  String get gsFDba => 'DBA / jina la biashara (hiari)';
+
+  @override
+  String get gsFEin => 'EIN (Nambari ya Utambulisho ya Mwajiri)';
+
+  @override
+  String get gsFEntityType => 'Aina ya taasisi';
+
+  @override
+  String get gsFIndustry => 'Sekta (hiari)';
+
+  @override
+  String get gsFLegalName => 'Jina rasmi la biashara';
+
+  @override
+  String get gsFOwnerName => 'Jina kamili';
+
+  @override
+  String get gsFOwnerPercent => 'Asilimia ya umiliki';
+
+  @override
+  String get gsFOwnerTitle => 'Cheo (kwa mfano Owner, CEO au Managing Member)';
+
+  @override
+  String get gsFPhone => 'Simu ya biashara (US)';
+
+  @override
+  String get gsFState => 'Jimbo';
+
+  @override
+  String get gsFStateFormed => 'Jimbo la usajili';
+
+  @override
+  String get gsFWebsite => 'Tovuti (hiari)';
+
+  @override
+  String get gsFZip => 'Msimbo wa posta';
+
+  @override
+  String get gsHomeOpening =>
+      'Kila kitu kimeidhinishwa. Eneo la kazi litafunguka utakapofungua programu tena.';
+
+  @override
+  String get gsHomeSub =>
+      'Kamilisha hatua hizi. Kurasa nyingine zitafunguka zote zikikamilika.';
+
+  @override
+  String gsHomeTitle(String name) {
+    return 'Karibu, $name';
+  }
+
+  @override
+  String get gsHomeWaiting =>
+      'Shirika lako linasubiri idhini. Utapata ufikiaji mara tu litakapoidhinishwa.';
+
+  @override
+  String get gsLockedHint =>
+      'Itafunguka barua pepe, simu na kampuni vikishathibitishwa na kuidhinishwa';
+
+  @override
+  String get gsNavCompany => 'Kampuni';
+
+  @override
+  String get gsNavDocuments => 'Nyaraka na idhini';
+
+  @override
+  String get gsNavHome => 'Anza hapa';
+
+  @override
+  String get gsNavProfile => 'Wasifu';
+
+  @override
+  String get gsNavVerifyEmail => 'Thibitisha barua pepe';
+
+  @override
+  String get gsNavVerifyMobile => 'Thibitisha simu';
+
+  @override
+  String get gsNo => 'Hapana';
+
+  @override
+  String get gsOpen => 'Fungua';
+
+  @override
+  String get gsProfileName => 'Jina';
+
+  @override
+  String get gsProfileOrg => 'Shirika';
+
+  @override
+  String get gsProfileSub => 'Maelezo ya akaunti yako na hali ya uthibitisho.';
+
+  @override
+  String get gsProfileTitle => 'Wasifu';
+
+  @override
+  String gsReviewStatus(String status) {
+    return 'Hali ya ukaguzi: $status';
+  }
+
+  @override
+  String get gsSaveContinue => 'Hifadhi na uendelee';
+
+  @override
+  String get gsSectionAddress => 'Anwani ya biashara';
+
+  @override
+  String get gsSectionContact => 'Mawasiliano';
+
+  @override
+  String get gsSectionOwner => 'Mmiliki au msainiaji';
+
+  @override
+  String get gsStepAgreements => '2. Makubaliano';
+
+  @override
+  String get gsStepCompany => '1. Kampuni';
+
+  @override
+  String get gsSubmitReview => 'Tuma kwa ukaguzi';
+
+  @override
+  String get gsVerifyEmailLabel => 'Barua pepe';
+
+  @override
+  String get gsVerifyEmailSub =>
+      'Weka msimbo wa tarakimu 6 tulioutuma kwenye barua pepe yako.';
+
+  @override
+  String get gsVerifyMobileLabel => 'Simu';
+
+  @override
+  String get gsVerifyMobileSub =>
+      'Weka msimbo wa tarakimu 6 tulioutuma kwenye simu yako.';
+
+  @override
+  String get gsYes => 'Ndiyo';
+
+  @override
+  String get authEmailLabel => 'Barua pepe';
 }

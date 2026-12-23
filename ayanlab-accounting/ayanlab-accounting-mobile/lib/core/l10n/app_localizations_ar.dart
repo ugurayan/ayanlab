@@ -2236,79 +2236,376 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get authEmailInvalid =>
-      'Enter a valid email address, for example name@example.com.';
+      'أدخل عنوان بريد إلكترونياً صالحاً، مثل name@example.com.';
 
   @override
-  String get authNameShort => 'Use at least 2 characters.';
+  String get authNameShort => 'استخدم حرفين على الأقل.';
 
   @override
-  String get authPhoneInvalid => 'Enter a valid 10-digit US mobile number.';
+  String get authPhoneInvalid => 'أدخل رقم جوال أمريكياً صالحاً من 10 أرقام.';
 
   @override
   String get authPasswordRules =>
-      'Password must have at least 8 characters, with an uppercase letter, a lowercase letter and a number.';
+      'يجب أن تحتوي كلمة المرور على 8 أحرف على الأقل، وحرف كبير، وحرف صغير، ورقم.';
 
   @override
-  String get authRuleLength => 'At least 8 characters';
+  String get authRuleLength => '8 أحرف على الأقل';
 
   @override
-  String get authRuleUpper => 'One uppercase letter';
+  String get authRuleUpper => 'حرف كبير واحد';
 
   @override
-  String get authRuleLower => 'One lowercase letter';
+  String get authRuleLower => 'حرف صغير واحد';
 
   @override
-  String get authRuleDigit => 'One number';
+  String get authRuleDigit => 'رقم واحد';
 
   @override
-  String get authVerifyTitle => 'Verify your contact details';
+  String get authVerifyTitle => 'تحقق من بيانات الاتصال';
 
   @override
   String get authVerifySub =>
-      'We send a 6-digit code to your email and to your mobile. Enter each code to continue.';
+      'نرسل رمزاً من 6 أرقام إلى بريدك الإلكتروني وجوالك. أدخل كل رمز للمتابعة.';
 
   @override
-  String get authVerifyEmailLabel => 'Email';
+  String get authVerifyEmailLabel => 'البريد الإلكتروني';
 
   @override
-  String get authVerifySmsLabel => 'Mobile';
+  String get authVerifySmsLabel => 'الجوال';
 
   @override
-  String get authVerifySendEmail => 'Send email code';
+  String get authVerifySendEmail => 'إرسال الرمز عبر البريد';
 
   @override
-  String get authVerifySendSms => 'Send SMS code';
+  String get authVerifySendSms => 'إرسال الرمز عبر الرسائل';
 
   @override
-  String get authVerifyResend => 'Send a new code';
+  String get authVerifyResend => 'إرسال رمز جديد';
 
   @override
-  String get authVerifyCode => '6-digit code';
+  String get authVerifyCode => 'رمز من 6 أرقام';
 
   @override
-  String get authVerifyConfirm => 'Verify';
+  String get authVerifyConfirm => 'تحقق';
 
   @override
-  String get authVerifySent => 'Code sent. It expires in 10 minutes.';
+  String get authVerifySent => 'تم إرسال الرمز. تنتهي صلاحيته خلال 10 دقائق.';
 
   @override
   String get authVerifyNotDelivered =>
-      'We could not deliver the code right now. Try again in a few minutes.';
+      'تعذر إرسال الرمز الآن. حاول مرة أخرى بعد دقائق.';
 
   @override
   String get authVerifyWrongCode =>
-      'The code is wrong or has expired. Request a new one.';
+      'الرمز غير صحيح أو انتهت صلاحيته. اطلب رمزاً جديداً.';
 
   @override
-  String get authVerifyDone => 'Verified';
+  String get authVerifyDone => 'تم التحقق';
 
   @override
-  String get authVerifyContinue => 'Continue';
+  String get authVerifyContinue => 'متابعة';
 
   @override
-  String get authVerifyNeedBoth =>
-      'Verify both your email and mobile to continue.';
+  String get authVerifyNeedBoth => 'تحقق من بريدك الإلكتروني وجوالك للمتابعة.';
 
   @override
-  String get authRuleMatch => 'Passwords match';
+  String get authEmailTaken =>
+      'يوجد حساب بهذا البريد الإلكتروني بالفعل. سجّل الدخول بدلاً من ذلك.';
+
+  @override
+  String get authMobileTaken =>
+      'يوجد حساب بهذا الرقم بالفعل. سجّل الدخول بدلاً من ذلك.';
+
+  @override
+  String get authCheckFailed => 'تعذر التحقق الآن. غادر الحقل وحاول مرة أخرى.';
+
+  @override
+  String get authRuleMatch => 'كلمتا المرور متطابقتان';
+
+  @override
+  String get gsAgreeAccuracyText =>
+      'أشهد بأن معلومات الشركة التي أدخلتها دقيقة وأنني مخوّل بالتصرف نيابة عن هذه المؤسسة.';
+
+  @override
+  String get gsAgreeCommLink => 'موافقة الاتصالات الإلكترونية';
+
+  @override
+  String get gsAgreeCommText =>
+      'أوافق على تلقي إشعارات البريد الإلكتروني والرسائل النصية والإشعارات داخل التطبيق من Ayanlab بشأن حسابي وملفاتي الضريبية.';
+
+  @override
+  String get gsAgreeEsignLink => 'موافقة التوقيع الإلكتروني';
+
+  @override
+  String get gsAgreeEsignText =>
+      'أوافق على تلقي السجلات وتوقيعها إلكترونيًا كما هو موضح في موافقة E-Sign.';
+
+  @override
+  String get gsAgreementsSub =>
+      'اقرأ كل مستند وضع علامة عليه للمتابعة. يفتح الزر عند تحديد الخمسة جميعًا.';
+
+  @override
+  String get gsAgreementsTitle => 'خطوة أخيرة';
+
+  @override
+  String get gsAgreePrivacyLink => 'إشعار الخصوصية';
+
+  @override
+  String get gsAgreePrivacyText =>
+      'قرأت إشعار الخصوصية وأوافق على معالجة معلوماتي الشخصية ومشاركتها كما هو موضح فيه.';
+
+  @override
+  String get gsAgreeTermsLink => 'شروط الخدمة';
+
+  @override
+  String get gsAgreeTermsText => 'قرأت شروط الخدمة وأوافق عليها.';
+
+  @override
+  String get gsBack => 'رجوع';
+
+  @override
+  String get gsCheckApproval => 'تمت الموافقة على المؤسسة';
+
+  @override
+  String get gsCheckCompany => 'تم حفظ بيانات الشركة';
+
+  @override
+  String get gsCheckDocuments => 'تم رفع المستندات المطلوبة';
+
+  @override
+  String get gsCheckEmail => 'تم تأكيد البريد الإلكتروني';
+
+  @override
+  String get gsCheckMobile => 'تم تأكيد الجوال';
+
+  @override
+  String get gsCompanySub =>
+      'أدخل بيانات نشاطك التجاري القانونية كما تظهر في ملفات مصلحة الضرائب الأمريكية والولاية.';
+
+  @override
+  String get gsCompanyTitle => 'معلومات الشركة';
+
+  @override
+  String get gsContinue => 'متابعة';
+
+  @override
+  String get gsDocOptional => 'اختياري';
+
+  @override
+  String get gsDocRequired => 'مطلوب';
+
+  @override
+  String get gsDocsWebOnly => 'ترفع المستندات على تطبيق الويب حاليًا.';
+
+  @override
+  String get gsDocumentsNeedCompany => 'احفظ معلومات شركتك أولاً.';
+
+  @override
+  String get gsDocumentsSub =>
+      'ارفع المستندات المطلوبة على تطبيق الويب، ثم أرسل المؤسسة للمراجعة.';
+
+  @override
+  String get gsDocumentsTitle => 'المستندات والموافقة';
+
+  @override
+  String get gsEinLocked => 'لا يمكن تغيير رقم EIN بعد الموافقة.';
+
+  @override
+  String get gsEntityCCorporation => 'شركة C';
+
+  @override
+  String get gsEntityLLC => 'شركة ذات مسؤولية محدودة (LLC)';
+
+  @override
+  String get gsEntityNonprofit => 'منظمة غير ربحية';
+
+  @override
+  String get gsEntityPartnership => 'شركة تضامن';
+
+  @override
+  String get gsEntitySCorporation => 'شركة S';
+
+  @override
+  String get gsEntitySoleProprietorship => 'منشأة فردية';
+
+  @override
+  String get gsErrEin => 'أدخل رقم EIN المكون من 9 أرقام، مثل 12-3456789.';
+
+  @override
+  String get gsErrEmail => 'أدخل عنوان بريد إلكتروني صالحًا.';
+
+  @override
+  String gsErrLength(int min, int max) {
+    return 'أدخل من $min إلى $max حرفًا.';
+  }
+
+  @override
+  String get gsErrPercent => 'أدخل عددًا صحيحًا من 1 إلى 100.';
+
+  @override
+  String get gsErrPhone => 'أدخل رقم هاتف أمريكي صالحًا من 10 أرقام.';
+
+  @override
+  String get gsErrRequired => 'هذا الحقل مطلوب.';
+
+  @override
+  String get gsErrUrl => 'ابدأ بـ http:// أو https://';
+
+  @override
+  String get gsErrZip => 'أدخل رمزًا بريديًا من 5 أرقام أو ZIP+4.';
+
+  @override
+  String get gsFAddress1 => 'عنوان الشارع';
+
+  @override
+  String get gsFAddress2 => 'الشقة / الوحدة (اختياري)';
+
+  @override
+  String get gsFBusinessEmail => 'بريد النشاط (اختياري)';
+
+  @override
+  String get gsFCity => 'المدينة';
+
+  @override
+  String get gsFDba => 'الاسم التجاري (اختياري)';
+
+  @override
+  String get gsFEin => 'رقم EIN (رقم هوية صاحب العمل)';
+
+  @override
+  String get gsFEntityType => 'نوع الكيان';
+
+  @override
+  String get gsFIndustry => 'القطاع (اختياري)';
+
+  @override
+  String get gsFLegalName => 'الاسم القانوني للنشاط';
+
+  @override
+  String get gsFOwnerName => 'الاسم الكامل';
+
+  @override
+  String get gsFOwnerPercent => 'نسبة الملكية';
+
+  @override
+  String get gsFOwnerTitle =>
+      'المسمى الوظيفي (مثل المالك أو الرئيس التنفيذي أو العضو المدير)';
+
+  @override
+  String get gsFPhone => 'هاتف النشاط (الولايات المتحدة)';
+
+  @override
+  String get gsFState => 'الولاية';
+
+  @override
+  String get gsFStateFormed => 'ولاية التأسيس';
+
+  @override
+  String get gsFWebsite => 'الموقع الإلكتروني (اختياري)';
+
+  @override
+  String get gsFZip => 'الرمز البريدي';
+
+  @override
+  String get gsHomeOpening =>
+      'تمت الموافقة على كل شيء. تفتح مساحة العمل عند تشغيل التطبيق مرة أخرى.';
+
+  @override
+  String get gsHomeSub =>
+      'أكمل هذه الخطوات. تفتح الصفحات الأخرى عند إتمامها جميعًا.';
+
+  @override
+  String gsHomeTitle(String name) {
+    return 'مرحبًا، $name';
+  }
+
+  @override
+  String get gsHomeWaiting =>
+      'مؤسستك بانتظار الموافقة. ستحصل على الوصول فور الموافقة عليها.';
+
+  @override
+  String get gsLockedHint =>
+      'يفتح بعد تأكيد بريدك الإلكتروني وجوالك وشركتك والموافقة عليها';
+
+  @override
+  String get gsNavCompany => 'الشركة';
+
+  @override
+  String get gsNavDocuments => 'المستندات والموافقة';
+
+  @override
+  String get gsNavHome => 'الانتقال إلى البداية';
+
+  @override
+  String get gsNavProfile => 'الملف الشخصي';
+
+  @override
+  String get gsNavVerifyEmail => 'تأكيد البريد الإلكتروني';
+
+  @override
+  String get gsNavVerifyMobile => 'تأكيد الجوال';
+
+  @override
+  String get gsNo => 'لا';
+
+  @override
+  String get gsOpen => 'فتح';
+
+  @override
+  String get gsProfileName => 'الاسم';
+
+  @override
+  String get gsProfileOrg => 'المؤسسة';
+
+  @override
+  String get gsProfileSub => 'بيانات حسابك وحالة التحقق.';
+
+  @override
+  String get gsProfileTitle => 'الملف الشخصي';
+
+  @override
+  String gsReviewStatus(String status) {
+    return 'حالة المراجعة: $status';
+  }
+
+  @override
+  String get gsSaveContinue => 'احفظ وتابع';
+
+  @override
+  String get gsSectionAddress => 'عنوان النشاط';
+
+  @override
+  String get gsSectionContact => 'التواصل';
+
+  @override
+  String get gsSectionOwner => 'المالك أو المفوض بالتوقيع';
+
+  @override
+  String get gsStepAgreements => '2. الاتفاقيات';
+
+  @override
+  String get gsStepCompany => '1. الشركة';
+
+  @override
+  String get gsSubmitReview => 'إرسال للمراجعة';
+
+  @override
+  String get gsVerifyEmailLabel => 'البريد الإلكتروني';
+
+  @override
+  String get gsVerifyEmailSub =>
+      'أدخل الرمز المكون من 6 أرقام الذي أرسلناه إلى بريدك الإلكتروني.';
+
+  @override
+  String get gsVerifyMobileLabel => 'الجوال';
+
+  @override
+  String get gsVerifyMobileSub =>
+      'أدخل الرمز المكون من 6 أرقام الذي أرسلناه إلى هاتفك المحمول.';
+
+  @override
+  String get gsYes => 'نعم';
+
+  @override
+  String get authEmailLabel => 'البريد الإلكتروني';
 }

@@ -2239,80 +2239,375 @@ class AppLocalizationsMr extends AppLocalizations {
   String get quoteFormUsdPerUnit => 'USD प्रति 1 युनिट';
 
   @override
-  String get authEmailInvalid =>
-      'Enter a valid email address, for example name@example.com.';
+  String get authEmailInvalid => 'वैध ईमेल पत्ता टाका, उदा. name@example.com.';
 
   @override
-  String get authNameShort => 'Use at least 2 characters.';
+  String get authNameShort => 'किमान 2 अक्षरे वापरा.';
 
   @override
-  String get authPhoneInvalid => 'Enter a valid 10-digit US mobile number.';
+  String get authPhoneInvalid => '10 अंकी वैध अमेरिकन मोबाइल नंबर टाका.';
 
   @override
   String get authPasswordRules =>
-      'Password must have at least 8 characters, with an uppercase letter, a lowercase letter and a number.';
+      'पासवर्डमध्ये किमान 8 अक्षरे असावीत, एक मोठे अक्षर, एक लहान अक्षर आणि एक अंक असावा.';
 
   @override
-  String get authRuleLength => 'At least 8 characters';
+  String get authRuleLength => 'किमान 8 अक्षरे';
 
   @override
-  String get authRuleUpper => 'One uppercase letter';
+  String get authRuleUpper => 'एक मोठे अक्षर';
 
   @override
-  String get authRuleLower => 'One lowercase letter';
+  String get authRuleLower => 'एक लहान अक्षर';
 
   @override
-  String get authRuleDigit => 'One number';
+  String get authRuleDigit => 'एक अंक';
 
   @override
-  String get authVerifyTitle => 'Verify your contact details';
+  String get authVerifyTitle => 'तुमची संपर्क माहिती पडताळा';
 
   @override
   String get authVerifySub =>
-      'We send a 6-digit code to your email and to your mobile. Enter each code to continue.';
+      'आम्ही तुमच्या ईमेल आणि मोबाइलवर 6 अंकी कोड पाठवू. पुढे जाण्यासाठी प्रत्येक कोड टाका.';
 
   @override
-  String get authVerifyEmailLabel => 'Email';
+  String get authVerifyEmailLabel => 'ईमेल';
 
   @override
-  String get authVerifySmsLabel => 'Mobile';
+  String get authVerifySmsLabel => 'मोबाइल';
 
   @override
-  String get authVerifySendEmail => 'Send email code';
+  String get authVerifySendEmail => 'ईमेल कोड पाठवा';
 
   @override
-  String get authVerifySendSms => 'Send SMS code';
+  String get authVerifySendSms => 'SMS कोड पाठवा';
 
   @override
-  String get authVerifyResend => 'Send a new code';
+  String get authVerifyResend => 'नवीन कोड पाठवा';
 
   @override
-  String get authVerifyCode => '6-digit code';
+  String get authVerifyCode => '6 अंकी कोड';
 
   @override
-  String get authVerifyConfirm => 'Verify';
+  String get authVerifyConfirm => 'पडताळा';
 
   @override
-  String get authVerifySent => 'Code sent. It expires in 10 minutes.';
+  String get authVerifySent => 'कोड पाठवला. तो 10 मिनिटांत कालबाह्य होईल.';
 
   @override
   String get authVerifyNotDelivered =>
-      'We could not deliver the code right now. Try again in a few minutes.';
+      'आत्ता कोड पाठवता आला नाही. काही मिनिटांनी पुन्हा प्रयत्न करा.';
 
   @override
   String get authVerifyWrongCode =>
-      'The code is wrong or has expired. Request a new one.';
+      'कोड चुकीचा आहे किंवा कालबाह्य झाला आहे. नवीन कोड मागा.';
 
   @override
-  String get authVerifyDone => 'Verified';
+  String get authVerifyDone => 'पडताळले';
 
   @override
-  String get authVerifyContinue => 'Continue';
+  String get authVerifyContinue => 'पुढे जा';
 
   @override
   String get authVerifyNeedBoth =>
-      'Verify both your email and mobile to continue.';
+      'पुढे जाण्यासाठी ईमेल आणि मोबाइल दोन्ही पडताळा.';
 
   @override
-  String get authRuleMatch => 'Passwords match';
+  String get authEmailTaken => 'या ईमेलने आधीच खाते आहे. त्याऐवजी साइन इन करा.';
+
+  @override
+  String get authMobileTaken =>
+      'या नंबरने आधीच खाते आहे. त्याऐवजी साइन इन करा.';
+
+  @override
+  String get authCheckFailed =>
+      'आत्ता तपासता आले नाही. फील्डमधून बाहेर पडा आणि पुन्हा प्रयत्न करा.';
+
+  @override
+  String get authRuleMatch => 'पासवर्ड जुळतात';
+
+  @override
+  String get gsAgreeAccuracyText =>
+      'मी प्रमाणित करतो/करते की मी टाकलेली कंपनी माहिती अचूक आहे आणि मी या संस्थेच्या वतीने कार्य करण्यास अधिकृत आहे.';
+
+  @override
+  String get gsAgreeCommLink => 'इलेक्ट्रॉनिक संप्रेषण संमती';
+
+  @override
+  String get gsAgreeCommText =>
+      'माझ्या खात्याबद्दल व कर फाइलिंगबद्दल Ayanlab कडून ईमेल, मजकूर संदेश आणि अॅपमधील सूचना मिळवण्यास मी संमती देतो/देते.';
+
+  @override
+  String get gsAgreeEsignLink => 'ई-स्वाक्षरी संमती';
+
+  @override
+  String get gsAgreeEsignText =>
+      'E-Sign संमतीत नमूद केल्याप्रमाणे नोंदी इलेक्ट्रॉनिक पद्धतीने मिळवण्यास आणि स्वाक्षरी करण्यास मी संमती देतो/देते.';
+
+  @override
+  String get gsAgreementsSub =>
+      'प्रत्येक कागदपत्र वाचा आणि पुढे जाण्यासाठी त्यावर खूण करा. पाचही खूण केल्यावर बटण सुरू होईल.';
+
+  @override
+  String get gsAgreementsTitle => 'शेवटची एक पायरी';
+
+  @override
+  String get gsAgreePrivacyLink => 'गोपनीयता सूचना';
+
+  @override
+  String get gsAgreePrivacyText =>
+      'मी गोपनीयता सूचना वाचली आहे आणि त्यात नमूद केल्याप्रमाणे माझ्या वैयक्तिक माहितीच्या प्रक्रिया व सामायिकीकरणास संमती देतो/देते.';
+
+  @override
+  String get gsAgreeTermsLink => 'सेवा अटी';
+
+  @override
+  String get gsAgreeTermsText =>
+      'मी सेवा अटी वाचल्या आहेत आणि स्वीकारतो/स्वीकारते.';
+
+  @override
+  String get gsBack => 'मागे';
+
+  @override
+  String get gsCheckApproval => 'संस्था मंजूर';
+
+  @override
+  String get gsCheckCompany => 'कंपनी प्रोफाइल जतन केले';
+
+  @override
+  String get gsCheckDocuments => 'आवश्यक कागदपत्रे अपलोड केली';
+
+  @override
+  String get gsCheckEmail => 'ईमेल पडताळला';
+
+  @override
+  String get gsCheckMobile => 'मोबाइल पडताळला';
+
+  @override
+  String get gsCompanySub =>
+      'IRS आणि राज्याच्या नोंदींप्रमाणे तुमची कायदेशीर व्यवसाय माहिती टाका.';
+
+  @override
+  String get gsCompanyTitle => 'कंपनी माहिती';
+
+  @override
+  String get gsContinue => 'पुढे जा';
+
+  @override
+  String get gsDocOptional => 'पर्यायी';
+
+  @override
+  String get gsDocRequired => 'आवश्यक';
+
+  @override
+  String get gsDocsWebOnly => 'सध्या कागदपत्रे फक्त वेब अॅपवर अपलोड होतात.';
+
+  @override
+  String get gsDocumentsNeedCompany => 'आधी तुमची कंपनी माहिती जतन करा.';
+
+  @override
+  String get gsDocumentsSub =>
+      'आवश्यक कागदपत्रे वेब अॅपवर अपलोड करा, मग संस्था पुनरावलोकनासाठी सादर करा.';
+
+  @override
+  String get gsDocumentsTitle => 'कागदपत्रे आणि मंजुरी';
+
+  @override
+  String get gsEinLocked => 'मंजुरीनंतर EIN बदलता येणार नाही.';
+
+  @override
+  String get gsEntityCCorporation => 'C कॉर्पोरेशन';
+
+  @override
+  String get gsEntityLLC => 'लिमिटेड लायबिलिटी कंपनी (LLC)';
+
+  @override
+  String get gsEntityNonprofit => 'ना-नफा संस्था';
+
+  @override
+  String get gsEntityPartnership => 'भागीदारी';
+
+  @override
+  String get gsEntitySCorporation => 'S कॉर्पोरेशन';
+
+  @override
+  String get gsEntitySoleProprietorship => 'एकल मालकी';
+
+  @override
+  String get gsErrEin => '9 अंकी EIN टाका, उदा. 12-3456789.';
+
+  @override
+  String get gsErrEmail => 'वैध ईमेल पत्ता टाका.';
+
+  @override
+  String gsErrLength(int min, int max) {
+    return '$min ते $max अक्षरे टाका.';
+  }
+
+  @override
+  String get gsErrPercent => '1 ते 100 मधील पूर्ण संख्या टाका.';
+
+  @override
+  String get gsErrPhone => 'वैध 10 अंकी US फोन नंबर टाका.';
+
+  @override
+  String get gsErrRequired => 'हे फील्ड आवश्यक आहे.';
+
+  @override
+  String get gsErrUrl => 'http:// किंवा https:// ने सुरू करा.';
+
+  @override
+  String get gsErrZip => '5 अंकी पिन कोड किंवा ZIP+4 टाका.';
+
+  @override
+  String get gsFAddress1 => 'रस्त्याचा पत्ता';
+
+  @override
+  String get gsFAddress2 => 'सुइट / युनिट (पर्यायी)';
+
+  @override
+  String get gsFBusinessEmail => 'व्यवसाय ईमेल (पर्यायी)';
+
+  @override
+  String get gsFCity => 'शहर';
+
+  @override
+  String get gsFDba => 'DBA / ट्रेड नाव (पर्यायी)';
+
+  @override
+  String get gsFEin => 'EIN (नियोक्ता ओळख क्रमांक)';
+
+  @override
+  String get gsFEntityType => 'संस्थेचा प्रकार';
+
+  @override
+  String get gsFIndustry => 'उद्योग (पर्यायी)';
+
+  @override
+  String get gsFLegalName => 'कायदेशीर व्यवसाय नाव';
+
+  @override
+  String get gsFOwnerName => 'पूर्ण नाव';
+
+  @override
+  String get gsFOwnerPercent => 'मालकी टक्केवारी';
+
+  @override
+  String get gsFOwnerTitle => 'पद (उदा. Owner, CEO किंवा Managing Member)';
+
+  @override
+  String get gsFPhone => 'व्यवसाय फोन (US)';
+
+  @override
+  String get gsFState => 'राज्य';
+
+  @override
+  String get gsFStateFormed => 'स्थापनेचे राज्य';
+
+  @override
+  String get gsFWebsite => 'वेबसाइट (पर्यायी)';
+
+  @override
+  String get gsFZip => 'पिन कोड';
+
+  @override
+  String get gsHomeOpening =>
+      'सर्व मंजूर झाले आहे. पुढच्या वेळी अॅप उघडल्यावर वर्कस्पेस उघडेल.';
+
+  @override
+  String get gsHomeSub =>
+      'ही पायरी पूर्ण करा. सर्व पूर्ण झाल्यावर इतर पाने उघडतील.';
+
+  @override
+  String gsHomeTitle(String name) {
+    return 'स्वागत आहे, $name';
+  }
+
+  @override
+  String get gsHomeWaiting =>
+      'तुमची संस्था मंजुरीची वाट पाहत आहे. मंजुरी मिळताच तुम्हाला प्रवेश मिळेल.';
+
+  @override
+  String get gsLockedHint =>
+      'ईमेल, मोबाइल आणि कंपनी पडताळली व मंजूर झाल्यावर उघडेल';
+
+  @override
+  String get gsNavCompany => 'कंपनी';
+
+  @override
+  String get gsNavDocuments => 'कागदपत्रे आणि मंजुरी';
+
+  @override
+  String get gsNavHome => 'सुरुवात करा';
+
+  @override
+  String get gsNavProfile => 'प्रोफाइल';
+
+  @override
+  String get gsNavVerifyEmail => 'ईमेल पडताळा';
+
+  @override
+  String get gsNavVerifyMobile => 'मोबाइल पडताळा';
+
+  @override
+  String get gsNo => 'नाही';
+
+  @override
+  String get gsOpen => 'उघडा';
+
+  @override
+  String get gsProfileName => 'नाव';
+
+  @override
+  String get gsProfileOrg => 'संस्था';
+
+  @override
+  String get gsProfileSub => 'तुमच्या खात्याचे तपशील आणि पडताळणीची स्थिती.';
+
+  @override
+  String get gsProfileTitle => 'प्रोफाइल';
+
+  @override
+  String gsReviewStatus(String status) {
+    return 'पुनरावलोकन स्थिती: $status';
+  }
+
+  @override
+  String get gsSaveContinue => 'जतन करा आणि पुढे जा';
+
+  @override
+  String get gsSectionAddress => 'व्यवसायाचा पत्ता';
+
+  @override
+  String get gsSectionContact => 'संपर्क';
+
+  @override
+  String get gsSectionOwner => 'मालक किंवा स्वाक्षरीकर्ता';
+
+  @override
+  String get gsStepAgreements => '2. करार';
+
+  @override
+  String get gsStepCompany => '1. कंपनी';
+
+  @override
+  String get gsSubmitReview => 'पुनरावलोकनासाठी सादर करा';
+
+  @override
+  String get gsVerifyEmailLabel => 'ईमेल';
+
+  @override
+  String get gsVerifyEmailSub => 'तुमच्या ईमेलवर पाठवलेला 6 अंकी कोड टाका.';
+
+  @override
+  String get gsVerifyMobileLabel => 'मोबाइल';
+
+  @override
+  String get gsVerifyMobileSub => 'तुमच्या मोबाइलवर पाठवलेला 6 अंकी कोड टाका.';
+
+  @override
+  String get gsYes => 'होय';
+
+  @override
+  String get authEmailLabel => 'ईमेल';
 }

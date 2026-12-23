@@ -2245,79 +2245,382 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get authEmailInvalid =>
-      'Enter a valid email address, for example name@example.com.';
+      'Masukkan alamat email yang valid, misalnya nama@contoh.com.';
 
   @override
-  String get authNameShort => 'Use at least 2 characters.';
+  String get authNameShort => 'Gunakan minimal 2 karakter.';
 
   @override
-  String get authPhoneInvalid => 'Enter a valid 10-digit US mobile number.';
+  String get authPhoneInvalid =>
+      'Masukkan nomor ponsel AS yang valid, 10 digit.';
 
   @override
   String get authPasswordRules =>
-      'Password must have at least 8 characters, with an uppercase letter, a lowercase letter and a number.';
+      'Kata sandi harus minimal 8 karakter, dengan huruf besar, huruf kecil, dan angka.';
 
   @override
-  String get authRuleLength => 'At least 8 characters';
+  String get authRuleLength => 'Minimal 8 karakter';
 
   @override
-  String get authRuleUpper => 'One uppercase letter';
+  String get authRuleUpper => 'Satu huruf besar';
 
   @override
-  String get authRuleLower => 'One lowercase letter';
+  String get authRuleLower => 'Satu huruf kecil';
 
   @override
-  String get authRuleDigit => 'One number';
+  String get authRuleDigit => 'Satu angka';
 
   @override
-  String get authVerifyTitle => 'Verify your contact details';
+  String get authVerifyTitle => 'Verifikasi detail kontak Anda';
 
   @override
   String get authVerifySub =>
-      'We send a 6-digit code to your email and to your mobile. Enter each code to continue.';
+      'Kami mengirim kode 6 digit ke email dan ponsel Anda. Masukkan setiap kode untuk melanjutkan.';
 
   @override
   String get authVerifyEmailLabel => 'Email';
 
   @override
-  String get authVerifySmsLabel => 'Mobile';
+  String get authVerifySmsLabel => 'Ponsel';
 
   @override
-  String get authVerifySendEmail => 'Send email code';
+  String get authVerifySendEmail => 'Kirim kode email';
 
   @override
-  String get authVerifySendSms => 'Send SMS code';
+  String get authVerifySendSms => 'Kirim kode SMS';
 
   @override
-  String get authVerifyResend => 'Send a new code';
+  String get authVerifyResend => 'Kirim kode baru';
 
   @override
-  String get authVerifyCode => '6-digit code';
+  String get authVerifyCode => 'Kode 6 digit';
 
   @override
-  String get authVerifyConfirm => 'Verify';
+  String get authVerifyConfirm => 'Verifikasi';
 
   @override
-  String get authVerifySent => 'Code sent. It expires in 10 minutes.';
+  String get authVerifySent => 'Kode terkirim. Berlaku 10 menit.';
 
   @override
   String get authVerifyNotDelivered =>
-      'We could not deliver the code right now. Try again in a few minutes.';
+      'Kode belum bisa dikirim sekarang. Coba lagi beberapa menit lagi.';
 
   @override
   String get authVerifyWrongCode =>
-      'The code is wrong or has expired. Request a new one.';
+      'Kode salah atau sudah kedaluwarsa. Minta kode baru.';
 
   @override
-  String get authVerifyDone => 'Verified';
+  String get authVerifyDone => 'Terverifikasi';
 
   @override
-  String get authVerifyContinue => 'Continue';
+  String get authVerifyContinue => 'Lanjutkan';
 
   @override
   String get authVerifyNeedBoth =>
-      'Verify both your email and mobile to continue.';
+      'Verifikasi email dan ponsel untuk melanjutkan.';
 
   @override
-  String get authRuleMatch => 'Passwords match';
+  String get authEmailTaken =>
+      'Email ini sudah punya akun. Silakan masuk saja.';
+
+  @override
+  String get authMobileTaken =>
+      'Nomor ini sudah punya akun. Silakan masuk saja.';
+
+  @override
+  String get authCheckFailed =>
+      'Belum bisa memeriksa sekarang. Keluar dari kolom ini lalu coba lagi.';
+
+  @override
+  String get authRuleMatch => 'Kata sandi cocok';
+
+  @override
+  String get gsAgreeAccuracyText =>
+      'Saya menyatakan bahwa informasi perusahaan yang saya masukkan akurat dan saya berwenang bertindak atas nama organisasi ini.';
+
+  @override
+  String get gsAgreeCommLink => 'Persetujuan Komunikasi Elektronik';
+
+  @override
+  String get gsAgreeCommText =>
+      'Saya setuju menerima email, pesan teks, dan pemberitahuan dalam aplikasi dari Ayanlab mengenai akun dan pelaporan pajak saya.';
+
+  @override
+  String get gsAgreeEsignLink => 'Persetujuan Tanda Tangan Elektronik';
+
+  @override
+  String get gsAgreeEsignText =>
+      'Saya setuju menerima dan menandatangani dokumen secara elektronik sebagaimana diuraikan dalam Persetujuan E-Sign.';
+
+  @override
+  String get gsAgreementsSub =>
+      'Baca setiap dokumen dan centang untuk melanjutkan. Tombol aktif saat kelima dokumen dicentang.';
+
+  @override
+  String get gsAgreementsTitle => 'Satu langkah terakhir';
+
+  @override
+  String get gsAgreePrivacyLink => 'Pemberitahuan Privasi';
+
+  @override
+  String get gsAgreePrivacyText =>
+      'Saya telah membaca Pemberitahuan Privasi dan menyetujui pemrosesan serta pembagian informasi pribadi saya sebagaimana diuraikan di dalamnya.';
+
+  @override
+  String get gsAgreeTermsLink => 'Ketentuan Layanan';
+
+  @override
+  String get gsAgreeTermsText =>
+      'Saya telah membaca dan menyetujui Ketentuan Layanan.';
+
+  @override
+  String get gsBack => 'Kembali';
+
+  @override
+  String get gsCheckApproval => 'Organisasi disetujui';
+
+  @override
+  String get gsCheckCompany => 'Profil perusahaan tersimpan';
+
+  @override
+  String get gsCheckDocuments => 'Dokumen wajib sudah diunggah';
+
+  @override
+  String get gsCheckEmail => 'Email terverifikasi';
+
+  @override
+  String get gsCheckMobile => 'Ponsel terverifikasi';
+
+  @override
+  String get gsCompanySub =>
+      'Masukkan detail bisnis resmi Anda seperti yang tercantum di dokumen IRS dan negara bagian.';
+
+  @override
+  String get gsCompanyTitle => 'Informasi perusahaan';
+
+  @override
+  String get gsContinue => 'Lanjutkan';
+
+  @override
+  String get gsDocOptional => 'Opsional';
+
+  @override
+  String get gsDocRequired => 'Wajib';
+
+  @override
+  String get gsDocsWebOnly =>
+      'Untuk saat ini dokumen hanya diunggah di aplikasi web.';
+
+  @override
+  String get gsDocumentsNeedCompany =>
+      'Simpan informasi perusahaan Anda terlebih dahulu.';
+
+  @override
+  String get gsDocumentsSub =>
+      'Unggah dokumen wajib di aplikasi web, lalu kirim organisasi untuk ditinjau.';
+
+  @override
+  String get gsDocumentsTitle => 'Dokumen & persetujuan';
+
+  @override
+  String get gsEinLocked => 'EIN tidak dapat diubah setelah disetujui.';
+
+  @override
+  String get gsEntityCCorporation => 'Perseroan C';
+
+  @override
+  String get gsEntityLLC => 'Perseroan terbatas (LLC)';
+
+  @override
+  String get gsEntityNonprofit => 'Organisasi nirlaba';
+
+  @override
+  String get gsEntityPartnership => 'Persekutuan';
+
+  @override
+  String get gsEntitySCorporation => 'Perseroan S';
+
+  @override
+  String get gsEntitySoleProprietorship => 'Usaha perseorangan';
+
+  @override
+  String get gsErrEin => 'Masukkan EIN 9 digit, misalnya 12-3456789.';
+
+  @override
+  String get gsErrEmail => 'Masukkan alamat email yang valid.';
+
+  @override
+  String gsErrLength(int min, int max) {
+    return 'Masukkan $min sampai $max karakter.';
+  }
+
+  @override
+  String get gsErrPercent => 'Masukkan bilangan bulat dari 1 sampai 100.';
+
+  @override
+  String get gsErrPhone => 'Masukkan nomor telepon AS 10 digit yang valid.';
+
+  @override
+  String get gsErrRequired => 'Kolom ini wajib diisi.';
+
+  @override
+  String get gsErrUrl => 'Mulai dengan http:// atau https://';
+
+  @override
+  String get gsErrZip => 'Masukkan kode pos 5 digit atau ZIP+4.';
+
+  @override
+  String get gsFAddress1 => 'Alamat jalan';
+
+  @override
+  String get gsFAddress2 => 'Suite / unit (opsional)';
+
+  @override
+  String get gsFBusinessEmail => 'Email bisnis (opsional)';
+
+  @override
+  String get gsFCity => 'Kota';
+
+  @override
+  String get gsFDba => 'DBA / nama dagang (opsional)';
+
+  @override
+  String get gsFEin => 'EIN (Nomor Identifikasi Pemberi Kerja)';
+
+  @override
+  String get gsFEntityType => 'Jenis entitas';
+
+  @override
+  String get gsFIndustry => 'Industri (opsional)';
+
+  @override
+  String get gsFLegalName => 'Nama bisnis resmi';
+
+  @override
+  String get gsFOwnerName => 'Nama lengkap';
+
+  @override
+  String get gsFOwnerPercent => 'Persentase kepemilikan';
+
+  @override
+  String get gsFOwnerTitle =>
+      'Jabatan (misalnya Owner, CEO, atau Managing Member)';
+
+  @override
+  String get gsFPhone => 'Telepon bisnis (AS)';
+
+  @override
+  String get gsFState => 'Negara bagian';
+
+  @override
+  String get gsFStateFormed => 'Negara bagian pendirian';
+
+  @override
+  String get gsFWebsite => 'Situs web (opsional)';
+
+  @override
+  String get gsFZip => 'Kode pos';
+
+  @override
+  String get gsHomeOpening =>
+      'Semua sudah disetujui. Ruang kerja terbuka saat aplikasi dibuka lagi.';
+
+  @override
+  String get gsHomeSub =>
+      'Selesaikan langkah-langkah ini. Halaman lain terbuka setelah semuanya selesai.';
+
+  @override
+  String gsHomeTitle(String name) {
+    return 'Selamat datang, $name';
+  }
+
+  @override
+  String get gsHomeWaiting =>
+      'Organisasi Anda menunggu persetujuan. Akses diberikan segera setelah disetujui.';
+
+  @override
+  String get gsLockedHint =>
+      'Terbuka setelah email, ponsel, dan perusahaan terverifikasi dan disetujui';
+
+  @override
+  String get gsNavCompany => 'Perusahaan';
+
+  @override
+  String get gsNavDocuments => 'Dokumen & persetujuan';
+
+  @override
+  String get gsNavHome => 'Mulai';
+
+  @override
+  String get gsNavProfile => 'Profil';
+
+  @override
+  String get gsNavVerifyEmail => 'Verifikasi email';
+
+  @override
+  String get gsNavVerifyMobile => 'Verifikasi ponsel';
+
+  @override
+  String get gsNo => 'Tidak';
+
+  @override
+  String get gsOpen => 'Buka';
+
+  @override
+  String get gsProfileName => 'Nama';
+
+  @override
+  String get gsProfileOrg => 'Organisasi';
+
+  @override
+  String get gsProfileSub => 'Detail akun dan status verifikasi Anda.';
+
+  @override
+  String get gsProfileTitle => 'Profil';
+
+  @override
+  String gsReviewStatus(String status) {
+    return 'Status tinjauan: $status';
+  }
+
+  @override
+  String get gsSaveContinue => 'Simpan dan lanjutkan';
+
+  @override
+  String get gsSectionAddress => 'Alamat bisnis';
+
+  @override
+  String get gsSectionContact => 'Kontak';
+
+  @override
+  String get gsSectionOwner => 'Pemilik atau penandatangan';
+
+  @override
+  String get gsStepAgreements => '2. Perjanjian';
+
+  @override
+  String get gsStepCompany => '1. Perusahaan';
+
+  @override
+  String get gsSubmitReview => 'Kirim untuk ditinjau';
+
+  @override
+  String get gsVerifyEmailLabel => 'Email';
+
+  @override
+  String get gsVerifyEmailSub =>
+      'Masukkan kode 6 digit yang kami kirim ke email Anda.';
+
+  @override
+  String get gsVerifyMobileLabel => 'Ponsel';
+
+  @override
+  String get gsVerifyMobileSub =>
+      'Masukkan kode 6 digit yang kami kirim ke ponsel Anda.';
+
+  @override
+  String get gsYes => 'Ya';
+
+  @override
+  String get authEmailLabel => 'Email';
 }

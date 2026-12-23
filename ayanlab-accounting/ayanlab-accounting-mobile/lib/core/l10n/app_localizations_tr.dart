@@ -2241,79 +2241,381 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get authEmailInvalid =>
-      'Enter a valid email address, for example name@example.com.';
+      'Geçerli bir e-posta adresi girin, örneğin ad@ornek.com.';
 
   @override
-  String get authNameShort => 'Use at least 2 characters.';
+  String get authNameShort => 'En az 2 karakter kullanın.';
 
   @override
-  String get authPhoneInvalid => 'Enter a valid 10-digit US mobile number.';
+  String get authPhoneInvalid =>
+      'Geçerli, 10 haneli bir ABD cep telefonu numarası girin.';
 
   @override
   String get authPasswordRules =>
-      'Password must have at least 8 characters, with an uppercase letter, a lowercase letter and a number.';
+      'Şifre en az 8 karakter olmalı; bir büyük harf, bir küçük harf ve bir rakam içermelidir.';
 
   @override
-  String get authRuleLength => 'At least 8 characters';
+  String get authRuleLength => 'En az 8 karakter';
 
   @override
-  String get authRuleUpper => 'One uppercase letter';
+  String get authRuleUpper => 'Bir büyük harf';
 
   @override
-  String get authRuleLower => 'One lowercase letter';
+  String get authRuleLower => 'Bir küçük harf';
 
   @override
-  String get authRuleDigit => 'One number';
+  String get authRuleDigit => 'Bir rakam';
 
   @override
-  String get authVerifyTitle => 'Verify your contact details';
+  String get authVerifyTitle => 'İletişim bilgilerinizi doğrulayın';
 
   @override
   String get authVerifySub =>
-      'We send a 6-digit code to your email and to your mobile. Enter each code to continue.';
+      'E-postanıza ve cep telefonunuza 6 haneli kod gönderiyoruz. Devam etmek için her kodu girin.';
 
   @override
-  String get authVerifyEmailLabel => 'Email';
+  String get authVerifyEmailLabel => 'E-posta';
 
   @override
-  String get authVerifySmsLabel => 'Mobile';
+  String get authVerifySmsLabel => 'Cep telefonu';
 
   @override
-  String get authVerifySendEmail => 'Send email code';
+  String get authVerifySendEmail => 'E-posta kodu gönder';
 
   @override
-  String get authVerifySendSms => 'Send SMS code';
+  String get authVerifySendSms => 'SMS kodu gönder';
 
   @override
-  String get authVerifyResend => 'Send a new code';
+  String get authVerifyResend => 'Yeni kod gönder';
 
   @override
-  String get authVerifyCode => '6-digit code';
+  String get authVerifyCode => '6 haneli kod';
 
   @override
-  String get authVerifyConfirm => 'Verify';
+  String get authVerifyConfirm => 'Doğrula';
 
   @override
-  String get authVerifySent => 'Code sent. It expires in 10 minutes.';
+  String get authVerifySent =>
+      'Kod gönderildi. 10 dakika içinde geçerliliğini yitirir.';
 
   @override
   String get authVerifyNotDelivered =>
-      'We could not deliver the code right now. Try again in a few minutes.';
+      'Kod şu anda gönderilemedi. Birkaç dakika sonra tekrar deneyin.';
 
   @override
   String get authVerifyWrongCode =>
-      'The code is wrong or has expired. Request a new one.';
+      'Kod yanlış veya süresi dolmuş. Yeni bir kod isteyin.';
 
   @override
-  String get authVerifyDone => 'Verified';
+  String get authVerifyDone => 'Doğrulandı';
 
   @override
-  String get authVerifyContinue => 'Continue';
+  String get authVerifyContinue => 'Devam';
 
   @override
   String get authVerifyNeedBoth =>
-      'Verify both your email and mobile to continue.';
+      'Devam etmek için e-postanızı ve cep telefonunuzu doğrulayın.';
 
   @override
-  String get authRuleMatch => 'Passwords match';
+  String get authEmailTaken =>
+      'Bu e-posta ile zaten bir hesap var. Bunun yerine giriş yapın.';
+
+  @override
+  String get authMobileTaken =>
+      'Bu numara ile zaten bir hesap var. Bunun yerine giriş yapın.';
+
+  @override
+  String get authCheckFailed =>
+      'Şu anda kontrol edilemedi. Alandan çıkıp tekrar deneyin.';
+
+  @override
+  String get authRuleMatch => 'Şifreler eşleşiyor';
+
+  @override
+  String get gsAgreeAccuracyText =>
+      'Girdiğim şirket bilgilerinin doğru olduğunu ve bu kuruluş adına hareket etmeye yetkili olduğumu beyan ederim.';
+
+  @override
+  String get gsAgreeCommLink => 'Elektronik İletişim Onayı';
+
+  @override
+  String get gsAgreeCommText =>
+      'Hesabım ve vergi beyannamelerim hakkında Ayanlab\'dan e-posta, kısa mesaj ve uygulama içi bildirim almayı kabul ediyorum.';
+
+  @override
+  String get gsAgreeEsignLink => 'E-İmza Onayı';
+
+  @override
+  String get gsAgreeEsignText =>
+      'E-Sign Onayı\'nda açıklandığı gibi kayıtları elektronik olarak almayı ve imzalamayı kabul ediyorum.';
+
+  @override
+  String get gsAgreementsSub =>
+      'Her belgeyi okuyun ve devam etmek için işaretleyin. Beşi de işaretlendiğinde düğme açılır.';
+
+  @override
+  String get gsAgreementsTitle => 'Son bir adım';
+
+  @override
+  String get gsAgreePrivacyLink => 'Gizlilik Bildirimi';
+
+  @override
+  String get gsAgreePrivacyText =>
+      'Gizlilik Bildirimi\'ni okudum ve kişisel bilgilerimin burada açıklandığı gibi işlenmesine ve paylaşılmasına onay veriyorum.';
+
+  @override
+  String get gsAgreeTermsLink => 'Hizmet Koşulları';
+
+  @override
+  String get gsAgreeTermsText =>
+      'Hizmet Koşulları\'nı okudum ve kabul ediyorum.';
+
+  @override
+  String get gsBack => 'Geri';
+
+  @override
+  String get gsCheckApproval => 'Kuruluş onaylandı';
+
+  @override
+  String get gsCheckCompany => 'Şirket profili kaydedildi';
+
+  @override
+  String get gsCheckDocuments => 'Gerekli belgeler yüklendi';
+
+  @override
+  String get gsCheckEmail => 'E-posta doğrulandı';
+
+  @override
+  String get gsCheckMobile => 'Telefon doğrulandı';
+
+  @override
+  String get gsCompanySub =>
+      'IRS ve eyalet belgelerinizde yer alan yasal işletme bilgilerinizi girin.';
+
+  @override
+  String get gsCompanyTitle => 'Şirket bilgileri';
+
+  @override
+  String get gsContinue => 'Devam';
+
+  @override
+  String get gsDocOptional => 'İsteğe bağlı';
+
+  @override
+  String get gsDocRequired => 'Zorunlu';
+
+  @override
+  String get gsDocsWebOnly =>
+      'Şimdilik belgeler yalnızca web uygulamasından yüklenebilir.';
+
+  @override
+  String get gsDocumentsNeedCompany => 'Önce şirket bilgilerinizi kaydedin.';
+
+  @override
+  String get gsDocumentsSub =>
+      'Gerekli belgeleri web uygulamasından yükleyin, ardından kuruluşu incelemeye gönderin.';
+
+  @override
+  String get gsDocumentsTitle => 'Belgeler ve onay';
+
+  @override
+  String get gsEinLocked => 'EIN onaydan sonra değiştirilemez.';
+
+  @override
+  String get gsEntityCCorporation => 'C corporation';
+
+  @override
+  String get gsEntityLLC => 'Limited liability company (LLC)';
+
+  @override
+  String get gsEntityNonprofit => 'Kâr amacı gütmeyen kuruluş';
+
+  @override
+  String get gsEntityPartnership => 'Ortaklık';
+
+  @override
+  String get gsEntitySCorporation => 'S corporation';
+
+  @override
+  String get gsEntitySoleProprietorship => 'Şahıs işletmesi';
+
+  @override
+  String get gsErrEin => '9 haneli EIN girin, ör. 12-3456789.';
+
+  @override
+  String get gsErrEmail => 'Geçerli bir e-posta adresi girin.';
+
+  @override
+  String gsErrLength(int min, int max) {
+    return '$min ile $max arası karakter girin.';
+  }
+
+  @override
+  String get gsErrPercent => '1 ile 100 arasında tam sayı girin.';
+
+  @override
+  String get gsErrPhone => 'Geçerli 10 haneli bir ABD telefon numarası girin.';
+
+  @override
+  String get gsErrRequired => 'Bu alan zorunludur.';
+
+  @override
+  String get gsErrUrl => 'http:// veya https:// ile başlayın.';
+
+  @override
+  String get gsErrZip => '5 haneli posta kodu veya ZIP+4 girin.';
+
+  @override
+  String get gsFAddress1 => 'Cadde adresi';
+
+  @override
+  String get gsFAddress2 => 'Daire / birim (isteğe bağlı)';
+
+  @override
+  String get gsFBusinessEmail => 'İşletme e-postası (isteğe bağlı)';
+
+  @override
+  String get gsFCity => 'Şehir';
+
+  @override
+  String get gsFDba => 'DBA / ticari ad (isteğe bağlı)';
+
+  @override
+  String get gsFEin => 'EIN (İşveren Kimlik Numarası)';
+
+  @override
+  String get gsFEntityType => 'Tüzel kişilik türü';
+
+  @override
+  String get gsFIndustry => 'Sektör (isteğe bağlı)';
+
+  @override
+  String get gsFLegalName => 'Yasal işletme adı';
+
+  @override
+  String get gsFOwnerName => 'Ad soyad';
+
+  @override
+  String get gsFOwnerPercent => 'Sahiplik yüzdesi';
+
+  @override
+  String get gsFOwnerTitle => 'Unvan (ör. Owner, CEO veya Managing Member)';
+
+  @override
+  String get gsFPhone => 'İşletme telefonu (ABD)';
+
+  @override
+  String get gsFState => 'Eyalet';
+
+  @override
+  String get gsFStateFormed => 'Kuruluş eyaleti';
+
+  @override
+  String get gsFWebsite => 'Web sitesi (isteğe bağlı)';
+
+  @override
+  String get gsFZip => 'Posta kodu';
+
+  @override
+  String get gsHomeOpening =>
+      'Her şey onaylandı. Uygulamayı bir sonraki açışınızda çalışma alanı açılır.';
+
+  @override
+  String get gsHomeSub =>
+      'Bu adımları tamamlayın. Hepsi bittiğinde diğer sayfalar açılır.';
+
+  @override
+  String gsHomeTitle(String name) {
+    return 'Hoş geldiniz, $name';
+  }
+
+  @override
+  String get gsHomeWaiting =>
+      'Kuruluşunuz onay bekliyor. Onaylandığında erişiminiz açılır.';
+
+  @override
+  String get gsLockedHint =>
+      'E-posta, telefon ve şirket doğrulanıp onaylandığında açılır';
+
+  @override
+  String get gsNavCompany => 'Şirket';
+
+  @override
+  String get gsNavDocuments => 'Belgeler ve onay';
+
+  @override
+  String get gsNavHome => 'Başlarken';
+
+  @override
+  String get gsNavProfile => 'Profil';
+
+  @override
+  String get gsNavVerifyEmail => 'E-postayı doğrula';
+
+  @override
+  String get gsNavVerifyMobile => 'Telefonu doğrula';
+
+  @override
+  String get gsNo => 'Hayır';
+
+  @override
+  String get gsOpen => 'Aç';
+
+  @override
+  String get gsProfileName => 'Ad';
+
+  @override
+  String get gsProfileOrg => 'Kuruluş';
+
+  @override
+  String get gsProfileSub => 'Hesap bilgileriniz ve doğrulama durumunuz.';
+
+  @override
+  String get gsProfileTitle => 'Profil';
+
+  @override
+  String gsReviewStatus(String status) {
+    return 'İnceleme durumu: $status';
+  }
+
+  @override
+  String get gsSaveContinue => 'Kaydet ve devam et';
+
+  @override
+  String get gsSectionAddress => 'İşletme adresi';
+
+  @override
+  String get gsSectionContact => 'İletişim';
+
+  @override
+  String get gsSectionOwner => 'Sahip veya imza yetkilisi';
+
+  @override
+  String get gsStepAgreements => '2. Sözleşmeler';
+
+  @override
+  String get gsStepCompany => '1. Şirket';
+
+  @override
+  String get gsSubmitReview => 'İncelemeye gönder';
+
+  @override
+  String get gsVerifyEmailLabel => 'E-posta';
+
+  @override
+  String get gsVerifyEmailSub =>
+      'E-postanıza gönderdiğimiz 6 haneli kodu girin.';
+
+  @override
+  String get gsVerifyMobileLabel => 'Telefon';
+
+  @override
+  String get gsVerifyMobileSub =>
+      'Telefonunuza gönderdiğimiz 6 haneli kodu girin.';
+
+  @override
+  String get gsYes => 'Evet';
+
+  @override
+  String get authEmailLabel => 'E-posta';
 }

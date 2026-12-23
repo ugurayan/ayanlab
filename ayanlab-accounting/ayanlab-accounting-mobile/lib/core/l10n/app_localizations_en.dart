@@ -2314,5 +2314,304 @@ class AppLocalizationsEn extends AppLocalizations {
       'Verify both your email and mobile to continue.';
 
   @override
+  String get authEmailTaken =>
+      'This email already has an account. Sign in instead.';
+
+  @override
+  String get authMobileTaken =>
+      'This mobile number already has an account. Sign in instead.';
+
+  @override
+  String get authCheckFailed =>
+      'We could not check this now. Leave the field again to retry.';
+
+  @override
   String get authRuleMatch => 'Passwords match';
+
+  @override
+  String get gsAgreeAccuracyText =>
+      'I certify that the company information I entered is accurate and that I am authorised to act for this organisation.';
+
+  @override
+  String get gsAgreeCommLink => 'Electronic Communications Consent';
+
+  @override
+  String get gsAgreeCommText =>
+      'I agree to receive email, text message and in-app notices from Ayanlab about my account and my tax filings.';
+
+  @override
+  String get gsAgreeEsignLink => 'E-Sign Consent';
+
+  @override
+  String get gsAgreeEsignText =>
+      'I agree to receive and sign records electronically, as described in the E-Sign Consent.';
+
+  @override
+  String get gsAgreementsSub =>
+      'Read each document and tick it to continue. The button opens when all five are ticked.';
+
+  @override
+  String get gsAgreementsTitle => 'One last step';
+
+  @override
+  String get gsAgreePrivacyLink => 'Privacy Notice';
+
+  @override
+  String get gsAgreePrivacyText =>
+      'I have read the Privacy Notice and consent to the processing and sharing of my personal information as described in it.';
+
+  @override
+  String get gsAgreeTermsLink => 'Terms of Service';
+
+  @override
+  String get gsAgreeTermsText => 'I have read and accept the Terms of Service.';
+
+  @override
+  String get gsBack => 'Back';
+
+  @override
+  String get gsCheckApproval => 'Organisation approved';
+
+  @override
+  String get gsCheckCompany => 'Company profile saved';
+
+  @override
+  String get gsCheckDocuments => 'Required documents uploaded';
+
+  @override
+  String get gsCheckEmail => 'Email verified';
+
+  @override
+  String get gsCheckMobile => 'Mobile verified';
+
+  @override
+  String get gsCompanySub =>
+      'Enter your legal business details as they appear on your IRS and state filings.';
+
+  @override
+  String get gsCompanyTitle => 'Company information';
+
+  @override
+  String get gsContinue => 'Continue';
+
+  @override
+  String get gsDocOptional => 'Optional';
+
+  @override
+  String get gsDocRequired => 'Required';
+
+  @override
+  String get gsDocsWebOnly => 'Documents are uploaded on the web app for now.';
+
+  @override
+  String get gsDocumentsNeedCompany => 'Save your company information first.';
+
+  @override
+  String get gsDocumentsSub =>
+      'Upload the required documents on the web app, then submit the organisation for review.';
+
+  @override
+  String get gsDocumentsTitle => 'Documents & approval';
+
+  @override
+  String get gsEinLocked => 'The EIN cannot be changed after approval.';
+
+  @override
+  String get gsEntityCCorporation => 'C corporation';
+
+  @override
+  String get gsEntityLLC => 'Limited liability company (LLC)';
+
+  @override
+  String get gsEntityNonprofit => 'Nonprofit organisation';
+
+  @override
+  String get gsEntityPartnership => 'Partnership';
+
+  @override
+  String get gsEntitySCorporation => 'S corporation';
+
+  @override
+  String get gsEntitySoleProprietorship => 'Sole proprietorship';
+
+  @override
+  String get gsErrEin => 'Enter a 9-digit EIN, for example 12-3456789.';
+
+  @override
+  String get gsErrEmail => 'Enter a valid email address.';
+
+  @override
+  String gsErrLength(int min, int max) {
+    return 'Enter $min to $max characters.';
+  }
+
+  @override
+  String get gsErrPercent => 'Enter a whole number from 1 to 100.';
+
+  @override
+  String get gsErrPhone => 'Enter a valid 10-digit US phone number.';
+
+  @override
+  String get gsErrRequired => 'This field is required.';
+
+  @override
+  String get gsErrUrl => 'Start with http:// or https://';
+
+  @override
+  String get gsErrZip => 'Enter a 5-digit ZIP code or ZIP+4.';
+
+  @override
+  String get gsFAddress1 => 'Street address';
+
+  @override
+  String get gsFAddress2 => 'Suite / unit (optional)';
+
+  @override
+  String get gsFBusinessEmail => 'Business email (optional)';
+
+  @override
+  String get gsFCity => 'City';
+
+  @override
+  String get gsFDba => 'DBA / trade name (optional)';
+
+  @override
+  String get gsFEin => 'EIN (Employer Identification Number)';
+
+  @override
+  String get gsFEntityType => 'Entity type';
+
+  @override
+  String get gsFIndustry => 'Industry (optional)';
+
+  @override
+  String get gsFLegalName => 'Legal business name';
+
+  @override
+  String get gsFOwnerName => 'Full name';
+
+  @override
+  String get gsFOwnerPercent => 'Ownership percentage';
+
+  @override
+  String get gsFOwnerTitle =>
+      'Title (for example Owner, CEO or Managing Member)';
+
+  @override
+  String get gsFPhone => 'Business phone (US)';
+
+  @override
+  String get gsFState => 'State';
+
+  @override
+  String get gsFStateFormed => 'State of formation';
+
+  @override
+  String get gsFWebsite => 'Website (optional)';
+
+  @override
+  String get gsFZip => 'ZIP code';
+
+  @override
+  String get gsHomeOpening =>
+      'Everything is approved. The workspace opens on your next app start.';
+
+  @override
+  String get gsHomeSub =>
+      'Finish these steps. The other pages open when all of them are done.';
+
+  @override
+  String gsHomeTitle(String name) {
+    return 'Welcome, $name';
+  }
+
+  @override
+  String get gsHomeWaiting =>
+      'Your organisation is waiting for approval. You get access as soon as it is approved.';
+
+  @override
+  String get gsLockedHint =>
+      'Opens after your email, mobile and company are verified and approved';
+
+  @override
+  String get gsNavCompany => 'Company';
+
+  @override
+  String get gsNavDocuments => 'Documents & approval';
+
+  @override
+  String get gsNavHome => 'Getting started';
+
+  @override
+  String get gsNavProfile => 'Profile';
+
+  @override
+  String get gsNavVerifyEmail => 'Verify email';
+
+  @override
+  String get gsNavVerifyMobile => 'Verify mobile';
+
+  @override
+  String get gsNo => 'No';
+
+  @override
+  String get gsOpen => 'Open';
+
+  @override
+  String get gsProfileName => 'Name';
+
+  @override
+  String get gsProfileOrg => 'Organisation';
+
+  @override
+  String get gsProfileSub => 'Your account details and verification status.';
+
+  @override
+  String get gsProfileTitle => 'Profile';
+
+  @override
+  String gsReviewStatus(String status) {
+    return 'Review status: $status';
+  }
+
+  @override
+  String get gsSaveContinue => 'Save and continue';
+
+  @override
+  String get gsSectionAddress => 'Business address';
+
+  @override
+  String get gsSectionContact => 'Contact';
+
+  @override
+  String get gsSectionOwner => 'Owner or signatory';
+
+  @override
+  String get gsStepAgreements => '2. Agreements';
+
+  @override
+  String get gsStepCompany => '1. Company';
+
+  @override
+  String get gsSubmitReview => 'Submit for review';
+
+  @override
+  String get gsVerifyEmailLabel => 'Email';
+
+  @override
+  String get gsVerifyEmailSub =>
+      'Enter the 6-digit code we sent to your email address.';
+
+  @override
+  String get gsVerifyMobileLabel => 'Mobile';
+
+  @override
+  String get gsVerifyMobileSub =>
+      'Enter the 6-digit code we sent to your mobile phone.';
+
+  @override
+  String get gsYes => 'Yes';
+
+  @override
+  String get authEmailLabel => 'Email';
 }

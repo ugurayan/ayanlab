@@ -2245,79 +2245,380 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get authEmailInvalid =>
-      'Enter a valid email address, for example name@example.com.';
+      'సరైన ఇమెయిల్ చిరునామా ఇవ్వండి, ఉదా. name@example.com.';
 
   @override
-  String get authNameShort => 'Use at least 2 characters.';
+  String get authNameShort => 'కనీసం 2 అక్షరాలు వాడండి.';
 
   @override
-  String get authPhoneInvalid => 'Enter a valid 10-digit US mobile number.';
+  String get authPhoneInvalid => 'సరైన 10 అంకెల అమెరికన్ మొబైల్ నంబర్ ఇవ్వండి.';
 
   @override
   String get authPasswordRules =>
-      'Password must have at least 8 characters, with an uppercase letter, a lowercase letter and a number.';
+      'పాస్‌వర్డ్‌లో కనీసం 8 అక్షరాలు, ఒక పెద్ద అక్షరం, ఒక చిన్న అక్షరం, ఒక అంకె ఉండాలి.';
 
   @override
-  String get authRuleLength => 'At least 8 characters';
+  String get authRuleLength => 'కనీసం 8 అక్షరాలు';
 
   @override
-  String get authRuleUpper => 'One uppercase letter';
+  String get authRuleUpper => 'ఒక పెద్ద అక్షరం';
 
   @override
-  String get authRuleLower => 'One lowercase letter';
+  String get authRuleLower => 'ఒక చిన్న అక్షరం';
 
   @override
-  String get authRuleDigit => 'One number';
+  String get authRuleDigit => 'ఒక అంకె';
 
   @override
-  String get authVerifyTitle => 'Verify your contact details';
+  String get authVerifyTitle => 'మీ సంప్రదింపు వివరాలను ధృవీకరించండి';
 
   @override
   String get authVerifySub =>
-      'We send a 6-digit code to your email and to your mobile. Enter each code to continue.';
+      'మేము మీ ఇమెయిల్‌కు, మొబైల్‌కు 6 అంకెల కోడ్ పంపుతాము. కొనసాగడానికి ప్రతి కోడ్ ఇవ్వండి.';
 
   @override
-  String get authVerifyEmailLabel => 'Email';
+  String get authVerifyEmailLabel => 'ఇమెయిల్';
 
   @override
-  String get authVerifySmsLabel => 'Mobile';
+  String get authVerifySmsLabel => 'మొబైల్';
 
   @override
-  String get authVerifySendEmail => 'Send email code';
+  String get authVerifySendEmail => 'ఇమెయిల్ కోడ్ పంపండి';
 
   @override
-  String get authVerifySendSms => 'Send SMS code';
+  String get authVerifySendSms => 'SMS కోడ్ పంపండి';
 
   @override
-  String get authVerifyResend => 'Send a new code';
+  String get authVerifyResend => 'కొత్త కోడ్ పంపండి';
 
   @override
-  String get authVerifyCode => '6-digit code';
+  String get authVerifyCode => '6 అంకెల కోడ్';
 
   @override
-  String get authVerifyConfirm => 'Verify';
+  String get authVerifyConfirm => 'ధృవీకరించండి';
 
   @override
-  String get authVerifySent => 'Code sent. It expires in 10 minutes.';
+  String get authVerifySent => 'కోడ్ పంపబడింది. ఇది 10 నిమిషాల్లో ముగుస్తుంది.';
 
   @override
   String get authVerifyNotDelivered =>
-      'We could not deliver the code right now. Try again in a few minutes.';
+      'ఇప్పుడు కోడ్ పంపలేకపోయాం. కొన్ని నిమిషాల తర్వాత మళ్లీ ప్రయత్నించండి.';
 
   @override
   String get authVerifyWrongCode =>
-      'The code is wrong or has expired. Request a new one.';
+      'కోడ్ తప్పు లేదా గడువు ముగిసింది. కొత్త కోడ్ అడగండి.';
 
   @override
-  String get authVerifyDone => 'Verified';
+  String get authVerifyDone => 'ధృవీకరించబడింది';
 
   @override
-  String get authVerifyContinue => 'Continue';
+  String get authVerifyContinue => 'కొనసాగించు';
 
   @override
   String get authVerifyNeedBoth =>
-      'Verify both your email and mobile to continue.';
+      'కొనసాగడానికి ఇమెయిల్, మొబైల్ రెండూ ధృవీకరించండి.';
 
   @override
-  String get authRuleMatch => 'Passwords match';
+  String get authEmailTaken =>
+      'ఈ ఇమెయిల్‌తో ఇప్పటికే ఖాతా ఉంది. బదులుగా సైన్ ఇన్ చేయండి.';
+
+  @override
+  String get authMobileTaken =>
+      'ఈ నంబర్‌తో ఇప్పటికే ఖాతా ఉంది. బదులుగా సైన్ ఇన్ చేయండి.';
+
+  @override
+  String get authCheckFailed =>
+      'ఇప్పుడు తనిఖీ చేయలేకపోయాం. ఫీల్డ్ నుండి బయటకు వెళ్లి మళ్లీ ప్రయత్నించండి.';
+
+  @override
+  String get authRuleMatch => 'పాస్‌వర్డ్‌లు సరిపోలాయి';
+
+  @override
+  String get gsAgreeAccuracyText =>
+      'నేను నమోదు చేసిన కంపెనీ సమాచారం ఖచ్చితమైనదని మరియు ఈ సంస్థ తరపున వ్యవహరించడానికి నాకు అధికారం ఉందని ధృవీకరిస్తున్నాను.';
+
+  @override
+  String get gsAgreeCommLink => 'ఎలక్ట్రానిక్ కమ్యూనికేషన్ సమ్మతి';
+
+  @override
+  String get gsAgreeCommText =>
+      'నా ఖాతా మరియు పన్ను ఫైలింగ్‌ల గురించి Ayanlab నుండి ఇమెయిల్‌లు, టెక్స్ట్ సందేశాలు మరియు యాప్‌లో నోటీసులు స్వీకరించడానికి అంగీకరిస్తున్నాను.';
+
+  @override
+  String get gsAgreeEsignLink => 'ఇ-సైన్ సమ్మతి';
+
+  @override
+  String get gsAgreeEsignText =>
+      'E-Sign సమ్మతిలో వివరించిన విధంగా రికార్డులను ఎలక్ట్రానిక్‌గా స్వీకరించడానికి మరియు సంతకం చేయడానికి అంగీకరిస్తున్నాను.';
+
+  @override
+  String get gsAgreementsSub =>
+      'ప్రతి పత్రాన్ని చదివి కొనసాగడానికి టిక్ చేయండి. ఐదూ టిక్ చేసినప్పుడు బటన్ తెరుచుకుంటుంది.';
+
+  @override
+  String get gsAgreementsTitle => 'చివరి దశ';
+
+  @override
+  String get gsAgreePrivacyLink => 'గోప్యతా నోటీసు';
+
+  @override
+  String get gsAgreePrivacyText =>
+      'నేను గోప్యతా నోటీసు చదివాను మరియు అందులో వివరించిన విధంగా నా వ్యక్తిగత సమాచారాన్ని ప్రాసెస్ చేయడానికి మరియు పంచుకోవడానికి అంగీకరిస్తున్నాను.';
+
+  @override
+  String get gsAgreeTermsLink => 'సేవా నిబంధనలు';
+
+  @override
+  String get gsAgreeTermsText =>
+      'నేను సేవా నిబంధనలు చదివాను మరియు అంగీకరిస్తున్నాను.';
+
+  @override
+  String get gsBack => 'వెనుకకు';
+
+  @override
+  String get gsCheckApproval => 'సంస్థ ఆమోదించబడింది';
+
+  @override
+  String get gsCheckCompany => 'కంపెనీ ప్రొఫైల్ సేవ్ చేయబడింది';
+
+  @override
+  String get gsCheckDocuments => 'అవసరమైన పత్రాలు అప్‌లోడ్ చేయబడ్డాయి';
+
+  @override
+  String get gsCheckEmail => 'ఇమెయిల్ ధృవీకరించబడింది';
+
+  @override
+  String get gsCheckMobile => 'మొబైల్ ధృవీకరించబడింది';
+
+  @override
+  String get gsCompanySub =>
+      'IRS మరియు రాష్ట్ర పత్రాల్లో ఉన్నట్లుగా మీ చట్టపరమైన వ్యాపార వివరాలను నమోదు చేయండి.';
+
+  @override
+  String get gsCompanyTitle => 'కంపెనీ సమాచారం';
+
+  @override
+  String get gsContinue => 'కొనసాగించు';
+
+  @override
+  String get gsDocOptional => 'ఐచ్ఛికం';
+
+  @override
+  String get gsDocRequired => 'అవసరం';
+
+  @override
+  String get gsDocsWebOnly =>
+      'ప్రస్తుతం పత్రాలు వెబ్ యాప్‌లో మాత్రమే అప్‌లోడ్ చేయవచ్చు.';
+
+  @override
+  String get gsDocumentsNeedCompany =>
+      'ముందుగా మీ కంపెనీ సమాచారాన్ని సేవ్ చేయండి.';
+
+  @override
+  String get gsDocumentsSub =>
+      'అవసరమైన పత్రాలను వెబ్ యాప్‌లో అప్‌లోడ్ చేసి, ఆపై సంస్థను సమీక్ష కోసం పంపండి.';
+
+  @override
+  String get gsDocumentsTitle => 'పత్రాలు & ఆమోదం';
+
+  @override
+  String get gsEinLocked => 'ఆమోదం తర్వాత EINను మార్చలేరు.';
+
+  @override
+  String get gsEntityCCorporation => 'C కార్పొరేషన్';
+
+  @override
+  String get gsEntityLLC => 'లిమిటెడ్ లయబిలిటీ కంపెనీ (LLC)';
+
+  @override
+  String get gsEntityNonprofit => 'లాభాపేక్షలేని సంస్థ';
+
+  @override
+  String get gsEntityPartnership => 'భాగస్వామ్యం';
+
+  @override
+  String get gsEntitySCorporation => 'S కార్పొరేషన్';
+
+  @override
+  String get gsEntitySoleProprietorship => 'ఏకైక యాజమాన్యం';
+
+  @override
+  String get gsErrEin => '9 అంకెల EIN నమోదు చేయండి, ఉదా. 12-3456789.';
+
+  @override
+  String get gsErrEmail => 'సరైన ఇమెయిల్ చిరునామా నమోదు చేయండి.';
+
+  @override
+  String gsErrLength(int min, int max) {
+    return '$min నుండి $max అక్షరాలు నమోదు చేయండి.';
+  }
+
+  @override
+  String get gsErrPercent => '1 నుండి 100 మధ్య పూర్తి సంఖ్యను నమోదు చేయండి.';
+
+  @override
+  String get gsErrPhone => 'సరైన 10 అంకెల US ఫోన్ నంబర్ నమోదు చేయండి.';
+
+  @override
+  String get gsErrRequired => 'ఈ ఫీల్డ్ తప్పనిసరి.';
+
+  @override
+  String get gsErrUrl => 'http:// లేదా https:// తో ప్రారంభించండి.';
+
+  @override
+  String get gsErrZip => '5 అంకెల ZIP కోడ్ లేదా ZIP+4 నమోదు చేయండి.';
+
+  @override
+  String get gsFAddress1 => 'వీధి చిరునామా';
+
+  @override
+  String get gsFAddress2 => 'సూట్ / యూనిట్ (ఐచ్ఛికం)';
+
+  @override
+  String get gsFBusinessEmail => 'వ్యాపార ఇమెయిల్ (ఐచ్ఛికం)';
+
+  @override
+  String get gsFCity => 'నగరం';
+
+  @override
+  String get gsFDba => 'DBA / ట్రేడ్ పేరు (ఐచ్ఛికం)';
+
+  @override
+  String get gsFEin => 'EIN (ఉద్యోగి గుర్తింపు సంఖ్య)';
+
+  @override
+  String get gsFEntityType => 'సంస్థ రకం';
+
+  @override
+  String get gsFIndustry => 'పరిశ్రమ (ఐచ్ఛికం)';
+
+  @override
+  String get gsFLegalName => 'చట్టపరమైన వ్యాపార పేరు';
+
+  @override
+  String get gsFOwnerName => 'పూర్తి పేరు';
+
+  @override
+  String get gsFOwnerPercent => 'యాజమాన్య శాతం';
+
+  @override
+  String get gsFOwnerTitle => 'హోదా (ఉదా. Owner, CEO లేదా Managing Member)';
+
+  @override
+  String get gsFPhone => 'వ్యాపార ఫోన్ (US)';
+
+  @override
+  String get gsFState => 'రాష్ట్రం';
+
+  @override
+  String get gsFStateFormed => 'ఏర్పాటు చేసిన రాష్ట్రం';
+
+  @override
+  String get gsFWebsite => 'వెబ్‌సైట్ (ఐచ్ఛికం)';
+
+  @override
+  String get gsFZip => 'ZIP కోడ్';
+
+  @override
+  String get gsHomeOpening =>
+      'అన్నీ ఆమోదించబడ్డాయి. యాప్‌ను మళ్లీ తెరిచినప్పుడు వర్క్‌స్పేస్ తెరుచుకుంటుంది.';
+
+  @override
+  String get gsHomeSub =>
+      'ఈ దశలను పూర్తి చేయండి. అన్ని పూర్తయ్యాక ఇతర పేజీలు తెరుచుకుంటాయి.';
+
+  @override
+  String gsHomeTitle(String name) {
+    return 'స్వాగతం, $name';
+  }
+
+  @override
+  String get gsHomeWaiting =>
+      'మీ సంస్థ ఆమోదం కోసం వేచి ఉంది. ఆమోదించిన వెంటనే మీకు ప్రవేశం లభిస్తుంది.';
+
+  @override
+  String get gsLockedHint =>
+      'ఇమెయిల్, మొబైల్ మరియు కంపెనీ ధృవీకరించబడి ఆమోదించబడినప్పుడు తెరుచుకుంటుంది';
+
+  @override
+  String get gsNavCompany => 'కంపెనీ';
+
+  @override
+  String get gsNavDocuments => 'పత్రాలు & ఆమోదం';
+
+  @override
+  String get gsNavHome => 'ప్రారంభించండి';
+
+  @override
+  String get gsNavProfile => 'ప్రొఫైల్';
+
+  @override
+  String get gsNavVerifyEmail => 'ఇమెయిల్ ధృవీకరించండి';
+
+  @override
+  String get gsNavVerifyMobile => 'మొబైల్ ధృవీకరించండి';
+
+  @override
+  String get gsNo => 'కాదు';
+
+  @override
+  String get gsOpen => 'తెరువు';
+
+  @override
+  String get gsProfileName => 'పేరు';
+
+  @override
+  String get gsProfileOrg => 'సంస్థ';
+
+  @override
+  String get gsProfileSub => 'మీ ఖాతా వివరాలు మరియు ధృవీకరణ స్థితి.';
+
+  @override
+  String get gsProfileTitle => 'ప్రొఫైల్';
+
+  @override
+  String gsReviewStatus(String status) {
+    return 'సమీక్ష స్థితి: $status';
+  }
+
+  @override
+  String get gsSaveContinue => 'సేవ్ చేసి కొనసాగించు';
+
+  @override
+  String get gsSectionAddress => 'వ్యాపార చిరునామా';
+
+  @override
+  String get gsSectionContact => 'సంప్రదింపు';
+
+  @override
+  String get gsSectionOwner => 'యజమాని లేదా సంతకందారు';
+
+  @override
+  String get gsStepAgreements => '2. ఒప్పందాలు';
+
+  @override
+  String get gsStepCompany => '1. కంపెనీ';
+
+  @override
+  String get gsSubmitReview => 'సమీక్ష కోసం పంపండి';
+
+  @override
+  String get gsVerifyEmailLabel => 'ఇమెయిల్';
+
+  @override
+  String get gsVerifyEmailSub =>
+      'మీ ఇమెయిల్‌కు పంపిన 6 అంకెల కోడ్‌ను నమోదు చేయండి.';
+
+  @override
+  String get gsVerifyMobileLabel => 'మొబైల్';
+
+  @override
+  String get gsVerifyMobileSub =>
+      'మీ మొబైల్‌కు పంపిన 6 అంకెల కోడ్‌ను నమోదు చేయండి.';
+
+  @override
+  String get gsYes => 'అవును';
+
+  @override
+  String get authEmailLabel => 'ఇమెయిల్';
 }

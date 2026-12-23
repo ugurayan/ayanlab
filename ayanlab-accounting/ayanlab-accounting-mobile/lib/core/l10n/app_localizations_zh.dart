@@ -2209,80 +2209,356 @@ class AppLocalizationsZh extends AppLocalizations {
   String get quoteFormUsdPerUnit => '美元';
 
   @override
-  String get authEmailInvalid =>
-      'Enter a valid email address, for example name@example.com.';
+  String get authEmailInvalid => '请输入有效的电子邮件地址，例如 name@example.com。';
 
   @override
-  String get authNameShort => 'Use at least 2 characters.';
+  String get authNameShort => '请至少输入 2 个字符。';
 
   @override
-  String get authPhoneInvalid => 'Enter a valid 10-digit US mobile number.';
+  String get authPhoneInvalid => '请输入有效的 10 位美国手机号码。';
 
   @override
-  String get authPasswordRules =>
-      'Password must have at least 8 characters, with an uppercase letter, a lowercase letter and a number.';
+  String get authPasswordRules => '密码至少 8 个字符，并且包含一个大写字母、一个小写字母和一个数字。';
 
   @override
-  String get authRuleLength => 'At least 8 characters';
+  String get authRuleLength => '至少 8 个字符';
 
   @override
-  String get authRuleUpper => 'One uppercase letter';
+  String get authRuleUpper => '一个大写字母';
 
   @override
-  String get authRuleLower => 'One lowercase letter';
+  String get authRuleLower => '一个小写字母';
 
   @override
-  String get authRuleDigit => 'One number';
+  String get authRuleDigit => '一个数字';
 
   @override
-  String get authVerifyTitle => 'Verify your contact details';
+  String get authVerifyTitle => '验证您的联系方式';
 
   @override
-  String get authVerifySub =>
-      'We send a 6-digit code to your email and to your mobile. Enter each code to continue.';
+  String get authVerifySub => '我们会向您的邮箱和手机发送 6 位验证码。请输入每个验证码以继续。';
 
   @override
-  String get authVerifyEmailLabel => 'Email';
+  String get authVerifyEmailLabel => '邮箱';
 
   @override
-  String get authVerifySmsLabel => 'Mobile';
+  String get authVerifySmsLabel => '手机';
 
   @override
-  String get authVerifySendEmail => 'Send email code';
+  String get authVerifySendEmail => '发送邮件验证码';
 
   @override
-  String get authVerifySendSms => 'Send SMS code';
+  String get authVerifySendSms => '发送短信验证码';
 
   @override
-  String get authVerifyResend => 'Send a new code';
+  String get authVerifyResend => '重新发送验证码';
 
   @override
-  String get authVerifyCode => '6-digit code';
+  String get authVerifyCode => '6 位验证码';
 
   @override
-  String get authVerifyConfirm => 'Verify';
+  String get authVerifyConfirm => '验证';
 
   @override
-  String get authVerifySent => 'Code sent. It expires in 10 minutes.';
+  String get authVerifySent => '验证码已发送，10 分钟内有效。';
 
   @override
-  String get authVerifyNotDelivered =>
-      'We could not deliver the code right now. Try again in a few minutes.';
+  String get authVerifyNotDelivered => '暂时无法发送验证码，请几分钟后重试。';
 
   @override
-  String get authVerifyWrongCode =>
-      'The code is wrong or has expired. Request a new one.';
+  String get authVerifyWrongCode => '验证码错误或已过期，请重新获取。';
 
   @override
-  String get authVerifyDone => 'Verified';
+  String get authVerifyDone => '已验证';
 
   @override
-  String get authVerifyContinue => 'Continue';
+  String get authVerifyContinue => '继续';
 
   @override
-  String get authVerifyNeedBoth =>
-      'Verify both your email and mobile to continue.';
+  String get authVerifyNeedBoth => '请验证邮箱和手机后继续。';
 
   @override
-  String get authRuleMatch => 'Passwords match';
+  String get authEmailTaken => '该邮箱已注册账户，请直接登录。';
+
+  @override
+  String get authMobileTaken => '该手机号已注册账户，请直接登录。';
+
+  @override
+  String get authCheckFailed => '暂时无法检查，请离开该输入框后重试。';
+
+  @override
+  String get authRuleMatch => '两次密码一致';
+
+  @override
+  String get gsAgreeAccuracyText => '我确认所填写的公司信息准确无误，并且我有权代表该机构行事。';
+
+  @override
+  String get gsAgreeCommLink => '电子通信同意';
+
+  @override
+  String get gsAgreeCommText => '我同意接收 Ayanlab 发送的有关我的账户和税务申报的电子邮件、短信及应用内通知。';
+
+  @override
+  String get gsAgreeEsignLink => '电子签名同意';
+
+  @override
+  String get gsAgreeEsignText => '我同意按《电子签名同意书》所述以电子方式接收并签署记录。';
+
+  @override
+  String get gsAgreementsSub => '请阅读每份文件并勾选以继续。五项全部勾选后按钮才会启用。';
+
+  @override
+  String get gsAgreementsTitle => '最后一步';
+
+  @override
+  String get gsAgreePrivacyLink => '隐私通知';
+
+  @override
+  String get gsAgreePrivacyText => '我已阅读《隐私通知》，同意其中所述的个人信息处理和共享方式。';
+
+  @override
+  String get gsAgreeTermsLink => '服务条款';
+
+  @override
+  String get gsAgreeTermsText => '我已阅读并接受《服务条款》。';
+
+  @override
+  String get gsBack => '返回';
+
+  @override
+  String get gsCheckApproval => '机构已获批';
+
+  @override
+  String get gsCheckCompany => '公司资料已保存';
+
+  @override
+  String get gsCheckDocuments => '必需文件已上传';
+
+  @override
+  String get gsCheckEmail => '邮箱已验证';
+
+  @override
+  String get gsCheckMobile => '手机已验证';
+
+  @override
+  String get gsCompanySub => '请按照 IRS 和州政府文件上的内容填写您的法定企业信息。';
+
+  @override
+  String get gsCompanyTitle => '公司信息';
+
+  @override
+  String get gsContinue => '继续';
+
+  @override
+  String get gsDocOptional => '选填';
+
+  @override
+  String get gsDocRequired => '必填';
+
+  @override
+  String get gsDocsWebOnly => '目前文件只能在网页应用中上传。';
+
+  @override
+  String get gsDocumentsNeedCompany => '请先保存公司信息。';
+
+  @override
+  String get gsDocumentsSub => '请在网页应用中上传必需文件，然后提交机构以供审核。';
+
+  @override
+  String get gsDocumentsTitle => '文件与审批';
+
+  @override
+  String get gsEinLocked => '审批后无法更改 EIN。';
+
+  @override
+  String get gsEntityCCorporation => 'C 类公司';
+
+  @override
+  String get gsEntityLLC => '有限责任公司 (LLC)';
+
+  @override
+  String get gsEntityNonprofit => '非营利组织';
+
+  @override
+  String get gsEntityPartnership => '合伙企业';
+
+  @override
+  String get gsEntitySCorporation => 'S 类公司';
+
+  @override
+  String get gsEntitySoleProprietorship => '个人独资企业';
+
+  @override
+  String get gsErrEin => '请输入 9 位 EIN，例如 12-3456789。';
+
+  @override
+  String get gsErrEmail => '请输入有效的邮箱地址。';
+
+  @override
+  String gsErrLength(int min, int max) {
+    return '请输入 $min 至 $max 个字符。';
+  }
+
+  @override
+  String get gsErrPercent => '请输入 1 至 100 之间的整数。';
+
+  @override
+  String get gsErrPhone => '请输入有效的 10 位美国手机号码。';
+
+  @override
+  String get gsErrRequired => '此项为必填。';
+
+  @override
+  String get gsErrUrl => '请以 http:// 或 https:// 开头。';
+
+  @override
+  String get gsErrZip => '请输入 5 位邮政编码或 ZIP+4。';
+
+  @override
+  String get gsFAddress1 => '街道地址';
+
+  @override
+  String get gsFAddress2 => '房间 / 单元（选填）';
+
+  @override
+  String get gsFBusinessEmail => '企业邮箱（选填）';
+
+  @override
+  String get gsFCity => '城市';
+
+  @override
+  String get gsFDba => 'DBA / 商号（选填）';
+
+  @override
+  String get gsFEin => 'EIN（雇主识别号）';
+
+  @override
+  String get gsFEntityType => '实体类型';
+
+  @override
+  String get gsFIndustry => '行业（选填）';
+
+  @override
+  String get gsFLegalName => '企业法定名称';
+
+  @override
+  String get gsFOwnerName => '全名';
+
+  @override
+  String get gsFOwnerPercent => '持股比例';
+
+  @override
+  String get gsFOwnerTitle => '职务（例如 Owner、CEO 或 Managing Member）';
+
+  @override
+  String get gsFPhone => '企业电话（美国）';
+
+  @override
+  String get gsFState => '州';
+
+  @override
+  String get gsFStateFormed => '成立州';
+
+  @override
+  String get gsFWebsite => '网站（选填）';
+
+  @override
+  String get gsFZip => '邮政编码';
+
+  @override
+  String get gsHomeOpening => '所有事项已获批。下次打开应用时将进入工作区。';
+
+  @override
+  String get gsHomeSub => '请完成以下步骤。全部完成后将打开其他页面。';
+
+  @override
+  String gsHomeTitle(String name) {
+    return '欢迎，$name';
+  }
+
+  @override
+  String get gsHomeWaiting => '您的机构正在等待审批。获批后即可获得访问权限。';
+
+  @override
+  String get gsLockedHint => '邮箱、手机和公司验证并获批后将打开';
+
+  @override
+  String get gsNavCompany => '公司';
+
+  @override
+  String get gsNavDocuments => '文件与审批';
+
+  @override
+  String get gsNavHome => '开始使用';
+
+  @override
+  String get gsNavProfile => '个人资料';
+
+  @override
+  String get gsNavVerifyEmail => '验证邮箱';
+
+  @override
+  String get gsNavVerifyMobile => '验证手机';
+
+  @override
+  String get gsNo => '否';
+
+  @override
+  String get gsOpen => '打开';
+
+  @override
+  String get gsProfileName => '姓名';
+
+  @override
+  String get gsProfileOrg => '机构';
+
+  @override
+  String get gsProfileSub => '您的账户详情和验证状态。';
+
+  @override
+  String get gsProfileTitle => '个人资料';
+
+  @override
+  String gsReviewStatus(String status) {
+    return '审核状态：$status';
+  }
+
+  @override
+  String get gsSaveContinue => '保存并继续';
+
+  @override
+  String get gsSectionAddress => '营业地址';
+
+  @override
+  String get gsSectionContact => '联系方式';
+
+  @override
+  String get gsSectionOwner => '所有人或签署人';
+
+  @override
+  String get gsStepAgreements => '2. 协议';
+
+  @override
+  String get gsStepCompany => '1. 公司';
+
+  @override
+  String get gsSubmitReview => '提交审核';
+
+  @override
+  String get gsVerifyEmailLabel => '邮箱';
+
+  @override
+  String get gsVerifyEmailSub => '请输入我们发送到您邮箱的 6 位验证码。';
+
+  @override
+  String get gsVerifyMobileLabel => '手机';
+
+  @override
+  String get gsVerifyMobileSub => '请输入我们发送到您手机的 6 位验证码。';
+
+  @override
+  String get gsYes => '是';
+
+  @override
+  String get authEmailLabel => '邮箱';
 }
