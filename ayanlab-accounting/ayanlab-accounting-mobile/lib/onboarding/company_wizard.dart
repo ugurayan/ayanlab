@@ -381,7 +381,8 @@ class _CompanyWizardState extends State<CompanyWizard> {
             orgId,
             _profileBody(edit: false),
           );
-        } else if (admin != null && !admin.profileComplete) {
+        } else if (admin != null) {
+          // Saving the profile also records the agreements on the admin's link.
           await widget.auth.saveCompanyProfile(
             widget.session,
             admin.orgId,
@@ -392,7 +393,10 @@ class _CompanyWizardState extends State<CompanyWizard> {
         final joinOrg = _joinOrg;
         if (admin == null && _path == 'join' && joinOrg != null) {
           final link = statuses.where((s) => s.orgId == joinOrg.id).firstOrNull;
-          if (link == null || link.membershipStatus == 'REQUESTED') {
+          if (link == null ||
+              (!link.agreementsAccepted &&
+                  (link.membershipStatus == 'REQUESTED' ||
+                      link.membershipStatus == 'ACTIVE'))) {
             await widget.auth.requestJoin(widget.session, joinOrg.id, {
               'termsAccepted': _terms,
               'privacyAccepted': _privacy,

@@ -39,6 +39,7 @@ class OrgStatus {
     required this.profileComplete,
     this.role,
     this.membershipStatus,
+    this.agreementsAccepted = false,
   });
 
   factory OrgStatus.fromJson(Map<String, dynamic> j) => OrgStatus(
@@ -52,6 +53,7 @@ class OrgStatus {
     ],
     profileComplete: j['profileComplete'] == true,
     membershipStatus: j['membershipStatus'] as String?,
+    agreementsAccepted: j['agreementsAccepted'] == true,
   );
 
   final String orgId;
@@ -66,6 +68,9 @@ class OrgStatus {
 
   /// REQUESTED while waiting for an admin, ACTIVE once approved.
   final String? membershipStatus;
+
+  /// True once the user accepted the sign-up agreements through this link.
+  final bool agreementsAccepted;
 
   bool get isAdmin => role == 'ORGANIZATION_ADMIN';
 }
