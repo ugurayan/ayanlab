@@ -23,7 +23,6 @@ import com.ayanlab.core.repository.OrganizationMembershipRepository;
 import com.ayanlab.core.repository.OrganizationRepository;
 import com.ayanlab.core.repository.OrganizationVerificationEventRepository;
 import com.ayanlab.core.repository.OrganizationUserRepository;
-import com.ayanlab.core.repository.UserRepository;
 import com.ayanlab.core.repository.OrganizationVerificationRepository;
 import com.ayanlab.core.repository.UserProfileRepository;
 import lombok.RequiredArgsConstructor;
@@ -51,7 +50,6 @@ public class OrganizationOnboardingService {
     public static final String DOCUMENT_ENTITY = "ORGANIZATION_DOCUMENT";
 
     private final OrganizationRepository organizations;
-    private final UserRepository users;
     private final OrganizationMembershipRepository memberships;
     private final OrganizationVerificationRepository verifications;
     private final OrganizationVerificationEventRepository events;
@@ -97,27 +95,41 @@ public class OrganizationOnboardingService {
                 .toList();
     }
 
-    /** Records the user's acceptance of the sign-up agreements. Refused unless all five are true. */
-    @Transactional
-    public Instant acceptAgreements(UUID userId, boolean terms, boolean privacy, boolean eSign,
-                                    boolean communications, boolean accuracy) {
-        OrganizationProfileRules.requireAgreements(terms, privacy, eSign, communications, accuracy);
-        var user = users.findById(userId)
-                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
-        var now = Instant.now();
-        user.setAgreementsAcceptedAt(now);
-        users.save(user);
-        return now;
+    /** The five sign-up acceptances, as sent by the client. */
+    public record Agreements(boolean termsAccepted, boolean privacyAccepted, boolean eSignAccepted,
+                             boolean communicationsAccepted, boolean accuracyCertified) {}
+
+    /** True once the user accepted the sign-up agreements through any of their links (join request or organisation profile). */
+    @Transactional(readOnly = true)
+    public boolean hasAcceptedAgreements(UUID userId) {
+        return memberships.existsByUserIdAndAgreementsAcceptedAtIsNotNull(userId);
     }
 
-    /** A user asks to join an approved organisation. Refused if any link already exists for that user. */
+    /**
+     * A user asks to join an approved organisation. The agreements, when sent, are checked and stored on the link.
+     * A join request that is still waiting may be sent again with agreements to record them; any other existing link is refused.
+     */
     @Transactional
-    public OrganizationMembership requestJoin(UUID userId, UUID orgId, UUID appId, String message) {
+    public OrganizationMembership requestJoin(UUID userId, UUID orgId, UUID appId, String message, Agreements agreements) {
         requireApproved(orgId);
-        if (memberships.findByUserIdAndOrgId(userId, orgId).isPresent()) {
+        Instant agreedAt = null;
+        if (agreements != null) {
+            OrganizationProfileRules.requireAgreements(agreements.termsAccepted(), agreements.privacyAccepted(),
+                    agreements.eSignAccepted(), agreements.communicationsAccepted(), agreements.accuracyCertified());
+            agreedAt = Instant.now();
+        }
+        var existing = memberships.findByUserIdAndOrgId(userId, orgId);
+        if (existing.isPresent()) {
+            var m = existing.get();
+            if (agreedAt != null && m.getStatus() == MembershipStatus.REQUESTED) {
+                m.setAgreementsAcceptedAt(agreedAt);
+                return memberships.save(m);
+            }
             throw new ConflictException("A membership or join request already exists for this organisation");
         }
-        return memberships.save(newMembership(userId, orgId, appId, MembershipStatus.REQUESTED, MembershipRole.MEMBER, message));
+        var m = newMembership(userId, orgId, appId, MembershipStatus.REQUESTED, MembershipRole.MEMBER, message);
+        m.setAgreementsAcceptedAt(agreedAt);
+        return memberships.save(m);
     }
 
     /** Join requests waiting for this organisation's admins. */
@@ -192,7 +204,15 @@ public class OrganizationOnboardingService {
         org.setAccuracyCertifiedAt(now);
         org.setAcceptedByUserId(actorId);
         org.setProfileCompletedAt(now);
-        return organizations.save(org);
+        var saved = organizations.save(org);
+        // The admin who saved the profile accepted the agreements through their own link to this organisation.
+        if (actorId != null) {
+            memberships.findByUserIdAndOrgId(actorId, orgId).ifPresent(m -> {
+                m.setAgreementsAcceptedAt(now);
+                memberships.save(m);
+            });
+        }
+        return saved;
     }
 
     /** The company profile for an organisation admin. */

@@ -53,6 +53,7 @@ public class AuthController extends BaseController {
     private final IUserService userService;
     private final IProfileService profileService;
     private final IAuthorizationResolverService authorizationResolverService;
+    private final com.ayanlab.core.service.onboarding.OrganizationOnboardingService onboarding;
 
     @GetMapping("/apps/catalog")
     public ResponseEntity<ApiResponse<java.util.List<AppCatalogEntry>>> appCatalog(
@@ -335,7 +336,7 @@ public class AuthController extends BaseController {
                     .authorization(authorizationResolverService.resolveForCurrentProfile(ctx))
                     .emailVerified(user != null && Boolean.TRUE.equals(user.getIsEmailVerified()))
                     .mobileVerified(user != null && Boolean.TRUE.equals(user.getIsMobileVerified()))
-                    .agreementsAccepted(user != null && user.getAgreementsAcceptedAt() != null)
+                    .agreementsAccepted(user != null && onboarding.hasAcceptedAgreements(user.getId()))
                     .build();
             return okBody(data, ctx);
         } catch (Exception e) {

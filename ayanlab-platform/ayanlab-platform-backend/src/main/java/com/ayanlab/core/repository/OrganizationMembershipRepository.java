@@ -20,4 +20,5 @@ public interface OrganizationMembershipRepository extends JpaRepository<Organiza
     List<OrganizationMembership> findByOrgIdAndStatus(UUID orgId, MembershipStatus status);
     List<OrganizationMembership> findByUserIdAndStatus(UUID userId, MembershipStatus status);
     List<OrganizationMembership> findByUserId(UUID userId);
+    boolean existsByUserIdAndAgreementsAcceptedAtIsNotNull(UUID userId);
 }

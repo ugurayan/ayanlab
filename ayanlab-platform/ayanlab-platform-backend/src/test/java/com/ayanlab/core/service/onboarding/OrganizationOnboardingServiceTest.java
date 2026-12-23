@@ -12,6 +12,7 @@ import com.ayanlab.core.enums.MembershipStatus;
 import com.ayanlab.core.enums.OrganizationDecision;
 import com.ayanlab.core.enums.OrganizationVerificationStatus;
 import com.ayanlab.core.enums.ProfileTenancyEnum;
+import com.ayanlab.core.exception.BadRequestException;
 import com.ayanlab.core.exception.ConflictException;
 import com.ayanlab.core.exception.ForbiddenException;
 import com.ayanlab.core.repository.CloudFileRepository;
@@ -82,6 +83,8 @@ class OrganizationOnboardingServiceTest {
                 .filter(m -> m.getOrgId().equals(i.getArgument(0)) && m.getStatus() == i.getArgument(1)).toList());
         when(memberRepo.findByUserId(any())).thenAnswer(i -> memberStore.values().stream()
                 .filter(m -> m.getUserId().equals(i.getArgument(0))).toList());
+        when(memberRepo.existsByUserIdAndAgreementsAcceptedAtIsNotNull(any())).thenAnswer(i -> memberStore.values().stream()
+                .anyMatch(m -> m.getUserId().equals(i.getArgument(0)) && m.getAgreementsAcceptedAt() != null));
         when(memberRepo.save(any())).thenAnswer(i -> {
             OrganizationMembership m = i.getArgument(0);
             memberStore.put(m.getUserId() + ":" + m.getOrgId(), m);
@@ -186,13 +189,13 @@ class OrganizationOnboardingServiceTest {
     @Test
     void joinRequestToUnapprovedOrganisationIsRefused() {
         var org = createOrg();
-        assertThrows(ConflictException.class, () -> service.requestJoin(user, org.getId(), app, "hi"));
+        assertThrows(ConflictException.class, () -> service.requestJoin(user, org.getId(), app, "hi", null));
     }
 
     @Test
     void joinFlowGivesAccessOnlyWhenMemberAndOrganisationBothApproved() {
         var org = approvedOrg();
-        service.requestJoin(user, org.getId(), app, "hello");
+        service.requestJoin(user, org.getId(), app, "hello", null);
         assertFalse(service.hasAccess(user, org.getId()), "requested is not access");
 
         service.decideJoin(org.getId(), user, true, admin, false);
@@ -205,7 +208,7 @@ class OrganizationOnboardingServiceTest {
     @Test
     void onlyOrganisationAdminsOrPlatformApproversDecideJoins() {
         var org = approvedOrg();
-        service.requestJoin(user, org.getId(), app, null);
+        service.requestJoin(user, org.getId(), app, null, null);
         var stranger = UUID.randomUUID();
         assertThrows(ForbiddenException.class, () -> service.decideJoin(org.getId(), user, true, stranger, false));
         assertThrows(ForbiddenException.class, () -> service.listJoinRequests(org.getId(), user, false));
@@ -214,9 +217,34 @@ class OrganizationOnboardingServiceTest {
     }
 
     @Test
+    void joinWithAgreementsStoresThemOnTheLink() {
+        var org = approvedOrg();
+        var all = new OrganizationOnboardingService.Agreements(true, true, true, true, true);
+        var m = service.requestJoin(user, org.getId(), app, null, all);
+        assertNotNull(m.getAgreementsAcceptedAt());
+        assertTrue(service.hasAcceptedAgreements(user));
+    }
+
+    @Test
+    void joinWithPartialAgreementsIsRefusedAndStoresNothing() {
+        var org = approvedOrg();
+        var partial = new OrganizationOnboardingService.Agreements(true, true, true, true, false);
+        assertThrows(BadRequestException.class, () -> service.requestJoin(user, org.getId(), app, null, partial));
+        assertFalse(service.hasAcceptedAgreements(user));
+    }
+
+    @Test
+    void joinWithoutAgreementsLeavesTheFlagUnset() {
+        var org = approvedOrg();
+        var m = service.requestJoin(user, org.getId(), app, null, null);
+        assertNull(m.getAgreementsAcceptedAt());
+        assertFalse(service.hasAcceptedAgreements(user));
+    }
+
+    @Test
     void rejectedJoinNeverBecomesActive() {
         var org = approvedOrg();
-        service.requestJoin(user, org.getId(), app, null);
+        service.requestJoin(user, org.getId(), app, null, null);
         service.decideJoin(org.getId(), user, false, admin, false);
         assertThrows(ConflictException.class, () -> service.decideJoin(org.getId(), user, true, admin, false));
         assertFalse(service.hasAccess(user, org.getId()));
@@ -225,7 +253,7 @@ class OrganizationOnboardingServiceTest {
     @Test
     void suspendedMemberLosesAccess() {
         var org = approvedOrg();
-        service.requestJoin(user, org.getId(), app, null);
+        service.requestJoin(user, org.getId(), app, null, null);
         service.decideJoin(org.getId(), user, true, admin, false);
         assertTrue(service.hasAccess(user, org.getId()));
         service.suspend(org.getId(), user, admin, false);
@@ -276,7 +304,7 @@ class OrganizationOnboardingServiceTest {
     @Test
     void myStatusShowsWhetherAccessIsAllowed() {
         var org = approvedOrg();
-        service.requestJoin(user, org.getId(), app, null);
+        service.requestJoin(user, org.getId(), app, null, null);
         var pending = service.myStatus(user).get(0);
         assertEquals(MembershipStatus.REQUESTED, pending.membershipStatus());
         assertFalse(pending.accessAllowed());

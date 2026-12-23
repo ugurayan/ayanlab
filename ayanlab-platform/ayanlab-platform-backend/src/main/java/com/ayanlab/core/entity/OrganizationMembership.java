@@ -49,4 +49,8 @@ public class OrganizationMembership extends BaseEntity {
 
     @Column(name = "decidedAt")
     private Instant decidedAt;
+
+    /** When the user accepted the sign-up agreements through this link (join request or organisation profile). */
+    @Column(name = "agreementsAcceptedAt")
+    private Instant agreementsAcceptedAt;
 }

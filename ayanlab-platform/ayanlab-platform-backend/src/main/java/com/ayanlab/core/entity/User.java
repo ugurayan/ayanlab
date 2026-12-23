@@ -179,11 +179,6 @@ public class User extends BaseEntity {
     @Column(name = "passwordResetExpiration")
     private Instant passwordResetExpiration;
 
-    // Set once the user accepted the onboarding agreements (terms, privacy, e-sign, communications, accuracy).
-    @JsonProperty("agreementsAcceptedAt")
-    @Column(name = "agreementsAcceptedAt")
-    private Instant agreementsAcceptedAt;
-
     public String getFullName() {
         return firstName + " " + lastName;
     }

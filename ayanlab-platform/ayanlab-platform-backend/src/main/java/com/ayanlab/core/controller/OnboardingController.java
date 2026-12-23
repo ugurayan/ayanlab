@@ -44,10 +44,10 @@ public class OnboardingController extends BaseController {
     private final OrganizationOnboardingService onboarding;
 
     public record CreateOrganizationRequest(@NotBlank String name, String code, String description, UUID appId) {}
-    public record JoinRequestBody(UUID appId, String message) {}
+    /** Agreement flags are optional: clients that do not send them still join, and the link has no agreement stamp. */
+    public record JoinRequestBody(UUID appId, String message, Boolean termsAccepted, Boolean privacyAccepted,
+                                  Boolean eSignAccepted, Boolean communicationsAccepted, Boolean accuracyCertified) {}
     public record JoinDecisionBody(boolean approve) {}
-    public record AgreementsBody(boolean termsAccepted, boolean privacyAccepted, boolean eSignAccepted,
-                                 boolean communicationsAccepted, boolean accuracyCertified) {}
 
     // Consumers: ayanlab-accounting-ui (src/platform.ts), ayanlab-accounting-mobile (lib/auth/platform_auth.dart). Other apps (HRM, PMS, CRM, comm, booking) do not call /core/api/onboarding.
     @GetMapping(value = "/me", produces = MediaType.APPLICATION_JSON_VALUE)
@@ -92,22 +92,6 @@ public class OnboardingController extends BaseController {
     }
 
     // Consumers: ayanlab-accounting-ui (src/platform.ts), ayanlab-accounting-mobile (lib/auth/platform_auth.dart). Other apps (HRM, PMS, CRM, comm, booking) do not call /core/api/onboarding.
-    @PostMapping(value = "/agreements", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<ApiResponse<Map<String, Object>>> acceptAgreements(
-            @RequestBody AgreementsBody body,
-            @ClientHeaders ClientHeadersPayload headers) {
-        var call = tracedCall(log, "onboarding-accept-agreements", "POST", "/core/api/onboarding/agreements", headers, body, null);
-        try {
-            var at = onboarding.acceptAgreements(AppSecurityContext.currentUserId(), body.termsAccepted(),
-                    body.privacyAccepted(), body.eSignAccepted(), body.communicationsAccepted(), body.accuracyCertified());
-            return ok(Map.of("agreementsAcceptedAt", at), call.context());
-        } catch (Exception e) {
-            call.trace().error(e);
-            throw e;
-        }
-    }
-
-    // Consumers: ayanlab-accounting-ui (src/platform.ts), ayanlab-accounting-mobile (lib/auth/platform_auth.dart). Other apps (HRM, PMS, CRM, comm, booking) do not call /core/api/onboarding.
     @PostMapping(value = "/organizations", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<ApiResponse<Organization>> create(
             @Valid @RequestBody CreateOrganizationRequest body,
@@ -132,7 +116,7 @@ public class OnboardingController extends BaseController {
         var call = tracedCall(log, "onboarding-request-join", "POST", "/core/api/onboarding/organizations/" + orgId + "/join-requests", headers, body, null);
         try {
             var m = onboarding.requestJoin(AppSecurityContext.currentUserId(), orgId,
-                    body == null ? null : body.appId(), body == null ? null : body.message());
+                    body == null ? null : body.appId(), body == null ? null : body.message(), agreementsOf(body));
             return createdBody(m, "Join request sent", call.context());
         } catch (Exception e) {
             call.trace().error(e);
@@ -210,6 +194,17 @@ public class OnboardingController extends BaseController {
             call.trace().error(e);
             throw e;
         }
+    }
+
+    /** Null when the client sent no agreement flags. Otherwise all five flags, where a missing flag counts as refused. */
+    static OrganizationOnboardingService.Agreements agreementsOf(JoinRequestBody body) {
+        if (body == null || (body.termsAccepted() == null && body.privacyAccepted() == null && body.eSignAccepted() == null
+                && body.communicationsAccepted() == null && body.accuracyCertified() == null)) {
+            return null;
+        }
+        return new OrganizationOnboardingService.Agreements(Boolean.TRUE.equals(body.termsAccepted()),
+                Boolean.TRUE.equals(body.privacyAccepted()), Boolean.TRUE.equals(body.eSignAccepted()),
+                Boolean.TRUE.equals(body.communicationsAccepted()), Boolean.TRUE.equals(body.accuracyCertified()));
     }
 
     static boolean isPlatformAdmin() {
