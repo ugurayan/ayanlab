@@ -8,6 +8,7 @@ import { EntityCrudPage } from "./pages/EntityCrudPage";
 import { ForgotPasswordPage } from "./pages/ForgotPasswordPage";
 import { HomePage } from "./pages/HomePage";
 import { LoginPage } from "./pages/LoginPage";
+import { OnboardingApprovalsPage } from "./pages/OnboardingApprovalsPage";
 import { ProfilePage } from "./pages/ProfilePage";
 import { RegisterPage } from "./pages/RegisterPage";
 
@@ -29,6 +30,7 @@ export default function App() {
           >
             <Route path="/" element={<HomePage />} />
             <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/approvals/onboarding" element={<OnboardingApprovalsPage />} />
             <Route path="/entities/:entityId" element={<EntityCrudPage />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />

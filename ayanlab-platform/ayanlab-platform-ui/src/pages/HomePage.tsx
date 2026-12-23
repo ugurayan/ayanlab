@@ -28,6 +28,9 @@ export function HomePage() {
           <p className="muted">{t("home.subtitle")}</p>
         </div>
       </header>
+      {canAccess(me, "core:organizations:manage") && (
+        <p><Link to="/approvals/onboarding">{t("onboarding.approvals_title")}</Link></p>
+      )}
       <div className="card-grid">
         {featured.map((e) => (
           <Link key={e.id} to={`/entities/${e.id}`} className="card card-link">
