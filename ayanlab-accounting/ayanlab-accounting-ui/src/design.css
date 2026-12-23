@@ -6,13 +6,13 @@
 
 :root {
   /* colour */
-  --ds-paper: #f7f4ec;        /* warm off-white page */
-  --ds-surface: #fcfbf7;      /* cards, panels, dialogs */
-  --ds-ink: #1f2623;          /* primary text */
-  --ds-ink-2: #5a625e;        /* secondary text */
-  --ds-ink-3: #8b928d;        /* tertiary, hints */
-  --ds-line: #e4dfd2;         /* row rules */
-  --ds-line-2: #cdc6b5;       /* section rules, inputs */
+  --ds-paper: #f4f6f9;        /* cool light grey page */
+  --ds-surface: #ffffff;      /* cards, panels, dialogs */
+  --ds-ink: #1d2636;          /* primary text */
+  --ds-ink-2: #475467;        /* secondary text */
+  --ds-ink-3: #7a8599;        /* tertiary, hints */
+  --ds-line: #e3e7ee;         /* row rules */
+  --ds-line-2: #cfd6e2;       /* section rules, inputs */
   --ds-pine: #1f4a3c;         /* the one accent */
   --ds-pine-ink: #173a2f;     /* accent text on tint */
   --ds-pine-tint: #e6eee9;
@@ -170,6 +170,24 @@
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+/* account block at the foot of the menu */
+.shell.ds-shell .sidebar-account {
+  margin-top: auto;
+  padding-top: var(--ds-s3);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: grid;
+  gap: 2px;
+}
+.shell.ds-shell .sidebar-signout { color: #9fb0cc; }
+/* top bar: deep navy strip, same as the menu */
+.shell.ds-shell .topbar {
+  background: #13213a;
+  color: #e8edf6;
+  border-radius: var(--ds-radius);
+  padding: var(--ds-s2) var(--ds-s3);
+}
+.shell.ds-shell .topbar .crumb,
+.shell.ds-shell .topbar .crumb-sep { color: #d3dbea; }
 .ds-section-actions { display: flex; align-items: center; gap: var(--ds-s2); flex-wrap: wrap; }
 
 .ds-row-actions { opacity: 0; transition: opacity var(--ds-dur) var(--ds-ease); }

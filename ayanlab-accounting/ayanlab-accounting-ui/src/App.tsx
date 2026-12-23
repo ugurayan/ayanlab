@@ -129,7 +129,6 @@ const TAB_PERMISSION: Record<Tab, string> = {
 };
 /** Sol menü: açılır-kapanır gruplar. Tek öğeli kayıtlar (label yok) düz listelenir. */
 const NAV_SECTIONS: { key: string; label?: string; icon?: IconName; tabs: Tab[] }[] = [
-  { key: 'profile', tabs: ['profile'] },
   { key: 'dashboard', tabs: ['dashboard'] },
   { key: 'sales', label: 'nav.group_sales', icon: 'sales',
     tabs: ['invoices', 'quotes', 'customers', 'templates', 'sales-report', 'collections-report', 'income-report'] },
@@ -326,6 +325,24 @@ function Workspace({ grants, ready, me, onChanged, onLogout }: {
             </div>
           );
         })}
+        <div className="sidebar-account">
+          <button type="button" className={tab === 'profile' ? 'nav active' : 'nav'}
+            aria-current={tab === 'profile' ? 'page' : undefined} onClick={() => setTab('profile')}>
+            <Icon name="badge" />
+            <span>{t('profile.nav')}</span>
+          </button>
+          <button type="button" className="nav"
+            onClick={() => {
+              setTab('profile');
+              window.setTimeout(() => document.getElementById('ds-company')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 0);
+            }}>
+            <Icon name="bank" />
+            <span>{t('profile.organization')}</span>
+          </button>
+          <button type="button" className="nav sidebar-signout" onClick={onLogout}>
+            <span>{t('nav.logout')}</span>
+          </button>
+        </div>
       </aside>
       <main className="content">
         <header className="topbar">
@@ -339,10 +356,11 @@ function Workspace({ grants, ready, me, onChanged, onLogout }: {
           <LanguageSelect className="lang-select light" />
           <ThemeToggle />
           <FullscreenButton />
-          <button type="button" className="logout-btn" onClick={onLogout}>{t('nav.logout')}</button>
         </header>
         {error && (
-          <button type="button" className="error" role="alert" onClick={() => setError(null)}>{error}</button>
+          <button type="button" className="error" role="alert" onClick={() => setError(null)}>
+            {/missing permission/i.test(error) ? t('common.no_access') : error}
+          </button>
         )}
         {gated && <ProfileGate onOpenProfile={() => setTab('profile')} />}
         {tab === 'profile' && <ProfilePage me={me} onChanged={onChanged} onLogout={onLogout} />}

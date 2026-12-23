@@ -977,5 +977,7 @@
   "profile.gate_title": "Your profile is not approved yet",
   "profile.gate_body": "Pages open once your email, mobile and company are approved. You can already see every section in the menu.",
   "profile.gate_next": "Next step: complete your profile.",
-  "profile.gate_link": "Go to your profile"
+  "profile.gate_link": "Go to your profile",
+  "profile.organization": "Organization",
+  "common.no_access": "You do not have access to this section."
 }

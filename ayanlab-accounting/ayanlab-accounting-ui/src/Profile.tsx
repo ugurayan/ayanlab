@@ -205,6 +205,7 @@ export function ProfilePage({ me, onChanged, onLogout }: { me: MeInfo; onChanged
 
           {admin && (
             <Section
+              id="ds-company"
               title={t('profile.section_company')}
               note={t('profile.section_company_note')}
               aside={
@@ -314,9 +315,9 @@ export function ProfileGate({ onOpenProfile }: { onOpenProfile: () => void }) {
 
 // ----- building blocks -----
 
-function Section({ title, note, aside, children }: { title: string; note?: string; aside?: ReactNode; children: ReactNode }) {
+function Section({ id, title, note, aside, children }: { id?: string; title: string; note?: string; aside?: ReactNode; children: ReactNode }) {
   return (
-    <section className="ds-section">
+    <section className="ds-section" id={id}>
       <div className="ds-section-head">
         <h2 className="ds-section-title">{title}</h2>
         {aside}
