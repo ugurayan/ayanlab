@@ -388,20 +388,20 @@ class _CompanyWizardState extends State<CompanyWizard> {
             _profileBody(edit: false),
           );
         }
+        // The join request carries the agreements. A request still waiting may be sent again to record them.
         final joinOrg = _joinOrg;
-        if (admin == null &&
-            _path == 'join' &&
-            joinOrg != null &&
-            !statuses.any((s) => s.orgId == joinOrg.id)) {
-          await widget.auth.requestJoin(widget.session, joinOrg.id);
+        if (admin == null && _path == 'join' && joinOrg != null) {
+          final link = statuses.where((s) => s.orgId == joinOrg.id).firstOrNull;
+          if (link == null || link.membershipStatus == 'REQUESTED') {
+            await widget.auth.requestJoin(widget.session, joinOrg.id, {
+              'termsAccepted': _terms,
+              'privacyAccepted': _privacy,
+              'eSignAccepted': _esign,
+              'communicationsAccepted': _comm,
+              'accuracyCertified': _accuracy,
+            });
+          }
         }
-        await widget.auth.acceptAgreements(widget.session, {
-          'termsAccepted': _terms,
-          'privacyAccepted': _privacy,
-          'eSignAccepted': _esign,
-          'communicationsAccepted': _comm,
-          'accuracyCertified': _accuracy,
-        });
         await _prefs?.remove(_draftKey);
       }
       if (mounted) widget.onSaved();

@@ -17,13 +17,22 @@ class AuthException implements Exception {
 
 /// Platform token'ı. Kimlik platformda; uygulama yalnızca token'ı saklar.
 class AuthSession {
-  const AuthSession({required this.accessToken, required this.email, this.refreshToken});
+  const AuthSession({
+    required this.accessToken,
+    required this.email,
+    this.refreshToken,
+  });
   final String accessToken;
   final String email;
+
   /// Platform refresh token. Token-protected identity endpoints need it in X-Client-Refresh-Token.
   final String? refreshToken;
 
-  Map<String, dynamic> toJson() => {'accessToken': accessToken, 'email': email, 'refreshToken': refreshToken};
+  Map<String, dynamic> toJson() => {
+    'accessToken': accessToken,
+    'email': email,
+    'refreshToken': refreshToken,
+  };
 
   static AuthSession? fromJson(Object? raw) {
     if (raw is! Map) return null;
@@ -74,28 +83,34 @@ class SessionStore extends ChangeNotifier {
 /// Platform kimlik uçları: giriş, kayıt, şifre ve kullanıcı adı kurtarma.
 class PlatformAuth {
   PlatformAuth({http.Client? client, String? baseUrl})
-      : _client = client ?? http.Client(),
-        _base = '${baseUrl ?? platformBase}/core/api';
+    : _client = client ?? http.Client(),
+      _base = '${baseUrl ?? platformBase}/core/api';
 
   final http.Client _client;
   final String _base;
 
   Map<String, String> get _headers => {
-        'Content-Type': 'application/json',
-        'X-App-Id': appId,
-        'X-Client-Type': clientType,
-        'X-Client-Language': clientLanguage,
-        'X-Correlation-Id': _correlationId(),
-      };
+    'Content-Type': 'application/json',
+    'X-App-Id': appId,
+    'X-Client-Type': clientType,
+    'X-Client-Language': clientLanguage,
+    'X-Correlation-Id': _correlationId(),
+  };
 
   /// Random RFC 4122 v4 id; the platform requires one on every identity request.
   static String _correlationId() {
     final r = Random.secure();
-    String hex(int n) => List.generate(n, (_) => r.nextInt(16).toRadixString(16)).join();
+    String hex(int n) =>
+        List.generate(n, (_) => r.nextInt(16).toRadixString(16)).join();
     return '${hex(8)}-${hex(4)}-4${hex(3)}-${(8 + r.nextInt(4)).toRadixString(16)}${hex(3)}-${hex(12)}';
   }
 
-  Future<dynamic> _post(String path, Map<String, dynamic> body, {String? token, String? refreshToken}) async {
+  Future<dynamic> _post(
+    String path,
+    Map<String, dynamic> body, {
+    String? token,
+    String? refreshToken,
+  }) async {
     final headers = token == null
         ? _headers
         : {
@@ -104,8 +119,14 @@ class PlatformAuth {
             'X-Client-Token': token,
             'X-Client-Refresh-Token': ?refreshToken,
           };
-    final res = await _client.post(Uri.parse('$_base$path'), headers: headers, body: jsonEncode(body));
-    final decoded = res.body.isEmpty ? <String, dynamic>{} : jsonDecode(res.body);
+    final res = await _client.post(
+      Uri.parse('$_base$path'),
+      headers: headers,
+      body: jsonEncode(body),
+    );
+    final decoded = res.body.isEmpty
+        ? <String, dynamic>{}
+        : jsonDecode(res.body);
     final map = decoded is Map ? decoded : <String, dynamic>{};
     if (res.statusCode >= 400 || map['success'] == false) {
       throw AuthException((map['message'] as String?) ?? 'Request failed.');
@@ -160,15 +181,26 @@ class PlatformAuth {
       _post('/forgot-username', {'emailOrMobile': emailOrMobile});
 
   /// Sign-up check: is this email or mobile already registered for this app? Called when the field loses focus.
-  Future<({bool emailTaken, bool mobileTaken})> checkAvailability({String? email, String? mobile}) async {
+  Future<({bool emailTaken, bool mobileTaken})> checkAvailability({
+    String? email,
+    String? mobile,
+  }) async {
     final body = <String, dynamic>{'email': ?email, 'mobile': ?mobile};
     final data = await _post('/availability', body);
     final map = data is Map ? data : const <String, dynamic>{};
-    return (emailTaken: map['emailTaken'] == true, mobileTaken: map['mobileTaken'] == true);
+    return (
+      emailTaken: map['emailTaken'] == true,
+      mobileTaken: map['mobileTaken'] == true,
+    );
   }
 
   /// Authenticated request for the signed-in user: sends both identity headers the platform requires.
-  Future<dynamic> request(String method, String path, {Map<String, dynamic>? body, required AuthSession session}) async {
+  Future<dynamic> request(
+    String method,
+    String path, {
+    Map<String, dynamic>? body,
+    required AuthSession session,
+  }) async {
     final headers = {
       ..._headers,
       'Authorization': 'Bearer ${session.accessToken}',
@@ -182,7 +214,9 @@ class PlatformAuth {
       'PUT' => await _client.put(uri, headers: headers, body: encoded),
       _ => await _client.post(uri, headers: headers, body: encoded),
     };
-    final decoded = res.body.isEmpty ? <String, dynamic>{} : jsonDecode(res.body);
+    final decoded = res.body.isEmpty
+        ? <String, dynamic>{}
+        : jsonDecode(res.body);
     final map = decoded is Map ? decoded : <String, dynamic>{};
     if (res.statusCode >= 400 || map['success'] == false) {
       throw AuthException((map['message'] as String?) ?? 'Request failed.');
@@ -194,7 +228,12 @@ class PlatformAuth {
   Future<void> sendVerificationQuietly(AuthSession session) async {
     for (final channel in const ['email', 'sms']) {
       try {
-        await request('POST', '/me/verification/send', body: {'channel': channel}, session: session);
+        await request(
+          'POST',
+          '/me/verification/send',
+          body: {'channel': channel},
+          session: session,
+        );
       } catch (e) {
         debugPrint('verification code ($channel) not sent: $e');
       }
@@ -203,54 +242,124 @@ class PlatformAuth {
 
   /// Sends a code the user asked for. Returns true when the platform reports it was delivered.
   Future<bool> sendVerification(AuthSession session, String channel) async {
-    final data = await request('POST', '/me/verification/send', body: {'channel': channel}, session: session);
+    final data = await request(
+      'POST',
+      '/me/verification/send',
+      body: {'channel': channel},
+      session: session,
+    );
     return data is Map && data['sent'] == true;
   }
 
   /// Confirms a code. Returns true only when the platform accepted it.
-  Future<bool> confirmVerification(AuthSession session, String channel, String code) async {
-    final data = await request('POST', '/me/verification/confirm', body: {'channel': channel, 'code': code}, session: session);
+  Future<bool> confirmVerification(
+    AuthSession session,
+    String channel,
+    String code,
+  ) async {
+    final data = await request(
+      'POST',
+      '/me/verification/confirm',
+      body: {'channel': channel, 'code': code},
+      session: session,
+    );
     return data == true;
   }
 
-  Future<MeInfo> me(AuthSession session) async =>
-      MeInfo.fromJson(Map<String, dynamic>.from(await request('GET', '/me', session: session) as Map));
+  Future<MeInfo> me(AuthSession session) async => MeInfo.fromJson(
+    Map<String, dynamic>.from(
+      await request('GET', '/me', session: session) as Map,
+    ),
+  );
 
   Future<List<OrgStatus>> orgStatuses(AuthSession session) async {
-    final data = await request('GET', '/onboarding/me', session: session) as List;
-    return [for (final e in data) OrgStatus.fromJson(Map<String, dynamic>.from(e as Map))];
+    final data =
+        await request('GET', '/onboarding/me', session: session) as List;
+    return [
+      for (final e in data)
+        OrgStatus.fromJson(Map<String, dynamic>.from(e as Map)),
+    ];
   }
 
   Future<List<DocRequirement>> documentRequirements(AuthSession session) async {
-    final data = await request('GET', '/onboarding/organizations/document-requirements', session: session) as List;
-    return [for (final e in data) DocRequirement.fromJson(Map<String, dynamic>.from(e as Map))];
+    final data =
+        await request(
+              'GET',
+              '/onboarding/organizations/document-requirements',
+              session: session,
+            )
+            as List;
+    return [
+      for (final e in data)
+        DocRequirement.fromJson(Map<String, dynamic>.from(e as Map)),
+    ];
   }
 
   Future<String> createOrganization(AuthSession session, String name) async {
-    final data = await request('POST', '/onboarding/organizations', body: {'name': name, 'appId': appId}, session: session);
+    final data = await request(
+      'POST',
+      '/onboarding/organizations',
+      body: {'name': name, 'appId': appId},
+      session: session,
+    );
     return (data as Map)['id'] as String;
   }
 
-  Future<Map<String, dynamic>> companyProfile(AuthSession session, String orgId) async =>
-      Map<String, dynamic>.from(await request('GET', '/onboarding/organizations/$orgId/profile', session: session) as Map);
+  Future<Map<String, dynamic>> companyProfile(
+    AuthSession session,
+    String orgId,
+  ) async => Map<String, dynamic>.from(
+    await request(
+          'GET',
+          '/onboarding/organizations/$orgId/profile',
+          session: session,
+        )
+        as Map,
+  );
 
-  Future<void> saveCompanyProfile(AuthSession session, String orgId, Map<String, dynamic> body) =>
-      request('PUT', '/onboarding/organizations/$orgId/profile', body: body, session: session);
+  Future<void> saveCompanyProfile(
+    AuthSession session,
+    String orgId,
+    Map<String, dynamic> body,
+  ) => request(
+    'PUT',
+    '/onboarding/organizations/$orgId/profile',
+    body: body,
+    session: session,
+  );
 
-  Future<void> submitOrganization(AuthSession session, String orgId) =>
-      request('POST', '/onboarding/organizations/$orgId/submit', session: session);
+  Future<void> submitOrganization(AuthSession session, String orgId) => request(
+    'POST',
+    '/onboarding/organizations/$orgId/submit',
+    session: session,
+  );
 
   /// Approved organisations matching a name or code. Used by the join step of the sign-up wizard.
-  Future<List<FoundOrg>> searchOrganizations(AuthSession session, String query) async {
-    final data = await request('GET', '/onboarding/organizations/search?q=${Uri.encodeQueryComponent(query)}', session: session);
-    return [for (final e in data as List) FoundOrg.fromJson(Map<String, dynamic>.from(e as Map))];
+  Future<List<FoundOrg>> searchOrganizations(
+    AuthSession session,
+    String query,
+  ) async {
+    final data = await request(
+      'GET',
+      '/onboarding/organizations/search?q=${Uri.encodeQueryComponent(query)}',
+      session: session,
+    );
+    return [
+      for (final e in data as List)
+        FoundOrg.fromJson(Map<String, dynamic>.from(e as Map)),
+    ];
   }
 
   /// Asks to join an approved organisation. An admin of that organisation approves the request.
-  Future<void> requestJoin(AuthSession session, String orgId) =>
-      request('POST', '/onboarding/organizations/$orgId/join-requests', body: {'appId': appId}, session: session);
-
-  /// Records that the user accepted the five sign-up agreements. The platform refuses unless all are true.
-  Future<void> acceptAgreements(AuthSession session, Map<String, dynamic> body) =>
-      request('POST', '/onboarding/agreements', body: body, session: session);
+  /// The five sign-up agreements go with it; the platform stores them on the link and refuses unless all are true.
+  Future<void> requestJoin(
+    AuthSession session,
+    String orgId,
+    Map<String, dynamic> agreements,
+  ) => request(
+    'POST',
+    '/onboarding/organizations/$orgId/join-requests',
+    body: {'appId': appId, ...agreements},
+    session: session,
+  );
 }
