@@ -138,6 +138,10 @@ function SignupForm({ onSignedIn, go, setNotice }: Props & { onSignedIn: (s: Ses
   const emailChecked = avail.email?.value === emailKey;
   const mobileChecked = avail.mobile?.value === mobileKey;
   const emailTaken = emailChecked && avail.email?.taken === true;
+  // Kontrol isteği başarısız olduysa alanın altında söylenir; buton açılmaz.
+  const [checkFailed, setCheckFailed] = useState<{ email?: string; mobile?: string }>({});
+  const emailCheckFailed = checkFailed.email === emailKey && !emailChecked;
+  const mobileCheckFailed = checkFailed.mobile === mobileKey && !mobileChecked;
   const mobileTaken = mobileChecked && avail.mobile?.taken === true;
 
   // Alan odağı kaybedildiğinde (blur) geçerli değeri platformda kontrol eder.
@@ -150,8 +154,9 @@ function SignupForm({ onSignedIn, go, setNotice }: Props & { onSignedIn: (s: Ses
       setAvail((a) => ({ ...a, [kind]: kind === 'email'
         ? { value: emailKey, taken: r.emailTaken === true }
         : { value: mobileKey, taken: r.mobileTaken === true } }));
+      setCheckFailed((c) => ({ ...c, [kind]: undefined }));
     } catch {
-      // Ağ hatasında kontrol yapılmamış sayılır; buton açılmaz.
+      setCheckFailed((c) => ({ ...c, [kind]: kind === 'email' ? emailKey : mobileKey }));
     }
   }
 
@@ -159,8 +164,12 @@ function SignupForm({ onSignedIn, go, setNotice }: Props & { onSignedIn: (s: Ses
   const errors = {
     firstName: f.firstName && !isValidName(f.firstName) ? t('auth.name_short') : null,
     lastName: f.lastName && !isValidName(f.lastName) ? t('auth.name_short') : null,
-    email: f.email && !isValidEmail(f.email) ? t('auth.email_invalid') : emailTaken ? t('auth.email_taken') : null,
-    phone: f.phone && !isValidUsPhone(f.phone) ? t('auth.phone_invalid') : mobileTaken ? t('auth.mobile_taken') : null,
+    email: f.email && !isValidEmail(f.email) ? t('auth.email_invalid')
+      : emailTaken ? t('auth.email_taken')
+      : emailCheckFailed ? t('auth.check_failed') : null,
+    phone: f.phone && !isValidUsPhone(f.phone) ? t('auth.phone_invalid')
+      : mobileTaken ? t('auth.mobile_taken')
+      : mobileCheckFailed ? t('auth.check_failed') : null,
     password: f.password && !isStrongPassword(f.password) ? t('auth.password_rules') : null,
     confirm: f.confirm && f.confirm !== f.password ? t('auth.password_mismatch') : null,
   };
