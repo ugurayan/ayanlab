@@ -156,7 +156,7 @@ public class AuthController extends BaseController {
     /** Sends a verification code to the signed-in user's own email or mobile through the platform OTP service. */
     @PostMapping("/me/verification/send")
     public ResponseEntity<ApiResponse<SelfVerificationService.SendResult>> sendMyVerification(
-            @ClientHeaders ClientHeadersPayload headers,
+            @ClientHeaders(requireTokens = false) ClientHeadersPayload headers,
             @RequestBody java.util.Map<String, String> body) {
         TracedCall call = tracedCall(log, "me-verification-send", "POST",
                 BASE_PATH + "/me/verification/send", headers, body, null);
@@ -174,7 +174,7 @@ public class AuthController extends BaseController {
     /** Confirms the code for the signed-in user's own email or mobile and marks that channel verified. */
     @PostMapping("/me/verification/confirm")
     public ResponseEntity<ApiResponse<Boolean>> confirmMyVerification(
-            @ClientHeaders ClientHeadersPayload headers,
+            @ClientHeaders(requireTokens = false) ClientHeadersPayload headers,
             @RequestBody java.util.Map<String, String> body) {
         TracedCall call = tracedCall(log, "me-verification-confirm", "POST",
                 BASE_PATH + "/me/verification/confirm", headers, null, null);
