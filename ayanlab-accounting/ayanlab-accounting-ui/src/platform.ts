@@ -89,3 +89,10 @@ export async function uploadOrganizationDocument(orgId: string, requirementKey: 
   await platformRequest(`/files/${presign.fileId}/complete`, { method: 'POST' });
   return presign.fileId;
 }
+
+export type AvailabilityResult = { emailTaken: boolean | null; mobileTaken: boolean | null };
+
+/** Sign-up check: is this email or mobile already registered for this app? Sent when the field loses focus. */
+export function checkAvailability(input: { email?: string; mobile?: string }): Promise<AvailabilityResult> {
+  return platformRequest<AvailabilityResult>('/availability', { method: 'POST', body: JSON.stringify(input) });
+}

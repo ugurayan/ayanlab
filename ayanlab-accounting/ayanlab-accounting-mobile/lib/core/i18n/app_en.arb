@@ -837,5 +837,7 @@
   "authVerifyDone": "Verified",
   "authVerifyContinue": "Continue",
   "authVerifyNeedBoth": "Verify both your email and mobile to continue.",
+  "authEmailTaken": "This email already has an account. Sign in instead.",
+  "authMobileTaken": "This mobile number already has an account. Sign in instead.",
   "authRuleMatch": "Passwords match"
 }

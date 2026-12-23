@@ -79,7 +79,7 @@ class _AuthScreenState extends State<AuthScreen> {
                   AuthMode.login => _LoginForm(busy: _busy, onSubmit: (e, p) => _run(() async {
                       await widget.onSignedIn(await widget.auth.login(e, p));
                     }), onGo: _go),
-                  AuthMode.signup => _SignupForm(busy: _busy, onSubmit: (input) => _run(() async {
+                  AuthMode.signup => _SignupForm(auth: widget.auth, busy: _busy, onSubmit: (input) => _run(() async {
                       final session = await widget.auth.signup(
                         email: input.email,
                         password: input.password,
@@ -242,7 +242,8 @@ class _SignupInput {
 }
 
 class _SignupForm extends StatefulWidget {
-  const _SignupForm({required this.busy, required this.onSubmit, required this.onGo});
+  const _SignupForm({required this.auth, required this.busy, required this.onSubmit, required this.onGo});
+  final PlatformAuth auth;
   final bool busy;
   final void Function(_SignupInput input) onSubmit;
   final void Function(AuthMode, {String? notice}) onGo;
@@ -258,22 +259,78 @@ class _SignupFormState extends State<_SignupForm> {
   final _phone = TextEditingController();
   final _password = TextEditingController();
   final _confirm = TextEditingController();
+  final _emailFocus = FocusNode();
+  final _phoneFocus = FocusNode();
+  // Son kontrol edilen değer ve sonucu. Değer değişirse yeniden kontrol gerekir.
+  String? _emailChecked;
+  bool _emailTaken = false;
+  String? _mobileChecked;
+  bool _mobileTaken = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _emailFocus.addListener(() {
+      if (!_emailFocus.hasFocus) _checkEmail();
+    });
+    _phoneFocus.addListener(() {
+      if (!_phoneFocus.hasFocus) _checkMobile();
+    });
+  }
 
   @override
   void dispose() {
     for (final c in [_first, _last, _email, _phone, _password, _confirm]) {
       c.dispose();
     }
+    _emailFocus.dispose();
+    _phoneFocus.dispose();
     super.dispose();
   }
 
+  Future<void> _checkEmail() async {
+    final value = _email.text.trim();
+    if (!isValidEmail(value)) return;
+    try {
+      final r = await widget.auth.checkAvailability(email: value);
+      if (!mounted || _email.text.trim() != value) return;
+      setState(() {
+        _emailChecked = value;
+        _emailTaken = r.emailTaken;
+      });
+    } catch (_) {
+      // Ağ hatasında kontrol yapılmamış sayılır; buton açılmaz.
+    }
+  }
+
+  Future<void> _checkMobile() async {
+    final value = phoneDigits(_phone.text);
+    if (!isValidUsPhone(value)) return;
+    try {
+      final r = await widget.auth.checkAvailability(mobile: value);
+      if (!mounted || phoneDigits(_phone.text) != value) return;
+      setState(() {
+        _mobileChecked = value;
+        _mobileTaken = r.mobileTaken;
+      });
+    } catch (_) {
+      // Ağ hatasında kontrol yapılmamış sayılır; buton açılmaz.
+    }
+  }
+
+  bool get _emailOk => _emailChecked == _email.text.trim() && !_emailTaken;
+  bool get _mobileOk => _mobileChecked == phoneDigits(_phone.text) && !_mobileTaken;
+
+  // Buton yalnızca e-posta ve telefon platformda kontrol edilip boş çıktığında açılır.
   bool get _valid =>
       isValidName(_first.text) &&
       isValidName(_last.text) &&
       isValidEmail(_email.text) &&
       isValidUsPhone(_phone.text) &&
       isStrongPassword(_password.text) &&
-      _confirm.text == _password.text;
+      _confirm.text == _password.text &&
+      _emailOk &&
+      _mobileOk;
 
   void _submit() {
     if (!_valid) return;
@@ -308,7 +365,10 @@ class _SignupFormState extends State<_SignupForm> {
           _email,
           l.loginEmail,
           keyboard: TextInputType.emailAddress,
-          error: _email.text.isNotEmpty && !isValidEmail(_email.text) ? l.authEmailInvalid : null,
+          focus: _emailFocus,
+          error: _email.text.isNotEmpty && !isValidEmail(_email.text)
+              ? l.authEmailInvalid
+              : (_emailChecked == _email.text.trim() && _emailTaken ? l.authEmailTaken : null),
         ),
         const SizedBox(height: 12),
         _field(
@@ -317,7 +377,10 @@ class _SignupFormState extends State<_SignupForm> {
           keyboard: TextInputType.phone,
           formatters: const [UsPhoneFormatter()],
           hint: '(555) 555-5555',
-          error: _phone.text.isNotEmpty && !isValidUsPhone(_phone.text) ? l.authPhoneInvalid : null,
+          focus: _phoneFocus,
+          error: _phone.text.isNotEmpty && !isValidUsPhone(_phone.text)
+              ? l.authPhoneInvalid
+              : (_mobileChecked == phoneDigits(_phone.text) && _mobileTaken ? l.authMobileTaken : null),
         ),
         const SizedBox(height: 12),
         _field(
@@ -354,9 +417,11 @@ class _SignupFormState extends State<_SignupForm> {
     bool capitalize = false,
     String? hint,
     String? error,
+    FocusNode? focus,
   }) =>
       TextField(
         controller: c,
+        focusNode: focus,
         obscureText: obscure,
         keyboardType: keyboard,
         inputFormatters: formatters,

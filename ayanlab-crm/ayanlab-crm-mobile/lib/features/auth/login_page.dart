@@ -7,6 +7,7 @@ import '../../app/theme/app_theme.dart';
 import '../../core/i18n/l10n_context.dart';
 import '../../core/widgets/language_sheet.dart';
 import '../home/home_page.dart';
+import 'auth_validation.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -39,6 +40,16 @@ class _LoginPageState extends State<LoginPage> {
       if (mounted) setState(() => _busy = false);
     }
   }
+
+  @override
+  void initState() {
+    super.initState();
+    _email.addListener(() => setState(() {}));
+    _password.addListener(() => setState(() {}));
+  }
+
+  // Giriş butonu yalnızca geçerli e-posta ve dolu şifre ile açılır.
+  bool get _valid => isValidEmail(_email.text) && _password.text.isNotEmpty;
 
   @override
   void dispose() {
@@ -98,7 +109,7 @@ class _LoginPageState extends State<LoginPage> {
                         filled: true,
                         fillColor: AppColors.surface,
                       ),
-                      validator: (v) => (v == null || !v.contains('@')) ? l.enterValidEmail : null,
+                      validator: (v) => (v == null || !isValidEmail(v)) ? l.enterValidEmail : null,
                     ),
                     const SizedBox(height: 12),
                     TextFormField(
@@ -126,7 +137,7 @@ class _LoginPageState extends State<LoginPage> {
               ],
               const SizedBox(height: 18),
               FilledButton(
-                onPressed: _busy ? null : _submit,
+                onPressed: _busy || !_valid ? null : _submit,
                 style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(50), backgroundColor: AppColors.brand),
                 child: _busy
                     ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
