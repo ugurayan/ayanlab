@@ -22,6 +22,20 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import java.util.Arrays;
 import java.util.List;
 
+/**
+ * Web security rules for the platform: which URLs are public, how CORS works, and which filters run.
+ *
+ * What: requests are stateless (no HTTP session, so every call carries its tokens). Public endpoints
+ * are listed explicitly: sign-in and registration, OTP, OAuth start, public catalogs, health checks,
+ * and Swagger. Everything else must be authenticated.
+ * Filters: the correlation id filter runs first, then the JWT filter, so both are set before the
+ * controller runs.
+ * CORS: origins come from AYANLAB_CORS_ALLOWED_ORIGINS (default: localhost ports). The allowed
+ * headers and exposed headers match the ApiClientHeaders constants.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-12-15
+ */
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
@@ -41,7 +55,6 @@ public class SecurityConfig {
                 // Spring's error dispatch (e.g. 400 missing header, 404, 415) must render, not become a silent 403
                 .requestMatchers("/error").permitAll()
                 .requestMatchers(HttpMethod.GET, "/core/api/apps/catalog").permitAll()
-                .requestMatchers(HttpMethod.GET, "/core/api/places/autocomplete").permitAll()
                 .requestMatchers(HttpMethod.POST,
                         "/core/api/register",
                         "/core/api/user/register",
@@ -55,6 +68,7 @@ public class SecurityConfig {
                         "/core/api/infra/otp/request",
                         "/core/api/infra/otp/verify",
                         "/core/api/availability").permitAll()
+                .requestMatchers(HttpMethod.GET, "/core/api/places/autocomplete").permitAll()
                 .requestMatchers(HttpMethod.GET, "/core/api/oauth/**").permitAll()
                 .requestMatchers(
                         "/*/api/auth/**",
