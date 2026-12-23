@@ -179,17 +179,23 @@
   gap: 2px;
 }
 .shell.ds-shell .sidebar-signout { color: #9fb0cc; }
-/* whole page is white; the work area sits inside a 10px gap on the top, right and left */
-body { background: #ffffff; }
+/* Right side: a soft grey field. The top bar sits on it; the white page body sits inside a 10px gap
+ * on the bottom, left and right. */
+body { background: #eceff3; }
 .shell.ds-shell .content {
+  background: #eceff3;
+  padding: 10px 10px 10px 10px;
+  box-sizing: border-box;
+  min-height: 100vh;
+}
+.shell.ds-shell .topbar { background: transparent; padding: 0; margin-bottom: 10px; }
+.shell.ds-shell .page-body {
   background: #ffffff;
-  margin: 10px;
-  padding: 20px 28px 40px;
   border-radius: 8px;
-  min-height: calc(100vh - 20px);
+  padding: 20px 28px 40px;
+  min-height: calc(100vh - 70px);
   box-sizing: border-box;
 }
-.shell.ds-shell .topbar { background: transparent; padding: 0; }
 .ds-section-actions { display: flex; align-items: center; gap: var(--ds-s2); flex-wrap: wrap; }
 
 .ds-row-actions { opacity: 0; transition: opacity var(--ds-dur) var(--ds-ease); }

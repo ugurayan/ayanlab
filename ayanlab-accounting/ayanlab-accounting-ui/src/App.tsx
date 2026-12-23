@@ -357,6 +357,7 @@ function Workspace({ grants, ready, me, onChanged, onLogout }: {
           <ThemeToggle />
           <FullscreenButton />
         </header>
+        <div className="page-body">
         {error && (
           <button type="button" className="error" role="alert" onClick={() => setError(null)}>
             {/missing permission/i.test(error) ? t('common.no_access') : error}
@@ -387,6 +388,7 @@ function Workspace({ grants, ready, me, onChanged, onLogout }: {
         {(STOCK_TABS as Tab[]).includes(tab) && (
           <StockScreen key={tab} page={tab as StockPage} grants={grants} onError={setError} />
         )}
+        </div>
       </main>
     </div>
   );
