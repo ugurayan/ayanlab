@@ -310,6 +310,8 @@ img, svg { max-width: 100%; }
 .login-field input:focus { outline: none; border-color: var(--accent, #3b6fd8); box-shadow: 0 0 0 3px rgba(59, 111, 216, 0.18); }
 .login-submit { margin-top: 4px; padding: 12px; border: 0; border-radius: 10px; font: inherit; font-weight: 600; color: #fff; background: var(--accent, #3b6fd8); cursor: pointer; transition: filter .18s ease, transform .18s ease; }
 .login-submit:hover { filter: brightness(1.06); }
+/* The generic button:hover rule has higher specificity and would paint the text-coloured button background light grey. */
+button.login-submit:not(.secondary):not(:disabled):hover { background: var(--accent-hover, #2b55bb); border-color: var(--accent-hover, #2b55bb); }
 .login-submit:active { transform: translateY(1px); }
 .login-submit:disabled { opacity: .6; cursor: default; }
 .logout-btn { padding: 7px 14px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--surface); color: var(--ink-2); font: inherit; font-size: 13px; cursor: pointer; }
