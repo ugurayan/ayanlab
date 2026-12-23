@@ -10,7 +10,7 @@ import {
  * upload the required documents, and (for organisation admins) answer join requests and submit for review.
  * Polls its status so the screen opens by itself once the platform approves them.
  */
-export function Onboarding({ onGranted, onLogout }: { onGranted: () => void; onLogout: () => void }) {
+export function Onboarding({ onGranted, onLogout, embedded = false }: { onGranted: () => void; onLogout: () => void; embedded?: boolean }) {
   const { t } = useT();
   const [statuses, setStatuses] = useState<OrgStatus[] | null>(null);
   const [requirements, setRequirements] = useState<Requirement[]>([]);
@@ -36,10 +36,12 @@ export function Onboarding({ onGranted, onLogout }: { onGranted: () => void; onL
 
   return (
     <div className="onb-wrap">
-      <header className="onb-head">
-        <div className="login-brand">{t('app.name')}</div>
-        <button type="button" className="logout-btn" onClick={onLogout}>{t('nav.logout')}</button>
-      </header>
+      {!embedded && (
+        <header className="onb-head">
+          <div className="login-brand">{t('app.name')}</div>
+          <button type="button" className="logout-btn" onClick={onLogout}>{t('nav.logout')}</button>
+        </header>
+      )}
       {error && <div className="login-error" role="alert">{error}</div>}
       {!statuses && !error && <p className="login-sub">{t('login.loading_permissions')}</p>}
       {statuses && statuses.length === 0 && (

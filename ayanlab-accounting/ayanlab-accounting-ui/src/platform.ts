@@ -46,6 +46,7 @@ export interface OrgStatus {
   verificationStatus: VerificationStatus | null;
   accessAllowed: boolean;
   missingDocuments: string[];
+  profileComplete: boolean;
 }
 
 export interface Requirement { key: string; label: string; required: boolean; documentType: string }
@@ -66,6 +67,9 @@ export const onboardingApi = {
       method: 'PUT', body: JSON.stringify({ approve }),
     }),
   submit: (orgId: string) => platformRequest(`/onboarding/organizations/${orgId}/submit`, { method: 'POST' }),
+  profile: (orgId: string) => platformRequest<CompanyProfile>(`/onboarding/organizations/${orgId}/profile`),
+  saveProfile: (orgId: string, body: CompanyProfileInput) =>
+    platformRequest<CompanyProfile>(`/onboarding/organizations/${orgId}/profile`, { method: 'PUT', body: JSON.stringify(body) }),
 };
 
 /**
@@ -101,4 +105,57 @@ export type AvailabilityResult = { emailTaken: boolean | null; mobileTaken: bool
 /** Sign-up check: is this email or mobile already registered for this app? Sent when the field loses focus. */
 export function checkAvailability(input: { email?: string; mobile?: string }): Promise<AvailabilityResult> {
   return platformRequest<AvailabilityResult>('/availability', { method: 'POST', body: JSON.stringify(input) });
+}
+
+/** Signed-in user as the platform reports it (GET /core/api/me). */
+export type MeInfo = { email: string; firstName: string | null; lastName: string | null; emailVerified: boolean; mobileVerified: boolean };
+export const sessionApi = { me: () => platformRequest<MeInfo>('/me') };
+
+export const ENTITY_TYPES = ['LLC', 'C_CORPORATION', 'S_CORPORATION', 'PARTNERSHIP', 'SOLE_PROPRIETORSHIP', 'NONPROFIT'] as const;
+export type EntityType = typeof ENTITY_TYPES[number];
+
+/** Company profile as stored on the organisation (fields the wizard edits; acceptance timestamps are read-only). */
+export type CompanyProfile = {
+  id: string;
+  name: string;
+  legalName: string | null;
+  dbaName: string | null;
+  entityType: EntityType | null;
+  ein: string | null;
+  stateOfFormation: string | null;
+  addressLine1: string | null;
+  addressLine2: string | null;
+  city: string | null;
+  stateCode: string | null;
+  postalCode: string | null;
+  businessPhone: string | null;
+  businessEmail: string | null;
+  websiteUrl: string | null;
+  industry: string | null;
+  ownerName: string | null;
+  ownerTitle: string | null;
+  ownerOwnershipPercent: number | null;
+  profileCompletedAt: string | null;
+};
+
+export type CompanyProfileInput = Omit<CompanyProfile, 'id' | 'name' | 'profileCompletedAt'> & {
+  termsAccepted: boolean;
+  privacyAccepted: boolean;
+  eSignAccepted: boolean;
+  communicationsAccepted: boolean;
+  accuracyCertified: boolean;
+};
+
+/**
+ * After sign-up the platform sends the email and SMS codes in the background. A failure is logged for support
+ * and never shown to the user; the verification pages let them request a code again.
+ */
+export async function sendVerificationCodesQuietly(): Promise<void> {
+  for (const channel of ['email', 'sms'] as const) {
+    try {
+      await platformRequest('/me/verification/send', { method: 'POST', body: JSON.stringify({ channel }) });
+    } catch (err) {
+      console.warn(`verification code (${channel}) not sent`, err);
+    }
+  }
 }

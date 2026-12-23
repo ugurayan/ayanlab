@@ -5,7 +5,7 @@ import {
 import {
   checkPassword, formatUsPhone, isStrongPassword, isValidEmail, isValidName, isValidUsPhone, phoneDigits,
 } from './authValidation';
-import { checkAvailability, platformRequest } from './platform';
+import { checkAvailability, sendVerificationCodesQuietly } from './platform';
 import { useT } from './i18n/locale';
 import { LanguageSelect } from './i18n/LanguageSelect';
 
@@ -130,7 +130,6 @@ function SignupForm({ onSignedIn, go, setNotice }: Props & { onSignedIn: (s: Ses
   const [f, setF] = useState({ firstName: '', lastName: '', email: '', phone: '', password: '', confirm: '' });
   const set = (k: keyof typeof f) => (e: ChangeEvent<HTMLInputElement>) => setF({ ...f, [k]: e.target.value });
   const setPhone = (e: ChangeEvent<HTMLInputElement>) => setF({ ...f, phone: formatUsPhone(e.target.value) });
-  const [verifying, setVerifying] = useState(false);
   // Son kontrol edilen değer ve sonucu. Değer değişirse yeniden kontrol gerekir.
   const [avail, setAvail] = useState<{ email?: { value: string; taken: boolean }; mobile?: { value: string; taken: boolean } }>({});
   const emailKey = f.email.trim();
@@ -178,10 +177,6 @@ function SignupForm({ onSignedIn, go, setNotice }: Props & { onSignedIn: (s: Ses
     && isValidUsPhone(f.phone) && isStrongPassword(f.password) && f.confirm === f.password
     && emailChecked && !emailTaken && mobileChecked && !mobileTaken;
 
-  if (verifying) {
-    return <VerifyPanel email={f.email.trim()} phone={f.phone} onDone={() => { const s = getSession(); if (s) onSignedIn(s); }} />;
-  }
-
   return (
     <Form title={t('auth.signup_title')} sub={t('auth.signup_sub')} busy={busy} error={error} valid={valid} submit={t('auth.create_account')}
       onSubmit={(e) => {
@@ -191,7 +186,9 @@ function SignupForm({ onSignedIn, go, setNotice }: Props & { onSignedIn: (s: Ses
           const signedIn = await signup({ ...f, email: f.email.trim(), phone: f.phone.replace(/\D/g, '') });
           const session = signedIn ? getSession() : null;
           if (session) {
-            setVerifying(true);
+            // Codes go out in the background; the verification pages ask for them again if needed.
+            void sendVerificationCodesQuietly();
+            onSignedIn(session);
           } else {
             setNotice(t('auth.signup_done'));
             go('login');
@@ -288,92 +285,3 @@ function UsernameForm({ go, setNotice }: Props) {
   );
 }
 
-type Channel = 'email' | 'sms';
-type ChannelState = { sent: boolean; verified: boolean; code: string; busy: boolean; note: string | null; error: string | null };
-const emptyChannel: ChannelState = { sent: false, verified: false, code: '', busy: false, note: null, error: null };
-
-/** Kayıttan sonra e-posta ve telefon doğrulaması. Kodlar platformun e-posta ve SMS servisiyle gönderilir. */
-function VerifyPanel({ email, phone, onDone }: { email: string; phone: string; onDone: () => void }) {
-  const { t } = useT();
-  const [ch, setCh] = useState<Record<Channel, ChannelState>>({ email: emptyChannel, sms: emptyChannel });
-  const patch = (c: Channel, p: Partial<ChannelState>) => setCh((s) => ({ ...s, [c]: { ...s[c], ...p } }));
-  const bothVerified = ch.email.verified && ch.sms.verified;
-  const errText = (err: unknown) => (err instanceof Error ? err.message : t('common.unexpected_error'));
-
-  async function send(c: Channel) {
-    patch(c, { busy: true, error: null, note: null });
-    try {
-      const r = await platformRequest<{ sent: boolean }>('/me/verification/send', { method: 'POST', body: JSON.stringify({ channel: c }) });
-      patch(c, { sent: true, note: r.sent ? t('auth.verify_sent') : t('auth.verify_not_delivered') });
-    } catch (err) {
-      patch(c, { error: errText(err) });
-    } finally {
-      patch(c, { busy: false });
-    }
-  }
-
-  async function confirm(c: Channel) {
-    const code = ch[c].code.trim();
-    if (!/^\d{6}$/.test(code)) return;
-    patch(c, { busy: true, error: null });
-    try {
-      const ok = await platformRequest<boolean>('/me/verification/confirm', { method: 'POST', body: JSON.stringify({ channel: c, code }) });
-      patch(c, ok ? { verified: true, code: '', note: null } : { error: t('auth.verify_wrong_code') });
-    } catch (err) {
-      patch(c, { error: errText(err) });
-    } finally {
-      patch(c, { busy: false });
-    }
-  }
-
-  const rows: { c: Channel; label: string; target: string; sendLabel: string }[] = [
-    { c: 'email', label: t('auth.verify_email_label'), target: email, sendLabel: t('auth.verify_send_email') },
-    { c: 'sms', label: t('auth.verify_sms_label'), target: phone, sendLabel: t('auth.verify_send_sms') },
-  ];
-
-  return (
-    <div className="login-form verify-panel">
-      <h1>{t('auth.verify_title')}</h1>
-      <p className="login-sub">{t('auth.verify_sub')}</p>
-      {rows.map(({ c, label, target, sendLabel }) => {
-        const s = ch[c];
-        const codeOk = /^\d{6}$/.test(s.code.trim());
-        return (
-          <div key={c} className="verify-row">
-            <div className="verify-head">
-              <span>{label}: <strong>{target}</strong></span>
-              {s.verified && <span className="verify-done">✓ {t('auth.verify_done')}</span>}
-            </div>
-            {!s.verified && (
-              <>
-                <button type="button" className="login-submit secondary" disabled={s.busy} onClick={() => void send(c)}>
-                  {s.sent ? t('auth.verify_resend') : sendLabel}
-                </button>
-                {s.note && <small className="login-sub">{s.note}</small>}
-                {s.sent && (
-                  <div className="verify-code">
-                    <input
-                      inputMode="numeric"
-                      autoComplete="one-time-code"
-                      maxLength={6}
-                      aria-label={t('auth.verify_code')}
-                      placeholder={t('auth.verify_code')}
-                      value={s.code}
-                      onChange={(e) => patch(c, { code: e.target.value.replace(/\D/g, '').slice(0, 6) })}
-                    />
-                    <button type="button" className="login-submit" disabled={s.busy || !codeOk} onClick={() => void confirm(c)}>
-                      {t('auth.verify_confirm')}
-                    </button>
-                  </div>
-                )}
-                {s.error && <div className="login-error" role="alert">{s.error}</div>}
-              </>
-            )}
-          </div>
-        );
-      })}
-      {!bothVerified && <small className="login-sub">{t('auth.verify_need_both')}</small>}
-      <button type="button" className="login-submit" disabled={!bothVerified} onClick={onDone}>{t('auth.verify_continue')}</button>
-    </div>
-  );
-}

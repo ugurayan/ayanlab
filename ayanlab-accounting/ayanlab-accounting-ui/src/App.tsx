@@ -5,7 +5,8 @@ import { formatTaxId } from './money';
 import { api, ApiError, Business, Customer, Invoice, Product, StateRow, TaxEstimate } from './api';
 import { can, getSession, logout, Session, SESSION_EXPIRED_EVENT } from './auth';
 import { AuthPages } from './AuthPages';
-import { Onboarding } from './Onboarding';
+import { GettingStarted } from './GettingStarted';
+import { MeInfo, sessionApi } from './platform';
 import { useT } from './i18n/locale';
 import { INTL_TAG } from './i18n/localeCatalog';
 import { LanguageSelect } from './i18n/LanguageSelect';
@@ -241,6 +242,7 @@ export function App() {
 function SignedIn({ onLogout }: { onLogout: () => void }) {
   const { t } = useT();
   const [grants, setGrants] = useState<string[] | null>(null);
+  const [me, setMe] = useState<MeInfo | null>(null);
   const [grantError, setGrantError] = useState(false);
   const [grantsVersion, setGrantsVersion] = useState(0);
   useEffect(() => {
@@ -248,13 +250,25 @@ function SignedIn({ onLogout }: { onLogout: () => void }) {
     api.authContext()
       .then((c) => { if (alive) setGrants(c.permissions ?? []); })
       .catch(() => { if (alive) setGrantError(true); });
+    sessionApi.me()
+      .then((m) => { if (alive) setMe(m); })
+      .catch(() => { if (alive) setGrantError(true); });
     return () => { alive = false; };
   }, [grantsVersion]);
   if (grantError) return <div className="login-wrap"><div className="login-error" role="alert">{t('common.unexpected_error')}</div></div>;
-  if (!grants) return <div className="login-wrap"><p className="login-sub">{t('login.loading_permissions')}</p></div>;
-  if (grants.length === 0) {
-    // No work access yet: the user creates or joins an organisation and waits for approval.
-    return <Onboarding onGranted={() => setGrantsVersion((v) => v + 1)} onLogout={onLogout} />;
+  if (!grants || !me) return <div className="login-wrap"><p className="login-sub">{t('login.loading_permissions')}</p></div>;
+  // The workspace opens only when email and mobile are verified and the organisation has been approved (grants exist).
+  // Until then the getting-started screen shows what is left, and the other pages stay visible but disabled.
+  const ready = grants.length > 0 && me.emailVerified && me.mobileVerified;
+  if (!ready) {
+    return (
+      <GettingStarted
+        sections={NAV_SECTIONS}
+        tabLabels={TAB_LABEL}
+        onChanged={() => setGrantsVersion((v) => v + 1)}
+        onLogout={onLogout}
+      />
+    );
   }
   return <Workspace grants={grants} onLogout={onLogout} />;
 }
