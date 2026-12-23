@@ -1177,4 +1177,1147 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get authPendingAccess =>
       'আপনার অ্যাকাউন্টে এখনো কোনো অ্যাক্সেস নেই। আপনার প্রতিষ্ঠানের প্রশাসককে একটি ভূমিকা বরাদ্দ করতে বলুন।';
+
+  @override
+  String get customersColCompany => 'Company';
+
+  @override
+  String get customersColTaxId => 'EIN / SSN';
+
+  @override
+  String get customersColCurrency => 'Currency';
+
+  @override
+  String get quotesConvertUsdOnly =>
+      'আপাতত শুধুমাত্র USD উদ্ধৃতি রূপান্তর করা যেতে পারে';
+
+  @override
+  String get quoteFormNamePlaceholder => 'e.g. বার্ষিক লাইসেন্স উদ্ধৃতি';
+
+  @override
+  String get quoteFormCustomer => 'গ্রাহক';
+
+  @override
+  String get quoteFormCustomerPlaceholder =>
+      'গ্রাহকদের অনুসন্ধান করতে কমপক্ষে 3টি অক্ষর টাইপ করুন';
+
+  @override
+  String get quoteFormCustomerHint =>
+      'নাম, কোম্পানি, ইমেল বা ট্যাক্স আইডি দ্বারা অনুসন্ধান করুন৷';
+
+  @override
+  String get quoteFormTypeMore => 'অনুসন্ধান করতে কমপক্ষে 3টি অক্ষর টাইপ করুন৷';
+
+  @override
+  String get quoteFormNoMatch =>
+      'কোন মিলিত গ্রাহক পাওয়া যায়নি। প্যানেল থেকে একটি নতুন যোগ করুন।';
+
+  @override
+  String get quoteFormAddNewCustomer => 'নতুন গ্রাহক যোগ করুন';
+
+  @override
+  String get quoteFormChangeCustomer => 'পরিবর্তন';
+
+  @override
+  String get quoteFormTerms => 'শর্তাবলী';
+
+  @override
+  String get quoteFormTermSameDay => 'একই দিন';
+
+  @override
+  String quoteFormTermDays(String days) {
+    return 'নেট $days';
+  }
+
+  @override
+  String get quoteFormCurrency => 'Currency';
+
+  @override
+  String get quoteFormChangeCurrency => 'মুদ্রা পরিবর্তন করুন';
+
+  @override
+  String quoteFormExchangeRate(String code) {
+    return 'এক্সচেঞ্জ রেট (USD প্রতি 1 $code)';
+  }
+
+  @override
+  String get quoteFormNeedRate => 'এই মুদ্রার বিনিময় হার লিখুন।';
+
+  @override
+  String get quoteFormConditionsPlaceholder =>
+      'মেয়াদকাল, পেমেন্ট শর্তাবলী এবং গ্রাহকের জন্য অন্যান্য নোট।';
+
+  @override
+  String get quoteFormColAmount => 'Amount';
+
+  @override
+  String get quoteFormSubtotal => 'সাবটোটাল';
+
+  @override
+  String get quoteFormTaxNote => 'বিক্রয় কর (সংরক্ষণের জন্য গণনা করা হয়)';
+
+  @override
+  String get quoteFormUsdEquivalent => 'USD সমতুল্য';
+
+  @override
+  String get customerDrawerTitle => 'গ্রাহকের তথ্য যোগ করুন';
+
+  @override
+  String get customerDrawerType => 'প্রকার';
+
+  @override
+  String get customerDrawerTypeBusiness => 'ব্যবসা';
+
+  @override
+  String get customerDrawerTypeIndividual => 'ব্যক্তি';
+
+  @override
+  String get customerDrawerTypeBusinessNote =>
+      'এলএলসি, কর্পোরেশন, অংশীদারিত্ব এবং অন্যান্য সমস্ত কোম্পানি অন্তর্ভুক্ত।';
+
+  @override
+  String get customerDrawerTypeIndividualNote =>
+      'একজন ব্যক্তি তাদের নিজের নামে অভিনয় করছেন।';
+
+  @override
+  String get customerDrawerTaxIdEin => 'EIN';
+
+  @override
+  String get customerDrawerTaxIdSsn => 'এসএসএন';
+
+  @override
+  String get customerDrawerTaxIdInvalid => '9টি সংখ্যা লিখুন।';
+
+  @override
+  String get customerDrawerCompanyName => 'Company name';
+
+  @override
+  String get customerDrawerShortName => 'ডিসপ্লে নাম';
+
+  @override
+  String get customerDrawerFullName => 'পুরো নাম';
+
+  @override
+  String get customerDrawerPhone => 'ফোন';
+
+  @override
+  String get customerDrawerEmail => 'ইমেইল';
+
+  @override
+  String get customerDrawerAddress => 'ঠিকানা';
+
+  @override
+  String get customerDrawerForeignAddress =>
+      'ঠিকানা মার্কিন যুক্তরাষ্ট্রের বাইরে';
+
+  @override
+  String get customerDrawerZip => 'জিপ কোড';
+
+  @override
+  String get customerDrawerCity => 'শহর';
+
+  @override
+  String get customerDrawerStateCounty => 'রাজ্য, কাউন্টি';
+
+  @override
+  String get customerDrawerState => 'রাজ্য';
+
+  @override
+  String get customerDrawerCounty => 'কাউন্টি';
+
+  @override
+  String get customerDrawerExemption => 'বিক্রয় কর অব্যাহতি শংসাপত্র';
+
+  @override
+  String get customerDrawerCurrency => 'Currency';
+
+  @override
+  String get customerDrawerRateType => 'বিনিময় হার';
+
+  @override
+  String get customerDrawerRateBuy => 'কিনুন';
+
+  @override
+  String get customerDrawerRateSell => 'বিক্রি করুন';
+
+  @override
+  String get customerDrawerOk => 'ঠিক আছে';
+
+  @override
+  String get commonLoading => 'লোড হচ্ছে...';
+
+  @override
+  String get navTransferApprovals => 'ট্রান্সফার অনুমোদন';
+
+  @override
+  String get whTitle => 'গুদাম';
+
+  @override
+  String get whAdd => 'গুদাম যোগ করুন';
+
+  @override
+  String get whSearch => 'নাম বা ঠিকানা দ্বারা অনুসন্ধান করুন৷';
+
+  @override
+  String get whColName => 'গুদাম';
+
+  @override
+  String get whColAddress => 'ঠিকানা';
+
+  @override
+  String get whColProducts => 'পণ্য';
+
+  @override
+  String get whColUnits => 'ইউনিট স্টকে আছে';
+
+  @override
+  String get whColValue => 'বিক্রয় মূল্য (ট্যাক্স বাদে)';
+
+  @override
+  String get whEmpty => 'এখনও কোন গুদাম নেই।';
+
+  @override
+  String get whNoMatch => 'কোন গুদাম আপনার অনুসন্ধানের সাথে মেলে না।';
+
+  @override
+  String get whDefaultBadge => 'ডিফল্ট';
+
+  @override
+  String get whInactiveBadge => 'নিষ্ক্রিয়';
+
+  @override
+  String get whNewTitle => 'নতুন গুদাম';
+
+  @override
+  String get whEditTitle => 'গুদাম সম্পাদনা করুন';
+
+  @override
+  String get whEdit => 'সম্পাদনা করুন';
+
+  @override
+  String get whBack => 'ফিরে';
+
+  @override
+  String get whCancel => 'বাতিল করুন';
+
+  @override
+  String get whSave => 'সংরক্ষণ করুন';
+
+  @override
+  String get whSectionInfo => 'গুদাম';
+
+  @override
+  String get whFieldName => 'অফিসিয়াল নাম';
+
+  @override
+  String get whFieldDisplayName => 'ডিসপ্লে নাম';
+
+  @override
+  String get whFieldDisplayHint =>
+      'তালিকায় দেখানো হয়েছে। অফিসিয়াল নাম ব্যবহার করতে খালি ছেড়ে দিন।';
+
+  @override
+  String get whSectionAddress => 'ঠিকানা';
+
+  @override
+  String get whSearchLabel => 'অনুসন্ধান ঠিকানা (গুগল)';
+
+  @override
+  String get whSearchPlaceholder => 'রাস্তার ঠিকানা টাইপ করা শুরু করুন...';
+
+  @override
+  String get whSearchHint =>
+      'কমপক্ষে 3টি অক্ষর টাইপ করুন। ঠিকানা ক্ষেত্র পূরণ করতে একটি ফলাফল চয়ন করুন.';
+
+  @override
+  String get whFieldAddress1 => 'ঠিকানা লাইন 1';
+
+  @override
+  String get whFieldAddress2 => 'ঠিকানা লাইন 2';
+
+  @override
+  String get whFieldAddress2Hint => 'রুম, মেঝে, স্যুট, ইত্যাদি';
+
+  @override
+  String get whFieldCity => 'শহর';
+
+  @override
+  String get whFieldState => 'রাজ্য';
+
+  @override
+  String get whFieldZip => 'জিপ কোড';
+
+  @override
+  String get whSectionMore => 'গুদামের বিবরণ';
+
+  @override
+  String get whFieldDescription => 'বর্ণনা';
+
+  @override
+  String get whFieldDefault =>
+      'ডিফল্ট গুদাম (যখন লেনদেনের কোনো গুদাম না থাকে তখন ব্যবহার করা হয়)';
+
+  @override
+  String get whFieldActive => 'সক্রিয়';
+
+  @override
+  String get whAddressHeading => 'ঠিকানা';
+
+  @override
+  String get whNoAddress => 'ফাইলে কোনো ঠিকানা নেই।';
+
+  @override
+  String get whTabProducts => 'পণ্য';
+
+  @override
+  String get whTabHistory => 'স্টক ইতিহাস';
+
+  @override
+  String get whColProduct => 'পণ্যের নাম';
+
+  @override
+  String get whColOnHand => 'স্টকের পরিমাণ';
+
+  @override
+  String get whColCost => 'ক্রয় (ট্যাক্স বাদে)';
+
+  @override
+  String get whColSale => 'বিক্রয় (ট্যাক্স বাদে)';
+
+  @override
+  String get whProductsEmpty => 'এই গুদামে কোন পণ্য নেই।';
+
+  @override
+  String get whColDate => 'তারিখ';
+
+  @override
+  String get whColMovement => 'চলাচল';
+
+  @override
+  String get whColQuantity => 'পরিমাণ';
+
+  @override
+  String get whColReference => 'Reference';
+
+  @override
+  String get whHistoryEmpty => 'এখনও কোন স্টক মুভমেন্ট নেই।';
+
+  @override
+  String get trNew => 'নতুন স্থানান্তর';
+
+  @override
+  String get trNewTitle => 'নতুন গুদাম স্থানান্তর';
+
+  @override
+  String get trEditTitle => 'গুদাম স্থানান্তর সম্পাদনা করুন';
+
+  @override
+  String get trBack => 'ফিরে';
+
+  @override
+  String get trEdit => 'সম্পাদনা করুন';
+
+  @override
+  String get trPrint => 'প্রিন্ট';
+
+  @override
+  String get trSaveNew => 'স্থানান্তর সংরক্ষণ করুন';
+
+  @override
+  String get trSaveEdit => 'পরিবর্তনগুলি সংরক্ষণ করুন৷';
+
+  @override
+  String get trApprovalsTitle => 'ট্রান্সফার অনুমোদন';
+
+  @override
+  String get trFilterLabel => 'স্থিতি অনুসারে স্থানান্তর ফিল্টার করুন';
+
+  @override
+  String get trFilterAll => 'সমস্ত';
+
+  @override
+  String get trEmpty => 'এই ফিল্টারের সাথে কোনো স্থানান্তর মেলে না।';
+
+  @override
+  String get trColTitle => 'শিরোনাম';
+
+  @override
+  String get trColStatus => 'স্ট্যাটাস';
+
+  @override
+  String get trFieldTitle => 'ট্রান্সফার নাম';
+
+  @override
+  String get trFieldIssueDate => 'তৈরি হয়েছে৷';
+
+  @override
+  String get trFieldShipAt => 'এ পাঠানো হয়েছে';
+
+  @override
+  String get trStatusInProgress => 'চলছে';
+
+  @override
+  String get trStatusChangesRequested => 'পরিবর্তনের অনুরোধ করা হয়েছে';
+
+  @override
+  String get trStatusApproved => 'অনুমোদিত';
+
+  @override
+  String get trStatusCompleted => 'Completed';
+
+  @override
+  String get trStatusRejected => 'প্রত্যাখ্যাত';
+
+  @override
+  String get trApprove => 'অনুমোদন';
+
+  @override
+  String get trRequestChanges => 'পরিবর্তনের অনুরোধ করুন';
+
+  @override
+  String get trReject => 'প্রত্যাখ্যান করুন';
+
+  @override
+  String get trComplete => 'শিপড হিসেবে চিহ্নিত করুন (সম্পূর্ণ)';
+
+  @override
+  String get trCompleteHint =>
+      'অনুমোদিত। পণ্যগুলি উৎস গুদাম ছেড়ে চলে গেলে, স্টক আপডেট করতে স্থানান্তর সম্পূর্ণ হয়েছে তা চিহ্নিত করুন।';
+
+  @override
+  String get trNoteLabel => 'নোট (পরিবর্তন বা প্রত্যাখ্যানের জন্য প্রয়োজনীয়)';
+
+  @override
+  String get trNoteRequiredChanges => 'কি সংশোধন করা প্রয়োজন তা বর্ণনা করুন।';
+
+  @override
+  String get trNoteRequiredReject =>
+      'স্থানান্তর প্রত্যাখ্যান করার একটি কারণ দিন।';
+
+  @override
+  String get trLastNote => 'শেষ নোট';
+
+  @override
+  String get trResubmitHint =>
+      'অনুমোদনের জন্য ফেরত পাঠাতে স্থানান্তর সম্পাদনা করুন এবং সংরক্ষণ করুন।';
+
+  @override
+  String get trEventsHeading => 'ইতিহাস';
+
+  @override
+  String get trEventCreated => 'তৈরি হয়েছে';
+
+  @override
+  String get trEventUpdated => 'সম্পাদিত';
+
+  @override
+  String get trEventResubmitted => 'অনুমোদনের জন্য পুনরায় জমা দেওয়া হয়েছে৷';
+
+  @override
+  String get trEventApproved => 'অনুমোদিত';
+
+  @override
+  String get trEventChangesRequested => 'পরিবর্তনের অনুরোধ করা হয়েছে';
+
+  @override
+  String get trEventRejected => 'প্রত্যাখ্যাত';
+
+  @override
+  String get trEventCompleted => 'সম্পূর্ণ (স্টক সরানো হয়েছে)';
+
+  @override
+  String get trSlipTitle => 'গুদাম স্থানান্তর স্লিপ';
+
+  @override
+  String get trApprovedBy => 'অনুমোদিত';
+
+  @override
+  String get navDeliveryApprovals => 'ডেলিভারি অনুমোদন';
+
+  @override
+  String get whFieldCode => 'গুদাম কোড';
+
+  @override
+  String get whFieldCodeHint =>
+      'সংক্ষিপ্ত অনন্য কোড, যেমন WH-001। একটি তৈরি করতে খালি ছেড়ে দিন।';
+
+  @override
+  String get whFieldType => 'গুদামের ধরন';
+
+  @override
+  String get whFieldContactName => 'যোগাযোগের ব্যক্তি';
+
+  @override
+  String get whFieldContactPhone => 'যোগাযোগের ফোন';
+
+  @override
+  String get whFieldNegative =>
+      'স্টককে নেতিবাচক যেতে দিন (শিপমেন্ট ব্লক করা হয় না)';
+
+  @override
+  String get whNegativeAllowed => 'ঋণাত্মক স্টক অনুমোদিত';
+
+  @override
+  String get whTypeOwn => 'নিজস্ব গুদাম';
+
+  @override
+  String get whTypeWarehouseOnly => 'শুধুমাত্র গুদাম';
+
+  @override
+  String get whTypeThirdParty => 'থার্ড-পার্টি (3PL)';
+
+  @override
+  String get whTypeTransit => 'ট্রানজিট / চালান';
+
+  @override
+  String get dlApprovalsTitle => 'ডেলিভারি নোট অনুমোদন';
+
+  @override
+  String get dlNewOut => 'নতুন আউটগোয়িং ডেলিভারি নোট';
+
+  @override
+  String get dlNewIn => 'নতুন ইনকামিং ডেলিভারি নোট';
+
+  @override
+  String get dlColDirection => 'Direction';
+
+  @override
+  String get dlDirOut => 'আউটগোয়িং';
+
+  @override
+  String get dlDirIn => 'আগত';
+
+  @override
+  String get dlFormOut => 'আউটগোয়িং ডেলিভারি নোট';
+
+  @override
+  String get dlFormIn => 'আগত ডেলিভারি নোট';
+
+  @override
+  String get dlSaveNew => 'ডেলিভারি নোট সংরক্ষণ করুন';
+
+  @override
+  String get dlSaveEdit => 'পরিবর্তনগুলি সংরক্ষণ করুন৷';
+
+  @override
+  String get dlCompletedHint => 'সম্পূর্ণ। স্টক আন্দোলন রেকর্ড করা হয়েছে.';
+
+  @override
+  String get dlCompleteHintOut =>
+      'অনুমোদিত। পণ্য গুদাম ছেড়ে চলে গেলে, স্টক কমাতে সম্পূর্ণ নোটটিকে চিহ্নিত করুন।';
+
+  @override
+  String get dlCompleteHintIn =>
+      'অনুমোদিত। পণ্য পৌঁছে গেলে, স্টক যোগ করতে সম্পূর্ণ নোটটিকে চিহ্নিত করুন।';
+
+  @override
+  String get dlCompleteOut => 'শিপড হিসেবে চিহ্নিত করুন (সম্পূর্ণ)';
+
+  @override
+  String get dlCompleteIn => 'প্রাপ্ত হিসাবে চিহ্নিত করুন (সম্পূর্ণ)';
+
+  @override
+  String get dlSlipTitle => 'ডেলিভারি নোট';
+
+  @override
+  String get dlSignSender => 'প্রেরিত';
+
+  @override
+  String get dlSignReceiver => 'দ্বারা গৃহীত';
+
+  @override
+  String get navGroupExpenses => 'খরচ';
+
+  @override
+  String get navGroupCash => 'নগদ';
+
+  @override
+  String get navStockCount => 'স্টক গণনা';
+
+  @override
+  String get navExpenses => 'খরচ';
+
+  @override
+  String get navSuppliers => 'সরবরাহকারী';
+
+  @override
+  String get navEmployees => 'কর্মচারী';
+
+  @override
+  String get navExpenseReport => 'ব্যয়ের প্রতিবেদন';
+
+  @override
+  String get navPaymentReport => 'পেমেন্ট রিপোর্ট';
+
+  @override
+  String get navChecks => 'চেক';
+
+  @override
+  String get navCashBankReport => 'নগদ ও ব্যাঙ্ক রিপোর্ট';
+
+  @override
+  String get navCashFlow => 'নগদ প্রবাহ রিপোর্ট';
+
+  @override
+  String get commonEdit => 'সম্পাদনা করুন';
+
+  @override
+  String get supTitle => 'সরবরাহকারী';
+
+  @override
+  String get supSearch => 'নাম, কোম্পানি বা EIN অনুসন্ধান করুন';
+
+  @override
+  String get supEdit => 'সম্পাদনা সরবরাহকারী';
+
+  @override
+  String get supNew => 'নতুন সরবরাহকারী';
+
+  @override
+  String get supName => 'নাম';
+
+  @override
+  String get supCompanyName => 'Company name';
+
+  @override
+  String get supType => 'প্রকার';
+
+  @override
+  String get supTypeBusiness => 'ব্যবসা';
+
+  @override
+  String get supTypeIndividual => 'ব্যক্তি';
+
+  @override
+  String get supEin => 'EIN';
+
+  @override
+  String get supSsn => 'এসএসএন';
+
+  @override
+  String get supEmail => 'ইমেইল';
+
+  @override
+  String get supPhone => 'ফোন';
+
+  @override
+  String get supFax => 'ফ্যাক্স';
+
+  @override
+  String get supAddress => 'ঠিকানা';
+
+  @override
+  String get supCity => 'শহর';
+
+  @override
+  String get supState => 'রাজ্য';
+
+  @override
+  String get supZip => 'জিপ';
+
+  @override
+  String get supRouting => 'Routing number';
+
+  @override
+  String get supAccount => 'Account number';
+
+  @override
+  String get supCurrency => 'Currency';
+
+  @override
+  String get supPriceList => 'মূল্য তালিকা';
+
+  @override
+  String get supPriceListBuy => 'ক্রয় (কিনুন)';
+
+  @override
+  String get supPriceListSell => 'বিক্রয় (বিক্রয়)';
+
+  @override
+  String get supOpeningBalance => 'ওপেনিং ব্যালেন্স';
+
+  @override
+  String get supContacts => 'যোগাযোগ';
+
+  @override
+  String get supContactName => 'যোগাযোগের নাম';
+
+  @override
+  String get supAddContact => 'পরিচিতি যোগ করুন';
+
+  @override
+  String get supEmpty => 'এখনও কোন সরবরাহকারী নেই।';
+
+  @override
+  String get empTitle => 'কর্মচারী';
+
+  @override
+  String get empEdit => 'কর্মচারী সম্পাদনা করুন';
+
+  @override
+  String get empNew => 'নতুন কর্মচারী';
+
+  @override
+  String get empFullName => 'পুরো নাম';
+
+  @override
+  String get empEmail => 'ইমেইল';
+
+  @override
+  String get empSsn => 'এসএসএন';
+
+  @override
+  String get empSsnHint => 'শুধুমাত্র শেষ 4টি সংখ্যা সংরক্ষণ করা হয়।';
+
+  @override
+  String get empRouting => 'Routing number';
+
+  @override
+  String get empAccount => 'Account number';
+
+  @override
+  String get empCategory => 'Category';
+
+  @override
+  String get empActive => 'সক্রিয়';
+
+  @override
+  String get empInactive => 'নিষ্ক্রিয়';
+
+  @override
+  String get empEmpty => 'এখনও কোন কর্মচারী নেই।';
+
+  @override
+  String get expTitle => 'খরচ';
+
+  @override
+  String get expNew => 'নতুন খরচ';
+
+  @override
+  String get expEdit => 'সম্পাদনা ব্যয়';
+
+  @override
+  String get expFilter => 'অর্থপ্রদানের স্থিতি অনুসারে ফিল্টার করুন';
+
+  @override
+  String get expFilterAll => 'সমস্ত';
+
+  @override
+  String get expTitleField => 'শিরোনাম';
+
+  @override
+  String get expSupplier => 'সরবরাহকারী';
+
+  @override
+  String get expEmployee => 'কর্মচারী (পকেট থেকে অর্থপ্রদান)';
+
+  @override
+  String get expCategory => 'Category';
+
+  @override
+  String get expTags => 'ট্যাগ';
+
+  @override
+  String get expDate => 'ব্যয়ের তারিখ';
+
+  @override
+  String get expDueDate => 'Due date';
+
+  @override
+  String get expTotalWithTax => 'মোট (ট্যাক্স সহ)';
+
+  @override
+  String get expTaxRate => 'বিক্রয় করের হার %';
+
+  @override
+  String expPreview(String subtotal, String tax) {
+    return 'সাবটোটাল $subtotal · ট্যাক্স $tax';
+  }
+
+  @override
+  String get expPaymentStatus => 'পেমেন্ট স্ট্যাটাস';
+
+  @override
+  String get expPayAccount => 'অ্যাকাউন্ট থেকে অর্থপ্রদান';
+
+  @override
+  String get expPayMethod => 'পদ্ধতি';
+
+  @override
+  String get expPayDate => 'প্রদানের তারিখ';
+
+  @override
+  String get expPayAmount => 'Amount';
+
+  @override
+  String get expRecordPayment => 'পেমেন্ট রেকর্ড করুন';
+
+  @override
+  String get expNumber => 'না।';
+
+  @override
+  String get expPayee => 'সরবরাহকারী / কর্মচারী';
+
+  @override
+  String get expStatus => 'স্ট্যাটাস';
+
+  @override
+  String get expTotal => 'মোট';
+
+  @override
+  String get expOpen => 'খোলা পরিমাণ';
+
+  @override
+  String get expSubtotal => 'সাবটোটাল';
+
+  @override
+  String get expTax => 'বিক্রয় কর';
+
+  @override
+  String get expPayments => 'Payments';
+
+  @override
+  String get expNoPayments => 'এখনও কোন পেমেন্ট নেই।';
+
+  @override
+  String get expEmpty => 'এই ভিউতে কোন খরচ নেই।';
+
+  @override
+  String get expStatusUnpaid => 'পরিশোধ করতে';
+
+  @override
+  String get expStatusPaid => 'প্রদেয়';
+
+  @override
+  String get expStatusEmployeePaid => 'কর্মচারী দ্বারা অর্থ প্রদান করা হয়';
+
+  @override
+  String get chkTitle => 'চেক';
+
+  @override
+  String get chkDirection => 'Direction';
+
+  @override
+  String get chkDirReceived => 'প্রাপ্ত';
+
+  @override
+  String get chkDirIssued => 'জারি করা হয়েছে';
+
+  @override
+  String get chkNumber => 'চেক নম্বর।';
+
+  @override
+  String get chkBank => 'ব্যাংক';
+
+  @override
+  String get chkFrom => 'থেকে প্রাপ্ত';
+
+  @override
+  String get chkTo => 'ইস্যু করা হয়েছে';
+
+  @override
+  String get chkAmount => 'Amount';
+
+  @override
+  String get chkDueDate => 'Due date';
+
+  @override
+  String get chkAccount => 'হিসাব';
+
+  @override
+  String get chkAdd => 'চেক যোগ করুন';
+
+  @override
+  String get chkStatus => 'স্ট্যাটাস';
+
+  @override
+  String get chkActions => 'কর্ম';
+
+  @override
+  String get chkClear => 'সাফ';
+
+  @override
+  String get chkBounce => 'বাউন্স';
+
+  @override
+  String get chkChooseAccount =>
+      'যে নগদ অ্যাকাউন্টটি চেকটি ক্লিয়ার করে তা বেছে নিন।';
+
+  @override
+  String get chkEmpty => 'এই ভিউতে কোন চেক নেই।';
+
+  @override
+  String get chkStatusPending => 'Pending';
+
+  @override
+  String get chkStatusCleared => 'সাফ করা হয়েছে';
+
+  @override
+  String get chkStatusBounced => 'বাউন্স';
+
+  @override
+  String get cashMovementsTitle => 'ম্যানুয়াল নগদ মুভমেন্ট';
+
+  @override
+  String get cashAccount => 'হিসাব';
+
+  @override
+  String get cashDirection => 'Direction';
+
+  @override
+  String get cashDirIn => 'ইন';
+
+  @override
+  String get cashDirOut => 'আউট';
+
+  @override
+  String get cashAmount => 'Amount';
+
+  @override
+  String get cashDate => 'তারিখ';
+
+  @override
+  String get cashDescription => 'বর্ণনা';
+
+  @override
+  String get cashAddMovement => 'আন্দোলন যোগ করুন';
+
+  @override
+  String get cashNoMovements => 'এই অ্যাকাউন্টের জন্য কোন নড়াচড়া নেই।';
+
+  @override
+  String get rptExpenseTitle => 'ব্যয়ের প্রতিবেদন';
+
+  @override
+  String get rptPaymentTitle => 'পেমেন্ট রিপোর্ট';
+
+  @override
+  String get rptCashBankTitle => 'নগদ ও ব্যাঙ্ক রিপোর্ট';
+
+  @override
+  String get rptCashFlowTitle => 'নগদ প্রবাহের পূর্বাভাস';
+
+  @override
+  String get rptCashFlowMode => 'পূর্বাভাসের সময়কাল';
+
+  @override
+  String get rptCategory => 'Category';
+
+  @override
+  String get rptCount => 'গণনা';
+
+  @override
+  String get rptPaid => 'প্রদেয়';
+
+  @override
+  String get rptOpen => 'Open';
+
+  @override
+  String get rptTotal => 'মোট';
+
+  @override
+  String get rptTotalPaid => 'মোট পেমেন্ট';
+
+  @override
+  String get rptMethod => 'পদ্ধতি';
+
+  @override
+  String get rptInflow => 'প্রবাহ';
+
+  @override
+  String get rptOutflow => 'বহিঃপ্রবাহ';
+
+  @override
+  String get rptNet => 'নেট\nউদ্ধৃতি মুদ্রার 1 ইউনিট প্রতি ⟦4⟧USD';
+
+  @override
+  String get rptEmpty => 'এই সময়ের জন্য কোন ডেটা নেই।';
+
+  @override
+  String get rptTodayBalance => 'আজ ব্যালেন্স করুন';
+
+  @override
+  String get rptOverdueReceipts => 'অত্যধিক রসিদ';
+
+  @override
+  String get rptOverduePayments => 'অত্যধিক অর্থপ্রদান';
+
+  @override
+  String get rptTwelveWeeks => '12 সপ্তাহ';
+
+  @override
+  String get rptTwelveMonths => '12 মাস';
+
+  @override
+  String get rptPeriod => 'পিরিয়ড';
+
+  @override
+  String get rptReceipts => 'রসিদ';
+
+  @override
+  String get rptPayments => 'Payments';
+
+  @override
+  String get rptClosing => 'ক্লোজিং ব্যালেন্স';
+
+  @override
+  String get scTitle => 'স্টক গণনা';
+
+  @override
+  String get scWarehouse => 'গুদাম';
+
+  @override
+  String get scNote => 'গণনা নোট (ঐচ্ছিক)';
+
+  @override
+  String get scSave => 'গণনা সংরক্ষণ করুন';
+
+  @override
+  String get scSystem => 'সিস্টেমের পরিমাণ';
+
+  @override
+  String get scCounted => 'গণিত পরিমাণ';
+
+  @override
+  String get scDifference => 'পার্থক্য';
+
+  @override
+  String get scEmpty => 'কোন ট্র্যাক করা পণ্য নেই।';
+
+  @override
+  String scSaved(String lines, String net) {
+    return 'গণনা সংরক্ষিত: $lines সামঞ্জস্য করা লাইন(গুলি), নেট পরিবর্তন $net৷';
+  }
+
+  @override
+  String get pdOpen => 'বিস্তারিত';
+
+  @override
+  String get pdTabStock => 'স্টক ইতিহাস';
+
+  @override
+  String get pdTabPrices => 'মূল্যের ইতিহাস';
+
+  @override
+  String get pdTabSales => 'Sales';
+
+  @override
+  String get pdTabPurchases => 'কেনাকাটা';
+
+  @override
+  String get pdWhen => 'তারিখ';
+
+  @override
+  String get pdWarehouse => 'গুদাম';
+
+  @override
+  String get pdType => 'প্রকার';
+
+  @override
+  String get pdQuantity => 'পরিমাণ';
+
+  @override
+  String get pdReference => 'Reference';
+
+  @override
+  String get pdBy => 'দ্বারা';
+
+  @override
+  String get pdInvoice => 'চালান';
+
+  @override
+  String get pdUnitPrice => 'ইউনিট মূল্য';
+
+  @override
+  String get pdAmount => 'Amount';
+
+  @override
+  String get pdDeliveryNote => 'ডেলিভারি নোট';
+
+  @override
+  String get pdCounterparty => 'কাউন্টারপার্টি';
+
+  @override
+  String get pdEmpty => 'এখনও কোন ইতিহাস নেই।';
+
+  @override
+  String get quoteFormUsdPerUnit => 'USD';
+
+  @override
+  String get authEmailInvalid =>
+      'Enter a valid email address, for example name@example.com.';
+
+  @override
+  String get authNameShort => 'Use at least 2 characters.';
+
+  @override
+  String get authPhoneInvalid => 'Enter a valid 10-digit US mobile number.';
+
+  @override
+  String get authPasswordRules =>
+      'Password must have at least 8 characters, with an uppercase letter, a lowercase letter and a number.';
+
+  @override
+  String get authRuleLength => 'At least 8 characters';
+
+  @override
+  String get authRuleUpper => 'One uppercase letter';
+
+  @override
+  String get authRuleLower => 'One lowercase letter';
+
+  @override
+  String get authRuleDigit => 'One number';
+
+  @override
+  String get authVerifyTitle => 'Verify your contact details';
+
+  @override
+  String get authVerifySub =>
+      'We send a 6-digit code to your email and to your mobile. Enter each code to continue.';
+
+  @override
+  String get authVerifyEmailLabel => 'Email';
+
+  @override
+  String get authVerifySmsLabel => 'Mobile';
+
+  @override
+  String get authVerifySendEmail => 'Send email code';
+
+  @override
+  String get authVerifySendSms => 'Send SMS code';
+
+  @override
+  String get authVerifyResend => 'Send a new code';
+
+  @override
+  String get authVerifyCode => '6-digit code';
+
+  @override
+  String get authVerifyConfirm => 'Verify';
+
+  @override
+  String get authVerifySent => 'Code sent. It expires in 10 minutes.';
+
+  @override
+  String get authVerifyNotDelivered =>
+      'We could not deliver the code right now. Try again in a few minutes.';
+
+  @override
+  String get authVerifyWrongCode =>
+      'The code is wrong or has expired. Request a new one.';
+
+  @override
+  String get authVerifyDone => 'Verified';
+
+  @override
+  String get authVerifyContinue => 'Continue';
+
+  @override
+  String get authVerifyNeedBoth =>
+      'Verify both your email and mobile to continue.';
+
+  @override
+  String get authRuleMatch => 'Passwords match';
 }

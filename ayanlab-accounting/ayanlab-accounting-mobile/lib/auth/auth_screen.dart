@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../core/i18n/l10n_context.dart';
+import 'auth_validation.dart';
 import 'platform_auth.dart';
+import 'verify_panel.dart';
 
 enum AuthMode { login, signup, forgot, reset, username }
 
@@ -21,6 +24,9 @@ class _AuthScreenState extends State<AuthScreen> {
   String? _error;
   String? _notice;
   bool _busy = false;
+  AuthSession? _verifying;
+  String _verifyEmail = '';
+  String _verifyPhone = '';
 
   void _go(AuthMode m, {String? notice}) => setState(() {
         _mode = m;
@@ -60,6 +66,15 @@ class _AuthScreenState extends State<AuthScreen> {
               children: [
                 if (_notice != null) _Banner(text: _notice!, error: false),
                 if (_error != null) _Banner(text: _error!, error: true),
+                if (_verifying != null)
+                  VerifyPanel(
+                    auth: widget.auth,
+                    session: _verifying!,
+                    email: _verifyEmail,
+                    phone: _verifyPhone,
+                    onDone: () => widget.onSignedIn(_verifying!),
+                  )
+                else
                 switch (_mode) {
                   AuthMode.login => _LoginForm(busy: _busy, onSubmit: (e, p) => _run(() async {
                       await widget.onSignedIn(await widget.auth.login(e, p));
@@ -73,7 +88,12 @@ class _AuthScreenState extends State<AuthScreen> {
                         phone: input.phone,
                       );
                       if (session != null) {
-                        await widget.onSignedIn(session);
+                        // Yeni hesap: e-posta ve telefon doğrulanmadan uygulamaya girilmez.
+                        setState(() {
+                          _verifying = session;
+                          _verifyEmail = input.email;
+                          _verifyPhone = input.phone;
+                        });
                       } else {
                         _go(AuthMode.login, notice: l.authSignupDone);
                       }
@@ -161,6 +181,8 @@ class _LoginFormState extends State<_LoginForm> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
+    final email = _email.text;
+    final valid = isValidEmail(email) && _password.text.isNotEmpty;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -172,19 +194,27 @@ class _LoginFormState extends State<_LoginForm> {
           controller: _email,
           keyboardType: TextInputType.emailAddress,
           autofillHints: const [AutofillHints.username, AutofillHints.email],
-          decoration: InputDecoration(labelText: l.loginEmail, border: const OutlineInputBorder()),
+          onChanged: (_) => setState(() {}),
+          decoration: InputDecoration(
+            labelText: l.loginEmail,
+            border: const OutlineInputBorder(),
+            errorText: email.isNotEmpty && !isValidEmail(email) ? l.authEmailInvalid : null,
+          ),
         ),
         const SizedBox(height: 12),
         TextField(
           controller: _password,
           obscureText: true,
           autofillHints: const [AutofillHints.password],
-          onSubmitted: (_) => widget.onSubmit(_email.text.trim(), _password.text),
+          onChanged: (_) => setState(() {}),
+          onSubmitted: (_) {
+            if (valid && !widget.busy) widget.onSubmit(_email.text.trim(), _password.text);
+          },
           decoration: InputDecoration(labelText: l.loginPassword, border: const OutlineInputBorder()),
         ),
         const SizedBox(height: 20),
         FilledButton(
-          onPressed: widget.busy ? null : () => widget.onSubmit(_email.text.trim(), _password.text),
+          onPressed: widget.busy || !valid ? null : () => widget.onSubmit(_email.text.trim(), _password.text),
           child: Text(widget.busy ? l.loginSigningIn : l.loginSubmit),
         ),
         const SizedBox(height: 12),
@@ -228,7 +258,6 @@ class _SignupFormState extends State<_SignupForm> {
   final _phone = TextEditingController();
   final _password = TextEditingController();
   final _confirm = TextEditingController();
-  String? _local;
 
   @override
   void dispose() {
@@ -238,23 +267,30 @@ class _SignupFormState extends State<_SignupForm> {
     super.dispose();
   }
 
+  bool get _valid =>
+      isValidName(_first.text) &&
+      isValidName(_last.text) &&
+      isValidEmail(_email.text) &&
+      isValidUsPhone(_phone.text) &&
+      isStrongPassword(_password.text) &&
+      _confirm.text == _password.text;
+
   void _submit() {
-    final l = context.l10n;
-    if (_password.text.length < 8) {
-      setState(() => _local = l.authPasswordShort);
-      return;
-    }
-    if (_password.text != _confirm.text) {
-      setState(() => _local = l.authPasswordMismatch);
-      return;
-    }
-    setState(() => _local = null);
-    widget.onSubmit(_SignupInput(_first.text.trim(), _last.text.trim(), _email.text.trim(), _phone.text.trim(), _password.text));
+    if (!_valid) return;
+    widget.onSubmit(_SignupInput(
+      _first.text.trim(),
+      _last.text.trim(),
+      _email.text.trim(),
+      phoneDigits(_phone.text),
+      _password.text,
+    ));
   }
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
+    final scheme = Theme.of(context).colorScheme;
+    String? nameError(TextEditingController c) => c.text.isNotEmpty && !isValidName(c.text) ? l.authNameShort : null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -262,33 +298,110 @@ class _SignupFormState extends State<_SignupForm> {
         const SizedBox(height: 4),
         Text(l.authSignupSub),
         const SizedBox(height: 16),
-        if (_local != null) Padding(padding: const EdgeInsets.only(bottom: 12), child: Text(_local!, style: TextStyle(color: Theme.of(context).colorScheme.error))),
         Row(children: [
-          Expanded(child: _field(_first, l.authFirstName)),
+          Expanded(child: _field(_first, l.authFirstName, error: nameError(_first), capitalize: true)),
           const SizedBox(width: 12),
-          Expanded(child: _field(_last, l.authLastName)),
+          Expanded(child: _field(_last, l.authLastName, error: nameError(_last), capitalize: true)),
         ]),
         const SizedBox(height: 12),
-        _field(_email, l.loginEmail, keyboard: TextInputType.emailAddress),
+        _field(
+          _email,
+          l.loginEmail,
+          keyboard: TextInputType.emailAddress,
+          error: _email.text.isNotEmpty && !isValidEmail(_email.text) ? l.authEmailInvalid : null,
+        ),
         const SizedBox(height: 12),
-        _field(_phone, l.authPhone, keyboard: TextInputType.phone),
+        _field(
+          _phone,
+          l.authPhone,
+          keyboard: TextInputType.phone,
+          formatters: const [UsPhoneFormatter()],
+          hint: '(555) 555-5555',
+          error: _phone.text.isNotEmpty && !isValidUsPhone(_phone.text) ? l.authPhoneInvalid : null,
+        ),
         const SizedBox(height: 12),
-        _field(_password, l.loginPassword, obscure: true),
+        _field(
+          _password,
+          l.loginPassword,
+          obscure: true,
+          error: _password.text.isNotEmpty && !isStrongPassword(_password.text) ? l.authPasswordRules : null,
+        ),
+        _PasswordRules(password: _password.text),
         const SizedBox(height: 12),
-        _field(_confirm, l.authConfirmPassword, obscure: true),
+        _field(
+          _confirm,
+          l.authConfirmPassword,
+          obscure: true,
+          error: _confirm.text.isNotEmpty && _confirm.text != _password.text ? l.authPasswordMismatch : null,
+        ),
         const SizedBox(height: 20),
-        FilledButton(onPressed: widget.busy ? null : _submit, child: Text(l.authCreateAccount)),
+        FilledButton(onPressed: widget.busy || !_valid ? null : _submit, child: Text(l.authCreateAccount)),
         TextButton(onPressed: () => widget.onGo(AuthMode.login), child: Text(l.authHaveAccount)),
+        if (!_valid) Padding(
+          padding: const EdgeInsets.only(top: 4),
+          child: Text(l.authPasswordRules, textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant)),
+        ),
       ],
     );
   }
 
-  Widget _field(TextEditingController c, String label, {bool obscure = false, TextInputType? keyboard}) => TextField(
+  Widget _field(
+    TextEditingController c,
+    String label, {
+    bool obscure = false,
+    TextInputType? keyboard,
+    List<TextInputFormatter>? formatters,
+    bool capitalize = false,
+    String? hint,
+    String? error,
+  }) =>
+      TextField(
         controller: c,
         obscureText: obscure,
         keyboardType: keyboard,
-        decoration: InputDecoration(labelText: label, border: const OutlineInputBorder()),
+        inputFormatters: formatters,
+        textCapitalization: capitalize ? TextCapitalization.words : TextCapitalization.none,
+        onChanged: (_) => setState(() {}),
+        decoration: InputDecoration(
+          labelText: label,
+          hintText: hint,
+          errorText: error,
+          border: const OutlineInputBorder(),
+        ),
       );
+}
+
+/// Şifre kuralları: her kural geçince işaretlenir.
+class _PasswordRules extends StatelessWidget {
+  const _PasswordRules({required this.password});
+  final String password;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final scheme = Theme.of(context).colorScheme;
+    final r = checkPassword(password);
+    final items = <(bool, String)>[
+      (r.length, l.authRuleLength),
+      (r.upper, l.authRuleUpper),
+      (r.lower, l.authRuleLower),
+      (r.digit, l.authRuleDigit),
+    ];
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Wrap(
+        spacing: 12,
+        runSpacing: 4,
+        children: [
+          for (final (ok, text) in items)
+            Text(
+              '${ok ? '✓' : '○'} $text',
+              style: TextStyle(fontSize: 12, color: ok ? Colors.green.shade700 : scheme.onSurfaceVariant),
+            ),
+        ],
+      ),
+    );
+  }
 }
 
 class _WhoForm extends StatefulWidget {
@@ -316,6 +429,8 @@ class _WhoFormState extends State<_WhoForm> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
+    final who = _who.text.trim();
+    final valid = isValidEmail(who) || isValidUsPhone(who);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -326,11 +441,16 @@ class _WhoFormState extends State<_WhoForm> {
         TextField(
           controller: _who,
           keyboardType: TextInputType.emailAddress,
-          decoration: InputDecoration(labelText: l.authEmailOrPhone, border: const OutlineInputBorder()),
+          onChanged: (_) => setState(() {}),
+          decoration: InputDecoration(
+            labelText: l.authEmailOrPhone,
+            border: const OutlineInputBorder(),
+            errorText: who.isNotEmpty && !valid ? l.authEmailInvalid : null,
+          ),
         ),
         const SizedBox(height: 20),
         FilledButton(
-          onPressed: widget.busy ? null : () => widget.onSubmit(_who.text.trim()),
+          onPressed: widget.busy || !valid ? null : () => widget.onSubmit(who),
           child: Text(widget.submit),
         ),
         TextButton(onPressed: widget.onBack, child: Text(l.authBackToLogin)),
@@ -353,7 +473,6 @@ class _ResetFormState extends State<_ResetForm> {
   final _token = TextEditingController();
   final _password = TextEditingController();
   final _confirm = TextEditingController();
-  String? _local;
 
   @override
   void dispose() {
@@ -363,13 +482,8 @@ class _ResetFormState extends State<_ResetForm> {
     super.dispose();
   }
 
-  void _submit() {
-    final l = context.l10n;
-    if (_password.text.length < 8) return setState(() => _local = l.authPasswordShort);
-    if (_password.text != _confirm.text) return setState(() => _local = l.authPasswordMismatch);
-    setState(() => _local = null);
-    widget.onSubmit(_token.text.trim(), _password.text);
-  }
+  bool get _valid =>
+      _token.text.trim().isNotEmpty && isStrongPassword(_password.text) && _confirm.text == _password.text;
 
   @override
   Widget build(BuildContext context) {
@@ -381,14 +495,39 @@ class _ResetFormState extends State<_ResetForm> {
         const SizedBox(height: 4),
         Text(l.authResetSub),
         const SizedBox(height: 16),
-        if (_local != null) Padding(padding: const EdgeInsets.only(bottom: 12), child: Text(_local!, style: TextStyle(color: Theme.of(context).colorScheme.error))),
-        TextField(controller: _token, decoration: InputDecoration(labelText: l.authResetToken, border: const OutlineInputBorder())),
+        TextField(
+          controller: _token,
+          onChanged: (_) => setState(() {}),
+          decoration: InputDecoration(labelText: l.authResetToken, border: const OutlineInputBorder()),
+        ),
         const SizedBox(height: 12),
-        TextField(controller: _password, obscureText: true, decoration: InputDecoration(labelText: l.authNewPassword, border: const OutlineInputBorder())),
+        TextField(
+          controller: _password,
+          obscureText: true,
+          onChanged: (_) => setState(() {}),
+          decoration: InputDecoration(
+            labelText: l.authNewPassword,
+            border: const OutlineInputBorder(),
+            errorText: _password.text.isNotEmpty && !isStrongPassword(_password.text) ? l.authPasswordRules : null,
+          ),
+        ),
+        _PasswordRules(password: _password.text),
         const SizedBox(height: 12),
-        TextField(controller: _confirm, obscureText: true, decoration: InputDecoration(labelText: l.authConfirmPassword, border: const OutlineInputBorder())),
+        TextField(
+          controller: _confirm,
+          obscureText: true,
+          onChanged: (_) => setState(() {}),
+          decoration: InputDecoration(
+            labelText: l.authConfirmPassword,
+            border: const OutlineInputBorder(),
+            errorText: _confirm.text.isNotEmpty && _confirm.text != _password.text ? l.authPasswordMismatch : null,
+          ),
+        ),
         const SizedBox(height: 20),
-        FilledButton(onPressed: widget.busy ? null : _submit, child: Text(l.authResetSubmit)),
+        FilledButton(
+          onPressed: widget.busy || !_valid ? null : () => widget.onSubmit(_token.text.trim(), _password.text),
+          child: Text(l.authResetSubmit),
+        ),
         TextButton(onPressed: widget.onBack, child: Text(l.authBackToLogin)),
       ],
     );

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
@@ -76,10 +77,19 @@ class PlatformAuth {
         'X-App-Id': appId,
         'X-Client-Type': clientType,
         'X-Client-Language': clientLanguage,
+        'X-Correlation-Id': _correlationId(),
       };
 
-  Future<dynamic> _post(String path, Map<String, dynamic> body) async {
-    final res = await _client.post(Uri.parse('$_base$path'), headers: _headers, body: jsonEncode(body));
+  /// Random RFC 4122 v4 id; the platform requires one on every identity request.
+  static String _correlationId() {
+    final r = Random.secure();
+    String hex(int n) => List.generate(n, (_) => r.nextInt(16).toRadixString(16)).join();
+    return '${hex(8)}-${hex(4)}-4${hex(3)}-${(8 + r.nextInt(4)).toRadixString(16)}${hex(3)}-${hex(12)}';
+  }
+
+  Future<dynamic> _post(String path, Map<String, dynamic> body, {String? token}) async {
+    final headers = token == null ? _headers : {..._headers, 'Authorization': 'Bearer $token'};
+    final res = await _client.post(Uri.parse('$_base$path'), headers: headers, body: jsonEncode(body));
     final decoded = res.body.isEmpty ? <String, dynamic>{} : jsonDecode(res.body);
     final map = decoded is Map ? decoded : <String, dynamic>{};
     if (res.statusCode >= 400 || map['success'] == false) {
@@ -125,4 +135,16 @@ class PlatformAuth {
 
   Future<void> requestUsernameReminder(String emailOrMobile) =>
       _post('/forgot-username', {'emailOrMobile': emailOrMobile});
+
+  /// Sends a code to the signed-in user's own email ("email") or mobile ("sms") through the platform.
+  Future<bool> sendVerification(String token, String channel) async {
+    final data = await _post('/me/verification/send', {'channel': channel}, token: token);
+    return data is Map && data['sent'] == true;
+  }
+
+  /// Confirms the code. Returns true only when the platform accepted it.
+  Future<bool> confirmVerification(String token, String channel, String code) async {
+    final data = await _post('/me/verification/confirm', {'channel': channel, 'code': code}, token: token);
+    return data == true;
+  }
 }

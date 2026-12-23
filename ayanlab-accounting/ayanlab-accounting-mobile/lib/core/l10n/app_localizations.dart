@@ -2429,6 +2429,2226 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your account has no access yet. Ask your organization administrator to assign a role.'**
   String get authPendingAccess;
+
+  /// No description provided for @customersColCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'Company'**
+  String get customersColCompany;
+
+  /// No description provided for @customersColTaxId.
+  ///
+  /// In en, this message translates to:
+  /// **'EIN / SSN'**
+  String get customersColTaxId;
+
+  /// No description provided for @customersColCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get customersColCurrency;
+
+  /// No description provided for @quotesConvertUsdOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only USD quotes can be converted for now'**
+  String get quotesConvertUsdOnly;
+
+  /// No description provided for @quoteFormNamePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Annual license quote'**
+  String get quoteFormNamePlaceholder;
+
+  /// No description provided for @quoteFormCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer'**
+  String get quoteFormCustomer;
+
+  /// No description provided for @quoteFormCustomerPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Type at least 3 letters to search customers'**
+  String get quoteFormCustomerPlaceholder;
+
+  /// No description provided for @quoteFormCustomerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name, company, email or tax ID.'**
+  String get quoteFormCustomerHint;
+
+  /// No description provided for @quoteFormTypeMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Type at least 3 letters to search.'**
+  String get quoteFormTypeMore;
+
+  /// No description provided for @quoteFormNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching customer found. Add a new one from the panel.'**
+  String get quoteFormNoMatch;
+
+  /// No description provided for @quoteFormAddNewCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Add new customer'**
+  String get quoteFormAddNewCustomer;
+
+  /// No description provided for @quoteFormChangeCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get quoteFormChangeCustomer;
+
+  /// No description provided for @quoteFormTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms'**
+  String get quoteFormTerms;
+
+  /// No description provided for @quoteFormTermSameDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Same day'**
+  String get quoteFormTermSameDay;
+
+  /// No description provided for @quoteFormTermDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Net {days}'**
+  String quoteFormTermDays(String days);
+
+  /// No description provided for @quoteFormCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get quoteFormCurrency;
+
+  /// No description provided for @quoteFormChangeCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Change currency'**
+  String get quoteFormChangeCurrency;
+
+  /// No description provided for @quoteFormExchangeRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Exchange rate (USD per 1 {code})'**
+  String quoteFormExchangeRate(String code);
+
+  /// No description provided for @quoteFormNeedRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an exchange rate for this currency.'**
+  String get quoteFormNeedRate;
+
+  /// No description provided for @quoteFormConditionsPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Validity period, payment terms and other notes for the customer.'**
+  String get quoteFormConditionsPlaceholder;
+
+  /// No description provided for @quoteFormColAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get quoteFormColAmount;
+
+  /// No description provided for @quoteFormSubtotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtotal'**
+  String get quoteFormSubtotal;
+
+  /// No description provided for @quoteFormTaxNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales tax (calculated on save)'**
+  String get quoteFormTaxNote;
+
+  /// No description provided for @quoteFormUsdEquivalent.
+  ///
+  /// In en, this message translates to:
+  /// **'USD equivalent'**
+  String get quoteFormUsdEquivalent;
+
+  /// No description provided for @customerDrawerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add customer information'**
+  String get customerDrawerTitle;
+
+  /// No description provided for @customerDrawerType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get customerDrawerType;
+
+  /// No description provided for @customerDrawerTypeBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Business'**
+  String get customerDrawerTypeBusiness;
+
+  /// No description provided for @customerDrawerTypeIndividual.
+  ///
+  /// In en, this message translates to:
+  /// **'Individual'**
+  String get customerDrawerTypeIndividual;
+
+  /// No description provided for @customerDrawerTypeBusinessNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Includes LLCs, corporations, partnerships and all other companies.'**
+  String get customerDrawerTypeBusinessNote;
+
+  /// No description provided for @customerDrawerTypeIndividualNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A person acting in their own name.'**
+  String get customerDrawerTypeIndividualNote;
+
+  /// No description provided for @customerDrawerTaxIdEin.
+  ///
+  /// In en, this message translates to:
+  /// **'EIN'**
+  String get customerDrawerTaxIdEin;
+
+  /// No description provided for @customerDrawerTaxIdSsn.
+  ///
+  /// In en, this message translates to:
+  /// **'SSN'**
+  String get customerDrawerTaxIdSsn;
+
+  /// No description provided for @customerDrawerTaxIdInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 9 digits.'**
+  String get customerDrawerTaxIdInvalid;
+
+  /// No description provided for @customerDrawerCompanyName.
+  ///
+  /// In en, this message translates to:
+  /// **'Company name'**
+  String get customerDrawerCompanyName;
+
+  /// No description provided for @customerDrawerShortName.
+  ///
+  /// In en, this message translates to:
+  /// **'Display name'**
+  String get customerDrawerShortName;
+
+  /// No description provided for @customerDrawerFullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get customerDrawerFullName;
+
+  /// No description provided for @customerDrawerPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get customerDrawerPhone;
+
+  /// No description provided for @customerDrawerEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get customerDrawerEmail;
+
+  /// No description provided for @customerDrawerAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get customerDrawerAddress;
+
+  /// No description provided for @customerDrawerForeignAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address is outside the United States'**
+  String get customerDrawerForeignAddress;
+
+  /// No description provided for @customerDrawerZip.
+  ///
+  /// In en, this message translates to:
+  /// **'ZIP code'**
+  String get customerDrawerZip;
+
+  /// No description provided for @customerDrawerCity.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get customerDrawerCity;
+
+  /// No description provided for @customerDrawerStateCounty.
+  ///
+  /// In en, this message translates to:
+  /// **'State, county'**
+  String get customerDrawerStateCounty;
+
+  /// No description provided for @customerDrawerState.
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get customerDrawerState;
+
+  /// No description provided for @customerDrawerCounty.
+  ///
+  /// In en, this message translates to:
+  /// **'County'**
+  String get customerDrawerCounty;
+
+  /// No description provided for @customerDrawerExemption.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales tax exemption certificate'**
+  String get customerDrawerExemption;
+
+  /// No description provided for @customerDrawerCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get customerDrawerCurrency;
+
+  /// No description provided for @customerDrawerRateType.
+  ///
+  /// In en, this message translates to:
+  /// **'Exchange rate'**
+  String get customerDrawerRateType;
+
+  /// No description provided for @customerDrawerRateBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy'**
+  String get customerDrawerRateBuy;
+
+  /// No description provided for @customerDrawerRateSell.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell'**
+  String get customerDrawerRateSell;
+
+  /// No description provided for @customerDrawerOk.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get customerDrawerOk;
+
+  /// No description provided for @commonLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading…'**
+  String get commonLoading;
+
+  /// No description provided for @navTransferApprovals.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer approvals'**
+  String get navTransferApprovals;
+
+  /// No description provided for @whTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Warehouses'**
+  String get whTitle;
+
+  /// No description provided for @whAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add warehouse'**
+  String get whAdd;
+
+  /// No description provided for @whSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name or address'**
+  String get whSearch;
+
+  /// No description provided for @whColName.
+  ///
+  /// In en, this message translates to:
+  /// **'Warehouse'**
+  String get whColName;
+
+  /// No description provided for @whColAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get whColAddress;
+
+  /// No description provided for @whColProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Products'**
+  String get whColProducts;
+
+  /// No description provided for @whColUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'Units in stock'**
+  String get whColUnits;
+
+  /// No description provided for @whColValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale value (excl. tax)'**
+  String get whColValue;
+
+  /// No description provided for @whEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No warehouses yet.'**
+  String get whEmpty;
+
+  /// No description provided for @whNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No warehouses match your search.'**
+  String get whNoMatch;
+
+  /// No description provided for @whDefaultBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get whDefaultBadge;
+
+  /// No description provided for @whInactiveBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get whInactiveBadge;
+
+  /// No description provided for @whNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New warehouse'**
+  String get whNewTitle;
+
+  /// No description provided for @whEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit warehouse'**
+  String get whEditTitle;
+
+  /// No description provided for @whEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get whEdit;
+
+  /// No description provided for @whBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get whBack;
+
+  /// No description provided for @whCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get whCancel;
+
+  /// No description provided for @whSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get whSave;
+
+  /// No description provided for @whSectionInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Warehouse'**
+  String get whSectionInfo;
+
+  /// No description provided for @whFieldName.
+  ///
+  /// In en, this message translates to:
+  /// **'Official name'**
+  String get whFieldName;
+
+  /// No description provided for @whFieldDisplayName.
+  ///
+  /// In en, this message translates to:
+  /// **'Display name'**
+  String get whFieldDisplayName;
+
+  /// No description provided for @whFieldDisplayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown in lists. Leave empty to use the official name.'**
+  String get whFieldDisplayHint;
+
+  /// No description provided for @whSectionAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get whSectionAddress;
+
+  /// No description provided for @whSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search address (Google)'**
+  String get whSearchLabel;
+
+  /// No description provided for @whSearchPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Start typing a street address…'**
+  String get whSearchPlaceholder;
+
+  /// No description provided for @whSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type at least 3 characters. Pick a result to fill the address fields.'**
+  String get whSearchHint;
+
+  /// No description provided for @whFieldAddress1.
+  ///
+  /// In en, this message translates to:
+  /// **'Address line 1'**
+  String get whFieldAddress1;
+
+  /// No description provided for @whFieldAddress2.
+  ///
+  /// In en, this message translates to:
+  /// **'Address line 2'**
+  String get whFieldAddress2;
+
+  /// No description provided for @whFieldAddress2Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Room, floor, suite, etc.'**
+  String get whFieldAddress2Hint;
+
+  /// No description provided for @whFieldCity.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get whFieldCity;
+
+  /// No description provided for @whFieldState.
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get whFieldState;
+
+  /// No description provided for @whFieldZip.
+  ///
+  /// In en, this message translates to:
+  /// **'ZIP code'**
+  String get whFieldZip;
+
+  /// No description provided for @whSectionMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Warehouse details'**
+  String get whSectionMore;
+
+  /// No description provided for @whFieldDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get whFieldDescription;
+
+  /// No description provided for @whFieldDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Default warehouse (used when a transaction has no warehouse)'**
+  String get whFieldDefault;
+
+  /// No description provided for @whFieldActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get whFieldActive;
+
+  /// No description provided for @whAddressHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get whAddressHeading;
+
+  /// No description provided for @whNoAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'No address on file.'**
+  String get whNoAddress;
+
+  /// No description provided for @whTabProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Products'**
+  String get whTabProducts;
+
+  /// No description provided for @whTabHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock history'**
+  String get whTabHistory;
+
+  /// No description provided for @whColProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Product name'**
+  String get whColProduct;
+
+  /// No description provided for @whColOnHand.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock quantity'**
+  String get whColOnHand;
+
+  /// No description provided for @whColCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase (excl. tax)'**
+  String get whColCost;
+
+  /// No description provided for @whColSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale (excl. tax)'**
+  String get whColSale;
+
+  /// No description provided for @whProductsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no products in this warehouse.'**
+  String get whProductsEmpty;
+
+  /// No description provided for @whColDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get whColDate;
+
+  /// No description provided for @whColMovement.
+  ///
+  /// In en, this message translates to:
+  /// **'Movement'**
+  String get whColMovement;
+
+  /// No description provided for @whColQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get whColQuantity;
+
+  /// No description provided for @whColReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference'**
+  String get whColReference;
+
+  /// No description provided for @whHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No stock movements yet.'**
+  String get whHistoryEmpty;
+
+  /// No description provided for @trNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New transfer'**
+  String get trNew;
+
+  /// No description provided for @trNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New warehouse transfer'**
+  String get trNewTitle;
+
+  /// No description provided for @trEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit warehouse transfer'**
+  String get trEditTitle;
+
+  /// No description provided for @trBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get trBack;
+
+  /// No description provided for @trEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get trEdit;
+
+  /// No description provided for @trPrint.
+  ///
+  /// In en, this message translates to:
+  /// **'Print'**
+  String get trPrint;
+
+  /// No description provided for @trSaveNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Save transfer'**
+  String get trSaveNew;
+
+  /// No description provided for @trSaveEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get trSaveEdit;
+
+  /// No description provided for @trApprovalsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer approvals'**
+  String get trApprovalsTitle;
+
+  /// No description provided for @trFilterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter transfers by status'**
+  String get trFilterLabel;
+
+  /// No description provided for @trFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get trFilterAll;
+
+  /// No description provided for @trEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No transfers match this filter.'**
+  String get trEmpty;
+
+  /// No description provided for @trColTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get trColTitle;
+
+  /// No description provided for @trColStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get trColStatus;
+
+  /// No description provided for @trFieldTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer name'**
+  String get trFieldTitle;
+
+  /// No description provided for @trFieldIssueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Created on'**
+  String get trFieldIssueDate;
+
+  /// No description provided for @trFieldShipAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Shipped at'**
+  String get trFieldShipAt;
+
+  /// No description provided for @trStatusInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get trStatusInProgress;
+
+  /// No description provided for @trStatusChangesRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes requested'**
+  String get trStatusChangesRequested;
+
+  /// No description provided for @trStatusApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get trStatusApproved;
+
+  /// No description provided for @trStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get trStatusCompleted;
+
+  /// No description provided for @trStatusRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get trStatusRejected;
+
+  /// No description provided for @trApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get trApprove;
+
+  /// No description provided for @trRequestChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Request changes'**
+  String get trRequestChanges;
+
+  /// No description provided for @trReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get trReject;
+
+  /// No description provided for @trComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as shipped (completed)'**
+  String get trComplete;
+
+  /// No description provided for @trCompleteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved. When the goods have left the source warehouse, mark the transfer completed to update stock.'**
+  String get trCompleteHint;
+
+  /// No description provided for @trNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (required for changes or rejection)'**
+  String get trNoteLabel;
+
+  /// No description provided for @trNoteRequiredChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe what needs to be corrected.'**
+  String get trNoteRequiredChanges;
+
+  /// No description provided for @trNoteRequiredReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Give a reason for rejecting the transfer.'**
+  String get trNoteRequiredReject;
+
+  /// No description provided for @trLastNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Last note'**
+  String get trLastNote;
+
+  /// No description provided for @trResubmitHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit and save the transfer to send it back for approval.'**
+  String get trResubmitHint;
+
+  /// No description provided for @trEventsHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get trEventsHeading;
+
+  /// No description provided for @trEventCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Created'**
+  String get trEventCreated;
+
+  /// No description provided for @trEventUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Edited'**
+  String get trEventUpdated;
+
+  /// No description provided for @trEventResubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Resubmitted for approval'**
+  String get trEventResubmitted;
+
+  /// No description provided for @trEventApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get trEventApproved;
+
+  /// No description provided for @trEventChangesRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes requested'**
+  String get trEventChangesRequested;
+
+  /// No description provided for @trEventRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get trEventRejected;
+
+  /// No description provided for @trEventCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed (stock moved)'**
+  String get trEventCompleted;
+
+  /// No description provided for @trSlipTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Warehouse transfer slip'**
+  String get trSlipTitle;
+
+  /// No description provided for @trApprovedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved on'**
+  String get trApprovedBy;
+
+  /// No description provided for @navDeliveryApprovals.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery approvals'**
+  String get navDeliveryApprovals;
+
+  /// No description provided for @whFieldCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Warehouse code'**
+  String get whFieldCode;
+
+  /// No description provided for @whFieldCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Short unique code, for example WH-001. Leave empty to generate one.'**
+  String get whFieldCodeHint;
+
+  /// No description provided for @whFieldType.
+  ///
+  /// In en, this message translates to:
+  /// **'Warehouse type'**
+  String get whFieldType;
+
+  /// No description provided for @whFieldContactName.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact person'**
+  String get whFieldContactName;
+
+  /// No description provided for @whFieldContactPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact phone'**
+  String get whFieldContactPhone;
+
+  /// No description provided for @whFieldNegative.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow stock to go negative (shipments are not blocked)'**
+  String get whFieldNegative;
+
+  /// No description provided for @whNegativeAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Negative stock allowed'**
+  String get whNegativeAllowed;
+
+  /// No description provided for @whTypeOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'Own warehouse'**
+  String get whTypeOwn;
+
+  /// No description provided for @whTypeWarehouseOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Warehouse only'**
+  String get whTypeWarehouseOnly;
+
+  /// No description provided for @whTypeThirdParty.
+  ///
+  /// In en, this message translates to:
+  /// **'Third-party (3PL)'**
+  String get whTypeThirdParty;
+
+  /// No description provided for @whTypeTransit.
+  ///
+  /// In en, this message translates to:
+  /// **'Transit / consignment'**
+  String get whTypeTransit;
+
+  /// No description provided for @dlApprovalsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery note approvals'**
+  String get dlApprovalsTitle;
+
+  /// No description provided for @dlNewOut.
+  ///
+  /// In en, this message translates to:
+  /// **'New outgoing delivery note'**
+  String get dlNewOut;
+
+  /// No description provided for @dlNewIn.
+  ///
+  /// In en, this message translates to:
+  /// **'New incoming delivery note'**
+  String get dlNewIn;
+
+  /// No description provided for @dlColDirection.
+  ///
+  /// In en, this message translates to:
+  /// **'Direction'**
+  String get dlColDirection;
+
+  /// No description provided for @dlDirOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Outgoing'**
+  String get dlDirOut;
+
+  /// No description provided for @dlDirIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Incoming'**
+  String get dlDirIn;
+
+  /// No description provided for @dlFormOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Outgoing delivery note'**
+  String get dlFormOut;
+
+  /// No description provided for @dlFormIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Incoming delivery note'**
+  String get dlFormIn;
+
+  /// No description provided for @dlSaveNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Save delivery note'**
+  String get dlSaveNew;
+
+  /// No description provided for @dlSaveEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get dlSaveEdit;
+
+  /// No description provided for @dlCompletedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed. Stock movements have been recorded.'**
+  String get dlCompletedHint;
+
+  /// No description provided for @dlCompleteHintOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved. When the goods have left the warehouse, mark the note completed to reduce stock.'**
+  String get dlCompleteHintOut;
+
+  /// No description provided for @dlCompleteHintIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved. When the goods have arrived, mark the note completed to add stock.'**
+  String get dlCompleteHintIn;
+
+  /// No description provided for @dlCompleteOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as shipped (completed)'**
+  String get dlCompleteOut;
+
+  /// No description provided for @dlCompleteIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as received (completed)'**
+  String get dlCompleteIn;
+
+  /// No description provided for @dlSlipTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery note'**
+  String get dlSlipTitle;
+
+  /// No description provided for @dlSignSender.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent by'**
+  String get dlSignSender;
+
+  /// No description provided for @dlSignReceiver.
+  ///
+  /// In en, this message translates to:
+  /// **'Received by'**
+  String get dlSignReceiver;
+
+  /// No description provided for @navGroupExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get navGroupExpenses;
+
+  /// No description provided for @navGroupCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get navGroupCash;
+
+  /// No description provided for @navStockCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock count'**
+  String get navStockCount;
+
+  /// No description provided for @navExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get navExpenses;
+
+  /// No description provided for @navSuppliers.
+  ///
+  /// In en, this message translates to:
+  /// **'Suppliers'**
+  String get navSuppliers;
+
+  /// No description provided for @navEmployees.
+  ///
+  /// In en, this message translates to:
+  /// **'Employees'**
+  String get navEmployees;
+
+  /// No description provided for @navExpenseReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses report'**
+  String get navExpenseReport;
+
+  /// No description provided for @navPaymentReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments report'**
+  String get navPaymentReport;
+
+  /// No description provided for @navChecks.
+  ///
+  /// In en, this message translates to:
+  /// **'Checks'**
+  String get navChecks;
+
+  /// No description provided for @navCashBankReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash & bank report'**
+  String get navCashBankReport;
+
+  /// No description provided for @navCashFlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash flow report'**
+  String get navCashFlow;
+
+  /// No description provided for @commonEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get commonEdit;
+
+  /// No description provided for @supTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Suppliers'**
+  String get supTitle;
+
+  /// No description provided for @supSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search name, company or EIN'**
+  String get supSearch;
+
+  /// No description provided for @supEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit supplier'**
+  String get supEdit;
+
+  /// No description provided for @supNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New supplier'**
+  String get supNew;
+
+  /// No description provided for @supName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get supName;
+
+  /// No description provided for @supCompanyName.
+  ///
+  /// In en, this message translates to:
+  /// **'Company name'**
+  String get supCompanyName;
+
+  /// No description provided for @supType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get supType;
+
+  /// No description provided for @supTypeBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Business'**
+  String get supTypeBusiness;
+
+  /// No description provided for @supTypeIndividual.
+  ///
+  /// In en, this message translates to:
+  /// **'Individual'**
+  String get supTypeIndividual;
+
+  /// No description provided for @supEin.
+  ///
+  /// In en, this message translates to:
+  /// **'EIN'**
+  String get supEin;
+
+  /// No description provided for @supSsn.
+  ///
+  /// In en, this message translates to:
+  /// **'SSN'**
+  String get supSsn;
+
+  /// No description provided for @supEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get supEmail;
+
+  /// No description provided for @supPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get supPhone;
+
+  /// No description provided for @supFax.
+  ///
+  /// In en, this message translates to:
+  /// **'Fax'**
+  String get supFax;
+
+  /// No description provided for @supAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get supAddress;
+
+  /// No description provided for @supCity.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get supCity;
+
+  /// No description provided for @supState.
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get supState;
+
+  /// No description provided for @supZip.
+  ///
+  /// In en, this message translates to:
+  /// **'ZIP'**
+  String get supZip;
+
+  /// No description provided for @supRouting.
+  ///
+  /// In en, this message translates to:
+  /// **'Routing number'**
+  String get supRouting;
+
+  /// No description provided for @supAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account number'**
+  String get supAccount;
+
+  /// No description provided for @supCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get supCurrency;
+
+  /// No description provided for @supPriceList.
+  ///
+  /// In en, this message translates to:
+  /// **'Price list'**
+  String get supPriceList;
+
+  /// No description provided for @supPriceListBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase (BUY)'**
+  String get supPriceListBuy;
+
+  /// No description provided for @supPriceListSell.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale (SELL)'**
+  String get supPriceListSell;
+
+  /// No description provided for @supOpeningBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening balance'**
+  String get supOpeningBalance;
+
+  /// No description provided for @supContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Contacts'**
+  String get supContacts;
+
+  /// No description provided for @supContactName.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact name'**
+  String get supContactName;
+
+  /// No description provided for @supAddContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Add contact'**
+  String get supAddContact;
+
+  /// No description provided for @supEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No suppliers yet.'**
+  String get supEmpty;
+
+  /// No description provided for @empTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Employees'**
+  String get empTitle;
+
+  /// No description provided for @empEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit employee'**
+  String get empEdit;
+
+  /// No description provided for @empNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New employee'**
+  String get empNew;
+
+  /// No description provided for @empFullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get empFullName;
+
+  /// No description provided for @empEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get empEmail;
+
+  /// No description provided for @empSsn.
+  ///
+  /// In en, this message translates to:
+  /// **'SSN'**
+  String get empSsn;
+
+  /// No description provided for @empSsnHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the last 4 digits are stored.'**
+  String get empSsnHint;
+
+  /// No description provided for @empRouting.
+  ///
+  /// In en, this message translates to:
+  /// **'Routing number'**
+  String get empRouting;
+
+  /// No description provided for @empAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account number'**
+  String get empAccount;
+
+  /// No description provided for @empCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get empCategory;
+
+  /// No description provided for @empActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get empActive;
+
+  /// No description provided for @empInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'inactive'**
+  String get empInactive;
+
+  /// No description provided for @empEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No employees yet.'**
+  String get empEmpty;
+
+  /// No description provided for @expTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get expTitle;
+
+  /// No description provided for @expNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New expense'**
+  String get expNew;
+
+  /// No description provided for @expEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit expense'**
+  String get expEdit;
+
+  /// No description provided for @expFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter by payment status'**
+  String get expFilter;
+
+  /// No description provided for @expFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get expFilterAll;
+
+  /// No description provided for @expTitleField.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get expTitleField;
+
+  /// No description provided for @expSupplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier'**
+  String get expSupplier;
+
+  /// No description provided for @expEmployee.
+  ///
+  /// In en, this message translates to:
+  /// **'Employee (paid from pocket)'**
+  String get expEmployee;
+
+  /// No description provided for @expCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get expCategory;
+
+  /// No description provided for @expTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get expTags;
+
+  /// No description provided for @expDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense date'**
+  String get expDate;
+
+  /// No description provided for @expDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date'**
+  String get expDueDate;
+
+  /// No description provided for @expTotalWithTax.
+  ///
+  /// In en, this message translates to:
+  /// **'Total (incl. tax)'**
+  String get expTotalWithTax;
+
+  /// No description provided for @expTaxRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales tax rate %'**
+  String get expTaxRate;
+
+  /// No description provided for @expPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtotal {subtotal} · Tax {tax}'**
+  String expPreview(String subtotal, String tax);
+
+  /// No description provided for @expPaymentStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment status'**
+  String get expPaymentStatus;
+
+  /// No description provided for @expPayAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid from account'**
+  String get expPayAccount;
+
+  /// No description provided for @expPayMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Method'**
+  String get expPayMethod;
+
+  /// No description provided for @expPayDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment date'**
+  String get expPayDate;
+
+  /// No description provided for @expPayAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get expPayAmount;
+
+  /// No description provided for @expRecordPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Record payment'**
+  String get expRecordPayment;
+
+  /// No description provided for @expNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'No.'**
+  String get expNumber;
+
+  /// No description provided for @expPayee.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier / employee'**
+  String get expPayee;
+
+  /// No description provided for @expStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get expStatus;
+
+  /// No description provided for @expTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get expTotal;
+
+  /// No description provided for @expOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open amount'**
+  String get expOpen;
+
+  /// No description provided for @expSubtotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtotal'**
+  String get expSubtotal;
+
+  /// No description provided for @expTax.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales tax'**
+  String get expTax;
+
+  /// No description provided for @expPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get expPayments;
+
+  /// No description provided for @expNoPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'No payments yet.'**
+  String get expNoPayments;
+
+  /// No description provided for @expEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No expenses in this view.'**
+  String get expEmpty;
+
+  /// No description provided for @expStatusUnpaid.
+  ///
+  /// In en, this message translates to:
+  /// **'To pay'**
+  String get expStatusUnpaid;
+
+  /// No description provided for @expStatusPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get expStatusPaid;
+
+  /// No description provided for @expStatusEmployeePaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid by employee'**
+  String get expStatusEmployeePaid;
+
+  /// No description provided for @chkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Checks'**
+  String get chkTitle;
+
+  /// No description provided for @chkDirection.
+  ///
+  /// In en, this message translates to:
+  /// **'Direction'**
+  String get chkDirection;
+
+  /// No description provided for @chkDirReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get chkDirReceived;
+
+  /// No description provided for @chkDirIssued.
+  ///
+  /// In en, this message translates to:
+  /// **'Issued'**
+  String get chkDirIssued;
+
+  /// No description provided for @chkNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Check no.'**
+  String get chkNumber;
+
+  /// No description provided for @chkBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank'**
+  String get chkBank;
+
+  /// No description provided for @chkFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Received from'**
+  String get chkFrom;
+
+  /// No description provided for @chkTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Issued to'**
+  String get chkTo;
+
+  /// No description provided for @chkAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get chkAmount;
+
+  /// No description provided for @chkDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date'**
+  String get chkDueDate;
+
+  /// No description provided for @chkAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get chkAccount;
+
+  /// No description provided for @chkAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add check'**
+  String get chkAdd;
+
+  /// No description provided for @chkStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get chkStatus;
+
+  /// No description provided for @chkActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get chkActions;
+
+  /// No description provided for @chkClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get chkClear;
+
+  /// No description provided for @chkBounce.
+  ///
+  /// In en, this message translates to:
+  /// **'Bounced'**
+  String get chkBounce;
+
+  /// No description provided for @chkChooseAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the cash account the check clears into.'**
+  String get chkChooseAccount;
+
+  /// No description provided for @chkEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No checks in this view.'**
+  String get chkEmpty;
+
+  /// No description provided for @chkStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get chkStatusPending;
+
+  /// No description provided for @chkStatusCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Cleared'**
+  String get chkStatusCleared;
+
+  /// No description provided for @chkStatusBounced.
+  ///
+  /// In en, this message translates to:
+  /// **'Bounced'**
+  String get chkStatusBounced;
+
+  /// No description provided for @cashMovementsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual cash movements'**
+  String get cashMovementsTitle;
+
+  /// No description provided for @cashAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get cashAccount;
+
+  /// No description provided for @cashDirection.
+  ///
+  /// In en, this message translates to:
+  /// **'Direction'**
+  String get cashDirection;
+
+  /// No description provided for @cashDirIn.
+  ///
+  /// In en, this message translates to:
+  /// **'In'**
+  String get cashDirIn;
+
+  /// No description provided for @cashDirOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Out'**
+  String get cashDirOut;
+
+  /// No description provided for @cashAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get cashAmount;
+
+  /// No description provided for @cashDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get cashDate;
+
+  /// No description provided for @cashDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get cashDescription;
+
+  /// No description provided for @cashAddMovement.
+  ///
+  /// In en, this message translates to:
+  /// **'Add movement'**
+  String get cashAddMovement;
+
+  /// No description provided for @cashNoMovements.
+  ///
+  /// In en, this message translates to:
+  /// **'No movements for this account.'**
+  String get cashNoMovements;
+
+  /// No description provided for @rptExpenseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses report'**
+  String get rptExpenseTitle;
+
+  /// No description provided for @rptPaymentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments report'**
+  String get rptPaymentTitle;
+
+  /// No description provided for @rptCashBankTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash & bank report'**
+  String get rptCashBankTitle;
+
+  /// No description provided for @rptCashFlowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash flow forecast'**
+  String get rptCashFlowTitle;
+
+  /// No description provided for @rptCashFlowMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Forecast period'**
+  String get rptCashFlowMode;
+
+  /// No description provided for @rptCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get rptCategory;
+
+  /// No description provided for @rptCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Count'**
+  String get rptCount;
+
+  /// No description provided for @rptPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get rptPaid;
+
+  /// No description provided for @rptOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get rptOpen;
+
+  /// No description provided for @rptTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get rptTotal;
+
+  /// No description provided for @rptTotalPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Total paid'**
+  String get rptTotalPaid;
+
+  /// No description provided for @rptMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Method'**
+  String get rptMethod;
+
+  /// No description provided for @rptInflow.
+  ///
+  /// In en, this message translates to:
+  /// **'Inflow'**
+  String get rptInflow;
+
+  /// No description provided for @rptOutflow.
+  ///
+  /// In en, this message translates to:
+  /// **'Outflow'**
+  String get rptOutflow;
+
+  /// No description provided for @rptNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Net'**
+  String get rptNet;
+
+  /// No description provided for @rptEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No data for this period.'**
+  String get rptEmpty;
+
+  /// No description provided for @rptTodayBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance today'**
+  String get rptTodayBalance;
+
+  /// No description provided for @rptOverdueReceipts.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue receipts'**
+  String get rptOverdueReceipts;
+
+  /// No description provided for @rptOverduePayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue payments'**
+  String get rptOverduePayments;
+
+  /// No description provided for @rptTwelveWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'12 weeks'**
+  String get rptTwelveWeeks;
+
+  /// No description provided for @rptTwelveMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'12 months'**
+  String get rptTwelveMonths;
+
+  /// No description provided for @rptPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get rptPeriod;
+
+  /// No description provided for @rptReceipts.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipts'**
+  String get rptReceipts;
+
+  /// No description provided for @rptPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get rptPayments;
+
+  /// No description provided for @rptClosing.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing balance'**
+  String get rptClosing;
+
+  /// No description provided for @scTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock count'**
+  String get scTitle;
+
+  /// No description provided for @scWarehouse.
+  ///
+  /// In en, this message translates to:
+  /// **'Warehouse'**
+  String get scWarehouse;
+
+  /// No description provided for @scNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Count note (optional)'**
+  String get scNote;
+
+  /// No description provided for @scSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save count'**
+  String get scSave;
+
+  /// No description provided for @scSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System qty'**
+  String get scSystem;
+
+  /// No description provided for @scCounted.
+  ///
+  /// In en, this message translates to:
+  /// **'Counted qty'**
+  String get scCounted;
+
+  /// No description provided for @scDifference.
+  ///
+  /// In en, this message translates to:
+  /// **'Difference'**
+  String get scDifference;
+
+  /// No description provided for @scEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No tracked products.'**
+  String get scEmpty;
+
+  /// No description provided for @scSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Count saved: {lines} adjusted line(s), net change {net}.'**
+  String scSaved(String lines, String net);
+
+  /// No description provided for @pdOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get pdOpen;
+
+  /// No description provided for @pdTabStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock history'**
+  String get pdTabStock;
+
+  /// No description provided for @pdTabPrices.
+  ///
+  /// In en, this message translates to:
+  /// **'Price history'**
+  String get pdTabPrices;
+
+  /// No description provided for @pdTabSales.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales'**
+  String get pdTabSales;
+
+  /// No description provided for @pdTabPurchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases'**
+  String get pdTabPurchases;
+
+  /// No description provided for @pdWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get pdWhen;
+
+  /// No description provided for @pdWarehouse.
+  ///
+  /// In en, this message translates to:
+  /// **'Warehouse'**
+  String get pdWarehouse;
+
+  /// No description provided for @pdType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get pdType;
+
+  /// No description provided for @pdQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get pdQuantity;
+
+  /// No description provided for @pdReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference'**
+  String get pdReference;
+
+  /// No description provided for @pdBy.
+  ///
+  /// In en, this message translates to:
+  /// **'By'**
+  String get pdBy;
+
+  /// No description provided for @pdInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice'**
+  String get pdInvoice;
+
+  /// No description provided for @pdUnitPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit price'**
+  String get pdUnitPrice;
+
+  /// No description provided for @pdAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get pdAmount;
+
+  /// No description provided for @pdDeliveryNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery note'**
+  String get pdDeliveryNote;
+
+  /// No description provided for @pdCounterparty.
+  ///
+  /// In en, this message translates to:
+  /// **'Counterparty'**
+  String get pdCounterparty;
+
+  /// No description provided for @pdEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No history yet.'**
+  String get pdEmpty;
+
+  /// No description provided for @quoteFormUsdPerUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'USD per 1 unit'**
+  String get quoteFormUsdPerUnit;
+
+  /// No description provided for @authEmailInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address, for example name@example.com.'**
+  String get authEmailInvalid;
+
+  /// No description provided for @authNameShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 2 characters.'**
+  String get authNameShort;
+
+  /// No description provided for @authPhoneInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid 10-digit US mobile number.'**
+  String get authPhoneInvalid;
+
+  /// No description provided for @authPasswordRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must have at least 8 characters, with an uppercase letter, a lowercase letter and a number.'**
+  String get authPasswordRules;
+
+  /// No description provided for @authRuleLength.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 8 characters'**
+  String get authRuleLength;
+
+  /// No description provided for @authRuleUpper.
+  ///
+  /// In en, this message translates to:
+  /// **'One uppercase letter'**
+  String get authRuleUpper;
+
+  /// No description provided for @authRuleLower.
+  ///
+  /// In en, this message translates to:
+  /// **'One lowercase letter'**
+  String get authRuleLower;
+
+  /// No description provided for @authRuleDigit.
+  ///
+  /// In en, this message translates to:
+  /// **'One number'**
+  String get authRuleDigit;
+
+  /// No description provided for @authVerifyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your contact details'**
+  String get authVerifyTitle;
+
+  /// No description provided for @authVerifySub.
+  ///
+  /// In en, this message translates to:
+  /// **'We send a 6-digit code to your email and to your mobile. Enter each code to continue.'**
+  String get authVerifySub;
+
+  /// No description provided for @authVerifyEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get authVerifyEmailLabel;
+
+  /// No description provided for @authVerifySmsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile'**
+  String get authVerifySmsLabel;
+
+  /// No description provided for @authVerifySendEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Send email code'**
+  String get authVerifySendEmail;
+
+  /// No description provided for @authVerifySendSms.
+  ///
+  /// In en, this message translates to:
+  /// **'Send SMS code'**
+  String get authVerifySendSms;
+
+  /// No description provided for @authVerifyResend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a new code'**
+  String get authVerifyResend;
+
+  /// No description provided for @authVerifyCode.
+  ///
+  /// In en, this message translates to:
+  /// **'6-digit code'**
+  String get authVerifyCode;
+
+  /// No description provided for @authVerifyConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get authVerifyConfirm;
+
+  /// No description provided for @authVerifySent.
+  ///
+  /// In en, this message translates to:
+  /// **'Code sent. It expires in 10 minutes.'**
+  String get authVerifySent;
+
+  /// No description provided for @authVerifyNotDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not deliver the code right now. Try again in a few minutes.'**
+  String get authVerifyNotDelivered;
+
+  /// No description provided for @authVerifyWrongCode.
+  ///
+  /// In en, this message translates to:
+  /// **'The code is wrong or has expired. Request a new one.'**
+  String get authVerifyWrongCode;
+
+  /// No description provided for @authVerifyDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get authVerifyDone;
+
+  /// No description provided for @authVerifyContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get authVerifyContinue;
+
+  /// No description provided for @authVerifyNeedBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify both your email and mobile to continue.'**
+  String get authVerifyNeedBoth;
+
+  /// No description provided for @authRuleMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords match'**
+  String get authRuleMatch;
 }
 
 class _AppLocalizationsDelegate

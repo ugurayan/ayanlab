@@ -1176,4 +1176,1146 @@ class AppLocalizationsSw extends AppLocalizations {
   @override
   String get authPendingAccess =>
       'Akaunti yako bado haina ufikiaji. Uliza msimamizi wa shirika lako kugawa jukumu.';
+
+  @override
+  String get customersColCompany => 'Kampuni';
+
+  @override
+  String get customersColTaxId => 'EIN / SSN';
+
+  @override
+  String get customersColCurrency => 'Sarafu';
+
+  @override
+  String get quotesConvertUsdOnly =>
+      'Ni manukuu ya USD pekee yanaweza kubadilishwa kwa sasa';
+
+  @override
+  String get quoteFormNamePlaceholder => 'k.m. Nukuu ya kila mwaka ya leseni';
+
+  @override
+  String get quoteFormCustomer => 'Mteja';
+
+  @override
+  String get quoteFormCustomerPlaceholder =>
+      'Chapa angalau herufi 3 ili kutafuta wateja';
+
+  @override
+  String get quoteFormCustomerHint =>
+      'Tafuta kwa jina, kampuni, barua pepe au kitambulisho cha kodi.';
+
+  @override
+  String get quoteFormTypeMore => 'Chapa angalau herufi 3 ili utafute.';
+
+  @override
+  String get quoteFormNoMatch =>
+      'Hakuna mteja anayelingana aliyepatikana. Ongeza mpya kutoka kwa paneli.';
+
+  @override
+  String get quoteFormAddNewCustomer => 'Ongeza mteja mpya';
+
+  @override
+  String get quoteFormChangeCustomer => 'Badilisha';
+
+  @override
+  String get quoteFormTerms => 'Masharti';
+
+  @override
+  String get quoteFormTermSameDay => 'Siku hiyo hiyo';
+
+  @override
+  String quoteFormTermDays(String days) {
+    return 'Net $days';
+  }
+
+  @override
+  String get quoteFormCurrency => 'Sarafu';
+
+  @override
+  String get quoteFormChangeCurrency => 'Badilisha sarafu';
+
+  @override
+  String quoteFormExchangeRate(String code) {
+    return 'Kiwango cha ubadilishaji (USD kwa 1 $code)';
+  }
+
+  @override
+  String get quoteFormNeedRate =>
+      'Weka kiwango cha ubadilishaji cha sarafu hii.';
+
+  @override
+  String get quoteFormConditionsPlaceholder =>
+      'Kipindi cha uhalali, masharti ya malipo na madokezo mengine kwa mteja.';
+
+  @override
+  String get quoteFormColAmount => 'Amount';
+
+  @override
+  String get quoteFormSubtotal => 'Jumla ndogo';
+
+  @override
+  String get quoteFormTaxNote => 'Kodi ya mauzo (imehesabiwa kwa kuokoa)';
+
+  @override
+  String get quoteFormUsdEquivalent => 'USD sawa';
+
+  @override
+  String get customerDrawerTitle => 'Ongeza maelezo ya mteja';
+
+  @override
+  String get customerDrawerType => 'Aina';
+
+  @override
+  String get customerDrawerTypeBusiness => 'Biashara';
+
+  @override
+  String get customerDrawerTypeIndividual => 'Mtu binafsi';
+
+  @override
+  String get customerDrawerTypeBusinessNote =>
+      'Inajumuisha LLC, mashirika, ushirikiano na makampuni mengine yote.';
+
+  @override
+  String get customerDrawerTypeIndividualNote =>
+      'Mtu anayetenda kwa jina lake mwenyewe.';
+
+  @override
+  String get customerDrawerTaxIdEin => 'EIN';
+
+  @override
+  String get customerDrawerTaxIdSsn => 'SSN';
+
+  @override
+  String get customerDrawerTaxIdInvalid => 'Weka tarakimu 9.';
+
+  @override
+  String get customerDrawerCompanyName => 'Jina la kampuni';
+
+  @override
+  String get customerDrawerShortName => 'Jina la onyesho';
+
+  @override
+  String get customerDrawerFullName => 'Jina kamili';
+
+  @override
+  String get customerDrawerPhone => 'Simu';
+
+  @override
+  String get customerDrawerEmail => 'Barua pepe';
+
+  @override
+  String get customerDrawerAddress => 'Anwani';
+
+  @override
+  String get customerDrawerForeignAddress => 'Anwani iko nje ya Marekani';
+
+  @override
+  String get customerDrawerZip => 'Msimbo wa ZIP';
+
+  @override
+  String get customerDrawerCity => 'Jiji';
+
+  @override
+  String get customerDrawerStateCounty => 'Jimbo, kaunti';
+
+  @override
+  String get customerDrawerState => 'Jimbo';
+
+  @override
+  String get customerDrawerCounty => 'Kaunti';
+
+  @override
+  String get customerDrawerExemption => 'Cheti cha msamaha wa kodi ya mauzo';
+
+  @override
+  String get customerDrawerCurrency => 'Sarafu';
+
+  @override
+  String get customerDrawerRateType => 'Kiwango cha ubadilishaji';
+
+  @override
+  String get customerDrawerRateBuy => 'Nunua';
+
+  @override
+  String get customerDrawerRateSell => 'Uza';
+
+  @override
+  String get customerDrawerOk => 'Sawa';
+
+  @override
+  String get commonLoading => 'Inapakia...';
+
+  @override
+  String get navTransferApprovals => 'Idhini za kuhamisha';
+
+  @override
+  String get whTitle => 'Maghala';
+
+  @override
+  String get whAdd => 'Ongeza ghala';
+
+  @override
+  String get whSearch => 'Tafuta kwa jina au anwani';
+
+  @override
+  String get whColName => 'Ghala';
+
+  @override
+  String get whColAddress => 'Anwani';
+
+  @override
+  String get whColProducts => 'Bidhaa';
+
+  @override
+  String get whColUnits => 'Vipimo vipo dukani';
+
+  @override
+  String get whColValue => 'Thamani ya mauzo (isipokuwa kodi)';
+
+  @override
+  String get whEmpty => 'Bado hakuna ghala.';
+
+  @override
+  String get whNoMatch => 'Hakuna ghala zinazolingana na utafutaji wako.';
+
+  @override
+  String get whDefaultBadge => 'Chaguo-msingi';
+
+  @override
+  String get whInactiveBadge => 'Isiyotumika';
+
+  @override
+  String get whNewTitle => 'Ghala jipya';
+
+  @override
+  String get whEditTitle => 'Hariri ghala';
+
+  @override
+  String get whEdit => 'Hariri';
+
+  @override
+  String get whBack => 'Nyuma';
+
+  @override
+  String get whCancel => 'Ghairi';
+
+  @override
+  String get whSave => 'Hifadhi';
+
+  @override
+  String get whSectionInfo => 'Ghala';
+
+  @override
+  String get whFieldName => 'Jina rasmi';
+
+  @override
+  String get whFieldDisplayName => 'Jina la onyesho';
+
+  @override
+  String get whFieldDisplayHint =>
+      'Inaonyeshwa katika orodha. Acha tupu ili kutumia jina rasmi.';
+
+  @override
+  String get whSectionAddress => 'Anwani';
+
+  @override
+  String get whSearchLabel => 'Tafuta anwani (Google)';
+
+  @override
+  String get whSearchPlaceholder => 'Anza kuandika anwani ya mtaani...';
+
+  @override
+  String get whSearchHint =>
+      'Andika angalau vibambo 3. Chagua tokeo ili kujaza sehemu za anwani.';
+
+  @override
+  String get whFieldAddress1 => 'Mstari wa anwani 1';
+
+  @override
+  String get whFieldAddress2 => 'Mstari wa anwani 2';
+
+  @override
+  String get whFieldAddress2Hint => 'Chumba, sakafu, chumba cha kulala n.k.';
+
+  @override
+  String get whFieldCity => 'Jiji';
+
+  @override
+  String get whFieldState => 'Jimbo';
+
+  @override
+  String get whFieldZip => 'Msimbo wa ZIP';
+
+  @override
+  String get whSectionMore => 'Maelezo ya ghala';
+
+  @override
+  String get whFieldDescription => 'Maelezo';
+
+  @override
+  String get whFieldDefault =>
+      'Gla chaguo-msingi (hutumika wakati muamala hauna ghala)';
+
+  @override
+  String get whFieldActive => 'Inayotumika';
+
+  @override
+  String get whAddressHeading => 'Anwani';
+
+  @override
+  String get whNoAddress => 'Hakuna anwani kwenye faili.';
+
+  @override
+  String get whTabProducts => 'Bidhaa';
+
+  @override
+  String get whTabHistory => 'Historia ya hisa';
+
+  @override
+  String get whColProduct => 'Jina la bidhaa';
+
+  @override
+  String get whColOnHand => 'Kiasi cha hisa';
+
+  @override
+  String get whColCost => 'Nunua (isipokuwa kodi)';
+
+  @override
+  String get whColSale => 'Ofa (isipokuwa kodi)';
+
+  @override
+  String get whProductsEmpty => 'Hakuna bidhaa katika ghala hili.';
+
+  @override
+  String get whColDate => 'Tarehe';
+
+  @override
+  String get whColMovement => 'Msogeo';
+
+  @override
+  String get whColQuantity => 'Wingi';
+
+  @override
+  String get whColReference => 'Reference';
+
+  @override
+  String get whHistoryEmpty => 'Bado hakuna miondoko ya hisa.';
+
+  @override
+  String get trNew => 'Uhamisho mpya';
+
+  @override
+  String get trNewTitle => 'Uhamisho mpya wa ghala';
+
+  @override
+  String get trEditTitle => 'Hariri uhamisho wa ghala';
+
+  @override
+  String get trBack => 'Nyuma';
+
+  @override
+  String get trEdit => 'Hariri';
+
+  @override
+  String get trPrint => 'Chapisha';
+
+  @override
+  String get trSaveNew => 'Hifadhi uhamishaji';
+
+  @override
+  String get trSaveEdit => 'Hifadhi mabadiliko';
+
+  @override
+  String get trApprovalsTitle => 'Idhini za kuhamisha';
+
+  @override
+  String get trFilterLabel => 'Chuja uhamishaji kulingana na hali';
+
+  @override
+  String get trFilterAll => 'Yote';
+
+  @override
+  String get trEmpty => 'Hakuna uhamisho unaolingana na kichujio hiki.';
+
+  @override
+  String get trColTitle => 'Kichwa';
+
+  @override
+  String get trColStatus => 'Hali';
+
+  @override
+  String get trFieldTitle => 'Hamisha jina';
+
+  @override
+  String get trFieldIssueDate => 'Imeundwa';
+
+  @override
+  String get trFieldShipAt => 'Imesafirishwa saa';
+
+  @override
+  String get trStatusInProgress => 'Inaendelea';
+
+  @override
+  String get trStatusChangesRequested => 'Mabadiliko yameombwa';
+
+  @override
+  String get trStatusApproved => 'Imeidhinishwa';
+
+  @override
+  String get trStatusCompleted => 'Completed';
+
+  @override
+  String get trStatusRejected => 'Imekataliwa';
+
+  @override
+  String get trApprove => 'Idhinisha';
+
+  @override
+  String get trRequestChanges => 'Omba mabadiliko';
+
+  @override
+  String get trReject => 'Kataa';
+
+  @override
+  String get trComplete => 'Tia alama kuwa imesafirishwa (imekamilika)';
+
+  @override
+  String get trCompleteHint =>
+      'Imeidhinishwa. Bidhaa zinapoondoka kwenye ghala la chanzo, tia alama uhamishaji umekamilika ili kusasisha hisa.';
+
+  @override
+  String get trNoteLabel =>
+      'Kumbuka (inahitajika kwa mabadiliko au kukataliwa)';
+
+  @override
+  String get trNoteRequiredChanges => 'Eleza kinachohitaji kusahihishwa.';
+
+  @override
+  String get trNoteRequiredReject => 'Toa sababu ya kukataa uhamisho.';
+
+  @override
+  String get trLastNote => 'Dokezo la mwisho';
+
+  @override
+  String get trResubmitHint =>
+      'Hariri na uhifadhi uhamisho ili uurudishe kwa idhini.';
+
+  @override
+  String get trEventsHeading => 'Historia';
+
+  @override
+  String get trEventCreated => 'Imeundwa';
+
+  @override
+  String get trEventUpdated => 'Imehaririwa';
+
+  @override
+  String get trEventResubmitted => 'Imewasilishwa tena ili kuidhinishwa';
+
+  @override
+  String get trEventApproved => 'Imeidhinishwa';
+
+  @override
+  String get trEventChangesRequested => 'Mabadiliko yameombwa';
+
+  @override
+  String get trEventRejected => 'Imekataliwa';
+
+  @override
+  String get trEventCompleted => 'Imekamilika (hisa imehamishwa)';
+
+  @override
+  String get trSlipTitle => 'Hati ya kuhamisha ghala';
+
+  @override
+  String get trApprovedBy => 'Imeidhinishwa kuwashwa';
+
+  @override
+  String get navDeliveryApprovals => 'Idhini za uwasilishaji';
+
+  @override
+  String get whFieldCode => 'Msimbo wa ghala';
+
+  @override
+  String get whFieldCodeHint =>
+      'Nambari fupi ya kipekee, kwa mfano WH-001. Acha tupu ili kutengeneza moja.';
+
+  @override
+  String get whFieldType => 'Aina ya ghala';
+
+  @override
+  String get whFieldContactName => 'Wasiliana na mtu';
+
+  @override
+  String get whFieldContactPhone => 'Wasiliana na simu';
+
+  @override
+  String get whFieldNegative =>
+      'Ruhusu hisa kwenda hasi (usafirishaji haujazuiwa)';
+
+  @override
+  String get whNegativeAllowed => 'Hifadhi hasi inaruhusiwa';
+
+  @override
+  String get whTypeOwn => 'Ghala mwenyewe';
+
+  @override
+  String get whTypeWarehouseOnly => 'Ghala pekee';
+
+  @override
+  String get whTypeThirdParty => 'Mhusika wa tatu (3PL)';
+
+  @override
+  String get whTypeTransit => 'Usafiri / shehena';
+
+  @override
+  String get dlApprovalsTitle => 'Idhini za dokezo la uwasilishaji';
+
+  @override
+  String get dlNewOut => 'Noti mpya ya usafirishaji inayotoka';
+
+  @override
+  String get dlNewIn => 'Noti mpya inayoingia ya usafirishaji';
+
+  @override
+  String get dlColDirection => 'Direction';
+
+  @override
+  String get dlDirOut => 'Inayotoka';
+
+  @override
+  String get dlDirIn => 'Zinazoingia';
+
+  @override
+  String get dlFormOut => 'Noti ya usafirishaji inayotoka';
+
+  @override
+  String get dlFormIn => 'Noti ya usafirishaji inayoingia';
+
+  @override
+  String get dlSaveNew => 'Hifadhi dokezo la usafirishaji';
+
+  @override
+  String get dlSaveEdit => 'Hifadhi mabadiliko';
+
+  @override
+  String get dlCompletedHint => 'Imekamilika. Harakati za hisa zimerekodiwa.';
+
+  @override
+  String get dlCompleteHintOut =>
+      'Imeidhinishwa. Wakati bidhaa zimeondoka kwenye ghala, weka alama kwenye noti iliyokamilishwa ili kupunguza hisa.';
+
+  @override
+  String get dlCompleteHintIn =>
+      'Imeidhinishwa. Bidhaa zikifika, weka alama kwenye noti ili kuongeza hisa.';
+
+  @override
+  String get dlCompleteOut => 'Tia alama kuwa imesafirishwa (imekamilika)';
+
+  @override
+  String get dlCompleteIn => 'Tia alama kuwa imepokelewa (imekamilishwa)';
+
+  @override
+  String get dlSlipTitle => 'Noti ya uwasilishaji';
+
+  @override
+  String get dlSignSender => 'Imetumwa na';
+
+  @override
+  String get dlSignReceiver => 'Imepokelewa na';
+
+  @override
+  String get navGroupExpenses => 'Gharama';
+
+  @override
+  String get navGroupCash => 'Pesa';
+
+  @override
+  String get navStockCount => 'Hesabu ya hisa';
+
+  @override
+  String get navExpenses => 'Gharama';
+
+  @override
+  String get navSuppliers => 'Wasambazaji';
+
+  @override
+  String get navEmployees => 'Wafanyakazi';
+
+  @override
+  String get navExpenseReport => 'Ripoti ya gharama';
+
+  @override
+  String get navPaymentReport => 'Ripoti ya malipo';
+
+  @override
+  String get navChecks => 'Huangalia';
+
+  @override
+  String get navCashBankReport => 'Ripoti ya fedha na benki';
+
+  @override
+  String get navCashFlow => 'Ripoti ya mtiririko wa pesa';
+
+  @override
+  String get commonEdit => 'Hariri';
+
+  @override
+  String get supTitle => 'Wasambazaji';
+
+  @override
+  String get supSearch => 'Tafuta jina, kampuni au EIN';
+
+  @override
+  String get supEdit => 'Hariri mtoa huduma';
+
+  @override
+  String get supNew => 'Mtoa huduma mpya';
+
+  @override
+  String get supName => 'Jina';
+
+  @override
+  String get supCompanyName => 'Jina la kampuni';
+
+  @override
+  String get supType => 'Aina';
+
+  @override
+  String get supTypeBusiness => 'Biashara';
+
+  @override
+  String get supTypeIndividual => 'Mtu binafsi';
+
+  @override
+  String get supEin => 'EIN';
+
+  @override
+  String get supSsn => 'SSN';
+
+  @override
+  String get supEmail => 'Barua pepe';
+
+  @override
+  String get supPhone => 'Simu';
+
+  @override
+  String get supFax => 'Faksi';
+
+  @override
+  String get supAddress => 'Anwani';
+
+  @override
+  String get supCity => 'Jiji';
+
+  @override
+  String get supState => 'Jimbo';
+
+  @override
+  String get supZip => 'ZIP';
+
+  @override
+  String get supRouting => 'Nambari ya uelekezaji';
+
+  @override
+  String get supAccount => 'Nambari ya akaunti';
+
+  @override
+  String get supCurrency => 'Sarafu';
+
+  @override
+  String get supPriceList => 'Orodha ya bei';
+
+  @override
+  String get supPriceListBuy => 'Nunua (NUNUA)';
+
+  @override
+  String get supPriceListSell => 'Uza (UZA)';
+
+  @override
+  String get supOpeningBalance => 'Salio la kufungua';
+
+  @override
+  String get supContacts => 'Anwani';
+
+  @override
+  String get supContactName => 'Jina la mawasiliano';
+
+  @override
+  String get supAddContact => 'Ongeza anwani';
+
+  @override
+  String get supEmpty => 'Bado hakuna wasambazaji.';
+
+  @override
+  String get empTitle => 'Wafanyakazi';
+
+  @override
+  String get empEdit => 'Badilisha mfanyakazi';
+
+  @override
+  String get empNew => 'Mfanyakazi mpya';
+
+  @override
+  String get empFullName => 'Jina kamili';
+
+  @override
+  String get empEmail => 'Barua pepe';
+
+  @override
+  String get empSsn => 'SSN';
+
+  @override
+  String get empSsnHint => 'Ni tarakimu 4 pekee ndizo zimehifadhiwa.';
+
+  @override
+  String get empRouting => 'Nambari ya uelekezaji';
+
+  @override
+  String get empAccount => 'Nambari ya akaunti';
+
+  @override
+  String get empCategory => 'Kitengo';
+
+  @override
+  String get empActive => 'Inayotumika';
+
+  @override
+  String get empInactive => 'kutofanya kazi';
+
+  @override
+  String get empEmpty => 'Bado hakuna wafanyikazi.';
+
+  @override
+  String get expTitle => 'Gharama';
+
+  @override
+  String get expNew => 'Gharama mpya';
+
+  @override
+  String get expEdit => 'Hariri gharama';
+
+  @override
+  String get expFilter => 'Chuja kulingana na hali ya malipo';
+
+  @override
+  String get expFilterAll => 'Yote';
+
+  @override
+  String get expTitleField => 'Kichwa';
+
+  @override
+  String get expSupplier => 'Msambazaji';
+
+  @override
+  String get expEmployee => 'Mfanyakazi (analipwa kutoka mfukoni)';
+
+  @override
+  String get expCategory => 'Kitengo';
+
+  @override
+  String get expTags => 'Lebo';
+
+  @override
+  String get expDate => 'Tarehe ya matumizi';
+
+  @override
+  String get expDueDate => 'Tarehe ya kukamilisha';
+
+  @override
+  String get expTotalWithTax => 'Jumla (pamoja na kodi)';
+
+  @override
+  String get expTaxRate => 'Kiwango cha kodi ya mauzo %';
+
+  @override
+  String expPreview(String subtotal, String tax) {
+    return 'Jumla ndogo $subtotal · Kodi $tax';
+  }
+
+  @override
+  String get expPaymentStatus => 'Hali ya malipo';
+
+  @override
+  String get expPayAccount => 'Imelipwa kutoka kwa akaunti';
+
+  @override
+  String get expPayMethod => 'Mbinu';
+
+  @override
+  String get expPayDate => 'Tarehe ya malipo';
+
+  @override
+  String get expPayAmount => 'Amount';
+
+  @override
+  String get expRecordPayment => 'Rekodi malipo';
+
+  @override
+  String get expNumber => 'Hapana.';
+
+  @override
+  String get expPayee => 'Msambazaji / mfanyakazi';
+
+  @override
+  String get expStatus => 'Hali';
+
+  @override
+  String get expTotal => 'Jumla';
+
+  @override
+  String get expOpen => 'Kiasi kilichofunguliwa';
+
+  @override
+  String get expSubtotal => 'Jumla ndogo';
+
+  @override
+  String get expTax => 'Kodi ya mauzo';
+
+  @override
+  String get expPayments => 'Malipo';
+
+  @override
+  String get expNoPayments => 'Bado hakuna malipo.';
+
+  @override
+  String get expEmpty => 'Hakuna gharama katika mtazamo huu.';
+
+  @override
+  String get expStatusUnpaid => 'Kulipa';
+
+  @override
+  String get expStatusPaid => 'Imelipiwa';
+
+  @override
+  String get expStatusEmployeePaid => 'Hulipwa na mfanyakazi';
+
+  @override
+  String get chkTitle => 'Huangalia';
+
+  @override
+  String get chkDirection => 'Direction';
+
+  @override
+  String get chkDirReceived => 'Imepokelewa';
+
+  @override
+  String get chkDirIssued => 'Imetolewa';
+
+  @override
+  String get chkNumber => 'Angalia nambari.';
+
+  @override
+  String get chkBank => 'Benki';
+
+  @override
+  String get chkFrom => 'Imepokelewa kutoka';
+
+  @override
+  String get chkTo => 'Imetolewa kwa';
+
+  @override
+  String get chkAmount => 'Amount';
+
+  @override
+  String get chkDueDate => 'Tarehe ya kukamilisha';
+
+  @override
+  String get chkAccount => 'Akaunti';
+
+  @override
+  String get chkAdd => 'Ongeza hundi';
+
+  @override
+  String get chkStatus => 'Hali';
+
+  @override
+  String get chkActions => 'Vitendo';
+
+  @override
+  String get chkClear => 'Safi';
+
+  @override
+  String get chkBounce => 'Imerushwa';
+
+  @override
+  String get chkChooseAccount => 'Chagua akaunti ya pesa ambayo hundi italipa.';
+
+  @override
+  String get chkEmpty => 'Hakuna ukaguzi katika mwonekano huu.';
+
+  @override
+  String get chkStatusPending => 'Pending';
+
+  @override
+  String get chkStatusCleared => 'Imefutwa';
+
+  @override
+  String get chkStatusBounced => 'Imerushwa';
+
+  @override
+  String get cashMovementsTitle => 'Harakati za pesa mwenyewe';
+
+  @override
+  String get cashAccount => 'Akaunti';
+
+  @override
+  String get cashDirection => 'Direction';
+
+  @override
+  String get cashDirIn => 'Ndani';
+
+  @override
+  String get cashDirOut => 'Nje';
+
+  @override
+  String get cashAmount => 'Amount';
+
+  @override
+  String get cashDate => 'Tarehe';
+
+  @override
+  String get cashDescription => 'Maelezo';
+
+  @override
+  String get cashAddMovement => 'Ongeza harakati';
+
+  @override
+  String get cashNoMovements => 'Hakuna miondoko ya akaunti hii.';
+
+  @override
+  String get rptExpenseTitle => 'Ripoti ya gharama';
+
+  @override
+  String get rptPaymentTitle => 'Ripoti ya malipo';
+
+  @override
+  String get rptCashBankTitle => 'Ripoti ya fedha na benki';
+
+  @override
+  String get rptCashFlowTitle => 'Utabiri wa mtiririko wa pesa';
+
+  @override
+  String get rptCashFlowMode => 'Kipindi cha utabiri';
+
+  @override
+  String get rptCategory => 'Kitengo';
+
+  @override
+  String get rptCount => 'Hesabu';
+
+  @override
+  String get rptPaid => 'Imelipiwa';
+
+  @override
+  String get rptOpen => 'Open';
+
+  @override
+  String get rptTotal => 'Jumla';
+
+  @override
+  String get rptTotalPaid => 'Jumla ya kulipwa';
+
+  @override
+  String get rptMethod => 'Mbinu';
+
+  @override
+  String get rptInflow => 'Uingiaji';
+
+  @override
+  String get rptOutflow => 'Mtiririko wa nje';
+
+  @override
+  String get rptNet => 'Wavu';
+
+  @override
+  String get rptEmpty => 'Hakuna data ya kipindi hiki.';
+
+  @override
+  String get rptTodayBalance => 'Sawazisha leo';
+
+  @override
+  String get rptOverdueReceipts => 'Mapokezi yaliyochelewa';
+
+  @override
+  String get rptOverduePayments => 'Malipo yamechelewa';
+
+  @override
+  String get rptTwelveWeeks => 'Wiki 12';
+
+  @override
+  String get rptTwelveMonths => 'miezi 12';
+
+  @override
+  String get rptPeriod => 'Kipindi';
+
+  @override
+  String get rptReceipts => 'Risiti';
+
+  @override
+  String get rptPayments => 'Malipo';
+
+  @override
+  String get rptClosing => 'Kufunga salio';
+
+  @override
+  String get scTitle => 'Hesabu ya hisa';
+
+  @override
+  String get scWarehouse => 'Ghala';
+
+  @override
+  String get scNote => 'Kidokezo cha kuhesabu (si lazima)';
+
+  @override
+  String get scSave => 'Hifadhi idadi';
+
+  @override
+  String get scSystem => 'Kiwango cha mfumo';
+
+  @override
+  String get scCounted => 'Imehesabiwa robo';
+
+  @override
+  String get scDifference => 'Tofauti';
+
+  @override
+  String get scEmpty => 'Hakuna bidhaa zinazofuatiliwa.';
+
+  @override
+  String scSaved(String lines, String net) {
+    return 'Hesabu imehifadhiwa: $lines laini zilizorekebishwa), mabadiliko yote $net.';
+  }
+
+  @override
+  String get pdOpen => 'Maelezo';
+
+  @override
+  String get pdTabStock => 'Historia ya hisa';
+
+  @override
+  String get pdTabPrices => 'Historia ya bei';
+
+  @override
+  String get pdTabSales => 'Mauzo';
+
+  @override
+  String get pdTabPurchases => 'Ununuzi';
+
+  @override
+  String get pdWhen => 'Tarehe';
+
+  @override
+  String get pdWarehouse => 'Ghala';
+
+  @override
+  String get pdType => 'Aina';
+
+  @override
+  String get pdQuantity => 'Wingi';
+
+  @override
+  String get pdReference => 'Reference';
+
+  @override
+  String get pdBy => 'Kwa';
+
+  @override
+  String get pdInvoice => 'ankara';
+
+  @override
+  String get pdUnitPrice => 'Bei ya kitengo';
+
+  @override
+  String get pdAmount => 'Amount';
+
+  @override
+  String get pdDeliveryNote => 'Noti ya uwasilishaji';
+
+  @override
+  String get pdCounterparty => 'Chama pinzani';
+
+  @override
+  String get pdEmpty => 'Bado hakuna historia.';
+
+  @override
+  String get quoteFormUsdPerUnit => 'USD kwa kila kitengo';
+
+  @override
+  String get authEmailInvalid =>
+      'Enter a valid email address, for example name@example.com.';
+
+  @override
+  String get authNameShort => 'Use at least 2 characters.';
+
+  @override
+  String get authPhoneInvalid => 'Enter a valid 10-digit US mobile number.';
+
+  @override
+  String get authPasswordRules =>
+      'Password must have at least 8 characters, with an uppercase letter, a lowercase letter and a number.';
+
+  @override
+  String get authRuleLength => 'At least 8 characters';
+
+  @override
+  String get authRuleUpper => 'One uppercase letter';
+
+  @override
+  String get authRuleLower => 'One lowercase letter';
+
+  @override
+  String get authRuleDigit => 'One number';
+
+  @override
+  String get authVerifyTitle => 'Verify your contact details';
+
+  @override
+  String get authVerifySub =>
+      'We send a 6-digit code to your email and to your mobile. Enter each code to continue.';
+
+  @override
+  String get authVerifyEmailLabel => 'Email';
+
+  @override
+  String get authVerifySmsLabel => 'Mobile';
+
+  @override
+  String get authVerifySendEmail => 'Send email code';
+
+  @override
+  String get authVerifySendSms => 'Send SMS code';
+
+  @override
+  String get authVerifyResend => 'Send a new code';
+
+  @override
+  String get authVerifyCode => '6-digit code';
+
+  @override
+  String get authVerifyConfirm => 'Verify';
+
+  @override
+  String get authVerifySent => 'Code sent. It expires in 10 minutes.';
+
+  @override
+  String get authVerifyNotDelivered =>
+      'We could not deliver the code right now. Try again in a few minutes.';
+
+  @override
+  String get authVerifyWrongCode =>
+      'The code is wrong or has expired. Request a new one.';
+
+  @override
+  String get authVerifyDone => 'Verified';
+
+  @override
+  String get authVerifyContinue => 'Continue';
+
+  @override
+  String get authVerifyNeedBoth =>
+      'Verify both your email and mobile to continue.';
+
+  @override
+  String get authRuleMatch => 'Passwords match';
 }

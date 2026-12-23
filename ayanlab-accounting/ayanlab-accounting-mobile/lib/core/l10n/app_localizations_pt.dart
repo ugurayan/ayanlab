@@ -1178,4 +1178,1151 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get authPendingAccess =>
       'Sua conta ainda não tem acesso. Peça ao administrador da sua organização para atribuir uma função.';
+
+  @override
+  String get customersColCompany => 'Company';
+
+  @override
+  String get customersColTaxId => 'EIN / SSN';
+
+  @override
+  String get customersColCurrency => 'Currency';
+
+  @override
+  String get quotesConvertUsdOnly =>
+      'Apenas cotações em USD podem ser convertidas por enquanto';
+
+  @override
+  String get quoteFormNamePlaceholder =>
+      'por exemplo. Cotação anual de licença';
+
+  @override
+  String get quoteFormCustomer => 'Cliente';
+
+  @override
+  String get quoteFormCustomerPlaceholder =>
+      'Digite pelo menos 3 letras para pesquisar clientes';
+
+  @override
+  String get quoteFormCustomerHint =>
+      'Pesquise por nome, empresa, email ou identificação fiscal.';
+
+  @override
+  String get quoteFormTypeMore => 'Digite pelo menos 3 letras para pesquisar.';
+
+  @override
+  String get quoteFormNoMatch =>
+      'Nenhum cliente correspondente encontrado. Adicione um novo do painel.';
+
+  @override
+  String get quoteFormAddNewCustomer => 'Adicionar novo cliente';
+
+  @override
+  String get quoteFormChangeCustomer => 'Mudar';
+
+  @override
+  String get quoteFormTerms => 'Termos';
+
+  @override
+  String get quoteFormTermSameDay => 'Mesmo dia';
+
+  @override
+  String quoteFormTermDays(String days) {
+    return 'Rede $days';
+  }
+
+  @override
+  String get quoteFormCurrency => 'Currency';
+
+  @override
+  String get quoteFormChangeCurrency => 'Alterar moeda';
+
+  @override
+  String quoteFormExchangeRate(String code) {
+    return 'Taxa de câmbio (USD por 1 $code)';
+  }
+
+  @override
+  String get quoteFormNeedRate => 'Insira uma taxa de câmbio para esta moeda.';
+
+  @override
+  String get quoteFormConditionsPlaceholder =>
+      'Prazo de validade, condições de pagamento e demais notas para o cliente.';
+
+  @override
+  String get quoteFormColAmount => 'Amount';
+
+  @override
+  String get quoteFormSubtotal => 'Subtotal';
+
+  @override
+  String get quoteFormTaxNote =>
+      'Imposto sobre vendas (calculado ao economizar)';
+
+  @override
+  String get quoteFormUsdEquivalent => 'Equivalente em dólares';
+
+  @override
+  String get customerDrawerTitle => 'Adicionar informações do cliente';
+
+  @override
+  String get customerDrawerType => 'Tipo';
+
+  @override
+  String get customerDrawerTypeBusiness => 'Negócios';
+
+  @override
+  String get customerDrawerTypeIndividual => 'Individual';
+
+  @override
+  String get customerDrawerTypeBusinessNote =>
+      'Inclui LLCs, corporações, parcerias e todas as outras empresas.';
+
+  @override
+  String get customerDrawerTypeIndividualNote =>
+      'Uma pessoa agindo em seu próprio nome.';
+
+  @override
+  String get customerDrawerTaxIdEin => 'EIN';
+
+  @override
+  String get customerDrawerTaxIdSsn => 'SSN';
+
+  @override
+  String get customerDrawerTaxIdInvalid => 'Insira 9 dígitos.';
+
+  @override
+  String get customerDrawerCompanyName => 'Company name';
+
+  @override
+  String get customerDrawerShortName => 'Nome de exibição';
+
+  @override
+  String get customerDrawerFullName => 'Nome completo';
+
+  @override
+  String get customerDrawerPhone => 'Telefone';
+
+  @override
+  String get customerDrawerEmail => 'E-mail';
+
+  @override
+  String get customerDrawerAddress => 'Endereço';
+
+  @override
+  String get customerDrawerForeignAddress =>
+      'O endereço está fora dos Estados Unidos';
+
+  @override
+  String get customerDrawerZip => 'Código postal';
+
+  @override
+  String get customerDrawerCity => 'Cidade';
+
+  @override
+  String get customerDrawerStateCounty => 'Estado, município';
+
+  @override
+  String get customerDrawerState => 'Estado';
+
+  @override
+  String get customerDrawerCounty => 'Condado';
+
+  @override
+  String get customerDrawerExemption =>
+      'Certificado de isenção de imposto sobre vendas';
+
+  @override
+  String get customerDrawerCurrency => 'Currency';
+
+  @override
+  String get customerDrawerRateType => 'Taxa de câmbio';
+
+  @override
+  String get customerDrawerRateBuy => 'Comprar';
+
+  @override
+  String get customerDrawerRateSell => 'Vender';
+
+  @override
+  String get customerDrawerOk => 'OK';
+
+  @override
+  String get commonLoading => 'Carregando…';
+
+  @override
+  String get navTransferApprovals => 'Aprovações de transferência';
+
+  @override
+  String get whTitle => 'Armazéns';
+
+  @override
+  String get whAdd => 'Adicionar armazém';
+
+  @override
+  String get whSearch => 'Pesquise por nome ou endereço';
+
+  @override
+  String get whColName => 'Armazém';
+
+  @override
+  String get whColAddress => 'Endereço';
+
+  @override
+  String get whColProducts => 'Produtos';
+
+  @override
+  String get whColUnits => 'Unidades em estoque';
+
+  @override
+  String get whColValue => 'Valor de venda (sem impostos)';
+
+  @override
+  String get whEmpty => 'Ainda não há armazéns.';
+
+  @override
+  String get whNoMatch => 'Nenhum armazém corresponde à sua pesquisa.';
+
+  @override
+  String get whDefaultBadge => 'Padrão';
+
+  @override
+  String get whInactiveBadge => 'Inativo';
+
+  @override
+  String get whNewTitle => 'Novo armazém';
+
+  @override
+  String get whEditTitle => 'Editar armazém';
+
+  @override
+  String get whEdit => 'Editar';
+
+  @override
+  String get whBack => 'Voltar';
+
+  @override
+  String get whCancel => 'Cancelar';
+
+  @override
+  String get whSave => 'Salvar';
+
+  @override
+  String get whSectionInfo => 'Armazém';
+
+  @override
+  String get whFieldName => 'Nome oficial';
+
+  @override
+  String get whFieldDisplayName => 'Nome de exibição';
+
+  @override
+  String get whFieldDisplayHint =>
+      'Mostrado em listas. Deixe em branco para usar o nome oficial.';
+
+  @override
+  String get whSectionAddress => 'Endereço';
+
+  @override
+  String get whSearchLabel => 'Pesquisar endereço (Google)';
+
+  @override
+  String get whSearchPlaceholder => 'Comece a digitar um endereço…';
+
+  @override
+  String get whSearchHint =>
+      'Digite pelo menos 3 caracteres. Escolha um resultado para preencher os campos de endereço.';
+
+  @override
+  String get whFieldAddress1 => 'Endereço linha 1';
+
+  @override
+  String get whFieldAddress2 => 'Linha de endereço 2';
+
+  @override
+  String get whFieldAddress2Hint => 'Quarto, andar, suíte, etc.';
+
+  @override
+  String get whFieldCity => 'Cidade';
+
+  @override
+  String get whFieldState => 'Estado';
+
+  @override
+  String get whFieldZip => 'Código postal';
+
+  @override
+  String get whSectionMore => 'Detalhes do armazém';
+
+  @override
+  String get whFieldDescription => 'Descrição';
+
+  @override
+  String get whFieldDefault =>
+      'Armazém padrão (usado quando uma transação não tem armazém)';
+
+  @override
+  String get whFieldActive => 'Ativo';
+
+  @override
+  String get whAddressHeading => 'Endereço';
+
+  @override
+  String get whNoAddress => 'Nenhum endereço registrado.';
+
+  @override
+  String get whTabProducts => 'Produtos';
+
+  @override
+  String get whTabHistory => 'Histórico de ações';
+
+  @override
+  String get whColProduct => 'Nome do produto';
+
+  @override
+  String get whColOnHand => 'Quantidade em estoque';
+
+  @override
+  String get whColCost => 'Compra (sem impostos)';
+
+  @override
+  String get whColSale => 'Venda (sem impostos)';
+
+  @override
+  String get whProductsEmpty => 'Não há produtos neste armazém.';
+
+  @override
+  String get whColDate => 'Data';
+
+  @override
+  String get whColMovement => 'Movimento';
+
+  @override
+  String get whColQuantity => 'Quantidade';
+
+  @override
+  String get whColReference => 'Reference';
+
+  @override
+  String get whHistoryEmpty => 'Ainda não há movimentos de estoque.';
+
+  @override
+  String get trNew => 'Nova transferência';
+
+  @override
+  String get trNewTitle => 'Nova transferência de armazém';
+
+  @override
+  String get trEditTitle => 'Editar transferência de armazém';
+
+  @override
+  String get trBack => 'Voltar';
+
+  @override
+  String get trEdit => 'Editar';
+
+  @override
+  String get trPrint => 'Imprimir';
+
+  @override
+  String get trSaveNew => 'Salvar transferência';
+
+  @override
+  String get trSaveEdit => 'Salvar alterações';
+
+  @override
+  String get trApprovalsTitle => 'Aprovações de transferência';
+
+  @override
+  String get trFilterLabel => 'Filtrar transferências por status';
+
+  @override
+  String get trFilterAll => 'Todos';
+
+  @override
+  String get trEmpty => 'Nenhuma transferência corresponde a este filtro.';
+
+  @override
+  String get trColTitle => 'Título';
+
+  @override
+  String get trColStatus => 'Estado';
+
+  @override
+  String get trFieldTitle => 'Nome da transferência';
+
+  @override
+  String get trFieldIssueDate => 'Criado em';
+
+  @override
+  String get trFieldShipAt => 'Enviado em';
+
+  @override
+  String get trStatusInProgress => 'Em andamento';
+
+  @override
+  String get trStatusChangesRequested => 'Alterações solicitadas';
+
+  @override
+  String get trStatusApproved => 'Aprovado';
+
+  @override
+  String get trStatusCompleted => 'Completed';
+
+  @override
+  String get trStatusRejected => 'Rejeitado';
+
+  @override
+  String get trApprove => 'Aprovar';
+
+  @override
+  String get trRequestChanges => 'Solicitar alterações';
+
+  @override
+  String get trReject => 'Rejeitar';
+
+  @override
+  String get trComplete => 'Marcar como enviado (concluído)';
+
+  @override
+  String get trCompleteHint =>
+      'Aprovado. Quando a mercadoria tiver saído do armazém de origem, marque a transferência como concluída para atualizar o estoque.';
+
+  @override
+  String get trNoteLabel => 'Nota (obrigatória para alterações ou rejeição)';
+
+  @override
+  String get trNoteRequiredChanges => 'Descreva o que precisa ser corrigido.';
+
+  @override
+  String get trNoteRequiredReject =>
+      'Forneça um motivo para rejeitar a transferência.';
+
+  @override
+  String get trLastNote => 'Última nota';
+
+  @override
+  String get trResubmitHint =>
+      'Edite e salve a transferência para enviá-la de volta para aprovação.';
+
+  @override
+  String get trEventsHeading => 'História';
+
+  @override
+  String get trEventCreated => 'Criado';
+
+  @override
+  String get trEventUpdated => 'Editado';
+
+  @override
+  String get trEventResubmitted => 'Reenviado para aprovação';
+
+  @override
+  String get trEventApproved => 'Aprovado';
+
+  @override
+  String get trEventChangesRequested => 'Alterações solicitadas';
+
+  @override
+  String get trEventRejected => 'Rejeitado';
+
+  @override
+  String get trEventCompleted => 'Concluído (estoque movido)';
+
+  @override
+  String get trSlipTitle => 'Comprovante de transferência de armazém';
+
+  @override
+  String get trApprovedBy => 'Aprovado em';
+
+  @override
+  String get navDeliveryApprovals => 'Aprovações de entrega';
+
+  @override
+  String get whFieldCode => 'Código do armazém';
+
+  @override
+  String get whFieldCodeHint =>
+      'Código curto e exclusivo, por exemplo WH-001. Deixe em branco para gerar um.';
+
+  @override
+  String get whFieldType => 'Tipo de armazém';
+
+  @override
+  String get whFieldContactName => 'Pessoa de contato';
+
+  @override
+  String get whFieldContactPhone => 'Telefone de contato';
+
+  @override
+  String get whFieldNegative =>
+      'Permitir que o estoque fique negativo (as remessas não são bloqueadas)';
+
+  @override
+  String get whNegativeAllowed => 'Estoque negativo permitido';
+
+  @override
+  String get whTypeOwn => 'Armazém próprio';
+
+  @override
+  String get whTypeWarehouseOnly => 'Apenas armazém';
+
+  @override
+  String get whTypeThirdParty => 'Terceiros (3PL)';
+
+  @override
+  String get whTypeTransit => 'Trânsito/consignação';
+
+  @override
+  String get dlApprovalsTitle => 'Aprovações de notas de entrega';
+
+  @override
+  String get dlNewOut => 'Nova nota de entrega de saída';
+
+  @override
+  String get dlNewIn => 'Nova nota de entrega recebida';
+
+  @override
+  String get dlColDirection => 'Direction';
+
+  @override
+  String get dlDirOut => 'Saída';
+
+  @override
+  String get dlDirIn => 'Entrada';
+
+  @override
+  String get dlFormOut => 'Nota de entrega de saída';
+
+  @override
+  String get dlFormIn => 'Nota de entrega recebida';
+
+  @override
+  String get dlSaveNew => 'Salvar nota de entrega';
+
+  @override
+  String get dlSaveEdit => 'Salvar alterações';
+
+  @override
+  String get dlCompletedHint =>
+      'Concluído. Os movimentos de estoque foram registrados.';
+
+  @override
+  String get dlCompleteHintOut =>
+      'Aprovado. Quando a mercadoria sair do armazém, marque a nota como preenchida para reduzir o estoque.';
+
+  @override
+  String get dlCompleteHintIn =>
+      'Aprovado. Quando a mercadoria chegar, marque a nota como concluída para adicionar estoque.';
+
+  @override
+  String get dlCompleteOut => 'Marcar como enviado (concluído)';
+
+  @override
+  String get dlCompleteIn => 'Marcar como recebido (concluído)';
+
+  @override
+  String get dlSlipTitle => 'Nota de entrega';
+
+  @override
+  String get dlSignSender => 'Enviado por';
+
+  @override
+  String get dlSignReceiver => 'Recebido por';
+
+  @override
+  String get navGroupExpenses => 'Despesas';
+
+  @override
+  String get navGroupCash => 'Dinheiro';
+
+  @override
+  String get navStockCount => 'Contagem de estoque';
+
+  @override
+  String get navExpenses => 'Despesas';
+
+  @override
+  String get navSuppliers => 'Fornecedores';
+
+  @override
+  String get navEmployees => 'Funcionários';
+
+  @override
+  String get navExpenseReport => 'Relatório de despesas';
+
+  @override
+  String get navPaymentReport => 'Relatório de pagamentos';
+
+  @override
+  String get navChecks => 'Verificações';
+
+  @override
+  String get navCashBankReport => 'Caixa e relatório bancário';
+
+  @override
+  String get navCashFlow => 'Relatório de fluxo de caixa';
+
+  @override
+  String get commonEdit => 'Editar';
+
+  @override
+  String get supTitle => 'Fornecedores';
+
+  @override
+  String get supSearch => 'Pesquise nome, empresa ou EIN';
+
+  @override
+  String get supEdit => 'Editar fornecedor';
+
+  @override
+  String get supNew => 'Novo fornecedor';
+
+  @override
+  String get supName => 'Nome';
+
+  @override
+  String get supCompanyName => 'Company name';
+
+  @override
+  String get supType => 'Tipo';
+
+  @override
+  String get supTypeBusiness => 'Negócios';
+
+  @override
+  String get supTypeIndividual => 'Individual';
+
+  @override
+  String get supEin => 'EIN';
+
+  @override
+  String get supSsn => 'SSN';
+
+  @override
+  String get supEmail => 'E-mail';
+
+  @override
+  String get supPhone => 'Telefone';
+
+  @override
+  String get supFax => 'Fax';
+
+  @override
+  String get supAddress => 'Endereço';
+
+  @override
+  String get supCity => 'Cidade';
+
+  @override
+  String get supState => 'Estado';
+
+  @override
+  String get supZip => 'ZIP';
+
+  @override
+  String get supRouting => 'Routing number';
+
+  @override
+  String get supAccount => 'Account number';
+
+  @override
+  String get supCurrency => 'Currency';
+
+  @override
+  String get supPriceList => 'Lista de preços';
+
+  @override
+  String get supPriceListBuy => 'Compra (COMPRAR)';
+
+  @override
+  String get supPriceListSell => 'Venda (VENDA)';
+
+  @override
+  String get supOpeningBalance => 'Saldo inicial';
+
+  @override
+  String get supContacts => 'Contatos';
+
+  @override
+  String get supContactName => 'Nome do contato';
+
+  @override
+  String get supAddContact => 'Adicionar contato';
+
+  @override
+  String get supEmpty => 'Ainda não há fornecedores.';
+
+  @override
+  String get empTitle => 'Funcionários';
+
+  @override
+  String get empEdit => 'Editar funcionário';
+
+  @override
+  String get empNew => 'Novo funcionário';
+
+  @override
+  String get empFullName => 'Nome completo';
+
+  @override
+  String get empEmail => 'E-mail';
+
+  @override
+  String get empSsn => 'SSN';
+
+  @override
+  String get empSsnHint => 'Apenas os últimos 4 dígitos são armazenados.';
+
+  @override
+  String get empRouting => 'Routing number';
+
+  @override
+  String get empAccount => 'Account number';
+
+  @override
+  String get empCategory => 'Categoria';
+
+  @override
+  String get empActive => 'Ativo';
+
+  @override
+  String get empInactive => 'inativo';
+
+  @override
+  String get empEmpty => 'Ainda não há funcionários.';
+
+  @override
+  String get expTitle => 'Despesas';
+
+  @override
+  String get expNew => 'Novas despesas';
+
+  @override
+  String get expEdit => 'Editar despesa';
+
+  @override
+  String get expFilter => 'Filtrar por status de pagamento';
+
+  @override
+  String get expFilterAll => 'Todos';
+
+  @override
+  String get expTitleField => 'Título';
+
+  @override
+  String get expSupplier => 'Fornecedor';
+
+  @override
+  String get expEmployee => 'Funcionário (pago do bolso)';
+
+  @override
+  String get expCategory => 'Categoria';
+
+  @override
+  String get expTags => 'Tags';
+
+  @override
+  String get expDate => 'Data da despesa';
+
+  @override
+  String get expDueDate => 'Data de vencimento';
+
+  @override
+  String get expTotalWithTax => 'Total (incl. impostos)';
+
+  @override
+  String get expTaxRate => 'Taxa de imposto sobre vendas%';
+
+  @override
+  String expPreview(String subtotal, String tax) {
+    return 'Subtotal $subtotal · Imposto $tax';
+  }
+
+  @override
+  String get expPaymentStatus => 'Status do pagamento';
+
+  @override
+  String get expPayAccount => 'Pago da conta';
+
+  @override
+  String get expPayMethod => 'Método';
+
+  @override
+  String get expPayDate => 'Data de pagamento';
+
+  @override
+  String get expPayAmount => 'Amount';
+
+  @override
+  String get expRecordPayment => 'Registrar pagamento';
+
+  @override
+  String get expNumber => 'Não.';
+
+  @override
+  String get expPayee => 'Fornecedor/funcionário';
+
+  @override
+  String get expStatus => 'Estado';
+
+  @override
+  String get expTotal => 'Total';
+
+  @override
+  String get expOpen => 'Valor em aberto';
+
+  @override
+  String get expSubtotal => 'Subtotal';
+
+  @override
+  String get expTax => 'Imposto sobre vendas';
+
+  @override
+  String get expPayments => 'Pagamentos';
+
+  @override
+  String get expNoPayments => 'Nenhum pagamento ainda.';
+
+  @override
+  String get expEmpty => 'Sem despesas nesta visualização.';
+
+  @override
+  String get expStatusUnpaid => 'Para pagar';
+
+  @override
+  String get expStatusPaid => 'Pago';
+
+  @override
+  String get expStatusEmployeePaid => 'Pago pelo funcionário';
+
+  @override
+  String get chkTitle => 'Verificações';
+
+  @override
+  String get chkDirection => 'Direction';
+
+  @override
+  String get chkDirReceived => 'Recebido';
+
+  @override
+  String get chkDirIssued => 'Emitido';
+
+  @override
+  String get chkNumber => 'Verifique não.';
+
+  @override
+  String get chkBank => 'Banco';
+
+  @override
+  String get chkFrom => 'Recebido de';
+
+  @override
+  String get chkTo => 'Emitido para';
+
+  @override
+  String get chkAmount => 'Amount';
+
+  @override
+  String get chkDueDate => 'Data de vencimento';
+
+  @override
+  String get chkAccount => 'Conta';
+
+  @override
+  String get chkAdd => 'Adicionar cheque';
+
+  @override
+  String get chkStatus => 'Estado';
+
+  @override
+  String get chkActions => 'Ações';
+
+  @override
+  String get chkClear => 'Limpar';
+
+  @override
+  String get chkBounce => 'Rejeitado';
+
+  @override
+  String get chkChooseAccount =>
+      'Escolha a conta em dinheiro na qual o cheque será compensado.';
+
+  @override
+  String get chkEmpty => 'Não há verificações nesta visualização.';
+
+  @override
+  String get chkStatusPending => 'Pending';
+
+  @override
+  String get chkStatusCleared => 'Limpo';
+
+  @override
+  String get chkStatusBounced => 'Rejeitado';
+
+  @override
+  String get cashMovementsTitle => 'Movimentos manuais de dinheiro';
+
+  @override
+  String get cashAccount => 'Conta';
+
+  @override
+  String get cashDirection => 'Direction';
+
+  @override
+  String get cashDirIn => 'Em';
+
+  @override
+  String get cashDirOut => 'Saída';
+
+  @override
+  String get cashAmount => 'Amount';
+
+  @override
+  String get cashDate => 'Data';
+
+  @override
+  String get cashDescription => 'Descrição';
+
+  @override
+  String get cashAddMovement => 'Adicionar movimento';
+
+  @override
+  String get cashNoMovements => 'Não há movimentos nesta conta.';
+
+  @override
+  String get rptExpenseTitle => 'Relatório de despesas';
+
+  @override
+  String get rptPaymentTitle => 'Relatório de pagamentos';
+
+  @override
+  String get rptCashBankTitle => 'Caixa e relatório bancário';
+
+  @override
+  String get rptCashFlowTitle => 'Previsão de fluxo de caixa';
+
+  @override
+  String get rptCashFlowMode => 'Período de previsão';
+
+  @override
+  String get rptCategory => 'Categoria';
+
+  @override
+  String get rptCount => 'Contagem';
+
+  @override
+  String get rptPaid => 'Pago';
+
+  @override
+  String get rptOpen => 'Open';
+
+  @override
+  String get rptTotal => 'Total';
+
+  @override
+  String get rptTotalPaid => 'Total pago';
+
+  @override
+  String get rptMethod => 'Método';
+
+  @override
+  String get rptInflow => 'Influxo';
+
+  @override
+  String get rptOutflow => 'Saída';
+
+  @override
+  String get rptNet => 'Rede';
+
+  @override
+  String get rptEmpty => 'Não há dados para este período.';
+
+  @override
+  String get rptTodayBalance => 'Balanço hoje';
+
+  @override
+  String get rptOverdueReceipts => 'Recibos vencidos';
+
+  @override
+  String get rptOverduePayments => 'Pagamentos em atraso';
+
+  @override
+  String get rptTwelveWeeks => '12 semanas';
+
+  @override
+  String get rptTwelveMonths => '12 meses';
+
+  @override
+  String get rptPeriod => 'Período';
+
+  @override
+  String get rptReceipts => 'Receitas';
+
+  @override
+  String get rptPayments => 'Pagamentos';
+
+  @override
+  String get rptClosing => 'Saldo final';
+
+  @override
+  String get scTitle => 'Contagem de estoque';
+
+  @override
+  String get scWarehouse => 'Armazém';
+
+  @override
+  String get scNote => 'Nota de contagem (opcional)';
+
+  @override
+  String get scSave => 'Contagem de salvamentos';
+
+  @override
+  String get scSystem => 'Quantidade do sistema';
+
+  @override
+  String get scCounted => 'Quantidade contada';
+
+  @override
+  String get scDifference => 'Diferença';
+
+  @override
+  String get scEmpty => 'Nenhum produto rastreado.';
+
+  @override
+  String scSaved(String lines, String net) {
+    return 'Contagem salva: $lines linha(s) ajustada(s), variação líquida $net.';
+  }
+
+  @override
+  String get pdOpen => 'Detalhes';
+
+  @override
+  String get pdTabStock => 'Histórico de ações';
+
+  @override
+  String get pdTabPrices => 'Histórico de preços';
+
+  @override
+  String get pdTabSales => 'Sales';
+
+  @override
+  String get pdTabPurchases => 'Compras';
+
+  @override
+  String get pdWhen => 'Data';
+
+  @override
+  String get pdWarehouse => 'Armazém';
+
+  @override
+  String get pdType => 'Tipo';
+
+  @override
+  String get pdQuantity => 'Quantidade';
+
+  @override
+  String get pdReference => 'Reference';
+
+  @override
+  String get pdBy => 'Por';
+
+  @override
+  String get pdInvoice => 'Fatura';
+
+  @override
+  String get pdUnitPrice => 'Preço unitário';
+
+  @override
+  String get pdAmount => 'Amount';
+
+  @override
+  String get pdDeliveryNote => 'Nota de entrega';
+
+  @override
+  String get pdCounterparty => 'Contraparte';
+
+  @override
+  String get pdEmpty => 'Sem histórico ainda.';
+
+  @override
+  String get quoteFormUsdPerUnit => 'USD por 1 unidade';
+
+  @override
+  String get authEmailInvalid =>
+      'Enter a valid email address, for example name@example.com.';
+
+  @override
+  String get authNameShort => 'Use at least 2 characters.';
+
+  @override
+  String get authPhoneInvalid => 'Enter a valid 10-digit US mobile number.';
+
+  @override
+  String get authPasswordRules =>
+      'Password must have at least 8 characters, with an uppercase letter, a lowercase letter and a number.';
+
+  @override
+  String get authRuleLength => 'At least 8 characters';
+
+  @override
+  String get authRuleUpper => 'One uppercase letter';
+
+  @override
+  String get authRuleLower => 'One lowercase letter';
+
+  @override
+  String get authRuleDigit => 'One number';
+
+  @override
+  String get authVerifyTitle => 'Verify your contact details';
+
+  @override
+  String get authVerifySub =>
+      'We send a 6-digit code to your email and to your mobile. Enter each code to continue.';
+
+  @override
+  String get authVerifyEmailLabel => 'Email';
+
+  @override
+  String get authVerifySmsLabel => 'Mobile';
+
+  @override
+  String get authVerifySendEmail => 'Send email code';
+
+  @override
+  String get authVerifySendSms => 'Send SMS code';
+
+  @override
+  String get authVerifyResend => 'Send a new code';
+
+  @override
+  String get authVerifyCode => '6-digit code';
+
+  @override
+  String get authVerifyConfirm => 'Verify';
+
+  @override
+  String get authVerifySent => 'Code sent. It expires in 10 minutes.';
+
+  @override
+  String get authVerifyNotDelivered =>
+      'We could not deliver the code right now. Try again in a few minutes.';
+
+  @override
+  String get authVerifyWrongCode =>
+      'The code is wrong or has expired. Request a new one.';
+
+  @override
+  String get authVerifyDone => 'Verified';
+
+  @override
+  String get authVerifyContinue => 'Continue';
+
+  @override
+  String get authVerifyNeedBoth =>
+      'Verify both your email and mobile to continue.';
+
+  @override
+  String get authRuleMatch => 'Passwords match';
 }

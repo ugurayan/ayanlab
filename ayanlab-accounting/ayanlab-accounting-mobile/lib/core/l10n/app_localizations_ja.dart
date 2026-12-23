@@ -1164,4 +1164,1129 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get authPendingAccess =>
       'あなたのアカウントにはまだアクセス権がありません。組織管理者に役割を割り当てるよう依頼してください。';
+
+  @override
+  String get customersColCompany => '会社';
+
+  @override
+  String get customersColTaxId => 'EIN / SSN';
+
+  @override
+  String get customersColCurrency => '通貨';
+
+  @override
+  String get quotesConvertUsdOnly => '今のところ換算できるのは米ドル相場のみです';
+
+  @override
+  String get quoteFormNamePlaceholder => '例:年間ライセンスの見積もり';
+
+  @override
+  String get quoteFormCustomer => 'お客様';
+
+  @override
+  String get quoteFormCustomerPlaceholder => '顧客を検索するには少なくとも 3 文字を入力してください';
+
+  @override
+  String get quoteFormCustomerHint => '名前、会社、電子メール、または納税者番号で検索します。';
+
+  @override
+  String get quoteFormTypeMore => '検索するには少なくとも 3 文字を入力してください。';
+
+  @override
+  String get quoteFormNoMatch => '一致する顧客が見つかりませんでした。パネルから新しいものを追加します。';
+
+  @override
+  String get quoteFormAddNewCustomer => '新しい顧客を追加';
+
+  @override
+  String get quoteFormChangeCustomer => '変更';
+
+  @override
+  String get quoteFormTerms => '規約';
+
+  @override
+  String get quoteFormTermSameDay => '同日';
+
+  @override
+  String quoteFormTermDays(String days) {
+    return 'ネット$days';
+  }
+
+  @override
+  String get quoteFormCurrency => '通貨';
+
+  @override
+  String get quoteFormChangeCurrency => '通貨を変更する';
+
+  @override
+  String quoteFormExchangeRate(String code) {
+    return '為替レート (USD あたり 1 $code)';
+  }
+
+  @override
+  String get quoteFormNeedRate => 'この通貨の為替レートを入力します。';
+
+  @override
+  String get quoteFormConditionsPlaceholder => '有効期限、支払い条件、その他お客様への注意事項。';
+
+  @override
+  String get quoteFormColAmount => 'Amount';
+
+  @override
+  String get quoteFormSubtotal => '小計';
+
+  @override
+  String get quoteFormTaxNote => '消費税（保存時に計算）';
+
+  @override
+  String get quoteFormUsdEquivalent => 'USD相当';
+
+  @override
+  String get customerDrawerTitle => '顧客情報の追加';
+
+  @override
+  String get customerDrawerType => 'タイプ';
+
+  @override
+  String get customerDrawerTypeBusiness => 'ビジネス';
+
+  @override
+  String get customerDrawerTypeIndividual => '個人';
+
+  @override
+  String get customerDrawerTypeBusinessNote =>
+      'LLC、法人、パートナーシップ、その他すべての企業が含まれます。';
+
+  @override
+  String get customerDrawerTypeIndividualNote => '自分の名前で活動している人。';
+
+  @override
+  String get customerDrawerTaxIdEin => 'アイン';
+
+  @override
+  String get customerDrawerTaxIdSsn => 'SSN';
+
+  @override
+  String get customerDrawerTaxIdInvalid => '9桁を入力してください。';
+
+  @override
+  String get customerDrawerCompanyName => '会社名';
+
+  @override
+  String get customerDrawerShortName => '表示名';
+
+  @override
+  String get customerDrawerFullName => 'フルネーム';
+
+  @override
+  String get customerDrawerPhone => '電話';
+
+  @override
+  String get customerDrawerEmail => '電子メール';
+
+  @override
+  String get customerDrawerAddress => '住所';
+
+  @override
+  String get customerDrawerForeignAddress => '住所は米国外です';
+
+  @override
+  String get customerDrawerZip => '郵便番号';
+
+  @override
+  String get customerDrawerCity => '都市';
+
+  @override
+  String get customerDrawerStateCounty => '州、郡';
+
+  @override
+  String get customerDrawerState => '州';
+
+  @override
+  String get customerDrawerCounty => '郡';
+
+  @override
+  String get customerDrawerExemption => '消費税免税証明書';
+
+  @override
+  String get customerDrawerCurrency => '通貨';
+
+  @override
+  String get customerDrawerRateType => '為替レート';
+
+  @override
+  String get customerDrawerRateBuy => '購入する';
+
+  @override
+  String get customerDrawerRateSell => '売る';
+
+  @override
+  String get customerDrawerOk => 'OK';
+
+  @override
+  String get commonLoading => '読み込み中…';
+
+  @override
+  String get navTransferApprovals => '譲渡の承認';
+
+  @override
+  String get whTitle => '倉庫';
+
+  @override
+  String get whAdd => '倉庫を追加する';
+
+  @override
+  String get whSearch => '名前または住所で検索';
+
+  @override
+  String get whColName => '倉庫';
+
+  @override
+  String get whColAddress => '住所';
+
+  @override
+  String get whColProducts => '製品';
+
+  @override
+  String get whColUnits => '在庫数';
+
+  @override
+  String get whColValue => '販売価格（税抜）';
+
+  @override
+  String get whEmpty => '倉庫はまだありません。';
+
+  @override
+  String get whNoMatch => '検索に一致する倉庫はありません。';
+
+  @override
+  String get whDefaultBadge => 'デフォルト';
+
+  @override
+  String get whInactiveBadge => '非アクティブ';
+
+  @override
+  String get whNewTitle => '新しい倉庫';
+
+  @override
+  String get whEditTitle => '倉庫を編集する';
+
+  @override
+  String get whEdit => '編集';
+
+  @override
+  String get whBack => '戻る';
+
+  @override
+  String get whCancel => 'キャンセル';
+
+  @override
+  String get whSave => '保存';
+
+  @override
+  String get whSectionInfo => '倉庫';
+
+  @override
+  String get whFieldName => '正式名称';
+
+  @override
+  String get whFieldDisplayName => '表示名';
+
+  @override
+  String get whFieldDisplayHint => 'リストで表示されます。正式名を使用する場合は空白のままにします。';
+
+  @override
+  String get whSectionAddress => '住所';
+
+  @override
+  String get whSearchLabel => 'アドレス検索(Google)';
+
+  @override
+  String get whSearchPlaceholder => '住所の入力を開始します…';
+
+  @override
+  String get whSearchHint => '少なくとも 3 文字を入力してください。結果を選択して住所フィールドに入力します。';
+
+  @override
+  String get whFieldAddress1 => '住所 1 行目';
+
+  @override
+  String get whFieldAddress2 => '住所 2 行目';
+
+  @override
+  String get whFieldAddress2Hint => '部屋、フロア、スイートなど';
+
+  @override
+  String get whFieldCity => '都市';
+
+  @override
+  String get whFieldState => '州';
+
+  @override
+  String get whFieldZip => '郵便番号';
+
+  @override
+  String get whSectionMore => '倉庫詳細';
+
+  @override
+  String get whFieldDescription => '説明';
+
+  @override
+  String get whFieldDefault => 'デフォルトの倉庫 (トランザクションに倉庫がない場合に使用)';
+
+  @override
+  String get whFieldActive => 'アクティブ';
+
+  @override
+  String get whAddressHeading => '住所';
+
+  @override
+  String get whNoAddress => 'ファイルに住所がありません。';
+
+  @override
+  String get whTabProducts => '製品';
+
+  @override
+  String get whTabHistory => '在庫履歴';
+
+  @override
+  String get whColProduct => '製品名';
+
+  @override
+  String get whColOnHand => '在庫数';
+
+  @override
+  String get whColCost => '購入（税抜）';
+
+  @override
+  String get whColSale => 'セール(税抜)';
+
+  @override
+  String get whProductsEmpty => 'この倉庫には商品がありません。';
+
+  @override
+  String get whColDate => '日付';
+
+  @override
+  String get whColMovement => '動き';
+
+  @override
+  String get whColQuantity => '数量';
+
+  @override
+  String get whColReference => 'Reference';
+
+  @override
+  String get whHistoryEmpty => '在庫の動きはまだありません。';
+
+  @override
+  String get trNew => '新規移籍';
+
+  @override
+  String get trNewTitle => '新規倉庫移転';
+
+  @override
+  String get trEditTitle => '倉庫移管の編集';
+
+  @override
+  String get trBack => '戻る';
+
+  @override
+  String get trEdit => '編集';
+
+  @override
+  String get trPrint => '印刷';
+
+  @override
+  String get trSaveNew => '転送を保存する';
+
+  @override
+  String get trSaveEdit => '変更を保存';
+
+  @override
+  String get trApprovalsTitle => '譲渡の承認';
+
+  @override
+  String get trFilterLabel => 'ステータスごとに転送をフィルタリングする';
+
+  @override
+  String get trFilterAll => 'すべて';
+
+  @override
+  String get trEmpty => 'このフィルターに一致する転送はありません。';
+
+  @override
+  String get trColTitle => 'タイトル';
+
+  @override
+  String get trColStatus => 'ステータス';
+
+  @override
+  String get trFieldTitle => '振込名';
+
+  @override
+  String get trFieldIssueDate => '作成日';
+
+  @override
+  String get trFieldShipAt => '発送時期';
+
+  @override
+  String get trStatusInProgress => '進行中';
+
+  @override
+  String get trStatusChangesRequested => '変更リクエスト';
+
+  @override
+  String get trStatusApproved => '承認済み';
+
+  @override
+  String get trStatusCompleted => 'Completed';
+
+  @override
+  String get trStatusRejected => '拒否されました';
+
+  @override
+  String get trApprove => '承認';
+
+  @override
+  String get trRequestChanges => '変更リクエスト';
+
+  @override
+  String get trReject => '拒否';
+
+  @override
+  String get trComplete => '出荷済みとしてマーク (完了)';
+
+  @override
+  String get trCompleteHint => '承認されました。商品が移動元倉庫から出発したら、転送完了のマークを付けて在庫を更新します。';
+
+  @override
+  String get trNoteLabel => 'メモ（変更または拒否の場合に必要）';
+
+  @override
+  String get trNoteRequiredChanges => '修正が必要な点を説明します。';
+
+  @override
+  String get trNoteRequiredReject => '転送を拒否する理由を入力してください。';
+
+  @override
+  String get trLastNote => '最後のメモ';
+
+  @override
+  String get trResubmitHint => '転送を編集して保存し、承認のために送り返します。';
+
+  @override
+  String get trEventsHeading => '歴史';
+
+  @override
+  String get trEventCreated => '作成されました';
+
+  @override
+  String get trEventUpdated => '編集済み';
+
+  @override
+  String get trEventResubmitted => '承認のために再送信されました';
+
+  @override
+  String get trEventApproved => '承認済み';
+
+  @override
+  String get trEventChangesRequested => '変更リクエスト';
+
+  @override
+  String get trEventRejected => '拒否されました';
+
+  @override
+  String get trEventCompleted => '完成（在庫移動）';
+
+  @override
+  String get trSlipTitle => '倉庫振込伝票';
+
+  @override
+  String get trApprovedBy => '承認日';
+
+  @override
+  String get navDeliveryApprovals => '配送承認';
+
+  @override
+  String get whFieldCode => '倉庫コード';
+
+  @override
+  String get whFieldCodeHint => '短い一意のコード (WH-001 など)。生成するには空のままにしておきます。';
+
+  @override
+  String get whFieldType => '倉庫タイプ';
+
+  @override
+  String get whFieldContactName => '連絡先';
+
+  @override
+  String get whFieldContactPhone => '連絡先電話番号';
+
+  @override
+  String get whFieldNegative => '在庫がマイナスになることを許可します（出荷はブロックされません）';
+
+  @override
+  String get whNegativeAllowed => 'マイナスストックは許可されています';
+
+  @override
+  String get whTypeOwn => '自社倉庫';
+
+  @override
+  String get whTypeWarehouseOnly => '倉庫のみ';
+
+  @override
+  String get whTypeThirdParty => 'サードパーティ (3PL)';
+
+  @override
+  String get whTypeTransit => '輸送/委託';
+
+  @override
+  String get dlApprovalsTitle => '納品書の承認';
+
+  @override
+  String get dlNewOut => '新しい納品書';
+
+  @override
+  String get dlNewIn => '新しい納品書が到着しました';
+
+  @override
+  String get dlColDirection => 'Direction';
+
+  @override
+  String get dlDirOut => '発信';
+
+  @override
+  String get dlDirIn => '着信中';
+
+  @override
+  String get dlFormOut => '納品書発送';
+
+  @override
+  String get dlFormIn => '納品書到着';
+
+  @override
+  String get dlSaveNew => '納品書を保存する';
+
+  @override
+  String get dlSaveEdit => '変更を保存';
+
+  @override
+  String get dlCompletedHint => '完成しました。株価の動きは記録されています。';
+
+  @override
+  String get dlCompleteHintOut => '承認されました。商品が倉庫から出たら、メモに完了のマークを付けて在庫を減らします。';
+
+  @override
+  String get dlCompleteHintIn => '承認されました。商品が到着したら、メモに在庫追加完了のマークを付けてください。';
+
+  @override
+  String get dlCompleteOut => '出荷済みとしてマーク (完了)';
+
+  @override
+  String get dlCompleteIn => '受信済みとしてマーク (完了)';
+
+  @override
+  String get dlSlipTitle => '納品書';
+
+  @override
+  String get dlSignSender => '送信者';
+
+  @override
+  String get dlSignReceiver => '受信者';
+
+  @override
+  String get navGroupExpenses => '経費';
+
+  @override
+  String get navGroupCash => '現金';
+
+  @override
+  String get navStockCount => '在庫数';
+
+  @override
+  String get navExpenses => '経費';
+
+  @override
+  String get navSuppliers => 'サプライヤー';
+
+  @override
+  String get navEmployees => '従業員';
+
+  @override
+  String get navExpenseReport => '経費報告書';
+
+  @override
+  String get navPaymentReport => '支払いレポート';
+
+  @override
+  String get navChecks => '小切手';
+
+  @override
+  String get navCashBankReport => '現金と銀行報告書';
+
+  @override
+  String get navCashFlow => 'キャッシュフローレポート';
+
+  @override
+  String get commonEdit => '編集';
+
+  @override
+  String get supTitle => 'サプライヤー';
+
+  @override
+  String get supSearch => '名前、会社またはEINを検索';
+
+  @override
+  String get supEdit => 'サプライヤーの編集';
+
+  @override
+  String get supNew => '新しいサプライヤー';
+
+  @override
+  String get supName => '名前';
+
+  @override
+  String get supCompanyName => '会社名';
+
+  @override
+  String get supType => 'タイプ';
+
+  @override
+  String get supTypeBusiness => 'ビジネス';
+
+  @override
+  String get supTypeIndividual => '個人';
+
+  @override
+  String get supEin => 'アイン';
+
+  @override
+  String get supSsn => 'SSN';
+
+  @override
+  String get supEmail => '電子メール';
+
+  @override
+  String get supPhone => '電話';
+
+  @override
+  String get supFax => 'ファックス';
+
+  @override
+  String get supAddress => '住所';
+
+  @override
+  String get supCity => '都市';
+
+  @override
+  String get supState => '州';
+
+  @override
+  String get supZip => 'ZIP';
+
+  @override
+  String get supRouting => 'ルーティング番号';
+
+  @override
+  String get supAccount => '口座番号';
+
+  @override
+  String get supCurrency => '通貨';
+
+  @override
+  String get supPriceList => '価格表';
+
+  @override
+  String get supPriceListBuy => '購入(BUY)';
+
+  @override
+  String get supPriceListSell => 'セール（SELL）';
+
+  @override
+  String get supOpeningBalance => '期首残高';
+
+  @override
+  String get supContacts => '連絡先';
+
+  @override
+  String get supContactName => '連絡先名';
+
+  @override
+  String get supAddContact => '連絡先を追加';
+
+  @override
+  String get supEmpty => 'まだサプライヤーがいません。';
+
+  @override
+  String get empTitle => '従業員';
+
+  @override
+  String get empEdit => '従業員の編集';
+
+  @override
+  String get empNew => '新入社員';
+
+  @override
+  String get empFullName => 'フルネーム';
+
+  @override
+  String get empEmail => '電子メール';
+
+  @override
+  String get empSsn => 'SSN';
+
+  @override
+  String get empSsnHint => '下 4 桁のみが保存されます。';
+
+  @override
+  String get empRouting => 'ルーティング番号';
+
+  @override
+  String get empAccount => '口座番号';
+
+  @override
+  String get empCategory => 'カテゴリー';
+
+  @override
+  String get empActive => 'アクティブ';
+
+  @override
+  String get empInactive => '非アクティブ';
+
+  @override
+  String get empEmpty => '従業員はまだいません。';
+
+  @override
+  String get expTitle => '経費';
+
+  @override
+  String get expNew => '新たな出費';
+
+  @override
+  String get expEdit => '経費を編集';
+
+  @override
+  String get expFilter => '支払いステータスでフィルタリングする';
+
+  @override
+  String get expFilterAll => 'すべて';
+
+  @override
+  String get expTitleField => 'タイトル';
+
+  @override
+  String get expSupplier => 'サプライヤー';
+
+  @override
+  String get expEmployee => '従業員（ポケットマネー）';
+
+  @override
+  String get expCategory => 'カテゴリー';
+
+  @override
+  String get expTags => 'タグ';
+
+  @override
+  String get expDate => '支出日';
+
+  @override
+  String get expDueDate => '締切日';
+
+  @override
+  String get expTotalWithTax => '合計(税込)';
+
+  @override
+  String get expTaxRate => '消費税率%';
+
+  @override
+  String expPreview(String subtotal, String tax) {
+    return '小計$subtotal・税金$tax';
+  }
+
+  @override
+  String get expPaymentStatus => '支払い状況';
+
+  @override
+  String get expPayAccount => 'アカウントから支払い';
+
+  @override
+  String get expPayMethod => '方法';
+
+  @override
+  String get expPayDate => '支払い日';
+
+  @override
+  String get expPayAmount => 'Amount';
+
+  @override
+  String get expRecordPayment => '支払いの記録';
+
+  @override
+  String get expNumber => 'いいえ。';
+
+  @override
+  String get expPayee => 'サプライヤー/従業員';
+
+  @override
+  String get expStatus => 'ステータス';
+
+  @override
+  String get expTotal => '合計';
+
+  @override
+  String get expOpen => 'オープン金額';
+
+  @override
+  String get expSubtotal => '小計';
+
+  @override
+  String get expTax => '消費税';
+
+  @override
+  String get expPayments => '支払い';
+
+  @override
+  String get expNoPayments => 'まだ支払いがありません。';
+
+  @override
+  String get expEmpty => 'このビューでは経費はかかりません。';
+
+  @override
+  String get expStatusUnpaid => 'お支払いのため';
+
+  @override
+  String get expStatusPaid => '有料';
+
+  @override
+  String get expStatusEmployeePaid => '従業員が支払い';
+
+  @override
+  String get chkTitle => '小切手';
+
+  @override
+  String get chkDirection => 'Direction';
+
+  @override
+  String get chkDirReceived => '受け取りました';
+
+  @override
+  String get chkDirIssued => '発行';
+
+  @override
+  String get chkNumber => 'チェックNo.';
+
+  @override
+  String get chkBank => '銀行';
+
+  @override
+  String get chkFrom => 'から受け取りました';
+
+  @override
+  String get chkTo => '発行先';
+
+  @override
+  String get chkAmount => 'Amount';
+
+  @override
+  String get chkDueDate => '締切日';
+
+  @override
+  String get chkAccount => 'アカウント';
+
+  @override
+  String get chkAdd => 'チェックを追加';
+
+  @override
+  String get chkStatus => 'ステータス';
+
+  @override
+  String get chkActions => 'アクション';
+
+  @override
+  String get chkClear => 'クリア';
+
+  @override
+  String get chkBounce => 'バウンスしました';
+
+  @override
+  String get chkChooseAccount => '小切手が振り込まれる現金口座を選択します。';
+
+  @override
+  String get chkEmpty => 'このビューにはチェックがありません。';
+
+  @override
+  String get chkStatusPending => 'Pending';
+
+  @override
+  String get chkStatusCleared => 'クリアしました';
+
+  @override
+  String get chkStatusBounced => 'バウンスしました';
+
+  @override
+  String get cashMovementsTitle => '手動による現金の移動';
+
+  @override
+  String get cashAccount => 'アカウント';
+
+  @override
+  String get cashDirection => 'Direction';
+
+  @override
+  String get cashDirIn => 'イン';
+
+  @override
+  String get cashDirOut => 'アウト';
+
+  @override
+  String get cashAmount => 'Amount';
+
+  @override
+  String get cashDate => '日付';
+
+  @override
+  String get cashDescription => '説明';
+
+  @override
+  String get cashAddMovement => '動きを追加する';
+
+  @override
+  String get cashNoMovements => 'このアカウントには動きはありません。';
+
+  @override
+  String get rptExpenseTitle => '経費報告書';
+
+  @override
+  String get rptPaymentTitle => '支払いレポート';
+
+  @override
+  String get rptCashBankTitle => '現金と銀行報告書';
+
+  @override
+  String get rptCashFlowTitle => 'キャッシュフロー予測';
+
+  @override
+  String get rptCashFlowMode => '予測期間';
+
+  @override
+  String get rptCategory => 'カテゴリー';
+
+  @override
+  String get rptCount => 'カウント';
+
+  @override
+  String get rptPaid => '有料';
+
+  @override
+  String get rptOpen => 'Open';
+
+  @override
+  String get rptTotal => '合計';
+
+  @override
+  String get rptTotalPaid => '支払総額';
+
+  @override
+  String get rptMethod => '方法';
+
+  @override
+  String get rptInflow => '流入';
+
+  @override
+  String get rptOutflow => '流出';
+
+  @override
+  String get rptNet => 'ネット\n相場通貨1単位あたり⟦4⟧USD';
+
+  @override
+  String get rptEmpty => 'この期間のデータはありません。';
+
+  @override
+  String get rptTodayBalance => '今日の残高';
+
+  @override
+  String get rptOverdueReceipts => '期限を過ぎた領収書';
+
+  @override
+  String get rptOverduePayments => '支払い期限を過ぎた場合';
+
+  @override
+  String get rptTwelveWeeks => '12週間';
+
+  @override
+  String get rptTwelveMonths => '12ヶ月';
+
+  @override
+  String get rptPeriod => '期間';
+
+  @override
+  String get rptReceipts => '領収書';
+
+  @override
+  String get rptPayments => '支払い';
+
+  @override
+  String get rptClosing => '期末残高';
+
+  @override
+  String get scTitle => '在庫数';
+
+  @override
+  String get scWarehouse => '倉庫';
+
+  @override
+  String get scNote => 'カウントノート（オプション）';
+
+  @override
+  String get scSave => '保存回数';
+
+  @override
+  String get scSystem => 'システム数量';
+
+  @override
+  String get scCounted => 'カウント数量';
+
+  @override
+  String get scDifference => '違い';
+
+  @override
+  String get scEmpty => '追跡された商品はありません。';
+
+  @override
+  String scSaved(String lines, String net) {
+    return '保存されたカウント: $lines 調整されたライン、純変化 $net。';
+  }
+
+  @override
+  String get pdOpen => '詳細';
+
+  @override
+  String get pdTabStock => '在庫履歴';
+
+  @override
+  String get pdTabPrices => '価格履歴';
+
+  @override
+  String get pdTabSales => '販売';
+
+  @override
+  String get pdTabPurchases => '購入数';
+
+  @override
+  String get pdWhen => '日付';
+
+  @override
+  String get pdWarehouse => '倉庫';
+
+  @override
+  String get pdType => 'タイプ';
+
+  @override
+  String get pdQuantity => '数量';
+
+  @override
+  String get pdReference => 'Reference';
+
+  @override
+  String get pdBy => 'により';
+
+  @override
+  String get pdInvoice => '請求書';
+
+  @override
+  String get pdUnitPrice => '単価';
+
+  @override
+  String get pdAmount => 'Amount';
+
+  @override
+  String get pdDeliveryNote => '納品書';
+
+  @override
+  String get pdCounterparty => 'カウンターパーティー';
+
+  @override
+  String get pdEmpty => 'まだ履歴がありません。';
+
+  @override
+  String get quoteFormUsdPerUnit => 'USD';
+
+  @override
+  String get authEmailInvalid =>
+      'Enter a valid email address, for example name@example.com.';
+
+  @override
+  String get authNameShort => 'Use at least 2 characters.';
+
+  @override
+  String get authPhoneInvalid => 'Enter a valid 10-digit US mobile number.';
+
+  @override
+  String get authPasswordRules =>
+      'Password must have at least 8 characters, with an uppercase letter, a lowercase letter and a number.';
+
+  @override
+  String get authRuleLength => 'At least 8 characters';
+
+  @override
+  String get authRuleUpper => 'One uppercase letter';
+
+  @override
+  String get authRuleLower => 'One lowercase letter';
+
+  @override
+  String get authRuleDigit => 'One number';
+
+  @override
+  String get authVerifyTitle => 'Verify your contact details';
+
+  @override
+  String get authVerifySub =>
+      'We send a 6-digit code to your email and to your mobile. Enter each code to continue.';
+
+  @override
+  String get authVerifyEmailLabel => 'Email';
+
+  @override
+  String get authVerifySmsLabel => 'Mobile';
+
+  @override
+  String get authVerifySendEmail => 'Send email code';
+
+  @override
+  String get authVerifySendSms => 'Send SMS code';
+
+  @override
+  String get authVerifyResend => 'Send a new code';
+
+  @override
+  String get authVerifyCode => '6-digit code';
+
+  @override
+  String get authVerifyConfirm => 'Verify';
+
+  @override
+  String get authVerifySent => 'Code sent. It expires in 10 minutes.';
+
+  @override
+  String get authVerifyNotDelivered =>
+      'We could not deliver the code right now. Try again in a few minutes.';
+
+  @override
+  String get authVerifyWrongCode =>
+      'The code is wrong or has expired. Request a new one.';
+
+  @override
+  String get authVerifyDone => 'Verified';
+
+  @override
+  String get authVerifyContinue => 'Continue';
+
+  @override
+  String get authVerifyNeedBoth =>
+      'Verify both your email and mobile to continue.';
+
+  @override
+  String get authRuleMatch => 'Passwords match';
 }

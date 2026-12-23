@@ -1173,4 +1173,1142 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get authPendingAccess =>
       'حسابك ليس لديه حق الوصول بعد. اطلب من مسؤول مؤسستك تعيين دور.';
+
+  @override
+  String get customersColCompany => 'Company';
+
+  @override
+  String get customersColTaxId => 'EIN / SSN';
+
+  @override
+  String get customersColCurrency => 'Currency';
+
+  @override
+  String get quotesConvertUsdOnly =>
+      'يمكن تحويل أسعار الدولار الأمريكي فقط في الوقت الحالي';
+
+  @override
+  String get quoteFormNamePlaceholder => 'e.g. عرض أسعار الترخيص السنوي';
+
+  @override
+  String get quoteFormCustomer => 'العميل';
+
+  @override
+  String get quoteFormCustomerPlaceholder =>
+      'اكتب 3 أحرف على الأقل للبحث عن العملاء';
+
+  @override
+  String get quoteFormCustomerHint =>
+      'البحث بالاسم أو الشركة أو البريد الإلكتروني أو المعرف الضريبي.';
+
+  @override
+  String get quoteFormTypeMore => 'اكتب 3 أحرف على الأقل للبحث.';
+
+  @override
+  String get quoteFormNoMatch =>
+      'لم يتم العثور على عميل مطابق. أضف واحدة جديدة من اللوحة.';
+
+  @override
+  String get quoteFormAddNewCustomer => 'إضافة عميل جديد';
+
+  @override
+  String get quoteFormChangeCustomer => 'تغيير';
+
+  @override
+  String get quoteFormTerms => 'الشروط';
+
+  @override
+  String get quoteFormTermSameDay => 'نفس اليوم';
+
+  @override
+  String quoteFormTermDays(String days) {
+    return 'نت $days';
+  }
+
+  @override
+  String get quoteFormCurrency => 'Currency';
+
+  @override
+  String get quoteFormChangeCurrency => 'تغيير العملة';
+
+  @override
+  String quoteFormExchangeRate(String code) {
+    return 'سعر الصرف (دولار لكل 1 $code)';
+  }
+
+  @override
+  String get quoteFormNeedRate => 'أدخل سعر صرف هذه العملة.';
+
+  @override
+  String get quoteFormConditionsPlaceholder =>
+      'مدة الصلاحية وشروط السداد وملاحظات أخرى للعميل.';
+
+  @override
+  String get quoteFormColAmount => 'Amount';
+
+  @override
+  String get quoteFormSubtotal => 'المجموع الفرعي';
+
+  @override
+  String get quoteFormTaxNote => 'ضريبة المبيعات (تحسب عند الحفظ)';
+
+  @override
+  String get quoteFormUsdEquivalent => 'ما يعادلها بالدولار الأمريكي';
+
+  @override
+  String get customerDrawerTitle => 'إضافة معلومات العميل';
+
+  @override
+  String get customerDrawerType => 'Type';
+
+  @override
+  String get customerDrawerTypeBusiness => 'الأعمال';
+
+  @override
+  String get customerDrawerTypeIndividual => 'فردي';
+
+  @override
+  String get customerDrawerTypeBusinessNote =>
+      'تشمل الشركات ذات المسؤولية المحدودة والشركات والشراكات وجميع الشركات الأخرى.';
+
+  @override
+  String get customerDrawerTypeIndividualNote => 'شخص يتصرف باسمه.';
+
+  @override
+  String get customerDrawerTaxIdEin => 'EIN';
+
+  @override
+  String get customerDrawerTaxIdSsn => 'رقم الضمان الاجتماعي';
+
+  @override
+  String get customerDrawerTaxIdInvalid => 'أدخل 9 أرقام.';
+
+  @override
+  String get customerDrawerCompanyName => 'Company name';
+
+  @override
+  String get customerDrawerShortName => 'اسم العرض';
+
+  @override
+  String get customerDrawerFullName => 'الاسم الكامل';
+
+  @override
+  String get customerDrawerPhone => 'الهاتف';
+
+  @override
+  String get customerDrawerEmail => 'بريد إلكتروني';
+
+  @override
+  String get customerDrawerAddress => 'العنوان';
+
+  @override
+  String get customerDrawerForeignAddress => 'العنوان خارج الولايات المتحدة';
+
+  @override
+  String get customerDrawerZip => 'الرمز البريدي';
+
+  @override
+  String get customerDrawerCity => 'المدينة';
+
+  @override
+  String get customerDrawerStateCounty => 'الولاية، المقاطعة';
+
+  @override
+  String get customerDrawerState => 'الدولة';
+
+  @override
+  String get customerDrawerCounty => 'مقاطعة';
+
+  @override
+  String get customerDrawerExemption => 'شهادة إعفاء من ضريبة المبيعات';
+
+  @override
+  String get customerDrawerCurrency => 'Currency';
+
+  @override
+  String get customerDrawerRateType => 'سعر الصرف';
+
+  @override
+  String get customerDrawerRateBuy => 'شراء';
+
+  @override
+  String get customerDrawerRateSell => 'بيع';
+
+  @override
+  String get customerDrawerOk => 'موافق';
+
+  @override
+  String get commonLoading => 'جارٍ التحميل…';
+
+  @override
+  String get navTransferApprovals => 'موافقات النقل';
+
+  @override
+  String get whTitle => 'المستودعات';
+
+  @override
+  String get whAdd => 'إضافة مستودع';
+
+  @override
+  String get whSearch => 'البحث بالاسم أو العنوان';
+
+  @override
+  String get whColName => 'مستودع';
+
+  @override
+  String get whColAddress => 'العنوان';
+
+  @override
+  String get whColProducts => 'المنتجات';
+
+  @override
+  String get whColUnits => 'وحدات في المخزون';
+
+  @override
+  String get whColValue => 'قيمة البيع (بدون الضريبة)';
+
+  @override
+  String get whEmpty => 'لا يوجد مستودعات بعد.';
+
+  @override
+  String get whNoMatch => 'لا يوجد مستودعات مطابقة لبحثك.';
+
+  @override
+  String get whDefaultBadge => 'افتراضي';
+
+  @override
+  String get whInactiveBadge => 'غير نشط';
+
+  @override
+  String get whNewTitle => 'مستودع جديد';
+
+  @override
+  String get whEditTitle => 'تعديل المستودع';
+
+  @override
+  String get whEdit => 'يحرر';
+
+  @override
+  String get whBack => 'العودة';
+
+  @override
+  String get whCancel => 'يلغي';
+
+  @override
+  String get whSave => 'يحفظ';
+
+  @override
+  String get whSectionInfo => 'مستودع';
+
+  @override
+  String get whFieldName => 'الاسم الرسمي';
+
+  @override
+  String get whFieldDisplayName => 'اسم العرض';
+
+  @override
+  String get whFieldDisplayHint =>
+      'تظهر في القوائم. اتركه فارغا لاستخدام الاسم الرسمي.';
+
+  @override
+  String get whSectionAddress => 'العنوان';
+
+  @override
+  String get whSearchLabel => 'عنوان البحث (جوجل)';
+
+  @override
+  String get whSearchPlaceholder => 'ابدأ بكتابة عنوان الشارع...';
+
+  @override
+  String get whSearchHint =>
+      'اكتب 3 أحرف على الأقل. اختر نتيجة لملء حقول العناوين.';
+
+  @override
+  String get whFieldAddress1 => 'سطر العنوان 1';
+
+  @override
+  String get whFieldAddress2 => 'سطر العنوان 2';
+
+  @override
+  String get whFieldAddress2Hint => 'غرفة، طابق، جناح، الخ.';
+
+  @override
+  String get whFieldCity => 'المدينة';
+
+  @override
+  String get whFieldState => 'الدولة';
+
+  @override
+  String get whFieldZip => 'الرمز البريدي';
+
+  @override
+  String get whSectionMore => 'تفاصيل المستودع';
+
+  @override
+  String get whFieldDescription => 'الوصف';
+
+  @override
+  String get whFieldDefault =>
+      'المستودع الافتراضي (يستخدم عندما لا تحتوي المعاملة على مستودع)';
+
+  @override
+  String get whFieldActive => 'نشيط';
+
+  @override
+  String get whAddressHeading => 'العنوان';
+
+  @override
+  String get whNoAddress => 'لا يوجد عنوان في الملف.';
+
+  @override
+  String get whTabProducts => 'المنتجات';
+
+  @override
+  String get whTabHistory => 'تاريخ المخزون';
+
+  @override
+  String get whColProduct => 'اسم المنتج';
+
+  @override
+  String get whColOnHand => 'كمية المخزون';
+
+  @override
+  String get whColCost => 'الشراء (بدون الضريبة)';
+
+  @override
+  String get whColSale => 'البيع (بدون الضريبة)';
+
+  @override
+  String get whProductsEmpty => 'لا توجد منتجات في هذا المستودع.';
+
+  @override
+  String get whColDate => 'التاريخ';
+
+  @override
+  String get whColMovement => 'الحركة';
+
+  @override
+  String get whColQuantity => 'الكمية';
+
+  @override
+  String get whColReference => 'Reference';
+
+  @override
+  String get whHistoryEmpty => 'لا توجد تحركات للأسهم حتى الآن.';
+
+  @override
+  String get trNew => 'نقل جديد';
+
+  @override
+  String get trNewTitle => 'نقل مستودع جديد';
+
+  @override
+  String get trEditTitle => 'تعديل نقل المستودع';
+
+  @override
+  String get trBack => 'العودة';
+
+  @override
+  String get trEdit => 'يحرر';
+
+  @override
+  String get trPrint => 'طباعة';
+
+  @override
+  String get trSaveNew => 'حفظ النقل';
+
+  @override
+  String get trSaveEdit => 'حفظ التغييرات';
+
+  @override
+  String get trApprovalsTitle => 'موافقات النقل';
+
+  @override
+  String get trFilterLabel => 'تصفية التحويلات حسب الحالة';
+
+  @override
+  String get trFilterAll => 'الكل';
+
+  @override
+  String get trEmpty => 'لا توجد تحويلات تطابق هذا الفلتر.';
+
+  @override
+  String get trColTitle => 'العنوان';
+
+  @override
+  String get trColStatus => 'الحالة';
+
+  @override
+  String get trFieldTitle => 'اسم النقل';
+
+  @override
+  String get trFieldIssueDate => 'تم الإنشاء بتاريخ';
+
+  @override
+  String get trFieldShipAt => 'يتم الشحن في';
+
+  @override
+  String get trStatusInProgress => 'قيد التقدم';
+
+  @override
+  String get trStatusChangesRequested => 'التغييرات المطلوبة';
+
+  @override
+  String get trStatusApproved => 'تمت الموافقة عليه';
+
+  @override
+  String get trStatusCompleted => 'Completed';
+
+  @override
+  String get trStatusRejected => 'Rejected';
+
+  @override
+  String get trApprove => 'موافقة';
+
+  @override
+  String get trRequestChanges => 'طلب التغييرات';
+
+  @override
+  String get trReject => 'Reject';
+
+  @override
+  String get trComplete => 'وضع علامة على أنه تم الشحن (مكتمل)';
+
+  @override
+  String get trCompleteHint =>
+      'تمت الموافقة عليه. عندما تغادر البضائع المستودع المصدر، ضع علامة على اكتمال النقل لتحديث المخزون.';
+
+  @override
+  String get trNoteLabel => 'ملاحظة (مطلوب للتغيير أو الرفض)';
+
+  @override
+  String get trNoteRequiredChanges => 'وصف ما يحتاج إلى تصحيح.';
+
+  @override
+  String get trNoteRequiredReject => 'ذكر سبب رفض التحويل.';
+
+  @override
+  String get trLastNote => 'الملاحظة الأخيرة';
+
+  @override
+  String get trResubmitHint => 'تعديل النقل وحفظه لإعادته للموافقة عليه.';
+
+  @override
+  String get trEventsHeading => 'التاريخ';
+
+  @override
+  String get trEventCreated => 'مخلوق';
+
+  @override
+  String get trEventUpdated => 'تم التعديل';
+
+  @override
+  String get trEventResubmitted => 'أعيد التقديم للموافقة';
+
+  @override
+  String get trEventApproved => 'تمت الموافقة عليه';
+
+  @override
+  String get trEventChangesRequested => 'التغييرات المطلوبة';
+
+  @override
+  String get trEventRejected => 'Rejected';
+
+  @override
+  String get trEventCompleted => 'اكتمل (تم نقل المخزون)';
+
+  @override
+  String get trSlipTitle => 'قسيمة نقل المستودع';
+
+  @override
+  String get trApprovedBy => 'تمت الموافقة عليه';
+
+  @override
+  String get navDeliveryApprovals => 'موافقات التسليم';
+
+  @override
+  String get whFieldCode => 'رمز المستودع';
+
+  @override
+  String get whFieldCodeHint =>
+      'رمز فريد قصير، على سبيل المثال WH-001. اتركه فارغًا لإنشاء واحد.';
+
+  @override
+  String get whFieldType => 'نوع المستودع';
+
+  @override
+  String get whFieldContactName => 'شخص الاتصال';
+
+  @override
+  String get whFieldContactPhone => 'هاتف الاتصال';
+
+  @override
+  String get whFieldNegative =>
+      'السماح للمخزون بأن يصبح سلبيًا (لا يتم حظر الشحنات)';
+
+  @override
+  String get whNegativeAllowed => 'المخزون السالب مسموح به';
+
+  @override
+  String get whTypeOwn => 'مستودع خاص';
+
+  @override
+  String get whTypeWarehouseOnly => 'مستودع فقط';
+
+  @override
+  String get whTypeThirdParty => 'طرف ثالث (3PL)';
+
+  @override
+  String get whTypeTransit => 'الترانزيت/الشحنة';
+
+  @override
+  String get dlApprovalsTitle => 'موافقات مذكرة التسليم';
+
+  @override
+  String get dlNewOut => 'مذكرة تسليم صادرة جديدة';
+
+  @override
+  String get dlNewIn => 'مذكرة تسليم واردة جديدة';
+
+  @override
+  String get dlColDirection => 'Direction';
+
+  @override
+  String get dlDirOut => 'المنتهية ولايته';
+
+  @override
+  String get dlDirIn => 'وارد';
+
+  @override
+  String get dlFormOut => 'مذكرة التسليم الصادرة';
+
+  @override
+  String get dlFormIn => 'مذكرة التسليم الواردة';
+
+  @override
+  String get dlSaveNew => 'حفظ مذكرة التسليم';
+
+  @override
+  String get dlSaveEdit => 'حفظ التغييرات';
+
+  @override
+  String get dlCompletedHint => 'اكتمل. تم تسجيل تحركات الأسهم.';
+
+  @override
+  String get dlCompleteHintOut =>
+      'تمت الموافقة عليه. عندما تغادر البضائع المستودع، ضع علامة على الملاحظة مكتملة لتقليل المخزون.';
+
+  @override
+  String get dlCompleteHintIn =>
+      'تمت الموافقة عليه. عند وصول البضائع، ضع علامة على الملاحظة المكتملة لإضافة المخزون.';
+
+  @override
+  String get dlCompleteOut => 'وضع علامة على أنه تم الشحن (مكتمل)';
+
+  @override
+  String get dlCompleteIn => 'وضع علامة كمستلم (مكتمل)';
+
+  @override
+  String get dlSlipTitle => 'مذكرة التسليم';
+
+  @override
+  String get dlSignSender => 'أرسلت بواسطة';
+
+  @override
+  String get dlSignReceiver => 'تم الاستلام بواسطة';
+
+  @override
+  String get navGroupExpenses => 'النفقات';
+
+  @override
+  String get navGroupCash => 'نقداً';
+
+  @override
+  String get navStockCount => 'عدد المخزون';
+
+  @override
+  String get navExpenses => 'النفقات';
+
+  @override
+  String get navSuppliers => 'الموردين';
+
+  @override
+  String get navEmployees => 'الموظفين';
+
+  @override
+  String get navExpenseReport => 'تقرير المصاريف';
+
+  @override
+  String get navPaymentReport => 'تقرير المدفوعات';
+
+  @override
+  String get navChecks => 'الشيكات';
+
+  @override
+  String get navCashBankReport => 'تقرير النقد والبنك';
+
+  @override
+  String get navCashFlow => 'تقرير التدفق النقدي';
+
+  @override
+  String get commonEdit => 'يحرر';
+
+  @override
+  String get supTitle => 'الموردين';
+
+  @override
+  String get supSearch => 'البحث عن الاسم أو الشركة أو رقم تعريف صاحب العمل';
+
+  @override
+  String get supEdit => 'تعديل المورد';
+
+  @override
+  String get supNew => 'مورد جديد';
+
+  @override
+  String get supName => 'اسم';
+
+  @override
+  String get supCompanyName => 'Company name';
+
+  @override
+  String get supType => 'Type';
+
+  @override
+  String get supTypeBusiness => 'الأعمال';
+
+  @override
+  String get supTypeIndividual => 'فردي';
+
+  @override
+  String get supEin => 'EIN';
+
+  @override
+  String get supSsn => 'رقم الضمان الاجتماعي';
+
+  @override
+  String get supEmail => 'بريد إلكتروني';
+
+  @override
+  String get supPhone => 'الهاتف';
+
+  @override
+  String get supFax => 'فاكس';
+
+  @override
+  String get supAddress => 'العنوان';
+
+  @override
+  String get supCity => 'المدينة';
+
+  @override
+  String get supState => 'الدولة';
+
+  @override
+  String get supZip => 'الرمز البريدي';
+
+  @override
+  String get supRouting => 'Routing number';
+
+  @override
+  String get supAccount => 'Account number';
+
+  @override
+  String get supCurrency => 'Currency';
+
+  @override
+  String get supPriceList => 'قائمة الأسعار';
+
+  @override
+  String get supPriceListBuy => 'شراء (شراء)';
+
+  @override
+  String get supPriceListSell => 'بيع (بيع)';
+
+  @override
+  String get supOpeningBalance => 'الرصيد الافتتاحي';
+
+  @override
+  String get supContacts => 'جهات الاتصال';
+
+  @override
+  String get supContactName => 'اسم جهة الاتصال';
+
+  @override
+  String get supAddContact => 'إضافة جهة اتصال';
+
+  @override
+  String get supEmpty => 'لا يوجد موردين بعد.';
+
+  @override
+  String get empTitle => 'الموظفين';
+
+  @override
+  String get empEdit => 'تحرير الموظف';
+
+  @override
+  String get empNew => 'موظف جديد';
+
+  @override
+  String get empFullName => 'الاسم الكامل';
+
+  @override
+  String get empEmail => 'بريد إلكتروني';
+
+  @override
+  String get empSsn => 'رقم الضمان الاجتماعي';
+
+  @override
+  String get empSsnHint => 'يتم تخزين آخر 4 أرقام فقط.';
+
+  @override
+  String get empRouting => 'Routing number';
+
+  @override
+  String get empAccount => 'Account number';
+
+  @override
+  String get empCategory => 'Category';
+
+  @override
+  String get empActive => 'نشيط';
+
+  @override
+  String get empInactive => 'غير نشط';
+
+  @override
+  String get empEmpty => 'لا يوجد موظفين بعد.';
+
+  @override
+  String get expTitle => 'النفقات';
+
+  @override
+  String get expNew => 'مصروف جديد';
+
+  @override
+  String get expEdit => 'تعديل النفقات';
+
+  @override
+  String get expFilter => 'التصفية حسب حالة الدفع';
+
+  @override
+  String get expFilterAll => 'الكل';
+
+  @override
+  String get expTitleField => 'العنوان';
+
+  @override
+  String get expSupplier => 'المورد';
+
+  @override
+  String get expEmployee => 'موظف (يدفع من الجيب)';
+
+  @override
+  String get expCategory => 'Category';
+
+  @override
+  String get expTags => 'العلامات';
+
+  @override
+  String get expDate => 'تاريخ النفقة';
+
+  @override
+  String get expDueDate => 'Due date';
+
+  @override
+  String get expTotalWithTax => 'الإجمالي (شامل الضريبة)';
+
+  @override
+  String get expTaxRate => 'نسبة ضريبة المبيعات %';
+
+  @override
+  String expPreview(String subtotal, String tax) {
+    return 'المجموع الفرعي $subtotal · الضريبة $tax';
+  }
+
+  @override
+  String get expPaymentStatus => 'حالة الدفع';
+
+  @override
+  String get expPayAccount => 'تدفع من الحساب';
+
+  @override
+  String get expPayMethod => 'الطريقة';
+
+  @override
+  String get expPayDate => 'تاريخ الدفع';
+
+  @override
+  String get expPayAmount => 'Amount';
+
+  @override
+  String get expRecordPayment => 'سجل الدفع';
+
+  @override
+  String get expNumber => 'لا.';
+
+  @override
+  String get expPayee => 'مورد/موظف';
+
+  @override
+  String get expStatus => 'الحالة';
+
+  @override
+  String get expTotal => 'الإجمالي';
+
+  @override
+  String get expOpen => 'المبلغ المفتوح';
+
+  @override
+  String get expSubtotal => 'المجموع الفرعي';
+
+  @override
+  String get expTax => 'ضريبة المبيعات';
+
+  @override
+  String get expPayments => 'Payments';
+
+  @override
+  String get expNoPayments => 'لا توجد مدفوعات بعد.';
+
+  @override
+  String get expEmpty => 'لا يوجد مصاريف في هذا المنظر.';
+
+  @override
+  String get expStatusUnpaid => 'للدفع';
+
+  @override
+  String get expStatusPaid => 'مدفوعة';
+
+  @override
+  String get expStatusEmployeePaid => 'يدفعها الموظف';
+
+  @override
+  String get chkTitle => 'الشيكات';
+
+  @override
+  String get chkDirection => 'Direction';
+
+  @override
+  String get chkDirReceived => 'تم الاستلام';
+
+  @override
+  String get chkDirIssued => 'صدر';
+
+  @override
+  String get chkNumber => 'تحقق من رقم.';
+
+  @override
+  String get chkBank => 'بنك';
+
+  @override
+  String get chkFrom => 'تم الاستلام من';
+
+  @override
+  String get chkTo => 'صدرت ل';
+
+  @override
+  String get chkAmount => 'Amount';
+
+  @override
+  String get chkDueDate => 'Due date';
+
+  @override
+  String get chkAccount => 'حساب';
+
+  @override
+  String get chkAdd => 'إضافة شيك';
+
+  @override
+  String get chkStatus => 'الحالة';
+
+  @override
+  String get chkActions => 'الإجراءات';
+
+  @override
+  String get chkClear => 'واضح';
+
+  @override
+  String get chkBounce => 'ارتد';
+
+  @override
+  String get chkChooseAccount => 'اختر الحساب النقدي الذي يتم تصفية الشيك فيه.';
+
+  @override
+  String get chkEmpty => 'لا توجد شيكات في هذا العرض.';
+
+  @override
+  String get chkStatusPending => 'Pending';
+
+  @override
+  String get chkStatusCleared => 'مسح';
+
+  @override
+  String get chkStatusBounced => 'ارتد';
+
+  @override
+  String get cashMovementsTitle => 'حركات النقد اليدوية';
+
+  @override
+  String get cashAccount => 'حساب';
+
+  @override
+  String get cashDirection => 'Direction';
+
+  @override
+  String get cashDirIn => 'في';
+
+  @override
+  String get cashDirOut => 'خارج';
+
+  @override
+  String get cashAmount => 'Amount';
+
+  @override
+  String get cashDate => 'التاريخ';
+
+  @override
+  String get cashDescription => 'الوصف';
+
+  @override
+  String get cashAddMovement => 'إضافة الحركة';
+
+  @override
+  String get cashNoMovements => 'لا توجد حركات لهذا الحساب.';
+
+  @override
+  String get rptExpenseTitle => 'تقرير المصاريف';
+
+  @override
+  String get rptPaymentTitle => 'تقرير المدفوعات';
+
+  @override
+  String get rptCashBankTitle => 'تقرير النقد والبنك';
+
+  @override
+  String get rptCashFlowTitle => 'توقعات التدفق النقدي';
+
+  @override
+  String get rptCashFlowMode => 'فترة التنبؤ';
+
+  @override
+  String get rptCategory => 'Category';
+
+  @override
+  String get rptCount => 'العد';
+
+  @override
+  String get rptPaid => 'مدفوعة';
+
+  @override
+  String get rptOpen => 'Open';
+
+  @override
+  String get rptTotal => 'الإجمالي';
+
+  @override
+  String get rptTotalPaid => 'الإجمالي المدفوع';
+
+  @override
+  String get rptMethod => 'الطريقة';
+
+  @override
+  String get rptInflow => 'تدفق';
+
+  @override
+  String get rptOutflow => 'التدفق';
+
+  @override
+  String get rptNet => 'نت';
+
+  @override
+  String get rptEmpty => 'لا توجد بيانات لهذه الفترة.';
+
+  @override
+  String get rptTodayBalance => 'الرصيد اليوم';
+
+  @override
+  String get rptOverdueReceipts => 'الإيصالات المتأخرة';
+
+  @override
+  String get rptOverduePayments => 'المدفوعات المتأخرة';
+
+  @override
+  String get rptTwelveWeeks => '12 أسبوع';
+
+  @override
+  String get rptTwelveMonths => '12 شهرًا';
+
+  @override
+  String get rptPeriod => 'الفترة';
+
+  @override
+  String get rptReceipts => 'الإيصالات';
+
+  @override
+  String get rptPayments => 'Payments';
+
+  @override
+  String get rptClosing => 'الرصيد الختامي';
+
+  @override
+  String get scTitle => 'عدد المخزون';
+
+  @override
+  String get scWarehouse => 'مستودع';
+
+  @override
+  String get scNote => 'عدد الملاحظات (اختياري)';
+
+  @override
+  String get scSave => 'عدد الحفظ';
+
+  @override
+  String get scSystem => 'كمية النظام';
+
+  @override
+  String get scCounted => 'الكمية المحسوبة';
+
+  @override
+  String get scDifference => 'الفرق';
+
+  @override
+  String get scEmpty => 'لا توجد منتجات متعقبة.';
+
+  @override
+  String scSaved(String lines, String net) {
+    return 'العدد المحفوظ: $lines السطر (الخطوط) المعدلة، صافي التغيير $net.';
+  }
+
+  @override
+  String get pdOpen => 'تفاصيل';
+
+  @override
+  String get pdTabStock => 'تاريخ المخزون';
+
+  @override
+  String get pdTabPrices => 'تاريخ الأسعار';
+
+  @override
+  String get pdTabSales => 'Sales';
+
+  @override
+  String get pdTabPurchases => 'المشتريات';
+
+  @override
+  String get pdWhen => 'التاريخ';
+
+  @override
+  String get pdWarehouse => 'مستودع';
+
+  @override
+  String get pdType => 'Type';
+
+  @override
+  String get pdQuantity => 'الكمية';
+
+  @override
+  String get pdReference => 'Reference';
+
+  @override
+  String get pdBy => 'بواسطة';
+
+  @override
+  String get pdInvoice => 'فاتورة';
+
+  @override
+  String get pdUnitPrice => 'سعر الوحدة';
+
+  @override
+  String get pdAmount => 'Amount';
+
+  @override
+  String get pdDeliveryNote => 'مذكرة التسليم';
+
+  @override
+  String get pdCounterparty => 'الطرف المقابل';
+
+  @override
+  String get pdEmpty => 'لا يوجد تاريخ بعد.';
+
+  @override
+  String get quoteFormUsdPerUnit => 'دولار أمريكي لكل وحدة واحدة';
+
+  @override
+  String get authEmailInvalid =>
+      'Enter a valid email address, for example name@example.com.';
+
+  @override
+  String get authNameShort => 'Use at least 2 characters.';
+
+  @override
+  String get authPhoneInvalid => 'Enter a valid 10-digit US mobile number.';
+
+  @override
+  String get authPasswordRules =>
+      'Password must have at least 8 characters, with an uppercase letter, a lowercase letter and a number.';
+
+  @override
+  String get authRuleLength => 'At least 8 characters';
+
+  @override
+  String get authRuleUpper => 'One uppercase letter';
+
+  @override
+  String get authRuleLower => 'One lowercase letter';
+
+  @override
+  String get authRuleDigit => 'One number';
+
+  @override
+  String get authVerifyTitle => 'Verify your contact details';
+
+  @override
+  String get authVerifySub =>
+      'We send a 6-digit code to your email and to your mobile. Enter each code to continue.';
+
+  @override
+  String get authVerifyEmailLabel => 'Email';
+
+  @override
+  String get authVerifySmsLabel => 'Mobile';
+
+  @override
+  String get authVerifySendEmail => 'Send email code';
+
+  @override
+  String get authVerifySendSms => 'Send SMS code';
+
+  @override
+  String get authVerifyResend => 'Send a new code';
+
+  @override
+  String get authVerifyCode => '6-digit code';
+
+  @override
+  String get authVerifyConfirm => 'Verify';
+
+  @override
+  String get authVerifySent => 'Code sent. It expires in 10 minutes.';
+
+  @override
+  String get authVerifyNotDelivered =>
+      'We could not deliver the code right now. Try again in a few minutes.';
+
+  @override
+  String get authVerifyWrongCode =>
+      'The code is wrong or has expired. Request a new one.';
+
+  @override
+  String get authVerifyDone => 'Verified';
+
+  @override
+  String get authVerifyContinue => 'Continue';
+
+  @override
+  String get authVerifyNeedBoth =>
+      'Verify both your email and mobile to continue.';
+
+  @override
+  String get authRuleMatch => 'Passwords match';
 }
