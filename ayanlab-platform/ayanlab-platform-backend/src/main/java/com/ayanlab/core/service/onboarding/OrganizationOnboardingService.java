@@ -314,7 +314,9 @@ public class OrganizationOnboardingService {
                     hasAccess(userId, m.getOrgId()),
                     missingRequiredDocuments(m.getOrgId(), false),
                     org != null && org.getProfileCompletedAt() != null,
-                    m.getAgreementsAcceptedAt() != null);
+                    m.getAgreementsAcceptedAt() != null,
+                    m.getCreatedAt(),
+                    m.getUpdatedAt());
         }).toList();
     }
 
@@ -347,7 +349,7 @@ public class OrganizationOnboardingService {
     public record OrgStatusView(UUID orgId, String orgName, String orgCode, MembershipStatus membershipStatus,
                                 MembershipRole role, OrganizationVerificationStatus verificationStatus,
                                 boolean accessAllowed, List<String> missingDocuments, boolean profileComplete,
-                                boolean agreementsAccepted) {}
+                                boolean agreementsAccepted, Instant createdAt, Instant updatedAt) {}
 
     public record AdminQueueItem(UUID orgId, String orgName, String orgCode, OrganizationVerificationStatus status,
                                  Instant updatedAt) {}
