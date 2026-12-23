@@ -21,6 +21,12 @@ export function clearSession(): void {
 
 export class LoginError extends Error {}
 
+/** Platform every identity request needs an X-Correlation-Id header (400 "Missing required header" otherwise). */
+function correlationId(): string {
+  if (typeof crypto !== 'undefined' && 'randomUUID' in crypto) return crypto.randomUUID();
+  return `${Date.now().toString(16)}-${Math.random().toString(16).slice(2)}`;
+}
+
 /** Platform girişi: POST /core/api/login (dev: 8102 proxy). Başarıda token saklanır. */
 export async function login(email: string, password: string): Promise<Session> {
   const res = await fetch('/core/api/login', {
@@ -30,6 +36,7 @@ export async function login(email: string, password: string): Promise<Session> {
       'X-App-Id': APP_ID,
       'X-Client-Type': 'Web',
       'X-Client-Language': 'en',
+      'X-Correlation-Id': correlationId(),
     },
     body: JSON.stringify({ email, password }),
   });
@@ -52,7 +59,11 @@ export function logout(): void {
   if (s?.accessToken) {
     fetch('/core/api/logout', {
       method: 'POST',
-      headers: { Authorization: `Bearer ${s.accessToken}`, 'X-App-Id': APP_ID },
+      headers: {
+        Authorization: `Bearer ${s.accessToken}`,
+        'X-App-Id': APP_ID,
+        'X-Correlation-Id': correlationId(),
+      },
     }).catch(() => undefined);
   }
   clearSession();
@@ -79,6 +90,7 @@ async function platformPost<T = unknown>(path: string, body: unknown): Promise<T
       'X-App-Id': APP_ID,
       'X-Client-Type': 'Web',
       'X-Client-Language': 'en',
+      'X-Correlation-Id': correlationId(),
     },
     body: JSON.stringify(body),
   });
