@@ -179,15 +179,17 @@
   gap: 2px;
 }
 .shell.ds-shell .sidebar-signout { color: #9fb0cc; }
-/* top bar: deep navy strip, same as the menu */
-.shell.ds-shell .topbar {
-  background: #13213a;
-  color: #e8edf6;
-  border-radius: var(--ds-radius);
-  padding: var(--ds-s2) var(--ds-s3);
+/* whole page is white; the work area sits inside a 10px gap on the top, right and left */
+body { background: #ffffff; }
+.shell.ds-shell .content {
+  background: #ffffff;
+  margin: 10px;
+  padding: 20px 28px 40px;
+  border-radius: 8px;
+  min-height: calc(100vh - 20px);
+  box-sizing: border-box;
 }
-.shell.ds-shell .topbar .crumb,
-.shell.ds-shell .topbar .crumb-sep { color: #d3dbea; }
+.shell.ds-shell .topbar { background: transparent; padding: 0; }
 .ds-section-actions { display: flex; align-items: center; gap: var(--ds-s2); flex-wrap: wrap; }
 
 .ds-row-actions { opacity: 0; transition: opacity var(--ds-dur) var(--ds-ease); }
