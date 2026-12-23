@@ -16,8 +16,8 @@
   --ds-pine: #1f4a3c;         /* the one accent */
   --ds-pine-ink: #173a2f;     /* accent text on tint */
   --ds-pine-tint: #e6eee9;
-  --ds-amber: #8a5a0b;        /* delay and warnings, text only */
-  --ds-amber-tint: #f5ecd6;
+  --ds-attention: #2f4f86;    /* needs action, text only (slate blue, not yellow) */
+  --ds-attention-tint: #e7ecf6;
   --ds-brick: #9b3224;        /* problems, text only */
   --ds-brick-tint: #f5e3de;
   --ds-scrim: rgba(31, 38, 35, 0.28);
@@ -55,8 +55,8 @@
 
 /* ---------- workspace shell: quiet sidebar ---------- */
 .shell.ds-shell .sidebar {
-  background: var(--ds-paper);
-  border-right: 1px solid var(--ds-line);
+  background: #13213a;
+  color: #e8edf6;
   width: var(--ds-sidebar);
   font-family: var(--ds-sans);
 }
@@ -64,21 +64,21 @@
   font-family: var(--ds-serif);
   font-size: 19px;
   font-weight: 600;
-  color: var(--ds-ink);
+  color: #ffffff;
   letter-spacing: -0.01em;
 }
 .shell.ds-shell .nav {
-  color: var(--ds-ink-2);
+  color: #d3dbea;
   border-radius: var(--ds-radius);
   transition: color var(--ds-dur) var(--ds-ease), background-color var(--ds-dur) var(--ds-ease);
 }
-.shell.ds-shell .nav:hover { color: var(--ds-ink); background: transparent; }
+.shell.ds-shell .nav:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
 .shell.ds-shell .nav.active {
-  color: var(--ds-pine-ink);
-  background: var(--ds-pine-tint);
-  box-shadow: inset 2px 0 0 var(--ds-pine);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 2px 0 0 #9cc3ff;
 }
-.shell.ds-shell .nav-group-toggle { color: var(--ds-ink-3); font-size: var(--ds-fs-xs); font-weight: 500; }
+.shell.ds-shell .nav-group-toggle { color: #ffffff; font-size: var(--ds-fs-xs); font-weight: 500; }
 .ds-nav-status { margin-left: auto; font-size: var(--ds-fs-xs); }
 
 /* ---------- page ---------- */
@@ -191,7 +191,7 @@
 .ds-status svg { width: 14px; height: 14px; flex: none; }
 .ds-status.is-verified { color: var(--ds-pine); }
 .ds-status.is-review { color: var(--ds-ink-2); }
-.ds-status.is-attention { color: var(--ds-amber); }
+.ds-status.is-attention { color: var(--ds-attention); }
 .ds-status.is-problem { color: var(--ds-brick); }
 .ds-status.is-muted { color: var(--ds-ink-3); }
 
@@ -257,7 +257,7 @@
   padding: var(--ds-s4) var(--ds-s5);
   background: var(--ds-surface);
   border: 1px solid var(--ds-line-2);
-  border-left: 2px solid var(--ds-amber);
+  border-left: 2px solid var(--ds-attention);
   border-radius: var(--ds-radius);
   font-size: var(--ds-fs-sm);
   color: var(--ds-ink-2);
