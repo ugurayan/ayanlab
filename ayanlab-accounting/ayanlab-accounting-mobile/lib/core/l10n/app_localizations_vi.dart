@@ -2584,10 +2584,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get gsSectionOwner => 'Chủ sở hữu hoặc người ký';
 
   @override
-  String get gsStepAgreements => '2. Thỏa thuận';
+  String get gsStepAgreements => '3. Thỏa thuận';
 
   @override
-  String get gsStepCompany => '1. Công ty';
+  String get gsStepCompany => '2. Công ty';
 
   @override
   String get gsSubmitReview => 'Gửi để xem xét';
@@ -2610,4 +2610,56 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get authEmailLabel => 'Email';
+
+  @override
+  String get gsStepOrg => '1. Tổ chức';
+
+  @override
+  String get gsOrgTitle => 'Chọn tổ chức của bạn';
+
+  @override
+  String get gsOrgSub =>
+      'Tham gia một công ty đã dùng Ayanlab, hoặc tạo tổ chức mới. Tham gia cần quản trị viên phê duyệt.';
+
+  @override
+  String get gsOrgJoinTitle => 'Tham gia tổ chức có sẵn';
+
+  @override
+  String get gsOrgSearchHint => 'Tên hoặc mã tổ chức';
+
+  @override
+  String get gsOrgSearch => 'Tìm kiếm';
+
+  @override
+  String get gsOrgNone =>
+      'Không có tổ chức đã duyệt nào khớp với tìm kiếm của bạn.';
+
+  @override
+  String get gsOrgRequest => 'Yêu cầu tham gia';
+
+  @override
+  String get gsOrgCreateTitle => 'Tạo tổ chức mới';
+
+  @override
+  String get gsOrgCreateSub =>
+      'Bạn sẽ là quản trị viên của tổ chức. Tiếp theo bạn nhập thông tin công ty.';
+
+  @override
+  String get gsOrgCreateButton => 'Tạo tổ chức';
+
+  @override
+  String gsJoinedPending(String name) {
+    return 'Yêu cầu tham gia $name của bạn đã được gửi. Quyền truy cập sẽ mở khi quản trị viên phê duyệt.';
+  }
+
+  @override
+  String get gsCompanyJoinedNote =>
+      'Chỉ quản trị viên của tổ chức mới được sửa thông tin công ty.';
+
+  @override
+  String get gsCompanyEditSub =>
+      'Cập nhật thông tin pháp lý của doanh nghiệp. Thay đổi được kiểm tra theo quy tắc của nền tảng.';
+
+  @override
+  String get gsSaveChanges => 'Lưu thay đổi';
 }

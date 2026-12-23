@@ -2592,10 +2592,10 @@ class AppLocalizationsUr extends AppLocalizations {
   String get gsSectionOwner => 'مالک یا دستخط کنندہ';
 
   @override
-  String get gsStepAgreements => '2. معاہدے';
+  String get gsStepAgreements => '3. معاہدے';
 
   @override
-  String get gsStepCompany => '1. کمپنی';
+  String get gsStepCompany => '2. کمپنی';
 
   @override
   String get gsSubmitReview => 'جائزے کے لیے بھیجیں';
@@ -2619,4 +2619,55 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get authEmailLabel => 'ای میل';
+
+  @override
+  String get gsStepOrg => '1. تنظیم';
+
+  @override
+  String get gsOrgTitle => 'اپنی تنظیم منتخب کریں';
+
+  @override
+  String get gsOrgSub =>
+      'Ayanlab پہلے سے استعمال کرنے والی کمپنی میں شامل ہوں، یا نئی تنظیم بنائیں۔ شامل ہونے کے لیے ایڈمن کی منظوری درکار ہے۔';
+
+  @override
+  String get gsOrgJoinTitle => 'موجودہ تنظیم میں شامل ہوں';
+
+  @override
+  String get gsOrgSearchHint => 'تنظیم کا نام یا کوڈ';
+
+  @override
+  String get gsOrgSearch => 'تلاش کریں';
+
+  @override
+  String get gsOrgNone => 'آپ کی تلاش سے کوئی منظور شدہ تنظیم نہیں ملی۔';
+
+  @override
+  String get gsOrgRequest => 'شامل ہونے کی درخواست کریں';
+
+  @override
+  String get gsOrgCreateTitle => 'نئی تنظیم بنائیں';
+
+  @override
+  String get gsOrgCreateSub =>
+      'آپ تنظیم کے ایڈمن بن جائیں گے۔ اس کے بعد کمپنی کی تفصیلات درج کریں گے۔';
+
+  @override
+  String get gsOrgCreateButton => 'تنظیم بنائیں';
+
+  @override
+  String gsJoinedPending(String name) {
+    return '$name میں شامل ہونے کی آپ کی درخواست بھیج دی گئی ہے۔ ایڈمن کی منظوری کے بعد رسائی کھلے گی۔';
+  }
+
+  @override
+  String get gsCompanyJoinedNote =>
+      'صرف آپ کی تنظیم کا ایڈمن ہی اس کی کمپنی کی تفصیلات تبدیل کر سکتا ہے۔';
+
+  @override
+  String get gsCompanyEditSub =>
+      'اپنی قانونی کاروباری تفصیلات اپ ڈیٹ کریں۔ تبدیلیوں کی جانچ پلیٹ فارم کے قواعد کے مطابق ہوتی ہے۔';
+
+  @override
+  String get gsSaveChanges => 'تبدیلیاں محفوظ کریں';
 }

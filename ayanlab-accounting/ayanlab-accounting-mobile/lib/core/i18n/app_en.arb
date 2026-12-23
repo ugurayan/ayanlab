@@ -945,13 +945,35 @@
   "gsSectionAddress": "Business address",
   "gsSectionContact": "Contact",
   "gsSectionOwner": "Owner or signatory",
-  "gsStepAgreements": "2. Agreements",
-  "gsStepCompany": "1. Company",
+  "gsStepAgreements": "3. Agreements",
+  "gsStepCompany": "2. Company",
   "gsSubmitReview": "Submit for review",
   "gsVerifyEmailLabel": "Email",
   "gsVerifyEmailSub": "Enter the 6-digit code we sent to your email address.",
   "gsVerifyMobileLabel": "Mobile",
   "gsVerifyMobileSub": "Enter the 6-digit code we sent to your mobile phone.",
   "gsYes": "Yes",
-  "authEmailLabel": "Email"
+  "authEmailLabel": "Email",
+  "gsStepOrg": "1. Organisation",
+  "gsOrgTitle": "Choose your organisation",
+  "gsOrgSub": "Join a company that already uses Ayanlab, or create a new organisation. Joining needs the admin's approval.",
+  "gsOrgJoinTitle": "Join an existing organisation",
+  "gsOrgSearchHint": "Organisation name or code",
+  "gsOrgSearch": "Search",
+  "gsOrgNone": "No approved organisation matches your search.",
+  "gsOrgRequest": "Request to join",
+  "gsOrgCreateTitle": "Create a new organisation",
+  "gsOrgCreateSub": "You become the organisation admin. Next you enter the company details.",
+  "gsOrgCreateButton": "Create organisation",
+  "gsJoinedPending": "Your request to join {name} was sent. Access opens once an admin approves it.",
+  "gsCompanyJoinedNote": "Only the admin of your organisation can edit its company details.",
+  "gsCompanyEditSub": "Update your legal business details. Changes are checked against the platform rules.",
+  "gsSaveChanges": "Save changes",
+  "@gsJoinedPending": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

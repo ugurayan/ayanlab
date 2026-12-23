@@ -2601,10 +2601,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get gsSectionOwner => 'Eigenaar of ondertekenaar';
 
   @override
-  String get gsStepAgreements => '2. Overeenkomsten';
+  String get gsStepAgreements => '3. Overeenkomsten';
 
   @override
-  String get gsStepCompany => '1. Bedrijf';
+  String get gsStepCompany => '2. Bedrijf';
 
   @override
   String get gsSubmitReview => 'Indienen voor beoordeling';
@@ -2628,4 +2628,56 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get authEmailLabel => 'E-mail';
+
+  @override
+  String get gsStepOrg => '1. Organisatie';
+
+  @override
+  String get gsOrgTitle => 'Kies je organisatie';
+
+  @override
+  String get gsOrgSub =>
+      'Word lid van een bedrijf dat Ayanlab al gebruikt, of maak een nieuwe organisatie aan. Lid worden vereist goedkeuring van de beheerder.';
+
+  @override
+  String get gsOrgJoinTitle => 'Lid worden van een bestaande organisatie';
+
+  @override
+  String get gsOrgSearchHint => 'Naam of code van de organisatie';
+
+  @override
+  String get gsOrgSearch => 'Zoeken';
+
+  @override
+  String get gsOrgNone =>
+      'Geen goedgekeurde organisatie komt overeen met je zoekopdracht.';
+
+  @override
+  String get gsOrgRequest => 'Verzoek om lid te worden';
+
+  @override
+  String get gsOrgCreateTitle => 'Nieuwe organisatie aanmaken';
+
+  @override
+  String get gsOrgCreateSub =>
+      'Je wordt beheerder van de organisatie. Daarna vul je de bedrijfsgegevens in.';
+
+  @override
+  String get gsOrgCreateButton => 'Organisatie aanmaken';
+
+  @override
+  String gsJoinedPending(String name) {
+    return 'Je verzoek om lid te worden van $name is verzonden. Toegang wordt geopend zodra een beheerder het goedkeurt.';
+  }
+
+  @override
+  String get gsCompanyJoinedNote =>
+      'Alleen de beheerder van je organisatie kan de bedrijfsgegevens wijzigen.';
+
+  @override
+  String get gsCompanyEditSub =>
+      'Werk je juridische bedrijfsgegevens bij. Wijzigingen worden gecontroleerd volgens de platformregels.';
+
+  @override
+  String get gsSaveChanges => 'Wijzigingen opslaan';
 }

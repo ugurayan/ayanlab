@@ -19,6 +19,19 @@ import java.util.UUID;
                 @UniqueConstraint(name = "UK_User_mobile_appId", columnNames = {"mobile", "appId"})
         }
 )
+/**
+ * A person who can sign in, in one app. Holds identity (name, email, mobile, avatar, birth date), the
+ * password hash, verification state for email and mobile (with codes and expiry), a password-reset token and
+ * expiry, optional MFA secret, and login times.
+ *
+ * SECURITY NOTES (current behaviour):
+ * - The email and mobile verification codes and the password-reset token are stored as plain values in this
+ *   table, not as hashes. Someone with read access to the database could use them while they are valid.
+ * - The password itself is stored as a BCrypt hash (PasswordConfig).
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-12-12
+ */
 @Getter
 @Setter
 @NoArgsConstructor
@@ -165,6 +178,11 @@ public class User extends BaseEntity {
     @JsonProperty("passwordResetExpiration")
     @Column(name = "passwordResetExpiration")
     private Instant passwordResetExpiration;
+
+    // Set once the user accepted the onboarding agreements (terms, privacy, e-sign, communications, accuracy).
+    @JsonProperty("agreementsAcceptedAt")
+    @Column(name = "agreementsAcceptedAt")
+    private Instant agreementsAcceptedAt;
 
     public String getFullName() {
         return firstName + " " + lastName;

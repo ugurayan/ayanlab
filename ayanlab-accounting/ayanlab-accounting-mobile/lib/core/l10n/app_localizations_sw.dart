@@ -2592,10 +2592,10 @@ class AppLocalizationsSw extends AppLocalizations {
   String get gsSectionOwner => 'Mmiliki au msainiaji';
 
   @override
-  String get gsStepAgreements => '2. Makubaliano';
+  String get gsStepAgreements => '3. Makubaliano';
 
   @override
-  String get gsStepCompany => '1. Kampuni';
+  String get gsStepCompany => '2. Kampuni';
 
   @override
   String get gsSubmitReview => 'Tuma kwa ukaguzi';
@@ -2619,4 +2619,56 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get authEmailLabel => 'Barua pepe';
+
+  @override
+  String get gsStepOrg => '1. Shirika';
+
+  @override
+  String get gsOrgTitle => 'Chagua shirika lako';
+
+  @override
+  String get gsOrgSub =>
+      'Jiunge na kampuni inayotumia Ayanlab tayari, au unda shirika jipya. Kujiunga kunahitaji idhini ya msimamizi.';
+
+  @override
+  String get gsOrgJoinTitle => 'Jiunge na shirika lililopo';
+
+  @override
+  String get gsOrgSearchHint => 'Jina au msimbo wa shirika';
+
+  @override
+  String get gsOrgSearch => 'Tafuta';
+
+  @override
+  String get gsOrgNone =>
+      'Hakuna shirika lililoidhinishwa linalolingana na utafutaji wako.';
+
+  @override
+  String get gsOrgRequest => 'Omba kujiunga';
+
+  @override
+  String get gsOrgCreateTitle => 'Unda shirika jipya';
+
+  @override
+  String get gsOrgCreateSub =>
+      'Utakuwa msimamizi wa shirika. Kisha utaweka maelezo ya kampuni.';
+
+  @override
+  String get gsOrgCreateButton => 'Unda shirika';
+
+  @override
+  String gsJoinedPending(String name) {
+    return 'Ombi lako la kujiunga na $name limetumwa. Ufikiaji utafunguka msimamizi akiidhinisha.';
+  }
+
+  @override
+  String get gsCompanyJoinedNote =>
+      'Msimamizi wa shirika lako pekee ndiye anayeweza kubadilisha maelezo ya kampuni yake.';
+
+  @override
+  String get gsCompanyEditSub =>
+      'Sasisha maelezo yako rasmi ya biashara. Mabadiliko yanakaguliwa kulingana na sheria za jukwaa.';
+
+  @override
+  String get gsSaveChanges => 'Hifadhi mabadiliko';
 }

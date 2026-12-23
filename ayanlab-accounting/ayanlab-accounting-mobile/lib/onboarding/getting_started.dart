@@ -136,9 +136,6 @@ class _GettingStartedScreenState extends State<GettingStartedScreen> {
                   _Page.company => CompanyWizard(
                       auth: widget.auth,
                       session: widget.session,
-                      orgId: statuses.isEmpty ? null : statuses.first.orgId,
-                      approved: statuses.any((s) => s.verificationStatus == 'APPROVED'),
-                      profileSaved: statuses.any((s) => s.profileComplete),
                       onSaved: () { _changed(); _go(_Page.documents); },
                     ),
                   _Page.documents => _DocumentsPage(auth: widget.auth, session: widget.session, statuses: statuses, onChanged: _changed),

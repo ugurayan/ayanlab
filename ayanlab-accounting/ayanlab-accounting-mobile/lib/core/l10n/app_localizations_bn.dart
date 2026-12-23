@@ -2592,10 +2592,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get gsSectionOwner => 'মালিক বা স্বাক্ষরকারী';
 
   @override
-  String get gsStepAgreements => '২. চুক্তি';
+  String get gsStepAgreements => '৩. চুক্তি';
 
   @override
-  String get gsStepCompany => '১. কোম্পানি';
+  String get gsStepCompany => '২. কোম্পানি';
 
   @override
   String get gsSubmitReview => 'পর্যালোচনার জন্য জমা দিন';
@@ -2619,4 +2619,56 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get authEmailLabel => 'ইমেল';
+
+  @override
+  String get gsStepOrg => '১. প্রতিষ্ঠান';
+
+  @override
+  String get gsOrgTitle => 'আপনার প্রতিষ্ঠান বেছে নিন';
+
+  @override
+  String get gsOrgSub =>
+      'Ayanlab ব্যবহার করা একটি কোম্পানিতে যোগ দিন, অথবা নতুন প্রতিষ্ঠান তৈরি করুন। যোগ দিতে অ্যাডমিনের অনুমোদন লাগবে।';
+
+  @override
+  String get gsOrgJoinTitle => 'বিদ্যমান প্রতিষ্ঠানে যোগ দিন';
+
+  @override
+  String get gsOrgSearchHint => 'প্রতিষ্ঠানের নাম বা কোড';
+
+  @override
+  String get gsOrgSearch => 'খুঁজুন';
+
+  @override
+  String get gsOrgNone =>
+      'আপনার অনুসন্ধানের সঙ্গে মেলে এমন অনুমোদিত প্রতিষ্ঠান নেই।';
+
+  @override
+  String get gsOrgRequest => 'যোগদানের অনুরোধ করুন';
+
+  @override
+  String get gsOrgCreateTitle => 'নতুন প্রতিষ্ঠান তৈরি করুন';
+
+  @override
+  String get gsOrgCreateSub =>
+      'আপনি প্রতিষ্ঠানের অ্যাডমিন হবেন। এরপর কোম্পানির বিবরণ দেবেন।';
+
+  @override
+  String get gsOrgCreateButton => 'প্রতিষ্ঠান তৈরি করুন';
+
+  @override
+  String gsJoinedPending(String name) {
+    return '$name-এ যোগদানের অনুরোধ পাঠানো হয়েছে। অ্যাডমিন অনুমোদন দিলে প্রবেশাধিকার খুলবে।';
+  }
+
+  @override
+  String get gsCompanyJoinedNote =>
+      'শুধু আপনার প্রতিষ্ঠানের অ্যাডমিনই কোম্পানির বিবরণ সম্পাদনা করতে পারেন।';
+
+  @override
+  String get gsCompanyEditSub =>
+      'আপনার আইনি ব্যবসায়িক বিবরণ হালনাগাদ করুন। পরিবর্তনগুলো প্ল্যাটফর্মের নিয়ম অনুযায়ী যাচাই হয়।';
+
+  @override
+  String get gsSaveChanges => 'পরিবর্তন সংরক্ষণ করুন';
 }

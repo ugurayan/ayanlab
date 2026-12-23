@@ -2581,10 +2581,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get gsSectionOwner => 'المالك أو المفوض بالتوقيع';
 
   @override
-  String get gsStepAgreements => '2. الاتفاقيات';
+  String get gsStepAgreements => '3. الاتفاقيات';
 
   @override
-  String get gsStepCompany => '1. الشركة';
+  String get gsStepCompany => '2. الشركة';
 
   @override
   String get gsSubmitReview => 'إرسال للمراجعة';
@@ -2608,4 +2608,55 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get authEmailLabel => 'البريد الإلكتروني';
+
+  @override
+  String get gsStepOrg => '1. المؤسسة';
+
+  @override
+  String get gsOrgTitle => 'اختر مؤسستك';
+
+  @override
+  String get gsOrgSub =>
+      'انضم إلى شركة تستخدم Ayanlab بالفعل، أو أنشئ مؤسسة جديدة. يحتاج الانضمام إلى موافقة المسؤول.';
+
+  @override
+  String get gsOrgJoinTitle => 'الانضمام إلى مؤسسة موجودة';
+
+  @override
+  String get gsOrgSearchHint => 'اسم المؤسسة أو رمزها';
+
+  @override
+  String get gsOrgSearch => 'بحث';
+
+  @override
+  String get gsOrgNone => 'لا توجد مؤسسة معتمدة تطابق بحثك.';
+
+  @override
+  String get gsOrgRequest => 'طلب الانضمام';
+
+  @override
+  String get gsOrgCreateTitle => 'إنشاء مؤسسة جديدة';
+
+  @override
+  String get gsOrgCreateSub =>
+      'تصبح مسؤول المؤسسة. بعد ذلك تدخل تفاصيل الشركة.';
+
+  @override
+  String get gsOrgCreateButton => 'إنشاء مؤسسة';
+
+  @override
+  String gsJoinedPending(String name) {
+    return 'تم إرسال طلبك للانضمام إلى $name. يفتح الوصول بعد أن يوافق المسؤول عليه.';
+  }
+
+  @override
+  String get gsCompanyJoinedNote =>
+      'مسؤول مؤسستك فقط يستطيع تعديل تفاصيل شركتها.';
+
+  @override
+  String get gsCompanyEditSub =>
+      'حدّث تفاصيل نشاطك التجاري القانونية. تُتحقق التغييرات وفق قواعد المنصة.';
+
+  @override
+  String get gsSaveChanges => 'حفظ التغييرات';
 }

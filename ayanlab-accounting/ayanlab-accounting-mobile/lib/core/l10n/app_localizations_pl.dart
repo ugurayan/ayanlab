@@ -2591,10 +2591,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get gsSectionOwner => 'Właściciel lub osoba podpisująca';
 
   @override
-  String get gsStepAgreements => '2. Zgody';
+  String get gsStepAgreements => '3. Zgody';
 
   @override
-  String get gsStepCompany => '1. Firma';
+  String get gsStepCompany => '2. Firma';
 
   @override
   String get gsSubmitReview => 'Wyślij do weryfikacji';
@@ -2617,4 +2617,56 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get authEmailLabel => 'E-mail';
+
+  @override
+  String get gsStepOrg => '1. Organizacja';
+
+  @override
+  String get gsOrgTitle => 'Wybierz swoją organizację';
+
+  @override
+  String get gsOrgSub =>
+      'Dołącz do firmy, która już korzysta z Ayanlab, lub utwórz nową organizację. Dołączenie wymaga zgody administratora.';
+
+  @override
+  String get gsOrgJoinTitle => 'Dołącz do istniejącej organizacji';
+
+  @override
+  String get gsOrgSearchHint => 'Nazwa lub kod organizacji';
+
+  @override
+  String get gsOrgSearch => 'Szukaj';
+
+  @override
+  String get gsOrgNone =>
+      'Żadna zatwierdzona organizacja nie pasuje do wyszukiwania.';
+
+  @override
+  String get gsOrgRequest => 'Poproś o dołączenie';
+
+  @override
+  String get gsOrgCreateTitle => 'Utwórz nową organizację';
+
+  @override
+  String get gsOrgCreateSub =>
+      'Zostaniesz administratorem organizacji. Następnie wpiszesz dane firmy.';
+
+  @override
+  String get gsOrgCreateButton => 'Utwórz organizację';
+
+  @override
+  String gsJoinedPending(String name) {
+    return 'Twoja prośba o dołączenie do $name została wysłana. Dostęp otworzy się, gdy administrator ją zatwierdzi.';
+  }
+
+  @override
+  String get gsCompanyJoinedNote =>
+      'Tylko administrator Twojej organizacji może edytować jej dane firmy.';
+
+  @override
+  String get gsCompanyEditSub =>
+      'Zaktualizuj swoje dane prawne. Zmiany są sprawdzane zgodnie z zasadami platformy.';
+
+  @override
+  String get gsSaveChanges => 'Zapisz zmiany';
 }

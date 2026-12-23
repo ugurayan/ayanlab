@@ -46,6 +46,8 @@ public class OnboardingController extends BaseController {
     public record CreateOrganizationRequest(@NotBlank String name, String code, String description, UUID appId) {}
     public record JoinRequestBody(UUID appId, String message) {}
     public record JoinDecisionBody(boolean approve) {}
+    public record AgreementsBody(boolean termsAccepted, boolean privacyAccepted, boolean eSignAccepted,
+                                 boolean communicationsAccepted, boolean accuracyCertified) {}
 
     @GetMapping(value = "/me", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<ApiResponse<List<OrgStatusView>>> me(@ClientHeaders ClientHeadersPayload headers) {
@@ -80,6 +82,21 @@ public class OnboardingController extends BaseController {
                             "required", r.isRequired(), "documentType", r.getDocumentType().name()))
                     .toList();
             return ok(list, call.context());
+        } catch (Exception e) {
+            call.trace().error(e);
+            throw e;
+        }
+    }
+
+    @PostMapping(value = "/agreements", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<ApiResponse<Map<String, Object>>> acceptAgreements(
+            @RequestBody AgreementsBody body,
+            @ClientHeaders ClientHeadersPayload headers) {
+        var call = tracedCall(log, "onboarding-accept-agreements", "POST", "/core/api/onboarding/agreements", headers, body, null);
+        try {
+            var at = onboarding.acceptAgreements(AppSecurityContext.currentUserId(), body.termsAccepted(),
+                    body.privacyAccepted(), body.eSignAccepted(), body.communicationsAccepted(), body.accuracyCertified());
+            return ok(Map.of("agreementsAcceptedAt", at), call.context());
         } catch (Exception e) {
             call.trace().error(e);
             throw e;

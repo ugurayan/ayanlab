@@ -23,6 +23,7 @@ import com.ayanlab.core.repository.OrganizationMembershipRepository;
 import com.ayanlab.core.repository.OrganizationRepository;
 import com.ayanlab.core.repository.OrganizationVerificationEventRepository;
 import com.ayanlab.core.repository.OrganizationUserRepository;
+import com.ayanlab.core.repository.UserRepository;
 import com.ayanlab.core.repository.OrganizationVerificationRepository;
 import com.ayanlab.core.repository.UserProfileRepository;
 import lombok.RequiredArgsConstructor;
@@ -50,6 +51,7 @@ public class OrganizationOnboardingService {
     public static final String DOCUMENT_ENTITY = "ORGANIZATION_DOCUMENT";
 
     private final OrganizationRepository organizations;
+    private final UserRepository users;
     private final OrganizationMembershipRepository memberships;
     private final OrganizationVerificationRepository verifications;
     private final OrganizationVerificationEventRepository events;
@@ -93,6 +95,19 @@ public class OrganizationOnboardingService {
                         || (o.getCode() != null && o.getCode().toLowerCase(Locale.ROOT).contains(needle)))
                 .limit(20)
                 .toList();
+    }
+
+    /** Records the user's acceptance of the sign-up agreements. Refused unless all five are true. */
+    @Transactional
+    public Instant acceptAgreements(UUID userId, boolean terms, boolean privacy, boolean eSign,
+                                    boolean communications, boolean accuracy) {
+        OrganizationProfileRules.requireAgreements(terms, privacy, eSign, communications, accuracy);
+        var user = users.findById(userId)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+        var now = Instant.now();
+        user.setAgreementsAcceptedAt(now);
+        users.save(user);
+        return now;
     }
 
     /** A user asks to join an approved organisation. Refused if any link already exists for that user. */

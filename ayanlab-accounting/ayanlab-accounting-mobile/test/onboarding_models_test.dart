@@ -34,4 +34,21 @@ void main() {
     expect(s.profileComplete, isTrue);
     expect(s.accessAllowed, isFalse);
   });
+
+  test('me reports whether the sign-up agreements were accepted', () {
+    final accepted = MeInfo.fromJson({'email': 'a@example.com', 'agreementsAccepted': true});
+    final pending = MeInfo.fromJson({'email': 'a@example.com'});
+    expect(accepted.agreementsAccepted, isTrue);
+    expect(pending.agreementsAccepted, isFalse);
+  });
+
+  test('org status exposes the admin role and FoundOrg parses search results', () {
+    final admin = OrgStatus.fromJson({'orgId': 'o1', 'role': 'ORGANIZATION_ADMIN', 'profileComplete': false});
+    final member = OrgStatus.fromJson({'orgId': 'o2', 'role': 'MEMBER', 'profileComplete': false});
+    expect(admin.isAdmin, isTrue);
+    expect(member.isAdmin, isFalse);
+    final found = FoundOrg.fromJson({'id': 'o3', 'name': 'Ayan Labs', 'code': 'AYAN'});
+    expect(found.name, 'Ayan Labs');
+    expect(found.code, 'AYAN');
+  });
 }

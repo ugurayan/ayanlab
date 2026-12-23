@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../api/accounting_api.dart';
 import '../core/i18n/locale_notifier.dart';
 import '../core/i18n/l10n_context.dart';
+import '../onboarding/company_wizard.dart';
 import '../onboarding/getting_started.dart';
 import '../onboarding/onboarding_models.dart';
 import '../screens/home_shell.dart';
@@ -100,6 +101,20 @@ class _AuthGateState extends State<AuthGate> {
     final me = _me;
     if (grants == null || me == null) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
+    // Right after sign-up: choose or create an organisation, then accept the agreements. The home screen opens after.
+    if (!me.agreementsAccepted) {
+      return Scaffold(
+        appBar: AppBar(
+          actions: [TextButton(onPressed: _signOut, child: Text(context.l10n.navLogout))],
+        ),
+        body: CompanyWizard(
+          auth: widget.auth,
+          session: widget.store.current!,
+          signup: true,
+          onSaved: _loadGrants,
+        ),
+      );
     }
     final ready = grants.isNotEmpty && me.emailVerified && me.mobileVerified;
     if (!ready) {

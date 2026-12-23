@@ -2594,10 +2594,10 @@ class AppLocalizationsTe extends AppLocalizations {
   String get gsSectionOwner => 'యజమాని లేదా సంతకందారు';
 
   @override
-  String get gsStepAgreements => '2. ఒప్పందాలు';
+  String get gsStepAgreements => '3. ఒప్పందాలు';
 
   @override
-  String get gsStepCompany => '1. కంపెనీ';
+  String get gsStepCompany => '2. కంపెనీ';
 
   @override
   String get gsSubmitReview => 'సమీక్ష కోసం పంపండి';
@@ -2621,4 +2621,55 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get authEmailLabel => 'ఇమెయిల్';
+
+  @override
+  String get gsStepOrg => '1. సంస్థ';
+
+  @override
+  String get gsOrgTitle => 'మీ సంస్థను ఎంచుకోండి';
+
+  @override
+  String get gsOrgSub =>
+      'Ayanlab ఇప్పటికే వాడుతున్న కంపెనీలో చేరండి, లేదా కొత్త సంస్థను సృష్టించండి. చేరడానికి అడ్మిన్ ఆమోదం అవసరం.';
+
+  @override
+  String get gsOrgJoinTitle => 'ఇప్పటికే ఉన్న సంస్థలో చేరండి';
+
+  @override
+  String get gsOrgSearchHint => 'సంస్థ పేరు లేదా కోడ్';
+
+  @override
+  String get gsOrgSearch => 'వెతకండి';
+
+  @override
+  String get gsOrgNone => 'మీ శోధనకు సరిపోయే ఆమోదించబడిన సంస్థ లేదు.';
+
+  @override
+  String get gsOrgRequest => 'చేరేందుకు అభ్యర్థించండి';
+
+  @override
+  String get gsOrgCreateTitle => 'కొత్త సంస్థను సృష్టించండి';
+
+  @override
+  String get gsOrgCreateSub =>
+      'మీరు సంస్థ అడ్మిన్ అవుతారు. తర్వాత కంపెనీ వివరాలు నమోదు చేస్తారు.';
+
+  @override
+  String get gsOrgCreateButton => 'సంస్థను సృష్టించండి';
+
+  @override
+  String gsJoinedPending(String name) {
+    return '$nameలో చేరేందుకు మీ అభ్యర్థన పంపబడింది. అడ్మిన్ ఆమోదించిన వెంటనే ప్రవేశం తెరుచుకుంటుంది.';
+  }
+
+  @override
+  String get gsCompanyJoinedNote =>
+      'మీ సంస్థ అడ్మిన్ మాత్రమే దాని కంపెనీ వివరాలను సవరించగలరు.';
+
+  @override
+  String get gsCompanyEditSub =>
+      'మీ చట్టపరమైన వ్యాపార వివరాలను నవీకరించండి. మార్పులు ప్లాట్‌ఫారమ్ నియమాల ప్రకారం తనిఖీ చేయబడతాయి.';
+
+  @override
+  String get gsSaveChanges => 'మార్పులు సేవ్ చేయండి';
 }

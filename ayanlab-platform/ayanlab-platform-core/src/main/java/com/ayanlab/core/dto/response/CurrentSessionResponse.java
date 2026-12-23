@@ -29,6 +29,7 @@ public class CurrentSessionResponse {
     private EffectiveAuthorization authorization;
     private Boolean emailVerified;
     private Boolean mobileVerified;
+    private Boolean agreementsAccepted;
 
     @Data
     @Builder

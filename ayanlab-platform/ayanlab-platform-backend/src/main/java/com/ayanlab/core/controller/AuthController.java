@@ -334,6 +334,7 @@ public class AuthController extends BaseController {
                     .authorization(authorizationResolverService.resolveForCurrentProfile(ctx))
                     .emailVerified(user != null && Boolean.TRUE.equals(user.getIsEmailVerified()))
                     .mobileVerified(user != null && Boolean.TRUE.equals(user.getIsMobileVerified()))
+                    .agreementsAccepted(user != null && user.getAgreementsAcceptedAt() != null)
                     .build();
             return okBody(data, ctx);
         } catch (Exception e) {

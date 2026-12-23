@@ -2605,10 +2605,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get gsSectionOwner => 'Propietario o firmante';
 
   @override
-  String get gsStepAgreements => '2. Acuerdos';
+  String get gsStepAgreements => '3. Acuerdos';
 
   @override
-  String get gsStepCompany => '1. Empresa';
+  String get gsStepCompany => '2. Empresa';
 
   @override
   String get gsSubmitReview => 'Enviar a revisión';
@@ -2632,4 +2632,56 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get authEmailLabel => 'Correo';
+
+  @override
+  String get gsStepOrg => '1. Organización';
+
+  @override
+  String get gsOrgTitle => 'Elige tu organización';
+
+  @override
+  String get gsOrgSub =>
+      'Únete a una empresa que ya usa Ayanlab o crea una organización nueva. Unirse requiere la aprobación del administrador.';
+
+  @override
+  String get gsOrgJoinTitle => 'Unirse a una organización existente';
+
+  @override
+  String get gsOrgSearchHint => 'Nombre o código de la organización';
+
+  @override
+  String get gsOrgSearch => 'Buscar';
+
+  @override
+  String get gsOrgNone =>
+      'Ninguna organización aprobada coincide con tu búsqueda.';
+
+  @override
+  String get gsOrgRequest => 'Solicitar unirse';
+
+  @override
+  String get gsOrgCreateTitle => 'Crear una organización nueva';
+
+  @override
+  String get gsOrgCreateSub =>
+      'Serás el administrador de la organización. Después introducirás los datos de la empresa.';
+
+  @override
+  String get gsOrgCreateButton => 'Crear organización';
+
+  @override
+  String gsJoinedPending(String name) {
+    return 'Tu solicitud para unirte a $name se envió. El acceso se abre cuando un administrador la aprueba.';
+  }
+
+  @override
+  String get gsCompanyJoinedNote =>
+      'Solo el administrador de tu organización puede editar sus datos de empresa.';
+
+  @override
+  String get gsCompanyEditSub =>
+      'Actualiza tus datos legales de negocio. Los cambios se validan con las reglas de la plataforma.';
+
+  @override
+  String get gsSaveChanges => 'Guardar cambios';
 }

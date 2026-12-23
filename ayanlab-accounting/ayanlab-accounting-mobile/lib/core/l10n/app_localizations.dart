@@ -5151,13 +5151,13 @@ abstract class AppLocalizations {
   /// No description provided for @gsStepAgreements.
   ///
   /// In en, this message translates to:
-  /// **'2. Agreements'**
+  /// **'3. Agreements'**
   String get gsStepAgreements;
 
   /// No description provided for @gsStepCompany.
   ///
   /// In en, this message translates to:
-  /// **'1. Company'**
+  /// **'2. Company'**
   String get gsStepCompany;
 
   /// No description provided for @gsSubmitReview.
@@ -5201,6 +5201,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Email'**
   String get authEmailLabel;
+
+  /// No description provided for @gsStepOrg.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Organisation'**
+  String get gsStepOrg;
+
+  /// No description provided for @gsOrgTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your organisation'**
+  String get gsOrgTitle;
+
+  /// No description provided for @gsOrgSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Join a company that already uses Ayanlab, or create a new organisation. Joining needs the admin\'s approval.'**
+  String get gsOrgSub;
+
+  /// No description provided for @gsOrgJoinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Join an existing organisation'**
+  String get gsOrgJoinTitle;
+
+  /// No description provided for @gsOrgSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Organisation name or code'**
+  String get gsOrgSearchHint;
+
+  /// No description provided for @gsOrgSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get gsOrgSearch;
+
+  /// No description provided for @gsOrgNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No approved organisation matches your search.'**
+  String get gsOrgNone;
+
+  /// No description provided for @gsOrgRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Request to join'**
+  String get gsOrgRequest;
+
+  /// No description provided for @gsOrgCreateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a new organisation'**
+  String get gsOrgCreateTitle;
+
+  /// No description provided for @gsOrgCreateSub.
+  ///
+  /// In en, this message translates to:
+  /// **'You become the organisation admin. Next you enter the company details.'**
+  String get gsOrgCreateSub;
+
+  /// No description provided for @gsOrgCreateButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Create organisation'**
+  String get gsOrgCreateButton;
+
+  /// No description provided for @gsJoinedPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Your request to join {name} was sent. Access opens once an admin approves it.'**
+  String gsJoinedPending(String name);
+
+  /// No description provided for @gsCompanyJoinedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the admin of your organisation can edit its company details.'**
+  String get gsCompanyJoinedNote;
+
+  /// No description provided for @gsCompanyEditSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Update your legal business details. Changes are checked against the platform rules.'**
+  String get gsCompanyEditSub;
+
+  /// No description provided for @gsSaveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get gsSaveChanges;
 }
 
 class _AppLocalizationsDelegate

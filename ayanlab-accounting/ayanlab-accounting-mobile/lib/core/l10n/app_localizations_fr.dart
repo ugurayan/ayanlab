@@ -2605,10 +2605,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get gsSectionOwner => 'Propriétaire ou signataire';
 
   @override
-  String get gsStepAgreements => '2. Accords';
+  String get gsStepAgreements => '3. Accords';
 
   @override
-  String get gsStepCompany => '1. Entreprise';
+  String get gsStepCompany => '2. Entreprise';
 
   @override
   String get gsSubmitReview => 'Soumettre à l\'examen';
@@ -2632,4 +2632,56 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get authEmailLabel => 'E-mail';
+
+  @override
+  String get gsStepOrg => '1. Organisation';
+
+  @override
+  String get gsOrgTitle => 'Choisissez votre organisation';
+
+  @override
+  String get gsOrgSub =>
+      'Rejoignez une entreprise qui utilise déjà Ayanlab, ou créez une nouvelle organisation. L\'adhésion nécessite la validation de l\'administrateur.';
+
+  @override
+  String get gsOrgJoinTitle => 'Rejoindre une organisation existante';
+
+  @override
+  String get gsOrgSearchHint => 'Nom ou code de l\'organisation';
+
+  @override
+  String get gsOrgSearch => 'Rechercher';
+
+  @override
+  String get gsOrgNone =>
+      'Aucune organisation validée ne correspond à votre recherche.';
+
+  @override
+  String get gsOrgRequest => 'Demander à rejoindre';
+
+  @override
+  String get gsOrgCreateTitle => 'Créer une nouvelle organisation';
+
+  @override
+  String get gsOrgCreateSub =>
+      'Vous deviendrez administrateur de l\'organisation. Vous saisirez ensuite les données de l\'entreprise.';
+
+  @override
+  String get gsOrgCreateButton => 'Créer l\'organisation';
+
+  @override
+  String gsJoinedPending(String name) {
+    return 'Votre demande pour rejoindre $name a été envoyée. L\'accès s\'ouvrira dès qu\'un administrateur l\'aura validée.';
+  }
+
+  @override
+  String get gsCompanyJoinedNote =>
+      'Seul l\'administrateur de votre organisation peut modifier ses données d\'entreprise.';
+
+  @override
+  String get gsCompanyEditSub =>
+      'Mettez à jour les informations juridiques de votre entreprise. Les modifications sont vérifiées selon les règles de la plateforme.';
+
+  @override
+  String get gsSaveChanges => 'Enregistrer les modifications';
 }

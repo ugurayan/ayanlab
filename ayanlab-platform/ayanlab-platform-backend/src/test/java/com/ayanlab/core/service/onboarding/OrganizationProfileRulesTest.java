@@ -60,4 +60,17 @@ class OrganizationProfileRulesTest {
                 .isInstanceOf(BadRequestException.class)
                 .hasMessageContaining("businessPhone must be a valid US number");
     }
+
+    @Test
+    void agreementsPassWhenAllAccepted() {
+        assertThatCode(() -> OrganizationProfileRules.requireAgreements(true, true, true, true, true))
+                .doesNotThrowAnyException();
+    }
+
+    @Test
+    void agreementsRefuseAnyMissingAcceptance() {
+        assertThatThrownBy(() -> OrganizationProfileRules.requireAgreements(true, true, true, false, true))
+                .isInstanceOf(BadRequestException.class)
+                .hasMessageContaining("communicationsAccepted must be true");
+    }
 }

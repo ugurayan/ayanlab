@@ -6,6 +6,7 @@ class MeInfo {
     required this.lastName,
     required this.emailVerified,
     required this.mobileVerified,
+    this.agreementsAccepted = false,
   });
 
   factory MeInfo.fromJson(Map<String, dynamic> j) => MeInfo(
@@ -14,6 +15,7 @@ class MeInfo {
         lastName: j['lastName'] as String?,
         emailVerified: j['emailVerified'] == true,
         mobileVerified: j['mobileVerified'] == true,
+        agreementsAccepted: j['agreementsAccepted'] == true,
       );
 
   final String email;
@@ -21,6 +23,8 @@ class MeInfo {
   final String? lastName;
   final bool emailVerified;
   final bool mobileVerified;
+  /// False until the user accepts the sign-up agreements; the sign-up wizard is shown until then.
+  final bool agreementsAccepted;
 }
 
 /// One organisation the user belongs to, with what is still missing before it is approved.
@@ -32,11 +36,13 @@ class OrgStatus {
     required this.accessAllowed,
     required this.missingDocuments,
     required this.profileComplete,
+    this.role,
   });
 
   factory OrgStatus.fromJson(Map<String, dynamic> j) => OrgStatus(
         orgId: j['orgId'] as String,
         orgName: j['orgName'] as String?,
+        role: j['role'] as String?,
         verificationStatus: j['verificationStatus'] as String?,
         accessAllowed: j['accessAllowed'] == true,
         missingDocuments: [for (final e in (j['missingDocuments'] as List? ?? const [])) e as String],
@@ -49,6 +55,25 @@ class OrgStatus {
   final bool accessAllowed;
   final List<String> missingDocuments;
   final bool profileComplete;
+  /// MEMBER, or ORGANIZATION_ADMIN for the organisation the user created.
+  final String? role;
+
+  bool get isAdmin => role == 'ORGANIZATION_ADMIN';
+}
+
+/// An approved organisation found by search, for the join step of the sign-up wizard.
+class FoundOrg {
+  const FoundOrg({required this.id, required this.name, required this.code});
+
+  factory FoundOrg.fromJson(Map<String, dynamic> j) => FoundOrg(
+        id: j['id'] as String,
+        name: (j['name'] as String?) ?? '',
+        code: (j['code'] as String?) ?? '',
+  );
+
+  final String id;
+  final String name;
+  final String code;
 }
 
 /// A document the organisation must upload (GET /onboarding/organizations/document-requirements).

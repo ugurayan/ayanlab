@@ -2603,10 +2603,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get gsSectionOwner => 'Titolare o firmatario';
 
   @override
-  String get gsStepAgreements => '2. Accordi';
+  String get gsStepAgreements => '3. Accordi';
 
   @override
-  String get gsStepCompany => '1. Azienda';
+  String get gsStepCompany => '2. Azienda';
 
   @override
   String get gsSubmitReview => 'Invia per la revisione';
@@ -2630,4 +2630,56 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get authEmailLabel => 'Email';
+
+  @override
+  String get gsStepOrg => '1. Organizzazione';
+
+  @override
+  String get gsOrgTitle => 'Scegli la tua organizzazione';
+
+  @override
+  String get gsOrgSub =>
+      'Unisciti a un\'azienda che usa già Ayanlab oppure crea una nuova organizzazione. Per unirsi serve l\'approvazione dell\'amministratore.';
+
+  @override
+  String get gsOrgJoinTitle => 'Unisciti a un\'organizzazione esistente';
+
+  @override
+  String get gsOrgSearchHint => 'Nome o codice dell\'organizzazione';
+
+  @override
+  String get gsOrgSearch => 'Cerca';
+
+  @override
+  String get gsOrgNone =>
+      'Nessuna organizzazione approvata corrisponde alla ricerca.';
+
+  @override
+  String get gsOrgRequest => 'Richiedi di unirti';
+
+  @override
+  String get gsOrgCreateTitle => 'Crea una nuova organizzazione';
+
+  @override
+  String get gsOrgCreateSub =>
+      'Diventerai amministratore dell\'organizzazione. Poi inserirai i dati dell\'azienda.';
+
+  @override
+  String get gsOrgCreateButton => 'Crea organizzazione';
+
+  @override
+  String gsJoinedPending(String name) {
+    return 'La tua richiesta di unirti a $name è stata inviata. L\'accesso si apre quando un amministratore la approva.';
+  }
+
+  @override
+  String get gsCompanyJoinedNote =>
+      'Solo l\'amministratore della tua organizzazione può modificarne i dati aziendali.';
+
+  @override
+  String get gsCompanyEditSub =>
+      'Aggiorna i dati legali della tua attività. Le modifiche vengono verificate secondo le regole della piattaforma.';
+
+  @override
+  String get gsSaveChanges => 'Salva modifiche';
 }

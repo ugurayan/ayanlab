@@ -239,4 +239,18 @@ class PlatformAuth {
 
   Future<void> submitOrganization(AuthSession session, String orgId) =>
       request('POST', '/onboarding/organizations/$orgId/submit', session: session);
+
+  /// Approved organisations matching a name or code. Used by the join step of the sign-up wizard.
+  Future<List<FoundOrg>> searchOrganizations(AuthSession session, String query) async {
+    final data = await request('GET', '/onboarding/organizations/search?q=${Uri.encodeQueryComponent(query)}', session: session);
+    return [for (final e in data as List) FoundOrg.fromJson(Map<String, dynamic>.from(e as Map))];
+  }
+
+  /// Asks to join an approved organisation. An admin of that organisation approves the request.
+  Future<void> requestJoin(AuthSession session, String orgId) =>
+      request('POST', '/onboarding/organizations/$orgId/join-requests', body: {'appId': appId}, session: session);
+
+  /// Records that the user accepted the five sign-up agreements. The platform refuses unless all are true.
+  Future<void> acceptAgreements(AuthSession session, Map<String, dynamic> body) =>
+      request('POST', '/onboarding/agreements', body: body, session: session);
 }

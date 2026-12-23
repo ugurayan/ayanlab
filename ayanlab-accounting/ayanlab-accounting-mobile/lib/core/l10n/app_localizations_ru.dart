@@ -2595,10 +2595,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get gsSectionOwner => 'Владелец или подписант';
 
   @override
-  String get gsStepAgreements => '2. Соглашения';
+  String get gsStepAgreements => '3. Соглашения';
 
   @override
-  String get gsStepCompany => '1. Компания';
+  String get gsStepCompany => '2. Компания';
 
   @override
   String get gsSubmitReview => 'Отправить на проверку';
@@ -2622,4 +2622,56 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get authEmailLabel => 'E-mail';
+
+  @override
+  String get gsStepOrg => '1. Организация';
+
+  @override
+  String get gsOrgTitle => 'Выберите организацию';
+
+  @override
+  String get gsOrgSub =>
+      'Присоединитесь к компании, которая уже использует Ayanlab, или создайте новую организацию. Для присоединения нужно одобрение администратора.';
+
+  @override
+  String get gsOrgJoinTitle => 'Присоединиться к существующей организации';
+
+  @override
+  String get gsOrgSearchHint => 'Название или код организации';
+
+  @override
+  String get gsOrgSearch => 'Поиск';
+
+  @override
+  String get gsOrgNone =>
+      'Ни одна одобренная организация не подходит под ваш запрос.';
+
+  @override
+  String get gsOrgRequest => 'Запросить присоединение';
+
+  @override
+  String get gsOrgCreateTitle => 'Создать новую организацию';
+
+  @override
+  String get gsOrgCreateSub =>
+      'Вы станете администратором организации. Затем укажете данные компании.';
+
+  @override
+  String get gsOrgCreateButton => 'Создать организацию';
+
+  @override
+  String gsJoinedPending(String name) {
+    return 'Ваш запрос на присоединение к $name отправлен. Доступ откроется, когда администратор его одобрит.';
+  }
+
+  @override
+  String get gsCompanyJoinedNote =>
+      'Только администратор вашей организации может изменять её данные компании.';
+
+  @override
+  String get gsCompanyEditSub =>
+      'Обновите юридические данные вашего бизнеса. Изменения проверяются по правилам платформы.';
+
+  @override
+  String get gsSaveChanges => 'Сохранить изменения';
 }

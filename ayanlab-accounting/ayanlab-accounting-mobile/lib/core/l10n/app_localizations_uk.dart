@@ -2593,10 +2593,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get gsSectionOwner => 'Власник або підписант';
 
   @override
-  String get gsStepAgreements => '2. Угоди';
+  String get gsStepAgreements => '3. Угоди';
 
   @override
-  String get gsStepCompany => '1. Компанія';
+  String get gsStepCompany => '2. Компанія';
 
   @override
   String get gsSubmitReview => 'Надіслати на перевірку';
@@ -2620,4 +2620,56 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get authEmailLabel => 'E-mail';
+
+  @override
+  String get gsStepOrg => '1. Організація';
+
+  @override
+  String get gsOrgTitle => 'Оберіть організацію';
+
+  @override
+  String get gsOrgSub =>
+      'Приєднайтеся до компанії, яка вже користується Ayanlab, або створіть нову організацію. Для приєднання потрібне схвалення адміністратора.';
+
+  @override
+  String get gsOrgJoinTitle => 'Приєднатися до наявної організації';
+
+  @override
+  String get gsOrgSearchHint => 'Назва або код організації';
+
+  @override
+  String get gsOrgSearch => 'Пошук';
+
+  @override
+  String get gsOrgNone =>
+      'Жодна схвалена організація не відповідає вашому запиту.';
+
+  @override
+  String get gsOrgRequest => 'Надіслати запит на приєднання';
+
+  @override
+  String get gsOrgCreateTitle => 'Створити нову організацію';
+
+  @override
+  String get gsOrgCreateSub =>
+      'Ви станете адміністратором організації. Далі вкажете дані компанії.';
+
+  @override
+  String get gsOrgCreateButton => 'Створити організацію';
+
+  @override
+  String gsJoinedPending(String name) {
+    return 'Ваш запит на приєднання до $name надіслано. Доступ відкриється, коли адміністратор його схвалить.';
+  }
+
+  @override
+  String get gsCompanyJoinedNote =>
+      'Лише адміністратор вашої організації може змінювати її дані компанії.';
+
+  @override
+  String get gsCompanyEditSub =>
+      'Оновіть юридичні дані вашого бізнесу. Зміни перевіряються за правилами платформи.';
+
+  @override
+  String get gsSaveChanges => 'Зберегти зміни';
 }

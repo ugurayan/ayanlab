@@ -68,6 +68,17 @@ public final class OrganizationProfileRules {
         if (!errors.isEmpty()) throw new BadRequestException(String.join("; ", errors));
     }
 
+    /** The five agreements a user accepts during sign-up. Every one must be true. */
+    public static void requireAgreements(boolean terms, boolean privacy, boolean eSign, boolean communications, boolean accuracy) {
+        List<String> errors = new java.util.ArrayList<>();
+        if (!terms) errors.add("termsAccepted must be true");
+        if (!privacy) errors.add("privacyAccepted must be true");
+        if (!eSign) errors.add("eSignAccepted must be true");
+        if (!communications) errors.add("communicationsAccepted must be true");
+        if (!accuracy) errors.add("accuracyCertified must be true");
+        if (!errors.isEmpty()) throw new BadRequestException(String.join("; ", errors));
+    }
+
     private static void length(List<String> errors, String field, String value, int min, int max, boolean required) {
         if (value == null || value.isBlank()) {
             if (required) errors.add(field + " is required");

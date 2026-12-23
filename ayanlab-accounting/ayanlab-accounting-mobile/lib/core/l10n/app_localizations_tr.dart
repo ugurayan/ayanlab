@@ -2591,10 +2591,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get gsSectionOwner => 'Sahip veya imza yetkilisi';
 
   @override
-  String get gsStepAgreements => '2. Sözleşmeler';
+  String get gsStepAgreements => '3. Sözleşmeler';
 
   @override
-  String get gsStepCompany => '1. Şirket';
+  String get gsStepCompany => '2. Şirket';
 
   @override
   String get gsSubmitReview => 'İncelemeye gönder';
@@ -2618,4 +2618,55 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get authEmailLabel => 'E-posta';
+
+  @override
+  String get gsStepOrg => '1. Kuruluş';
+
+  @override
+  String get gsOrgTitle => 'Kuruluşunuzu seçin';
+
+  @override
+  String get gsOrgSub =>
+      'Ayanlab\'ı zaten kullanan bir şirkete katılın veya yeni bir kuruluş oluşturun. Katılmak için yönetici onayı gerekir.';
+
+  @override
+  String get gsOrgJoinTitle => 'Mevcut bir kuruluşa katıl';
+
+  @override
+  String get gsOrgSearchHint => 'Kuruluş adı veya kodu';
+
+  @override
+  String get gsOrgSearch => 'Ara';
+
+  @override
+  String get gsOrgNone => 'Aramanızla eşleşen onaylı bir kuruluş yok.';
+
+  @override
+  String get gsOrgRequest => 'Katılma isteği gönder';
+
+  @override
+  String get gsOrgCreateTitle => 'Yeni kuruluş oluştur';
+
+  @override
+  String get gsOrgCreateSub =>
+      'Kuruluşun yöneticisi olacaksınız. Sonraki adımda şirket bilgilerini gireceksiniz.';
+
+  @override
+  String get gsOrgCreateButton => 'Kuruluşu oluştur';
+
+  @override
+  String gsJoinedPending(String name) {
+    return '$name kuruluşuna katılma isteğiniz gönderildi. Bir yönetici onayladığında erişim açılır.';
+  }
+
+  @override
+  String get gsCompanyJoinedNote =>
+      'Yalnızca kuruluşunuzun yöneticisi şirket bilgilerini düzenleyebilir.';
+
+  @override
+  String get gsCompanyEditSub =>
+      'Yasal işletme bilgilerinizi güncelleyin. Değişiklikler platform kurallarına göre denetlenir.';
+
+  @override
+  String get gsSaveChanges => 'Değişiklikleri kaydet';
 }

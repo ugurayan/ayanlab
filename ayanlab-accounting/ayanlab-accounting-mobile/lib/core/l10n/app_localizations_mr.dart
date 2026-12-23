@@ -2585,10 +2585,10 @@ class AppLocalizationsMr extends AppLocalizations {
   String get gsSectionOwner => 'मालक किंवा स्वाक्षरीकर्ता';
 
   @override
-  String get gsStepAgreements => '2. करार';
+  String get gsStepAgreements => '३. करार';
 
   @override
-  String get gsStepCompany => '1. कंपनी';
+  String get gsStepCompany => '२. कंपनी';
 
   @override
   String get gsSubmitReview => 'पुनरावलोकनासाठी सादर करा';
@@ -2610,4 +2610,55 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get authEmailLabel => 'ईमेल';
+
+  @override
+  String get gsStepOrg => '१. संस्था';
+
+  @override
+  String get gsOrgTitle => 'तुमची संस्था निवडा';
+
+  @override
+  String get gsOrgSub =>
+      'Ayanlab वापरणाऱ्या कंपनीत सामील व्हा किंवा नवीन संस्था तयार करा. सामील होण्यासाठी प्रशासकाची मंजुरी लागते.';
+
+  @override
+  String get gsOrgJoinTitle => 'विद्यमान संस्थेत सामील व्हा';
+
+  @override
+  String get gsOrgSearchHint => 'संस्थेचे नाव किंवा कोड';
+
+  @override
+  String get gsOrgSearch => 'शोधा';
+
+  @override
+  String get gsOrgNone => 'तुमच्या शोधाशी जुळणारी मंजूर संस्था नाही.';
+
+  @override
+  String get gsOrgRequest => 'सामील होण्याची विनंती करा';
+
+  @override
+  String get gsOrgCreateTitle => 'नवीन संस्था तयार करा';
+
+  @override
+  String get gsOrgCreateSub =>
+      'तुम्ही संस्थेचे प्रशासक व्हाल. पुढे कंपनीचे तपशील भराल.';
+
+  @override
+  String get gsOrgCreateButton => 'संस्था तयार करा';
+
+  @override
+  String gsJoinedPending(String name) {
+    return '$name मध्ये सामील होण्याची तुमची विनंती पाठवली आहे. प्रशासकाने मंजूर केल्यावर प्रवेश उघडेल.';
+  }
+
+  @override
+  String get gsCompanyJoinedNote =>
+      'तुमच्या संस्थेचे प्रशासकच तिचे कंपनी तपशील संपादित करू शकतात.';
+
+  @override
+  String get gsCompanyEditSub =>
+      'तुमचे कायदेशीर व्यवसाय तपशील अद्ययावत करा. बदल प्लॅटफॉर्मच्या नियमांनुसार तपासले जातात.';
+
+  @override
+  String get gsSaveChanges => 'बदल जतन करा';
 }

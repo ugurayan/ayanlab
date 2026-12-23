@@ -2601,10 +2601,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get gsSectionOwner => 'Proprietário ou signatário';
 
   @override
-  String get gsStepAgreements => '2. Acordos';
+  String get gsStepAgreements => '3. Acordos';
 
   @override
-  String get gsStepCompany => '1. Empresa';
+  String get gsStepCompany => '2. Empresa';
 
   @override
   String get gsSubmitReview => 'Enviar para análise';
@@ -2628,4 +2628,56 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get authEmailLabel => 'E-mail';
+
+  @override
+  String get gsStepOrg => '1. Organização';
+
+  @override
+  String get gsOrgTitle => 'Escolha sua organização';
+
+  @override
+  String get gsOrgSub =>
+      'Entre em uma empresa que já usa a Ayanlab ou crie uma nova organização. Para entrar, é preciso a aprovação do administrador.';
+
+  @override
+  String get gsOrgJoinTitle => 'Entrar em uma organização existente';
+
+  @override
+  String get gsOrgSearchHint => 'Nome ou código da organização';
+
+  @override
+  String get gsOrgSearch => 'Pesquisar';
+
+  @override
+  String get gsOrgNone =>
+      'Nenhuma organização aprovada corresponde à sua pesquisa.';
+
+  @override
+  String get gsOrgRequest => 'Solicitar entrada';
+
+  @override
+  String get gsOrgCreateTitle => 'Criar nova organização';
+
+  @override
+  String get gsOrgCreateSub =>
+      'Você será o administrador da organização. Depois, informará os dados da empresa.';
+
+  @override
+  String get gsOrgCreateButton => 'Criar organização';
+
+  @override
+  String gsJoinedPending(String name) {
+    return 'Sua solicitação para entrar em $name foi enviada. O acesso será liberado quando um administrador aprová-la.';
+  }
+
+  @override
+  String get gsCompanyJoinedNote =>
+      'Apenas o administrador da sua organização pode editar os dados da empresa.';
+
+  @override
+  String get gsCompanyEditSub =>
+      'Atualize os dados legais do seu negócio. As alterações são verificadas conforme as regras da plataforma.';
+
+  @override
+  String get gsSaveChanges => 'Salvar alterações';
 }

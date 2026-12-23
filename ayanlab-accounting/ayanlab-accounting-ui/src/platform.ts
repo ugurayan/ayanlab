@@ -70,6 +70,8 @@ export const onboardingApi = {
   profile: (orgId: string) => platformRequest<CompanyProfile>(`/onboarding/organizations/${orgId}/profile`),
   saveProfile: (orgId: string, body: CompanyProfileInput) =>
     platformRequest<CompanyProfile>(`/onboarding/organizations/${orgId}/profile`, { method: 'PUT', body: JSON.stringify(body) }),
+  acceptAgreements: (body: { termsAccepted: boolean; privacyAccepted: boolean; eSignAccepted: boolean; communicationsAccepted: boolean; accuracyCertified: boolean }) =>
+    platformRequest<{ agreementsAcceptedAt: string }>('/onboarding/agreements', { method: 'POST', body: JSON.stringify(body) }),
 };
 
 /**
@@ -108,7 +110,10 @@ export function checkAvailability(input: { email?: string; mobile?: string }): P
 }
 
 /** Signed-in user as the platform reports it (GET /core/api/me). */
-export type MeInfo = { email: string; firstName: string | null; lastName: string | null; emailVerified: boolean; mobileVerified: boolean };
+export type MeInfo = {
+  email: string; firstName: string | null; lastName: string | null;
+  emailVerified: boolean; mobileVerified: boolean; agreementsAccepted: boolean;
+};
 export const sessionApi = { me: () => platformRequest<MeInfo>('/me') };
 
 export const ENTITY_TYPES = ['LLC', 'C_CORPORATION', 'S_CORPORATION', 'PARTNERSHIP', 'SOLE_PROPRIETORSHIP', 'NONPROFIT'] as const;

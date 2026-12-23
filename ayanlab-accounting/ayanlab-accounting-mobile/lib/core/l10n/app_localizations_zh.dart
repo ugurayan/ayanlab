@@ -2536,10 +2536,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get gsSectionOwner => '所有人或签署人';
 
   @override
-  String get gsStepAgreements => '2. 协议';
+  String get gsStepAgreements => '3. 协议';
 
   @override
-  String get gsStepCompany => '1. 公司';
+  String get gsStepCompany => '2. 公司';
 
   @override
   String get gsSubmitReview => '提交审核';
@@ -2561,4 +2561,51 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get authEmailLabel => '邮箱';
+
+  @override
+  String get gsStepOrg => '1. 机构';
+
+  @override
+  String get gsOrgTitle => '选择您的机构';
+
+  @override
+  String get gsOrgSub => '加入已在使用 Ayanlab 的公司，或创建新机构。加入需要管理员批准。';
+
+  @override
+  String get gsOrgJoinTitle => '加入现有机构';
+
+  @override
+  String get gsOrgSearchHint => '机构名称或代码';
+
+  @override
+  String get gsOrgSearch => '搜索';
+
+  @override
+  String get gsOrgNone => '没有符合您搜索条件的已批准机构。';
+
+  @override
+  String get gsOrgRequest => '请求加入';
+
+  @override
+  String get gsOrgCreateTitle => '创建新机构';
+
+  @override
+  String get gsOrgCreateSub => '您将成为该机构的管理员。接下来您需要填写公司信息。';
+
+  @override
+  String get gsOrgCreateButton => '创建机构';
+
+  @override
+  String gsJoinedPending(String name) {
+    return '您加入 $name 的请求已发送。管理员批准后即可访问。';
+  }
+
+  @override
+  String get gsCompanyJoinedNote => '只有机构的管理员才能编辑其公司信息。';
+
+  @override
+  String get gsCompanyEditSub => '更新您的法定企业信息。更改将按照平台规则进行审核。';
+
+  @override
+  String get gsSaveChanges => '保存更改';
 }

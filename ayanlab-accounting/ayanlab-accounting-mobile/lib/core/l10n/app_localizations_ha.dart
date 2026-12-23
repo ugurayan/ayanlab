@@ -2608,10 +2608,10 @@ class AppLocalizationsHa extends AppLocalizations {
   String get gsSectionOwner => 'Mai mallaka ko mai sa hannu';
 
   @override
-  String get gsStepAgreements => '2. Yarjejeniyoyi';
+  String get gsStepAgreements => '3. Yarjejeniyoyi';
 
   @override
-  String get gsStepCompany => '1. Kamfani';
+  String get gsStepCompany => '2. Kamfani';
 
   @override
   String get gsSubmitReview => 'Aika don dubawa';
@@ -2635,4 +2635,56 @@ class AppLocalizationsHa extends AppLocalizations {
 
   @override
   String get authEmailLabel => 'Imel';
+
+  @override
+  String get gsStepOrg => '1. Ƙungiya';
+
+  @override
+  String get gsOrgTitle => 'Zaɓi ƙungiyarka';
+
+  @override
+  String get gsOrgSub =>
+      'Shiga kamfanin da ke amfani da Ayanlab, ko ƙirƙiri sabuwar ƙungiya. Shiga yana buƙatar amincewar admin.';
+
+  @override
+  String get gsOrgJoinTitle => 'Shiga ƙungiyar da ke akwai';
+
+  @override
+  String get gsOrgSearchHint => 'Sunan ƙungiya ko lambar ta';
+
+  @override
+  String get gsOrgSearch => 'Bincika';
+
+  @override
+  String get gsOrgNone =>
+      'Babu ƙungiyar da aka amince da ita da ta dace da bincikenka.';
+
+  @override
+  String get gsOrgRequest => 'Nemi shiga';
+
+  @override
+  String get gsOrgCreateTitle => 'Ƙirƙiri sabuwar ƙungiya';
+
+  @override
+  String get gsOrgCreateSub =>
+      'Za ka zama admin ƙungiyar. Na gaba za ka shigar da bayanan kamfani.';
+
+  @override
+  String get gsOrgCreateButton => 'Ƙirƙiri ƙungiya';
+
+  @override
+  String gsJoinedPending(String name) {
+    return 'An aika buƙatarka ta shiga $name. Samun dama zai buɗe idan admin ya amince.';
+  }
+
+  @override
+  String get gsCompanyJoinedNote =>
+      'Admin ɗin ƙungiyarka ne kaɗai zai iya gyara bayanan kamfaninta.';
+
+  @override
+  String get gsCompanyEditSub =>
+      'Sabunta cikakkun bayanan kasuwancinka na doka. Ana duba canje-canje bisa ƙa\'idojin dandamali.';
+
+  @override
+  String get gsSaveChanges => 'Ajiye canje-canje';
 }

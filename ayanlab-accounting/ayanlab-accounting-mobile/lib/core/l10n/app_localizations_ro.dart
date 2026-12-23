@@ -2600,10 +2600,10 @@ class AppLocalizationsRo extends AppLocalizations {
   String get gsSectionOwner => 'Proprietar sau semnatar';
 
   @override
-  String get gsStepAgreements => '2. Acorduri';
+  String get gsStepAgreements => '3. Acorduri';
 
   @override
-  String get gsStepCompany => '1. Companie';
+  String get gsStepCompany => '2. Companie';
 
   @override
   String get gsSubmitReview => 'Trimite spre analiză';
@@ -2625,4 +2625,55 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get authEmailLabel => 'E-mail';
+
+  @override
+  String get gsStepOrg => '1. Organizație';
+
+  @override
+  String get gsOrgTitle => 'Alege organizația';
+
+  @override
+  String get gsOrgSub =>
+      'Alătură-te unei companii care folosește deja Ayanlab sau creează o organizație nouă. Alăturarea necesită aprobarea administratorului.';
+
+  @override
+  String get gsOrgJoinTitle => 'Alătură-te unei organizații existente';
+
+  @override
+  String get gsOrgSearchHint => 'Numele sau codul organizației';
+
+  @override
+  String get gsOrgSearch => 'Caută';
+
+  @override
+  String get gsOrgNone => 'Nicio organizație aprobată nu corespunde căutării.';
+
+  @override
+  String get gsOrgRequest => 'Cere să te alături';
+
+  @override
+  String get gsOrgCreateTitle => 'Creează o organizație nouă';
+
+  @override
+  String get gsOrgCreateSub =>
+      'Vei deveni administratorul organizației. Apoi vei introduce datele companiei.';
+
+  @override
+  String get gsOrgCreateButton => 'Creează organizația';
+
+  @override
+  String gsJoinedPending(String name) {
+    return 'Cererea ta de a te alătura $name a fost trimisă. Accesul se deschide când un administrator o aprobă.';
+  }
+
+  @override
+  String get gsCompanyJoinedNote =>
+      'Doar administratorul organizației tale poate modifica datele companiei.';
+
+  @override
+  String get gsCompanyEditSub =>
+      'Actualizează datele legale ale afacerii. Modificările sunt verificate conform regulilor platformei.';
+
+  @override
+  String get gsSaveChanges => 'Salvează modificările';
 }

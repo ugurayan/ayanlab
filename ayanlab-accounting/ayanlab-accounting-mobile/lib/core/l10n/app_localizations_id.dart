@@ -2596,10 +2596,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get gsSectionOwner => 'Pemilik atau penandatangan';
 
   @override
-  String get gsStepAgreements => '2. Perjanjian';
+  String get gsStepAgreements => '3. Perjanjian';
 
   @override
-  String get gsStepCompany => '1. Perusahaan';
+  String get gsStepCompany => '2. Perusahaan';
 
   @override
   String get gsSubmitReview => 'Kirim untuk ditinjau';
@@ -2623,4 +2623,56 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get authEmailLabel => 'Email';
+
+  @override
+  String get gsStepOrg => '1. Organisasi';
+
+  @override
+  String get gsOrgTitle => 'Pilih organisasi Anda';
+
+  @override
+  String get gsOrgSub =>
+      'Bergabung dengan perusahaan yang sudah memakai Ayanlab, atau buat organisasi baru. Bergabung memerlukan persetujuan admin.';
+
+  @override
+  String get gsOrgJoinTitle => 'Bergabung dengan organisasi yang ada';
+
+  @override
+  String get gsOrgSearchHint => 'Nama atau kode organisasi';
+
+  @override
+  String get gsOrgSearch => 'Cari';
+
+  @override
+  String get gsOrgNone =>
+      'Tidak ada organisasi yang disetujui yang cocok dengan pencarian Anda.';
+
+  @override
+  String get gsOrgRequest => 'Minta bergabung';
+
+  @override
+  String get gsOrgCreateTitle => 'Buat organisasi baru';
+
+  @override
+  String get gsOrgCreateSub =>
+      'Anda akan menjadi admin organisasi. Selanjutnya Anda mengisi detail perusahaan.';
+
+  @override
+  String get gsOrgCreateButton => 'Buat organisasi';
+
+  @override
+  String gsJoinedPending(String name) {
+    return 'Permintaan Anda untuk bergabung dengan $name telah dikirim. Akses dibuka setelah admin menyetujuinya.';
+  }
+
+  @override
+  String get gsCompanyJoinedNote =>
+      'Hanya admin organisasi Anda yang dapat mengubah detail perusahaannya.';
+
+  @override
+  String get gsCompanyEditSub =>
+      'Perbarui detail bisnis resmi Anda. Perubahan diperiksa sesuai aturan platform.';
+
+  @override
+  String get gsSaveChanges => 'Simpan perubahan';
 }

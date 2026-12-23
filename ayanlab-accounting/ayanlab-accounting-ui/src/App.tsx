@@ -6,6 +6,7 @@ import { api, ApiError, Business, Customer, Invoice, Product, StateRow, TaxEstim
 import { can, getSession, logout, Session, SESSION_EXPIRED_EVENT } from './auth';
 import { AuthPages } from './AuthPages';
 import { GettingStarted } from './GettingStarted';
+import { OnboardingWizard } from './OnboardingWizard';
 import { MeInfo, sessionApi } from './platform';
 import { useT } from './i18n/locale';
 import { INTL_TAG } from './i18n/localeCatalog';
@@ -257,6 +258,10 @@ function SignedIn({ onLogout }: { onLogout: () => void }) {
   }, [grantsVersion]);
   if (grantError) return <div className="login-wrap"><div className="login-error" role="alert">{t('common.unexpected_error')}</div></div>;
   if (!grants || !me) return <div className="login-wrap"><p className="login-sub">{t('login.loading_permissions')}</p></div>;
+  // Right after sign-up the user chooses an organisation and accepts the agreements; then the home page opens.
+  if (!me.agreementsAccepted) {
+    return <OnboardingWizard onDone={() => setGrantsVersion((v) => v + 1)} onLogout={onLogout} />;
+  }
   // The workspace opens only when email and mobile are verified and the organisation has been approved (grants exist).
   // Until then the getting-started screen shows what is left, and the other pages stay visible but disabled.
   const ready = grants.length > 0 && me.emailVerified && me.mobileVerified;

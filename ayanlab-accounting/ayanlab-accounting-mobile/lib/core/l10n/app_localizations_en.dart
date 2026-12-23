@@ -2587,10 +2587,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gsSectionOwner => 'Owner or signatory';
 
   @override
-  String get gsStepAgreements => '2. Agreements';
+  String get gsStepAgreements => '3. Agreements';
 
   @override
-  String get gsStepCompany => '1. Company';
+  String get gsStepCompany => '2. Company';
 
   @override
   String get gsSubmitReview => 'Submit for review';
@@ -2614,4 +2614,55 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authEmailLabel => 'Email';
+
+  @override
+  String get gsStepOrg => '1. Organisation';
+
+  @override
+  String get gsOrgTitle => 'Choose your organisation';
+
+  @override
+  String get gsOrgSub =>
+      'Join a company that already uses Ayanlab, or create a new organisation. Joining needs the admin\'s approval.';
+
+  @override
+  String get gsOrgJoinTitle => 'Join an existing organisation';
+
+  @override
+  String get gsOrgSearchHint => 'Organisation name or code';
+
+  @override
+  String get gsOrgSearch => 'Search';
+
+  @override
+  String get gsOrgNone => 'No approved organisation matches your search.';
+
+  @override
+  String get gsOrgRequest => 'Request to join';
+
+  @override
+  String get gsOrgCreateTitle => 'Create a new organisation';
+
+  @override
+  String get gsOrgCreateSub =>
+      'You become the organisation admin. Next you enter the company details.';
+
+  @override
+  String get gsOrgCreateButton => 'Create organisation';
+
+  @override
+  String gsJoinedPending(String name) {
+    return 'Your request to join $name was sent. Access opens once an admin approves it.';
+  }
+
+  @override
+  String get gsCompanyJoinedNote =>
+      'Only the admin of your organisation can edit its company details.';
+
+  @override
+  String get gsCompanyEditSub =>
+      'Update your legal business details. Changes are checked against the platform rules.';
+
+  @override
+  String get gsSaveChanges => 'Save changes';
 }

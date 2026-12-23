@@ -2544,10 +2544,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get gsSectionOwner => 'オーナーまたは署名者';
 
   @override
-  String get gsStepAgreements => '2. 同意事項';
+  String get gsStepAgreements => '3. 同意事項';
 
   @override
-  String get gsStepCompany => '1. 会社';
+  String get gsStepCompany => '2. 会社';
 
   @override
   String get gsSubmitReview => '審査に提出';
@@ -2569,4 +2569,51 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get authEmailLabel => 'メール';
+
+  @override
+  String get gsStepOrg => '1. 組織';
+
+  @override
+  String get gsOrgTitle => '組織を選択';
+
+  @override
+  String get gsOrgSub => 'Ayanlab を使用している会社に参加するか、新しい組織を作成します。参加には管理者の承認が必要です。';
+
+  @override
+  String get gsOrgJoinTitle => '既存の組織に参加';
+
+  @override
+  String get gsOrgSearchHint => '組織名またはコード';
+
+  @override
+  String get gsOrgSearch => '検索';
+
+  @override
+  String get gsOrgNone => '検索条件に一致する承認済みの組織はありません。';
+
+  @override
+  String get gsOrgRequest => '参加をリクエスト';
+
+  @override
+  String get gsOrgCreateTitle => '新しい組織を作成';
+
+  @override
+  String get gsOrgCreateSub => 'あなたは組織の管理者になります。次に会社の詳細を入力します。';
+
+  @override
+  String get gsOrgCreateButton => '組織を作成';
+
+  @override
+  String gsJoinedPending(String name) {
+    return '$name への参加リクエストを送信しました。管理者が承認するとアクセスできます。';
+  }
+
+  @override
+  String get gsCompanyJoinedNote => '組織の会社情報を編集できるのは、その組織の管理者だけです。';
+
+  @override
+  String get gsCompanyEditSub => '法的な事業情報を更新してください。変更はプラットフォームのルールに従って確認されます。';
+
+  @override
+  String get gsSaveChanges => '変更を保存';
 }

@@ -2606,10 +2606,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get gsSectionOwner => 'Inhaber oder Unterzeichner';
 
   @override
-  String get gsStepAgreements => '2. Vereinbarungen';
+  String get gsStepAgreements => '3. Vereinbarungen';
 
   @override
-  String get gsStepCompany => '1. Unternehmen';
+  String get gsStepCompany => '2. Unternehmen';
 
   @override
   String get gsSubmitReview => 'Zur Prüfung einreichen';
@@ -2633,4 +2633,56 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get authEmailLabel => 'E-Mail';
+
+  @override
+  String get gsStepOrg => '1. Organisation';
+
+  @override
+  String get gsOrgTitle => 'Wähle deine Organisation';
+
+  @override
+  String get gsOrgSub =>
+      'Tritt einem Unternehmen bei, das Ayanlab bereits nutzt, oder erstelle eine neue Organisation. Für den Beitritt ist die Freigabe durch den Admin nötig.';
+
+  @override
+  String get gsOrgJoinTitle => 'Einer bestehenden Organisation beitreten';
+
+  @override
+  String get gsOrgSearchHint => 'Name oder Code der Organisation';
+
+  @override
+  String get gsOrgSearch => 'Suchen';
+
+  @override
+  String get gsOrgNone =>
+      'Keine freigegebene Organisation passt zu deiner Suche.';
+
+  @override
+  String get gsOrgRequest => 'Beitritt anfragen';
+
+  @override
+  String get gsOrgCreateTitle => 'Neue Organisation erstellen';
+
+  @override
+  String get gsOrgCreateSub =>
+      'Du wirst Admin der Organisation. Als Nächstes gibst du die Unternehmensdaten ein.';
+
+  @override
+  String get gsOrgCreateButton => 'Organisation erstellen';
+
+  @override
+  String gsJoinedPending(String name) {
+    return 'Deine Beitrittsanfrage an $name wurde gesendet. Der Zugang öffnet sich, sobald ein Admin sie freigibt.';
+  }
+
+  @override
+  String get gsCompanyJoinedNote =>
+      'Nur der Admin deiner Organisation kann deren Unternehmensdaten bearbeiten.';
+
+  @override
+  String get gsCompanyEditSub =>
+      'Aktualisiere deine rechtlichen Geschäftsdaten. Änderungen werden anhand der Plattformregeln geprüft.';
+
+  @override
+  String get gsSaveChanges => 'Änderungen speichern';
 }
