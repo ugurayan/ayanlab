@@ -917,5 +917,6 @@
   "gs.joined_pending": "Your request to join {name} was sent. Access opens once an admin approves it.",
   "gs.company_joined_note": "Only the admin of your organisation can edit its company details.",
   "gs.company_edit_sub": "Update your legal business details. Changes are checked against the platform rules.",
-  "gs.save_changes": "Save changes"
+  "gs.save_changes": "Save changes",
+  "gs.org_join_sub": "Pick an approved organisation. Its admin approves your request after you finish."
 }

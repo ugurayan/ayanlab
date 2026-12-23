@@ -223,7 +223,7 @@ function CompanyEditor({ orgId, approved, onSaved }: { orgId: string; approved: 
     <section className="gs-page">
       <h1>{t('gs.company_title')}</h1>
       <p className="gs-sub">{t('gs.company_edit_sub')}</p>
-      <form className="gs-card gs-form" onSubmit={save} noValidate>
+      <form className="gs-card gs-form wiz" onSubmit={save} noValidate>
         <CompanyFields form={form} setForm={setForm} errors={errors} lockedEin={approved} />
         {touched && Object.keys(errors).length > 0 && <div className="login-error" role="alert">{t('gs.fix_errors')}</div>}
         {error && <div className="login-error" role="alert">{error}</div>}

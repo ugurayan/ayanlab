@@ -1,5 +1,5 @@
-import { useEffect, useState, type Dispatch, type FormEvent, type ReactNode, type SetStateAction } from 'react';
-import { APP_ID } from './auth';
+import { useEffect, useRef, useState, type Dispatch, type FormEvent, type ReactNode, type SetStateAction } from 'react';
+import { APP_ID, getSession } from './auth';
 import { useT } from './i18n/locale';
 import { US_STATES } from './usStates';
 import { formatUsPhone, isValidEmail, isValidUsPhone, phoneDigits } from './authValidation';
@@ -9,10 +9,13 @@ import {
 } from './platform';
 
 /**
- * Sign-up wizard, shown right after the user is created and until the agreements are accepted:
- *   1. Organisation: join an approved organisation (admin approves), or create a new one.
- *   2. Company: legal details, only on the create path (or to finish a half-saved organisation).
- *   3. Agreements: the five acceptances. Then the user goes to the home page.
+ * Sign-up wizard, shown until the agreements are accepted:
+ *   1. Organisation: join an approved organisation, or create a new one.
+ *   2. Company: legal details (create path only).
+ *   3. Agreements: the five acceptances.
+ *
+ * Nothing about the organisation is written to the platform until the last step is submitted. Until then the
+ * answers are kept in this browser (localStorage), so a reload resumes where the user stopped.
  */
 
 export type Form = {
@@ -108,7 +111,7 @@ export function step1Errors(f: Form, t: (k: string) => string): FormErrors {
   return e;
 }
 
-/** The company detail fields. The parent owns the form and the <form> element. */
+/** The company detail fields. The parent owns the form element. Inputs and selects share one size. */
 export function CompanyFields({ form, setForm, errors, lockedEin }: {
   form: Form; setForm: Dispatch<SetStateAction<Form>>; errors: FormErrors; lockedEin: boolean;
 }) {
@@ -118,48 +121,36 @@ export function CompanyFields({ form, setForm, errors, lockedEin }: {
     <>
       <Text label={t('gs.f_legal_name')} value={form.legalName} onChange={set('legalName')} error={errors.legalName} />
       <Text label={t('gs.f_dba')} value={form.dbaName} onChange={set('dbaName')} />
-      <label className="gs-field">
-        <span>{t('gs.f_entity_type')} *</span>
-        <select value={form.entityType} onChange={set('entityType')} aria-invalid={!!errors.entityType}>
-          <option value="">{t('gs.select')}</option>
-          {ENTITY_TYPES.map((k) => <option key={k} value={k}>{t(`gs.entity_${k}`)}</option>)}
-        </select>
-        {errors.entityType && <small className="field-error">{errors.entityType}</small>}
-      </label>
+      <Select label={`${t('gs.f_entity_type')} *`} value={form.entityType} onChange={set('entityType')} error={errors.entityType}>
+        <option value="">{t('gs.select')}</option>
+        {ENTITY_TYPES.map((k) => <option key={k} value={k}>{t(`gs.entity_${k}`)}</option>)}
+      </Select>
       <Text label={t('gs.f_ein')} value={form.ein} placeholder="12-3456789" inputMode="numeric"
         disabled={lockedEin} hint={lockedEin ? t('gs.ein_locked') : undefined}
         onChange={(e) => setForm((f) => ({ ...f, ein: formatEin(e.target.value) }))} error={errors.ein} />
-      <label className="gs-field">
-        <span>{t('gs.f_state_formed')} *</span>
-        <select value={form.stateOfFormation} onChange={set('stateOfFormation')} aria-invalid={!!errors.stateOfFormation}>
-          <option value="">{t('gs.select')}</option>
-          {US_STATES.map((s) => <option key={s.code} value={s.code}>{s.name}</option>)}
-        </select>
-        {errors.stateOfFormation && <small className="field-error">{errors.stateOfFormation}</small>}
-      </label>
-      <h2 className="gs-h2">{t('gs.section_address')}</h2>
+      <Select label={`${t('gs.f_state_formed')} *`} value={form.stateOfFormation} onChange={set('stateOfFormation')} error={errors.stateOfFormation}>
+        <option value="">{t('gs.select')}</option>
+        {US_STATES.map((s) => <option key={s.code} value={s.code}>{s.name}</option>)}
+      </Select>
+      <h2 className="wiz-section">{t('gs.section_address')}</h2>
       <Text label={t('gs.f_address1')} value={form.addressLine1} onChange={set('addressLine1')} error={errors.addressLine1} />
       <Text label={t('gs.f_address2')} value={form.addressLine2} onChange={set('addressLine2')} />
-      <div className="gs-row">
+      <div className="wiz-row">
         <Text label={t('gs.f_city')} value={form.city} onChange={set('city')} error={errors.city} />
-        <label className="gs-field">
-          <span>{t('gs.f_state')} *</span>
-          <select value={form.stateCode} onChange={set('stateCode')} aria-invalid={!!errors.stateCode}>
-            <option value="">{t('gs.select')}</option>
-            {US_STATES.map((s) => <option key={s.code} value={s.code}>{s.code}</option>)}
-          </select>
-          {errors.stateCode && <small className="field-error">{errors.stateCode}</small>}
-        </label>
+        <Select label={`${t('gs.f_state')} *`} value={form.stateCode} onChange={set('stateCode')} error={errors.stateCode}>
+          <option value="">{t('gs.select')}</option>
+          {US_STATES.map((s) => <option key={s.code} value={s.code}>{s.code}</option>)}
+        </Select>
         <Text label={t('gs.f_zip')} value={form.postalCode} inputMode="numeric" error={errors.postalCode}
           onChange={(e) => setForm((f) => ({ ...f, postalCode: formatZip(e.target.value) }))} />
       </div>
-      <h2 className="gs-h2">{t('gs.section_contact')}</h2>
+      <h2 className="wiz-section">{t('gs.section_contact')}</h2>
       <Text label={t('gs.f_phone')} value={form.businessPhone} inputMode="tel" placeholder="(555) 555-5555" error={errors.businessPhone}
         onChange={(e) => setForm((f) => ({ ...f, businessPhone: formatUsPhone(e.target.value) }))} />
       <Text label={t('gs.f_business_email')} value={form.businessEmail} type="email" error={errors.businessEmail} onChange={set('businessEmail')} />
       <Text label={t('gs.f_website')} value={form.websiteUrl} placeholder="https://" error={errors.websiteUrl} onChange={set('websiteUrl')} />
       <Text label={t('gs.f_industry')} value={form.industry} onChange={set('industry')} />
-      <h2 className="gs-h2">{t('gs.section_owner')}</h2>
+      <h2 className="wiz-section">{t('gs.section_owner')}</h2>
       <Text label={t('gs.f_owner_name')} value={form.ownerName} error={errors.ownerName} onChange={set('ownerName')} />
       <Text label={t('gs.f_owner_title')} value={form.ownerTitle} error={errors.ownerTitle} onChange={set('ownerTitle')} />
       <Text label={t('gs.f_owner_percent')} value={form.ownerPercent} inputMode="numeric" error={errors.ownerPercent}
@@ -168,11 +159,11 @@ export function CompanyFields({ form, setForm, errors, lockedEin }: {
   );
 }
 
-/** The five acceptances. The parent enables its submit button only when all are ticked. */
+/** The five acceptances: one row each, same size, the whole row is the click target. */
 export function AgreementFields({ agree, setAgree }: { agree: Agreements; setAgree: (a: Agreements) => void }) {
   const { t } = useT();
   return (
-    <>
+    <div className="wiz-agrees">
       <Agree checked={agree.terms} onChange={(v) => setAgree({ ...agree, terms: v })}>
         <Link href={LEGAL_LINKS.terms}>{t('gs.agree_terms_link')}</Link> {t('gs.agree_terms_text')}
       </Agree>
@@ -188,20 +179,46 @@ export function AgreementFields({ agree, setAgree }: { agree: Agreements; setAgr
       <Agree checked={agree.accuracy} onChange={(v) => setAgree({ ...agree, accuracy: v })}>
         {t('gs.agree_accuracy_text')}
       </Agree>
-    </>
+    </div>
   );
-}
-
-/** Where the wizard starts. Derived from the server state, so a reload resumes where the user stopped. */
-export function startStep(statuses: OrgStatus[]): Step {
-  if (statuses.length === 0) return 'org';
-  const admin = statuses.find((s) => s.role === 'ORGANIZATION_ADMIN');
-  if (admin && !admin.profileComplete) return 'company';
-  return 'agreements';
 }
 
 type Step = 'org' | 'company' | 'agreements';
 type Path = 'create' | 'join' | null;
+type JoinOrg = { id: string; name: string };
+type Draft = { step: Step; path: Path; joinOrg: JoinOrg | null; form: Form; agree: Agreements };
+
+const STEP_ORDER: Step[] = ['org', 'company', 'agreements'];
+
+/** The answers are kept per signed-in user in this browser until the last step is submitted. */
+function draftKey(): string {
+  return `accounting.onboarding.draft.${(getSession()?.email ?? 'anonymous').toLowerCase()}`;
+}
+
+function readDraft(): Draft | null {
+  try {
+    const raw = localStorage.getItem(draftKey());
+    return raw ? (JSON.parse(raw) as Draft) : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeDraft(d: Draft) {
+  try {
+    localStorage.setItem(draftKey(), JSON.stringify(d));
+  } catch {
+    // Storage full or disabled: the wizard still works, the answers just are not kept across a reload.
+  }
+}
+
+function clearDraft() {
+  try {
+    localStorage.removeItem(draftKey());
+  } catch {
+    // Nothing to clear.
+  }
+}
 
 export function OnboardingWizard({ onDone, onLogout }: { onDone: () => void; onLogout: () => void }) {
   const { t } = useT();
@@ -216,8 +233,8 @@ export function OnboardingWizard({ onDone, onLogout }: { onDone: () => void; onL
     return () => { alive = false; };
   }, [t]);
 
-  if (loadError) return <div className="login-wrap"><div className="login-error" role="alert">{loadError}</div></div>;
-  if (!statuses) return <div className="login-wrap"><p className="login-sub">{t('login.loading_permissions')}</p></div>;
+  if (loadError) return <div className="wiz-shell"><div className="login-error" role="alert">{loadError}</div></div>;
+  if (!statuses) return <div className="wiz-shell"><p className="login-sub">{t('login.loading_permissions')}</p></div>;
   return <WizardFlow initial={statuses} onDone={onDone} onLogout={onLogout} />;
 }
 
@@ -225,33 +242,49 @@ function WizardFlow({ initial, onDone, onLogout }: { initial: OrgStatus[]; onDon
   const { t } = useT();
   const admin = initial.find((s) => s.role === 'ORGANIZATION_ADMIN') ?? null;
   const adminOrgId = admin?.orgId ?? null;
+  // An organisation saved by an earlier attempt without its company details: finish those details first.
+  const adminIncomplete = adminOrgId !== null && !admin?.profileComplete;
   const approved = admin?.verificationStatus === 'APPROVED';
 
-  const [step, setStep] = useState<Step>(() => startStep(initial));
-  const [path, setPath] = useState<Path>(null);
-  const [form, setForm] = useState<Form>(emptyForm);
-  const [agree, setAgree] = useState<Agreements>(noAgreements);
+  const [initialDraft] = useState<Draft | null>(() => (adminIncomplete ? null : readDraft()));
+  const [step, setStep] = useState<Step>(() => {
+    if (adminIncomplete) return 'company';
+    if (initialDraft) return initialDraft.step;
+    return initial.length > 0 ? 'agreements' : 'org';
+  });
+  const [path, setPath] = useState<Path>(() => {
+    if (adminIncomplete) return 'create';
+    if (initialDraft) return initialDraft.path;
+    return null;
+  });
+  const [joinOrg, setJoinOrg] = useState<JoinOrg | null>(initialDraft?.joinOrg ?? null);
+  const [form, setForm] = useState<Form>(initialDraft?.form ?? emptyForm);
+  const [agree, setAgree] = useState<Agreements>(initialDraft?.agree ?? noAgreements);
   const [touched, setTouched] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [profileReady, setProfileReady] = useState(!adminOrgId);
+  const [profileReady, setProfileReady] = useState(!adminIncomplete);
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<FoundOrg[] | null>(null);
-  const [joinedName, setJoinedName] = useState<string | null>(null);
+  const finished = useRef(false);
 
-  // An organisation that was started but not finished: load what was saved so the user continues from it.
+  // Keep the answers in this browser on every change, so a reload does not lose them.
   useEffect(() => {
-    if (!adminOrgId) return;
+    if (finished.current) return;
+    writeDraft({ step, path, joinOrg, form, agree });
+  }, [step, path, joinOrg, form, agree]);
+
+  // Only for an organisation that is missing its company details: load what was saved.
+  useEffect(() => {
+    if (!adminIncomplete || !adminOrgId) return;
     let alive = true;
     onboardingApi.profile(adminOrgId)
       .then((p) => { if (alive) { setForm(formFromProfile(p)); setProfileReady(true); } })
       .catch((e) => { if (alive) { setError(e instanceof Error ? e.message : t('common.unexpected_error')); setProfileReady(true); } });
     return () => { alive = false; };
-  }, [adminOrgId, t]);
+  }, [adminIncomplete, adminOrgId, t]);
 
   const errors: FormErrors = touched ? step1Errors(form, t) : {};
-  // A profile is written on the create path, or when an organisation was started but its profile is incomplete.
-  const needsProfileSave = path === 'create' || (adminOrgId !== null && !admin?.profileComplete);
 
   async function search(e: FormEvent) {
     e.preventDefault();
@@ -267,38 +300,31 @@ function WizardFlow({ initial, onDone, onLogout }: { initial: OrgStatus[]; onDon
     }
   }
 
-  async function requestJoin(org: FoundOrg) {
-    setBusy(true); setError(null);
-    try {
-      await onboardingApi.requestJoin(org.id, { appId: APP_ID });
-      setJoinedName(org.name);
-      setPath('join');
-      setStep('agreements');
-    } catch (err) {
-      setError(err instanceof Error ? err.message : t('common.unexpected_error'));
-    } finally {
-      setBusy(false);
-    }
-  }
-
   function companyNext(e: FormEvent) {
     e.preventDefault();
     setTouched(true);
     if (Object.keys(step1Errors(form, t)).length === 0) setStep('agreements');
   }
 
+  /**
+   * The only step that writes to the platform. Re-reads the server state first, so a retry after a failure
+   * does not create the organisation or the join request twice.
+   */
   async function finish(e: FormEvent) {
     e.preventDefault();
-    if (!isAllAgreed(agree)) return;
+    if (!isAllAgreed(agree) || busy) return;
     setBusy(true); setError(null);
     try {
-      if (needsProfileSave) {
-        let orgId = adminOrgId;
-        if (!orgId) {
-          const created = await onboardingApi.createOrganization({ name: form.legalName.trim(), appId: APP_ID });
-          orgId = created.id;
-        }
+      const current = await onboardingApi.me();
+      const existingAdmin = current.find((s) => s.role === 'ORGANIZATION_ADMIN') ?? null;
+      if (path === 'create') {
+        const orgId = existingAdmin?.orgId ?? (await onboardingApi.createOrganization({ name: form.legalName.trim(), appId: APP_ID })).id;
         await onboardingApi.saveProfile(orgId, toProfileInput(form, agree));
+      } else if (existingAdmin && !existingAdmin.profileComplete) {
+        await onboardingApi.saveProfile(existingAdmin.orgId, toProfileInput(form, agree));
+      }
+      if (path === 'join' && joinOrg && !current.some((s) => s.orgId === joinOrg.id)) {
+        await onboardingApi.requestJoin(joinOrg.id, { appId: APP_ID });
       }
       await onboardingApi.acceptAgreements({
         termsAccepted: agree.terms,
@@ -307,6 +333,8 @@ function WizardFlow({ initial, onDone, onLogout }: { initial: OrgStatus[]; onDon
         communicationsAccepted: agree.communications,
         accuracyCertified: agree.accuracy,
       });
+      finished.current = true;
+      clearDraft();
       onDone();
     } catch (err) {
       setError(err instanceof Error ? err.message : t('common.unexpected_error'));
@@ -315,102 +343,130 @@ function WizardFlow({ initial, onDone, onLogout }: { initial: OrgStatus[]; onDon
     }
   }
 
-  const order: Step[] = ['org', 'company', 'agreements'];
+  const orgReady = path === 'create' || (path === 'join' && joinOrg !== null);
+  const backFromAgreements = path === 'create' ? 'company' : 'org';
 
   return (
-    <div className="login-wrap">
-      <section className="gs-page gs-wizard">
-        <WizardSteps current={step} order={order} />
+    <div className="wiz-shell">
+      <section className="wiz wiz-card" aria-labelledby="wiz-title">
+        <header className="wiz-top">
+          <WizardProgress current={step} />
+          <button type="button" className="wiz-logout" onClick={onLogout}>{t('nav.logout')}</button>
+        </header>
 
         {step === 'org' && (
           <>
-            <h1>{t('gs.org_title')}</h1>
-            <p className="gs-sub">{t('gs.org_sub')}</p>
-            <div className="gs-card gs-form">
-              <h2 className="gs-h2">{t('gs.org_join_title')}</h2>
-              <form className="gs-search" onSubmit={search}>
-                <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('gs.org_search_placeholder')}
-                  aria-label={t('gs.org_search_placeholder')} />
-                <button type="submit" disabled={busy || !query.trim()}>{t('gs.org_search')}</button>
-              </form>
-              {results && results.length === 0 && <p className="gs-sub">{t('gs.org_none')}</p>}
-              {results && results.length > 0 && (
-                <ul className="gs-checklist">
-                  {results.map((o) => (
-                    <li key={o.id} className="todo">
-                      <span className="gs-check-label">{o.name} <small className="gs-sub">{o.code}</small></span>
-                      <button type="button" className="link-btn" disabled={busy} onClick={() => void requestJoin(o)}>
-                        {t('gs.org_request')}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              )}
-              <h2 className="gs-h2">{t('gs.org_create_title')}</h2>
-              <p className="gs-sub">{t('gs.org_create_sub')}</p>
-              <div className="gs-actions">
-                <button type="button" className="primary" onClick={() => { setPath('create'); setStep('company'); }}>
-                  {t('gs.org_create_button')}
-                </button>
-              </div>
+            <h1 id="wiz-title" className="wiz-title">{t('gs.org_title')}</h1>
+            <p className="wiz-sub">{t('gs.org_sub')}</p>
+            <div className="wiz-options" role="radiogroup" aria-label={t('gs.org_title')}>
+              <button type="button" role="radio" aria-checked={path === 'join'} className="wiz-option"
+                onClick={() => setPath('join')}>
+                <span className="wiz-option-title">{t('gs.org_join_title')}</span>
+                <span className="wiz-option-sub">{t('gs.org_join_sub')}</span>
+              </button>
+              <button type="button" role="radio" aria-checked={path === 'create'} className="wiz-option"
+                onClick={() => setPath('create')}>
+                <span className="wiz-option-title">{t('gs.org_create_title')}</span>
+                <span className="wiz-option-sub">{t('gs.org_create_sub')}</span>
+              </button>
             </div>
+
+            {path === 'join' && (
+              <div className="wiz-panel">
+                <form className="wiz-search" onSubmit={search}>
+                  <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('gs.org_search_placeholder')}
+                    aria-label={t('gs.org_search_placeholder')} />
+                  <button type="submit" disabled={busy || !query.trim()}>{t('gs.org_search')}</button>
+                </form>
+                {joinOrg && <p className="wiz-selected">{joinOrg.name}</p>}
+                {results && results.length === 0 && <p className="wiz-muted">{t('gs.org_none')}</p>}
+                {results && results.length > 0 && (
+                  <ul className="wiz-results">
+                    {results.map((o) => (
+                      <li key={o.id}>
+                        <button type="button" className="wiz-result" aria-pressed={joinOrg?.id === o.id}
+                          onClick={() => setJoinOrg({ id: o.id, name: o.name })}>
+                          <span>{o.name}</span>
+                          <small>{o.code}</small>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
+
+            {error && <div className="login-error" role="alert">{error}</div>}
+            <footer className="wiz-actions">
+              <span />
+              <button type="button" className="primary wiz-next" disabled={!orgReady}
+                onClick={() => setStep(path === 'create' ? 'company' : 'agreements')}>
+                {t('gs.continue')}
+              </button>
+            </footer>
           </>
         )}
 
         {step === 'company' && (
           !profileReady ? <p className="login-sub">{t('login.loading_permissions')}</p> : (
-            <>
-              <h1>{t('gs.company_title')}</h1>
-              <p className="gs-sub">{t('gs.company_sub')}</p>
-              <form className="gs-card gs-form" onSubmit={companyNext} noValidate>
+            <form onSubmit={companyNext} noValidate>
+              <h1 id="wiz-title" className="wiz-title">{t('gs.company_title')}</h1>
+              <p className="wiz-sub">{t('gs.company_sub')}</p>
+              <div className="wiz-fields">
                 <CompanyFields form={form} setForm={setForm} errors={errors} lockedEin={approved} />
-                {touched && Object.keys(errors).length > 0 && <div className="login-error" role="alert">{t('gs.fix_errors')}</div>}
-                <div className="gs-actions">
-                  {!adminOrgId && <button type="button" onClick={() => setStep('org')}>{t('gs.back')}</button>}
-                  <button type="submit" className="primary">{t('gs.continue')}</button>
-                </div>
-              </form>
-            </>
+              </div>
+              {touched && Object.keys(errors).length > 0 && <div className="login-error" role="alert">{t('gs.fix_errors')}</div>}
+              <footer className="wiz-actions">
+                <button type="button" onClick={() => setStep('org')}>{t('gs.back')}</button>
+                <button type="submit" className="primary">{t('gs.continue')}</button>
+              </footer>
+            </form>
           )
         )}
 
         {step === 'agreements' && (
-          <>
-            <h1>{t('gs.agreements_title')}</h1>
-            <p className="gs-sub">{t('gs.agreements_sub')}</p>
-            {joinedName && <p className="gs-sub">{t('gs.joined_pending', { name: joinedName })}</p>}
-            <form className="gs-card gs-form" onSubmit={finish}>
-              <AgreementFields agree={agree} setAgree={setAgree} />
-              {error && <div className="login-error" role="alert">{error}</div>}
-              <div className="gs-actions">
-                {path === 'create' && !adminOrgId && (
-                  <button type="button" onClick={() => setStep('company')} disabled={busy}>{t('gs.back')}</button>
-                )}
-                <button type="submit" className="primary" disabled={!isAllAgreed(agree) || busy}>{t('gs.save_continue')}</button>
-              </div>
-            </form>
-          </>
+          <form onSubmit={finish}>
+            <h1 id="wiz-title" className="wiz-title">{t('gs.agreements_title')}</h1>
+            <p className="wiz-sub">{t('gs.agreements_sub')}</p>
+            <AgreementFields agree={agree} setAgree={setAgree} />
+            {error && <div className="login-error" role="alert">{error}</div>}
+            <footer className="wiz-actions">
+              <button type="button" onClick={() => setStep(backFromAgreements)} disabled={busy}>{t('gs.back')}</button>
+              <button type="submit" className="primary" disabled={!isAllAgreed(agree) || busy}>{t('gs.save_continue')}</button>
+            </footer>
+          </form>
         )}
-
-        {error && step !== 'agreements' && <div className="login-error" role="alert">{error}</div>}
-        <button type="button" className="link-btn gs-wizard-logout" onClick={onLogout}>{t('nav.logout')}</button>
       </section>
     </div>
   );
 }
 
-function WizardSteps({ current, order }: { current: Step; order: Step[] }) {
+function WizardProgress({ current }: { current: Step }) {
   const { t } = useT();
   const labels: Record<Step, string> = {
     org: t('gs.step_org'), company: t('gs.step_company'), agreements: t('gs.step_agreements'),
   };
-  const at = order.indexOf(current);
+  const at = STEP_ORDER.indexOf(current);
   return (
-    <ol className="gs-steps" aria-label={t('gs.steps_label')}>
-      {order.map((s, i) => (
-        <li key={s} className={i === at ? 'current' : i < at ? 'done' : ''}>{labels[s]}</li>
+    <ol className="wiz-progress" aria-label={t('gs.steps_label')}>
+      {STEP_ORDER.map((s, i) => (
+        <li key={s} className={i === at ? 'current' : i < at ? 'done' : undefined} aria-current={i === at ? 'step' : undefined}>
+          {labels[s]}
+        </li>
       ))}
     </ol>
+  );
+}
+
+function Select({ label, value, onChange, error, children }: {
+  label: string; value: string; onChange: (e: { target: { value: string } }) => void; error?: string; children: ReactNode;
+}) {
+  return (
+    <label className="gs-field">
+      <span>{label}</span>
+      <select value={value} onChange={onChange} aria-invalid={!!error}>{children}</select>
+      {error && <small className="field-error">{error}</small>}
+    </label>
   );
 }
 
@@ -430,7 +486,7 @@ export function Text({ label, value, onChange, error, hint, disabled, ...rest }:
 
 function Agree({ checked, onChange, children }: { checked: boolean; onChange: (v: boolean) => void; children: ReactNode }) {
   return (
-    <label className="gs-agree">
+    <label className="wiz-agree">
       <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} />
       <span>{children}</span>
     </label>
