@@ -59,7 +59,8 @@ export const onboardingApi = {
   search: (q: string) => platformRequest<FoundOrg[]>(`/onboarding/organizations/search?q=${encodeURIComponent(q)}`),
   createOrganization: (body: { name: string; code?: string; description?: string; appId: string }) =>
     platformRequest<FoundOrg>('/onboarding/organizations', { method: 'POST', body: JSON.stringify(body) }),
-  requestJoin: (orgId: string, body: { appId: string; message?: string }) =>
+  // Agreement flags are sent with the join request on the wizard's final submit; they are stored on the link.
+  requestJoin: (orgId: string, body: { appId: string; message?: string; termsAccepted?: boolean; privacyAccepted?: boolean; eSignAccepted?: boolean; communicationsAccepted?: boolean; accuracyCertified?: boolean }) =>
     platformRequest<JoinRequest>(`/onboarding/organizations/${orgId}/join-requests`, { method: 'POST', body: JSON.stringify(body) }),
   joinRequests: (orgId: string) => platformRequest<JoinRequest[]>(`/onboarding/organizations/${orgId}/join-requests`),
   decideJoin: (orgId: string, userId: string, approve: boolean) =>
@@ -70,8 +71,6 @@ export const onboardingApi = {
   profile: (orgId: string) => platformRequest<CompanyProfile>(`/onboarding/organizations/${orgId}/profile`),
   saveProfile: (orgId: string, body: CompanyProfileInput) =>
     platformRequest<CompanyProfile>(`/onboarding/organizations/${orgId}/profile`, { method: 'PUT', body: JSON.stringify(body) }),
-  acceptAgreements: (body: { termsAccepted: boolean; privacyAccepted: boolean; eSignAccepted: boolean; communicationsAccepted: boolean; accuracyCertified: boolean }) =>
-    platformRequest<{ agreementsAcceptedAt: string }>('/onboarding/agreements', { method: 'POST', body: JSON.stringify(body) }),
 };
 
 /**

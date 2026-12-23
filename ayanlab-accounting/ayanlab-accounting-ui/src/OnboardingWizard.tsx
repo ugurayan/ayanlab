@@ -330,16 +330,21 @@ function WizardFlow({ initial, onDone, onLogout }: { initial: OrgStatus[]; onDon
       } else if (existingAdmin && !existingAdmin.profileComplete) {
         await onboardingApi.saveProfile(existingAdmin.orgId, toProfileInput(form, agree));
       }
-      if (path === 'join' && joinOrg && !current.some((s) => s.orgId === joinOrg.id)) {
-        await onboardingApi.requestJoin(joinOrg.id, { appId: APP_ID });
+      // The join request carries the agreements, so they are stored on the link to the organisation.
+      // A request that is still waiting may be sent again to record them; any other existing link is left alone.
+      if (path === 'join' && joinOrg) {
+        const link = current.find((s) => s.orgId === joinOrg.id);
+        if (!link || link.membershipStatus === 'REQUESTED') {
+          await onboardingApi.requestJoin(joinOrg.id, {
+            appId: APP_ID,
+            termsAccepted: agree.terms,
+            privacyAccepted: agree.privacy,
+            eSignAccepted: agree.esign,
+            communicationsAccepted: agree.communications,
+            accuracyCertified: agree.accuracy,
+          });
+        }
       }
-      await onboardingApi.acceptAgreements({
-        termsAccepted: agree.terms,
-        privacyAccepted: agree.privacy,
-        eSignAccepted: agree.esign,
-        communicationsAccepted: agree.communications,
-        accuracyCertified: agree.accuracy,
-      });
       finished.current = true;
       clearDraft();
       onDone();
