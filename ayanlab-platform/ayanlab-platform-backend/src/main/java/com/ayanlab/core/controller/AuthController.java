@@ -307,7 +307,7 @@ public class AuthController extends BaseController {
         }
     }
 
-    // Consumers: ayanlab-accounting-ui, ayanlab-accounting-mobile, ayanlab-pms-ui/backend, ayanlab-hrm-backend (PlatformIdentityClient), ayanlab-platform-ui (AuthContext). Only add fields here; never rename or remove one.
+    // Consumers: ayanlab-accounting-ui, ayanlab-accounting-mobile, ayanlab-pms-ui/backend, ayanlab-hrm-backend (PlatformIdentityClient), ayanlab-platform-ui (AuthContext). Only add fields here; never rename or remove one. Added: mobile, createdAt, updatedAt (2026-12-22).
     @GetMapping("/me")
     public ResponseEntity<ApiResponse<CurrentSessionResponse>> me(
             @ClientHeaders ClientHeadersPayload headers) {
@@ -337,6 +337,9 @@ public class AuthController extends BaseController {
                     .emailVerified(user != null && Boolean.TRUE.equals(user.getIsEmailVerified()))
                     .mobileVerified(user != null && Boolean.TRUE.equals(user.getIsMobileVerified()))
                     .agreementsAccepted(user != null && onboarding.hasAcceptedAgreements(user.getId()))
+                    .mobile(user != null ? user.getMobile() : null)
+                    .createdAt(user != null ? user.getCreatedAt() : null)
+                    .updatedAt(user != null ? user.getUpdatedAt() : null)
                     .build();
             return okBody(data, ctx);
         } catch (Exception e) {

@@ -5,7 +5,7 @@ import { formatTaxId } from './money';
 import { api, ApiError, Business, Customer, Invoice, Product, StateRow, TaxEstimate } from './api';
 import { can, getSession, logout, Session, SESSION_EXPIRED_EVENT } from './auth';
 import { AuthPages } from './AuthPages';
-import { GettingStarted } from './GettingStarted';
+import { ProfilePage, ProfileGate } from './Profile';
 import { OnboardingWizard } from './OnboardingWizard';
 import { MeInfo, sessionApi } from './platform';
 import { useT } from './i18n/locale';
@@ -22,7 +22,7 @@ import { ExpenseReportPage, PaymentReportPage, CashBankReportPage, CashFlowPage 
 import { StockCountPage } from './StockCount';
 
 type Tab = 'dashboard' | 'invoices' | 'quotes' | 'customers' | 'cash' | 'templates' | 'sales-report' | 'collections-report' | 'income-report' | 'reports' | 'settings'
-  | 'expenses' | 'suppliers' | 'employees' | 'expense-report' | 'payment-report' | 'checks' | 'cash-bank-report' | 'cash-flow' | 'stock-count' | StockPage;
+  | 'expenses' | 'suppliers' | 'employees' | 'expense-report' | 'payment-report' | 'checks' | 'cash-bank-report' | 'cash-flow' | 'stock-count' | 'profile' | StockPage;
 
 const STOCK_TABS: StockPage[] = [
   'products', 'warehouses', 'transfers', 'transfer-approvals', 'deliveries-out', 'deliveries-in', 'delivery-approvals', 'price-lists', 'movements', 'stock-report',
@@ -58,8 +58,10 @@ const TAB_ICON: Record<Tab, IconName> = {
   checks: 'check',
   'cash-bank-report': 'bank',
   'cash-flow': 'wave',
+  profile: 'badge',
 };
 const TAB_LABEL: Record<Tab, string> = {
+  profile: 'profile.nav',
   dashboard: 'nav.dashboard',
   invoices: 'nav.invoices',
   customers: 'nav.customers',
@@ -123,9 +125,11 @@ const TAB_PERMISSION: Record<Tab, string> = {
   checks: 'accounting:checks:read',
   'cash-bank-report': 'accounting:reports:read',
   'cash-flow': 'accounting:reports:read',
+  profile: '',
 };
 /** Sol menü: açılır-kapanır gruplar. Tek öğeli kayıtlar (label yok) düz listelenir. */
 const NAV_SECTIONS: { key: string; label?: string; icon?: IconName; tabs: Tab[] }[] = [
+  { key: 'profile', tabs: ['profile'] },
   { key: 'dashboard', tabs: ['dashboard'] },
   { key: 'sales', label: 'nav.group_sales', icon: 'sales',
     tabs: ['invoices', 'quotes', 'customers', 'templates', 'sales-report', 'collections-report', 'income-report'] },
@@ -262,31 +266,27 @@ function SignedIn({ onLogout }: { onLogout: () => void }) {
   if (!me.agreementsAccepted) {
     return <OnboardingWizard onDone={() => setGrantsVersion((v) => v + 1)} onLogout={onLogout} />;
   }
-  // The workspace opens only when email and mobile are verified and the organisation has been approved (grants exist).
-  // Until then the getting-started screen shows what is left, and the other pages stay visible but disabled.
+  // The workspace is ready when email, mobile and the organisation are approved (grants exist). Until then the
+  // menu stays fully visible, and each page body points the user to their profile instead of showing content.
   const ready = grants.length > 0 && me.emailVerified && me.mobileVerified;
-  if (!ready) {
-    return (
-      <GettingStarted
-        sections={NAV_SECTIONS}
-        tabLabels={TAB_LABEL}
-        onChanged={() => setGrantsVersion((v) => v + 1)}
-        onLogout={onLogout}
-      />
-    );
-  }
-  return <Workspace grants={grants} onLogout={onLogout} />;
+  return (
+    <Workspace grants={grants} ready={ready} me={me} onChanged={() => setGrantsVersion((v) => v + 1)} onLogout={onLogout} />
+  );
 }
 
-function Workspace({ grants, onLogout }: { grants: string[]; onLogout: () => void }) {
+function Workspace({ grants, ready, me, onChanged, onLogout }: {
+  grants: string[]; ready: boolean; me: MeInfo; onChanged: () => void; onLogout: () => void;
+}) {
   const { t } = useT();
-  const [chosen, setTab] = useState<Tab>('dashboard');
+  const [chosen, setTab] = useState<Tab>(ready ? 'dashboard' : 'profile');
   // Menü yalnızca izin verilen sekmeleri gösterir; seçili sekme izinli değilse ilk izinli sekmeye düşer.
   const visibleSections = NAV_SECTIONS
-    .map((section) => ({ ...section, tabs: section.tabs.filter((k) => can(grants, TAB_PERMISSION[k])) }))
+    .map((section) => ({ ...section, tabs: section.tabs.filter((k) => !ready || k === 'profile' || can(grants, TAB_PERMISSION[k])) }))
     .filter((section) => section.tabs.length > 0);
   const allowedTabs = visibleSections.flatMap((section) => section.tabs);
   const tab: Tab = allowedTabs.includes(chosen) || allowedTabs.length === 0 ? chosen : allowedTabs[0];
+  // Until the profile is approved, only the profile page renders; other pages show the notice instead.
+  const gated = !ready && tab !== 'profile';
   const NAV = visibleSections;
   const [error, setError] = useState<string | null>(null);
   // Açık/kapalı durumu: kullanıcı ne seçtiyse o; seçmediyse aktif sekmenin grubu açık.
@@ -297,7 +297,7 @@ function Workspace({ grants, onLogout }: { grants: string[]; onLogout: () => voi
   const [navOpen, setNavOpen] = useState(false);
 
   return (
-    <div className={navOpen ? 'shell nav-open' : 'shell'}>
+    <div className={navOpen ? 'shell ds-shell nav-open' : 'shell ds-shell'}>
       <div className="nav-scrim" onClick={() => setNavOpen(false)} aria-hidden="true" />
       <aside className="sidebar" onClick={(e) => { if ((e.target as HTMLElement).closest('button.nav')) setNavOpen(false); }}>
         <div className="brand">{t('app.name')}</div>
@@ -344,26 +344,28 @@ function Workspace({ grants, onLogout }: { grants: string[]; onLogout: () => voi
         {error && (
           <button type="button" className="error" role="alert" onClick={() => setError(null)}>{error}</button>
         )}
-        {tab === 'dashboard' && <Dashboard onError={setError} />}
-        {tab === 'invoices' && <Invoices onError={setError} />}
-        {tab === 'customers' && <Customers onError={setError} />}
-        {tab === 'quotes' && <QuotesPage onError={setError} />}
-        {tab === 'cash' && <CashPage onError={setError} />}
-        {tab === 'templates' && <TemplatesPage onError={setError} />}
-        {tab === 'sales-report' && <SalesReportPage onError={setError} />}
-        {tab === 'collections-report' && <CollectionsReportPage onError={setError} />}
-        {tab === 'income-report' && <IncomeExpenseReportPage onError={setError} />}
-        {tab === 'reports' && <Reports onError={setError} />}
-        {tab === 'expenses' && <ExpensesPage onError={setError} />}
-        {tab === 'suppliers' && <SuppliersPage onError={setError} />}
-        {tab === 'employees' && <EmployeesPage onError={setError} />}
-        {tab === 'expense-report' && <ExpenseReportPage onError={setError} />}
-        {tab === 'payment-report' && <PaymentReportPage onError={setError} />}
-        {tab === 'checks' && <ChecksPage onError={setError} />}
-        {tab === 'cash-bank-report' && <CashBankReportPage onError={setError} />}
-        {tab === 'cash-flow' && <CashFlowPage onError={setError} />}
-        {tab === 'stock-count' && <StockCountPage onError={setError} />}
-        {tab === 'settings' && <Settings onError={setError} />}
+        {gated && <ProfileGate onOpenProfile={() => setTab('profile')} />}
+        {tab === 'profile' && <ProfilePage me={me} onChanged={onChanged} onLogout={onLogout} />}
+        {!gated && tab === 'dashboard' && <Dashboard onError={setError} />}
+        {!gated && tab === 'invoices' && <Invoices onError={setError} />}
+        {!gated && tab === 'customers' && <Customers onError={setError} />}
+        {!gated && tab === 'quotes' && <QuotesPage onError={setError} />}
+        {!gated && tab === 'cash' && <CashPage onError={setError} />}
+        {!gated && tab === 'templates' && <TemplatesPage onError={setError} />}
+        {!gated && tab === 'sales-report' && <SalesReportPage onError={setError} />}
+        {!gated && tab === 'collections-report' && <CollectionsReportPage onError={setError} />}
+        {!gated && tab === 'income-report' && <IncomeExpenseReportPage onError={setError} />}
+        {!gated && tab === 'reports' && <Reports onError={setError} />}
+        {!gated && tab === 'expenses' && <ExpensesPage onError={setError} />}
+        {!gated && tab === 'suppliers' && <SuppliersPage onError={setError} />}
+        {!gated && tab === 'employees' && <EmployeesPage onError={setError} />}
+        {!gated && tab === 'expense-report' && <ExpenseReportPage onError={setError} />}
+        {!gated && tab === 'payment-report' && <PaymentReportPage onError={setError} />}
+        {!gated && tab === 'checks' && <ChecksPage onError={setError} />}
+        {!gated && tab === 'cash-bank-report' && <CashBankReportPage onError={setError} />}
+        {!gated && tab === 'cash-flow' && <CashFlowPage onError={setError} />}
+        {!gated && tab === 'stock-count' && <StockCountPage onError={setError} />}
+        {!gated && tab === 'settings' && <Settings onError={setError} />}
         {(STOCK_TABS as Tab[]).includes(tab) && (
           <StockScreen key={tab} page={tab as StockPage} grants={grants} onError={setError} />
         )}

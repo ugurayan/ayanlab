@@ -111,9 +111,51 @@ export function checkAvailability(input: { email?: string; mobile?: string }): P
 
 /** Signed-in user as the platform reports it (GET /core/api/me). */
 export type MeInfo = {
+  userId: string;
   email: string; firstName: string | null; lastName: string | null;
+  mobile: string | null;
   emailVerified: boolean; mobileVerified: boolean; agreementsAccepted: boolean;
+  createdAt: string | null; updatedAt: string | null;
 };
+
+/** Identity documents a user uploads for their own name. The platform keeps them as files of the user. */
+export const PERSONAL_DOCUMENTS = ['NATIONAL_ID', 'PASSPORT', 'DRIVER_LICENSE'] as const;
+export type PersonalDocumentKey = typeof PERSONAL_DOCUMENTS[number];
+export type UploadedFile = { id: string; entityName: string | null; approved: boolean; originalFileName: string; createdAt: string | null };
+
+/** Presign, PUT the bytes, complete. Shared by the organisation and personal document uploads. */
+async function uploadFile(body: Record<string, unknown>, file: File): Promise<string> {
+  const presign = await platformRequest<{ fileId: string; uploadUrl: string; method: string }>('/files/presign', {
+    method: 'POST',
+    body: JSON.stringify({
+      originalFileName: file.name,
+      contentType: file.type || 'application/octet-stream',
+      sizeBytes: file.size,
+      approvalNeeded: true,
+      ...body,
+    }),
+  });
+  const put = await fetch(presign.uploadUrl, {
+    method: presign.method || 'PUT',
+    headers: { 'Content-Type': file.type || 'application/octet-stream' },
+    body: file,
+  });
+  if (!put.ok) throw new PlatformError(`Upload failed (HTTP ${put.status})`);
+  await platformRequest(`/files/${presign.fileId}/complete`, { method: 'POST' });
+  return presign.fileId;
+}
+
+/** Uploads one of the user's own identity documents, typed by the user. Approval is decided by a platform approver. */
+export function uploadPersonalDocument(userId: string, key: PersonalDocumentKey, file: File): Promise<string> {
+  return uploadFile({
+    entityType: 'USER_IDENTITY_DOCUMENT', entityId: userId, entityName: key,
+    documentType: file.type === 'application/pdf' ? 'PDF' : 'IMAGE',
+  }, file);
+}
+
+export function listPersonalDocuments(userId: string): Promise<UploadedFile[]> {
+  return platformRequest<UploadedFile[]>(`/files/entity/USER_IDENTITY_DOCUMENT/${userId}`);
+}
 export const sessionApi = { me: () => platformRequest<MeInfo>('/me') };
 
 export const ENTITY_TYPES = ['LLC', 'C_CORPORATION', 'S_CORPORATION', 'PARTNERSHIP', 'SOLE_PROPRIETORSHIP', 'NONPROFIT'] as const;

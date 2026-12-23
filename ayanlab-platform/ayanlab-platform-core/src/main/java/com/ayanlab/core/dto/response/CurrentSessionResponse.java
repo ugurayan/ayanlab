@@ -30,6 +30,11 @@ public class CurrentSessionResponse {
     private Boolean emailVerified;
     private Boolean mobileVerified;
     private Boolean agreementsAccepted;
+    /** The user's mobile number (E.164), for the signed-in user's own profile page. */
+    private String mobile;
+    /** The user record's audit fields. */
+    private java.time.Instant createdAt;
+    private java.time.Instant updatedAt;
 
     @Data
     @Builder

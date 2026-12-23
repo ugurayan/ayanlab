@@ -217,7 +217,7 @@ function OrgPanel({ status, requirements, onChanged }: { status: OrgStatus; requ
   );
 }
 
-function stateMessage(s: OrgStatus, t: (k: string) => string): string {
+export function stateMessage(s: OrgStatus, t: (k: string) => string): string {
   if (s.accessAllowed) return t('onboarding.state_granted');
   if (s.membershipStatus === 'REQUESTED') return t('onboarding.state_requested');
   if (s.membershipStatus === 'REJECTED') return t('onboarding.state_rejected');
