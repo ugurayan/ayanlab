@@ -15,6 +15,19 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Map;
 
+/**
+ * HTTP endpoint that exposes the caller's own authorization snapshot.
+ *
+ * What: GET {api-base}/authorization/snapshot.
+ * Why: lets the product's frontend and other services read the caller's permissions without
+ * calling the platform directly.
+ * How: resolves the caller's CoreContext, reads the authz version from the security context
+ * (AppSecurityContext), and returns the snapshot through ProfileAuthzCacheService. The request
+ * is traced with a permission count, and errors are recorded before being rethrown.
+ *
+ * @createdDate 2026-11-26
+ * @updateDate 2026-12-12
+ */
 @Slf4j
 @RestController
 @RequestMapping("${ayanlabs.authz-cache.api-base:/core/api}/authorization")

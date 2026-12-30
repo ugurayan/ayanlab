@@ -17,6 +17,17 @@ import java.util.UUID;
 
 import static com.ayanlab.core.mapping.BaseMapper.map;
 
+/**
+ * Business logic for payment transactions: create, update, delete, find, list by app, profile or status, and find
+ * by idempotency key.
+ * Why: a repeated request (for example a retry after a network error) must not create a second charge. The
+ * idempotency key is unique per app.
+ * How: create refuses a key that already exists in the app (CONFLICT). The find-by-key method is used to return
+ * the earlier result instead. Each change checks the app (FORBIDDEN otherwise).
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-12-12
+ */
 @Service
 @RequiredArgsConstructor
 public class TransactionService implements ITransactionService {

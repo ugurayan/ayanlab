@@ -31,7 +31,15 @@ public final class Api {
             String shipCity,
             String shipZip,
             String localityCode,
-            String exemptionCertificate) {
+            String exemptionCertificate,
+            @Pattern(regexp = "BUSINESS|INDIVIDUAL") String customerType,
+            @Size(max = 200) String companyName,
+            String taxId,
+            @Size(max = 30) String phone,
+            @Size(max = 200) String addressLine1,
+            Boolean foreignAddress,
+            @Pattern(regexp = "[A-Za-z]{3}") String currencyCode,
+            @Pattern(regexp = "BUY|SELL") String rateType) {
     }
 
     public record ProductRequest(
@@ -72,6 +80,8 @@ public final class Api {
             LocalDate validUntil,
             @Size(max = 120) String title,
             @Size(max = 1000) String conditions,
+            @Pattern(regexp = "[A-Za-z]{3}") String currencyCode,
+            @DecimalMin(value = "0.000001") BigDecimal exchangeRate,
             @NotNull @Valid @Size(min = 1) List<LineRequest> lines) {
     }
 

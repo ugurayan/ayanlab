@@ -15,6 +15,14 @@ import java.util.UUID;
 
 import static com.ayanlab.core.mapping.BaseMapper.map;
 
+/**
+ * Service for sign-in history.
+ * Business logic for sign-in history: create, update, delete (soft and hard), set active, and find or list. Controllers call this class, and it calls the repository for the data. Validation errors use CoreException.
+ * Access: this class does no app-scope or admin check. Access depends on the controller's permission annotation, and the controller has none for this area (see its security note).
+ *
+ * @createdDate 2026-11-16
+ * @updateDate 2026-11-25
+ */
 @Service
 @RequiredArgsConstructor
 public class LoginHistoryService implements ILoginHistoryService {

@@ -14,6 +14,17 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
+/**
+ * Makes sure every required database schema exists at startup.
+ * What: checkAndCreateSchemas() checks each schema in the postgis.schemas list (default: core) and creates any that is
+ * missing.
+ * Why: the application's tables live in named schemas. If a schema is missing, the first query fails with a
+ * confusing error. This check fails early and clearly instead.
+ * How: the schema names come from the configuration. Each one is checked and created with the JDBC connection.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-11-23
+ */
 @Component
 public class DatabaseHealthCheck {
 

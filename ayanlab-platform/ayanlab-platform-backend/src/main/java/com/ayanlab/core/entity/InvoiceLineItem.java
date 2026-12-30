@@ -13,6 +13,13 @@ import java.util.UUID;
     schema = "core",
     indexes = @Index(name = "idx_invoice_line_invoice", columnList = "invoiceId")
 )
+/**
+ * One row of an invoice: description, quantity (default 1), unit amount and line amount in cents, and
+ * the order on the invoice (sortOrder).
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-18
+ */
 @Getter
 @Setter
 @NoArgsConstructor

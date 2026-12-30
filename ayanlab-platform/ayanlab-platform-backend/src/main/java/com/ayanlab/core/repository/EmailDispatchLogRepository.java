@@ -6,6 +6,12 @@ import org.springframework.stereotype.Repository;
 
 import java.util.UUID;
 
+/**
+ * Database access for the email dispatch log. Standard CRUD only.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-11-18
+ */
 @Repository
 public interface EmailDispatchLogRepository extends JpaRepository<EmailDispatchLog, UUID> {
 }

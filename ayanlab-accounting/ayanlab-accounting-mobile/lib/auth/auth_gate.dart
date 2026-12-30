@@ -6,6 +6,7 @@ import '../core/i18n/l10n_context.dart';
 import '../onboarding/company_wizard.dart';
 import '../onboarding/getting_started.dart';
 import '../onboarding/onboarding_models.dart';
+import '../onboarding/vertical_steps.dart';
 import '../screens/home_shell.dart';
 import 'auth_screen.dart';
 import 'permissions.dart';
@@ -14,7 +15,13 @@ import 'platform_auth.dart';
 /// Oturum yoksa giriş. Varsa izinler ve doğrulama durumu yüklenir: e-posta ve telefon doğrulanmamışsa ya da
 /// izin yoksa başlangıç ekranı açılır; ikisi de tamamsa ana kabuk.
 class AuthGate extends StatefulWidget {
-  const AuthGate({super.key, required this.store, required this.auth, required this.api, required this.locale});
+  const AuthGate({
+    super.key,
+    required this.store,
+    required this.auth,
+    required this.api,
+    required this.locale,
+  });
 
   final SessionStore store;
   final PlatformAuth auth;
@@ -87,12 +94,21 @@ class _AuthGateState extends State<AuthGate> {
         body: Center(
           child: Padding(
             padding: const EdgeInsets.all(24),
-            child: Column(mainAxisSize: MainAxisSize.min, children: [
-              Text(context.l10n.commonUnexpectedError, textAlign: TextAlign.center),
-              const SizedBox(height: 12),
-              FilledButton(onPressed: _loadGrants, child: const Text('↻')),
-              TextButton(onPressed: _signOut, child: Text(context.l10n.navLogout)),
-            ]),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  context.l10n.commonUnexpectedError,
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 12),
+                FilledButton(onPressed: _loadGrants, child: const Text('↻')),
+                TextButton(
+                  onPressed: _signOut,
+                  child: Text(context.l10n.navLogout),
+                ),
+              ],
+            ),
           ),
         ),
       );
@@ -103,10 +119,16 @@ class _AuthGateState extends State<AuthGate> {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
     // Right after sign-up: choose or create an organisation, then accept the agreements. The home screen opens after.
-    if (!me.agreementsAccepted) {
+    if (!me.agreementsAccepted && !me.operator) {
       return Scaffold(
         appBar: AppBar(
-          actions: [TextButton(onPressed: _signOut, child: Text(context.l10n.navLogout))],
+          title: const WizardBrand(),
+          actions: [
+            TextButton(
+              onPressed: _signOut,
+              child: Text(context.l10n.navLogout),
+            ),
+          ],
         ),
         body: CompanyWizard(
           auth: widget.auth,

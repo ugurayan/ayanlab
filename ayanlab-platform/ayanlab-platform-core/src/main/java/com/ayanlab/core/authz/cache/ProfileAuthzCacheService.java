@@ -14,6 +14,21 @@ import java.time.Instant;
 import java.util.Optional;
 import java.util.UUID;
 
+/**
+ * Resolves the effective permissions of the caller's profile, using Redis when possible.
+ *
+ * What: returns a ProfileAuthzSnapshot (permissions, roles, policy groups, version) for the
+ * profile in the current CoreContext.
+ * Why: calling the platform on every request is slow. A cached snapshot is served from Redis
+ * and only refreshed when it is missing, expired, or older than the token's authz version.
+ * How: resolve() reads the cache under "prefix:profileId"; a hit is reused only if the
+ * token's authzVersion matches (or the token has none). On a miss or stale entry it asks
+ * ProfileAuthzSource, stores the result with a TTL, and returns it. Cache read and write
+ * errors are logged and ignored, so Redis being down degrades to remote calls, not failures.
+ *
+ * @createdDate 2026-11-26
+ * @updateDate 2026-11-26
+ */
 @Service
 public class ProfileAuthzCacheService {
 
@@ -41,6 +56,14 @@ public class ProfileAuthzCacheService {
         this.clock = clock;
     }
 
+    /**
+     * Returns the snapshot for the caller, from cache if it is still valid, otherwise freshly loaded.
+     * tokenAuthzVersion is the authz version stamped in the access token; a different version
+     * means permissions changed after the token was issued, so the cache entry is ignored.
+     *
+     * @createdDate 2026-11-26
+     * @updateDate 2026-11-26
+     */
     public ProfileAuthzSnapshot resolve(CoreContext context, String tokenAuthzVersion) {
         if (context == null || context.getProfileId() == null) {
             throw new ForbiddenException("Profile context required");
@@ -60,7 +83,13 @@ public class ProfileAuthzCacheService {
         return snapshot;
     }
 
-    /** Stores a snapshot the caller already resolved, such as platform login. */
+    /**
+     * Stores an authorization the caller already has (for example, right after platform login),
+     * so the first API call does not need another lookup. No-op when the cache is disabled.
+     *
+     * @createdDate 2026-11-26
+     * @updateDate 2026-11-26
+     */
     public void remember(EffectiveAuthorization authorization) {
         if (!properties.isEnabled() || authorization == null || authorization.getProfileId() == null) {
             return;

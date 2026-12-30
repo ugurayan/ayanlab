@@ -6,8 +6,10 @@ import jakarta.validation.constraints.NotNull;
 import java.util.UUID;
 
 /**
- * Start subscription for the caller's profile in the given app.
- * Provide {@code planPriceId} or {@code billingPeriod} (resolved against the plan).
+ * Body for starting a subscription for one user: app, plan price and billing period.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-25
  */
 public record StartUserSubscriptionRequest(
     @NotNull UUID planId,

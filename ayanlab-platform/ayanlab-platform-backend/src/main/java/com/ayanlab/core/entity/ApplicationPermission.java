@@ -10,6 +10,12 @@ import java.util.UUID;
         name = "ApplicationPermission",
         schema = "core",
        uniqueConstraints = @UniqueConstraint(columnNames = {"appId", "permissionId"}))
+/**
+ * Links an application to a permission it declares.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-11-18
+ */
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class ApplicationPermission extends BaseEntity {
 

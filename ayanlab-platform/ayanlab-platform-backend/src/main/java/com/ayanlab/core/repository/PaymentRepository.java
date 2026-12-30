@@ -8,6 +8,13 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+/**
+ * Database access for payments. Finds a payment by provider transaction id, and lists payments by app,
+ * invoice and status, newest first.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-25
+ */
 public interface PaymentRepository extends JpaRepository<Payment, UUID> {
 
     Optional<Payment> findByTransactionId(UUID transactionId);

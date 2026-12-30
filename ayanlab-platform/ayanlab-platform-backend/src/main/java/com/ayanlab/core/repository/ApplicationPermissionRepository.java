@@ -7,6 +7,13 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 import java.util.UUID;
 
+/**
+ * Database access for the permissions an application declares. Adds lookups by app, by permission, and an
+ * existence check.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-11-18
+ */
 @Repository
 public interface ApplicationPermissionRepository extends JpaRepository<ApplicationPermission, UUID> {
 

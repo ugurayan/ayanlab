@@ -5,6 +5,13 @@ import com.ayanlab.core.entity.NotificationTemplate;
 
 import java.util.Map;
 
+/**
+ * Contract for filling in template placeholders and checking parameters. Implemented by TemplateRenderServiceImpl.
+ * Used for both email and SMS templates.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-25
+ */
 public interface TemplateRenderService {
 
     record RenderedTemplate(String subject, String body) {}

@@ -10,6 +10,13 @@ import lombok.Setter;
 import java.time.Instant;
 import java.util.UUID;
 
+/**
+ * A record of each template email sent: recipient, template, rendered subject, status (for example
+ * sent or failed), error message and time.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-18
+ */
 @Entity
 @Table(name = "EmailDispatchLog", schema = "core")
 @Getter

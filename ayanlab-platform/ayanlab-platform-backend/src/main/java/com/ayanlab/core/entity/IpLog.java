@@ -12,6 +12,12 @@ import java.util.UUID;
     @Index(name = "idx_ip_log_address", columnList = "ipAddress"),
     @Index(name = "idx_ip_log_at", columnList = "loggedAt")
 })
+/**
+ * Record of an action with the client IP, user, app, action name and success flag. Written by IpLogService.
+ *
+ * @createdDate 2026-11-16
+ * @updateDate 2026-11-18
+ */
 @Getter
 @Setter
 @NoArgsConstructor

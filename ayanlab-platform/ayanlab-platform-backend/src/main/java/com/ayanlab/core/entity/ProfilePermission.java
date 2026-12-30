@@ -12,6 +12,13 @@ import java.util.UUID;
 @EntityListeners(AuthzChangeListener.class)
 @Table(name = "ProfilePermission", schema = "core",
        uniqueConstraints = @UniqueConstraint(columnNames = {"profileId", "permissionId"}))
+/**
+ * A permission override for one profile: GRANT adds a permission, DENY blocks it. The effect is stored
+ * with the link. Overrides change the profile's version.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-11-25
+ */
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class ProfilePermission extends BaseEntity {
 

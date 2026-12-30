@@ -16,6 +16,13 @@ import java.util.UUID;
         @Index(name = "idx_menu_module", columnList = "moduleCode")
     }
 )
+/**
+ * A menu item of an app's frontend (code, name, path, module and parent). Role-to-menu links decide which
+ * items a role sees.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-18
+ */
 @Getter
 @Setter
 @NoArgsConstructor

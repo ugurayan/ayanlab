@@ -6,6 +6,17 @@ import lombok.*;
 import java.io.Serializable;
 import java.time.Instant;
 
+/**
+ * The standard envelope for every API reply: success flag, message, data, errors, status code,
+ * duration, timestamp and correlation id.
+ *
+ * Why: clients and logs can read every endpoint the same way. The success flag and message are for
+ * people, the data field is for code, and the correlation id ties the reply to the request logs.
+ * durationMs and statusCode are filled automatically by ApiResponseTimingAdvice.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-12-15
+ */
 @Data
 @Builder
 @JsonInclude(JsonInclude.Include.NON_NULL)

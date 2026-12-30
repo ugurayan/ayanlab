@@ -1,18 +1,14 @@
 package com.ayanlab.core.infra.notify;
 
+import com.ayanlab.core.infra.gcp.GcpServiceAccount;
 import com.ayanlab.core.infra.PlatformInfraProperties;
 import com.ayanlab.core.notify.PushPort;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.auth.oauth2.GoogleCredentials;
-import com.google.auth.oauth2.ServiceAccountCredentials;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.core.io.ClassPathResource;
-import org.springframework.core.io.FileSystemResource;
-import org.springframework.core.io.Resource;
 import org.springframework.util.StringUtils;
 
-import java.io.InputStream;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -24,7 +20,17 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * FCM HTTP v1 sender using the same service-account style credentials as GCS.
+ * Sends push notifications through Firebase Cloud Messaging (HTTP v1 API).
+ *
+ * How: the service-account credentials are used to get a short-lived Google access token (scope
+ * firebase.messaging). The message is POSTed to the project's messages:send endpoint.
+ * Behaviour: no device token means nothing is sent. A missing project id is a configuration error. Any
+ * failure from Google is logged, not thrown, so a push problem never fails the business request.
+ * PERFORMANCE: the credentials file is read and the token refreshed for every message. Caching the
+ * credentials would reduce the load on Google and on the file system.
+ *
+ * @createdDate 2026-12-12
+ * @updateDate 2026-12-12
  */
 public class FcmHttpV1PushAdapter implements PushPort {
 
@@ -46,7 +52,8 @@ public class FcmHttpV1PushAdapter implements PushPort {
             log.debug("FCM skip — no device token userId={}", userId);
             return;
         }
-        if (!StringUtils.hasText(props.getProjectId())) {
+        String projectId = GcpServiceAccount.projectId(props.getProjectId(), props.getCredentialsResource());
+        if (!StringUtils.hasText(projectId)) {
             throw new IllegalStateException("ayanlabs.infra.fcm.project-id is required when FCM is enabled");
         }
         try {
@@ -66,7 +73,7 @@ public class FcmHttpV1PushAdapter implements PushPort {
             Map<String, Object> root = Map.of("message", message);
             String json = mapper.writeValueAsString(root);
 
-            String url = "https://fcm.googleapis.com/v1/projects/" + props.getProjectId() + "/messages:send";
+            String url = "https://fcm.googleapis.com/v1/projects/" + projectId + "/messages:send";
             HttpRequest request = HttpRequest.newBuilder()
                     .uri(URI.create(url))
                     .timeout(Duration.ofSeconds(15))
@@ -85,31 +92,7 @@ public class FcmHttpV1PushAdapter implements PushPort {
         }
     }
 
-    private GoogleCredentials loadCredentials() throws Exception {
-        Resource resource = resolveCredentialsResource();
-        try (InputStream in = resource.getInputStream()) {
-            return ServiceAccountCredentials.fromStream(in);
-        }
-    }
-
-    private Resource resolveCredentialsResource() {
-        String location = props.getCredentialsResource();
-        if (!StringUtils.hasText(location)) {
-            String envPath = System.getenv("GOOGLE_APPLICATION_CREDENTIALS");
-            if (StringUtils.hasText(envPath)) {
-                return new FileSystemResource(envPath);
-            }
-            String gcp = System.getenv("GCP_CREDENTIALS_RESOURCE");
-            if (StringUtils.hasText(gcp)) {
-                location = gcp;
-            } else {
-                throw new IllegalStateException(
-                        "Set ayanlabs.infra.fcm.credentials-resource or GOOGLE_APPLICATION_CREDENTIALS");
-            }
-        }
-        if (location.startsWith("classpath:")) {
-            return new ClassPathResource(location.substring("classpath:".length()));
-        }
-        return new FileSystemResource(location);
+    private GoogleCredentials loadCredentials() {
+        return GcpServiceAccount.credentials(props.getCredentialsResource());
     }
 }

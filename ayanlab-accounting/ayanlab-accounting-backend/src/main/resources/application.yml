@@ -51,15 +51,17 @@ accounting:
     reset-on-startup: ${ACCOUNTING_DEMO_RESET:true}
 
 # Platform JWT (issued by ayanlab-platform /core/api/login) — validated by ayanlab-platform-core's filter.
-jwt:
-  secret: ${JWT_SECRET:}
-  access-token-expiry-for-web: ${JWT_ACCESS_TOKEN_EXPIRY_WEB:86400}
-  access-token-expiry-for-mobile: ${JWT_ACCESS_TOKEN_EXPIRY_MOBILE:1296000}
-  refresh-token-expiry: ${JWT_REFRESH_TOKEN_EXPIRY:5184000}
-authz-cache:
-  enabled: ${AUTHZ_CACHE_ENABLED:false}
-  key-prefix: accounting
-  ttl: ${AUTHZ_CACHE_TTL:1h}
-  api-base: /accounting/api
-  source: remote
-  platform-api-url: ${AYANLAB_PLATFORM_URL:http://localhost:8102}
+# Core (ayanlab-platform-core) reads ayanlabs.jwt and ayanlabs.authz-cache; both must sit under ayanlabs.
+ayanlabs:
+  jwt:
+    secret: ${JWT_SECRET:}
+    access-token-expiry-for-web: ${JWT_ACCESS_TOKEN_EXPIRY_WEB:86400}
+    access-token-expiry-for-mobile: ${JWT_ACCESS_TOKEN_EXPIRY_MOBILE:1296000}
+    refresh-token-expiry: ${JWT_REFRESH_TOKEN_EXPIRY:5184000}
+  authz-cache:
+    enabled: ${AUTHZ_CACHE_ENABLED:false}
+    key-prefix: accounting
+    ttl: ${AUTHZ_CACHE_TTL:1h}
+    api-base: /accounting/api
+    source: remote
+    platform-api-url: ${AYANLAB_PLATFORM_URL:http://localhost:8102}

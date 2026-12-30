@@ -9,7 +9,11 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
- * Profile-scoped business demo seed — unified platform JVM ({@code platform.db.seed.surface=platform}).
+ * Marks the demo business data seeder. Runs in the unified platform JVM only
+ * (platform.db.seed.surface=platform), so demo data is created in one place.
+ *
+ * @createdDate 2026-11-16
+ * @updateDate 2026-11-18
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)

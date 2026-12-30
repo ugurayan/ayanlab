@@ -243,6 +243,15 @@ export function App() {
   return <SignedIn onLogout={() => { logout(); setSession(null); }} />;
 }
 
+/** Application administrators and system users run the platform: no organisation, no sign-up wizard. */
+const OPERATOR_ROLES = ['APPLICATION_ADMINISTRATOR', 'SYSTEM_USER', 'SUPER_ADMIN'];
+function isOperator(grants: string[], me: MeInfo): boolean {
+  const auth = me.authorization;
+  return can(grants, 'core:organizations:manage')
+    || (auth?.permissionCodes ?? []).includes('core:organizations:manage')
+    || (auth?.roleCodes ?? []).some((r) => OPERATOR_ROLES.includes(r));
+}
+
 function SignedIn({ onLogout }: { onLogout: () => void }) {
   const { t } = useT();
   const [grants, setGrants] = useState<string[] | null>(null);
@@ -261,8 +270,11 @@ function SignedIn({ onLogout }: { onLogout: () => void }) {
   }, [grantsVersion]);
   if (grantError) return <div className="login-wrap"><div className="login-error" role="alert">{t('common.unexpected_error')}</div></div>;
   if (!grants || !me) return <div className="login-wrap"><p className="login-sub">{t('login.loading_permissions')}</p></div>;
-  // Right after sign-up the user chooses an organisation and accepts the agreements; then the home page opens.
-  if (!me.agreementsAccepted) {
+  // Platform operators (application administrator, system user) review organisations; they belong to none,
+  // so the sign-up wizard does not apply to them.
+  const operator = isOperator(grants, me);
+  // Right after sign-up the user chooses an organisation and accepts the agreements; then the profile page opens.
+  if (!me.agreementsAccepted && !operator) {
     return <OnboardingWizard onDone={() => setGrantsVersion((v) => v + 1)} onLogout={onLogout} />;
   }
   // The workspace is ready when email, mobile and the organisation are approved (grants exist). Until then the
@@ -283,65 +295,86 @@ function Workspace({ grants, ready, me, onChanged, onLogout }: {
     .map((section) => ({ ...section, tabs: section.tabs.filter((k) => !ready || k === 'profile' || can(grants, TAB_PERMISSION[k])) }))
     .filter((section) => section.tabs.length > 0);
   const allowedTabs = visibleSections.flatMap((section) => section.tabs);
-  const tab: Tab = allowedTabs.includes(chosen) || allowedTabs.length === 0 ? chosen : allowedTabs[0];
+  // The profile lives in the account block, not in a menu group, and every signed-in user may open it.
+  const tab: Tab = chosen === 'profile' || allowedTabs.includes(chosen) || allowedTabs.length === 0 ? chosen : allowedTabs[0];
   // Until the profile is approved, only the profile page renders; other pages show the notice instead.
   const gated = !ready && tab !== 'profile';
   const NAV = visibleSections;
   const [error, setError] = useState<string | null>(null);
-  // Açık/kapalı durumu: kullanıcı ne seçtiyse o; seçmediyse aktif sekmenin grubu açık.
+  // Açık/kapalı durumu: kullanıcı ne seçtiyse o; seçmediyse yalnızca aktif sekmenin grubu açık (referans tasarım).
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
-  // Tüm menü grupları varsayılan olarak açık gelir; kullanıcı kapatabilir.
-  const isGroupOpen = (key: string) => openGroups[key] ?? true;
+  const isGroupOpen = (key: string, tabs: Tab[]) => openGroups[key] ?? tabs.includes(tab);
   // Dar ekranda (tablet/telefon) menü kayan panel olur; bu durum onu açar/kapatır.
   const [navOpen, setNavOpen] = useState(false);
+  // Marka altındaki şirket satırı: "Şirket adı · eyalet". İzin yoksa ya da henüz hazır değilse boş kalır.
+  const [business, setBusiness] = useState<Business | null>(null);
+  useEffect(() => {
+    if (!ready) return;
+    let alive = true;
+    api.business().then((b) => { if (alive) setBusiness(b); }).catch(() => undefined);
+    return () => { alive = false; };
+  }, [ready]);
+  const fullName = [me.firstName, me.lastName].filter(Boolean).join(' ') || me.email;
+  const initials = (me.firstName || me.lastName)
+    ? `${me.firstName?.[0] ?? ''}${me.lastName?.[0] ?? ''}`.toUpperCase()
+    : me.email.slice(0, 2).toUpperCase();
 
   return (
     <div className={navOpen ? 'shell ds-shell nav-open' : 'shell ds-shell'}>
       <div className="nav-scrim" onClick={() => setNavOpen(false)} aria-hidden="true" />
       <aside className="sidebar" onClick={(e) => { if ((e.target as HTMLElement).closest('button.nav')) setNavOpen(false); }}>
-        <div className="brand">{t('app.name')}</div>
+        <div className="brand">
+          <span className="brand-mark" aria-hidden="true"><Icon name="cash" /></span>
+          <span className="brand-text">
+            <span className="brand-name">{t('app.name')}</span>
+            {business && <span className="brand-org">{business.name}{business.stateCode ? ` · ${business.stateCode}` : ''}</span>}
+          </span>
+        </div>
+        <nav className="nav-list" aria-label={t('nav.menu')}>
         {NAV.map((section) => {
-          const open = section.label ? isGroupOpen(section.key) : true;
+          if (!section.label) {
+            return section.tabs.map((key) => (
+              <button key={key} type="button" className={tab === key ? 'nav nav-top active' : 'nav nav-top'}
+                aria-current={tab === key ? 'page' : undefined} onClick={() => setTab(key)}>
+                <Icon name={TAB_ICON[key]} />
+                <span>{t(TAB_LABEL[key])}</span>
+              </button>
+            ));
+          }
+          const open = isGroupOpen(section.key, section.tabs);
+          const holdsActive = section.tabs.includes(tab);
           return (
             <div key={section.key} className="nav-section">
-              {section.label && (
-                <button type="button" className={`nav-group-toggle${open ? ' open' : ''}`}
-                  aria-expanded={open} aria-controls={`nav-${section.key}`}
-                  onClick={() => setOpenGroups({ ...openGroups, [section.key]: !open })}>
-                  {section.icon && <Icon name={section.icon} />}
-                  <span className="nav-group-label">{t(section.label)}</span>
-                  <span className="nav-chevron" aria-hidden="true">›</span>
-                </button>
-              )}
-              <div id={`nav-${section.key}`} className="nav-items" hidden={section.label ? !open : false}>
-                  {section.tabs.map((key) => (
-                    <button key={key} className={tab === key ? 'nav active' : 'nav'}
-                      aria-current={tab === key ? 'page' : undefined} onClick={() => setTab(key)}>
-                      <Icon name={TAB_ICON[key]} />
-                      <span>{t(TAB_LABEL[key])}</span>
-                    </button>
-                  ))}
+              <button type="button" className={`nav-group-toggle${open ? ' open' : ''}${holdsActive ? ' holds-active' : ''}`}
+                aria-expanded={open} aria-controls={`nav-${section.key}`}
+                onClick={() => setOpenGroups({ ...openGroups, [section.key]: !open })}>
+                {section.icon && <Icon name={section.icon} />}
+                <span className="nav-group-label">{t(section.label)}</span>
+                <svg className="nav-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+              </button>
+              <div id={`nav-${section.key}`} className="nav-items" hidden={!open}>
+                {section.tabs.map((key) => (
+                  <button key={key} type="button" className={tab === key ? 'nav nav-sub active' : 'nav nav-sub'}
+                    aria-current={tab === key ? 'page' : undefined} onClick={() => setTab(key)}>
+                    <span>{t(TAB_LABEL[key])}</span>
+                  </button>
+                ))}
               </div>
             </div>
           );
         })}
+        </nav>
         <div className="sidebar-account">
-          <button type="button" className={tab === 'profile' ? 'nav active' : 'nav'}
-            aria-current={tab === 'profile' ? 'page' : undefined} onClick={() => setTab('profile')}>
-            <Icon name="badge" />
-            <span>{t('profile.nav')}</span>
+          <button type="button" className={tab === 'profile' ? 'account-card active' : 'account-card'}
+            aria-current={tab === 'profile' ? 'page' : undefined} onClick={() => { setTab('profile'); setNavOpen(false); }}>
+            <span className="account-avatar" aria-hidden="true">{initials}</span>
+            <span className="account-text">
+              <span className="account-name">{fullName}</span>
+              <span className="account-sub">{t('profile.nav')}</span>
+            </span>
+            <svg className="account-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
           </button>
-          <button type="button" className="nav"
-            onClick={() => {
-              setTab('profile');
-              window.setTimeout(() => document.getElementById('ds-company')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 0);
-            }}>
-            <Icon name="bank" />
-            <span>{t('profile.organization')}</span>
-          </button>
-          <button type="button" className="nav sidebar-signout" onClick={onLogout}>
-            <span>{t('nav.logout')}</span>
-          </button>
+          <button type="button" className="sidebar-signout" onClick={onLogout}>{t('nav.logout')}</button>
         </div>
       </aside>
       <main className="content">
@@ -364,7 +397,7 @@ function Workspace({ grants, ready, me, onChanged, onLogout }: {
           </button>
         )}
         {gated && <ProfileGate onOpenProfile={() => setTab('profile')} />}
-        {tab === 'profile' && <ProfilePage me={me} onChanged={onChanged} onLogout={onLogout} />}
+        {tab === 'profile' && <ProfilePage me={me} operator={isOperator(grants, me)} onChanged={onChanged} onLogout={onLogout} />}
         {!gated && tab === 'dashboard' && <Dashboard onError={setError} />}
         {!gated && tab === 'invoices' && <Invoices onError={setError} />}
         {!gated && tab === 'customers' && <Customers onError={setError} />}

@@ -7,6 +7,13 @@ import java.util.Collection;
 import java.util.List;
 import java.util.UUID;
 
+/**
+ * Database access for role-to-policy-group links. Lists a role's active links, checks whether a link exists,
+ * and lists links for several roles.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-18
+ */
 public interface RolePolicyGroupRepository extends JpaRepository<RolePolicyGroup, UUID> {
 
     List<RolePolicyGroup> findByRoleIdAndIsActiveTrue(UUID roleId);

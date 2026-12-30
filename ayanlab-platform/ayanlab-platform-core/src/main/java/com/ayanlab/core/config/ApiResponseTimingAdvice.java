@@ -13,8 +13,17 @@ import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseBodyAdvice;
 
 /**
- * Fills {@code durationMs} and the real HTTP {@code statusCode} on every {@link ApiResponse} body
- * just before it is written, for both controller results and exception-handler results.
+ * Fills two fields on every ApiResponse body just before it is written: durationMs (how long
+ * the request took) and statusCode (the real HTTP status).
+ *
+ * Why: each response envelope should say how long the call took and what status was returned,
+ * without every controller setting them by hand.
+ * How: a ResponseBodyAdvice runs after the controller (or exception handler) produces the
+ * body. It reads the start time stored by RequestTimingFilter and the status from the servlet
+ * response. Bodies that are not ApiResponse are returned unchanged.
+ *
+ * @createdDate 2026-12-15
+ * @updateDate 2026-12-15
  */
 @ControllerAdvice
 public class ApiResponseTimingAdvice implements ResponseBodyAdvice<Object> {

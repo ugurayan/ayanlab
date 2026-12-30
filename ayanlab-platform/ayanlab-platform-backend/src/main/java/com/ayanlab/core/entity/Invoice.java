@@ -23,6 +23,14 @@ import java.util.UUID;
         @Index(name = "idx_invoice_org", columnList = "organizationId")
     }
 )
+/**
+ * An invoice issued to a customer by an organisation or profile. Amounts are stored in cents, with the
+ * currency (default USD), status (DRAFT, SENT, PAID, VOID, OVERDUE), issue and due dates, and an external
+ * reference. The invoice number is unique per app (checked by the service).
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-25
+ */
 @Getter
 @Setter
 @NoArgsConstructor

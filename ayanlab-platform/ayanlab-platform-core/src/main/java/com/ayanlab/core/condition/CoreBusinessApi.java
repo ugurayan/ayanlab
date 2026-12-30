@@ -9,8 +9,12 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
- * Profile-scoped platform business REST — exposed when {@code ayanlabs.expose.core-business-apis=true}
- * (core backend). Paths use {@link com.ayanlab.core.constant.ApiPathPrefixes#CORE}.
+ * Marks profile-scoped business REST controllers. Enabled by default, and can be turned off
+ * with ayanlabs.expose.core-business-apis=false, for example in a deployment that only needs
+ * identity. Paths are served under /core/api.
+ *
+ * @createdDate 2026-11-16
+ * @updateDate 2026-11-25
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)

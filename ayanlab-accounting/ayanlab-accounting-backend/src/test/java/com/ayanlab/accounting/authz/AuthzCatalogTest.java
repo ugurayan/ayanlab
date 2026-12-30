@@ -8,6 +8,8 @@ import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+import com.ayanlab.core.authz.catalog.AppAuthorizationCatalog;
+import com.fasterxml.jackson.databind.DeserializationFeature;
 import org.junit.jupiter.api.Test;
 import org.springframework.core.io.ClassPathResource;
 
@@ -29,11 +31,34 @@ class AuthzCatalogTest {
     }
 
     @Test
-    void demoAccountsCoverOwnerManagerBookkeeperAndViewer() throws Exception {
+    void demoAccountsCoverOperatorsAndEveryOrganizationRole() throws Exception {
         List<String> emails = new ArrayList<>();
         catalog().get("users").forEach(u -> emails.add(u.get("email").asText()));
-        assertThat(emails).containsExactly("owner@accounting.test", "manager@accounting.test",
+        // The system user comes first: the platform seeds it first and uses it as approvedBy for the others.
+        assertThat(emails).containsExactly("system@accounting.test", "admin@accounting.test",
+                "owner@accounting.test", "manager@accounting.test",
                 "bookkeeper@accounting.test", "viewer@accounting.test");
+    }
+
+    @Test
+    void everyDemoAccountAndTheDemoOrganizationAreApproved() throws Exception {
+        JsonNode cat = catalog();
+        cat.get("users").forEach(u -> assertThat(u.get("registrationStatus").asText()).isEqualTo("Approved"));
+        JsonNode org = cat.get("organizations").get(0);
+        assertThat(org.get("approved").asBoolean()).isTrue();
+        assertThat(org.get("profile").get("legalName").asText()).isNotBlank();
+    }
+
+    @Test
+    void operatorsMayApproveOrganizationsAndDocuments() throws Exception {
+        for (JsonNode g : catalog().get("policyGroups")) {
+            String code = g.get("code").asText();
+            if (code.equals("ACCOUNTING_APP_ADMIN") || code.equals("ACCOUNTING_SYSTEM_REVIEWER")) {
+                List<String> platform = new ArrayList<>();
+                g.get("platformPermissions").forEach(p -> platform.add(p.asText()));
+                assertThat(platform).contains("core:organizations:manage");
+            }
+        }
     }
 
     @Test
@@ -57,6 +82,17 @@ class AuthzCatalogTest {
             String perm = AccountingPermissions.required("GET", path);
             String resource = perm.split(":")[1];
             assertThat(resources).as(perm).contains(resource);
+        }
+    }
+
+    /** The platform rejects the whole catalog when any code is invalid; run the same validation here. */
+    @Test
+    void catalogPassesPlatformValidation() throws Exception {
+        try (InputStream in = new ClassPathResource("authz/accounting.json").getInputStream()) {
+            AppAuthorizationCatalog cat = new ObjectMapper()
+                .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
+                .readValue(in, AppAuthorizationCatalog.class);
+            assertThat(cat.validate()).isEmpty();
         }
     }
 }

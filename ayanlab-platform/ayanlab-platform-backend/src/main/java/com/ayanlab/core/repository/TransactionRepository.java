@@ -8,6 +8,13 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+/**
+ * Database access for payment transactions. Finds a transaction by its idempotency key within an app, so a
+ * repeated request can be recognised, and lists transactions by app, profile and status.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-25
+ */
 public interface TransactionRepository extends JpaRepository<Transaction, UUID> {
 
     Optional<Transaction> findByAppIdAndIdempotencyKey(UUID appId, String idempotencyKey);

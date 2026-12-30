@@ -21,6 +21,17 @@ import java.util.UUID;
 
 import static com.ayanlab.core.mapping.BaseMapper.map;
 
+/**
+ * Business logic for approval requests. Adds the decision flow to the usual CRUD.
+ * What: a request starts PENDING. It can then be approved, rejected or sent back for changes (approve, reject,
+ * changesRequested). Each decision records the note and the decider.
+ * How: createRequest builds the request from a CreateApprovalRequest. list filters by organisation, subject type,
+ * subject and status, newest first.
+ * Access: each endpoint needs a core:approvals permission (see ApprovalController).
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-25
+ */
 @Service
 @RequiredArgsConstructor
 public class ApprovalRequestService implements IApprovalRequestService {

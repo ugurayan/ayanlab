@@ -19,6 +19,13 @@ import java.util.UUID;
         @Index(name = "idx_approval_status", columnList = "status")
     }
 )
+/**
+ * A request that someone must approve, for example an organisation profile, a document or a KYC check.
+ * Stores who asked, when, who decided, when, and the decision note. Status starts as PENDING.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-25
+ */
 @Getter
 @Setter
 @NoArgsConstructor

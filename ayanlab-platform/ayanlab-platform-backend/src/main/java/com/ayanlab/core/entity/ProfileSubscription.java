@@ -19,6 +19,13 @@ import java.util.UUID;
         @Index(name = "idx_profile_sub_status", columnList = "profileId,status")
     }
 )
+/**
+ * The subscription of one profile to a plan (for profile-level apps): plan and price, status, period,
+ * trial end, cancellation and the provider's id.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-25
+ */
 @Getter
 @Setter
 @NoArgsConstructor

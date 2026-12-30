@@ -5,6 +5,13 @@ import lombok.Setter;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
+/**
+ * Kafka connection settings (prefix ayanlabs.kafka): bootstrap servers, and the consumer group id.
+ * Defaults point at a local broker on localhost:9092.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-18
+ */
 @Getter
 @Setter
 @Component

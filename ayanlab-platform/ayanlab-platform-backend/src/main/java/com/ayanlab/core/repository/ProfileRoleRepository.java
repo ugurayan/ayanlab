@@ -7,6 +7,13 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 import java.util.UUID;
 
+/**
+ * Database access for roles given to a profile. Lists a profile's active roles, finds the links of a role,
+ * checks for a link, and deletes all roles of a profile.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-12-12
+ */
 @Repository
 public interface ProfileRoleRepository extends JpaRepository<ProfileRole, UUID> {
 

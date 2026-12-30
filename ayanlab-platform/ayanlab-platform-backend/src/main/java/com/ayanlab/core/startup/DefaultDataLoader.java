@@ -22,6 +22,12 @@ import java.io.InputStream;
 import java.time.Instant;
 import java.util.*;
 
+/**
+ * Startup order: Spring runs the CommandLineRunner beans in @Order sequence when the app starts. Each loader is idempotent, so a restart does not duplicate data. This loader is step 10. Reads db/default-data.json and creates the default apps, users, profiles, roles and permissions. Runs before the demo loaders, which need those rows.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-12-12
+ */
 @AuthSeedSurface
 @Component
 @Order(10)

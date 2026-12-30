@@ -8,6 +8,15 @@ import org.springframework.core.annotation.AnnotatedElementUtils;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Method;
 
+/**
+ * Finds the authorization annotation for an intercepted call.
+ *
+ * A method-level annotation wins over a class-level one. This lets a class say "all endpoints need
+ * X" and one method override it. Used by the role and permission aspects.
+ *
+ * @createdDate 2026-11-18
+ * @updateDate 2026-11-18
+ */
 final class AuthzAnnotations {
 
     private AuthzAnnotations() {}

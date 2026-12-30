@@ -1,6 +1,7 @@
 package com.ayanlab.core.infra.upload;
 
 import com.ayanlab.core.config.GcpStorageProperties;
+import com.ayanlab.core.infra.gcp.GcpServiceAccount;
 import com.ayanlab.core.exception.CoreException;
 import com.ayanlab.core.upload.PresignedUploadPort;
 import com.google.auth.oauth2.ServiceAccountCredentials;
@@ -11,13 +12,8 @@ import com.google.cloud.storage.Storage;
 import com.google.cloud.storage.StorageOptions;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.core.io.ClassPathResource;
-import org.springframework.core.io.FileSystemResource;
-import org.springframework.core.io.Resource;
 import org.springframework.util.StringUtils;
 
-import java.io.IOException;
-import java.io.InputStream;
 import java.net.URL;
 import java.time.Duration;
 import java.util.ArrayList;
@@ -26,7 +22,16 @@ import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
 /**
- * GCS V4 signed PUT URLs (HRM TODO P0-03). Clients upload directly to the object key.
+ * Creates signed URLs that let a client upload a file straight to Google Cloud Storage with an HTTP PUT.
+ *
+ * How: it builds a blob (bucket and object key, with content type and metadata), then signs a V4 PUT URL with
+ * the service-account credentials. The URL lasts for the requested time, or the configured default (30 minutes)
+ * when none is given. If a content type is set, it is part of the signature, so the client must send the same
+ * type.
+ * Why: the bytes never pass through the platform's servers.
+ *
+ * @createdDate 2026-12-12
+ * @updateDate 2026-12-12
  */
 public class GcsPresignedUploadAdapter implements PresignedUploadPort {
 
@@ -38,6 +43,13 @@ public class GcsPresignedUploadAdapter implements PresignedUploadPort {
         this.props = props;
     }
 
+    /**
+     * Returns a signed PUT URL for the object key, with the effective lifetime. Throws VALIDATION_ERROR for an
+     * empty key or a missing bucket, and GCS_PRESIGN_FAILED when Google refuses to sign.
+     *
+     * @createdDate 2026-12-12
+     * @updateDate 2026-12-12
+     */
     @Override
     public PresignResult createUploadUrl(
             String objectKey,
@@ -98,7 +110,7 @@ public class GcsPresignedUploadAdapter implements PresignedUploadPort {
     private Storage storageClient() {
         try {
             return StorageOptions.newBuilder()
-                    .setProjectId(props.getProjectId())
+                    .setProjectId(GcpServiceAccount.projectId(props.getProjectId(), props.getCredentialsResource()))
                     .setCredentials(credentials())
                     .build()
                     .getService();
@@ -108,30 +120,6 @@ public class GcsPresignedUploadAdapter implements PresignedUploadPort {
     }
 
     private ServiceAccountCredentials credentials() {
-        try {
-            Resource resource = resolveCredentialsResource();
-            try (InputStream in = resource.getInputStream()) {
-                return ServiceAccountCredentials.fromStream(in);
-            }
-        } catch (IOException e) {
-            throw new CoreException("GCP_AUTH_ERROR", "Failed to load GCS credentials: " + e.getMessage());
-        }
-    }
-
-    private Resource resolveCredentialsResource() {
-        String location = props.getCredentialsResource();
-        if (!StringUtils.hasText(location)) {
-            String envPath = System.getenv("GOOGLE_APPLICATION_CREDENTIALS");
-            if (StringUtils.hasText(envPath)) {
-                return new FileSystemResource(envPath);
-            }
-            throw new CoreException(
-                    "GCP_CONFIG_MISSING",
-                    "Set ayanlabs.storage.gcp.credentials-resource or GOOGLE_APPLICATION_CREDENTIALS");
-        }
-        if (location.startsWith("classpath:")) {
-            return new ClassPathResource(location.substring("classpath:".length()));
-        }
-        return new FileSystemResource(location);
+        return GcpServiceAccount.credentials(props.getCredentialsResource());
     }
 }

@@ -16,12 +16,34 @@ import org.springframework.util.StringUtils;
 import java.util.Map;
 import java.util.UUID;
 
+/**
+ * Shared base for all platform REST controllers.
+ *
+ * What: builds a CoreContext from the request headers and security context, wraps the call in
+ * API tracing, and builds standard ApiResponse replies (ok, created, error).
+ * Why: controllers stay short and consistent. Every endpoint gets the same context, correlation
+ * id, logging and response shape.
+ * How: tracedCall() is the usual entry: it builds the context, starts an ApiCallLogger trace,
+ * and returns both so the controller can report success or failure.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-25
+ */
 public class BaseController {
     protected final Logger log = LoggerFactory.getLogger(getClass());
 
     public record TracedCall(CoreContext context, ApiCallLogger.ApiCallTrace trace) {
     }
 
+    /**
+     * Creates the CoreContext for this request. Headers are parsed leniently: an invalid UUID is
+     * logged and ignored instead of failing the request. The authenticated identity from
+     * AppSecurityContext (user, profile, org) overrides the headers, so a client cannot claim a
+     * different identity than its token gives it.
+     *
+     * @createdDate 2026-11-14
+     * @updateDate 2026-11-25
+     */
     protected CoreContext buildContextFromHeaders(ClientHeadersPayload headers) {
         CoreContext.CoreContextBuilder builder = CoreContext.builder();
         try {

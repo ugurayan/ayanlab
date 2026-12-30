@@ -13,6 +13,12 @@ import lombok.*;
     uniqueConstraints = @UniqueConstraint(name = "UK_ReferenceLanguage_code", columnNames = "code"),
     indexes = @Index(name = "idx_reference_language_code", columnList = "code")
 )
+/**
+ * Reference data: language code, name and native name, used for the language selector.
+ *
+ * @createdDate 2026-11-26
+ * @updateDate 2026-11-26
+ */
 @Getter
 @Setter
 @NoArgsConstructor

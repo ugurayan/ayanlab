@@ -20,6 +20,18 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
 
+/**
+ * Loads a profile's authorization from the platform over HTTP.
+ *
+ * What: calls the platform's /authorization/effective endpoint with the caller's tokens and
+ * identity headers (app, profile, org, client type, correlation id).
+ * Why: the platform owns the authorization data; products only cache copies of it.
+ * How: uses the JDK HttpClient with a 3 s connect timeout and a 5 s request timeout. Any
+ * non-2xx response or unreadable body becomes a ForbiddenException, so callers fail closed.
+ *
+ * @createdDate 2026-11-23
+ * @updateDate 2026-11-26
+ */
 @Component
 @ConditionalOnProperty(prefix = "ayanlabs.authz-cache", name = "source", havingValue = "remote", matchIfMissing = true)
 public class RemoteProfileAuthzSource implements ProfileAuthzSource {
@@ -37,6 +49,14 @@ public class RemoteProfileAuthzSource implements ProfileAuthzSource {
         this.objectMapper = objectMapper;
     }
 
+    /**
+     * Calls the platform and returns the caller's effective authorization. Throws
+     * ForbiddenException when the caller has no token, the platform refuses, or the platform
+     * cannot be reached. Interruption restores the thread's interrupt flag.
+     *
+     * @createdDate 2026-11-23
+     * @updateDate 2026-11-26
+     */
     @Override
     public EffectiveAuthorization load(CoreContext context) {
         if (context == null || context.getToken() == null || context.getToken().isBlank()) {

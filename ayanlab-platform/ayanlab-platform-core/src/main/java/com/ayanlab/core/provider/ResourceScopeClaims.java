@@ -5,7 +5,17 @@ import com.ayanlab.core.enums.ResourceScopeTypeEnum;
 
 import java.util.*;
 
-/** Compact JWT representation of resource scopes: {@code [{"t": TYPE, "id": uuid, "org": uuid|null}]}. */
+/**
+ * Converts resource scopes to and from the compact form stored in the JWT.
+ *
+ * Each scope becomes {"t": type, "id": resourceId, "org": organisationId (optional)}, under the
+ * claim name "scopes". The short keys keep the token small.
+ * fromClaim() skips malformed entries instead of failing, so a bad token never grants more than
+ * it should.
+ *
+ * @createdDate 2026-11-18
+ * @updateDate 2026-11-25
+ */
 public final class ResourceScopeClaims {
 
     public static final String CLAIM = "scopes";

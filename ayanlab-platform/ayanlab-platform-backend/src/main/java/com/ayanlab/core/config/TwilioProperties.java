@@ -5,6 +5,12 @@ import lombok.Setter;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
+/**
+ * Twilio credentials for SMS (prefix twilio): account SID, auth token and the sender number.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-18
+ */
 @Getter
 @Setter
 @Component

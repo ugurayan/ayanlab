@@ -23,6 +23,17 @@ import org.springframework.web.bind.annotation.*;
 import java.util.Map;
 import java.util.UUID;
 
+/**
+ * REST endpoints for sending template emails and previewing templates, under /core/api/emails.
+ * Create (POST), update (PUT /{id}), list (GET), get one (GET /{id}) and delete (DELETE /{id}) where the
+ * controller defines them. Bodies and replies use ApiResponse. The caller's CoreContext comes from the
+ * @ClientHeaders argument, and the work is done by the matching service.
+ * Access: protected by @RequirePermission on each method (see the annotations for the exact permission codes).
+ * Sending and previewing need core:email:manage.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-25
+ */
 @Slf4j
 @CoreBusinessApi
 @RestController

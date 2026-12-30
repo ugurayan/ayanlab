@@ -7,7 +7,19 @@ class MeInfo {
     required this.emailVerified,
     required this.mobileVerified,
     this.agreementsAccepted = false,
+    this.operator = false,
   });
+
+  /// Application administrators and system users run the platform: no organisation, no sign-up wizard.
+  static const operatorRoles = {'APPLICATION_ADMINISTRATOR', 'SYSTEM_USER', 'SUPER_ADMIN'};
+
+  static bool _isOperator(Map<String, dynamic> j) {
+    final auth = j['authorization'];
+    if (auth is! Map) return false;
+    final perms = (auth['permissionCodes'] as List?) ?? const [];
+    final roles = (auth['roleCodes'] as List?) ?? const [];
+    return perms.contains('core:organizations:manage') || roles.any(operatorRoles.contains);
+  }
 
   factory MeInfo.fromJson(Map<String, dynamic> j) => MeInfo(
     email: (j['email'] as String?) ?? '',
@@ -16,6 +28,7 @@ class MeInfo {
     emailVerified: j['emailVerified'] == true,
     mobileVerified: j['mobileVerified'] == true,
     agreementsAccepted: j['agreementsAccepted'] == true,
+    operator: _isOperator(j),
   );
 
   final String email;
@@ -26,6 +39,9 @@ class MeInfo {
 
   /// False until the user accepts the sign-up agreements; the sign-up wizard is shown until then.
   final bool agreementsAccepted;
+
+  /// A platform operator (application administrator or system user).
+  final bool operator;
 }
 
 /// One organisation the user belongs to, with what is still missing before it is approved.

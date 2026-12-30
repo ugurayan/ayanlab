@@ -7,6 +7,15 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
+/**
+ * Builds the HMAC key used to sign and verify JWTs from the configured secret.
+ *
+ * HS256 needs a key of at least 256 bits. A shorter secret (for example in development) is hashed with
+ * SHA-256 to produce a 256-bit key, so the application still starts.
+ *
+ * @createdDate 2026-11-16
+ * @updateDate 2026-11-25
+ */
 public final class JwtSigningKeys {
 
     private JwtSigningKeys() {}

@@ -4,8 +4,14 @@ import java.nio.charset.StandardCharsets;
 import java.util.UUID;
 
 /**
- * Stable System actor ids per application. Seed catalogs may override with explicit UUIDs;
- * when omitted, importers use these deterministic values so {@code approvedBy} stays consistent.
+ * Stable ids for the system actor of each application (the user and profile that perform
+ * automatic actions, such as approvals made during seeding).
+ *
+ * Why: these ids are derived from the app code (name-based UUIDs), so every import produces the same
+ * id and references such as approvedBy stay consistent across restarts.
+ *
+ * @createdDate 2026-12-12
+ * @updateDate 2026-12-12
  */
 public final class SystemActorIds {
 

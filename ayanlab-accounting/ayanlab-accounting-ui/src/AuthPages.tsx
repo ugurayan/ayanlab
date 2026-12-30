@@ -1,11 +1,9 @@
-import { ChangeEvent, FormEvent, InputHTMLAttributes, ReactNode, useState } from 'react';
+import { FormEvent, InputHTMLAttributes, ReactNode, useState } from 'react';
 import {
-  getSession, LoginError, login, requestPasswordReset, requestUsernameReminder, resetPassword, Session, signup,
+  LoginError, login, requestPasswordReset, requestUsernameReminder, resetPassword, Session,
 } from './auth';
-import {
-  checkPassword, formatUsPhone, isStrongPassword, isValidEmail, isValidName, isValidUsPhone, phoneDigits,
-} from './authValidation';
-import { checkAvailability, sendVerificationCodesQuietly } from './platform';
+import { checkPassword, isStrongPassword, isValidEmail, isValidUsPhone } from './authValidation';
+import { SignupWizard } from './OnboardingWizard';
 import { useT } from './i18n/locale';
 import { LanguageSelect } from './i18n/LanguageSelect';
 
@@ -19,6 +17,9 @@ export function AuthPages({ onSignedIn }: { onSignedIn: (s: Session) => void }) 
   const [notice, setNotice] = useState<string | null>(null);
   const go = (m: Mode) => { setNotice(null); setMode(m); };
 
+  // Sign-up is its own full page: a four-step wizard (account, organisation, company, agreements).
+  if (mode === 'signup') return <SignupWizard onSignedIn={onSignedIn} onCancel={() => go('login')} />;
+
   return (
     <div className="login-wrap">
       <div className="login-top"><LanguageSelect className="lang-select light" /></div>
@@ -26,7 +27,6 @@ export function AuthPages({ onSignedIn }: { onSignedIn: (s: Session) => void }) 
         <div className="login-brand">{t('app.name')}</div>
         {notice && <div className="login-info" role="status">{notice}</div>}
         {mode === 'login' && <LoginForm onSignedIn={onSignedIn} go={go} />}
-        {mode === 'signup' && <SignupForm onSignedIn={onSignedIn} go={go} setNotice={setNotice} />}
         {mode === 'forgot' && <ForgotForm go={go} setNotice={setNotice} />}
         {mode === 'reset' && <ResetForm initialToken={resetToken ?? ''} go={go} setNotice={setNotice} />}
         {mode === 'username' && <UsernameForm go={go} setNotice={setNotice} />}
@@ -120,93 +120,6 @@ function LoginForm({ onSignedIn, go }: Pick<Props, 'go'> & { onSignedIn: (s: Ses
       </>}>
       <Field label={t('login.email')} type="email" autoComplete="username" required value={email} error={emailError} onChange={(e) => setEmail(e.target.value)} />
       <Field label={t('login.password')} type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
-    </Form>
-  );
-}
-
-function SignupForm({ onSignedIn, go, setNotice }: Props & { onSignedIn: (s: Session) => void }) {
-  const { t } = useT();
-  const { busy, error, run } = useSubmit();
-  const [f, setF] = useState({ firstName: '', lastName: '', email: '', phone: '', password: '', confirm: '' });
-  const set = (k: keyof typeof f) => (e: ChangeEvent<HTMLInputElement>) => setF({ ...f, [k]: e.target.value });
-  const setPhone = (e: ChangeEvent<HTMLInputElement>) => setF({ ...f, phone: formatUsPhone(e.target.value) });
-  // Son kontrol edilen değer ve sonucu. Değer değişirse yeniden kontrol gerekir.
-  const [avail, setAvail] = useState<{ email?: { value: string; taken: boolean }; mobile?: { value: string; taken: boolean } }>({});
-  const emailKey = f.email.trim();
-  const mobileKey = phoneDigits(f.phone);
-  const emailChecked = avail.email?.value === emailKey;
-  const mobileChecked = avail.mobile?.value === mobileKey;
-  const emailTaken = emailChecked && avail.email?.taken === true;
-  // Kontrol isteği başarısız olduysa alanın altında söylenir; buton açılmaz.
-  const [checkFailed, setCheckFailed] = useState<{ email?: string; mobile?: string }>({});
-  const emailCheckFailed = checkFailed.email === emailKey && !emailChecked;
-  const mobileCheckFailed = checkFailed.mobile === mobileKey && !mobileChecked;
-  const mobileTaken = mobileChecked && avail.mobile?.taken === true;
-
-  // Alan odağı kaybedildiğinde (blur) geçerli değeri platformda kontrol eder.
-  async function checkField(kind: 'email' | 'mobile') {
-    if (kind === 'email' ? !isValidEmail(f.email) : !isValidUsPhone(f.phone)) return;
-    try {
-      const r = kind === 'email'
-        ? await checkAvailability({ email: emailKey })
-        : await checkAvailability({ mobile: mobileKey });
-      setAvail((a) => ({ ...a, [kind]: kind === 'email'
-        ? { value: emailKey, taken: r.emailTaken === true }
-        : { value: mobileKey, taken: r.mobileTaken === true } }));
-      setCheckFailed((c) => ({ ...c, [kind]: undefined }));
-    } catch {
-      setCheckFailed((c) => ({ ...c, [kind]: kind === 'email' ? emailKey : mobileKey }));
-    }
-  }
-
-  // Her alan kendi kuralını taşır; hata yalnızca alan doluyken gösterilir, buton hepsi geçene kadar kapalıdır.
-  const errors = {
-    firstName: f.firstName && !isValidName(f.firstName) ? t('auth.name_short') : null,
-    lastName: f.lastName && !isValidName(f.lastName) ? t('auth.name_short') : null,
-    email: f.email && !isValidEmail(f.email) ? t('auth.email_invalid')
-      : emailTaken ? t('auth.email_taken')
-      : emailCheckFailed ? t('auth.check_failed') : null,
-    phone: f.phone && !isValidUsPhone(f.phone) ? t('auth.phone_invalid')
-      : mobileTaken ? t('auth.mobile_taken')
-      : mobileCheckFailed ? t('auth.check_failed') : null,
-    password: f.password && !isStrongPassword(f.password) ? t('auth.password_rules') : null,
-    confirm: f.confirm && f.confirm !== f.password ? t('auth.password_mismatch') : null,
-  };
-  // Buton yalnızca e-posta ve telefon platformda kontrol edilip boş çıktığında açılır.
-  const valid = isValidName(f.firstName) && isValidName(f.lastName) && isValidEmail(f.email)
-    && isValidUsPhone(f.phone) && isStrongPassword(f.password) && f.confirm === f.password
-    && emailChecked && !emailTaken && mobileChecked && !mobileTaken;
-
-  return (
-    <Form title={t('auth.signup_title')} sub={t('auth.signup_sub')} busy={busy} error={error} valid={valid} submit={t('auth.create_account')}
-      onSubmit={(e) => {
-        e.preventDefault();
-        if (!valid) return;
-        void run(async () => {
-          const signedIn = await signup({ ...f, email: f.email.trim(), phone: f.phone.replace(/\D/g, '') });
-          const session = signedIn ? getSession() : null;
-          if (session) {
-            // Codes go out in the background; the verification pages ask for them again if needed.
-            void sendVerificationCodesQuietly();
-            onSignedIn(session);
-          } else {
-            setNotice(t('auth.signup_done'));
-            go('login');
-          }
-        });
-      }}
-      footer={<button type="button" className="link-btn" onClick={() => go('login')}>{t('auth.have_account')}</button>}>
-      <div className="login-row">
-        <Field label={t('auth.first_name')} required autoComplete="given-name" value={f.firstName} error={errors.firstName} onChange={set('firstName')} />
-        <Field label={t('auth.last_name')} required autoComplete="family-name" value={f.lastName} error={errors.lastName} onChange={set('lastName')} />
-      </div>
-      <Field label={t('login.email')} type="email" required autoComplete="email" value={f.email} error={errors.email} onChange={set('email')}
-        onBlur={() => void checkField('email')} />
-      <Field label={t('auth.phone')} type="tel" inputMode="tel" required autoComplete="tel" placeholder="(555) 555-5555"
-        value={f.phone} error={errors.phone} onChange={setPhone} onBlur={() => void checkField('mobile')} />
-      <Field label={t('login.password')} type="password" required autoComplete="new-password" value={f.password} error={errors.password} onChange={set('password')} />
-      <PasswordRules password={f.password} />
-      <Field label={t('auth.confirm_password')} type="password" required autoComplete="new-password" value={f.confirm} error={errors.confirm} onChange={set('confirm')} />
     </Form>
   );
 }

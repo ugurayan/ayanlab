@@ -7,6 +7,7 @@ import '../core/widgets/language_sheet.dart';
 import 'cash_screen.dart';
 import 'customers_screen.dart';
 import 'dashboard_screen.dart';
+import 'finance_sections.dart';
 import 'invoices_screen.dart';
 import 'notifications_button.dart';
 import 'products_screen.dart';
@@ -30,7 +31,10 @@ class HomeShell extends StatefulWidget {
   State<HomeShell> createState() => _HomeShellState();
 }
 
-enum _Section { dashboard, invoices, quotes, customers, products, cash, templates, reportsHub, reports, settings }
+enum _Section {
+  dashboard, invoices, quotes, customers, products, cash, templates, reportsHub, reports, settings,
+  suppliers, employees, expenses, checks, cashBankReport, cashFlow, stockCount,
+}
 
 class _HomeShellState extends State<HomeShell> {
   _Section _section = _Section.dashboard;
@@ -59,10 +63,16 @@ class _HomeShellState extends State<HomeShell> {
         _Section.quotes => 'accounting:quotes:read',
         _Section.customers => 'accounting:customers:read',
         _Section.products => 'accounting:products:read',
-        _Section.cash => 'accounting:cash-accounts:read',
-        _Section.templates => 'accounting:document-templates:read',
+        _Section.cash => 'accounting:cash_accounts:read',
+        _Section.templates => 'accounting:document_templates:read',
         _Section.reportsHub || _Section.reports => 'accounting:reports:read',
         _Section.settings => 'accounting:business:read',
+        _Section.suppliers => 'accounting:suppliers:read',
+        _Section.employees => 'accounting:employees:read',
+        _Section.expenses => 'accounting:expenses:read',
+        _Section.checks => 'accounting:checks:read',
+        _Section.cashBankReport || _Section.cashFlow => 'accounting:reports:read',
+        _Section.stockCount => 'accounting:stock_counts:read',
       };
 
   bool _allowed(_Section s) => widget.can(_permissionFor(s));
@@ -89,6 +99,13 @@ class _HomeShellState extends State<HomeShell> {
       _Section.reportsHub => l.navReportsHub,
       _Section.reports => l.navReports,
       _Section.settings => l.navSettings,
+      _Section.suppliers => l.navSuppliers,
+      _Section.employees => l.navEmployees,
+      _Section.expenses => l.navExpenses,
+      _Section.checks => l.navChecks,
+      _Section.cashBankReport => l.navCashBankReport,
+      _Section.cashFlow => l.navCashFlow,
+      _Section.stockCount => l.navStockCount,
     };
   }
 
@@ -103,6 +120,13 @@ class _HomeShellState extends State<HomeShell> {
         _Section.reportsHub => Icons.insights_outlined,
         _Section.reports => Icons.request_quote_outlined,
         _Section.settings => Icons.settings_outlined,
+        _Section.suppliers => Icons.local_shipping_outlined,
+        _Section.employees => Icons.badge_outlined,
+        _Section.expenses => Icons.payments_outlined,
+        _Section.checks => Icons.fact_check_outlined,
+        _Section.cashBankReport => Icons.account_balance_outlined,
+        _Section.cashFlow => Icons.stacked_line_chart,
+        _Section.stockCount => Icons.inventory_outlined,
       };
 
   IconData _iconSelected(_Section s) => switch (s) {
@@ -116,6 +140,13 @@ class _HomeShellState extends State<HomeShell> {
         _Section.reportsHub => Icons.insights,
         _Section.reports => Icons.request_quote,
         _Section.settings => Icons.settings,
+        _Section.suppliers => Icons.local_shipping,
+        _Section.employees => Icons.badge,
+        _Section.expenses => Icons.payments,
+        _Section.checks => Icons.fact_check,
+        _Section.cashBankReport => Icons.account_balance,
+        _Section.cashFlow => Icons.stacked_line_chart,
+        _Section.stockCount => Icons.inventory,
       };
 
   /// Açılır-kapanır menü grubu; aktif bölüm bu grupta ise grup açık başlar.
@@ -154,6 +185,13 @@ class _HomeShellState extends State<HomeShell> {
       _Section.reportsHub => ReportsHubSection(api: api),
       _Section.reports => ReportsSection(api: api),
       _Section.settings => SettingsSection(api: api),
+      _Section.suppliers => SuppliersSection(api: api, addSignal: _addSignal),
+      _Section.employees => EmployeesSection(api: api, addSignal: _addSignal),
+      _Section.expenses => ExpensesSection(api: api, addSignal: _addSignal),
+      _Section.checks => ChecksSection(api: api, addSignal: _addSignal),
+      _Section.cashBankReport => CashBankReportSection(api: api),
+      _Section.cashFlow => CashFlowSection(api: api),
+      _Section.stockCount => StockCountSection(api: api),
     };
   }
 
@@ -189,6 +227,26 @@ class _HomeShellState extends State<HomeShell> {
           onPressed: () => _addSignal.value++,
           icon: const Icon(Icons.add),
           label: Text(l.templatesAdd),
+        ),
+      _Section.expenses => FloatingActionButton.extended(
+          onPressed: () => _addSignal.value++,
+          icon: const Icon(Icons.add),
+          label: Text(l.expNew),
+        ),
+      _Section.suppliers => FloatingActionButton.extended(
+          onPressed: () => _addSignal.value++,
+          icon: const Icon(Icons.add),
+          label: Text(l.supNew),
+        ),
+      _Section.employees => FloatingActionButton.extended(
+          onPressed: () => _addSignal.value++,
+          icon: const Icon(Icons.add),
+          label: Text(l.empNew),
+        ),
+      _Section.checks => FloatingActionButton.extended(
+          onPressed: () => _addSignal.value++,
+          icon: const Icon(Icons.add),
+          label: Text(l.chkAdd),
         ),
       _ => null,
     };
@@ -235,9 +293,11 @@ class _HomeShellState extends State<HomeShell> {
               _drawerItem(context, _Section.dashboard),
               _drawerGroup(context, l.navGroupSales,
                   [_Section.invoices, _Section.quotes, _Section.customers, _Section.templates]),
-              _drawerGroup(context, l.navStockGroup, [_Section.products]),
-              _drawerGroup(context, l.navGroupFinance,
-                  [_Section.cash, _Section.reportsHub, _Section.reports]),
+              _drawerGroup(context, l.navGroupExpenses,
+                  [_Section.expenses, _Section.suppliers, _Section.employees, _Section.reportsHub, _Section.reports]),
+              _drawerGroup(context, l.navGroupCash,
+                  [_Section.cash, _Section.checks, _Section.cashBankReport, _Section.cashFlow]),
+              _drawerGroup(context, l.navStockGroup, [_Section.products, _Section.stockCount]),
               _drawerItem(context, _Section.settings),
               const Divider(),
               ListTile(

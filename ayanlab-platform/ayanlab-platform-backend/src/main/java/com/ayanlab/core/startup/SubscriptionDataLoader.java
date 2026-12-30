@@ -23,8 +23,10 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Loads subscription catalog from {@code db/subscription-data.json} (idempotent).
- * Runs after {@link DefaultDataLoader} so application rows exist.
+ * Startup order: Spring runs the CommandLineRunner beans in @Order sequence when the app starts. Each loader is idempotent, so a restart does not duplicate data. This loader is step 15. Reads db/subscription-data.json and loads the subscription plans, prices and features. Skips if the file is missing.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-25
  */
 @AuthSeedSurface
 @Component

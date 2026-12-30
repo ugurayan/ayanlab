@@ -11,6 +11,16 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
+/**
+ * Sends SMS through Twilio.
+ *
+ * Startup: if the account SID, auth token or sender number is missing, it logs a warning and does not
+ * initialise Twilio. Sending then fails with SMS_NOT_CONFIGURED, so the rest of the app still starts.
+ * Errors from Twilio are logged and rethrown as SMS_SEND_FAILED.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-18
+ */
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -53,6 +63,13 @@ public class TwilioSmsService implements ISmsService {
         }
     }
 
+    /**
+     * Sends a verification SMS. The reference argument is accepted for the interface but is not
+     * used by this implementation; the message is sent as given.
+     *
+     * @createdDate 2026-11-14
+     * @updateDate 2026-11-18
+     */
     @Override
     public void sendVerification(String phoneNumber, String message, String reference) {
         sendSms(phoneNumber, message);

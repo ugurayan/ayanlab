@@ -15,6 +15,14 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+/**
+ * The Spring Boot entry point. main() starts the application.
+ * @SpringBootApplication turns on auto-configuration and component scanning. @ComponentScan("com.ayanlab") makes
+ * sure the core, the security package and the app packages are all found.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-11-23
+ */
 @SpringBootApplication
 @ComponentScan(basePackages = "com.ayanlab")
 @EntityScan(basePackages = "com.ayanlab")

@@ -8,6 +8,13 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+/**
+ * Database access for permission codes. Finds a permission by code, and lists active permissions, optionally
+ * for one app, by code.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-11-18
+ */
 @Repository
 public interface PermissionRepository extends JpaRepository<Permission, UUID> {
     Optional<Permission> findFirstByCode(String code);

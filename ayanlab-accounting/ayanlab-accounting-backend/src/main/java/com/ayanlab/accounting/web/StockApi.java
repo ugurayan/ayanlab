@@ -17,10 +17,32 @@ public final class StockApi {
     private StockApi() {
     }
 
+    /** Depo kartı. name: resmi ad (zorunlu); address: adres satırı 1; addressLine2: oda/kat vb. */
     public record WarehouseRequest(
-            @NotBlank String name,
+            @NotBlank @Size(max = 200) String name,
             String address,
-            @Pattern(regexp = "[A-Za-z]{2}|^$") String stateCode) {
+            @Pattern(regexp = "[A-Za-z]{2}|^$") String stateCode,
+            @Size(max = 200) String displayName,
+            @Size(max = 200) String addressLine2,
+            @Size(max = 100) String city,
+            @Pattern(regexp = "^$|\\d{5}(-\\d{4})?") String postalCode,
+            @Pattern(regexp = "[A-Za-z]{2}|^$") String countryCode,
+            Boolean foreignAddress,
+            BigDecimal latitude,
+            BigDecimal longitude,
+            @Size(max = 256) String placeId,
+            @Size(max = 1000) String description,
+            Boolean defaultWarehouse,
+            Boolean active,
+            @Size(max = 20) @Pattern(regexp = "^$|[A-Za-z0-9-]{1,20}") String code,
+            @Pattern(regexp = "^$|OWN|WAREHOUSE_ONLY|THIRD_PARTY|TRANSIT") String warehouseType,
+            @Size(max = 100) String contactName,
+            @Size(max = 20) String contactPhone,
+            Boolean allowNegativeStock) {
+    }
+
+    /** Onay/ret/düzeltme/tamamlama için isteğe bağlı not. */
+    public record StockStatusDecision(@Size(max = 1000) String note) {
     }
 
     public record StockLine(
@@ -54,8 +76,14 @@ public final class StockApi {
             String receivedBy,
             @NotNull LocalDate issueDate,
             LocalDateTime shipAt,
-            @NotNull @Valid @Size(min = 1) List<StockLine> lines) {
+            @NotNull @Valid @Size(min = 1) List<StockLine> lines,
+            @Size(max = 120) String title) {
     }
+
+    /** Onay, ret, düzeltme ve tamamlama işlemleri için isteğe bağlı not. */
+    public record TransferDecision(@Size(max = 1000) String note) {
+    }
+
 
     /** scope: ALL (tüm ürünler), CATEGORY (kategori), SELECTED (seçili ürünler). */
     public record PriceListRequest(

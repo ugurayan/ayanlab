@@ -22,7 +22,11 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Profile-scoped demo rows for core business entities (runs after auth seed on shared DB).
+ * Startup order: Spring runs the CommandLineRunner beans in @Order sequence when the app starts. Each loader is idempotent, so a restart does not duplicate data. This loader is step 25. Creates demo bank accounts and cards for the demo profiles. Controlled by platform.db.load-demo-data (default true). Each step returns early if its data already exists.
+ * SECURITY NOTE: same as the other demo loader. Turn it off in production.
+ *
+ * @createdDate 2026-11-16
+ * @updateDate 2026-12-10
  */
 @CoreSeedSurface
 @Component

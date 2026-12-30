@@ -11,7 +11,20 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-/** CachePort-backed device sessions (Redis or in-memory). */
+/**
+ * Stores device sessions and the access-token blacklist in the cache (Redis, or memory in tests).
+ *
+ * Keys: each session is stored under device-session:<sessionId> with its TTL (30 days when none is given).
+ * Each user has an index of their session ids (device-sessions-user:<userId>), so the sessions can be listed.
+ * Revoked sessions stay for one day (so they still read as revoked), and their id is removed from the user's index.
+ * Blacklisted access tokens are stored under access-bl:<jti> until the token would expire (default one hour).
+ *
+ * touch() refreshes the last-seen time and keeps the record's TTL. A session counts as active only when it is
+ * not revoked and has not expired.
+ *
+ * @createdDate 2026-12-12
+ * @updateDate 2026-12-12
+ */
 public class CacheBackedDeviceSessionAdapter implements DeviceSessionPort {
 
     private static final String SESSION_PREFIX = "device-session:";
@@ -97,6 +110,13 @@ public class CacheBackedDeviceSessionAdapter implements DeviceSessionPort {
         });
     }
 
+    /**
+     * Revokes every active session of the user, then clears the user's index. Each revoked session gets the
+     * one-day revoked marker.
+     *
+     * @createdDate 2026-12-12
+     * @updateDate 2026-12-12
+     */
     @Override
     public void revokeAllForUser(UUID userId) {
         if (userId == null) {
@@ -124,6 +144,13 @@ public class CacheBackedDeviceSessionAdapter implements DeviceSessionPort {
         return out;
     }
 
+    /**
+     * Adds the token id to the blacklist for the given time (one hour when none is given). The JWT filter
+     * treats any token whose id is on the list as anonymous, so a logged-out token stops working at once.
+     *
+     * @createdDate 2026-12-12
+     * @updateDate 2026-12-12
+     */
     @Override
     public void blacklistAccess(String jti, Duration ttl) {
         if (jti == null || jti.isBlank()) {

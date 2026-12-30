@@ -9,6 +9,12 @@ import java.util.UUID;
 @Entity
 @Table(name = "Translation", schema = "core",
        uniqueConstraints = @UniqueConstraint(columnNames = {"appId", "language", "messageKey"}))
+/**
+ * A translated message: app, language, message key and value.
+ *
+ * @createdDate 2026-11-16
+ * @updateDate 2026-11-18
+ */
 @Getter
 @Setter
 @NoArgsConstructor

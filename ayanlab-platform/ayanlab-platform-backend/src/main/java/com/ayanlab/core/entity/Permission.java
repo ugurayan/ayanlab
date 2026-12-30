@@ -8,6 +8,13 @@ import lombok.*;
 import java.util.HashSet;
 import java.util.Set;
 
+/**
+ * A permission code in the form app:resource:action (for example crm:contact:read), with its app code,
+ * module, resource and action split out for search. Declared by each app's authorization catalog.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-11-18
+ */
 @Entity
 @EntityListeners(AuthzChangeListener.class)
 @Table(name = "Permission", schema = "core")

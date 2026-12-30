@@ -14,6 +14,12 @@ import java.util.UUID;
     schema = "core",
     uniqueConstraints = @UniqueConstraint(columnNames = {"organizationId", "detailKey"})
 )
+/**
+ * Extra key/value details of an organisation, so new details can be added without changing the table.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-11-18
+ */
 @Getter
 @Setter
 @NoArgsConstructor

@@ -6,7 +6,12 @@ import lombok.*;
 import java.time.Instant;
 import java.util.UUID;
 
-/** Prior password hashes (tmp/auth PasswordHistory). */
+/**
+ * Previous password hashes of a user, so a new password can be checked against recent ones.
+ *
+ * @createdDate 2026-11-16
+ * @updateDate 2026-11-18
+ */
 @Entity
 @Table(name = "PasswordHistory", schema = "core", indexes = @Index(name = "idx_password_history_user", columnList = "userId"))
 @Getter

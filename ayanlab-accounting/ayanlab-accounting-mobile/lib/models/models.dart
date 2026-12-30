@@ -92,28 +92,65 @@ class BusinessInfo {
 
 class Customer {
   final int id;
+  /// Görünen ad (işletmede kısa isim, kişide tam ad).
   final String name;
+  /// BUSINESS veya INDIVIDUAL.
+  final String customerType;
+  final String? companyName;
+  /// EIN veya SSN, yalnızca rakam.
+  final String? taxId;
   final String? email;
+  final String? phone;
+  final String? addressLine1;
+  final bool foreignAddress;
   final String? shipState;
+  final String? shipCity;
+  final String? shipZip;
   final String localityCode;
   final String? exemptionCertificate;
+  /// ISO 4217 (ör. USD, EUR).
+  final String currencyCode;
+  /// BUY veya SELL.
+  final String rateType;
 
   Customer({
     required this.id,
     required this.name,
+    required this.customerType,
+    this.companyName,
+    this.taxId,
     this.email,
+    this.phone,
+    this.addressLine1,
+    this.foreignAddress = false,
     required this.shipState,
+    this.shipCity,
+    this.shipZip,
     required this.localityCode,
     required this.exemptionCertificate,
+    this.currencyCode = 'USD',
+    this.rateType = 'SELL',
   });
+
+  bool get isBusiness => customerType == 'BUSINESS';
 
   factory Customer.fromJson(Map<String, dynamic> j) => Customer(
         id: j['id'] as int,
         name: j['name'] as String,
+        customerType: (j['customerType'] as String?) ?? 'BUSINESS',
+        companyName: j['companyName'] as String?,
+        taxId: j['taxId'] as String?,
         email: j['email'] as String?,
+        phone: j['phone'] as String?,
+        addressLine1: j['addressLine1'] as String?,
+        foreignAddress: (j['foreignAddress'] as bool?) ?? false,
         shipState: j['shipState'] as String?,
+        shipCity: j['shipCity'] as String?,
+        shipZip: j['shipZip'] as String?,
         localityCode: (j['localityCode'] as String?) ?? '',
         exemptionCertificate: j['exemptionCertificate'] as String?,
+        currencyCode: (j['currencyCode'] as String?) ?? 'USD',
+        rateType: (j['rateType'] as String?) ?? 'SELL',
       );
 }
 

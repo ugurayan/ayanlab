@@ -21,6 +21,13 @@ import java.util.UUID;
         @Index(name = "idx_payment_transaction", columnList = "transactionId")
     }
 )
+/**
+ * A payment for an invoice or a subscription: amount in cents, currency, status (PENDING, SUCCEEDED,
+ * FAILED, CANCELLED, REFUNDED), method, when it was paid, and the provider's payment id.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-25
+ */
 @Getter
 @Setter
 @NoArgsConstructor

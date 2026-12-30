@@ -11,6 +11,17 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.regex.Pattern;
 
+/**
+ * Input checks shared by services. Each method throws a CoreException with code
+ * VALIDATION_ERROR and a message naming the field, so error responses are consistent.
+ *
+ * Covers: null, blank, min/max or range length, email format, birth date (MM/DD/YYYY, a real calendar
+ * date), UUID, positive and non-negative numbers, boolean conditions, empty collections, safe
+ * identifiers (letters, digits and underscores) and enum names (case-insensitive).
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-11-18
+ */
 public final class ValidationUtils {
 
     private static final Pattern EMAIL_PATTERN = Pattern.compile("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$");

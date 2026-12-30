@@ -20,6 +20,17 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+/**
+ * REST endpoints for subscription plans, under /core/api/subscription-plans.
+ * Create (POST), update (PUT /{id}), list (GET), get one (GET /{id}) and delete (DELETE /{id}) where the
+ * controller defines them. Bodies and replies use ApiResponse. The caller's CoreContext comes from the
+ * @ClientHeaders argument, and the work is done by the matching service.
+ * Access: NO permission annotation. Any signed-in user can call these endpoints; the service does no role or permission check either. SECURITY NOTE: review before production use.
+ * GET /core/api/subscription-plans/** is public (see SecurityConfig).
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-25
+ */
 @Slf4j
 @CoreBusinessApi
 @RestController

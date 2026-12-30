@@ -5,6 +5,14 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 
+/**
+ * A product in the platform (for example CRM, HRM, PMS). Holds the app code used in API headers and
+ * tokens, the base URL and API path, the subscription mode (per organisation, per user or both), and
+ * authzVersion, which is bumped when the app's permissions change.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-11-25
+ */
 @Entity
 @Table(name = "App", schema = "core")
 @Getter

@@ -17,7 +17,13 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.UUID;
 
-/** Service-to-service endpoint: app backends check whether an access token's authz snapshot is current. */
+/**
+ * Internal endpoint (GET) that returns the current authorization version of an app and profile, for
+ * product backends to check tokens. Protected by the X-Internal-Token header (InternalTokenGuard).
+ *
+ * @createdDate 2026-11-18
+ * @updateDate 2026-11-25
+ */
 @Slf4j
 @RestController
 @RequestMapping(InternalApiHeaders.AUTHZ_VERSION_PATH)

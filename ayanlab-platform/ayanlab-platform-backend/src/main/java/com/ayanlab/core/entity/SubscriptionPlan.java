@@ -17,6 +17,13 @@ import java.util.UUID;
     schema = "core",
     uniqueConstraints = @UniqueConstraint(columnNames = {"appId", "code"})
 )
+/**
+ * A plan an app sells: code, name, description, whether it is active, whether it inherits from another
+ * plan, the pricing unit (flat or per user) and the maximum number of seats.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-25
+ */
 @Getter
 @Setter
 @NoArgsConstructor

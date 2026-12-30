@@ -4,6 +4,16 @@ import lombok.*;
 
 import java.util.*;
 
+/**
+ * What one profile may do in one app: its roles, permission codes, policy groups, resource scopes
+ * and the authorization version.
+ *
+ * Produced by the platform (for example by the effective-authorization endpoint) and stored in the
+ * authorization cache as a ProfileAuthzSnapshot. Sets keep insertion order for stable output.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-25
+ */
 @Getter
 @Setter
 @NoArgsConstructor

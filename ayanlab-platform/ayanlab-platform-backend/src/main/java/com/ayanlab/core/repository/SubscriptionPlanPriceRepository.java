@@ -8,6 +8,13 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+/**
+ * Database access for plan prices. Lists a plan's prices by billing period, optionally only those in the
+ * catalog, and finds the price for one billing period.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-25
+ */
 public interface SubscriptionPlanPriceRepository extends JpaRepository<SubscriptionPlanPrice, UUID> {
 
     List<SubscriptionPlanPrice> findBySubscriptionPlanIdAndCatalogActiveTrueOrderByBillingPeriodAsc(

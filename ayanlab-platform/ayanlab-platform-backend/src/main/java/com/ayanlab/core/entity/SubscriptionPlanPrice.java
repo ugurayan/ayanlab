@@ -15,6 +15,13 @@ import java.util.UUID;
     schema = "core",
     uniqueConstraints = @UniqueConstraint(columnNames = {"subscriptionPlanId", "billingPeriod"})
 )
+/**
+ * The price of a plan for one billing period: amount and list amount in cents, currency, and the product
+ * ids for the Apple and Google app stores.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-25
+ */
 @Getter
 @Setter
 @NoArgsConstructor

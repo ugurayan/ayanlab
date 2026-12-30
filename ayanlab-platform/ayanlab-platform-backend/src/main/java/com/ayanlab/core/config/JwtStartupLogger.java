@@ -3,6 +3,13 @@ package com.ayanlab.core.config;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
+/**
+ * Prints the JWT lifetimes (web, mobile, refresh, in days) at startup, and whether a signing secret
+ * is set. The secret value itself is never printed. Useful to confirm the configuration of a deployment.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-11-18
+ */
 @Component
 public class JwtStartupLogger implements CommandLineRunner {
 

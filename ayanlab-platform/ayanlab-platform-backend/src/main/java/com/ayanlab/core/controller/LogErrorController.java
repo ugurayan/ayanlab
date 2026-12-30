@@ -17,6 +17,17 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.UUID;
 
+/**
+ * REST endpoints for the server error log (list and get only), under /core/api/log-errors.
+ * Create (POST), update (PUT /{id}), list (GET), get one (GET /{id}) and delete (DELETE /{id}) where the
+ * controller defines them. Bodies and replies use ApiResponse. The caller's CoreContext comes from the
+ * @ClientHeaders argument, and the work is done by the matching service.
+ * Access: NO permission annotation. Any signed-in user can call these endpoints; the service does no role or permission check either. SECURITY NOTE: review before production use.
+ * Read-only. The error log can contain request details, so it should be restricted.
+ *
+ * @createdDate 2026-11-16
+ * @updateDate 2026-11-25
+ */
 @Slf4j
 @AuthPlatformApi
 @RestController

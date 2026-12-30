@@ -1,8 +1,13 @@
 package com.ayanlab.core.upload;
 
 /**
- * Post-upload media hygiene (HRM TODO P0-03 / FR-ATT-007).
- * Strip EXIF / GPS and other sensitive metadata after client PUT to presigned URL.
+ * Port that removes privacy-sensitive metadata (EXIF, GPS location, camera details) from an
+ * uploaded file after the client has uploaded it to storage.
+ *
+ * Why: photos taken on phones carry location data that must not be shared by accident.
+ *
+ * @createdDate 2026-12-12
+ * @updateDate 2026-12-12
  */
 public interface ExifCleanupPort {
 

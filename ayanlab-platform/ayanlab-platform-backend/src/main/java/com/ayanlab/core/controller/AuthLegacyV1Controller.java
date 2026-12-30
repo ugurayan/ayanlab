@@ -18,7 +18,12 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Compatibility shim for legacy {@code tmp/auth} paths ({@code /api/v1/role/*}).
+ * Old role endpoints under /core/api/v1/role (create, update, get, list, delete). Kept so that older
+ * clients keep working. New clients should use RoleController under /core/api/roles.
+ * Access: no permission annotation; see the security note in RoleController.
+ *
+ * @createdDate 2026-11-16
+ * @updateDate 2026-12-12
  */
 @Slf4j
 @Hidden

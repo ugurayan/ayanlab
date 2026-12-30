@@ -17,7 +17,10 @@ import java.io.InputStream;
 import java.util.Optional;
 
 /**
- * Loads or updates product metadata from {@code db/apps-catalog.json} (idempotent).
+ * Startup order: Spring runs the CommandLineRunner beans in @Order sequence when the app starts. Each loader is idempotent, so a restart does not duplicate data. This loader is step 8. Reads db/apps-catalog.json and creates or updates the products (apps) in the database.
+ *
+ * @createdDate 2026-11-16
+ * @updateDate 2026-11-25
  */
 @AuthSeedSurface
 @Component

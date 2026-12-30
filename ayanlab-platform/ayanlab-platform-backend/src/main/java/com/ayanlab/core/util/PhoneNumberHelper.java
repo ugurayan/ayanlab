@@ -6,8 +6,15 @@ import com.google.i18n.phonenumbers.PhoneNumberUtil;
 import com.google.i18n.phonenumbers.Phonenumber;
 
 /**
- * Validates and normalizes phone numbers for any country via libphonenumber.
- * Stores dial country code without '+' (e.g. "1", "90") and E.164 mobile.
+ * Validates phone numbers for any country and returns them in one standard form.
+ *
+ * How: uses Google's libphonenumber. A number starting with + (or 00) is parsed as international. A national
+ * number needs the ISO country code, for example TR or US. If a country is given, the number must be valid
+ * for that country. The result has the E.164 form (+15551234567), the dial code without '+', and the
+ * country code.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-18
  */
 public final class PhoneNumberHelper {
 
@@ -26,8 +33,11 @@ public final class PhoneNumberHelper {
     }
 
     /**
-     * @param phoneOrNational E.164 (+15551234567) or national digits for the given region
-     * @param countryIso      ISO region hint (required when phone is national / no '+')
+     * Parses and validates a phone number. Throws CoreException (VALIDATION_ERROR) when the number is
+     * empty, national without a country, invalid, or not valid for the given country.
+     *
+     * @createdDate 2026-11-14
+     * @updateDate 2026-11-18
      */
     public static ParsedPhone parseAndValidate(String phoneOrNational, String countryIso) {
         String raw = phoneOrNational == null ? "" : phoneOrNational.trim();

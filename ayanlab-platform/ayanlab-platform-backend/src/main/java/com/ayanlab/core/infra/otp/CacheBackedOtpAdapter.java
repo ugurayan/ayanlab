@@ -16,8 +16,23 @@ import java.util.Locale;
 import java.util.UUID;
 
 /**
- * OTP request/verify with CachePort rate limiting (HRM TODO P0-04).
- * Channels: {@code sms}, {@code email}.
+ * One-time passcodes (OTP) sent by SMS or email, with rate limiting.
+ *
+ * Flow: request() checks the rate limit for the destination, generates a random numeric code, stores a
+ * challenge (code, channel, destination, purpose) in the cache for the challenge lifetime (10 minutes by
+ * default), and sends the code. It returns a challengeId. verify() looks the challenge up, compares the code,
+ * and deletes the challenge when it matches, so a code can be used only once.
+ * Rate limit: at most maxRequestsPerWindow requests per destination in the window (default 5 per 15 minutes).
+ *
+ * SECURITY NOTES (current behaviour):
+ * - verify() has no attempt limit. A challenge can be tried with many codes until it expires.
+ * - When delivery fails and log-code-when-unsent is true (the default), the plain code is written to the log.
+ *   The setting is meant for development only, so it should be false in production.
+ * - The rate-limit counter is read and then written, which is not atomic. Two concurrent requests can both
+ *   pass the check.
+ *
+ * @createdDate 2026-12-12
+ * @updateDate 2026-12-12
  */
 public class CacheBackedOtpAdapter implements OtpPort {
 
@@ -41,6 +56,14 @@ public class CacheBackedOtpAdapter implements OtpPort {
         this.emailService = emailService;
     }
 
+    /**
+     * Starts a new OTP challenge for a destination. Throws VALIDATION_ERROR for an empty destination or an
+     * unknown channel, and OTP_RATE_LIMITED when the destination has used up its requests for the window.
+     * Delivery failures do not fail the call: the result says sent = false and the challenge stays valid.
+     *
+     * @createdDate 2026-12-12
+     * @updateDate 2026-12-12
+     */
     @Override
     public OtpRequestResult request(String channel, String destination, String purpose) {
         if (!StringUtils.hasText(destination)) {
@@ -67,6 +90,13 @@ public class CacheBackedOtpAdapter implements OtpPort {
         );
     }
 
+    /**
+     * Checks a code for a challenge. Returns valid = true and deletes the challenge on a match. Returns
+     * an error message for a wrong code, or when the challenge has expired or never existed.
+     *
+     * @createdDate 2026-12-12
+     * @updateDate 2026-12-12
+     */
     @Override
     public OtpVerifyResult verify(String challengeId, String code) {
         if (!StringUtils.hasText(challengeId) || !StringUtils.hasText(code)) {
@@ -123,6 +153,13 @@ public class CacheBackedOtpAdapter implements OtpPort {
         return c;
     }
 
+    /**
+     * Generates the numeric code with SecureRandom. The length is clamped to 4..8 digits, and the value
+     * is always the requested number of digits (no leading zero).
+     *
+     * @createdDate 2026-12-12
+     * @updateDate 2026-12-12
+     */
     private static String generateCode(int length) {
         int len = Math.max(4, Math.min(length, 8));
         int bound = (int) Math.pow(10, len);

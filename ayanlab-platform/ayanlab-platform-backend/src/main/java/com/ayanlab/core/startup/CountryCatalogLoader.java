@@ -17,6 +17,12 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Startup order: Spring runs the CommandLineRunner beans in @Order sequence when the app starts. Each loader is idempotent, so a restart does not duplicate data. This loader is step 9. Reads db/country-catalog.json and loads the country list. Skips if the file is missing.
+ *
+ * @createdDate 2026-11-26
+ * @updateDate 2026-11-26
+ */
 @AuthSeedSurface
 @Component
 @Order(9)

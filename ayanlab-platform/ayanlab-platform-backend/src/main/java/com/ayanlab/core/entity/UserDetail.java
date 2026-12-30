@@ -8,6 +8,12 @@ import java.util.UUID;
 @Entity
 @Table(name = "UserDetail", schema = "core",
        uniqueConstraints = @UniqueConstraint(columnNames = {"profileId", "detailKey"}))
+/**
+ * Extra key/value details of a profile (free-form), without changing the table.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-11-18
+ */
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class UserDetail extends BaseEntity {
 

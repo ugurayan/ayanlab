@@ -6,7 +6,16 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Device-scoped refresh sessions + short-lived access blacklist (P0-13).
+ * Port for per-device login sessions.
+ *
+ * What: register a session when a user logs in on a device, find, touch (refresh last seen),
+ * revoke one or all sessions, list them, and blacklist an access token's id (jti) on logout.
+ * Why: users can see and end sessions per device, and a logged-out access token stops working
+ * before it expires naturally.
+ * How: implementations keep the records with a TTL, so expired sessions disappear on their own.
+ *
+ * @createdDate 2026-12-12
+ * @updateDate 2026-12-12
  */
 public interface DeviceSessionPort {
 

@@ -19,6 +19,24 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import java.io.IOException;
 import java.util.*;
 
+/**
+ * Authenticates each request from its JWT and fills the security context.
+ *
+ * Steps:
+ * 1. Read the token from the Authorization: Bearer header or the X-Client-Token header.
+ * 2. Validate its signature and expiry (JwtTokenParser). An invalid token means anonymous, not an error.
+ * 3. If its access id (jti or session id) is on the logout blacklist, the caller is treated as anonymous.
+ * 4. If its authz version is stale (see AuthzVersionChecker), the caller is treated as anonymous and the
+ *    response carries X-Authz-Stale.
+ * 5. Build Spring authorities (roles as ROLE_x, permissions as-is) and the AppSecurityContext for the
+ *    request, then clear the context in a finally block.
+ *
+ * shouldNotFilter() skips public auth routes such as /{product}/api/auth/** and the public signup and
+ * HRM login routes, which have no token yet.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-12-12
+ */
 @Component
 @RequiredArgsConstructor
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
@@ -98,6 +116,13 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         finally { AppSecurityContext.clear(); }
     }
 
+    /**
+     * Returns the access token from the Authorization header (Bearer) or, if that is absent, from
+     * X-Client-Token. Null when neither is present.
+     *
+     * @createdDate 2026-05-14
+     * @updateDate 2026-12-12
+     */
     private static String resolveAccessToken(HttpServletRequest request) {
         String authHeader = request.getHeader("Authorization");
         if (authHeader != null && authHeader.startsWith("Bearer ")) {

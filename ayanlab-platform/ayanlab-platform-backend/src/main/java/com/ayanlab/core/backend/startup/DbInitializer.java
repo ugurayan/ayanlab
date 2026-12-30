@@ -15,6 +15,16 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * A helper, not a bean, that creates the application's database when it does not exist yet.
+ * What: it connects to the server with an admin user and creates the database if it is missing.
+ * Why: a new environment (for example a fresh local Postgres) can start with no database at all.
+ * How: it takes the host, port, database name and the admin user and password. It needs rights to create databases.
+ * Errors are written to a log file and rethrown as SQLException.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-18
+ */
 public final class DbInitializer {
 
     private static final String INIT_LOG = "platform/var/init.log";

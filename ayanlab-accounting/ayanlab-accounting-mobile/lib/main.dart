@@ -10,6 +10,7 @@ import 'auth/platform_auth.dart';
 import 'core/i18n/fallback_delegate.dart';
 import 'core/i18n/locale_notifier.dart';
 import 'core/l10n/app_localizations.dart';
+import 'core/theme/app_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -38,7 +39,7 @@ class AccountingApp extends StatelessWidget {
       listenable: locale,
       builder: (context, _) => MaterialApp(
         title: 'Ayanlab Accounting',
-        theme: ThemeData(colorSchemeSeed: const Color(0xFF2555D6), useMaterial3: true),
+        theme: buildAppTheme(),
         locale: locale.locale,
         localizationsDelegates: const [
           AppLocalizations.delegate,

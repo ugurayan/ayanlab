@@ -16,6 +16,12 @@ import jakarta.validation.constraints.NotBlank;
         name = "Module",
         schema = "core",
         uniqueConstraints = @UniqueConstraint(columnNames = {"code"}))
+/**
+ * A functional module that applications can use (code, name, description).
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-11-18
+ */
 public class Module extends BaseEntity {
 
     @Column(nullable = false, name = "code")

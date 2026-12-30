@@ -12,6 +12,13 @@ import java.util.UUID;
     schema = "core",
     indexes = @Index(name = "idx_core_bank_card_profile", columnList = "profileId")
 )
+/**
+ * A payment card of a profile. Only the cardholder name, brand, last four digits and expiry are stored,
+ * with a token (tokenRef) for the full number. The full card number and CVV are never stored.
+ *
+ * @createdDate 2026-11-16
+ * @updateDate 2026-11-18
+ */
 @Getter
 @Setter
 @NoArgsConstructor

@@ -6,6 +6,13 @@ import lombok.Data;
 import java.time.Instant;
 import java.util.UUID;
 
+/**
+ * One signed-in device, as listed on the "active sessions" screen. current = true marks the session
+ * that made the request.
+ *
+ * @createdDate 2026-12-12
+ * @updateDate 2026-12-12
+ */
 @Data
 @Builder
 public class DeviceSessionResponse {

@@ -2,6 +2,18 @@ package com.ayanlab.core.util;
 
 import java.util.UUID;
 
+/**
+ * Helpers for bank accounts and payment cards. They never store or show full numbers.
+ *
+ * What: keep only the last four digits for display (maskLast4, lastFour), check a card number with the
+ * Luhn algorithm, guess the card brand from its prefix, check a US routing number (ABA checksum), check an
+ * account number's length and a CVV's length, and create mock tokens for test payments.
+ * Why: the platform shows masked values to users and validates input before it is sent to a payment
+ * provider. Full numbers do not need to be stored.
+ *
+ * @createdDate 2026-12-10
+ * @updateDate 2026-12-10
+ */
 public final class PaymentInstrumentMasking {
 
     private PaymentInstrumentMasking() {}

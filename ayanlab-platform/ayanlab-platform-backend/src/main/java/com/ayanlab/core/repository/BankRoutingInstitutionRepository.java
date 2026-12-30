@@ -7,6 +7,12 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+/**
+ * Database access for routing-number reference data. Looks up an institution by routing number.
+ *
+ * @createdDate 2026-11-26
+ * @updateDate 2026-11-26
+ */
 public interface BankRoutingInstitutionRepository extends JpaRepository<BankRoutingInstitution, UUID> {
 
     Optional<BankRoutingInstitution> findByRoutingNumber(String routingNumber);

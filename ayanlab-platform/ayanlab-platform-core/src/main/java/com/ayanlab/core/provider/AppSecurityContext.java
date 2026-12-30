@@ -4,12 +4,34 @@ import com.ayanlab.core.util.PermissionCodes;
 import lombok.*;
 import java.util.*;
 
+/**
+ * Holds the authenticated caller's identity and permissions for the current request.
+ *
+ * What: a thread-local AppContext (user, profile, app, org, roles, permissions, policy groups,
+ * authz version, resource scopes).
+ * Why: services and aspects need the caller's rights without passing them through every method.
+ * How: the JWT filter fills it at the start of a request, and it must be cleared at the end
+ * (clear()), so a pooled thread never carries another user's identity. Thread-local means it
+ * does not cross to new threads automatically; use it on the request thread only.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-12-12
+ */
 public class AppSecurityContext {
 
     private static final ThreadLocal<AppContext> CONTEXT = new ThreadLocal<>();
 
     public static final String SUPER_ADMIN_ROLE = "SUPER_ADMIN";
 
+    /**
+     * The identity and rights of one caller.
+     *
+     * Permission checks go through hasPermission(), which understands wildcard codes
+     * (PermissionCodes.anyImplies). A super admin (role SUPER_ADMIN) passes every check.
+     *
+     * @createdDate 2026-05-14
+     * @updateDate 2026-12-12
+     */
     @Data @Builder
     public static class AppContext {
         private UUID userId;
@@ -22,7 +44,13 @@ public class AppSecurityContext {
         private String authzVersion;
         private java.util.List<com.ayanlab.core.dto.ResourceScopeDto> resourceScopes;
 
-        /** Platform Core god mode — JWT role {@code SUPER_ADMIN}. */
+        /**
+         * True when the roles contain SUPER_ADMIN (case-insensitive). Super admins bypass role and
+         * permission checks.
+         *
+         * @createdDate 2026-05-14
+         * @updateDate 2026-12-12
+         */
         public boolean isSuperAdmin() {
             if (roles == null || roles.isEmpty()) {
                 return false;
@@ -37,6 +65,13 @@ public class AppSecurityContext {
             return roles != null && roles.contains(role);
         }
 
+        /**
+         * True when the caller holds the permission, directly or through a wildcard grant. Super
+         * admins always return true.
+         *
+         * @createdDate 2026-05-14
+         * @updateDate 2026-12-12
+         */
         public boolean hasPermission(String perm) {
             if (isSuperAdmin()) {
                 return true;
@@ -49,8 +84,21 @@ public class AppSecurityContext {
         public boolean hasPolicyGroup(String group) { return policyGroups != null && policyGroups.contains(group); }
     }
 
+    /**
+     * Stores the caller for the current thread. Called by the JWT filter at the start of a request.
+     *
+     * @createdDate 2026-05-14
+     * @updateDate 2026-12-12
+     */
     public static void set(AppContext ctx) { CONTEXT.set(ctx); }
     public static AppContext get() { return CONTEXT.get(); }
+    /**
+     * Removes the caller from the current thread. JwtAuthenticationFilter calls it in a finally block,
+     * so it runs even when the request fails.
+     *
+     * @createdDate 2026-05-14
+     * @updateDate 2026-12-12
+     */
     public static void clear() { CONTEXT.remove(); }
     public static UUID currentUserId() { return get() != null ? get().getUserId() : null; }
     public static String currentAppKey() { return get() != null ? get().getAppKey() : null; }

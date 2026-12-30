@@ -7,8 +7,12 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Frontend session payload for authorization (login / signup-complete).
- * Menus are app-scoped codes from {@code core.Menu}; stored client-side after login.
+ * The authorization view the frontend needs after sign-in: role and permission codes, the primary
+ * role, which modules and menus to show, and the frontend role. Stored on the client and used to decide
+ * what to render. Null fields are left out of the JSON.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-25
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public record AccessSummary(

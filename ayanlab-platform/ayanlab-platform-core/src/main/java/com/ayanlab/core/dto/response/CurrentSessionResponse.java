@@ -32,6 +32,10 @@ public class CurrentSessionResponse {
     private Boolean agreementsAccepted;
     /** The user's mobile number (E.164), for the signed-in user's own profile page. */
     private String mobile;
+    /** Name and identity confirmed by a reviewer (or by the seed for demo accounts). */
+    private Boolean identityVerified;
+    /** The current app profile is approved (registration status Approved). */
+    private Boolean profileApproved;
     /** The user record's audit fields. */
     private java.time.Instant createdAt;
     private java.time.Instant updatedAt;

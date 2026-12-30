@@ -18,17 +18,10 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 /**
- * Idempotent startup migration to the v2 authorization model:
- * <ol>
- *   <li>4-segment permission codes become {@code app:resource:action} (merging duplicates);</li>
- *   <li>global roles ({@code appId IS NULL}) are split into one role per app;</li>
- *   <li>direct role→permission grants ({@code RolePermission}) move into a per-role policy group
- *       {@code {APP}_ROLE_{CODE}_DIRECT};</li>
- *   <li>the retired {@code RolePermission} / {@code ApplicationRole} tables are renamed to {@code *_legacy};</li>
- *   <li>unique indexes on permission code and (app, org, role code).</li>
- * </ol>
- * Runs before the seed loaders so they only ever see v2 data. Legacy tables are reached through JDBC because
- * their entities no longer exist.
+ * Startup order: Spring runs the CommandLineRunner beans in @Order sequence when the app starts. Each loader is idempotent, so a restart does not duplicate data. This loader is step 1. Moves the older authorization tables into the current model. It first checks whether the old tables exist (to_regclass), so it does nothing on a fresh database. It runs first, before the catalogs load.
+ *
+ * @createdDate 2026-11-18
+ * @updateDate 2026-12-02
  */
 @Slf4j
 @AuthSeedSurface

@@ -43,6 +43,25 @@ import java.time.Instant;
 import java.util.*;
 import java.util.stream.Collectors;
 
+/**
+ * The main sign-in and account service of the platform: sign-up, login, token refresh, logout, device
+ * sessions, social sign-in, enrolment in another app, password and verification flows.
+ *
+ * What it produces: a TokenResponse with an access token, a refresh token, the user, the access summary for
+ * the frontend, and a session id. Each sign-in registers a device session, so the user can see and revoke it.
+ * How the pieces fit: UserService and ProfileService do the writes; AuthorizationResolverService works out
+ * the caller's rights; ProfileAuthzCacheService stores them; JwtService signs the tokens; DeviceSessionPort
+ * keeps the sessions.
+ *
+ * SECURITY NOTES (current behaviour, see the method comments):
+ * - ensureOrganizationForLogin() attaches a profile with no organisation to DEMO_ORG on login, in every
+ *   environment, not only in development.
+ * - register() is not transactional, so a failure part-way can leave a user without a profile or role.
+ * - createOrganization() and inviteToOrg() are not implemented and throw.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-12-12
+ */
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -70,7 +89,14 @@ public class AuthService {
     private final DeviceSessionPort deviceSessionPort;
 
     @Transactional
-    /** Only Business and Worker can be chosen at sign-up. */
+    /**
+     * Chooses the profile slug at sign-up: BUSINESS becomes "business", WORKER becomes "worker". A missing type
+     * gives the default slug for the organisation (or personal). Any other value is rejected, so only these two
+     * can be chosen at sign-up.
+     *
+     * @createdDate 2026-11-14
+     * @updateDate 2026-12-12
+     */
     static String resolveProfileSlug(String profileType, CoreContext context) {
         if (profileType == null || profileType.isBlank()) {
             return ProfileSlugHelper.defaultSlug(context.getOrgId());
@@ -83,6 +109,19 @@ public class AuthService {
         }
     }
 
+    /**
+     * Creates a new user, a first profile (status Pending, not approved) and the default role for the chosen
+     * profile type (WORKER, or EMPLOYER for BUSINESS). Then it optionally sends a template email,
+     * and returns a signed-in session.
+     *
+     * Notes:
+     * - The SMS branch looks up the template and logs that it would send, but it does not send an SMS.
+     * - Email template failures are logged and do not stop the sign-up.
+     * - The method is not @Transactional, so if a step fails after the user is saved, the partial data stays.
+     *
+     * @createdDate 2026-11-14
+     * @updateDate 2026-12-12
+     */
     public TokenResponse register(RegisterRequest req, CoreContext context) {
         UUID appId = context.getAppId();
         if (appId == null)
@@ -175,6 +214,19 @@ public class AuthService {
         return buildTokenResponseWithSession(user, profile, tokenContext, authorization, access, additional);
     }
 
+    /**
+     * Signs a user in with email or phone and password, for the app in appKey or the X-App-Id header.
+     *
+     * Steps: find the app and the user; check the password; reject inactive accounts. Then choose the profile
+     * (by profileId, slug, or the only active profile in the app), make sure it has an organisation (see
+     * ensureOrganizationForLogin), check the requested organisation, and issue the session. Failed attempts
+     * are recorded in the login history and the IP log.
+     * Errors: a wrong password and an unknown user both return "Invalid email or password", so attackers cannot
+     * tell which accounts exist. Several profiles in one app need a profileSlug or profileId.
+     *
+     * @createdDate 2026-11-14
+     * @updateDate 2026-12-12
+     */
     @Transactional
     public TokenResponse login(LoginRequest req, CoreContext context) {
         if ((req.getEmail() == null || req.getEmail().isBlank()) && (req.getPhone() == null || req.getPhone().isBlank())) {
@@ -231,6 +283,12 @@ public class AuthService {
         return buildTokenResponseWithSession(user, profile, tokenContext, authorization, access, additional);
     }
 
+    /**
+     * Finds the user by email (trying the lower-cased form, then the original) and, if that fails, by phone.
+     *
+     * @createdDate 2026-11-14
+     * @updateDate 2026-12-12
+     */
     private User resolveLoginUser(LoginRequest req, UUID appId) {
         Optional<User> userOpt = Optional.empty();
         if (req.getEmail() != null && !req.getEmail().isBlank()) {
@@ -245,6 +303,17 @@ public class AuthService {
         return userOpt.orElseThrow(() -> new BadRequestException("Invalid email or password"));
     }
 
+    /**
+     * Exchanges a refresh token for a new access and refresh token pair, keeping the same session.
+     *
+     * Steps: read the user, app and profile from the token and check that they still match. Reject the token when
+     * its session was revoked. Adopt legacy tokens that have no registered session into the device store. Issue
+     * the new tokens with current rights. Invalid or expired tokens give BadRequestException.
+     * Note: the result of jwtService.refreshTokensIfValid() is not used, so the tokens are signed twice.
+     *
+     * @createdDate 2026-11-14
+     * @updateDate 2026-12-12
+     */
     @Transactional
     public TokenResponse refreshToken(RefreshTokenRequest req, CoreContext context) {
         if (req == null || req.getRefreshToken() == null || req.getRefreshToken().isBlank()) {
@@ -341,6 +410,14 @@ public class AuthService {
         }
     }
 
+    /**
+     * Signs the user out.
+     * Current device: blacklists the access token's id until it would expire, and revokes that session.
+     * allDevices = true: revokes every session of the user (the current token is still blacklisted).
+     *
+     * @createdDate 2026-11-14
+     * @updateDate 2026-12-12
+     */
     @Transactional
     public void logout(String accessToken, CoreContext context, boolean allDevices) {
         UUID userId = context.getUserId();
@@ -362,6 +439,13 @@ public class AuthService {
         log.info("[logout] userId={} sessionId={} correlationId={}", userId, sessionId, context.getCorrelationId());
     }
 
+    /**
+     * Lists the user's signed-in devices. The current device is marked with current = true, found from the
+     * session id of the access token.
+     *
+     * @createdDate 2026-11-14
+     * @updateDate 2026-12-12
+     */
     public List<DeviceSessionResponse> listDeviceSessions(CoreContext context, String accessToken) {
         UUID userId = context.getUserId();
         if (userId == null) {
@@ -379,6 +463,12 @@ public class AuthService {
                 .collect(Collectors.toList());
     }
 
+    /**
+     * Revokes one device session. Only the owner of the session can do this, otherwise ForbiddenException.
+     *
+     * @createdDate 2026-11-14
+     * @updateDate 2026-12-12
+     */
     public void revokeDeviceSession(CoreContext context, String sessionId) {
         UUID userId = context.getUserId();
         if (userId == null) {
@@ -393,7 +483,14 @@ public class AuthService {
     }
 
     /**
-     * Complete social OAuth after IdP profile is resolved: find/create user + profile, issue JWT session.
+     * Finishes a social sign-in (Google, Facebook, GitHub, LinkedIn) after the provider has confirmed the
+     * identity. Finds the user by email, or creates one with a random password nobody knows. Marks the email
+     * verified when the provider says so. Creates the profile if it does not exist.
+     * NOTE: a profile created this way is approved at once (approvedBy is set to the profile itself), unlike a
+     * normal sign-up which waits for approval.
+     *
+     * @createdDate 2026-11-14
+     * @updateDate 2026-12-12
      */
     @Transactional
     public TokenResponse completeSocialLogin(
@@ -492,6 +589,13 @@ public class AuthService {
         return buildTokenResponseWithSession(user, profile, tokenContext, authorization, access, additional);
     }
 
+    /**
+     * Creates the device session (new random session id) and signs the access and refresh tokens for it.
+     * Every successful sign-in or refresh goes through here, so the token format is the same everywhere.
+     *
+     * @createdDate 2026-11-14
+     * @updateDate 2026-12-12
+     */
     private TokenResponse buildTokenResponseWithSession(
             User user,
             UserProfile profile,
@@ -541,6 +645,14 @@ public class AuthService {
                 .build();
     }
 
+    /**
+     * Adds an existing user to another app: creates a profile for that app (with optional organisation, user
+     * type and default role) and returns a session for it. The email in the request must match the user record.
+     * Fails with CONFLICT when that profile slug already exists for the user in the app.
+     *
+     * @createdDate 2026-11-14
+     * @updateDate 2026-12-12
+     */
     @Transactional
     public TokenResponse enrollToApp(EnrollRequest req, CoreContext context) {
         App targetApp = appRepository.findByCode(req.getAppKey())
@@ -622,6 +734,13 @@ public class AuthService {
         return userProfileRepository.findByUserIdAndAppIdAndIsActiveTrueOrderByCreatedAtDesc(userId, appId);
     }
 
+    /**
+     * Chooses the profile for a sign-in: by profileId (must belong to this user and app and be active), by
+     * slug, or the user's only active profile in the app. Errors when there is none or several.
+     *
+     * @createdDate 2026-11-14
+     * @updateDate 2026-12-12
+     */
     private UserProfile resolveProfileForLogin(UUID userId, UUID appId, UUID profileId, String profileSlug) {
         if (profileId != null) {
             UserProfile profile = userProfileRepository.findById(profileId)
@@ -649,6 +768,14 @@ public class AuthService {
         return profiles.get(0);
     }
 
+    /**
+     * Links a user to an organisation if the link does not exist yet.
+     * PERFORMANCE: it loads every organisation-user row and filters in memory. Use an exists query, as
+     * ensureOrganizationForLogin does, once the table grows.
+     *
+     * @createdDate 2026-11-14
+     * @updateDate 2026-12-12
+     */
     private void linkUserToOrganization(UUID userId, UUID orgId) {
         boolean linked = organizationUserRepository.findAll().stream()
             .anyMatch(ou -> userId.equals(ou.getUserId()) && orgId.equals(ou.getOrgId()));
@@ -659,6 +786,13 @@ public class AuthService {
         }
     }
 
+    /**
+     * Resolves the caller's rights for the profile and stores them in the authorization cache, so the next
+     * request can use them without another lookup.
+     *
+     * @createdDate 2026-11-14
+     * @updateDate 2026-12-12
+     */
     private EffectiveAuthorization resolveAndRemember(UUID profileId, CoreContext tokenContext) {
         EffectiveAuthorization authorization = authorizationResolverService.resolveForProfile(profileId, tokenContext);
         profileAuthzCacheService.remember(authorization);
@@ -687,10 +821,23 @@ public class AuthService {
         return buildTokenResponseWithSession(user, profile, tokenContext, authorization, access, additional);
     }
 
+    /**
+     * Not implemented. Always throws BadRequestException, so no organisation can be created through this
+     * service yet.
+     *
+     * @createdDate 2026-11-14
+     * @updateDate 2026-12-12
+     */
     public Object createOrganization(Object req) {
         throw new BadRequestException("Not yet implemented");
     }
 
+    /**
+     * Not implemented. Always throws BadRequestException.
+     *
+     * @createdDate 2026-11-14
+     * @updateDate 2026-12-12
+     */
     public Object inviteToOrg(UUID orgId, Object req) {
         throw new BadRequestException("Not yet implemented");
     }
@@ -730,7 +877,11 @@ public class AuthService {
     }
 
     /**
-     * WORKER → role code WORKER; BUSINESS → EMPLOYER. Soft-skip if role catalog missing.
+     * Gives a new profile its default role: WORKER, or EMPLOYER for BUSINESS. Logs a warning and carries on
+     * when the role does not exist for the app.
+     *
+     * @createdDate 2026-11-14
+     * @updateDate 2026-12-12
      */
     private void attachDefaultRoleForSignup(UUID profileId, UUID appId, String profileType) {
         if (profileId == null || appId == null) return;
@@ -751,7 +902,14 @@ public class AuthService {
         }, () -> log.warn("[register] default role {} not found for appId={}", code, appId));
     }
 
-    /** After OTP verify succeeds — mark email or mobile verified for the authenticated user. */
+    /**
+     * Marks the signed-in user's email or mobile as verified, after an OTP was checked successfully.
+     * Note: the mobile verification date is stored as epoch seconds, while the email date is stored as an Instant.
+     * Check that this is intended.
+     *
+     * @createdDate 2026-11-14
+     * @updateDate 2026-12-12
+     */
     @Transactional
     public boolean completeChannelVerification(String channel, CoreContext context) {
         if (context == null || context.getUserId() == null) {
@@ -808,6 +966,15 @@ public class AuthService {
         return appId;
     }
 
+    /**
+     * If the profile has no organisation, attaches it to the organisation with code DEMO_ORG and adds the
+     * organisation link. Logs a warning when DEMO_ORG does not exist.
+     * SECURITY NOTE: this runs on every login in every environment. It exists so that local demos work, but it
+     * gives users with no organisation access to the demo organisation. It should be limited to development.
+     *
+     * @createdDate 2026-11-14
+     * @updateDate 2026-12-12
+     */
     private void ensureOrganizationForLogin(UserProfile profile, UUID appId) {
         if (profile.getOrganizationId() != null) {
             return;

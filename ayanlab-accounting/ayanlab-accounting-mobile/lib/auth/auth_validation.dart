@@ -1,7 +1,9 @@
 import 'package:flutter/services.dart';
 
 /// Kimlik formlarının kuralları (giriş, kayıt, şifre). Web'deki authValidation.ts ile aynı kurallar.
-final _emailRe = RegExp(r'^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$');
+final _emailRe = RegExp(
+  r'^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$',
+);
 
 bool isValidEmail(String value) => _emailRe.hasMatch(value.trim());
 
@@ -24,10 +26,16 @@ String formatUsPhone(String value) {
   return '(${d.substring(0, 3)}) ${d.substring(3, 6)}-${d.substring(6)}';
 }
 
-bool isValidUsPhone(String value) => RegExp(r'^[2-9]\d{2}[2-9]\d{6}$').hasMatch(phoneDigits(value));
+bool isValidUsPhone(String value) =>
+    RegExp(r'^[2-9]\d{2}[2-9]\d{6}$').hasMatch(phoneDigits(value));
 
 class PasswordRules {
-  const PasswordRules({required this.length, required this.upper, required this.lower, required this.digit});
+  const PasswordRules({
+    required this.length,
+    required this.upper,
+    required this.lower,
+    required this.digit,
+  });
   final bool length;
   final bool upper;
   final bool lower;
@@ -38,11 +46,11 @@ class PasswordRules {
 
 /// En az 8 karakter, en az bir büyük harf, bir küçük harf ve bir rakam.
 PasswordRules checkPassword(String password) => PasswordRules(
-      length: password.length >= 8,
-      upper: RegExp(r'[A-Z]').hasMatch(password),
-      lower: RegExp(r'[a-z]').hasMatch(password),
-      digit: RegExp(r'\d').hasMatch(password),
-    );
+  length: password.length >= 8,
+  upper: RegExp(r'[A-Z]').hasMatch(password),
+  lower: RegExp(r'[a-z]').hasMatch(password),
+  digit: RegExp(r'\d').hasMatch(password),
+);
 
 bool isStrongPassword(String password) => checkPassword(password).allMet;
 
@@ -51,8 +59,14 @@ class UsPhoneFormatter extends TextInputFormatter {
   const UsPhoneFormatter();
 
   @override
-  TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) {
+  TextEditingValue formatEditUpdate(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
     final text = formatUsPhone(newValue.text);
-    return TextEditingValue(text: text, selection: TextSelection.collapsed(offset: text.length));
+    return TextEditingValue(
+      text: text,
+      selection: TextSelection.collapsed(offset: text.length),
+    );
   }
 }

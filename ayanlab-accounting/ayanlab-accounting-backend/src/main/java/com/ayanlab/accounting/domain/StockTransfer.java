@@ -39,4 +39,36 @@ public class StockTransfer {
 
     @Column(name = "ship_at")
     private LocalDateTime shipAt;
+
+    /** Hareket ismi (serbest metin). */
+    @Column(length = 120)
+    private String title;
+
+    /** IN_PROGRESS, CHANGES_REQUESTED, APPROVED, REJECTED, COMPLETED. */
+    @Column(nullable = false, length = 20)
+    private String status = IN_PROGRESS;
+
+    @Column(name = "status_note", length = 1000)
+    private String statusNote;
+
+    @Column(name = "created_by", length = 100)
+    private String createdBy;
+
+    @Column(name = "approved_by", length = 100)
+    private String approvedBy;
+
+    @Column(name = "approved_at")
+    private LocalDateTime approvedAt;
+
+    @Column(name = "completed_by", length = 100)
+    private String completedBy;
+
+    @Column(name = "completed_at")
+    private LocalDateTime completedAt;
+
+    public static final String IN_PROGRESS = "IN_PROGRESS";
+    public static final String CHANGES_REQUESTED = "CHANGES_REQUESTED";
+    public static final String APPROVED = "APPROVED";
+    public static final String REJECTED = "REJECTED";
+    public static final String COMPLETED = "COMPLETED";
 }

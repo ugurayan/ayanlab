@@ -27,6 +27,15 @@ import java.util.UUID;
 
 import static com.ayanlab.core.mapping.BaseMapper.map;
 
+/**
+ * Business logic for profile subscriptions: create, update, delete, find, list by profile, find the active one, and
+ * start a new subscription for a profile.
+ * How: start calls assertProfileAccessible first, so the caller must be able to use that profile. findActiveForProfile
+ * returns the profile's live subscription, if it has one.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-12-12
+ */
 @Service
 @RequiredArgsConstructor
 public class ProfileSubscriptionService implements IProfileSubscriptionService {

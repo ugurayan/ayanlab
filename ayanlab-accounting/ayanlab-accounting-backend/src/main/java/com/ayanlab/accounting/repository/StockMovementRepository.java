@@ -18,6 +18,16 @@ public interface StockMovementRepository extends JpaRepository<StockMovement, Lo
             + " where m.productId = :productId and m.warehouseId = :warehouseId")
     BigDecimal sumForProductInWarehouse(@Param("productId") Long productId, @Param("warehouseId") Long warehouseId);
 
+    @Query("select m.warehouseId, m.productId, coalesce(sum(m.quantity), 0) from StockMovement m"
+            + " group by m.warehouseId, m.productId")
+    List<Object[]> levelsByWarehouseAndProduct();
+
+    @Query("select m.productId, coalesce(sum(m.quantity), 0) from StockMovement m"
+            + " where m.warehouseId = :warehouseId group by m.productId")
+    List<Object[]> levelsForWarehouse(@Param("warehouseId") Long warehouseId);
+
+    List<StockMovement> findByWarehouseIdOrderByMovedAtDescIdDesc(Long warehouseId);
+
     @Query("select m.productId, coalesce(sum(m.quantity), 0) from StockMovement m group by m.productId")
     List<Object[]> levelsByProduct();
 }

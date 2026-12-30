@@ -16,12 +16,29 @@ import java.util.UUID;
 
 import static com.ayanlab.core.mapping.BaseMapper.map;
 
+/**
+ * Business logic for invoices: create, update, delete, find, and list by app, profile, organisation or status.
+ * What: an invoice is a bill issued to a customer, with line items (see InvoiceLineItemService).
+ * How: every change calls assertAppScope, so a caller cannot change another app's invoice. Super admins are exempt
+ * from that check. Invoice numbers are unique within an app.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-12-12
+ */
 @Service
 @RequiredArgsConstructor
 public class InvoiceService implements IInvoiceService {
 
     private final InvoiceRepository invoiceRepository;
 
+    /**
+     * Creates an invoice. Missing app and profile are filled from the request context. Throws when the
+     * profile is still missing, the app is outside the caller's scope, or the invoice number is already in use
+     * for the app.
+     *
+     * @createdDate 2026-11-14
+     * @updateDate 2026-12-12
+     */
     @Override
     @Transactional
     public Invoice create(Invoice item, CoreContext context) {
@@ -107,6 +124,12 @@ public class InvoiceService implements IInvoiceService {
         return invoiceRepository.findByOrganizationIdOrderByIssueDateDesc(organizationId);
     }
 
+    /**
+     * Throws FORBIDDEN when the invoice belongs to another app. Super admins pass.
+     *
+     * @createdDate 2026-11-14
+     * @updateDate 2026-12-12
+     */
     private void assertAppScope(UUID invoiceAppId, CoreContext context) {
         if (com.ayanlab.core.provider.AppSecurityContext.isSuperAdmin()) {
             return;
@@ -116,6 +139,13 @@ public class InvoiceService implements IInvoiceService {
         }
     }
 
+    /**
+     * Throws CONFLICT when another invoice in the same app already uses the number. The excludeId
+     * parameter lets an update keep its own number.
+     *
+     * @createdDate 2026-11-14
+     * @updateDate 2026-12-12
+     */
     private void assertUniqueInvoiceNumber(UUID appId, String invoiceNumber, UUID excludeId) {
         invoiceRepository.findByAppIdAndInvoiceNumber(appId, invoiceNumber).ifPresent(existing -> {
             if (excludeId == null || !existing.getId().equals(excludeId)) {

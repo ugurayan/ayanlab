@@ -8,7 +8,15 @@ import lombok.NoArgsConstructor;
 import java.time.Instant;
 import java.util.UUID;
 
-/** One refresh-token-backed device session (P0-13 / FR-AUTH-003). */
+/**
+ * One login session on one device, backed by a refresh token.
+ *
+ * Fields: session id, user, app, profile, client type, a human label (for example the device name),
+ * creation, last seen and expiry times, and a revoked flag. Used to show and revoke devices.
+ *
+ * @createdDate 2026-12-12
+ * @updateDate 2026-12-12
+ */
 @Data
 @Builder
 @NoArgsConstructor

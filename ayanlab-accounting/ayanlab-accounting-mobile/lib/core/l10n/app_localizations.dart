@@ -5291,6 +5291,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save changes'**
   String get gsSaveChanges;
+
+  /// No description provided for @gsSignUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign up'**
+  String get gsSignUp;
+
+  /// No description provided for @gsStepAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'User registration'**
+  String get gsStepAccount;
+
+  /// No description provided for @gsStepOrgV.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose organisation'**
+  String get gsStepOrgV;
+
+  /// No description provided for @gsStepCompanyV.
+  ///
+  /// In en, this message translates to:
+  /// **'Company name'**
+  String get gsStepCompanyV;
+
+  /// No description provided for @gsStepAgreementsV.
+  ///
+  /// In en, this message translates to:
+  /// **'Agreements'**
+  String get gsStepAgreementsV;
+
+  /// No description provided for @gsWizardSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Four short steps. Your answers are kept if you leave.'**
+  String get gsWizardSub;
+
+  /// No description provided for @gsAccountSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name, contact details and a password. We send codes to confirm the email and phone.'**
+  String get gsAccountSub;
+
+  /// No description provided for @gsAccountDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Account created for {email}.'**
+  String gsAccountDone(String email);
+
+  /// No description provided for @gsCompanyJoinSub.
+  ///
+  /// In en, this message translates to:
+  /// **'You are joining this organisation. Its administrator manages the company details.'**
+  String get gsCompanyJoinSub;
+
+  /// No description provided for @gsBrandTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookkeeping & stock for US small business'**
+  String get gsBrandTagline;
 }
 
 class _AppLocalizationsDelegate

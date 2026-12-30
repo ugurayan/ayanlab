@@ -5,7 +5,27 @@
     {
       "code": "ACME_DEMO_ACCOUNTING",
       "name": "Ayan Demo Studio",
-      "description": "US small-business accounting demo organization"
+      "description": "US small-business accounting demo organization",
+      "approved": true,
+      "profile": {
+        "legalName": "Ayan Demo Studio LLC",
+        "dbaName": "Ayan Demo Studio",
+        "entityType": "LLC",
+        "ein": "12-3456789",
+        "stateOfFormation": "CA",
+        "addressLine1": "500 Market Street",
+        "addressLine2": "Suite 210",
+        "city": "San Francisco",
+        "stateCode": "CA",
+        "postalCode": "94105",
+        "businessPhone": "+14155550100",
+        "businessEmail": "hello@ayandemo.test",
+        "websiteUrl": "https://ayandemo.test",
+        "industry": "Professional services",
+        "ownerName": "Alex Rivera",
+        "ownerTitle": "Managing Member",
+        "ownerOwnershipPercent": 100
+      }
     }
   ],
   "resources": [
@@ -101,7 +121,7 @@
       ]
     },
     {
-      "code": "document-templates",
+      "code": "document_templates",
       "module": "settings",
       "name": "Document templates",
       "actions": [
@@ -112,7 +132,7 @@
       ]
     },
     {
-      "code": "cash-accounts",
+      "code": "cash_accounts",
       "module": "finance",
       "name": "Cash & banks",
       "actions": [
@@ -125,6 +145,92 @@
       "code": "stock",
       "module": "stock",
       "name": "Stock",
+      "actions": [
+        "read",
+        "create",
+        "update"
+      ]
+    },
+    {
+      "code": "stock_deliveries",
+      "module": "stock",
+      "name": "Delivery Notes",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "approve",
+        "manage"
+      ]
+    },
+    {
+      "code": "stock_transfers",
+      "module": "stock",
+      "name": "Warehouse Transfers",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "approve",
+        "manage"
+      ]
+    },
+    {
+      "code": "suppliers",
+      "module": "purchasing",
+      "name": "Suppliers",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "delete"
+      ]
+    },
+    {
+      "code": "employees",
+      "module": "expenses",
+      "name": "Employees",
+      "actions": [
+        "read",
+        "create",
+        "update"
+      ]
+    },
+    {
+      "code": "expenses",
+      "module": "expenses",
+      "name": "Expenses & bills",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "manage"
+      ]
+    },
+    {
+      "code": "checks",
+      "module": "finance",
+      "name": "Checks",
+      "actions": [
+        "read",
+        "create",
+        "update",
+        "manage"
+      ]
+    },
+    {
+      "code": "cash_transactions",
+      "module": "finance",
+      "name": "Cash & bank transactions",
+      "actions": [
+        "read",
+        "create"
+      ]
+    },
+    {
+      "code": "stock_counts",
+      "module": "stock",
+      "name": "Stock counts",
       "actions": [
         "read",
         "create"
@@ -159,9 +265,29 @@
         "accounting:reports:read",
         "accounting:reports:export",
         "accounting:quotes:*",
-        "accounting:document-templates:read",
-        "accounting:cash-accounts:*",
-        "accounting:stock:*"
+        "accounting:document_templates:read",
+        "accounting:cash_accounts:*",
+        "accounting:stock:*",
+        "accounting:stock_deliveries:read",
+        "accounting:stock_deliveries:create",
+        "accounting:stock_deliveries:update",
+        "accounting:stock_deliveries:manage",
+        "accounting:stock_transfers:read",
+        "accounting:stock_transfers:create",
+        "accounting:stock_transfers:update",
+        "accounting:stock_transfers:manage",
+        "accounting:suppliers:*",
+        "accounting:employees:read",
+        "accounting:employees:create",
+        "accounting:employees:update",
+        "accounting:expenses:read",
+        "accounting:expenses:create",
+        "accounting:expenses:update",
+        "accounting:checks:read",
+        "accounting:checks:create",
+        "accounting:checks:update",
+        "accounting:cash_transactions:*",
+        "accounting:stock_counts:*"
       ]
     },
     {
@@ -185,12 +311,47 @@
         "accounting:invoices:*",
         "accounting:quotes:*",
         "accounting:payments:*",
-        "accounting:document-templates:*",
-        "accounting:cash-accounts:*",
+        "accounting:document_templates:*",
+        "accounting:cash_accounts:*",
         "accounting:stock:*",
+        "accounting:stock_transfers:*",
+        "accounting:stock_deliveries:*",
         "accounting:tax:read",
         "accounting:reports:read",
-        "accounting:reports:export"
+        "accounting:reports:export",
+        "accounting:suppliers:*",
+        "accounting:employees:*",
+        "accounting:expenses:*",
+        "accounting:checks:*",
+        "accounting:cash_transactions:*",
+        "accounting:stock_counts:*"
+      ]
+    },
+    {
+      "code": "ACCOUNTING_APP_ADMIN",
+      "name": "Application Administrator",
+      "description": "Runs the accounting application: every accounting permission plus organisation and document approval on the platform",
+      "permissions": [
+        "accounting:*:*"
+      ],
+      "platformPermissions": [
+        "core:organizations:read",
+        "core:organizations:manage",
+        "core:files:read",
+        "core:files:manage"
+      ]
+    },
+    {
+      "code": "ACCOUNTING_SYSTEM_REVIEWER",
+      "name": "System Reviewer",
+      "description": "Platform staff: reviews organisations and their documents; full access to the accounting app",
+      "permissions": [
+        "accounting:*:*"
+      ],
+      "platformPermissions": [
+        "core:organizations:read",
+        "core:organizations:manage",
+        "core:files:read"
       ]
     }
   ],
@@ -226,9 +387,58 @@
       "policyGroups": [
         "ACCOUNTING_MANAGER"
       ]
+    },
+    {
+      "code": "APPLICATION_ADMINISTRATOR",
+      "name": "Application Administrator",
+      "description": "Administers the accounting application and approves organisations",
+      "policyGroups": [
+        "ACCOUNTING_APP_ADMIN"
+      ]
+    },
+    {
+      "code": "SYSTEM_USER",
+      "name": "System User",
+      "description": "Platform staff who review organisations and documents",
+      "policyGroups": [
+        "ACCOUNTING_SYSTEM_REVIEWER"
+      ]
     }
   ],
   "users": [
+    {
+      "email": "system@accounting.test",
+      "password": "Demo123!",
+      "firstName": "Taylor",
+      "lastName": "Morgan",
+      "mobile": "+12125550296",
+      "birthDate": "1986-09-14",
+      "profileSlug": "system",
+      "profileName": "Taylor Morgan",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "SYSTEM_USER"
+      ],
+      "systemActor": true,
+      "demo": true
+    },
+    {
+      "email": "admin@accounting.test",
+      "password": "Demo123!",
+      "firstName": "Casey",
+      "lastName": "Brooks",
+      "mobile": "+12125550295",
+      "birthDate": "1982-04-21",
+      "profileSlug": "app-admin",
+      "profileName": "Casey Brooks",
+      "tenancy": "PERSONAL",
+      "registrationStatus": "Approved",
+      "roles": [
+        "APPLICATION_ADMINISTRATOR"
+      ],
+      "demo": true
+    },
     {
       "email": "owner@accounting.test",
       "password": "Demo123!",
@@ -251,7 +461,7 @@
       "password": "Demo123!",
       "firstName": "Jordan",
       "lastName": "Lee",
-      "mobile": "+12125550203",
+      "mobile": "+12125550204",
       "birthDate": "1988-03-07",
       "profileSlug": "manager",
       "profileName": "Jordan Lee",

@@ -10,6 +10,13 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+/**
+ * Public view of a user: identity, contact, avatar, the profiles they belong to, organisation,
+ * registration and approval status. Never contains the password.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-11-25
+ */
 @Data @Builder
 @SuppressWarnings("unused")
 @JsonInclude(JsonInclude.Include.NON_NULL)

@@ -2,6 +2,10 @@ package com.ayanlab.core.service.impl;
 
 import com.ayanlab.core.authz.catalog.AppAuthorizationCatalog;
 import com.ayanlab.core.authz.catalog.AppAuthorizationCatalog.*;
+import com.ayanlab.core.enums.MembershipRole;
+import com.ayanlab.core.enums.MembershipStatus;
+import com.ayanlab.core.enums.OrganizationEntityType;
+import com.ayanlab.core.enums.OrganizationVerificationStatus;
 import com.ayanlab.core.enums.PermissionEffectEnum;
 import com.ayanlab.core.enums.ProfileTenancyEnum;
 import com.ayanlab.core.enums.RegistrationStatusEnum;
@@ -24,8 +28,18 @@ import java.time.Instant;
 import java.util.*;
 
 /**
- * Idempotent import of an {@link AppAuthorizationCatalog}. Upserts by natural key, only adds links
- * (never removes), and never overwrites passwords of existing users.
+ * Imports an application's authorization catalog (its organisations, permissions, policy groups and the links
+ * between them) into the database.
+ * What: importCatalog(catalog) writes the catalog and returns an ImportResult with the counts of what was created
+ * or updated.
+ * Why: an application declares what it needs (its permissions and roles) once, and the platform stores it so
+ * access checks can use it.
+ * How: each item is matched by its code. Existing items are updated, and new ones are created. Each counter is
+ * kept in a small Counter class.
+ * Note: this runs when an app registers its catalog, through InternalAuthorizationCatalogController.
+ *
+ * @createdDate 2026-11-18
+ * @updateDate 2026-12-12
  */
 @Slf4j
 @Service
@@ -58,6 +72,8 @@ public class AuthorizationCatalogImportService {
     private final ProfileUserTypeRepository profileUserTypeRepository;
     private final ProfileResourceScopeRepository profileResourceScopeRepository;
     private final UserDetailRepository userDetailRepository;
+    private final OrganizationVerificationRepository organizationVerificationRepository;
+    private final OrganizationMembershipRepository organizationMembershipRepository;
     private final PasswordEncoder passwordEncoder;
 
     public record ImportResult(String appCode, int organizations, int permissions, int policyGroups,
@@ -100,9 +116,94 @@ public class AuthorizationCatalogImportService {
                 IdGenerator.assignIfAbsent(link);
                 applicationOrganizationRepository.save(link);
             }
+            if (Boolean.TRUE.equals(spec.approved())) {
+                org = approveSeedOrganization(org, spec.profile());
+            }
             byCode.put(spec.code(), org);
         }
         return byCode;
+    }
+
+    /**
+     * Seeded organisations marked approved skip onboarding: the company profile is filled where empty, the five
+     * agreements are stamped, and the verification row is APPROVED. Runs on every start; an explicit REJECTED
+     * decision is left alone.
+     */
+    private Organization approveSeedOrganization(Organization org, OrganizationProfileSpec p) {
+        Instant now = Instant.now();
+        if (p != null) {
+            if (org.getLegalName() == null) org.setLegalName(p.legalName());
+            if (org.getDbaName() == null) org.setDbaName(p.dbaName());
+            if (org.getEntityType() == null && p.entityType() != null) org.setEntityType(OrganizationEntityType.valueOf(p.entityType()));
+            if (org.getEin() == null) org.setEin(p.ein());
+            if (org.getStateOfFormation() == null) org.setStateOfFormation(p.stateOfFormation());
+            if (org.getAddressLine1() == null) org.setAddressLine1(p.addressLine1());
+            if (org.getAddressLine2() == null) org.setAddressLine2(p.addressLine2());
+            if (org.getCity() == null) org.setCity(p.city());
+            if (org.getStateCode() == null) org.setStateCode(p.stateCode());
+            if (org.getPostalCode() == null) org.setPostalCode(p.postalCode());
+            if (org.getBusinessPhone() == null) org.setBusinessPhone(p.businessPhone());
+            if (org.getBusinessEmail() == null) org.setBusinessEmail(p.businessEmail());
+            if (org.getWebsiteUrl() == null) org.setWebsiteUrl(p.websiteUrl());
+            if (org.getIndustry() == null) org.setIndustry(p.industry());
+            if (org.getOwnerName() == null) org.setOwnerName(p.ownerName());
+            if (org.getOwnerTitle() == null) org.setOwnerTitle(p.ownerTitle());
+            if (org.getOwnerOwnershipPercent() == null) org.setOwnerOwnershipPercent(p.ownerOwnershipPercent());
+        }
+        if (org.getTermsAcceptedAt() == null) org.setTermsAcceptedAt(now);
+        if (org.getPrivacyAcceptedAt() == null) org.setPrivacyAcceptedAt(now);
+        if (org.getESignAcceptedAt() == null) org.setESignAcceptedAt(now);
+        if (org.getCommunicationsAcceptedAt() == null) org.setCommunicationsAcceptedAt(now);
+        if (org.getAccuracyCertifiedAt() == null) org.setAccuracyCertifiedAt(now);
+        if (org.getProfileCompletedAt() == null) org.setProfileCompletedAt(now);
+        Organization saved = organizationRepository.save(org);
+
+        OrganizationVerification v = organizationVerificationRepository.findByOrgId(saved.getId()).orElseGet(() -> {
+            OrganizationVerification created = new OrganizationVerification();
+            created.setId(UUID.randomUUID());
+            created.markNew();
+            created.setOrgId(saved.getId());
+            return created;
+        });
+        if (v.getStatus() != OrganizationVerificationStatus.APPROVED && v.getStatus() != OrganizationVerificationStatus.REJECTED) {
+            v.setStatus(OrganizationVerificationStatus.APPROVED);
+            v.setDecidedAt(now);
+            v.setDecisionNote("Approved by seed (demo organisation)");
+            organizationVerificationRepository.save(v);
+        }
+        return saved;
+    }
+
+    /**
+     * Seed users of an approved organisation get an ACTIVE membership with the agreements stamped, so they open
+     * the workspace without the sign-up wizard. ORGANIZATION_ADMINISTRATOR maps to the membership admin role.
+     * REJECTED / SUSPENDED memberships are admin decisions and are never overwritten.
+     */
+    private void activateSeedMembership(UUID appId, UUID userId, Organization org, UserSpec spec, UUID decidedBy) {
+        Instant now = Instant.now();
+        boolean orgAdmin = spec.roles() != null && spec.roles().stream().anyMatch(r -> r.equals("ORGANIZATION_ADMINISTRATOR"));
+        OrganizationMembership m = organizationMembershipRepository.findByUserIdAndOrgId(userId, org.getId()).orElseGet(() -> {
+            OrganizationMembership created = new OrganizationMembership();
+            created.setId(UUID.randomUUID());
+            created.markNew();
+            created.setUserId(userId);
+            created.setOrgId(org.getId());
+            created.setAppId(appId);
+            return created;
+        });
+        if (m.getStatus() == MembershipStatus.REJECTED || m.getStatus() == MembershipStatus.SUSPENDED) {
+            return;
+        }
+        m.setStatus(MembershipStatus.ACTIVE);
+        m.setRole(orgAdmin ? MembershipRole.ORGANIZATION_ADMIN : MembershipRole.MEMBER);
+        if (m.getDecidedAt() == null) {
+            m.setDecidedAt(now);
+            m.setDecidedBy(decidedBy);
+        }
+        if (m.getAgreementsAcceptedAt() == null) {
+            m.setAgreementsAcceptedAt(now);
+        }
+        organizationMembershipRepository.save(m);
     }
 
     private void importPermissions(App app, AppAuthorizationCatalog catalog, Counter c) {
@@ -159,6 +260,25 @@ public class AuthorizationCatalogImportService {
                     c.policyGroupLinks++;
                 }
             }
+            for (String code : spec.platformPermissions() != null ? spec.platformPermissions() : List.<String>of()) {
+                Optional<Permission> platformPermission = permissionRepository.findFirstByCode(code);
+                if (platformPermission.isEmpty()) {
+                    log.warn("[AuthorizationCatalogImport] Unknown platform permission {} in policy group {}", code, spec.code());
+                    continue;
+                }
+                // The resolver only returns permissions linked to the app, so the platform permission is linked too.
+                if (!applicationPermissionRepository.existsByAppIdAndPermissionId(app.getId(), platformPermission.get().getId())) {
+                    ApplicationPermission appLink = ApplicationPermission.builder().appId(app.getId()).permissionId(platformPermission.get().getId()).build();
+                    IdGenerator.assignIfAbsent(appLink);
+                    applicationPermissionRepository.save(appLink);
+                }
+                if (!policyGroupPermissionRepository.existsByPolicyGroupIdAndPermissionId(group.getId(), platformPermission.get().getId())) {
+                    PolicyGroupPermission link = PolicyGroupPermission.builder().policyGroupId(group.getId()).permissionId(platformPermission.get().getId()).build();
+                    IdGenerator.assignIfAbsent(link);
+                    policyGroupPermissionRepository.save(link);
+                    c.policyGroupLinks++;
+                }
+            }
         }
         return byCode;
     }
@@ -183,6 +303,21 @@ public class AuthorizationCatalogImportService {
             byCode.put(spec.code(), role);
         }
         return byCode;
+    }
+
+    /**
+     * The seed user's mobile, or null when another user of the app already has it. A taken number (for example
+     * by someone who signed up by hand with a demo number) must not fail the whole catalog import.
+     */
+    private String freeMobile(App app, UserSpec spec) {
+        String mobile = spec.mobile();
+        if (mobile == null || mobile.isBlank()) return null;
+        if (userRepository.existsByMobileAndAppId(mobile, app.getId())) {
+            log.warn("[AuthzCatalog] mobile {} of {} is taken by another user; creating the seed user without it",
+                    mobile, spec.email());
+            return null;
+        }
+        return mobile;
     }
 
     private void importUsers(App app, AppAuthorizationCatalog catalog, Map<String, Organization> orgs,
@@ -215,7 +350,7 @@ public class AuthorizationCatalogImportService {
                     .password(passwordEncoder.encode(spec.password() != null ? spec.password() : "password"))
                     .firstName(spec.firstName() != null ? spec.firstName() : "System")
                     .lastName(spec.lastName() != null ? spec.lastName() : "Actor")
-                    .mobile(spec.mobile())
+                    .mobile(freeMobile(app, spec))
                     .birthDate(spec.birthDate() != null ? spec.birthDate() : "1970-01-01")
                     .build();
                 if (desiredUserId != null) {
@@ -271,6 +406,9 @@ public class AuthorizationCatalogImportService {
             UUID approverProfileId = systemProfileId != null ? systemProfileId : profile.getId();
             boolean approveProfile = systemActor || shouldApproveProfile(spec.registrationStatus());
             applySeedApprovals(user, profile, approverProfileId, approveProfile);
+            if (org != null && approveProfile && isSeedApproved(catalog, org)) {
+                activateSeedMembership(app.getId(), user.getId(), org, spec, approverProfileId);
+            }
 
             UUID profileId = profile.getId();
             for (String roleCode : spec.roles() != null ? spec.roles() : List.<String>of()) {
@@ -356,6 +494,11 @@ public class AuthorizationCatalogImportService {
             }
         }
         profileRepository.save(profile);
+    }
+
+    private static boolean isSeedApproved(AppAuthorizationCatalog catalog, Organization org) {
+        return catalog.organizationsOrEmpty().stream()
+            .anyMatch(o -> org.getCode() != null && org.getCode().equals(o.code()) && Boolean.TRUE.equals(o.approved()));
     }
 
     private static boolean isAdminDecision(RegistrationStatusEnum status) {

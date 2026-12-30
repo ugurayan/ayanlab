@@ -13,6 +13,12 @@ import java.util.UUID;
     schema = "core",
     indexes = @Index(name = "idx_sub_plan_feature_plan", columnList = "subscriptionPlanId")
 )
+/**
+ * A feature included in a plan (feature code, title, description). Used to show what a plan includes.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-18
+ */
 @Getter
 @Setter
 @NoArgsConstructor

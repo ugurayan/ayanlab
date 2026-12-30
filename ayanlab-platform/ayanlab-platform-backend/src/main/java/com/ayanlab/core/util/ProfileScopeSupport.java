@@ -6,6 +6,17 @@ import com.ayanlab.core.provider.AppSecurityContext;
 
 import java.util.UUID;
 
+/**
+ * Checks that a request acts on the caller's own profile and app.
+ *
+ * What: requireProfileId() takes the profile from the request context. assertProfileScope() and
+ * assertAppScope() reject access to a record that belongs to another profile or app.
+ * Why: a user with several profiles must not read or change data of a profile they are not using.
+ * Super admins pass every check.
+ *
+ * @createdDate 2026-11-16
+ * @updateDate 2026-12-12
+ */
 public final class ProfileScopeSupport {
 
     private ProfileScopeSupport() {}

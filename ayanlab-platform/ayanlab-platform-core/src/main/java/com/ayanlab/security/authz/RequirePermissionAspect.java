@@ -11,8 +11,14 @@ import org.springframework.stereotype.Component;
 import java.util.Arrays;
 
 /**
- * Enforces {@link RequirePermission} on methods and classes. A method-level annotation replaces the class-level one.
- * Any listed permission is sufficient; grants are matched with wildcard / {@code manage} semantics.
+ * Aspect that enforces @RequirePermission before the annotated method runs.
+ *
+ * How: the caller must hold at least one of the listed permissions (wildcards and super admins are
+ * handled by AppSecurityContext.hasPermission). Otherwise ForbiddenException is thrown with the required
+ * permissions in the message.
+ *
+ * @createdDate 2026-11-18
+ * @updateDate 2026-11-18
  */
 @Aspect
 @Component

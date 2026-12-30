@@ -7,6 +7,16 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
+/**
+ * Helpers for building and validating ProfileAuthzSnapshot objects.
+ *
+ * from(): converts an EffectiveAuthorization into a snapshot, sorting the code lists so that
+ * two identical authorizations always produce identical JSON.
+ * reusable(): decides whether a cached snapshot may be used for a token's authz version.
+ *
+ * @createdDate 2026-11-26
+ * @updateDate 2026-11-26
+ */
 public final class ProfileAuthzSnapshots {
 
     private ProfileAuthzSnapshots() {

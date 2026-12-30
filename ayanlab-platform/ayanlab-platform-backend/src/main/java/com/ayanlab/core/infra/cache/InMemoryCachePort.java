@@ -10,7 +10,16 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 
-/** Local fallback when Redis is disabled. */
+/**
+ * Cache kept in the JVM's memory, used when Redis is disabled (tests and local runs).
+ *
+ * How: values are stored as JSON and read back as the requested type. Expired entries are removed when
+ * they are read. Note: the cache is per instance and is lost on restart, and it is not shared between
+ * several running instances.
+ *
+ * @createdDate 2026-12-12
+ * @updateDate 2026-12-12
+ */
 public class InMemoryCachePort implements CachePort {
 
     private final ObjectMapper mapper;

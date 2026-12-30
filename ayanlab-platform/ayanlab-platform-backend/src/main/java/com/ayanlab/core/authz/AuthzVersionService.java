@@ -14,9 +14,16 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Bumps {@code App.authzVersion} / {@code UserProfile.authzVersion} after authorization data changes so that
- * access tokens minted from the old data are rejected (see {@code AuthzVersionChecker}).
- * Bumps are queued per transaction and applied after commit.
+ * Bumps the authorization version of an app or a profile after its permissions change.
+ *
+ * Why: access tokens carry the version they were issued with. A bump makes older tokens stale, so
+ * changes take effect at the next request instead of at token expiry.
+ * How: a change to a role, policy group, permission or link maps to one SQL update of the app or the
+ * profile. Inside a transaction the bumps are queued and run only after commit, so an update that rolls
+ * back leaves the versions alone. Outside a transaction the update runs at once. Failed bumps are logged.
+ *
+ * @createdDate 2026-11-18
+ * @updateDate 2026-11-18
  */
 @Slf4j
 @Component
@@ -48,6 +55,13 @@ public class AuthzVersionService {
         }
     }
 
+    /**
+     * Works out which app or profile a changed entity affects, and queues the matching version bump.
+     * Entities that are not authorization data are ignored.
+     *
+     * @createdDate 2026-11-18
+     * @updateDate 2026-11-18
+     */
     void onEntityChanged(Object entity) {
         switch (entity) {
             case Role role -> enqueue(BUMP_APP, role.getAppId());

@@ -9,6 +9,16 @@ import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
+/**
+ * Container for the read-only views of subscriptions, returned to the API. Each nested record is one view:
+ * plan, plan feature, plan price, profile subscription, user subscription, and organisation subscription.
+ * Why: the API returns a flat, stable shape, not the database entity, so an entity change does not break clients.
+ * How: each record has a from(entity) method that copies the fields it needs from the entity. Nothing else is
+ * copied, so internal fields stay private.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-25
+ */
 public final class SubscriptionDtos {
 
     private SubscriptionDtos() {}

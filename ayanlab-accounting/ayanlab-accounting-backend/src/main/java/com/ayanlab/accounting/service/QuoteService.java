@@ -55,7 +55,8 @@ public class QuoteService {
 
     @Transactional
     public Quote create(Long customerId, LocalDate issueDate, LocalDate validUntil, String title,
-                        String conditions, List<InvoiceService.LineInput> inputs) {
+                        String conditions, String currencyCode, BigDecimal exchangeRate,
+                        List<InvoiceService.LineInput> inputs) {
         // Girdi doğrulaması önce, veritabanı erişimi sonra.
         if (inputs == null || inputs.isEmpty()) {
             throw ApiException.badRequest("En az bir teklif satırı gerekli");
@@ -74,6 +75,16 @@ public class QuoteService {
         q.setShipState(customer.getShipState());
         q.setLocalityCode(customer.getLocalityCode());
         q.setExempt(customer.getExemptionCertificate() != null && !customer.getExemptionCertificate().isBlank());
+        String currency = Currencies.normalize(currencyCode != null ? currencyCode : customer.getCurrencyCode());
+        BigDecimal rate = BigDecimal.ONE;
+        if (!Currencies.BASE.equals(currency)) {
+            if (exchangeRate == null || exchangeRate.signum() <= 0) {
+                throw ApiException.badRequest("Exchange rate is required for " + currency);
+            }
+            rate = exchangeRate;
+        }
+        q.setCurrencyCode(currency);
+        q.setExchangeRate(rate.setScale(6, RoundingMode.HALF_UP));
 
         List<TaxCalculator.Line> taxLines = new ArrayList<>();
         BigDecimal subtotal = BigDecimal.ZERO;
@@ -84,6 +95,7 @@ public class QuoteService {
             q.getLines().add(line);
         }
         applyTax(q, business.get(), taxLines, subtotal);
+        q.setTotalUsd(q.getTotal().multiply(rate).setScale(2, RoundingMode.HALF_UP));
         return quotes.save(q);
     }
 
@@ -117,6 +129,10 @@ public class QuoteService {
         Quote q = get(id);
         if (!Quote.ACCEPTED.equals(q.getStatus()) && !Quote.SENT.equals(q.getStatus())) {
             throw new ApiException(HttpStatus.CONFLICT, "Bu teklif faturaya dönüştürülemez");
+        }
+        if (!Currencies.BASE.equals(q.getCurrencyCode())) {
+            // Fatura henüz çoklu para birimini desteklemiyor; tutarlar yanlış para biriminde kalmasın.
+            throw new ApiException(HttpStatus.CONFLICT, "Only USD quotes can be converted to invoices for now");
         }
         List<InvoiceService.LineInput> lines = q.getLines().stream().map(l -> new InvoiceService.LineInput(
                 l.getProductId(), l.getDescription(), l.getQuantity(), l.getUnitPrice(), l.isTaxable())).toList();

@@ -33,6 +33,22 @@ import java.util.UUID;
 
 import static com.ayanlab.core.mapping.BaseMapper.map;
 
+/**
+ * Business logic for users: create, update, delete, find, list, and the email and mobile verification codes.
+ * What: each user belongs to one app. A user is identified by email or mobile within that app.
+ * Why: the same person can sign up in two apps, but not twice in one app.
+ * How:
+ *  - create refuses a second user with the same email or mobile in the same app (USER_CONFLICT_EMAIL,
+ *    USER_CONFLICT_MOBILE, or USER_CONFLICT when both).
+ *  - update checks the user belongs to the caller's app (FORBIDDEN otherwise, super admins exempt), then checks
+ *    the new email or mobile does not clash with another user.
+ *  - findById checks the user belongs to the caller's app, unless the caller is a super admin.
+ *  - generateEmailVerificationCode and validateEmailCode create and check the email code.
+ * SECURITY NOTE: the verification code is stored in the user row as a plain value (see the User entity).
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-12-12
+ */
 @Slf4j
 @Service
 @RequiredArgsConstructor

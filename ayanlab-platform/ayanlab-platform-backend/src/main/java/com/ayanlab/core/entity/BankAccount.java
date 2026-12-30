@@ -13,6 +13,14 @@ import java.util.UUID;
     schema = "core",
     indexes = @Index(name = "idx_core_bank_account_profile", columnList = "profileId")
 )
+/**
+ * A bank account of a profile for payouts. Only masked account and routing numbers are stored, and the
+ * real details are held by a token (tokenRef). Currency defaults to USD and the account is not the default
+ * until chosen.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-12-10
+ */
 @Getter
 @Setter
 @NoArgsConstructor

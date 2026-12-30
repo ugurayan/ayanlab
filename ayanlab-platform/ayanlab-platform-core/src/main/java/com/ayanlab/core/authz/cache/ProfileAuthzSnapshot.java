@@ -6,7 +6,16 @@ import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
-/** Cached profile grant list. Redis key is {@code {prefix}:{profileId}}. */
+/**
+ * Immutable, JSON-serialisable copy of a profile's grants as stored in the cache.
+ *
+ * Fields: profileId, sorted permission codes, roles, policy groups, the authz version used for
+ * invalidation, and expiresAt. Unknown JSON fields are ignored so older and newer cache
+ * entries can coexist during a deployment.
+ *
+ * @createdDate 2026-11-26
+ * @updateDate 2026-11-26
+ */
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record ProfileAuthzSnapshot(
         UUID profileId,

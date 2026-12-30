@@ -338,6 +338,9 @@ public class AuthController extends BaseController {
                     .mobileVerified(user != null && Boolean.TRUE.equals(user.getIsMobileVerified()))
                     .agreementsAccepted(user != null && onboarding.hasAcceptedAgreements(user.getId()))
                     .mobile(user != null ? user.getMobile() : null)
+                    .identityVerified(user != null && Boolean.TRUE.equals(user.getFullNameVerified()))
+                    .profileApproved(profiles.stream()
+                            .anyMatch(p -> p.getId().equals(ctx.getProfileId()) && Boolean.TRUE.equals(p.getIsApproved())))
                     .createdAt(user != null ? user.getCreatedAt() : null)
                     .updatedAt(user != null ? user.getUpdatedAt() : null)
                     .build();

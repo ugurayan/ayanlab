@@ -7,7 +7,16 @@ import org.springframework.stereotype.Component;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 
-/** Verifies {@code X-Internal-Token} on service-to-service endpoints; rejects everything when no token is configured. */
+/**
+ * Protects service-to-service endpoints with the shared internal token (X-Internal-Token).
+ *
+ * Rules: if no token is configured, every internal call is refused (fail closed). The presented token is
+ * compared in constant time (MessageDigest.isEqual), so the comparison does not leak the token through
+ * timing.
+ *
+ * @createdDate 2026-11-18
+ * @updateDate 2026-11-18
+ */
 @Component
 public class InternalTokenGuard {
 

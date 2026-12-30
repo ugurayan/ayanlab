@@ -20,8 +20,19 @@ import java.util.UUID;
 
 import com.ayanlab.core.constant.InternalApiHeaders;
 /**
- * Publishes this app's authorization catalog (roles, policy groups, permissions, seed users) to the platform
- * on every startup. The platform import is idempotent, so re-publishing is safe.
+ * Publishes this app's authorization catalog to the platform on startup.
+ *
+ * What: loads the catalog files (classpath authz/*.json by default), validates them, and POSTs
+ * the merged catalog to the platform's internal catalog endpoint.
+ * Why: products should not need manual steps to register their roles and permissions.
+ * How: enabled only with platform.authz.catalog.publish.enabled=true. Runs once the context is
+ * ready and does the work on a virtual thread, so startup is not blocked. Retries with
+ * exponential backoff (2 s, doubling, capped at 60 s, up to max-attempts). 400/401/403 are not
+ * retried, because the platform rejected the content or the token. The import is idempotent,
+ * so re-publishing on every start is safe.
+ *
+ * @createdDate 2026-11-18
+ * @updateDate 2026-12-12
  */
 @Slf4j
 @Component
@@ -54,8 +65,10 @@ public class AuthorizationCatalogPublisher implements ApplicationRunner {
     }
 
     /**
-     * Runs once the context is refreshed (ApplicationRunner, not an ApplicationReadyEvent listener,
-     * so publishing does not depend on event delivery). Publishing happens on a virtual thread.
+     * Entry point called by Spring after startup. Logs the target and starts the publish thread.
+     *
+     * @createdDate 2026-11-18
+     * @updateDate 2026-12-12
      */
     @Override
     public void run(ApplicationArguments args) {
@@ -64,6 +77,13 @@ public class AuthorizationCatalogPublisher implements ApplicationRunner {
         Thread.ofVirtual().name("authz-catalog-publisher").start(this::publishWithRetry);
     }
 
+    /**
+     * Loads and validates the catalog, then posts it with retries. Stops early when the internal
+     * token is missing, the catalog is invalid, the platform rejects it, or the thread is interrupted.
+     *
+     * @createdDate 2026-11-18
+     * @updateDate 2026-12-12
+     */
     void publishWithRetry() {
         if (internalToken == null || internalToken.isBlank()) {
             log.warn("[AuthorizationCatalogPublisher] platform.internal-token is empty; catalog not published");
@@ -116,6 +136,12 @@ public class AuthorizationCatalogPublisher implements ApplicationRunner {
         return AuthorizationCatalogs.load(locations, objectMapper);
     }
 
+    /**
+     * Builds the internal POST request (internal token, correlation id, app id) and sends the catalog as JSON.
+     *
+     * @createdDate 2026-11-18
+     * @updateDate 2026-12-12
+     */
     private HttpResponse<String> post(AppAuthorizationCatalog catalog) throws IOException, InterruptedException {
         HttpRequest.Builder request = HttpRequest.newBuilder()
             .uri(URI.create(platformApiUrl.replaceAll("/+$", "") + InternalApiHeaders.CATALOG_PATH))

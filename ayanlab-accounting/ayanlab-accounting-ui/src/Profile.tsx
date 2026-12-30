@@ -9,6 +9,7 @@ import {
   listPersonalDocuments, onboardingApi, uploadOrganizationDocument, uploadPersonalDocument,
 } from './platform';
 import { VerifyChannelPage, type Channel } from './verification';
+import { LanguageSelect } from './i18n/LanguageSelect';
 
 /**
  * The one place that shows what is approved and what is missing: the user's own details and, for an organisation
@@ -38,8 +39,26 @@ function Glyph({ tone }: { tone: Tone }) {
   }
 }
 
-function StatusMark({ tone, label }: { tone: Tone; label: string }) {
-  return <span className={`ds-status is-${tone}`}><Glyph tone={tone} />{label}</span>;
+/** Tinted pill with the word; the dot keeps the meaning without colour. */
+function StatusBadge({ tone, label }: { tone: Tone; label: string }) {
+  return <span className={`pf-badge is-${tone}`}>{label}</span>;
+}
+
+/** Animated ring: share of approved steps. */
+function ProgressRing({ done, total, label }: { done: number; total: number; label: string }) {
+  const r = 42;
+  const c = 2 * Math.PI * r;
+  const share = total === 0 ? 0 : done / total;
+  return (
+    <div className="pf-ring" role="img" aria-label={label}>
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle className="pf-ring-track" cx="50" cy="50" r={r} />
+        <circle className="pf-ring-fill" cx="50" cy="50" r={r}
+          style={{ strokeDasharray: c, strokeDashoffset: c * (1 - share), ['--ring-c' as string]: String(c) }} />
+      </svg>
+      <span className="pf-ring-value">{done}<small>/{total}</small></span>
+    </div>
+  );
 }
 
 function UploadGlyph() {
@@ -52,7 +71,9 @@ function UploadGlyph() {
 
 type Item = { key: string; tone: Tone; label: string; counted: boolean };
 
-export function ProfilePage({ me, onChanged, onLogout }: { me: MeInfo; onChanged: () => void; onLogout: () => void }) {
+export function ProfilePage({ me, operator = false, onChanged, onLogout }: {
+  me: MeInfo; operator?: boolean; onChanged: () => void; onLogout: () => void;
+}) {
   const { t } = useT();
   const [statuses, setStatuses] = useState<OrgStatus[] | null>(null);
   const [profile, setProfile] = useState<CompanyProfile | null>(null);
@@ -86,7 +107,7 @@ export function ProfilePage({ me, onChanged, onLogout }: { me: MeInfo; onChanged
   }, [load, onChanged]);
 
   // ----- personal rows -----
-  const nameApproved = files.some((f) => f.approved);
+  const nameApproved = me.identityVerified === true || files.some((f) => f.approved);
   const nameUploaded = files.length > 0;
   const personal: Item[] = [
     {
@@ -152,109 +173,222 @@ export function ProfilePage({ me, onChanged, onLogout }: { me: MeInfo; onChanged
 
   const personalOptions = PERSONAL_DOCUMENTS.map((k) => ({ value: k, label: t(`profile.doc_${k.toLowerCase()}`) }));
 
-  return (
-    <section className="ds-page" aria-labelledby="ds-profile-title">
-      <h1 id="ds-profile-title" className="ds-title">{t('profile.title')}</h1>
-      <p className="ds-lede">{t('profile.lede')}</p>
+  // ----- the approval flow, in the order it unlocks -----
+  const link = admin ?? statuses?.[0] ?? null;
+  const flow: { key: string; title: string; tone: Tone; label: string; detail?: string; action?: ReactNode }[] = [
+    { key: 'account', title: t('profile.step_account'), tone: 'verified', label: t('profile.status.verified'), detail: me.email },
+    {
+      key: 'email', title: t('profile.step_email'), tone: personal[1].tone, label: personal[1].label, detail: me.email,
+      action: !me.emailVerified && <button type="button" className="pf-btn primary" onClick={() => setDialog({ kind: 'verify', channel: 'email' })}>{t('profile.verify')}</button>,
+    },
+    {
+      key: 'mobile', title: t('profile.step_mobile'), tone: personal[2].tone, label: personal[2].label, detail: me.mobile ?? undefined,
+      action: !me.mobileVerified && <button type="button" className="pf-btn primary" onClick={() => setDialog({ kind: 'verify', channel: 'sms' })}>{t('profile.verify')}</button>,
+    },
+    {
+      key: 'identity', title: t('profile.step_identity'), tone: personal[0].tone, label: personal[0].label,
+      detail: files.length > 0 ? files.map((f) => t(`profile.doc_${(f.entityName ?? '').toLowerCase()}`)).join(', ') : undefined,
+      action: !nameApproved && <button type="button" className="pf-btn" onClick={() => setDialog({ kind: 'personal' })}>{t('profile.doc_upload')}</button>,
+    },
+  ];
+  if (!operator) {
+    flow.push({
+      key: 'agreements', title: t('profile.step_agreements'),
+      tone: me.agreementsAccepted ? 'verified' : 'attention',
+      label: me.agreementsAccepted ? t('profile.status.verified') : t('profile.status.missing'),
+    });
+    flow.push(link ? {
+      key: 'membership', title: t('profile.step_membership'),
+      tone: link.membershipStatus === 'ACTIVE' ? 'verified' : link.membershipStatus === 'REQUESTED' ? 'review' : 'problem',
+      label: link.membershipStatus === 'ACTIVE' ? t('profile.status.verified')
+        : link.membershipStatus === 'REQUESTED' ? t('profile.status.waiting') : t('profile.status.declined'),
+      detail: `${link.orgName ?? '—'} · ${link.role === 'ORGANIZATION_ADMIN' ? t('profile.role_admin') : t('profile.role_member')}`,
+    } : { key: 'membership', title: t('profile.step_membership'), tone: 'attention', label: t('profile.status.not_started'), detail: t('profile.no_org') });
+    flow.push(link ? {
+      key: 'company', title: t('profile.step_company'),
+      tone: link.verificationStatus === 'APPROVED' ? 'verified'
+        : link.verificationStatus === 'REJECTED' || link.verificationStatus === 'NEEDS_DOCUMENTS' ? 'attention'
+        : link.verificationStatus === 'SUBMITTED' || link.verificationStatus === 'IN_REVIEW' ? 'review' : 'muted',
+      label: link.verificationStatus === 'APPROVED' ? t('profile.status.verified')
+        : link.verificationStatus === 'REJECTED' || link.verificationStatus === 'NEEDS_DOCUMENTS' ? t('profile.status.recheck')
+        : link.verificationStatus === 'SUBMITTED' || link.verificationStatus === 'IN_REVIEW' ? t('profile.status.review') : t('profile.status.not_started'),
+      detail: stateMessage(link, t),
+      action: canSubmit && admin ? <SubmitButton orgId={admin.orgId} onDone={changed} /> : undefined,
+    } : { key: 'company', title: t('profile.step_company'), tone: 'muted', label: t('profile.status.not_started') });
+  }
+  const accessOpen = operator ? (me.emailVerified && me.mobileVerified) : !!link?.accessAllowed && me.emailVerified && me.mobileVerified;
+  flow.push({
+    key: 'access', title: t('profile.step_access'), tone: accessOpen ? 'verified' : 'muted',
+    label: accessOpen ? t('profile.access_open') : t('profile.access_locked'),
+  });
+  const flowDone = flow.filter((f) => f.tone === 'verified').length;
+  const fullName = [me.firstName, me.lastName].filter(Boolean).join(' ') || me.email;
+  const initials = (me.firstName || me.lastName)
+    ? `${me.firstName?.[0] ?? ''}${me.lastName?.[0] ?? ''}`.toUpperCase() : me.email.slice(0, 2).toUpperCase();
+  const roleLine = operator ? t('profile.operator_title')
+    : link ? `${link.role === 'ORGANIZATION_ADMIN' ? t('profile.role_admin') : t('profile.role_member')} · ${link.orgName ?? ''}` : t('profile.no_org_short');
 
-      {statuses && (
-        <div className="ds-summary" role="status">
-          <span className="ds-count">{done}</span>
-          <span className="ds-count ds-count-of">/ {counted.length}</span>
-          <p className="ds-summary-text">
-            {done === counted.length ? t('profile.summary_done') : t('profile.summary_open')}
-          </p>
-        </div>
-      )}
+  return (
+    <section className="pf-page" aria-labelledby="ds-profile-title">
+      <header className="pf-head">
+        <h1 id="ds-profile-title">{t('profile.title')}</h1>
+        <p>{t('profile.lede')}</p>
+      </header>
 
       {error && <div className="ds-notice ds-notice-error" role="alert"><div>{error}</div></div>}
       {!statuses && !error && <p className="ds-lede">{t('login.loading_permissions')}</p>}
 
       {statuses && (
-        <>
-          <Section title={t('profile.section_personal')} note={t('profile.section_personal_note')}>
-            <Table>
-              <Row
-                name={t('profile.row_name')}
-                value={[me.firstName, me.lastName].filter(Boolean).join(' ')}
-                item={personal[0]}
-                action={!nameApproved && <UploadButton label={t('profile.doc_upload')} onClick={() => setDialog({ kind: 'personal' })} />}
-                needed={!nameApproved}
-              />
-              <Row
-                name={t('profile.row_email')}
-                value={me.email}
-                item={personal[1]}
-                action={!me.emailVerified && <TextButton label={t('profile.verify')} onClick={() => setDialog({ kind: 'verify', channel: 'email' })} />}
-                needed={!me.emailVerified}
-              />
-              <Row
-                name={t('profile.row_mobile')}
-                value={me.mobile ?? ''}
-                item={personal[2]}
-                action={!me.mobileVerified && <TextButton label={t('profile.verify')} onClick={() => setDialog({ kind: 'verify', channel: 'sms' })} />}
-                needed={!me.mobileVerified}
-              />
-            </Table>
-            {files.length > 0 && (
-              <p className="ds-section-note">
-                {t('profile.uploaded_list', { names: files.map((f) => t(`profile.doc_${(f.entityName ?? '').toLowerCase()}`)).join(', ') })}
-              </p>
-            )}
-          </Section>
+        <div className="pf-grid">
+          {/* hero: who, where, how far */}
+          <article className="pf-card pf-hero">
+            <span className="pf-avatar" aria-hidden="true">{initials}</span>
+            <div className="pf-hero-text">
+              <h2>{fullName}</h2>
+              <p>{roleLine}</p>
+              <span className={`pf-pill ${accessOpen ? 'is-ok' : 'is-wait'}`}>
+                {accessOpen ? t('profile.overall_approved') : t('profile.overall_pending')}
+              </span>
+            </div>
+            <ProgressRing done={flowDone} total={flow.length} label={t('profile.progress_label', { done: flowDone, total: flow.length })} />
+          </article>
 
-          {admin && (
-            <Section
-              id="ds-company"
-              title={t('profile.section_company')}
-              note={t('profile.section_company_note')}
-              aside={
-                <div className="ds-section-actions">
-                  <button type="button" className="ds-btn" onClick={() => setDialog({ kind: 'edit' })} disabled={!profile}>
-                    {t('profile.edit_company')}
-                  </button>
-                  {canSubmit && (
-                    <SubmitButton orgId={admin.orgId} onDone={changed} />
-                  )}
-                </div>
-              }
-            >
-              <p className="ds-section-note ds-org-state">{stateMessage(admin, t)}</p>
-              <Table>
-                <Row name={t('profile.row_legal_name')} value={profile?.legalName ?? ''} item={org[0]}
-                  action={<TextButton label={t('profile.edit')} onClick={() => setDialog({ kind: 'edit' })} />} needed={!profile?.legalName} />
-                <Row name={t('profile.row_ein')} value={profile?.ein ?? ''} item={org[1]}
-                  action={<TextButton label={t('profile.edit')} onClick={() => setDialog({ kind: 'edit' })} />} needed={!profile?.ein} />
-                <Row name={t('profile.row_address')} value={profile ? [profile.addressLine1, profile.city, profile.stateCode].filter(Boolean).join(', ') : ''} item={org[2]}
-                  action={<TextButton label={t('profile.edit')} onClick={() => setDialog({ kind: 'edit' })} />} needed={!(profile?.addressLine1 && profile?.city)} />
-                {requirements.map((r, i) => (
-                  <Row key={r.key} name={r.label}
-                    value={r.required ? t('profile.required') : t('profile.optional')}
-                    item={org[3 + i]}
-                    action={approved ? null : <IconAction label={t('profile.doc_upload')} onClick={() => setDialog({ kind: 'org-doc', requirement: r })} />}
-                    needed={admin.missingDocuments.includes(r.key)} />
-                ))}
-              </Table>
-              {admin.membershipStatus === 'ACTIVE' && <JoinRequests orgId={admin.orgId} onChanged={changed} />}
-            </Section>
-          )}
-
-          {!admin && statuses.length > 0 && (
-            <Section title={t('profile.section_company')}>
-              <p className="ds-section-note">{t('profile.member_note')}</p>
-              {statuses.map((s) => (
-                <p key={s.orgId} className="ds-section-note"><strong>{s.orgName ?? '—'}</strong> · {stateMessage(s, t)}</p>
+          {/* approval flow */}
+          <article className="pf-card pf-flow">
+            <div className="pf-card-head">
+              <div>
+                <h2>{t('profile.flow_title')}</h2>
+                <p>{t('profile.flow_note')}</p>
+              </div>
+              <span className="pf-count">{flowDone}/{flow.length}</span>
+            </div>
+            <ol className="pf-steps">
+              {flow.map((f, i) => (
+                <li key={f.key} className={`pf-step is-${f.tone}`} style={{ animationDelay: `${i * 50}ms` }}>
+                  <span className="pf-step-dot" aria-hidden="true"><Glyph tone={f.tone} /></span>
+                  <div className="pf-step-text">
+                    <span className="pf-step-title">{f.title}</span>
+                    {f.detail && <span className="pf-step-detail">{f.detail}</span>}
+                  </div>
+                  <StatusBadge tone={f.tone} label={f.label} />
+                  {f.action && <span className="pf-step-action">{f.action}</span>}
+                </li>
               ))}
-            </Section>
+            </ol>
+          </article>
+
+          {/* personal details and preferences */}
+          <div className="pf-side">
+            <article className="pf-card">
+              <div className="pf-card-head"><h2>{t('profile.section_personal')}</h2></div>
+              <dl className="pf-dl">
+                <div><dt>{t('profile.row_name')}</dt><dd>{fullName}</dd></div>
+                <div><dt>{t('profile.row_email')}</dt><dd>{me.email} <StatusBadge tone={personal[1].tone} label={personal[1].label} /></dd></div>
+                <div><dt>{t('profile.row_mobile')}</dt><dd className="pf-mono">{me.mobile ?? '—'} <StatusBadge tone={personal[2].tone} label={personal[2].label} /></dd></div>
+              </dl>
+            </article>
+            <article className="pf-card">
+              <div className="pf-card-head"><h2>{t('profile.prefs_title')}</h2></div>
+              <label className="pf-field">
+                <span>{t('profile.prefs_language')}</span>
+                <LanguageSelect className="lang-select light" />
+              </label>
+              <div className="pf-field">
+                <span>{t('profile.prefs_format')}</span>
+                <span className="pf-format">USD ($) · MM/DD/YYYY{profile?.stateCode ? ` · ${profile.stateCode}` : ''}</span>
+              </div>
+            </article>
+          </div>
+
+          {operator && (
+            <article className="pf-card pf-wide">
+              <div className="pf-card-head"><div><h2>{t('profile.operator_title')}</h2><p>{t('profile.operator_note')}</p></div></div>
+            </article>
           )}
 
-          {statuses.length === 0 && (
-            <Section title={t('profile.section_company')}>
-              <p className="ds-section-note">{t('profile.no_org')}</p>
-              <Onboarding embedded onGranted={() => void changed()} onLogout={onLogout} />
-            </Section>
+          {/* company: details and documents (administrator) */}
+          {!operator && admin && (
+            <article className="pf-card pf-wide" id="ds-company">
+              <div className="pf-card-head">
+                <div>
+                  <h2>{t('profile.section_company')}</h2>
+                  <p>{stateMessage(admin, t)}</p>
+                </div>
+                <div className="pf-actions">
+                  <button type="button" className="pf-btn" onClick={() => setDialog({ kind: 'edit' })} disabled={!profile}>{t('profile.edit_company')}</button>
+                  {canSubmit && <SubmitButton orgId={admin.orgId} onDone={changed} />}
+                </div>
+              </div>
+              <div className="pf-company">
+                <div>
+                  <h3 className="pf-sub">{t('profile.company_details')}</h3>
+                  <dl className="pf-dl pf-dl-grid">
+                    <div><dt>{t('profile.row_legal_name')}</dt><dd>{profile?.legalName || '—'}</dd></div>
+                    <div><dt>{t('profile.row_dba')}</dt><dd>{profile?.dbaName || '—'}</dd></div>
+                    <div><dt>{t('profile.row_ein')}</dt><dd className="pf-mono">{profile?.ein || '—'}</dd></div>
+                    <div><dt>{t('profile.row_entity')}</dt><dd>{profile?.entityType ? t(`gs.entity_${profile.entityType}`) : '—'}</dd></div>
+                    <div className="pf-span"><dt>{t('profile.row_address')}</dt><dd>{profile ? [profile.addressLine1, profile.addressLine2, profile.city, [profile.stateCode, profile.postalCode].filter(Boolean).join(' ')].filter(Boolean).join(', ') || '—' : '—'}</dd></div>
+                    <div><dt>{t('profile.row_phone')}</dt><dd className="pf-mono">{profile?.businessPhone || '—'}</dd></div>
+                    <div><dt>{t('profile.row_business_email')}</dt><dd>{profile?.businessEmail || '—'}</dd></div>
+                    <div className="pf-span"><dt>{t('profile.row_owner')}</dt><dd>{profile?.ownerName ? `${profile.ownerName} · ${profile.ownerTitle ?? ''} · ${profile.ownerOwnershipPercent ?? '—'}%` : '—'}</dd></div>
+                  </dl>
+                </div>
+                <div>
+                  <h3 className="pf-sub">{t('profile.documents')}</h3>
+                  <ul className="pf-docs">
+                    {requirements.map((r, i) => {
+                      const item = org[3 + i];
+                      return (
+                        <li key={r.key} className="pf-doc">
+                          <div className="pf-doc-text">
+                            <span className="pf-doc-name">{r.label}</span>
+                            <span className="pf-doc-req">{r.required ? t('profile.required') : t('profile.optional')}</span>
+                          </div>
+                          {item && <StatusBadge tone={item.tone} label={item.label} />}
+                          {!approved && (
+                            <button type="button" className="pf-icon-btn" aria-label={t('profile.doc_upload')} title={t('profile.doc_upload')}
+                              onClick={() => setDialog({ kind: 'org-doc', requirement: r })}><UploadGlyph /></button>
+                          )}
+                        </li>
+                      );
+                    })}
+                    {requirements.length === 0 && <li className="pf-doc pf-muted">—</li>}
+                  </ul>
+                </div>
+              </div>
+            </article>
           )}
-        </>
+
+          {!operator && admin && admin.membershipStatus === 'ACTIVE' && (
+            <article className="pf-card pf-wide"><JoinRequests orgId={admin.orgId} onChanged={changed} /></article>
+          )}
+
+          {/* company (member): who manages it and where the link stands */}
+          {!operator && !admin && statuses.length > 0 && (
+            <article className="pf-card pf-wide">
+              <div className="pf-card-head"><div><h2>{t('profile.section_company')}</h2><p>{t('profile.member_note')}</p></div></div>
+              <ul className="pf-docs">
+                {statuses.map((st) => (
+                  <li key={st.orgId} className="pf-doc">
+                    <div className="pf-doc-text">
+                      <span className="pf-doc-name">{st.orgName ?? '—'}</span>
+                      <span className="pf-doc-req">{stateMessage(st, t)}</span>
+                    </div>
+                    <StatusBadge tone={st.accessAllowed ? 'verified' : st.membershipStatus === 'REQUESTED' ? 'review' : 'attention'}
+                      label={st.accessAllowed ? t('profile.status.verified') : st.membershipStatus === 'REQUESTED' ? t('profile.status.waiting') : t('profile.status.recheck')} />
+                  </li>
+                ))}
+              </ul>
+            </article>
+          )}
+
+          {!operator && statuses.length === 0 && (
+            <article className="pf-card pf-wide">
+              <div className="pf-card-head"><div><h2>{t('profile.section_company')}</h2><p>{t('profile.no_org')}</p></div></div>
+              <Onboarding embedded onGranted={() => void changed()} onLogout={onLogout} />
+            </article>
+          )}
+        </div>
       )}
 
       {dialog?.kind === 'personal' && (
@@ -325,56 +459,6 @@ function Section({ id, title, note, aside, children }: { id?: string; title: str
       {note && <p className="ds-section-note">{note}</p>}
       {children}
     </section>
-  );
-}
-
-function Table({ children }: { children: ReactNode }) {
-  const { t } = useT();
-  return (
-    <div className="ds-table-wrap">
-      <table className="ds-table">
-        <thead>
-          <tr>
-            <th scope="col" className="ds-col-name">{t('profile.col_item')}</th>
-            <th scope="col" className="ds-col-value">{t('profile.col_value')}</th>
-            <th scope="col" className="ds-col-status">{t('profile.col_status')}</th>
-            <th scope="col" className="ds-col-action"><span className="ds-sr">{t('profile.col_action')}</span></th>
-          </tr>
-        </thead>
-        <tbody>{children}</tbody>
-      </table>
-    </div>
-  );
-}
-
-function Row({ name, value, item, action, needed }: {
-  name: string; value: string; item: Item | undefined; action: ReactNode; needed: boolean;
-}) {
-  return (
-    <tr>
-      <th scope="row" className="ds-col-name">{name}</th>
-      <td className="ds-col-value">{value || '—'}</td>
-      <td className="ds-col-status">{item && <StatusMark tone={item.tone} label={item.label} />}</td>
-      <td className="ds-col-action">
-        <span className={`ds-row-actions${needed ? ' is-needed' : ''}`}>{action}</span>
-      </td>
-    </tr>
-  );
-}
-
-function TextButton({ label, onClick }: { label: string; onClick: () => void }) {
-  return <button type="button" className="ds-link" onClick={onClick}>{label}</button>;
-}
-
-function UploadButton({ label, onClick }: { label: string; onClick: () => void }) {
-  return <button type="button" className="ds-btn" onClick={onClick}>{label}</button>;
-}
-
-function IconAction({ label, onClick }: { label: string; onClick: () => void }) {
-  return (
-    <button type="button" className="ds-icon-btn" onClick={onClick} aria-label={label} title={label}>
-      <UploadGlyph />
-    </button>
   );
 }
 
@@ -528,7 +612,7 @@ function JoinRequests({ orgId, onChanged }: { orgId: string; onChanged: () => Pr
               {pending.map((p) => (
                 <tr key={p.userId}>
                   <th scope="row" className="ds-col-name">{p.requestMessage ?? p.userId}</th>
-                  <td className="ds-col-status"><StatusMark tone="review" label={t('profile.status.review')} /></td>
+                  <td className="ds-col-status"><StatusBadge tone="review" label={t('profile.status.review')} /></td>
                   <td className="ds-col-action">
                     <span className="ds-row-actions is-needed">
                       <button type="button" className="ds-btn primary" disabled={busy} onClick={() => void decide(p.userId, true)}>{t('onboarding.accept')}</button>{' '}

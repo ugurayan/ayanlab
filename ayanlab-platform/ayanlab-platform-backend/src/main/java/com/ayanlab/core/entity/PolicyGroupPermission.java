@@ -15,6 +15,12 @@ import java.util.UUID;
     uniqueConstraints = @UniqueConstraint(columnNames = {"policyGroupId", "permissionId"}),
     indexes = @Index(name = "idx_policy_group_perm_group", columnList = "policyGroupId")
 )
+/**
+ * Links a policy group to one of its permissions.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-18
+ */
 @Getter
 @Setter
 @NoArgsConstructor

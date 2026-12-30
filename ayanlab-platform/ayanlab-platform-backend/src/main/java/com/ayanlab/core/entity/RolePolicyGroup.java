@@ -15,6 +15,12 @@ import java.util.UUID;
     uniqueConstraints = @UniqueConstraint(columnNames = {"roleId", "policyGroupId"}),
     indexes = @Index(name = "idx_role_policy_group_role", columnList = "roleId")
 )
+/**
+ * Links a role to a policy group. Changing this link bumps the app's authorization version.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-18
+ */
 @Getter
 @Setter
 @NoArgsConstructor

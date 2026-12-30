@@ -28,11 +28,16 @@ class Quote {
   final String validUntil;
   final String status; // DRAFT | SENT | ACCEPTED | REJECTED | CONVERTED
   final double total;
+  /// Belge para birimi (ISO 4217).
+  final String currencyCode;
+  /// 1 birim belge para biriminin USD karşılığı.
+  final double exchangeRate;
+  final double totalUsd;
   final List<QuoteLine> lines;
 
   Quote({required this.id, required this.number, required this.customerId, required this.title,
       required this.issueDate, required this.validUntil, required this.status, required this.total,
-      required this.lines});
+      required this.lines, this.currencyCode = 'USD', this.exchangeRate = 1, this.totalUsd = 0});
 
   factory Quote.fromJson(Map<String, dynamic> j) => Quote(
         id: (j['id'] as num).toInt(),
@@ -43,6 +48,9 @@ class Quote {
         validUntil: (j['validUntil'] ?? '') as String,
         status: j['status'] as String,
         total: (j['total'] as num).toDouble(),
+        currencyCode: (j['currencyCode'] as String?) ?? 'USD',
+        exchangeRate: ((j['exchangeRate'] as num?) ?? 1).toDouble(),
+        totalUsd: ((j['totalUsd'] as num?) ?? 0).toDouble(),
         lines: (j['lines'] as List).map((e) => QuoteLine.fromJson(e as Map<String, dynamic>)).toList(),
       );
 }

@@ -115,6 +115,12 @@ export type MeInfo = {
   email: string; firstName: string | null; lastName: string | null;
   mobile: string | null;
   emailVerified: boolean; mobileVerified: boolean; agreementsAccepted: boolean;
+  /** Identity confirmed by a reviewer (demo accounts are seeded confirmed). Older platforms omit it. */
+  identityVerified?: boolean;
+  /** The accounting profile is approved. Older platforms omit it. */
+  profileApproved?: boolean;
+  /** The platform's view of the current profile's roles and permissions, including core:* ones. */
+  authorization?: { roleCodes?: string[]; permissionCodes?: string[] } | null;
   createdAt: string | null; updatedAt: string | null;
 };
 

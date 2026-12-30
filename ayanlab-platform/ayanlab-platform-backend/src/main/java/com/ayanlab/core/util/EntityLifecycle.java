@@ -9,6 +9,17 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.UUID;
 
+/**
+ * Shared rules for changing entities: require that a record exists, soft-delete (mark inactive),
+ * hard-delete, and activate or deactivate.
+ *
+ * Why: every service applies the same audit stamps and the same not-found message.
+ * How: each change goes through BaseMapper, which records who changed the entity and when, and then
+ * the repository saves it. Soft delete keeps the row and only sets isActive to false.
+ *
+ * @createdDate 2026-11-16
+ * @updateDate 2026-11-25
+ */
 public final class EntityLifecycle {
 
     private EntityLifecycle() {}

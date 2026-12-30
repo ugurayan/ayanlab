@@ -13,6 +13,20 @@ import org.springframework.web.context.request.NativeWebRequest;
 import org.springframework.web.method.support.HandlerMethodArgumentResolver;
 import org.springframework.web.method.support.ModelAndViewContainer;
 
+/**
+ * Resolves parameters annotated with @ClientHeaders into a ClientHeadersPayload.
+ *
+ * What: reads the standard X-* headers (correlation id, app id, client type, tokens, profile,
+ * org, language) from the request.
+ * Why: keeps header parsing in one place and gives every endpoint the same validation rules.
+ * How: supportsParameter() picks up parameters with the annotation. resolveArgument() reads the
+ * annotation flags. It then requires the mandatory headers (throwing MissingRequestHeaderException
+ * when missing) and reads the optional ones as empty or null. The tokens are required only when
+ * requireTokens is true (the default).
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-12-15
+ */
 @Component
 public class ClientHeadersArgumentResolver implements HandlerMethodArgumentResolver {
 

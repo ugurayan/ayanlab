@@ -7,9 +7,18 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import java.util.*;
 
 /**
- * App-owned authorization catalog (schema v2). Imported idempotently by the platform:
- * permissions are {@code appCode:resource:action} for every declared resource/action, policy groups may use
- * wildcard patterns (expanded on import), roles bundle policy groups, users get roles / groups / overrides.
+ * An app's authorization definition: organisations, resources (with actions), policy
+ * groups, roles and seed users (schema version 2).
+ *
+ * What: the JSON file each product ships to describe what can be granted and to whom.
+ * Why: the platform imports this catalog so that permissions and roles are data-driven and
+ * shared, rather than hand-maintained in the platform database.
+ * How: permission codes are built as appCode:resource:action. Policy groups may use wildcard
+ * patterns, which the platform expands on import. Several catalog files can be merged into
+ * one (merge()) and checked (validate()) before publishing.
+ *
+ * @createdDate 2026-11-18
+ * @updateDate 2026-12-12
  */
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -27,14 +36,29 @@ public record AppAuthorizationCatalog(
 
     /** {@code id} optional fixed Organization.id; falls back to the stable id derived from code. */
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public record OrganizationSpec(String code, String name, String description, String id) {}
+    public record OrganizationSpec(String code, String name, String description, String id,
+                                   /** Seed the organisation as approved: verification APPROVED, profile complete, agreements stamped. */
+                                   Boolean approved,
+                                   /** Optional company profile written when the seed approves the organisation. */
+                                   OrganizationProfileSpec profile) {}
+
+    /** US company profile fields for a seeded organisation (same names as the onboarding profile). */
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record OrganizationProfileSpec(String legalName, String dbaName, String entityType, String ein,
+                                          String stateOfFormation, String addressLine1, String addressLine2,
+                                          String city, String stateCode, String postalCode, String businessPhone,
+                                          String businessEmail, String websiteUrl, String industry,
+                                          String ownerName, String ownerTitle, Integer ownerOwnershipPercent) {}
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record ResourceSpec(String code, String module, String name, List<String> actions) {}
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record PolicyGroupSpec(String code, String name, String description,
-                                  List<String> permissions, List<String> excludes) {}
+                                  List<String> permissions, List<String> excludes,
+                                  /** Exact platform permissions (core:resource:action, no wildcards) for platform operators,
+                                   *  e.g. core:organizations:manage for organisation and document approval screens. */
+                                  List<String> platformPermissions) {}
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record RoleSpec(String code, String name, String description, List<String> policyGroups) {}
@@ -63,7 +87,13 @@ public record AppAuthorizationCatalog(
     public List<RoleSpec> rolesOrEmpty() { return roles != null ? roles : List.of(); }
     public List<UserSpec> usersOrEmpty() { return users != null ? users : List.of(); }
 
-    /** Combines catalog fragments for the same app (e.g. permissions.json + roles.json + users.json). */
+    /**
+     * Combines another fragment for the same app. Lists are concatenated, and two fragments for
+     * different apps are rejected.
+     *
+     * @createdDate 2026-11-18
+     * @updateDate 2026-12-12
+     */
     public AppAuthorizationCatalog merge(AppAuthorizationCatalog other) {
         if (other == null) {
             return this;
@@ -83,7 +113,17 @@ public record AppAuthorizationCatalog(
         );
     }
 
-    /** Structural validation; returns human-readable problems (empty when valid). */
+    /**
+     * Structural check that returns a list of human-readable problems (empty when valid).
+     *
+     * Checks: schema version, appCode present, every permission is valid for the app, policy group
+     * codes unique and their patterns belong to this app, roles reference known policy groups,
+     * users reference known roles, groups and organisations, and overrides use GRANT or DENY and
+     * declared permissions. A catalog with errors is never published.
+     *
+     * @createdDate 2026-11-18
+     * @updateDate 2026-12-12
+     */
     public List<String> validate() {
         List<String> errors = new ArrayList<>();
         if (schemaVersion != null && schemaVersion != SCHEMA_VERSION) {
@@ -111,6 +151,11 @@ public record AppAuthorizationCatalog(
             for (String pattern : concat(group.permissions(), group.excludes())) {
                 if (!PermissionCodes.isValidGrant(pattern) || !pattern.startsWith(appCode + ":")) {
                     errors.add("Policy group " + group.code() + " has invalid pattern " + pattern);
+                }
+            }
+            for (String code : group.platformPermissions() != null ? group.platformPermissions() : List.<String>of()) {
+                if (code == null || !code.startsWith("core:") || !PermissionCodes.isValid(code)) {
+                    errors.add("Policy group " + group.code() + " has invalid platform permission " + code);
                 }
             }
         }

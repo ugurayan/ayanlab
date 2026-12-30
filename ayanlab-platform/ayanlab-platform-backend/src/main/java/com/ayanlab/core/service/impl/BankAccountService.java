@@ -21,6 +21,13 @@ import java.util.UUID;
 
 import static com.ayanlab.core.mapping.BaseMapper.map;
 
+/**
+ * Service for bank accounts of profiles (checked against the profile's app).
+ * Business logic for bank accounts of profiles (checked against the profile's app): create, update, delete (soft and hard), set active, and find or list. Controllers call this class, and it calls the repository for the data. Validation errors use CoreException.
+ *
+ * @createdDate 2026-11-16
+ * @updateDate 2026-12-10
+ */
 @Service
 @RequiredArgsConstructor
 public class BankAccountService implements IBankAccountService {

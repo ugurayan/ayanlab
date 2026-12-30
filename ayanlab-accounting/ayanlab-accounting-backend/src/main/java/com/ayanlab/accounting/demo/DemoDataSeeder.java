@@ -5,6 +5,7 @@ import com.ayanlab.accounting.domain.DocumentTemplate;
 import com.ayanlab.accounting.domain.Customer;
 import com.ayanlab.accounting.domain.Invoice;
 import com.ayanlab.accounting.domain.Product;
+import com.ayanlab.accounting.domain.StockTransfer;
 import com.ayanlab.accounting.domain.Warehouse;
 import com.ayanlab.accounting.service.BusinessService;
 import com.ayanlab.accounting.service.CashAccountService;
@@ -73,8 +74,10 @@ public class DemoDataSeeder implements ApplicationRunner {
         em.createQuery("delete from PriceListLine").executeUpdate();
         em.createQuery("delete from PriceList").executeUpdate();
         em.createQuery("delete from StockTransferLine").executeUpdate();
+        em.createQuery("delete from StockTransferEvent").executeUpdate();
         em.createQuery("delete from StockTransfer").executeUpdate();
         em.createQuery("delete from DeliveryNoteLine").executeUpdate();
+        em.createQuery("delete from DeliveryNoteEvent").executeUpdate();
         em.createQuery("delete from DeliveryNote").executeUpdate();
         em.createQuery("delete from StockMovement").executeUpdate();
         em.createQuery("delete from Warehouse").executeUpdate();
@@ -146,12 +149,12 @@ public class DemoDataSeeder implements ApplicationRunner {
 
         // Teklifler: biri gönderilmiş (Acme), biri kabul edilmiş (Lone Star, henüz faturaya çevrilmemiş).
         var sentQuote = quotes.create(acme.getId(), today, today.plusDays(30), "Yıllık lisans teklifi",
-                "Ödeme: fatura tarihinden itibaren 30 gün.", List.of(
+                "Ödeme: fatura tarihinden itibaren 30 gün.", null, null, List.of(
                         line(license.getId(), null, "1", null, null),
                         line(consult.getId(), null, "6", null, null)));
         quotes.send(sentQuote.getId());
         var acceptedQuote = quotes.create(lonestar.getId(), today, today.plusDays(14), "Danışmanlık paketi",
-                null, List.of(line(consult.getId(), null, "10", null, null)));
+                null, null, null, List.of(line(consult.getId(), null, "10", null, null)));
         quotes.send(acceptedQuote.getId());
         quotes.accept(acceptedQuote.getId());
 
@@ -163,6 +166,7 @@ public class DemoDataSeeder implements ApplicationRunner {
     private Customer customer(String name, String email, String state, String city, String zip, String exemption) {
         Customer c = new Customer();
         c.setName(name);
+        c.setCompanyName(name);
         c.setEmail(email);
         c.setShipState(state);
         c.setShipCity(city);
@@ -200,21 +204,35 @@ public class DemoDataSeeder implements ApplicationRunner {
         stock.recordOpening(hardware, new BigDecimal("20"), main.getId());
 
         // Incoming: supplier restock into Main
-        stock.createNote(new StockApi.DeliveryNoteRequest("IN", "Restock", main.getId(), null,
+        completeNote(stock, new StockApi.DeliveryNoteRequest("IN", "Restock", main.getId(), null,
                 "Pacific Supply (Demo)", null, null, null, null, "CARRIER", "Dana Ortiz", "6XYZ321",
                 today.minusDays(20), null, List.of(new StockApi.StockLine(hardware.getId(), new BigDecimal("10")))));
 
         // Outgoing: kit shipped from Main to Acme
-        stock.createNote(new StockApi.DeliveryNoteRequest("OUT", "Ship kit to Acme", main.getId(), acme.getId(),
+        completeNote(stock, new StockApi.DeliveryNoteRequest("OUT", "Ship kit to Acme", main.getId(), acme.getId(),
                 null, "1200 Sunset Blvd", "Los Angeles", "90001", "CA", "COURIER", "Sam Lee", "7ABC123",
                 today.minusDays(5), null, List.of(new StockApi.StockLine(hardware.getId(), new BigDecimal("4")))));
 
         // Transfer: Main → Annex
-        stock.createTransfer(new StockApi.TransferRequest(main.getId(), annex.getId(), "Sam Lee", "Riley Chen",
-                today.minusDays(2), null, List.of(new StockApi.StockLine(hardware.getId(), new BigDecimal("5")))));
+        // Demo: one completed transfer (created, approved, shipped) and one still waiting for approval
+        StockTransfer done = stock.createTransfer(new StockApi.TransferRequest(main.getId(), annex.getId(),
+                "Sam Lee", "Riley Chen", today.minusDays(2), null,
+                List.of(new StockApi.StockLine(hardware.getId(), new BigDecimal("5"))), "Main to Annex restock"));
+        stock.approveTransfer(done.getId(), "Approved for restock");
+        stock.completeTransfer(done.getId());
+        stock.createTransfer(new StockApi.TransferRequest(annex.getId(), main.getId(),
+                "Riley Chen", "Sam Lee", today, null,
+                List.of(new StockApi.StockLine(hardware.getId(), new BigDecimal("1"))), "Return one unit"));
 
         stock.createPriceList(new StockApi.PriceListRequest("Hardware spring discount", "CATEGORY", "Hardware",
                 new BigDecimal("10"), null));
+    }
+
+    /** Demo irsaliyeleri onaylanıp tamamlanmış olarak yazılır (stok hareketi oluşur). */
+    private static void completeNote(StockService stock, StockApi.DeliveryNoteRequest req) {
+        var note = stock.createNote(req);
+        stock.approveNote(note.getId(), "Demo approval");
+        stock.completeNote(note.getId());
     }
 
     private static Warehouse warehouse(String name, String address, String stateCode) {

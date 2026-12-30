@@ -5,6 +5,13 @@ import lombok.Setter;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
+/**
+ * How long verification codes stay valid (prefix ayanlabs.verification): email codes and SMS codes,
+ * both 30 minutes by default.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-18
+ */
 @Getter
 @Setter
 @Component

@@ -944,5 +944,15 @@
   "gsJoinedPending": "{name} kuruluşuna katılma isteğiniz gönderildi. Bir yönetici onayladığında erişim açılır.",
   "gsCompanyJoinedNote": "Yalnızca kuruluşunuzun yöneticisi şirket bilgilerini düzenleyebilir.",
   "gsCompanyEditSub": "Yasal işletme bilgilerinizi güncelleyin. Değişiklikler platform kurallarına göre denetlenir.",
-  "gsSaveChanges": "Değişiklikleri kaydet"
+  "gsSaveChanges": "Değişiklikleri kaydet",
+  "gsSignUp": "Kaydol",
+  "gsStepAccount": "Kullanıcı kaydı",
+  "gsStepOrgV": "Kuruluş seçimi",
+  "gsStepCompanyV": "Şirket adı",
+  "gsStepAgreementsV": "Sözleşmeler",
+  "gsWizardSub": "Dört kısa adım. Çıkarsanız cevaplarınız saklanır.",
+  "gsAccountSub": "Adınız, iletişim bilgileriniz ve bir şifre. E-posta ve telefonu doğrulamak için kod göndeririz.",
+  "gsAccountDone": "{email} için hesap oluşturuldu.",
+  "gsCompanyJoinSub": "Bu kuruluşa katılıyorsunuz. Şirket bilgilerini yöneticisi yönetir.",
+  "gsBrandTagline": "ABD'deki küçük işletmeler için muhasebe ve stok"
 }

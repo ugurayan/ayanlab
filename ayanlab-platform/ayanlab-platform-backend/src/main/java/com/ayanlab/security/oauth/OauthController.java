@@ -21,8 +21,16 @@ import java.util.Locale;
 import java.util.UUID;
 
 /**
- * Public OAuth Authorization Code endpoints. Browser redirects have no X-Client-* headers,
- * so these methods intentionally skip {@code @ClientHeaders}.
+ * Public endpoints for social sign-in with the OAuth authorization code flow.
+ *
+ * Flow: start/ redirects the browser to the provider's login page. The provider redirects back to
+ * callback/, which exchanges the code for a token, signs the user in, and redirects the browser to the
+ * app's return URL.
+ * Why no client headers: browser redirects do not carry the X-Client-* headers, so these endpoints do not
+ * use @ClientHeaders. The client type is inferred from the User-Agent instead.
+ *
+ * @createdDate 2026-12-12
+ * @updateDate 2026-12-12
  */
 @Slf4j
 @RestController
@@ -33,6 +41,13 @@ public class OauthController extends BaseController {
 
     private final OauthService oauthService;
 
+    /**
+     * Builds the provider's authorization URL for the app and sends the browser there (HTTP 302).
+     * Logs the provider, app and user agent, but not the return URL or any tokens.
+     *
+     * @createdDate 2026-12-12
+     * @updateDate 2026-12-12
+     */
     @GetMapping("/{provider}/start")
     @Operation(summary = "Redirect browser to IdP authorization URL")
     public RedirectView start(
@@ -50,6 +65,14 @@ public class OauthController extends BaseController {
         return view;
     }
 
+    /**
+     * Handles the provider's redirect back. A provider error or a missing code or state gives HTTP 400.
+     * Otherwise it finishes the sign-in and redirects to the app with Cache-Control: no-store, so the redirect
+     * is not cached. The response has an empty body; it is a redirect only.
+     *
+     * @createdDate 2026-12-12
+     * @updateDate 2026-12-12
+     */
     @GetMapping("/{provider}/callback")
     @Operation(summary = "IdP callback — exchange code, issue JWT, redirect to returnUrl")
     public ResponseEntity<Void> callback(
@@ -80,6 +103,12 @@ public class OauthController extends BaseController {
                 .build();
     }
 
+    /**
+     * Guesses Web or Mobile from the User-Agent (Android, iPhone, iPad or mobile in the string). Defaults to Web.
+     *
+     * @createdDate 2026-12-12
+     * @updateDate 2026-12-12
+     */
     private static ClientTypeEnum inferClientType(HttpServletRequest request) {
         String ua = request.getHeader("User-Agent");
         if (ua == null) return ClientTypeEnum.Web;

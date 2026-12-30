@@ -6,6 +6,12 @@ import com.ayanlab.core.entity.App;
 
 import java.util.UUID;
 
+/**
+ * Contract (interface) for App operations. Controllers depend on this interface, not on the class, so the implementation can change without touching the controller. The method list is the operations other code may call. See the implementation class for the rules.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-11-25
+ */
 public interface IAppService extends IBaseService<App> {
     PagedResponse<App> findAll(int page, int size, CoreContext context);
 

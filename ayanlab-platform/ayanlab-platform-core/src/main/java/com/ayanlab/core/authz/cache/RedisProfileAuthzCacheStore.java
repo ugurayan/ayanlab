@@ -8,6 +8,15 @@ import org.springframework.data.redis.core.StringRedisTemplate;
 import java.time.Duration;
 import java.util.Optional;
 
+/**
+ * Redis implementation of ProfileAuthzCacheStore.
+ *
+ * Each snapshot is stored as a JSON string under its key with a TTL, so Redis expires it
+ * automatically. Errors are logged and swallowed; a cache failure must never break a request.
+ *
+ * @createdDate 2026-11-26
+ * @updateDate 2026-11-26
+ */
 public class RedisProfileAuthzCacheStore implements ProfileAuthzCacheStore {
 
     private static final Logger log = LoggerFactory.getLogger(RedisProfileAuthzCacheStore.class);
@@ -20,6 +29,12 @@ public class RedisProfileAuthzCacheStore implements ProfileAuthzCacheStore {
         this.objectMapper = objectMapper;
     }
 
+    /**
+     * Reads and deserialises the snapshot. A missing key, blank value or parse error gives Optional.empty().
+     *
+     * @createdDate 2026-11-26
+     * @updateDate 2026-11-26
+     */
     @Override
     public Optional<ProfileAuthzSnapshot> get(String key) {
         try {
@@ -34,6 +49,12 @@ public class RedisProfileAuthzCacheStore implements ProfileAuthzCacheStore {
         }
     }
 
+    /**
+     * Serialises the snapshot to JSON and writes it with the given TTL.
+     *
+     * @createdDate 2026-11-26
+     * @updateDate 2026-11-26
+     */
     @Override
     public void put(String key, ProfileAuthzSnapshot snapshot, Duration ttl) {
         try {

@@ -9,6 +9,17 @@ import lombok.*;
 
 import java.util.UUID;
 
+/**
+ * Everything a service needs to know about the current request: who is calling (user, profile,
+ * organisation), for which app, the tokens, the client type and language, the client IP, and the
+ * correlation id.
+ *
+ * Why: services take one object instead of many parameters, and it is built the same way everywhere
+ * (BaseController.buildContextFromHeaders). Defaults: client type Web.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-12-12
+ */
 @Getter
 @Setter
 @Builder

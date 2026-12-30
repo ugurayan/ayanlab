@@ -39,7 +39,7 @@ public class QuoteController {
                         l.unitPrice(), l.taxable()))
                 .toList();
         return view(service.create(req.customerId(), req.issueDate(), req.validUntil(), req.title(),
-                req.conditions(), lines));
+                req.conditions(), req.currencyCode(), req.exchangeRate(), lines));
     }
 
     @PostMapping("/{id}/send")
@@ -82,6 +82,9 @@ public class QuoteController {
         m.put("localTax", q.getLocalTax());
         m.put("taxTotal", q.getTaxTotal());
         m.put("total", q.getTotal());
+        m.put("currencyCode", q.getCurrencyCode());
+        m.put("exchangeRate", q.getExchangeRate());
+        m.put("totalUsd", q.getTotalUsd());
         m.put("invoiceId", q.getInvoiceId() == null ? 0 : q.getInvoiceId());
         m.put("lines", q.getLines().stream().map(QuoteController::lineView).toList());
         return m;

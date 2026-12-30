@@ -16,6 +16,12 @@ import lombok.*;
         @Index(name = "idx_reference_country_alpha3", columnList = "alpha3Code")
     }
 )
+/**
+ * Reference data: country name, numeric code and region, used for address and phone forms.
+ *
+ * @createdDate 2026-11-26
+ * @updateDate 2026-11-26
+ */
 @Getter
 @Setter
 @NoArgsConstructor

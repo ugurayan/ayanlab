@@ -17,6 +17,13 @@ import java.util.UUID;
 
 import static com.ayanlab.core.mapping.BaseMapper.map;
 
+/**
+ * Service for invoice line items (checked against the parent invoice's app).
+ * Business logic for invoice line items (checked against the parent invoice's app): create, update, delete (soft and hard), set active, and find or list. Controllers call this class, and it calls the repository for the data. Validation errors use CoreException.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-12-12
+ */
 @Service
 @RequiredArgsConstructor
 public class InvoiceLineItemService implements IInvoiceLineItemService {
@@ -24,6 +31,12 @@ public class InvoiceLineItemService implements IInvoiceLineItemService {
     private final InvoiceLineItemRepository lineItemRepository;
     private final InvoiceRepository invoiceRepository;
 
+    /**
+     * Adds a line item to an invoice, after checking that the invoice is accessible to the caller.
+     *
+     * @createdDate 2026-11-14
+     * @updateDate 2026-12-12
+     */
     @Override
     @Transactional
     public InvoiceLineItem create(InvoiceLineItem item, CoreContext context) {

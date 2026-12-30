@@ -7,6 +7,15 @@ import org.springframework.stereotype.Component;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * Settings for social sign-in (prefix platform.oauth): the public base URL used to build the redirect
+ * URI, and for each provider (Google, Facebook, GitHub, LinkedIn) whether it is enabled, its client id and
+ * secret, and its authorization, token and user-info URLs and scopes. Secrets come from configuration and
+ * should not be committed.
+ *
+ * @createdDate 2026-12-12
+ * @updateDate 2026-12-12
+ */
 @Data
 @Component
 @ConfigurationProperties(prefix = "platform.oauth")

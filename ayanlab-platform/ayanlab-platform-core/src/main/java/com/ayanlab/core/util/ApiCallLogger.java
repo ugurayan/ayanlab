@@ -12,8 +12,17 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 
 /**
- * Structured request / response logging for controller endpoints (pilot).
- * {@link ClientHeaderSnapshot} is built from {@link CoreContext} after {@code buildContextFromHeaders}.
+ * Structured logging for controller calls: one line when a request starts, and one when it
+ * ends with success or error, both carrying the correlation id and timing.
+ *
+ * Why: when something fails in production, the logs can be searched by correlation id to see the
+ * whole call, with secrets masked.
+ * How: start() logs [API_REQUEST] and returns an ApiCallTrace. The controller calls success() or
+ * error() on that trace, which logs [API_SUCCESS] or [API_ERROR] with durationMs.
+ * Tokens are never logged in full: maskSecret() keeps only the first and last 4 characters.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-25
  */
 public final class ApiCallLogger {
 
@@ -66,6 +75,13 @@ public final class ApiCallLogger {
         return new ApiCallTrace(log, operation, correlationId(context), timestamp);
     }
 
+    /**
+     * Hides a token in logs: values of 8 characters or fewer become ***, longer values keep the
+     * first and last 4 characters.
+     *
+     * @createdDate 2026-11-14
+     * @updateDate 2026-11-25
+     */
     public static String maskSecret(String value) {
         if (!StringUtils.hasText(value)) {
             return null;

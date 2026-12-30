@@ -1,8 +1,11 @@
 package com.ayanlab.core.enums;
 
 /**
- * How an application is sold / entitled: organization-only, user-only, or both.
- * Migrated from legacy {@code SubscriptionEnum} (tmp/auth Applications.json).
+ * Whether an app sells subscriptions per organisation, per user, or both. Decides which subscription
+ * endpoint a product uses and who the plan is attached to.
+ *
+ * @createdDate 2026-11-16
+ * @updateDate 2026-11-25
  */
 public enum AppSubscriptionModeEnum {
     /** Entitlement at organization level (e.g. vault org plan, geofencing). */

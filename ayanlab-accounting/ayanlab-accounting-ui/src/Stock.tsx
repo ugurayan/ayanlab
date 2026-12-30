@@ -4,9 +4,13 @@ import {
   StockReport, StockTransfer, Warehouse,
 } from './api';
 import { useT } from './i18n/locale';
+import { WarehousesPage } from './Warehouses';
+import { TransferApprovalsPage, TransfersPage } from './Transfers';
+import { DeliveriesScreen, DeliveryApprovalsPage } from './Deliveries';
+import { ProductDetail } from './ProductDetail';
 
 export type StockPage =
-  | 'products' | 'warehouses' | 'transfers' | 'deliveries-out' | 'deliveries-in'
+  | 'products' | 'warehouses' | 'transfers' | 'transfer-approvals' | 'deliveries-out' | 'deliveries-in' | 'delivery-approvals'
   | 'price-lists' | 'movements' | 'stock-report';
 
 type Props = { onError: (msg: string) => void };
@@ -27,13 +31,15 @@ function useFailStock(onError: Props['onError']) {
   return (e: unknown) => onError(e instanceof Error ? e.message : t('common.unexpected_error'));
 }
 
-export function StockScreen({ page, onError }: Props & { page: StockPage }) {
+export function StockScreen({ page, onError, grants }: Props & { page: StockPage; grants: string[] | null }) {
   switch (page) {
     case 'products': return <ProductsPage onError={onError} />;
-    case 'warehouses': return <WarehousesPage onError={onError} />;
-    case 'transfers': return <TransfersPage onError={onError} />;
-    case 'deliveries-out': return <DeliveriesPage direction="OUT" onError={onError} />;
-    case 'deliveries-in': return <DeliveriesPage direction="IN" onError={onError} />;
+    case 'warehouses': return <WarehousesPage onError={onError} grants={grants} />;
+    case 'transfers': return <TransfersPage onError={onError} grants={grants} />;
+    case 'transfer-approvals': return <TransferApprovalsPage onError={onError} grants={grants} />;
+    case 'deliveries-out': return <DeliveriesScreen direction="OUT" onError={onError} grants={grants} />;
+    case 'deliveries-in': return <DeliveriesScreen direction="IN" onError={onError} grants={grants} />;
+    case 'delivery-approvals': return <DeliveryApprovalsPage onError={onError} grants={grants} />;
     case 'price-lists': return <PriceListsPage onError={onError} />;
     case 'movements': return <MovementsPage onError={onError} />;
     case 'stock-report': return <ReportPage onError={onError} />;
@@ -110,6 +116,7 @@ function ProductsPage({ onError }: Props) {
   const set = <K extends keyof typeof form>(key: K, value: (typeof form)[K]) =>
     setForm((f) => ({ ...f, [key]: value }));
 
+  const [detail, setDetail] = useState<Product | null>(null);
   const reload = () => Promise.all([api.products(), api.warehouses()])
     .then(([p, w]) => { setProducts(p); setWarehouses(w); }).catch(fail);
   useEffect(() => { reload(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -185,6 +192,7 @@ function ProductsPage({ onError }: Props) {
             <th>{t('products.col_unit_price')}</th>
             <th>{t('stock.field_purchase_price')}</th>
             <th>{t('products.col_taxable')}</th>
+            <th></th>
           </tr>
         </thead>
         <tbody>
@@ -197,271 +205,17 @@ function ProductsPage({ onError }: Props) {
               <td>{money(p.unitPrice)}</td>
               <td>{money(p.purchasePrice)}</td>
               <td>{p.taxable ? t('common.yes') : t('common.no')}</td>
+              <td><button onClick={() => setDetail(detail?.id === p.id ? null : p)}>{t('pd.open')}</button></td>
             </tr>
           ))}
         </tbody>
       </table></div>
+      {detail && <ProductDetail key={detail.id} product={detail} onError={onError} />}
     </section>
   );
 }
 
 // ---------- Depolar ----------
-
-function WarehousesPage({ onError }: Props) {
-  const { t } = useT();
-  const fail = useFailStock(onError);
-  const [rows, setRows] = useState<Warehouse[]>([]);
-  const [form, setForm] = useState({ name: '', address: '', stateCode: '' });
-
-  const reload = () => api.warehouses().then(setRows).catch(fail);
-  useEffect(() => { reload(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
-
-  const save = (e: FormEvent) => {
-    e.preventDefault();
-    api.createWarehouse({
-      name: form.name.trim(),
-      address: optText(form.address),
-      stateCode: optText(form.stateCode)?.toUpperCase(),
-    })
-      .then(() => { setForm({ name: '', address: '', stateCode: '' }); reload(); })
-      .catch(fail);
-  };
-
-  return (
-    <section>
-      <h1>{t('stock.warehouses_title')}</h1>
-      <form className="form" onSubmit={save}>
-        <label>{t('stock.field_warehouse_name')}<input value={form.name}
-          onChange={(e) => setForm({ ...form, name: e.target.value })} /></label>
-        <label>{t('stock.field_address')}<input value={form.address}
-          onChange={(e) => setForm({ ...form, address: e.target.value })} /></label>
-        <label>{t('stock.field_state')}<input maxLength={2} value={form.stateCode}
-          onChange={(e) => setForm({ ...form, stateCode: e.target.value })} /></label>
-        <button className="primary" type="submit" disabled={!form.name.trim()}>{t('stock.add_warehouse')}</button>
-      </form>
-      <div className="table-wrap"><table>
-        <thead>
-          <tr><th>{t('stock.field_warehouse_name')}</th><th>{t('stock.field_address')}</th><th>{t('stock.field_state')}</th></tr>
-        </thead>
-        <tbody>
-          {rows.map((w) => (
-            <tr key={w.id}><td>{w.name}</td><td>{w.address ?? '—'}</td><td>{w.stateCode ?? '—'}</td></tr>
-          ))}
-        </tbody>
-      </table></div>
-    </section>
-  );
-}
-
-// ---------- Depolar arası transfer ----------
-
-function TransfersPage({ onError }: Props) {
-  const { t } = useT();
-  const fail = useFailStock(onError);
-  const [rows, setRows] = useState<StockTransfer[]>([]);
-  const [warehouses, setWarehouses] = useState<Warehouse[]>([]);
-  const [products, setProducts] = useState<Product[]>([]);
-  const [form, setForm] = useState({
-    from: '', to: '', deliveredBy: '', receivedBy: '', issueDate: todayIso(), lines: [emptyLine()],
-  });
-
-  const reload = () => Promise.all([api.transfers(), api.warehouses(), api.products()])
-    .then(([tr, w, p]) => { setRows(tr); setWarehouses(w); setProducts(p); }).catch(fail);
-  useEffect(() => { reload(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
-
-  const lines = toStockLines(form.lines);
-  const canSave = !!form.from && !!form.to && form.from !== form.to && lines.length > 0;
-  const nameOf = (id: number) => warehouses.find((w) => w.id === id)?.name ?? `#${id}`;
-
-  const save = (e: FormEvent) => {
-    e.preventDefault();
-    api.createTransfer({
-      fromWarehouseId: Number(form.from),
-      toWarehouseId: Number(form.to),
-      deliveredBy: optText(form.deliveredBy),
-      receivedBy: optText(form.receivedBy),
-      issueDate: form.issueDate,
-      lines,
-    })
-      .then(() => {
-        setForm((f) => ({ ...f, deliveredBy: '', receivedBy: '', lines: [emptyLine()] }));
-        reload();
-      })
-      .catch(fail);
-  };
-
-  return (
-    <section>
-      <h1>{t('stock.transfers_title')}</h1>
-      <form className="form" onSubmit={save}>
-        <WarehouseSelect label={t('stock.field_from_warehouse')} value={form.from} warehouses={warehouses}
-          placeholder={t('stock.choose_warehouse')} onChange={(v) => setForm({ ...form, from: v })} />
-        <WarehouseSelect label={t('stock.field_to_warehouse')} value={form.to} warehouses={warehouses}
-          placeholder={t('stock.choose_warehouse')} onChange={(v) => setForm({ ...form, to: v })} />
-        <label>{t('stock.field_delivered_by')}<input value={form.deliveredBy}
-          onChange={(e) => setForm({ ...form, deliveredBy: e.target.value })} /></label>
-        <label>{t('stock.field_received_by')}<input value={form.receivedBy}
-          onChange={(e) => setForm({ ...form, receivedBy: e.target.value })} /></label>
-        <label>{t('stock.field_issue_date')}<input type="date" value={form.issueDate}
-          onChange={(e) => setForm({ ...form, issueDate: e.target.value })} /></label>
-        <div className="form-wide">
-          <LinesEditor lines={form.lines} products={products} onChange={(l) => setForm({ ...form, lines: l })} />
-        </div>
-        <button className="primary" type="submit" disabled={!canSave}>{t('stock.create_transfer')}</button>
-      </form>
-      <div className="table-wrap"><table>
-        <thead>
-          <tr>
-            <th>{t('stock.col_number')}</th>
-            <th>{t('stock.col_date')}</th>
-            <th>{t('stock.col_from')}</th>
-            <th>{t('stock.col_to')}</th>
-            <th>{t('stock.field_delivered_by')}</th>
-            <th>{t('stock.field_received_by')}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={r.id}>
-              <td>{r.number}</td>
-              <td>{r.issueDate}</td>
-              <td>{nameOf(r.fromWarehouseId)}</td>
-              <td>{nameOf(r.toWarehouseId)}</td>
-              <td>{r.deliveredBy ?? '—'}</td>
-              <td>{r.receivedBy ?? '—'}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table></div>
-    </section>
-  );
-}
-
-// ---------- Giden / gelen irsaliyeler ----------
-
-function DeliveriesPage({ direction, onError }: Props & { direction: 'OUT' | 'IN' }) {
-  const { t } = useT();
-  const fail = useFailStock(onError);
-  const isOut = direction === 'OUT';
-  const [rows, setRows] = useState<DeliveryNote[]>([]);
-  const [warehouses, setWarehouses] = useState<Warehouse[]>([]);
-  const [products, setProducts] = useState<Product[]>([]);
-  const [customers, setCustomers] = useState<Customer[]>([]);
-  const [form, setForm] = useState({
-    warehouseId: '', customerId: '', counterparty: '', title: '', shipAddress: '', shipCity: '',
-    shipZip: '', shipState: '', deliveryMethod: 'CARRIER', driverName: '', vehiclePlate: '',
-    issueDate: todayIso(), lines: [emptyLine()],
-  });
-
-  const reload = () => Promise.all([
-    api.deliveryNotes(direction), api.warehouses(), api.products(), isOut ? api.customers() : Promise.resolve([]),
-  ]).then(([n, w, p, c]) => {
-    setRows(n); setWarehouses(w); setProducts(p); setCustomers(c);
-  }).catch(fail);
-  useEffect(() => { reload(); }, [direction]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  const lines = toStockLines(form.lines);
-  const canSave = !!form.warehouseId && lines.length > 0;
-
-  const save = (e: FormEvent) => {
-    e.preventDefault();
-    api.createDeliveryNote({
-      direction,
-      warehouseId: Number(form.warehouseId),
-      customerId: isOut ? optNum(form.customerId) : undefined,
-      counterparty: optText(form.counterparty),
-      title: optText(form.title),
-      shipAddress: optText(form.shipAddress),
-      shipCity: optText(form.shipCity),
-      shipZip: optText(form.shipZip),
-      shipState: optText(form.shipState),
-      deliveryMethod: form.deliveryMethod,
-      driverName: optText(form.driverName),
-      vehiclePlate: optText(form.vehiclePlate),
-      issueDate: form.issueDate,
-      lines,
-    })
-      .then(() => {
-        setForm((f) => ({ ...f, counterparty: '', title: '', shipAddress: '', shipCity: '', shipZip: '',
-          shipState: '', driverName: '', vehiclePlate: '', lines: [emptyLine()] }));
-        reload();
-      })
-      .catch(fail);
-  };
-
-  return (
-    <section>
-      <h1>{t(isOut ? 'stock.deliveries_out_title' : 'stock.deliveries_in_title')}</h1>
-      <form className="form" onSubmit={save}>
-        <WarehouseSelect label={t(isOut ? 'stock.field_ship_from' : 'stock.field_receive_into')}
-          value={form.warehouseId} warehouses={warehouses} placeholder={t('stock.choose_warehouse')}
-          onChange={(v) => setForm({ ...form, warehouseId: v })} />
-        {isOut && (
-          <label>{t('stock.field_customer')}
-            <select value={form.customerId} onChange={(e) => setForm({ ...form, customerId: e.target.value })}>
-              <option value="">{t('stock.choose_customer')}</option>
-              {customers.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-            </select>
-          </label>
-        )}
-        <label>{t(isOut ? 'stock.field_counterparty_out' : 'stock.field_counterparty_in')}
-          <input value={form.counterparty} onChange={(e) => setForm({ ...form, counterparty: e.target.value })} />
-        </label>
-        <label>{t('stock.field_title')}<input value={form.title}
-          onChange={(e) => setForm({ ...form, title: e.target.value })} /></label>
-        <label>{t('stock.field_ship_address')}<input value={form.shipAddress}
-          onChange={(e) => setForm({ ...form, shipAddress: e.target.value })} /></label>
-        <label>{t('stock.field_city')}<input value={form.shipCity}
-          onChange={(e) => setForm({ ...form, shipCity: e.target.value })} /></label>
-        <label>{t('stock.field_zip')}<input value={form.shipZip}
-          onChange={(e) => setForm({ ...form, shipZip: e.target.value })} /></label>
-        <label>{t('stock.field_state')}<input maxLength={2} value={form.shipState}
-          onChange={(e) => setForm({ ...form, shipState: e.target.value })} /></label>
-        <label>{t('stock.field_delivery_method')}
-          <select value={form.deliveryMethod} onChange={(e) => setForm({ ...form, deliveryMethod: e.target.value })}>
-            {METHODS.map((m) => <option key={m} value={m}>{t(`stock.method_${m.toLowerCase()}`)}</option>)}
-          </select>
-        </label>
-        <label>{t('stock.field_driver')}<input value={form.driverName}
-          onChange={(e) => setForm({ ...form, driverName: e.target.value })} /></label>
-        <label>{t('stock.field_vehicle_plate')}<input value={form.vehiclePlate}
-          onChange={(e) => setForm({ ...form, vehiclePlate: e.target.value })} /></label>
-        <label>{t('stock.field_issue_date')}<input type="date" value={form.issueDate}
-          onChange={(e) => setForm({ ...form, issueDate: e.target.value })} /></label>
-        <div className="form-wide">
-          <LinesEditor lines={form.lines} products={products} onChange={(l) => setForm({ ...form, lines: l })} />
-        </div>
-        <button className="primary" type="submit" disabled={!canSave}>
-          {t(isOut ? 'stock.create_delivery_out' : 'stock.create_delivery_in')}
-        </button>
-      </form>
-      <div className="table-wrap"><table>
-        <thead>
-          <tr>
-            <th>{t('stock.col_number')}</th>
-            <th>{t('stock.col_date')}</th>
-            <th>{t(isOut ? 'stock.field_counterparty_out' : 'stock.field_counterparty_in')}</th>
-            <th>{t('stock.field_delivery_method')}</th>
-            <th>{t('stock.field_driver')}</th>
-            <th>{t('stock.field_vehicle_plate')}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((n) => (
-            <tr key={n.id}>
-              <td>{n.number}</td>
-              <td>{n.issueDate}</td>
-              <td>{n.counterparty ?? '—'}</td>
-              <td>{t(`stock.method_${n.deliveryMethod.toLowerCase()}`)}</td>
-              <td>{n.driverName ?? '—'}</td>
-              <td>{n.vehiclePlate ?? '—'}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table></div>
-    </section>
-  );
-}
 
 // ---------- Fiyat listeleri ----------
 

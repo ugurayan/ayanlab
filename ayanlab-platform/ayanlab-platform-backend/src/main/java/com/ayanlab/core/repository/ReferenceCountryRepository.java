@@ -7,6 +7,12 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+/**
+ * Database access for the country list. Lists the active countries by name.
+ *
+ * @createdDate 2026-11-26
+ * @updateDate 2026-11-26
+ */
 public interface ReferenceCountryRepository extends JpaRepository<ReferenceCountry, UUID> {
 
     Optional<ReferenceCountry> findByAlpha2Code(String alpha2Code);

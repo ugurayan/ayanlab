@@ -10,13 +10,28 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.Objects;
 
+/**
+ * Reads catalog files from a location pattern and merges them into one catalog.
+ *
+ * Files are read in name order so the merge result is predictable. Used by the publisher and
+ * by tests that check the catalog files.
+ *
+ * @createdDate 2026-11-18
+ * @updateDate 2026-11-18
+ */
 public final class AuthorizationCatalogs {
 
     public static final String DEFAULT_LOCATION = "classpath:authz/*.json";
 
     private AuthorizationCatalogs() {}
 
-    /** Reads every file matching {@code locationPattern} (sorted by name) and merges them into one catalog. */
+    /**
+     * Reads every file matching the pattern (for example classpath:authz/*.json), sorted by
+     * file name, and merges them. Throws IOException when nothing matches.
+     *
+     * @createdDate 2026-11-18
+     * @updateDate 2026-11-18
+     */
     public static AppAuthorizationCatalog load(String locationPattern, ObjectMapper objectMapper) throws IOException {
         Resource[] resources = new PathMatchingResourcePatternResolver().getResources(locationPattern);
         if (resources.length == 0) {

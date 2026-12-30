@@ -16,6 +16,13 @@ import java.util.UUID;
     uniqueConstraints = @UniqueConstraint(columnNames = {"appId", "code"}),
     indexes = @Index(name = "idx_policy_group_app", columnList = "appId")
 )
+/**
+ * A named set of permissions for an app (for example "Sales reader"). Roles and profiles get policy groups.
+ * Changing a group bumps the app's authorization version.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-18
+ */
 @Getter
 @Setter
 @NoArgsConstructor

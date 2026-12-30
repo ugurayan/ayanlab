@@ -8,9 +8,15 @@ import java.util.UUID;
 
 import com.ayanlab.core.provider.AppSecurityContext;
 /**
- * Helpers for row-level scope checks in app services.
- * When no scopes are configured for an authenticated principal, org-wide access is assumed.
- * Without a security context nothing is accessible.
+ * Helpers for row-level access: which resources (for example branches or projects) the current
+ * caller may see.
+ *
+ * Rule: if the caller has no resource scopes, they have organisation-wide access. If the token
+ * lists scopes, only the listed resource ids are accessible. With no security context, nothing is
+ * accessible. Services use canAccess() to filter lists and to guard single records.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-25
  */
 public final class AuthorizationScopeSupport {
 

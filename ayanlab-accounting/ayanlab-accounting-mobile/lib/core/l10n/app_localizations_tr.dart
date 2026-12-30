@@ -2669,4 +2669,39 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get gsSaveChanges => 'Değişiklikleri kaydet';
+
+  @override
+  String get gsSignUp => 'Kaydol';
+
+  @override
+  String get gsStepAccount => 'Kullanıcı kaydı';
+
+  @override
+  String get gsStepOrgV => 'Kuruluş seçimi';
+
+  @override
+  String get gsStepCompanyV => 'Şirket adı';
+
+  @override
+  String get gsStepAgreementsV => 'Sözleşmeler';
+
+  @override
+  String get gsWizardSub => 'Dört kısa adım. Çıkarsanız cevaplarınız saklanır.';
+
+  @override
+  String get gsAccountSub =>
+      'Adınız, iletişim bilgileriniz ve bir şifre. E-posta ve telefonu doğrulamak için kod göndeririz.';
+
+  @override
+  String gsAccountDone(String email) {
+    return '$email için hesap oluşturuldu.';
+  }
+
+  @override
+  String get gsCompanyJoinSub =>
+      'Bu kuruluşa katılıyorsunuz. Şirket bilgilerini yöneticisi yönetir.';
+
+  @override
+  String get gsBrandTagline =>
+      'ABD\'deki küçük işletmeler için muhasebe ve stok';
 }

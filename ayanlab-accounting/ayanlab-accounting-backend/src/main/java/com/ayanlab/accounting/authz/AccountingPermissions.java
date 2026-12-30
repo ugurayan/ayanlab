@@ -42,12 +42,62 @@ public final class AccountingPermissions {
                 action = "read";
             }
             case "stock" -> {
-                resource = "stock";
-                action = switch (method) {
-                    case "GET" -> "read";
-                    case "POST" -> "create";
-                    default -> null;
-                };
+                // Stok sayımı: GET okuma, POST kayıt (accounting:stock_counts:*)
+                if (seg.length >= 2 && "counts".equals(seg[1])) {
+                    String countAction = "GET".equals(method) ? "read" : "POST".equals(method) ? "create" : null;
+                    return countAction == null ? null : APP + ":stock_counts:" + countAction;
+                }
+                // Depolar arası transfer: onay/ret/düzeltme/tamamlama ayrı yetkilerdir (accounting:stock_transfers:*)
+                if (seg.length >= 2 && "delivery-notes".equals(seg[1])) {
+                    // İrsaliye onay akışı: yetkiler accounting:stock_deliveries:* altındadır
+                    resource = "stock_deliveries";
+                    if ("GET".equals(method)) {
+                        resource = "stock";
+                        action = "read";
+                    } else if ("POST".equals(method) && seg.length == 2) {
+                        action = "create";
+                    } else if ("PUT".equals(method) && seg.length == 3) {
+                        action = "update";
+                    } else if ("POST".equals(method) && seg.length == 4) {
+                        action = switch (last) {
+                            case "approve", "reject", "request-changes" -> "approve";
+                            case "complete" -> "manage";
+                            default -> null;
+                        };
+                    } else {
+                        return null;
+                    }
+                } else if (seg.length >= 3 && "transfers".equals(seg[1])) {
+                    resource = "stock_transfers";
+                    if ("GET".equals(method)) {
+                        resource = "stock";
+                        action = "read";
+                    } else if ("POST".equals(method) && seg.length == 4) {
+                        action = switch (last) {
+                            case "approve", "reject", "request-changes" -> "approve";
+                            case "complete" -> "manage";
+                            default -> null;
+                        };
+                    } else if ("PUT".equals(method) && seg.length == 3) {
+                        action = "update";
+                    } else {
+                        return null;
+                    }
+                } else if (seg.length == 2 && "transfers".equals(seg[1]) && "POST".equals(method)) {
+                    resource = "stock_transfers";
+                    action = "create";
+                } else if (seg.length == 2 && "transfers".equals(seg[1]) && "GET".equals(method)) {
+                    resource = "stock";
+                    action = "read";
+                } else {
+                    resource = "stock";
+                    action = switch (method) {
+                        case "GET" -> "read";
+                        case "POST" -> "create";
+                        case "PUT" -> "update";
+                        default -> null;
+                    };
+                }
             }
             case "invoices" -> {
                 if ("POST".equals(method) && seg.length == 3 && "payments".equals(last)) {
@@ -85,8 +135,23 @@ public final class AccountingPermissions {
                     default -> null;
                 };
             }
-            case "customers", "products", "document-templates", "cash-accounts" -> {
+            case "suppliers", "employees", "expenses", "checks" -> {
                 resource = root;
+                action = switch (method) {
+                    case "GET" -> "read";
+                    case "POST" -> ("payments".equals(last) || "settle".equals(last)) ? "manage" : "create";
+                    case "PUT" -> "update";
+                    case "DELETE" -> "delete";
+                    default -> null;
+                };
+            }
+            case "customers", "products", "document-templates", "cash-accounts" -> {
+                // permission segments allow only [a-z0-9_]: URL "document-templates" -> resource "document_templates"
+                resource = root.replace('-', '_');
+                // /cash-accounts/{id}/transactions: kasa/banka hareketleri ayrı yetkidir
+                if ("cash-accounts".equals(root) && seg.length >= 3 && "transactions".equals(seg[2])) {
+                    resource = "cash_transactions";
+                }
                 action = switch (method) {
                     case "GET" -> "read";
                     case "POST" -> "create";

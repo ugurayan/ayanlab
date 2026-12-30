@@ -15,10 +15,17 @@ import java.time.Instant;
 import java.util.UUID;
 
 /**
- * Application-assigned UUID ids (see {@link com.ayanlab.core.util.IdGenerator}).
- * Implements {@link Persistable} so Spring Data uses {@code persist()} for new rows
- * instead of {@code merge()} when the id is pre-set — merge-with-assigned-id caused
- * {@code Cannot invoke "Object.hashCode()" because "pk" is null} on signup/register.
+ * Common base class of all database entities.
+ *
+ * Fields: id (UUID, assigned by the application), createdAt, updatedAt, createdBy, updatedBy, isActive (soft
+ * delete flag), and approvedBy and approvedAt (for records that need approval). Audit fields are filled by
+ * BaseMapper and by JPA auditing.
+ * Why: every table gets the same audit trail and soft-delete flag without repeating the fields.
+ * Note: it implements Spring Data's Persistable, so new rows are inserted with persist() even when the id
+ * is already set. markNew() marks an entity as new before it is saved.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-12-12
  */
 @MappedSuperclass
 @EntityListeners(AuditingEntityListener.class)

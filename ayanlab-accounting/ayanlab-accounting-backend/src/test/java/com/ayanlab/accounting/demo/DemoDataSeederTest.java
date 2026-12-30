@@ -65,7 +65,7 @@ class DemoDataSeederTest {
         Product kit = products.findBySku("HW-KIT-01").orElseThrow();
         assertThat(warehouses.findAll()).hasSize(2);
         assertThat(deliveryNotes.findAll()).hasSize(2);
-        assertThat(transfers.findAll()).hasSize(1);
+        assertThat(transfers.findAll()).hasSize(2);
         assertThat(priceLists.findAll()).hasSize(1);
         assertThat(stock.onHand(kit.getId())).isEqualByComparingTo(new BigDecimal("26"));
 

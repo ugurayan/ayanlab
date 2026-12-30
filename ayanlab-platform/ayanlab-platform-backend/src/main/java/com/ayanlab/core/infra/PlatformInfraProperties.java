@@ -5,6 +5,16 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 
 import java.time.Duration;
 
+/**
+ * Settings for the infrastructure adapters (prefix ayanlabs.infra):
+ * cache (Redis on or off, key prefix, default TTL), OTP (code length, rate limit of 5 requests per 15
+ * minutes, challenge lifetime 10 minutes, whether to log the code when no SMS or email could be sent,
+ * which is for development only), FCM push (enabled, project, credentials) and uploads (EXIF stripping,
+ * default folder).
+ *
+ * @createdDate 2026-12-12
+ * @updateDate 2026-12-12
+ */
 @Data
 @ConfigurationProperties(prefix = "ayanlabs.infra")
 public class PlatformInfraProperties {

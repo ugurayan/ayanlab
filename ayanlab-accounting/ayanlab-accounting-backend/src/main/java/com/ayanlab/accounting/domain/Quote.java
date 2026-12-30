@@ -72,6 +72,18 @@ public class Quote {
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal total = BigDecimal.ZERO;
 
+    /** Belge para birimi (ISO 4217). Tutarlar bu para biriminde saklanır. */
+    @Column(name = "currency_code", nullable = false, length = 3)
+    private String currencyCode = "USD";
+
+    /** 1 birim belge para biriminin USD karşılığı. USD tekliflerde 1. */
+    @Column(name = "exchange_rate", nullable = false, precision = 12, scale = 6)
+    private BigDecimal exchangeRate = BigDecimal.ONE;
+
+    /** Toplamın USD karşılığı (raporlama için). */
+    @Column(name = "total_usd", nullable = false, precision = 12, scale = 2)
+    private BigDecimal totalUsd = BigDecimal.ZERO;
+
     @Column(name = "invoice_id")
     private Long invoiceId;
 

@@ -20,6 +20,13 @@ import java.util.UUID;
                 @Index(name = "IX_UserOauthIdentity_userId", columnList = "userId")
         }
 )
+/**
+ * The link between a user and an account at a social provider (provider and the provider's user id), with
+ * the email, display name and picture last seen. Used to recognise returning users on social sign-in.
+ *
+ * @createdDate 2026-12-12
+ * @updateDate 2026-12-12
+ */
 @Getter
 @Setter
 @NoArgsConstructor

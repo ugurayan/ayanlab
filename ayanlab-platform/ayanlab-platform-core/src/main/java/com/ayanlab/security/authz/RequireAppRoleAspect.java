@@ -10,7 +10,16 @@ import org.springframework.stereotype.Component;
 
 import java.util.Arrays;
 
-/** Enforces {@link RequireAppRole}; prefer {@code @RequirePermission} for new endpoints. */
+/**
+ * Aspect (AOP interceptor) that enforces @RequireAppRole before the annotated method runs.
+ *
+ * How: the caller must have at least one of the listed roles, otherwise ForbiddenException is thrown.
+ * Calls without an authenticated context are rejected. Super admins pass, because hasRole() accepts
+ * them. Prefer @RequirePermission for new endpoints, because permissions are finer-grained.
+ *
+ * @createdDate 2026-11-18
+ * @updateDate 2026-11-18
+ */
 @Aspect
 @Component
 public class RequireAppRoleAspect {

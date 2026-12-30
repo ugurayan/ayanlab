@@ -13,6 +13,12 @@ import lombok.*;
     uniqueConstraints = @UniqueConstraint(name = "UK_BankRoutingInstitution_routingNumber", columnNames = "routingNumber"),
     indexes = @Index(name = "idx_bank_routing_institution_routing", columnList = "routingNumber")
 )
+/**
+ * Reference data: a routing number and the name of its institution.
+ *
+ * @createdDate 2026-11-26
+ * @updateDate 2026-11-26
+ */
 @Getter
 @Setter
 @NoArgsConstructor

@@ -29,6 +29,16 @@ import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
+/**
+ * Starts and lists subscriptions for users and organisations, and lists the plan catalog for an app.
+ * What: a subscription links a user or organisation to a plan and a price, and has a status and a period.
+ * How: listCatalog needs an app id. startUserSubscription and startOrganizationSubscription pick the price with
+ * SubscriptionBillingSupport and create the subscription with its first period.
+ * Access: this class does no app-scope check (see the security note in its controllers).
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-25
+ */
 @Service
 @RequiredArgsConstructor
 public class SubscriptionService implements ISubscriptionService {

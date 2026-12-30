@@ -6,6 +6,13 @@ import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
 
+/**
+ * Sends plain text email through Spring's JavaMailSender.
+ * The sender address is the configured mail username, when one is set.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-11-18
+ */
 @Service
 @RequiredArgsConstructor
 public class SpringMailService implements IMailService {

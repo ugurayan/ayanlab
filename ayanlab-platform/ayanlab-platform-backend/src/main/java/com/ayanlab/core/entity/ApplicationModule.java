@@ -10,6 +10,12 @@ import java.util.UUID;
         name = "ApplicationModule",
         schema = "core",
        uniqueConstraints = @UniqueConstraint(columnNames = {"appId", "moduleId"}))
+/**
+ * Links an application to a module it uses (for example app CRM uses module Contacts).
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-11-18
+ */
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class ApplicationModule extends BaseEntity {
 

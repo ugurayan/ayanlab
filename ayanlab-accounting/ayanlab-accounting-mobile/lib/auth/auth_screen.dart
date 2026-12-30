@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../onboarding/vertical_steps.dart';
+
 import '../core/i18n/l10n_context.dart';
 import '../core/l10n/app_localizations.dart';
 import 'auth_validation.dart';
@@ -50,9 +52,51 @@ class _AuthScreenState extends State<AuthScreen> {
     }
   }
 
+  /// Sign-up is the first step of the four-step page; the other three open after the account exists.
+  Widget _signupPage(AppLocalizations l) {
+    return Scaffold(
+      appBar: AppBar(title: const WizardBrand()),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: EdgeInsets.fromLTRB(16, 8, 16, 24 + MediaQuery.of(context).viewInsets.bottom),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 560),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (_notice != null) _Banner(text: _notice!, error: false),
+                  if (_error != null) _Banner(text: _error!, error: true),
+                  WizardCard(
+                    child: VerticalSteps(
+                      current: 0,
+                      steps: [
+                        VStep(title: l.gsStepAccount),
+                        VStep(title: l.gsStepOrgV),
+                        VStep(title: l.gsStepCompanyV),
+                        VStep(title: l.gsStepAgreementsV),
+                      ],
+                      body: _modeBody(l),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  TextButton(
+                    onPressed: () => _go(AuthMode.login),
+                    child: Text(l.authHaveAccount),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
+    if (_mode == AuthMode.signup) return _signupPage(l);
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final reduce = MediaQuery.of(context).disableAnimations;
@@ -486,11 +530,10 @@ class _SignupFormState extends State<_SignupForm> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          l.authSignupTitle,
-          style: Theme.of(context).textTheme.headlineSmall,
+          l.gsAccountSub,
+          style: TextStyle(fontSize: 13.5, color: scheme.onSurfaceVariant),
         ),
         const SizedBox(height: 4),
-        Text(l.authSignupSub),
         const SizedBox(height: 16),
         Row(
           children: [
@@ -562,24 +605,13 @@ class _SignupFormState extends State<_SignupForm> {
               ? l.authPasswordMismatch
               : null,
         ),
-        const SizedBox(height: 20),
-        FilledButton(
-          onPressed: widget.busy || !_valid ? null : _submit,
-          child: Text(l.authCreateAccount),
+        WizardFooter(
+          backLabel: l.gsBack,
+          onBack: () => widget.onGo(AuthMode.login),
+          nextLabel: l.gsContinue,
+          onNext: _valid ? _submit : null,
+          busy: widget.busy,
         ),
-        TextButton(
-          onPressed: () => widget.onGo(AuthMode.login),
-          child: Text(l.authHaveAccount),
-        ),
-        if (!_valid)
-          Padding(
-            padding: const EdgeInsets.only(top: 4),
-            child: Text(
-              l.authPasswordRules,
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant),
-            ),
-          ),
       ],
     );
   }

@@ -4,7 +4,12 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Device push delivery (FCM / APNs). SMS/email stay on {@link NotificationPort}.
+ * Port for device push notifications (FCM for Android, APNs for Apple devices).
+ * SMS and email stay on NotificationPort. A push goes to one device token; data carries extra
+ * key/value pairs that the app can read when it opens the message.
+ *
+ * @createdDate 2026-12-12
+ * @updateDate 2026-12-12
  */
 public interface PushPort {
 

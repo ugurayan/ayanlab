@@ -10,6 +10,12 @@ import java.util.UUID;
         name = "ApplicationOrganization",
         schema = "core",
        uniqueConstraints = @UniqueConstraint(columnNames = {"appId", "orgId"}))
+/**
+ * Links an application to an organisation, so the organisation can use that app.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-11-18
+ */
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class ApplicationOrganization extends BaseEntity {
 

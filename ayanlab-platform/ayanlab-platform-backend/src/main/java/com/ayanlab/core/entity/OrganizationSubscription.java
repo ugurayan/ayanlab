@@ -14,6 +14,13 @@ import java.util.UUID;
     schema = "core",
     indexes = @Index(name = "idx_org_sub_org_app", columnList = "organizationId,appId")
 )
+/**
+ * The subscription of an organisation to a plan of an app: plan and price, status, start, current period,
+ * trial end, cancellation time and the id from the payment provider.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-11-25
+ */
 @Getter
 @Setter
 @NoArgsConstructor

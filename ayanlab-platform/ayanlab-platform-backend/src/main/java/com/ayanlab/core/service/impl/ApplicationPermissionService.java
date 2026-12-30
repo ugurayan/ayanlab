@@ -15,6 +15,14 @@ import java.util.UUID;
 
 import static com.ayanlab.core.mapping.BaseMapper.map;
 
+/**
+ * Service for permissions declared by an application.
+ * Business logic for permissions declared by an application: create, update, delete (soft and hard), set active, and find or list. Controllers call this class, and it calls the repository for the data. Validation errors use CoreException.
+ * Access: each endpoint is protected by a permission annotation in the controller. This class does no further app-scope check.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-25
+ */
 @Service
 @RequiredArgsConstructor
 public class ApplicationPermissionService implements IApplicationPermissionService {

@@ -31,9 +31,11 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Inserts idempotent demo rows for JPA entities not covered by {@link DefaultDataLoader}
- * (modules, organizations, join tables, templates, SMS log, USER role permissions).
- * Runs after {@link DefaultDataLoader} so apps/users from default-data.json exist.
+ * Startup order: Spring runs the CommandLineRunner beans in @Order sequence when the app starts. Each loader is idempotent, so a restart does not duplicate data. This loader is step 20. Creates demo users, profiles, roles, permissions and user types for sign-in testing. Controlled by platform.db.load-demo-data, which defaults to true.
+ * SECURITY NOTE: with the default, demo accounts are created in every environment. Set platform.db.load-demo-data=false in production.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-11-25
  */
 @AuthSeedSurface
 @Component

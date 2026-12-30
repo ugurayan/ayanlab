@@ -11,6 +11,14 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+/**
+ * Builds the OpenAPI (Swagger) description of the API: title from the application name, version,
+ * and a bearer (JWT) security scheme, so "Authorize" in Swagger UI accepts the access token from login.
+ * The contact details in this file are placeholders and should be updated.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-11-18
+ */
 @Configuration
 public class OpenApiConfig {
 

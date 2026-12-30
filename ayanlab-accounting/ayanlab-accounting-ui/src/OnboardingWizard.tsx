@@ -1,21 +1,26 @@
-import { useEffect, useRef, useState, type Dispatch, type FormEvent, type ReactNode, type SetStateAction } from 'react';
-import { APP_ID, getSession } from './auth';
+import { useEffect, useRef, useState, type Dispatch, type ReactNode, type SetStateAction, type SyntheticEvent } from 'react';
+import { APP_ID, getSession, login, LoginError, Session, signup } from './auth';
+import { checkPassword, isStrongPassword, isValidName } from './authValidation';
+import { Icon } from './Icon';
+import { LanguageSelect } from './i18n/LanguageSelect';
 import { useT } from './i18n/locale';
 import { US_STATES } from './usStates';
 import { formatUsPhone, isValidEmail, isValidUsPhone, phoneDigits } from './authValidation';
 import { LEGAL_LINKS } from './legal';
 import {
-  CompanyProfile, CompanyProfileInput, ENTITY_TYPES, EntityType, FoundOrg, OrgStatus, onboardingApi,
+  checkAvailability, CompanyProfile, CompanyProfileInput, ENTITY_TYPES, EntityType, FoundOrg, OrgStatus, onboardingApi,
+  sendVerificationCodesQuietly,
 } from './platform';
 
 /**
- * Sign-up wizard, shown until the agreements are accepted:
- *   1. Organisation: join an approved organisation, or create a new one.
- *   2. Company: legal details (create path only).
- *   3. Agreements: the five acceptances.
+ * Sign-up wizard, one page with four steps stacked top to bottom:
+ *   1. User registration: name, email, mobile, password (the account is created when this step is left).
+ *   2. Organisation: join an approved organisation, or create a new one.
+ *   3. Company: legal details on the create path; the chosen company on the join path.
+ *   4. Agreements: the five acceptances; Sign up writes the organisation and opens the profile page.
  *
- * Nothing about the organisation is written to the platform until the last step is submitted. Until then the
- * answers are kept in this browser (localStorage), so a reload resumes where the user stopped.
+ * Nothing about the organisation is written to the platform until Sign up. Until then the answers are kept in
+ * this browser (localStorage, never the password), so a reload resumes where the user stopped.
  */
 
 export type Form = {
@@ -183,14 +188,14 @@ export function AgreementFields({ agree, setAgree }: { agree: Agreements; setAgr
   );
 }
 
-type Step = 'org' | 'company' | 'agreements';
+type Step = 'account' | 'org' | 'company' | 'agreements';
 type Path = 'create' | 'join' | null;
 type JoinOrg = { id: string; name: string };
 type Draft = { step: Step; path: Path; joinOrg: JoinOrg | null; form: Form; agree: Agreements };
 
-const STEP_ORDER: Step[] = ['org', 'company', 'agreements'];
+const STEP_ORDER: Step[] = ['account', 'org', 'company', 'agreements'];
 
-/** The answers are kept per signed-in user in this browser until the last step is submitted. */
+/** The answers are kept per signed-in user in this browser until the last step is submitted. Passwords never are. */
 function draftKey(): string {
   return `accounting.onboarding.draft.${(getSession()?.email ?? 'anonymous').toLowerCase()}`;
 }
@@ -198,7 +203,9 @@ function draftKey(): string {
 function readDraft(): Draft | null {
   try {
     const raw = localStorage.getItem(draftKey());
-    return raw ? (JSON.parse(raw) as Draft) : null;
+    const d = raw ? (JSON.parse(raw) as Draft) : null;
+    // A draft saved on the account step belongs to an anonymous visit; once signed in the next step is the organisation.
+    return d && d.step === 'account' ? { ...d, step: 'org' } : d;
   } catch {
     return null;
   }
@@ -220,6 +227,7 @@ function clearDraft() {
   }
 }
 
+/** Signed-in entry: the account exists, the wizard resumes at the organisation step. */
 export function OnboardingWizard({ onDone, onLogout }: { onDone: () => void; onLogout: () => void }) {
   const { t } = useT();
   const [statuses, setStatuses] = useState<OrgStatus[] | null>(null);
@@ -235,10 +243,27 @@ export function OnboardingWizard({ onDone, onLogout }: { onDone: () => void; onL
 
   if (loadError) return <div className="wiz-shell"><div className="login-error" role="alert">{loadError}</div></div>;
   if (!statuses) return <div className="wiz-shell"><p className="login-sub">{t('login.loading_permissions')}</p></div>;
-  return <WizardFlow initial={statuses} onDone={onDone} onLogout={onLogout} />;
+  return <WizardFlow signedIn initial={statuses} onDone={onDone} onLogout={onLogout} />;
 }
 
-function WizardFlow({ initial, onDone, onLogout }: { initial: OrgStatus[]; onDone: () => void; onLogout: () => void }) {
+/** Signed-out entry from the sign-in screen: starts at the account step. */
+export function SignupWizard({ onSignedIn, onCancel }: { onSignedIn: (s: Session) => void; onCancel: () => void }) {
+  return <WizardFlow signedIn={false} initial={[]} onAccountCreated={onSignedIn} onCancel={onCancel} onDone={() => undefined} onLogout={onCancel} />;
+}
+
+/**
+ * One page, four steps stacked top to bottom:
+ *   1. Account   2. Organisation   3. Company   4. Agreements
+ * Finished steps fold into a one-line summary, the current step opens below them, later steps wait greyed out.
+ * Back and Continue are always shown; the last step's button is Sign up and opens the profile page.
+ *
+ * The platform only searches organisations for a signed-in user, so the account is created when step 1 is left.
+ * The organisation, company profile and agreements are written together by Sign up.
+ */
+function WizardFlow({ signedIn, initial, onDone, onLogout, onAccountCreated, onCancel }: {
+  signedIn: boolean; initial: OrgStatus[]; onDone: () => void; onLogout: () => void;
+  onAccountCreated?: (s: Session) => void; onCancel?: () => void;
+}) {
   const { t } = useT();
   const admin = initial.find((s) => s.role === 'ORGANIZATION_ADMIN') ?? null;
   const adminOrgId = admin?.orgId ?? null;
@@ -246,8 +271,9 @@ function WizardFlow({ initial, onDone, onLogout }: { initial: OrgStatus[]; onDon
   const adminIncomplete = adminOrgId !== null && !admin?.profileComplete;
   const approved = admin?.verificationStatus === 'APPROVED';
 
-  const [initialDraft] = useState<Draft | null>(() => (adminIncomplete ? null : readDraft()));
+  const [initialDraft] = useState<Draft | null>(() => (!signedIn || adminIncomplete ? null : readDraft()));
   const [step, setStep] = useState<Step>(() => {
+    if (!signedIn) return 'account';
     if (adminIncomplete) return 'company';
     if (initialDraft) return initialDraft.step;
     return initial.length > 0 ? 'agreements' : 'org';
@@ -255,9 +281,14 @@ function WizardFlow({ initial, onDone, onLogout }: { initial: OrgStatus[]; onDon
   const [path, setPath] = useState<Path>(() => {
     if (adminIncomplete) return 'create';
     if (initialDraft) return initialDraft.path;
+    if (initial.length > 0) return 'join';
     return null;
   });
-  const [joinOrg, setJoinOrg] = useState<JoinOrg | null>(initialDraft?.joinOrg ?? null);
+  const [joinOrg, setJoinOrg] = useState<JoinOrg | null>(() => {
+    if (initialDraft?.joinOrg) return initialDraft.joinOrg;
+    const linked = initial[0];
+    return linked && !adminIncomplete ? { id: linked.orgId, name: linked.orgName ?? '' } : null;
+  });
   const [form, setForm] = useState<Form>(initialDraft?.form ?? emptyForm);
   const [agree, setAgree] = useState<Agreements>(initialDraft?.agree ?? noAgreements);
   const [touched, setTouched] = useState(false);
@@ -268,15 +299,16 @@ function WizardFlow({ initial, onDone, onLogout }: { initial: OrgStatus[]; onDon
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<FoundOrg[] | null>(null);
   const finished = useRef(false);
+  const activeRef = useRef<HTMLLIElement>(null);
+  const account = useAccountStep();
 
-  // Keep the answers in this browser on every change, so a reload does not lose them.
+  // Keep the answers in this browser on every change (signed in only), so a reload does not lose them.
   useEffect(() => {
-    if (finished.current) return;
+    if (!signedIn || finished.current) return;
     writeDraft({ step, path, joinOrg, form, agree });
-  }, [step, path, joinOrg, form, agree]);
+  }, [signedIn, step, path, joinOrg, form, agree]);
 
-  // For an organisation the user administers: load the saved company details. The final submit saves the
-  // profile again, which also records the agreements on the admin's link, so the form must hold the saved values.
+  // For an organisation the user administers: load the saved company details.
   useEffect(() => {
     if (!adminOrgId) return;
     let alive = true;
@@ -286,15 +318,21 @@ function WizardFlow({ initial, onDone, onLogout }: { initial: OrgStatus[]; onDon
     return () => { alive = false; };
   }, [adminOrgId, t]);
 
-  const errors: FormErrors = touched ? step1Errors(form, t) : {};
+  // The opened step scrolls into view, so the page reads top to bottom as the user moves on.
+  useEffect(() => {
+    activeRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, [step]);
 
-  // Moves to another step and remembers the direction, so the new step slides in from the side it belongs to.
+  const errors: FormErrors = touched ? step1Errors(form, t) : {};
+  const at = STEP_ORDER.indexOf(step);
+
   function goTo(next: Step) {
-    setDir(STEP_ORDER.indexOf(next) >= STEP_ORDER.indexOf(step) ? 'fwd' : 'back');
+    setError(null);
+    setDir(STEP_ORDER.indexOf(next) >= at ? 'fwd' : 'back');
     setStep(next);
   }
 
-  async function search(e: FormEvent) {
+  async function search(e: SyntheticEvent) {
     e.preventDefault();
     const q = query.trim();
     if (!q) return;
@@ -308,18 +346,25 @@ function WizardFlow({ initial, onDone, onLogout }: { initial: OrgStatus[]; onDon
     }
   }
 
-  function companyNext(e: FormEvent) {
-    e.preventDefault();
-    setTouched(true);
-    if (Object.keys(step1Errors(form, t)).length === 0) goTo('agreements');
+  /** Step 1 → creates the account and signs in; the signed-in wizard then opens at step 2. */
+  async function createAccount() {
+    if (!account.valid || busy) return;
+    setBusy(true); setError(null);
+    try {
+      const session = await account.submit();
+      onAccountCreated?.(session);
+    } catch (err) {
+      setError(err instanceof LoginError || err instanceof Error ? err.message : t('common.unexpected_error'));
+    } finally {
+      setBusy(false);
+    }
   }
 
   /**
-   * The only step that writes to the platform. Re-reads the server state first, so a retry after a failure
-   * does not create the organisation or the join request twice.
+   * Sign up: the only step that writes the organisation. Re-reads the server state first, so a retry after a
+   * failure does not create the organisation or the join request twice.
    */
-  async function finish(e: FormEvent) {
-    e.preventDefault();
+  async function finish() {
     if (!isAllAgreed(agree) || busy) return;
     setBusy(true); setError(null);
     try {
@@ -329,11 +374,9 @@ function WizardFlow({ initial, onDone, onLogout }: { initial: OrgStatus[]; onDon
         const orgId = existingAdmin?.orgId ?? (await onboardingApi.createOrganization({ name: form.legalName.trim(), appId: APP_ID })).id;
         await onboardingApi.saveProfile(orgId, toProfileInput(form, agree));
       } else if (existingAdmin) {
-        // Saving the profile also records the agreements on the admin's link.
         await onboardingApi.saveProfile(existingAdmin.orgId, toProfileInput(form, agree));
       }
       // The join request carries the agreements, so they are stored on the link to the organisation.
-      // A request that is still waiting may be sent again to record them; any other existing link is left alone.
       if (path === 'join' && joinOrg) {
         const link = current.find((s) => s.orgId === joinOrg.id);
         if (!link || (!link.agreementsAccepted && (link.membershipStatus === 'REQUESTED' || link.membershipStatus === 'ACTIVE'))) {
@@ -358,119 +401,258 @@ function WizardFlow({ initial, onDone, onLogout }: { initial: OrgStatus[]; onDon
   }
 
   const orgReady = path === 'create' || (path === 'join' && joinOrg !== null);
-  const backFromAgreements = path === 'create' ? 'company' : 'org';
+
+  // What each step's Continue does, and whether it may be pressed.
+  function next() {
+    if (step === 'account') {
+      if (signedIn) goTo('org'); else void createAccount();
+    } else if (step === 'org') {
+      if (orgReady) goTo('company');
+    } else if (step === 'company') {
+      if (path === 'join') { goTo('agreements'); return; }
+      setTouched(true);
+      if (Object.keys(step1Errors(form, t)).length === 0) goTo('agreements');
+    } else {
+      void finish();
+    }
+  }
+  function back() {
+    if (step === 'account') { if (!signedIn) onCancel?.(); return; }
+    goTo(STEP_ORDER[at - 1]);
+  }
+  const canNext = step === 'account' ? (signedIn || account.valid)
+    : step === 'org' ? orgReady
+    : step === 'company' ? (path === 'join' || profileReady)
+    : isAllAgreed(agree);
+  const backDisabled = busy || (step === 'account' && signedIn);
+  const nextLabel = step === 'agreements' ? t('gs.sign_up') : t('gs.continue');
+
+  const labels: Record<Step, string> = {
+    account: t('gs.step_account'), org: t('gs.step_org_v'), company: t('gs.step_company_v'), agreements: t('gs.step_agreements_v'),
+  };
+  const summaries: Record<Step, string> = {
+    account: signedIn ? (getSession()?.email ?? '') : account.f.email,
+    org: path === 'create' ? t('gs.org_create_title') : joinOrg?.name ?? '',
+    company: path === 'join' ? (joinOrg?.name ?? '') : form.legalName,
+    agreements: '',
+  };
 
   return (
     <div className="wiz-shell">
-      <section className="wiz wiz-card" aria-labelledby="wiz-title">
-        <header className="wiz-top">
-          <WizardProgress current={step} />
-          <button type="button" className="wiz-logout" onClick={onLogout}>{t('nav.logout')}</button>
-        </header>
-
-        <div key={step} className="wiz-step" data-dir={dir}>
-        {step === 'org' && (
-          <>
-            <h1 id="wiz-title" className="wiz-title">{t('gs.org_title')}</h1>
-            <p className="wiz-sub">{t('gs.org_sub')}</p>
-            <div className="wiz-options" role="radiogroup" aria-label={t('gs.org_title')}>
-              <button type="button" role="radio" aria-checked={path === 'join'} className="wiz-option"
-                onClick={() => setPath('join')}>
-                <span className="wiz-option-title">{t('gs.org_join_title')}</span>
-                <span className="wiz-option-sub">{t('gs.org_join_sub')}</span>
-              </button>
-              <button type="button" role="radio" aria-checked={path === 'create'} className="wiz-option"
-                onClick={() => setPath('create')}>
-                <span className="wiz-option-title">{t('gs.org_create_title')}</span>
-                <span className="wiz-option-sub">{t('gs.org_create_sub')}</span>
-              </button>
-            </div>
-
-            {path === 'join' && (
-              <div className="wiz-panel">
-                <form className="wiz-search" onSubmit={search}>
-                  <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('gs.org_search_placeholder')}
-                    aria-label={t('gs.org_search_placeholder')} />
-                  <button type="submit" disabled={busy || !query.trim()}>{t('gs.org_search')}</button>
-                </form>
-                {joinOrg && <p className="wiz-selected">{joinOrg.name}</p>}
-                {results && results.length === 0 && <p className="wiz-muted">{t('gs.org_none')}</p>}
-                {results && results.length > 0 && (
-                  <ul className="wiz-results">
-                    {results.map((o) => (
-                      <li key={o.id}>
-                        <button type="button" className="wiz-result" aria-pressed={joinOrg?.id === o.id}
-                          onClick={() => setJoinOrg({ id: o.id, name: o.name })}>
-                          <span>{o.name}</span>
-                          <small>{o.code}</small>
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            )}
-
-            {error && <div className="login-error" role="alert">{error}</div>}
-            <footer className="wiz-actions">
-              <span />
-              <button type="button" className="primary wiz-next" disabled={!orgReady}
-                onClick={() => goTo(path === 'create' ? 'company' : 'agreements')}>
-                {t('gs.continue')}
-              </button>
-            </footer>
-          </>
-        )}
-
-        {step === 'company' && (
-          !profileReady ? <p className="login-sub">{t('login.loading_permissions')}</p> : (
-            <form onSubmit={companyNext} noValidate>
-              <h1 id="wiz-title" className="wiz-title">{t('gs.company_title')}</h1>
-              <p className="wiz-sub">{t('gs.company_sub')}</p>
-              <div className="wiz-fields">
-                <CompanyFields form={form} setForm={setForm} errors={errors} lockedEin={approved} />
-              </div>
-              {touched && Object.keys(errors).length > 0 && <div className="login-error" role="alert">{t('gs.fix_errors')}</div>}
-              <footer className="wiz-actions">
-                <button type="button" onClick={() => goTo('org')}>{t('gs.back')}</button>
-                <button type="submit" className="primary">{t('gs.continue')}</button>
-              </footer>
-            </form>
-          )
-        )}
-
-        {step === 'agreements' && (
-          <form onSubmit={finish}>
-            <h1 id="wiz-title" className="wiz-title">{t('gs.agreements_title')}</h1>
-            <p className="wiz-sub">{t('gs.agreements_sub')}</p>
-            <AgreementFields agree={agree} setAgree={setAgree} />
-            {error && <div className="login-error" role="alert">{error}</div>}
-            <footer className="wiz-actions">
-              <button type="button" onClick={() => goTo(backFromAgreements)} disabled={busy}>{t('gs.back')}</button>
-              <button type="submit" className="primary" disabled={!isAllAgreed(agree) || busy}>{t('gs.save_continue')}</button>
-            </footer>
-          </form>
-        )}
+      <header className="wiz-brandbar">
+        <div className="wiz-brand">
+          <span className="brand-mark" aria-hidden="true"><Icon name="cash" /></span>
+          <span className="brand-text">
+            <span className="brand-name">{t('app.name')}</span>
+            <span className="brand-org">{t('gs.brand_tagline')}</span>
+          </span>
         </div>
+        <div className="wiz-brand-actions">
+          <LanguageSelect className="lang-select light" />
+          <button type="button" className="wiz-logout" onClick={onLogout}>{signedIn ? t('nav.logout') : t('auth.have_account')}</button>
+        </div>
+      </header>
+
+      <section className="wiz wiz-card wiz-vertical" aria-labelledby="wiz-title">
+        <h1 id="wiz-title" className="wiz-title">{t('auth.signup_title')}</h1>
+        <p className="wiz-sub">{t('gs.wizard_sub')}</p>
+
+        <ol className="vsteps" aria-label={t('gs.steps_label')} style={{ ['--progress' as string]: String(at / (STEP_ORDER.length - 1)) }}>
+          {STEP_ORDER.map((s, i) => {
+            const state = i === at ? 'current' : i < at ? 'done' : 'todo';
+            return (
+              <li key={s} ref={i === at ? activeRef : undefined} className={`vstep ${state}`} aria-current={i === at ? 'step' : undefined}>
+                <div className="vstep-head">
+                  <span className="vstep-dot" aria-hidden="true">
+                    {state === 'done'
+                      ? <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                      : i + 1}
+                  </span>
+                  <span className="vstep-label">{labels[s]}</span>
+                  {state === 'done' && summaries[s] && <span className="vstep-summary">{summaries[s]}</span>}
+                </div>
+
+                {state === 'current' && (
+                  <form key={s} className="vstep-body" data-dir={dir} noValidate onSubmit={(e) => { e.preventDefault(); next(); }}>
+                    {s === 'account' && (signedIn
+                      ? <p className="wiz-muted">{t('gs.account_done', { email: summaries.account })}</p>
+                      : <AccountFields account={account} />)}
+
+                    {s === 'org' && (
+                      <>
+                        <p className="wiz-sub">{t('gs.org_sub')}</p>
+                        <div className="wiz-options" role="radiogroup" aria-label={labels.org}>
+                          <button type="button" role="radio" aria-checked={path === 'join'} className="wiz-option" onClick={() => setPath('join')}>
+                            <span className="wiz-option-title">{t('gs.org_join_title')}</span>
+                            <span className="wiz-option-sub">{t('gs.org_join_sub')}</span>
+                          </button>
+                          <button type="button" role="radio" aria-checked={path === 'create'} className="wiz-option" onClick={() => setPath('create')}>
+                            <span className="wiz-option-title">{t('gs.org_create_title')}</span>
+                            <span className="wiz-option-sub">{t('gs.org_create_sub')}</span>
+                          </button>
+                        </div>
+                        {path === 'join' && (
+                          <div className="wiz-panel">
+                            <div className="wiz-search">
+                              <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('gs.org_search_placeholder')}
+                                aria-label={t('gs.org_search_placeholder')}
+                                onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); void search(e); } }} />
+                              <button type="button" disabled={busy || !query.trim()} onClick={(e) => void search(e)}>{t('gs.org_search')}</button>
+                            </div>
+                            {joinOrg && <p className="wiz-selected">{joinOrg.name}</p>}
+                            {results && results.length === 0 && <p className="wiz-muted">{t('gs.org_none')}</p>}
+                            {results && results.length > 0 && (
+                              <ul className="wiz-results">
+                                {results.map((o) => (
+                                  <li key={o.id}>
+                                    <button type="button" className="wiz-result" aria-pressed={joinOrg?.id === o.id}
+                                      onClick={() => setJoinOrg({ id: o.id, name: o.name })}>
+                                      <span>{o.name}</span>
+                                      <small>{o.code}</small>
+                                    </button>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                          </div>
+                        )}
+                      </>
+                    )}
+
+                    {s === 'company' && (path === 'join'
+                      ? (
+                        <div className="wiz-join-card">
+                          <span className="wiz-join-name">{joinOrg?.name}</span>
+                          <span className="wiz-muted">{t('gs.company_join_sub')}</span>
+                        </div>
+                      )
+                      : !profileReady ? <p className="login-sub">{t('login.loading_permissions')}</p> : (
+                        <>
+                          <p className="wiz-sub">{t('gs.company_sub')}</p>
+                          <div className="wiz-fields">
+                            <CompanyFields form={form} setForm={setForm} errors={errors} lockedEin={approved} />
+                          </div>
+                          {touched && Object.keys(errors).length > 0 && <div className="login-error" role="alert">{t('gs.fix_errors')}</div>}
+                        </>
+                      ))}
+
+                    {s === 'agreements' && (
+                      <>
+                        <p className="wiz-sub">{t('gs.agreements_sub')}</p>
+                        <AgreementFields agree={agree} setAgree={setAgree} />
+                      </>
+                    )}
+
+                    {error && <div className="login-error" role="alert">{error}</div>}
+                    <footer className="wiz-actions">
+                      <button type="button" onClick={back} disabled={backDisabled}>{t('gs.back')}</button>
+                      <button type="submit" className="primary" disabled={!canNext || busy}>{busy ? '…' : nextLabel}</button>
+                    </footer>
+                  </form>
+                )}
+              </li>
+            );
+          })}
+        </ol>
       </section>
     </div>
   );
 }
 
-function WizardProgress({ current }: { current: Step }) {
+/** Account step state: the sign-up fields, their rules and the platform availability checks. */
+function useAccountStep() {
   const { t } = useT();
-  const labels: Record<Step, string> = {
-    org: t('gs.step_org'), company: t('gs.step_company'), agreements: t('gs.step_agreements'),
+  const [f, setF] = useState({ firstName: '', lastName: '', email: '', phone: '', password: '', confirm: '' });
+  const [avail, setAvail] = useState<{ email?: { value: string; taken: boolean }; mobile?: { value: string; taken: boolean } }>({});
+  const [checkFailed, setCheckFailed] = useState<{ email?: string; mobile?: string }>({});
+  const emailKey = f.email.trim();
+  const mobileKey = phoneDigits(f.phone);
+  const emailChecked = avail.email?.value === emailKey;
+  const mobileChecked = avail.mobile?.value === mobileKey;
+  const emailTaken = emailChecked && avail.email?.taken === true;
+  const mobileTaken = mobileChecked && avail.mobile?.taken === true;
+  const emailCheckFailed = checkFailed.email === emailKey && !emailChecked;
+  const mobileCheckFailed = checkFailed.mobile === mobileKey && !mobileChecked;
+
+  async function checkField(kind: 'email' | 'mobile') {
+    if (kind === 'email' ? !isValidEmail(f.email) : !isValidUsPhone(f.phone)) return;
+    try {
+      const r = kind === 'email' ? await checkAvailability({ email: emailKey }) : await checkAvailability({ mobile: mobileKey });
+      setAvail((a) => ({ ...a, [kind]: kind === 'email'
+        ? { value: emailKey, taken: r.emailTaken === true }
+        : { value: mobileKey, taken: r.mobileTaken === true } }));
+      setCheckFailed((c) => ({ ...c, [kind]: undefined }));
+    } catch {
+      setCheckFailed((c) => ({ ...c, [kind]: kind === 'email' ? emailKey : mobileKey }));
+    }
+  }
+
+  const errors = {
+    firstName: f.firstName && !isValidName(f.firstName) ? t('auth.name_short') : null,
+    lastName: f.lastName && !isValidName(f.lastName) ? t('auth.name_short') : null,
+    email: f.email && !isValidEmail(f.email) ? t('auth.email_invalid')
+      : emailTaken ? t('auth.email_taken') : emailCheckFailed ? t('auth.check_failed') : null,
+    phone: f.phone && !isValidUsPhone(f.phone) ? t('auth.phone_invalid')
+      : mobileTaken ? t('auth.mobile_taken') : mobileCheckFailed ? t('auth.check_failed') : null,
+    password: f.password && !isStrongPassword(f.password) ? t('auth.password_rules') : null,
+    confirm: f.confirm && f.confirm !== f.password ? t('auth.password_mismatch') : null,
   };
-  const at = STEP_ORDER.indexOf(current);
+  const valid = isValidName(f.firstName) && isValidName(f.lastName) && isValidEmail(f.email)
+    && isValidUsPhone(f.phone) && isStrongPassword(f.password) && f.confirm === f.password
+    && emailChecked && !emailTaken && mobileChecked && !mobileTaken;
+
+  /** Creates the account; signs in with the same credentials when the platform does not return a session. */
+  async function submit(): Promise<Session> {
+    const email = f.email.trim();
+    const signedIn = await signup({ ...f, email, phone: f.phone.replace(/\D/g, '') });
+    const session = signedIn ? getSession() : await login(email, f.password);
+    if (!session) throw new Error(t('common.unexpected_error'));
+    void sendVerificationCodesQuietly();
+    return session;
+  }
+
+  return { f, setF, errors, valid, checkField, submit };
+}
+
+function AccountFields({ account }: { account: ReturnType<typeof useAccountStep> }) {
+  const { t } = useT();
+  const { f, setF, errors, checkField } = account;
+  const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF({ ...f, [k]: e.target.value });
   return (
-    <ol className="wiz-progress" aria-label={t('gs.steps_label')}>
-      {STEP_ORDER.map((s, i) => (
-        <li key={s} className={i === at ? 'current' : i < at ? 'done' : undefined} aria-current={i === at ? 'step' : undefined}>
-          {labels[s]}
-        </li>
-      ))}
-    </ol>
+    <div className="wiz-fields">
+      <p className="wiz-sub">{t('gs.account_sub')}</p>
+      <div className="wiz-row wiz-row-2">
+        <Text label={t('auth.first_name')} value={f.firstName} error={errors.firstName ?? undefined} onChange={set('firstName')} />
+        <Text label={t('auth.last_name')} value={f.lastName} error={errors.lastName ?? undefined} onChange={set('lastName')} />
+      </div>
+      <Text label={t('login.email')} type="email" value={f.email} error={errors.email ?? undefined} onChange={set('email')}
+        onBlur={() => void checkField('email')} />
+      <Text label={t('auth.phone')} type="tel" inputMode="tel" placeholder="(555) 555-5555" value={f.phone}
+        error={errors.phone ?? undefined} onChange={(e) => setF({ ...f, phone: formatUsPhone(e.target.value) })}
+        onBlur={() => void checkField('mobile')} />
+      <div className="wiz-row wiz-row-2">
+        <Text label={t('login.password')} type="password" value={f.password} error={errors.password ?? undefined} onChange={set('password')} />
+        <Text label={t('auth.confirm_password')} type="password" value={f.confirm} error={errors.confirm ?? undefined} onChange={set('confirm')} />
+      </div>
+      <PasswordRules password={f.password} confirm={f.confirm} />
+    </div>
+  );
+}
+
+function PasswordRules({ password, confirm }: { password: string; confirm: string }) {
+  const { t } = useT();
+  const r = checkPassword(password);
+  const rules: [boolean, string][] = [
+    [r.length, t('auth.rule_length')],
+    [r.upper, t('auth.rule_upper')],
+    [r.lower, t('auth.rule_lower')],
+    [r.digit, t('auth.rule_digit')],
+    [password.length > 0 && password === confirm, t('auth.rule_match')],
+  ];
+  return (
+    <ul className="login-rules" aria-label={t('auth.password_rules')}>
+      {rules.map(([ok, text]) => <li key={text} className={ok ? 'ok' : undefined}>{ok ? '✓' : '○'} {text}</li>)}
+    </ul>
   );
 }
 
@@ -489,6 +671,7 @@ function Select({ label, value, onChange, error, children }: {
 export function Text({ label, value, onChange, error, hint, disabled, ...rest }: {
   label: string; value: string; onChange: (e: { target: { value: string } }) => void;
   error?: string; hint?: string; disabled?: boolean; placeholder?: string; inputMode?: 'numeric' | 'tel' | 'text'; type?: string;
+  onBlur?: () => void;
 }) {
   return (
     <label className="gs-field">

@@ -7,6 +7,16 @@ import com.ayanlab.core.util.IdGenerator;
 import java.time.Instant;
 import java.util.UUID;
 
+/**
+ * Applies the audit fields to an entity for a given action.
+ *
+ * CREATE: assigns an id if missing, marks the entity as new, sets the created stamp and author, and sets
+ * isActive = true. DELETE: sets isActive = false. Every action also sets the updated stamp and author.
+ * Used by EntityLifecycle and the services.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-11-25
+ */
 public class BaseMapper {
 
     public static  <X extends BaseEntity> X map(X input, UUID authorId, ActionEnum action ){

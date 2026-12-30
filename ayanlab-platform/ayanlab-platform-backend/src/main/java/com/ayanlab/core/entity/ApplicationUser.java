@@ -17,6 +17,12 @@ import java.util.UUID;
         name = "ApplicationUser",
         schema = "core",
         uniqueConstraints = @UniqueConstraint(columnNames = {"appId", "userId"}))
+/**
+ * Links an application to a user registered in it.
+ *
+ * @createdDate 2026-11-16
+ * @updateDate 2026-11-18
+ */
 @Getter
 @Setter
 @NoArgsConstructor

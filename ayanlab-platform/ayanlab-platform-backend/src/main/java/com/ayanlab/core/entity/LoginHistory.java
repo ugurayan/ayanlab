@@ -12,6 +12,12 @@ import java.util.UUID;
     @Index(name = "idx_login_history_user", columnList = "userId"),
     @Index(name = "idx_login_history_at", columnList = "loginAt")
 })
+/**
+ * One sign-in attempt: user, app, profile, IP, user agent, success or the failure reason, and the time.
+ *
+ * @createdDate 2026-11-16
+ * @updateDate 2026-11-18
+ */
 @Getter
 @Setter
 @NoArgsConstructor

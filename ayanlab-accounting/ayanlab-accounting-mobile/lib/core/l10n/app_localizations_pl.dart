@@ -2669,4 +2669,39 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get gsSaveChanges => 'Zapisz zmiany';
+
+  @override
+  String get gsSignUp => 'Sign up';
+
+  @override
+  String get gsStepAccount => 'User registration';
+
+  @override
+  String get gsStepOrgV => 'Choose organisation';
+
+  @override
+  String get gsStepCompanyV => 'Company name';
+
+  @override
+  String get gsStepAgreementsV => 'Agreements';
+
+  @override
+  String get gsWizardSub =>
+      'Four short steps. Your answers are kept if you leave.';
+
+  @override
+  String get gsAccountSub =>
+      'Your name, contact details and a password. We send codes to confirm the email and phone.';
+
+  @override
+  String gsAccountDone(String email) {
+    return 'Account created for $email.';
+  }
+
+  @override
+  String get gsCompanyJoinSub =>
+      'You are joining this organisation. Its administrator manages the company details.';
+
+  @override
+  String get gsBrandTagline => 'Bookkeeping & stock for US small business';
 }

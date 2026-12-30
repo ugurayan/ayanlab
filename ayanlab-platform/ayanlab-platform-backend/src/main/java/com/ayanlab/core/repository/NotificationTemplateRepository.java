@@ -9,6 +9,13 @@ import org.springframework.stereotype.Repository;
 
 import java.util.UUID;
 
+/**
+ * Database access for email and SMS templates. Checks whether a template with the same app, code, type and
+ * language exists, and lists templates by app and type or by code.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-11-25
+ */
 @Repository
 public interface NotificationTemplateRepository extends JpaRepository<NotificationTemplate, UUID> {
     boolean existsByAppIdAndCodeAndTypeAndLanguage(UUID appId, String code, NotificationTypeEnum type, String language);

@@ -16,6 +16,26 @@ import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+/**
+ * Fills in the placeholders of an email or SMS template.
+ *
+ * What: render(template, params, strict) checks the parameters and returns the final subject and body.
+ * Why: one shared renderer gives the same result for email and SMS, and keeps the checks in one place.
+ * How:
+ *  1. The template's parametersJson lists each parameter (name, type, required flag and default value).
+ *     It is read into a map by name.
+ *  2. Each required parameter must be present, unless it has a default value.
+ *  3. A value that is present must match its declared type: NUMBER needs a Number, BOOLEAN needs a Boolean.
+ *     STRING accepts anything.
+ *  4. In strict mode, a parameter that is not declared is rejected. This stops callers from sending
+ *     unexpected data into a message.
+ *  5. Placeholders of the form {{name}} in the subject and body are replaced by the value. A missing value is
+ *     replaced with an empty string. Replacement text is quoted, so "$" in a value cannot break the pattern.
+ * The parameter list is parsed with Jackson; a broken list raises VALIDATION_ERROR.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-25
+ */
 @Service
 @RequiredArgsConstructor
 public class TemplateRenderServiceImpl implements TemplateRenderService {

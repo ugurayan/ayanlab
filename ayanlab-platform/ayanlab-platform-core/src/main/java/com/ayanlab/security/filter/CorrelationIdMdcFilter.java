@@ -14,7 +14,15 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 /**
- * Propagates {@code X-Correlation-Id} into MDC and response (TR-OBS-001..003 / Q4-04).
+ * Gives every request a correlation id and returns it to the caller.
+ *
+ * How: uses the X-Correlation-Id header from the client, or creates a UUID when it is missing. The id
+ * is stored in the logging context (MDC), so every log line for this request carries it, and it is
+ * echoed in the response header. It is removed from MDC in a finally block, so pooled threads do not
+ * leak ids between requests.
+ *
+ * @createdDate 2026-12-12
+ * @updateDate 2026-12-12
  */
 @Component
 @Order(Ordered.HIGHEST_PRECEDENCE + 20)

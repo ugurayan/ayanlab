@@ -9,9 +9,16 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
- * RBAC / identity platform REST — exposed when {@code ayanlabs.expose.auth-platform-apis=true}.
- * Paths use {@link com.ayanlab.core.constant.ApiPathPrefixes#CORE} ({@code /core/api/**};
- * {@code AUTH} is an alias of {@code CORE}).
+ * Marks an identity/RBAC controller that is only registered when
+ * ayanlabs.expose.auth-platform-apis=true.
+ *
+ * What: a conditional annotation (wraps @ConditionalOnProperty).
+ * Why: the same code base runs in the platform and in product services. Only the service that
+ * owns identity should expose the auth endpoints, so others skip them.
+ * How: Spring evaluates the property at startup and skips annotated beans when it is false.
+ *
+ * @createdDate 2026-11-16
+ * @updateDate 2026-12-12
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)

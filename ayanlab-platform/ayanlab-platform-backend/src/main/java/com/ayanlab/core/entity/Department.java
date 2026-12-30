@@ -5,7 +5,12 @@ import lombok.*;
 
 import java.util.UUID;
 
-/** Org department / division (tmp/auth Department). */
+/**
+ * A department inside an organisation (code, name, description). Indexed by organisation for fast lookup.
+ *
+ * @createdDate 2026-11-16
+ * @updateDate 2026-11-18
+ */
 @Entity
 @Table(name = "Department", schema = "core", indexes = @Index(name = "idx_department_org", columnList = "organizationId"))
 @Getter

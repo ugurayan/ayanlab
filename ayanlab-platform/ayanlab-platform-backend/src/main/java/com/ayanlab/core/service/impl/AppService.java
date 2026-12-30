@@ -18,6 +18,15 @@ import java.util.UUID;
 
 import static com.ayanlab.core.mapping.BaseMapper.map;
 
+/**
+ * Business logic for applications (products): create, update, delete (soft and hard), set active, find one, and
+ * list with optional code and name filters.
+ * Access: this class does no app-scope or admin check. Its controller also has no permission annotation, so any
+ * signed-in user may change an application. SECURITY NOTE: review before production use.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-11-25
+ */
 @Slf4j
 @Service
 @RequiredArgsConstructor

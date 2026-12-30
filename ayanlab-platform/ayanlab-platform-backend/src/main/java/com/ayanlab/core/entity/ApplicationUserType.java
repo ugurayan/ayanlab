@@ -10,6 +10,12 @@ import java.util.UUID;
         name = "ApplicationUserType",
         schema = "core",
        uniqueConstraints = @UniqueConstraint(columnNames = {"appId", "userTypeId"}))
+/**
+ * Links an application to a user type it supports.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-11-18
+ */
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class ApplicationUserType extends BaseEntity {
 

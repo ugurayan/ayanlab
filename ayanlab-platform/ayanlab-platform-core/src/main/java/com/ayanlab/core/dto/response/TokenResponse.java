@@ -9,6 +9,13 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 
+/**
+ * Reply of sign-in and refresh: the access and refresh tokens with their expiry times, the user and
+ * the selected app, profile and organisation, roles and permissions, and an access summary for the UI.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-11-25
+ */
 @Data @Builder
 @SuppressWarnings("unused")
 @JsonInclude(JsonInclude.Include.NON_NULL)

@@ -23,9 +23,17 @@ import org.springframework.util.StringUtils;
 import org.springframework.web.client.RestClient;
 
 /**
- * Server-to-server bridge from an application backend (CRM, PMS, HRM, ...) to the platform Core API.
- * Browsers and mobile apps never call Core directly; they call their own backend, which uses this proxy.
- * The Core status code and envelope are passed through unchanged.
+ * Server-to-server bridge from a product backend (CRM, PMS, HRM, ...) to the platform Core API.
+ *
+ * Why: browsers and mobile apps must never call the platform directly. They call their own
+ * backend, which uses this proxy, so the product stays the single entry point and can add its
+ * own checks.
+ * How: forward() repeats the request to the platform with the caller's headers and body and returns
+ * the platform's status and envelope unchanged. redirect() handles endpoints that answer with a
+ * browser redirect (for example OAuth start) and passes the Location header through.
+ *
+ * @createdDate 2026-12-15
+ * @updateDate 2026-12-15
  */
 @Slf4j
 @Component
@@ -51,9 +59,12 @@ public class CorePlatformProxy {
     }
 
     /**
-     * Calls a Core endpoint (e.g. {@code /core/api/login}) and returns its status with the envelope.
+     * Calls a platform endpoint such as /core/api/login and returns the platform's status with its
+     * envelope. Headers are copied through (bearer token, correlation id, app, client, profile, org).
+     * body may be null for GET requests.
      *
-     * @param body request body, or {@code null} for bodiless requests
+     * @createdDate 2026-12-15
+     * @updateDate 2026-12-15
      */
     public ResponseEntity<ApiResponse<JsonNode>> forward(
             HttpMethod method, String corePath, ClientHeadersPayload headers, Object body) {
@@ -68,8 +79,12 @@ public class CorePlatformProxy {
     }
 
     /**
-     * Calls a Core endpoint that answers with a browser redirect (e.g. OAuth start).
-     * On 3xx the browser is redirected to the same Location; otherwise the Core error envelope is returned.
+     * Calls a platform endpoint that answers with a redirect. The HTTP client does not follow
+     * redirects, so the Location can be returned to the browser. Non-redirect answers are returned
+     * as normal envelopes.
+     *
+     * @createdDate 2026-12-15
+     * @updateDate 2026-12-15
      */
     public ResponseEntity<ApiResponse<JsonNode>> redirect(String corePath) {
         try {

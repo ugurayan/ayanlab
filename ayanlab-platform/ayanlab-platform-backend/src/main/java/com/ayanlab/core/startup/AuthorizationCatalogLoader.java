@@ -21,8 +21,10 @@ import java.io.InputStream;
 import java.util.*;
 
 /**
- * Imports the platform-owned app catalogs ({@code db/authz/*.json}, schema v2) and {@code db/menu-catalog.json}.
- * App backends that own their catalog (e.g. HRM / hrm) publish it via the internal catalog endpoint instead.
+ * Startup order: Spring runs the CommandLineRunner beans in @Order sequence when the app starts. Each loader is idempotent, so a restart does not duplicate data. This loader is step 15. Imports the authorization catalogs from every db/authz/*.json file (schema v2), and the menu catalog from db/menu-catalog.json. The import runs through AuthorizationCatalogImportService.
+ *
+ * @createdDate 2026-11-18
+ * @updateDate 2026-12-02
  */
 @Slf4j
 @AuthSeedSurface
@@ -70,9 +72,19 @@ public class AuthorizationCatalogLoader implements CommandLineRunner {
                     continue;
                 }
                 importService.importCatalog(catalog);
+            } catch (Exception e) {
+                // A catalog that fails (for example a dropped connection to a remote database) must not stop the
+                // platform: the web server is already serving, and every catalog is imported again on the next start.
+                log.error("[AuthorizationCatalogLoader] Import of {} failed; the platform keeps running", resource.getFilename(), e);
             }
         }
-        int[] menuStats = loadMenuCatalog();
+        int[] menuStats;
+        try {
+            menuStats = loadMenuCatalog();
+        } catch (Exception e) {
+            log.error("[AuthorizationCatalogLoader] Menu catalog import failed; the platform keeps running", e);
+            menuStats = new int[]{0, 0};
+        }
         log.info("[AuthorizationCatalogLoader] catalogs={} menusCreated={} roleMenuLinksCreated={}",
             catalogs.length, menuStats[0], menuStats[1]);
     }

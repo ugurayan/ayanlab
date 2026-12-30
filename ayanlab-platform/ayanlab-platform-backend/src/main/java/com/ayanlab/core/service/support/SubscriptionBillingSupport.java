@@ -17,6 +17,23 @@ import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.UUID;
 
+/**
+ * Shared billing rules for every kind of subscription (user, profile, organisation), so the rules are the same
+ * everywhere.
+ * What: resolvePrice picks the price of a plan. periodEnd gives the end of a billing period. initialStatus sets
+ * the first status.
+ * How:
+ *  - A free plan has no price (resolvePrice returns null).
+ *  - A paid plan needs either a price id or a billing period. A price id must belong to the plan and be active
+ *    in the catalog. A billing period finds the active price for the plan.
+ *  - periodEnd: MONTHLY is 30 days and YEARLY is 365 days. This is a fixed length, not a calendar month, so the
+ *    renewal date can drift by a day or two. LIFETIME has no end.
+ *  - initialStatus is TRIALING when the plan has a trial, otherwise ACTIVE.
+ * ACTIVE_STATUSES are the statuses that count as a live subscription: TRIALING, ACTIVE and PAST_DUE.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-25
+ */
 @Component
 @RequiredArgsConstructor
 public class SubscriptionBillingSupport {

@@ -22,6 +22,18 @@ import org.springframework.stereotype.Service;
 import java.util.*;
 import java.util.stream.Collectors;
 
+/**
+ * Builds the access summary the frontend uses: the main role, the frontend role name, the menus, the policies
+ * and the capabilities.
+ * What: buildForProfile loads a profile's effective authorization and turns it into an AccessSummary. build does
+ * the same from an authorization that is already loaded.
+ * How: the main role is the first match in ROLE_PRIORITY, which lists the most powerful roles first (for example
+ * SYSTEM_ADMINISTRATOR). It maps to a frontend role name. Menus come from the role-to-menu links. Policies and
+ * capabilities come from the policy groups and from defaults set for each role in this class.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-25
+ */
 @Service
 @RequiredArgsConstructor
 public class AccessSummaryService implements IAccessSummaryService {

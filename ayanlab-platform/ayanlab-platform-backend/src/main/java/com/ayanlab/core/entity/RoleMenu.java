@@ -15,6 +15,12 @@ import java.util.UUID;
         @Index(name = "idx_role_menu_menu", columnList = "menuId")
     }
 )
+/**
+ * Links a role to a menu item it can see.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-18
+ */
 @Getter
 @Setter
 @NoArgsConstructor

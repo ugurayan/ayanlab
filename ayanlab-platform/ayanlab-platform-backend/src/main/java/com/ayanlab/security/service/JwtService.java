@@ -16,6 +16,23 @@ import java.time.Duration;
 import java.util.*;
 import java.util.stream.Collectors;
 
+/**
+ * Creates the platform's JWTs: the access token used on every request, and the refresh token used to
+ * get a new access token.
+ *
+ * Access token claims: the app (aid, appKey), user (uid, email, phone, name), profile (pid), organisation
+ * (oid), client type (platform), role and permission codes, policy groups, the authorization version (av)
+ * and resource scopes. The token id (jti) equals the session id (sid), so logging out can blacklist that
+ * session's tokens.
+ * Refresh token claims: app, user, profile, organisation, type = refresh, and the session id. It carries no
+ * permissions, so a refreshed access token gets fresh rights from the authorization data.
+ * Lifetimes come from JwtConfig (values in seconds, converted to milliseconds for the token dates). The
+ * defaults documented there are 1 day for web, 15 days for mobile and 60 days for refresh tokens; the
+ * configuration can override them.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-12-12
+ */
 @Service
 @RequiredArgsConstructor
 public class JwtService {
@@ -34,6 +51,14 @@ public class JwtService {
         return generateAccessToken(user, context, roleCodes, permissionCodes, Set.of());
     }
 
+    /**
+     * Creates an access token from an EffectiveAuthorization (the normal path). A null authorization gives a
+     * token with no roles or permissions. The authorization version and resource scopes are stored in the token,
+     * so a later change can be detected (see AuthzVersionChecker).
+     *
+     * @createdDate 2026-05-14
+     * @updateDate 2026-12-12
+     */
     public String generateAccessToken(User user, CoreContext context, EffectiveAuthorization authorization) {
         if (authorization == null) {
             return generateAccessToken(user, context, Set.<Role>of(), Set.<Permission>of());
@@ -125,7 +150,15 @@ public class JwtService {
         );
     }
 
-    /** @deprecated use {@link #generateAccessToken(User, CoreContext, Set, Set, Set)} with permission codes */
+    /**
+     * Old token format kept for compatibility. It is deprecated.
+     * Difference: it stores role and permission IDs, not codes, and it sets no token id or session id. Checks
+     * that use codes (for example @RequirePermission) will not match tokens created this way. Use
+     * generateAccessToken for new code.
+     *
+     * @createdDate 2026-05-14
+     * @updateDate 2026-12-12
+     */
     @Deprecated
     public String generateAccessTokenLegacy(User user, CoreContext context,
                                        Set<Role> roles, Set<Permission> permissions) {
@@ -155,6 +188,13 @@ public class JwtService {
         return generateRefreshToken(user, context, UUID.randomUUID().toString());
     }
 
+    /**
+     * Creates a refresh token for one session. The session id becomes both the token id and the sid claim.
+     * A new random session id is used when none is given.
+     *
+     * @createdDate 2026-05-14
+     * @updateDate 2026-12-12
+     */
     public String generateRefreshToken(User user, CoreContext context, String sessionId) {
         String sid = sessionId != null && !sessionId.isBlank() ? sessionId : UUID.randomUUID().toString();
         return Jwts.builder()
@@ -173,6 +213,12 @@ public class JwtService {
                 .compact();
     }
 
+    /**
+     * Returns the session id of a token: the sid claim when present, otherwise the token id.
+     *
+     * @createdDate 2026-05-14
+     * @updateDate 2026-12-12
+     */
     public String sessionIdFromToken(String token) {
         Claims claims = parseToken(token);
         Object sid = claims.get("sid");
@@ -182,6 +228,13 @@ public class JwtService {
         return claims.getId();
     }
 
+    /**
+     * Returns how long the token is still valid, for example to keep a blacklist entry only as long as the
+     * token could be used. Falls back to one hour when the token has no expiry.
+     *
+     * @createdDate 2026-05-14
+     * @updateDate 2026-12-12
+     */
     public Duration remainingTtl(String token) {
         Claims claims = parseToken(token);
         Date exp = claims.getExpiration();
@@ -196,7 +249,13 @@ public class JwtService {
         return Duration.ofSeconds(jwtConfig.getRefreshTokenExpiry());
     }
 
-    /** Config values are seconds; {@link Date} expiry offset must be milliseconds. */
+    /**
+     * Returns the access-token lifetime for the request's client: mobile clients get the longer mobile
+     * lifetime, everyone else the web lifetime.
+     *
+     * @createdDate 2026-05-14
+     * @updateDate 2026-12-12
+     */
     private long accessTokenExpiryMillis(CoreContext context) {
         long seconds = context.getClientType() != null && context.getClientType().equals(ClientTypeEnum.Mobile)
                 ? jwtConfig.getAccessTokenExpiryForMobile()
@@ -228,9 +287,15 @@ public class JwtService {
     }
 
     /**
-     * Validate the provided refresh token and, if valid and matching the provided user/context, return a new
-     * access and refresh token map {accessToken, refreshToken}.
-     * Throws JwtException if token invalid or type mismatch.
+     * Validates a refresh token against the user and context, then returns a new access and refresh token
+     * pair for the same session.
+     *
+     * Checks, in order: the token parses and is signed correctly; its type is refresh; its subject is this user;
+     * and, when the token has an app id, that it matches the request's app. Any failure throws JwtException.
+     * The session id is kept, so the session stays the same across refreshes.
+     *
+     * @createdDate 2026-05-14
+     * @updateDate 2026-12-12
      */
     public Map<String, String> refreshTokensIfValid(String refreshToken, User user, CoreContext context, Set<Role> roles, Set<Permission> permissions) {
         // Validate and parse

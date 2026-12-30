@@ -13,9 +13,16 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
 /**
- * Identity endpoints an application backend exposes to its own UI and mobile app.
- * Each concrete controller maps this class under its app prefix (e.g. {@code /crm/api/auth}) and
- * the handlers forward to the platform Core API server-to-server via {@link CorePlatformProxy}.
+ * Base class for the identity endpoints that each product backend exposes to its own UI and
+ * mobile app (login, register, refresh, password reset, me, logout...).
+ *
+ * How it is used: a concrete controller extends this class and is mapped under its product prefix
+ * (for example /crm/api/auth). Each handler forwards the request to the platform's /core/api
+ * endpoint through CorePlatformProxy, so the product never stores or checks passwords itself.
+ * Endpoints that do not need a token are marked requireTokens = false.
+ *
+ * @createdDate 2026-12-15
+ * @updateDate 2026-12-15
  */
 public abstract class CoreIdentityProxyController {
 
@@ -27,6 +34,13 @@ public abstract class CoreIdentityProxyController {
         this.proxy = proxy;
     }
 
+    /**
+     * Signs a user in. Forwards the credentials to the platform and returns the platform's envelope
+     * unchanged (normally containing the access and refresh tokens).
+     *
+     * @createdDate 2026-12-15
+     * @updateDate 2026-12-15
+     */
     @PostMapping(value = "/login", consumes = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<ApiResponse<JsonNode>> login(
             @ClientHeaders(requireTokens = false) ClientHeadersPayload headers,
@@ -41,6 +55,12 @@ public abstract class CoreIdentityProxyController {
         return proxy.forward(HttpMethod.POST, CORE + "/register", headers, body);
     }
 
+    /**
+     * Exchanges a refresh token for a new access token, without requiring a valid access token.
+     *
+     * @createdDate 2026-12-15
+     * @updateDate 2026-12-15
+     */
     @PostMapping(value = "/refresh", consumes = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<ApiResponse<JsonNode>> refresh(
             @ClientHeaders(requireTokens = false) ClientHeadersPayload headers,

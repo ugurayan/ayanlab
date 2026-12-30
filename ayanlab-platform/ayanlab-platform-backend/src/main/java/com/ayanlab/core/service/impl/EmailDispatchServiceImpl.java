@@ -21,6 +21,26 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+/**
+ * Sends a template email and keeps a log of each attempt.
+ *
+ * What: sendTemplateEmail(request, context) finds the template, renders it, writes a log row, sends the email,
+ * and then updates the log row with the result.
+ * Why: each send is recorded, so support can see what was sent, to whom, and why it failed.
+ * How:
+ *  1. The app is taken from the request, or else from the context. Without an app the call is refused.
+ *  2. The template is found by code for the app, type EMAIL. If a language is given, a template in that
+ *     language is preferred; otherwise (or if none matches) the first template with that code is used.
+ *  3. Strict validation is on unless the request turns it off.
+ *  4. The log row is saved as PENDING with the rendered subject and the request parameters as JSON.
+ *  5. The email is sent. On success the row becomes SENT. On failure it becomes FAILED with the error message,
+ *     and EMAIL_SEND_FAILED is thrown to the caller.
+ * Note: the lookup loads every email template of the app (unpaged) before filtering in memory. This is fine for
+ * small template counts but should be a query if the count grows.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-25
+ */
 @Slf4j
 @Service
 @RequiredArgsConstructor

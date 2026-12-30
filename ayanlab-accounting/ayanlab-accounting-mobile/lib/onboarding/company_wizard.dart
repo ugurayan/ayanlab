@@ -8,13 +8,16 @@ import '../auth/auth_validation.dart';
 import '../auth/platform_auth.dart';
 import '../core/i18n/l10n_context.dart';
 import '../core/l10n/app_localizations.dart';
+import '../core/theme/app_theme.dart';
 import 'legal_links.dart';
 import 'onboarding_models.dart';
+import 'vertical_steps.dart';
 
-/// The sign-up wizard, in the same order and with the same behaviour as the web one:
-///   1. Organisation: join an approved organisation (an admin approves), or create a new one.
-///   2. Company: legal details with US identifiers and address (create path, or an unfinished organisation).
-///   3. Agreements: the five acceptances, then the home page opens.
+/// The sign-up wizard, in the same order and with the same behaviour as the web one. It is one top-to-bottom page:
+///   1. User registration: done on the sign-in screen, shown here checked with the email.
+///   2. Organisation: join an approved organisation (an admin approves), or create a new one.
+///   3. Company: legal details with US identifiers and address (create path); the chosen organisation (join path).
+///   4. Agreements: the five acceptances, then "Sign up" opens the profile with its approval state.
 ///
 /// Nothing is written to the server until the last step is submitted. Answers are kept in a local draft
 /// (SharedPreferences, keyed by the user's email) so leaving the app keeps them.
@@ -299,10 +302,9 @@ class _CompanyWizardState extends State<CompanyWizard> {
     if (_formKey.currentState!.validate()) _goTo(_Step.agreements);
   }
 
-  void _orgNext() =>
-      _goTo(_path == 'create' ? _Step.company : _Step.agreements);
+  void _orgNext() => _goTo(_Step.company);
 
-  void _agreementsBack() => _goTo(_path == 'join' ? _Step.org : _Step.company);
+  void _agreementsBack() => _goTo(_Step.company);
 
   Future<void> _runSearch() async {
     final l = context.l10n;
@@ -421,7 +423,6 @@ class _CompanyWizardState extends State<CompanyWizard> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final theme = Theme.of(context);
     if (_loading) return const Center(child: CircularProgressIndicator());
     if (!widget.signup && _adminOrgId == null) {
       return Padding(
@@ -430,38 +431,16 @@ class _CompanyWizardState extends State<CompanyWizard> {
       );
     }
     final bottom = MediaQuery.of(context).viewInsets.bottom;
-    final body = widget.signup ? _stepSwitcher(context) : _companyBody(context);
+    if (widget.signup) return _signupPage(context, bottom);
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + bottom),
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 560),
           child: Card(
-            margin: EdgeInsets.zero,
-            elevation: 0,
-            color: theme.colorScheme.surface,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(20),
-              side: BorderSide(color: theme.colorScheme.outlineVariant),
-            ),
             child: Padding(
               padding: const EdgeInsets.all(20),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  if (widget.signup)
-                    _ProgressHeader(
-                      step: _step.index,
-                      labels: [
-                        l.gsStepOrg,
-                        l.gsStepCompany,
-                        l.gsStepAgreements,
-                      ],
-                    ),
-                  body,
-                ],
-              ),
+              child: _companyBody(context),
             ),
           ),
         ),
@@ -469,42 +448,98 @@ class _CompanyWizardState extends State<CompanyWizard> {
     );
   }
 
-  /// Steps slide in from the side they belong to, and fade. Reduced motion turns the slide and fade off.
-  Widget _stepSwitcher(BuildContext context) {
-    final reduce = MediaQuery.of(context).disableAnimations;
+  /// The four steps on one page. Step 1 (the account) is already done when this wizard opens.
+  Widget _signupPage(BuildContext context, double bottom) {
+    final l = context.l10n;
     final body = switch (_step) {
       _Step.org => _orgBody(context),
-      _Step.company => _companyBody(context),
+      _Step.company => _path == 'join' ? _joinCompanyBody(context) : _companyBody(context),
       _Step.agreements => _agreementsBody(context),
     };
-    return AnimatedSwitcher(
-      duration: reduce ? Duration.zero : const Duration(milliseconds: 320),
-      reverseDuration: reduce
-          ? Duration.zero
-          : const Duration(milliseconds: 220),
-      switchInCurve: Curves.easeOutCubic,
-      switchOutCurve: Curves.easeInCubic,
-      layoutBuilder: (current, previous) => Stack(
-        alignment: Alignment.topCenter,
-        children: [...previous, ?current],
+    final orgSummary = _path == 'join' ? _joinOrg?.name : (_path == 'create' ? l.gsOrgCreateTitle : null);
+    final companySummary = _path == 'join' ? _joinOrg?.name : _legalName.text.trim();
+    return SingleChildScrollView(
+      padding: EdgeInsets.fromLTRB(16, 8, 16, 24 + bottom),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 560),
+          child: WizardCard(
+            child: VerticalSteps(
+              current: _step.index + 1,
+              forward: _dir >= 0,
+              steps: [
+                VStep(title: l.gsStepAccount, summary: l.gsAccountDone(widget.session.email)),
+                VStep(title: l.gsStepOrgV, summary: orgSummary),
+                VStep(title: l.gsStepCompanyV, summary: companySummary),
+                VStep(title: l.gsStepAgreementsV),
+              ],
+              body: body,
+            ),
+          ),
+        ),
       ),
-      transitionBuilder: (child, animation) {
-        final incoming = child.key == ValueKey<_Step>(_step);
-        final sign = incoming ? _dir : -_dir;
-        final slide = Tween<Offset>(
-          begin: Offset(sign * 0.08, 0),
-          end: Offset.zero,
-        ).animate(animation);
-        return FadeTransition(
-          opacity: animation,
-          child: SlideTransition(position: slide, child: child),
-        );
-      },
-      child: KeyedSubtree(key: ValueKey<_Step>(_step), child: body),
     );
   }
 
-  Widget _title(String title, String sub, ThemeData theme) => Padding(
+  /// Join path: the company is the one the user asked to join; its admin keeps the details.
+  Widget _joinCompanyBody(BuildContext context) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final org = _joinOrg;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _title(l.gsCompanyTitle, l.gsCompanyJoinSub, theme),
+        Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: AppColors.surfaceLow,
+            borderRadius: BorderRadius.circular(AppRadii.md),
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 40,
+                height: 40,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: AppColors.surfaceVariant,
+                  borderRadius: BorderRadius.circular(AppRadii.md),
+                ),
+                child: const Icon(Icons.apartment_rounded, color: AppColors.primary),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(org?.name ?? '—', style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
+                    if ((org?.code ?? '').isNotEmpty)
+                      Text(org!.code, style: const TextStyle(fontFamily: 'monospace', fontSize: 12, color: AppColors.onSurfaceVariant)),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+        _errorView(context),
+        WizardFooter(
+          backLabel: l.gsBack,
+          onBack: () => _goTo(_Step.org),
+          nextLabel: l.gsContinue,
+          onNext: org == null ? null : () => _goTo(_Step.agreements),
+          busy: _busy,
+        ),
+      ],
+    );
+  }
+
+  Widget _title(String title, String sub, ThemeData theme) => widget.signup
+      ? Padding(
+          padding: const EdgeInsets.only(bottom: 14),
+          child: Text(sub, style: const TextStyle(fontSize: 13.5, color: AppColors.onSurfaceVariant)),
+        )
+      : Padding(
     padding: const EdgeInsets.only(bottom: 16),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -603,12 +638,12 @@ class _CompanyWizardState extends State<CompanyWizard> {
           onTap: () => _choosePath('create'),
         ),
         _errorView(context),
-        _footer(
+        WizardFooter(
           backLabel: l.gsBack,
-          next: FilledButton(
-            onPressed: canContinue ? _orgNext : null,
-            child: Text(l.gsContinue),
-          ),
+          onBack: null,
+          nextLabel: l.gsContinue,
+          onNext: canContinue ? _orgNext : null,
+          busy: _busy,
         ),
       ],
     );
@@ -780,18 +815,22 @@ class _CompanyWizardState extends State<CompanyWizard> {
             },
           ),
           _errorView(context),
-          _footer(
-            backLabel: l.gsBack,
-            onBack: widget.signup && _adminOrgId == null
-                ? () => _goTo(_Step.org)
-                : null,
-            next: FilledButton(
-              onPressed: _busy
-                  ? null
-                  : (widget.signup ? _companyNext : _finish),
-              child: Text(widget.signup ? l.gsContinue : l.gsSaveChanges),
+          if (widget.signup)
+            WizardFooter(
+              backLabel: l.gsBack,
+              onBack: _adminOrgId == null ? () => _goTo(_Step.org) : null,
+              nextLabel: l.gsContinue,
+              onNext: _companyNext,
+              busy: _busy,
+            )
+          else
+            _footer(
+              backLabel: l.gsBack,
+              next: FilledButton(
+                onPressed: _busy ? null : _finish,
+                child: Text(l.gsSaveChanges),
+              ),
             ),
-          ),
         ],
       ),
     );
@@ -853,13 +892,12 @@ class _CompanyWizardState extends State<CompanyWizard> {
           null,
         ),
         _errorView(context),
-        _footer(
+        WizardFooter(
           backLabel: l.gsBack,
-          onBack: _adminOrgId == null ? _agreementsBack : null,
-          next: FilledButton(
-            onPressed: all && !_busy ? _finish : null,
-            child: Text(l.gsSaveContinue),
-          ),
+          onBack: _agreementsBack,
+          nextLabel: l.gsSignUp,
+          onNext: all ? _finish : null,
+          busy: _busy,
         ),
       ],
     );
@@ -930,12 +968,10 @@ class _CompanyWizardState extends State<CompanyWizard> {
   };
 
   /// One decoration for every field and dropdown, so they share height, radius and padding.
+  /// Borders, fill and padding come from the app theme.
   InputDecoration _dec(String label, {String? hint}) => InputDecoration(
     labelText: label,
     hintText: hint,
-    isDense: false,
-    contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-    border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
   );
 
   Widget _field(
@@ -956,63 +992,6 @@ class _CompanyWizardState extends State<CompanyWizard> {
         inputFormatters: formatters,
         validator: validator,
         decoration: _dec(label, hint: hint),
-      ),
-    );
-  }
-}
-
-/// Step names and a progress bar at the top of the card. The bar fills to the current step.
-class _ProgressHeader extends StatelessWidget {
-  const _ProgressHeader({required this.step, required this.labels});
-  final int step;
-  final List<String> labels;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-    final reduce = MediaQuery.of(context).disableAnimations;
-    final target = (step + 1) / labels.length;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              for (var i = 0; i < labels.length; i++)
-                Expanded(
-                  child: Text(
-                    labels[i],
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 12.5,
-                      fontWeight: i == step ? FontWeight.w600 : FontWeight.w400,
-                      color: i <= step
-                          ? scheme.primary
-                          : scheme.onSurfaceVariant,
-                    ),
-                  ),
-                ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          TweenAnimationBuilder<double>(
-            tween: Tween(begin: target, end: target),
-            duration: reduce
-                ? Duration.zero
-                : const Duration(milliseconds: 480),
-            curve: Curves.easeOutCubic,
-            builder: (context, value, _) => ClipRRect(
-              borderRadius: BorderRadius.circular(999),
-              child: LinearProgressIndicator(
-                value: value,
-                minHeight: 4,
-                backgroundColor: scheme.outlineVariant,
-              ),
-            ),
-          ),
-        ],
       ),
     );
   }

@@ -19,6 +19,13 @@ import java.util.UUID;
         @Index(name = "idx_profile_scope_org", columnList = "organizationId")
     }
 )
+/**
+ * Limits a profile to certain resources (for example one property or unit) inside an organisation. Used
+ * for row-level access checks.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-25
+ */
 @Getter
 @Setter
 @NoArgsConstructor

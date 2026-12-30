@@ -4,8 +4,18 @@ import java.util.Collections;
 import java.util.Map;
 
 /**
- * Generic runtime exception wrapper used across the core module.
- * Use this to wrap or throw any error instead of using raw runtime exceptions.
+ * General runtime exception for the core module, with an optional machine-readable code
+ * and optional metadata.
+ *
+ * What: a RuntimeException that carries code (for example INVALID_ARGUMENT), message, cause and
+ * a read-only metadata map.
+ * Why: callers and logs can branch on the code, and extra context (ids, field names) travels
+ * with the error without string parsing.
+ * How: constructors cover the common combinations. Metadata is wrapped as unmodifiable, so it
+ * cannot change after the exception is created.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-11-18
  */
 public class CoreException extends RuntimeException {
     private static final long serialVersionUID = 1L;
@@ -51,14 +61,14 @@ public class CoreException extends RuntimeException {
     }
 
     /**
-     * Convenient wrapper to convert any Throwable to a CoreException.
-     * Maps common exception types to standard error codes:
-     * - IllegalArgumentException -> INVALID_ARGUMENT
-     * - IllegalStateException -> ILLEGAL_STATE
-     * - NoSuchElementException -> NOT_FOUND
-     * - SecurityException -> FORBIDDEN
-     * - NullPointerException -> NULL_POINTER
-     * For unknown types the code will be the simple class name of the cause.
+     * Converts any Throwable into a CoreException with a standard code:
+     * IllegalArgumentException -> INVALID_ARGUMENT, IllegalStateException -> ILLEGAL_STATE,
+     * NoSuchElementException -> NOT_FOUND, SecurityException -> FORBIDDEN,
+     * NullPointerException -> NULL_POINTER. Other types use their simple class name as the code.
+     * A CoreException is returned unchanged.
+     *
+     * @createdDate 2026-05-14
+     * @updateDate 2026-11-18
      */
     public static CoreException wrap(Throwable t) {
         if (t == null) return new CoreException("UNKNOWN_ERROR", "Unknown error");

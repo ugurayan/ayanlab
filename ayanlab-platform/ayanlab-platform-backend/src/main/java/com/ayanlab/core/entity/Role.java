@@ -12,6 +12,13 @@ import java.util.*;
         name = "Role",
         schema = "core",
         indexes = @Index(name = "idx_role_app_code", columnList = "appId, code"))
+/**
+ * A role of an app, optionally limited to one organisation (organisationId null means for the whole app).
+ * Has a code (for example WORKER, EMPLOYER) that the signup flow and enrolment refer to.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-11-18
+ */
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class Role extends BaseEntity {
 

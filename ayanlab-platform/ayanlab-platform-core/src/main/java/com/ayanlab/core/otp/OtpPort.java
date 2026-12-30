@@ -1,7 +1,15 @@
 package com.ayanlab.core.otp;
 
 /**
- * OTP request/verify with rate limiting (HRM TODO P0-04).
+ * Port for one-time passcodes (SMS or email) with rate limiting.
+ *
+ * request() starts a challenge for a channel and destination and returns a challengeId.
+ * verify() checks the code the user typed against that challengeId.
+ * Why: the same OTP rules (expiry, attempts, resend limits) apply everywhere, and business code
+ * never handles codes itself.
+ *
+ * @createdDate 2026-12-12
+ * @updateDate 2026-12-12
  */
 public interface OtpPort {
 

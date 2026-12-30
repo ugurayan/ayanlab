@@ -14,7 +14,14 @@ import javax.crypto.SecretKey;
 import java.util.UUID;
 
 /**
- * JWT parse/validate only — safe for product backends (no JPA entities).
+ * Parses and validates JWTs signed with the platform secret. It has no database access, so the
+ * product backends can use it too.
+ *
+ * parseToken() throws when the token is invalid or expired. isTokenValid() returns false instead.
+ * buildCoreContextFromToken() reads the claims (app id, user, profile, org, platform) into a CoreContext.
+ *
+ * @createdDate 2026-11-16
+ * @updateDate 2026-11-25
  */
 @Service
 @RequiredArgsConstructor

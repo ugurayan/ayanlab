@@ -16,6 +16,12 @@ import java.util.UUID;
     uniqueConstraints = @UniqueConstraint(columnNames = {"profileId", "policyGroupId"}),
     indexes = @Index(name = "idx_profile_policy_group_profile", columnList = "profileId")
 )
+/**
+ * Gives a profile a policy group, with the date granted, who granted it and an optional expiry.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-18
+ */
 @Getter
 @Setter
 @NoArgsConstructor

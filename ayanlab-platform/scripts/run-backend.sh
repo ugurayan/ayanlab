@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 # Platform Spring Boot (maven spring-boot:run)
 set -euo pipefail
+# Platform Spring Boot Java 21 ister; Maven'in eski bir JDK'yı seçmesini engelle.
+if j21="$(/usr/libexec/java_home -v 21 2>/dev/null)" && [[ -n "$j21" ]]; then
+  export JAVA_HOME="$j21"
+  export PATH="$JAVA_HOME/bin:$PATH"
+fi
 PLATFORM_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 ROOT="$(cd "$PLATFORM_DIR/.." && pwd)"
 if [[ -z "${ENV_FILE:-}" ]]; then

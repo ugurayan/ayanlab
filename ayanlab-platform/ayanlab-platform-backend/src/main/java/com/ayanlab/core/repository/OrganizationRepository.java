@@ -9,6 +9,13 @@ import org.springframework.stereotype.Repository;
 import java.util.Optional;
 import java.util.UUID;
 
+/**
+ * Database access for organisations. Finds an organisation by code (for example DEMO_ORG) and runs
+ * case-insensitive searches by code and name.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-11-18
+ */
 @Repository
 public interface OrganizationRepository extends JpaRepository<Organization, UUID> {
     Optional<Organization> findFirstByCode(String code);

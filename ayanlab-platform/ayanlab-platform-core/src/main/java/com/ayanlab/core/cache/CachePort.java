@@ -4,8 +4,14 @@ import java.time.Duration;
 import java.util.Optional;
 
 /**
- * Shared cache port for product backends (HRM TODO P0-02, TR-ARC-005).
- * Implementations live in platform-backend (Redis).
+ * Port for a shared key/value cache used by product backends.
+ *
+ * What: typed get, set with TTL, invalidate one key, and invalidate by prefix.
+ * Why: products depend on this interface, not on Redis, so the storage can change without
+ * touching business code. The platform backend provides the Redis implementation.
+ *
+ * @createdDate 2026-12-12
+ * @updateDate 2026-12-12
  */
 public interface CachePort {
 

@@ -11,6 +11,19 @@ import org.springframework.data.redis.connection.lettuce.LettuceConnectionFactor
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.util.StringUtils;
 
+/**
+ * Spring configuration that wires the authorization (profile permission) cache.
+ *
+ * What: creates the Redis connection, the StringRedisTemplate and the
+ * ProfileAuthzCacheStore bean.
+ * Why: caching the caller's permissions avoids a call to the platform on every request.
+ * How: all beans are conditional on ayanlabs.authz-cache.enabled. When it is true the
+ * Redis-backed store is used; when false a NoOp store is registered so the rest of the
+ * application needs no special cases.
+ *
+ * @createdDate 2026-11-26
+ * @updateDate 2026-11-26
+ */
 @Configuration
 @EnableConfigurationProperties(AuthzCacheProperties.class)
 public class AuthzCacheConfiguration {

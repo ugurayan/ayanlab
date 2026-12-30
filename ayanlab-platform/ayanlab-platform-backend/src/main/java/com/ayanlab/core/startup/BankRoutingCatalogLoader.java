@@ -18,8 +18,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Idempotent seed of US ABA routing → institution name from {@code db/bank-routing-catalog.json}.
- * Accepts either {@code {"banks":[{"routing":"...","name":"..."}]}} or a top-level JSON array.
+ * Startup order: Spring runs the CommandLineRunner beans in @Order sequence when the app starts. Each loader is idempotent, so a restart does not duplicate data. This loader is step 9. Reads db/bank-routing-catalog.json and loads the routing-number to institution names. Skips if the file is missing.
+ *
+ * @createdDate 2026-11-26
+ * @updateDate 2026-11-26
  */
 @AuthSeedSurface
 @Component

@@ -8,6 +8,13 @@ import lombok.*;
 @Entity
 @Table(name = "NotificationTemplate", schema = "core",
        uniqueConstraints = {@UniqueConstraint(columnNames = {"appId","code","type","language"})})
+/**
+ * A template for an email or SMS: code, type, language, subject, body, version, the parameters it expects
+ * (JSON) and whether it is a system template.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-11-25
+ */
 @Getter
 @Setter
 @NoArgsConstructor

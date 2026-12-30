@@ -17,6 +17,16 @@ import java.util.UUID;
 
 import static com.ayanlab.core.mapping.BaseMapper.map;
 
+/**
+ * Business logic for profiles (UserProfile): create, update, delete, find by id, and find by app, by user, or by
+ * organisation.
+ * What: a profile is one user's role-context in one app (a personal profile or an organisation profile).
+ * How: update and find check the profile belongs to the caller's app (FORBIDDEN otherwise). The list methods
+ * refuse a missing app, user or organisation id (INVALID_ARGUMENT). setActive turns the profile on or off.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-12-12
+ */
 @Slf4j
 @Service
 @RequiredArgsConstructor

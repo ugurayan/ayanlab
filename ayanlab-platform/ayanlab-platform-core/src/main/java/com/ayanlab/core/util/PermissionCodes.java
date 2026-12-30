@@ -6,11 +6,19 @@ import java.util.Set;
 import java.util.regex.Pattern;
 
 /**
- * Canonical permission code format: {@code {app}:{resource}:{action}}.
- * <p>
- * Grants may use {@code *} for resource and/or action. {@code manage} is an ordinary action: existing role
- * matrices grant it next to an explicit action list, so letting it imply other actions would widen access.
- * Legacy codes in the 4-segment {@code {app}:{module}:{resource}:{action}} shape are accepted via {@link #fromLegacy}.
+ * Rules for permission codes and how they match.
+ *
+ * Format: app:resource:action, for example crm:contact:read. Grants may use * as a wildcard for the
+ * resource or the action. The action list is fixed (read, create, update, delete, manage, approve,
+ * review, export, import, share, search). Legacy four-part codes (app:module:resource:action) are
+ * converted by fromLegacy().
+ *
+ * Matching: implies(grant, required) checks one grant. anyImplies() checks a whole set. manage is an
+ * ordinary action and does not imply the others, because existing role matrices grant it alongside
+ * explicit actions, and implying more would widen access silently.
+ *
+ * @createdDate 2026-11-18
+ * @updateDate 2026-11-18
  */
 public final class PermissionCodes {
 

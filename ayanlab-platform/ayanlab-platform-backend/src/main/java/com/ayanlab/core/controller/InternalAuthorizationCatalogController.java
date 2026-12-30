@@ -15,7 +15,14 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
 
-/** Service-to-service endpoint: app backends publish their authorization catalog on startup. */
+/**
+ * Internal endpoint (POST) that receives an app's authorization catalog from the app at startup.
+ * Protected by the X-Internal-Token header through InternalTokenGuard, not by a user token. If no internal
+ * token is configured, every call is refused. Not for end users.
+ *
+ * @createdDate 2026-11-18
+ * @updateDate 2026-12-12
+ */
 @Slf4j
 @RestController
 @RequestMapping(InternalApiHeaders.CATALOG_PATH)

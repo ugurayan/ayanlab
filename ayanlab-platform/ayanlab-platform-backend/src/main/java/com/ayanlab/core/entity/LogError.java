@@ -11,6 +11,13 @@ import java.util.UUID;
     @Index(name = "idx_log_error_status", columnList = "status"),
     @Index(name = "idx_log_error_user", columnList = "userId")
 })
+/**
+ * A record of an unexpected server error: request path and method, error code and message, stack trace,
+ * user and client IP. Helps support staff find failures.
+ *
+ * @createdDate 2026-11-16
+ * @updateDate 2026-11-18
+ */
 @Getter
 @Setter
 @NoArgsConstructor

@@ -3,9 +3,17 @@ package com.ayanlab.security.authz;
 import java.util.UUID;
 
 /**
- * Decides whether an access token's authorization snapshot is still current.
- * Tokens carry {@link #CLAIM} = {@code "{appVersion}.{profileVersion}"}; the platform bumps the app version on
- * role / policy-group / permission changes and the profile version on profile grant changes.
+ * Checks whether an access token's authorization data is still current.
+ *
+ * Why: when a role or permission changes, tokens issued earlier still carry the old rights. The token
+ * carries a version claim (av = appVersion.profileVersion). If the current version is different, the
+ * token is treated as stale, so the change takes effect without waiting for the token to expire.
+ * How: isCurrent() compares the token's version with currentVersion(). If the version is unknown, the
+ * token is accepted. A stale token is marked with the X-Authz-Stale response header, so the client knows
+ * to refresh.
+ *
+ * @createdDate 2026-11-18
+ * @updateDate 2026-11-18
  */
 public interface AuthzVersionChecker {
 

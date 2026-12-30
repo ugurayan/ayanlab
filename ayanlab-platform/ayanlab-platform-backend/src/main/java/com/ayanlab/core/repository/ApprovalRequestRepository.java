@@ -9,6 +9,12 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 import java.util.UUID;
 
+/**
+ * Database access for approval requests. Adds lookups by subject, organisation and status, newest first.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-25
+ */
 @Repository
 public interface ApprovalRequestRepository extends JpaRepository<ApprovalRequest, UUID> {
 

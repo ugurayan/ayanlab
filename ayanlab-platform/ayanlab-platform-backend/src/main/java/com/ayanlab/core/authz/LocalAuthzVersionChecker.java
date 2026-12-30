@@ -11,7 +11,14 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
-/** Platform-side checker: reads the versions straight from the {@code core} schema (briefly cached). */
+/**
+ * Version checker used inside the platform itself. It reads the app and profile versions directly from
+ * the core schema, so the platform does not call its own HTTP API.
+ * Results are cached for a few seconds (default 5 s) to keep the database load low.
+ *
+ * @createdDate 2026-11-18
+ * @updateDate 2026-11-18
+ */
 @Component
 public class LocalAuthzVersionChecker implements AuthzVersionChecker {
 

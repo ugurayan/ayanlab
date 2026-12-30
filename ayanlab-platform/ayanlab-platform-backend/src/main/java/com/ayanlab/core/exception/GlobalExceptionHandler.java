@@ -9,6 +9,20 @@ import org.springframework.web.bind.annotation.*;
 import java.util.*;
 import java.util.stream.Collectors;
 
+/**
+ * Turns exceptions into HTTP responses with the standard ApiResponse body, in one place.
+ *
+ * Mapping: ResourceNotFoundException -> 404, ForbiddenException -> 403, BadRequestException -> 400,
+ * ConflictException -> 409, CoreException -> by its code (NOT_FOUND 404, FORBIDDEN or UNAUTHORIZED 403,
+ * conflict codes 409, INVALID_CREDENTIALS 401, anything else 400), validation errors -> 400 with the
+ * field messages, missing header -> 400, anything else -> 500.
+ *
+ * Note: the catch-all handler currently returns the exception message to the client and prints the stack
+ * trace. The comment in the code says it should not leak internals, so this behaviour should be reviewed.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-11-25
+ */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
@@ -67,6 +81,13 @@ public class GlobalExceptionHandler {
             .body(ApiResponse.error("Missing required header: " + ex.getHeaderName()));
     }
 
+    /**
+     * Catch-all for unexpected errors: returns HTTP 500 with the exception message in the body. The
+     * stack trace is printed to the server log. See the class note about the message being exposed.
+     *
+     * @createdDate 2026-05-14
+     * @updateDate 2026-11-25
+     */
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiResponse<Void>> handleGeneral(Exception ex) {
         // Keep server logs actionable; avoid leaking internals to clients.

@@ -22,8 +22,15 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * App-backend checker: asks the platform for the current authz version and caches it briefly.
- * If the platform cannot be reached the token is accepted (it is still signed and expires normally).
+ * Version checker for product backends. It asks the platform for the current version of an app and
+ * profile, and caches the answer for a short time (default 30 s).
+ *
+ * Why: avoids a platform call on every request, while still picking up changes within seconds.
+ * Failure policy: if the platform cannot be reached (or the internal token is not set), the token is
+ * accepted. It is still signed and expires normally, so a platform outage does not lock users out.
+ *
+ * @createdDate 2026-11-18
+ * @updateDate 2026-11-25
  */
 @Slf4j
 @Component
@@ -49,6 +56,13 @@ public class RemoteAuthzVersionChecker implements AuthzVersionChecker {
         this.objectMapper = objectMapper;
     }
 
+    /**
+     * Returns the cached version when it is fresh, otherwise fetches it from the platform and caches
+     * it. A null result is not cached, so the next call tries again.
+     *
+     * @createdDate 2026-11-18
+     * @updateDate 2026-11-25
+     */
     @Override
     public String currentVersion(String appCode, UUID profileId) {
         String key = appCode + "|" + profileId;

@@ -1,6 +1,7 @@
 package com.ayanlab.core.infra.upload;
 
 import com.ayanlab.core.config.GcpStorageProperties;
+import com.ayanlab.core.infra.gcp.GcpServiceAccount;
 import com.ayanlab.core.upload.ExifCleanupPort;
 import com.google.auth.oauth2.ServiceAccountCredentials;
 import com.google.cloud.storage.Blob;
@@ -10,19 +11,24 @@ import com.google.cloud.storage.Storage;
 import com.google.cloud.storage.StorageOptions;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.core.io.ClassPathResource;
-import org.springframework.core.io.FileSystemResource;
-import org.springframework.core.io.Resource;
 import org.springframework.util.StringUtils;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
-import java.io.InputStream;
 
 /**
- * Re-encodes JPEG/PNG via ImageIO (drops EXIF/GPS). Non-images are left untouched.
+ * Removes location and camera metadata (EXIF, GPS) from uploaded photos.
+ *
+ * How: it reads the object from the bucket, checks that it is a JPEG or PNG, decodes it with ImageIO and
+ * writes it back under the same key. Writing the image again drops the metadata. Other file types are left
+ * alone.
+ * CAVEATS: re-encoding a JPEG is lossy, so quality can drop slightly. The object is overwritten in place. A
+ * new Storage client is created for each call. Every failure is logged, and the upload is not rolled back.
+ *
+ * @createdDate 2026-12-12
+ * @updateDate 2026-12-12
  */
 public class GcsExifCleanupAdapter implements ExifCleanupPort {
 
@@ -36,6 +42,13 @@ public class GcsExifCleanupAdapter implements ExifCleanupPort {
         this.enabled = enabled;
     }
 
+    /**
+     * Strips the metadata of one uploaded object. Does nothing when the adapter is disabled, the key is empty,
+     * the bucket is not configured, the object is missing, or the file is not a readable JPEG or PNG.
+     *
+     * @createdDate 2026-12-12
+     * @updateDate 2026-12-12
+     */
     @Override
     public void stripMetadata(String objectKey) {
         if (!enabled || !StringUtils.hasText(objectKey)) {
@@ -93,31 +106,13 @@ public class GcsExifCleanupAdapter implements ExifCleanupPort {
 
     private Storage storageClient() throws Exception {
         return StorageOptions.newBuilder()
-                .setProjectId(props.getProjectId())
+                .setProjectId(GcpServiceAccount.projectId(props.getProjectId(), props.getCredentialsResource()))
                 .setCredentials(credentials())
                 .build()
                 .getService();
     }
 
-    private ServiceAccountCredentials credentials() throws Exception {
-        Resource resource = resolveCredentialsResource();
-        try (InputStream in = resource.getInputStream()) {
-            return ServiceAccountCredentials.fromStream(in);
-        }
-    }
-
-    private Resource resolveCredentialsResource() {
-        String location = props.getCredentialsResource();
-        if (!StringUtils.hasText(location)) {
-            String envPath = System.getenv("GOOGLE_APPLICATION_CREDENTIALS");
-            if (StringUtils.hasText(envPath)) {
-                return new FileSystemResource(envPath);
-            }
-            throw new IllegalStateException("GCS credentials missing for EXIF strip");
-        }
-        if (location.startsWith("classpath:")) {
-            return new ClassPathResource(location.substring("classpath:".length()));
-        }
-        return new FileSystemResource(location);
+    private ServiceAccountCredentials credentials() {
+        return GcpServiceAccount.credentials(props.getCredentialsResource());
     }
 }

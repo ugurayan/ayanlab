@@ -19,6 +19,16 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+/**
+ * REST endpoints for policy groups given to a profile, under /core/api/profile-policy-groups.
+ * Create (POST), update (PUT /{id}), list (GET), get one (GET /{id}) and delete (DELETE /{id}) where the
+ * controller defines them. Bodies and replies use ApiResponse. The caller's CoreContext comes from the
+ * @ClientHeaders argument, and the work is done by the matching service.
+ * Access: protected by @RequirePermission on each method (see the annotations for the exact permission codes).
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-25
+ */
 @Slf4j
 @AuthPlatformApi
 @RestController

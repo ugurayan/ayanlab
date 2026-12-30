@@ -18,6 +18,14 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.UUID;
 
+/**
+ * Returns authorization data: the caller's own effective permissions (GET /authorization/effective), and the
+ * effective permissions of a given profile (GET /authorization/profiles/{profileId}/effective).
+ * Access: no permission annotation on the profile endpoint, so review who may read another profile's rights.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-25
+ */
 @Slf4j
 @AuthPlatformApi
 @RestController

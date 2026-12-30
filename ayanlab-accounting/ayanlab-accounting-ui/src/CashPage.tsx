@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api, CashAccount, CashReport } from './api';
 import { useT } from './i18n/locale';
+import { CashMovements } from './FinancePages';
 
 type Props = { onError: (msg: string) => void };
 
@@ -135,6 +136,7 @@ export function CashPage({ onError }: Props) {
           {accounts.length === 0 && <tr><td colSpan={7}>{t('cash.empty')}</td></tr>}
         </tbody>
       </table></div>
+          <CashMovements accounts={accounts} onChanged={loadReport} onError={onError} />
     </section>
   );
 }

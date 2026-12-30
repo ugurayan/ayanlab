@@ -13,7 +13,16 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
- * In-app inbox (memory) + optional push/SMS/email channels (HRM TODO P0-05).
+ * Default notification delivery: keeps an in-app inbox per user and can also send push, SMS and email.
+ *
+ * Flow: each notification is added to the user's in-app list (newest first). Then, for each channel the
+ * request asks for, it is sent: push to the device token in the payload, SMS to the phone in the payload,
+ * and email to the address in the payload. A failed SMS or email is logged and does not stop the others.
+ * CAVEAT: the in-app inbox lives in memory. It is lost on restart, is not shared between instances, and
+ * has no size limit.
+ *
+ * @createdDate 2026-12-12
+ * @updateDate 2026-12-12
  */
 public class DefaultNotificationAdapter implements NotificationPort {
 
@@ -30,6 +39,13 @@ public class DefaultNotificationAdapter implements NotificationPort {
         this.emailService = emailService;
     }
 
+    /**
+     * Stores the notification in the user's inbox and sends it on each requested channel. Does nothing when
+     * the user id or the request is null.
+     *
+     * @createdDate 2026-12-12
+     * @updateDate 2026-12-12
+     */
     @Override
     public void notifyUser(UUID userId, NotificationRequest request) {
         if (userId == null || request == null) {
@@ -80,6 +96,12 @@ public class DefaultNotificationAdapter implements NotificationPort {
         }
     }
 
+    /**
+     * Returns a copy of the user's in-app notifications, newest first.
+     *
+     * @createdDate 2026-12-12
+     * @updateDate 2026-12-12
+     */
     public java.util.List<StoredNotification> listInApp(UUID userId) {
         return java.util.List.copyOf(inbox.getOrDefault(userId, new CopyOnWriteArrayList<>()));
     }

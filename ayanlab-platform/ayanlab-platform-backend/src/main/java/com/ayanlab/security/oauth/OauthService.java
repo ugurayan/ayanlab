@@ -33,6 +33,32 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.*;
 
+/**
+ * Implements social sign-in with Google, Facebook, GitHub and LinkedIn (OAuth 2.0 authorization code flow).
+ *
+ * The flow in four steps:
+ * 1. buildAuthorizationUrl(): creates a signed state value (provider, app, return URL, profile type, nonce,
+ *    expiry of 15 minutes) and returns the provider's login URL.
+ * 2. The provider redirects back with a code and the state.
+ * 3. handleCallback(): checks the state signature and expiry, exchanges the code for an access token, loads
+ *    the provider's profile (email, name, picture, whether the email is verified), and signs the user in
+ *    through AuthService.completeSocialLogin(). It stores the link between the provider account and the user.
+ * 4. It redirects the browser to the app's return URL.
+ *
+ * Security measures: the state is HMAC-signed, so it cannot be forged, and it expires after 15 minutes. It is
+ * not single-use, so it can be reused within those 15 minutes. The return URL is checked against an allow-list (localhost, ayanlab.com and the app deep-link
+ * schemes). Provider failures and missing data are turned into specific errors.
+ *
+ * SECURITY NOTES (current behaviour):
+ * - The redirect puts the access token and refresh token in the URL query string. URLs are stored in browser
+ *   history and in server and proxy logs, so this should be replaced by a one-time code or a secure cookie.
+ * - If ayanlabs.jwt.secret is empty, the state is signed with the fixed string "dev-oauth-state-secret". A
+ *   deployment with no JWT secret would then accept forged states. In production the secret must be set.
+ * - The state is not checked against a server-side record, so it cannot be revoked before it expires.
+ *
+ * @createdDate 2026-12-12
+ * @updateDate 2026-12-12
+ */
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -52,6 +78,13 @@ public class OauthService {
 
     private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build();
 
+    /**
+     * Builds the provider's login URL for the app. Requires the provider to be enabled and configured,
+     * the app to exist, and a return URL on the allow-list. The signed state carries everything the callback needs.
+     *
+     * @createdDate 2026-12-12
+     * @updateDate 2026-12-12
+     */
     public String buildAuthorizationUrl(String provider, String appKey, String returnUrl, String profileType) {
         String p = normalizeProvider(provider);
         OauthProperties.ProviderConfig cfg = requireEnabled(p);
@@ -83,6 +116,14 @@ public class OauthService {
                 .toUriString();
     }
 
+    /**
+     * Completes the sign-in after the provider redirects back. Verifies the state (provider and signature),
+     * exchanges the code, loads the profile, signs the user in, saves the provider link, and returns the return
+     * URL with the tokens and identifiers appended as query parameters (see the class note on tokens in URLs).
+     *
+     * @createdDate 2026-12-12
+     * @updateDate 2026-12-12
+     */
     @Transactional
     public String handleCallback(String provider, String code, String state, CoreContext context) {
         String p = normalizeProvider(provider);
@@ -128,6 +169,13 @@ public class OauthService {
         return redirect.build().toUriString();
     }
 
+    /**
+     * Creates or updates the link between the user and the provider account (provider plus the provider's
+     * user id), with the latest email, name and picture.
+     *
+     * @createdDate 2026-12-12
+     * @updateDate 2026-12-12
+     */
     private void upsertIdentity(UUID appId, UUID userId, String provider, IdpProfile profile) {
         UserOauthIdentity identity = identityRepository
                 .findByAppIdAndProviderAndProviderUserId(appId, provider, profile.providerUserId())
@@ -146,6 +194,14 @@ public class OauthService {
         identityRepository.save(identity);
     }
 
+    /**
+     * Exchanges the authorization code for tokens at the provider's token endpoint (form POST, 15 s timeout).
+     * A failure is logged with the provider's response and reported as OAUTH_TOKEN_ERROR. Some providers
+     * (Facebook) answer in form encoding, so the body is parsed either way.
+     *
+     * @createdDate 2026-12-12
+     * @updateDate 2026-12-12
+     */
     private JsonNode exchangeCode(String provider, OauthProperties.ProviderConfig cfg, String code) {
         try {
             String body = "grant_type=authorization_code"
@@ -191,6 +247,13 @@ public class OauthService {
         return node;
     }
 
+    /**
+     * Loads the user's profile from the provider with the access token, using the parser for that provider.
+     * Facebook requests extra fields (name, email, first and last name, large picture).
+     *
+     * @createdDate 2026-12-12
+     * @updateDate 2026-12-12
+     */
     private IdpProfile fetchProfile(
             String provider,
             OauthProperties.ProviderConfig cfg,
@@ -259,6 +322,13 @@ public class OauthService {
         );
     }
 
+    /**
+     * Reads the GitHub profile. GitHub does not always return a public email, so the address is taken from the
+     * emails endpoint: the verified primary address if there is one, otherwise any verified address. The name is split into first and last name for the profile.
+     *
+     * @createdDate 2026-12-12
+     * @updateDate 2026-12-12
+     */
     private IdpProfile parseGithub(JsonNode n, String accessToken) throws Exception {
         String email = text(n, "email");
         boolean verified = false;
@@ -345,7 +415,14 @@ public class OauthService {
         return p;
     }
 
-    /** Allow http(s) localhost / private-dev hosts and known app deep-link schemes. */
+    /**
+     * Allows only http/https URLs for localhost, 127.0.0.1, [::1], *.localhost, ayanlab.com and its
+     * subdomains, and the app deep-link schemes ayanlab and ayanlabhrm. Anything else is rejected, which stops
+     * the callback from redirecting to an arbitrary site.
+     *
+     * @createdDate 2026-12-12
+     * @updateDate 2026-12-12
+     */
     private static void assertSafeReturnUrl(String returnUrl) {
         try {
             URI uri = URI.create(returnUrl);
@@ -373,6 +450,12 @@ public class OauthService {
         }
     }
 
+    /**
+     * Encodes the state payload as Base64 JSON and appends an HMAC-SHA256 signature.
+     *
+     * @createdDate 2026-12-12
+     * @updateDate 2026-12-12
+     */
     private String signState(Map<String, String> payload) {
         try {
             String json = objectMapper.writeValueAsString(payload);
@@ -385,6 +468,13 @@ public class OauthService {
         }
     }
 
+    /**
+     * Checks the state signature first, then decodes it and checks the expiry. Any problem gives
+     * BadRequestException, so a tampered or expired state is never used.
+     *
+     * @createdDate 2026-12-12
+     * @updateDate 2026-12-12
+     */
     @SuppressWarnings("unchecked")
     private Map<String, String> verifyState(String state) {
         try {
@@ -409,6 +499,13 @@ public class OauthService {
         }
     }
 
+    /**
+     * Computes the HMAC-SHA256 signature of the state body. The key is ayanlabs.jwt.secret, or the fixed
+     * development string when it is empty (see the class note).
+     *
+     * @createdDate 2026-12-12
+     * @updateDate 2026-12-12
+     */
     private String hmac(String body) throws Exception {
         String secret = StringUtils.hasText(jwtSecret) ? jwtSecret : "dev-oauth-state-secret";
         Mac mac = Mac.getInstance("HmacSHA256");

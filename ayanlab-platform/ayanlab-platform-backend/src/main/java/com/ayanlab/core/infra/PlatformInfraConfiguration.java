@@ -35,6 +35,20 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.lang.Nullable;
 
+/**
+ * Wires the infrastructure ports (cache, uploads, OTP, push, notifications, audit, device sessions) to
+ * their implementations.
+ *
+ * Why: business code depends on ports such as CachePort or PushPort. This class decides which
+ * implementation runs, based on configuration.
+ * How: each bean is conditional on a property and on @ConditionalOnMissingBean, so a product can replace any
+ * of them with its own bean. Examples: Redis cache when redis-enabled is true, otherwise in memory; FCM push
+ * when fcm.enabled is true, otherwise a logging stub; EXIF stripping when exif-strip-enabled is true,
+ * otherwise a no-op.
+ *
+ * @createdDate 2026-12-12
+ * @updateDate 2026-12-12
+ */
 @Configuration
 @EnableConfigurationProperties(PlatformInfraProperties.class)
 public class PlatformInfraConfiguration {

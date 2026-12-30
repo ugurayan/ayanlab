@@ -4,6 +4,12 @@ import jakarta.validation.constraints.*;
 import lombok.Data;
 import java.util.UUID;
 
+/**
+ * Body for sign-in: email or phone, app key, and optional organisation and profile selection.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-11-25
+ */
 @Data
 public class LoginRequest {
     private String email;

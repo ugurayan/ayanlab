@@ -5,7 +5,12 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Append-only audit sink (HRM TODO P0-07). Swap for JPA table without changing callers.
+ * Default audit sink: writes each audit event to the application log.
+ * It is the fallback when no database audit table is configured. Replace it with a JPA implementation of
+ * AuditAppendPort to keep the events in the database. Callers do not change.
+ *
+ * @createdDate 2026-12-12
+ * @updateDate 2026-12-12
  */
 public class LoggingAuditAppendAdapter implements AuditAppendPort {
 

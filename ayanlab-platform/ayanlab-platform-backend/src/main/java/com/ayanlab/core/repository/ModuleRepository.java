@@ -9,6 +9,12 @@ import org.springframework.stereotype.Repository;
 import java.util.Optional;
 import java.util.UUID;
 
+/**
+ * Database access for modules. Finds a module by code and runs case-insensitive searches by code and name.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-11-18
+ */
 @Repository
 public interface ModuleRepository extends JpaRepository<Module, UUID> {
     Optional<Module> findByCode(String code);

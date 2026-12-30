@@ -23,6 +23,17 @@ import java.util.UUID;
 
 import static com.ayanlab.core.mapping.BaseMapper.map;
 
+/**
+ * Business logic for payments: create, update, delete, find, list by app, invoice or status, and find by provider
+ * transaction id.
+ * What: a payment records money received for an invoice or subscription.
+ * How: create requires a profile (from the body or the X-Profile-Id header). It refuses a second payment for the
+ * same transaction (CONFLICT). Each change calls assertAppScope, so a caller cannot change another app's payment
+ * (FORBIDDEN). The transaction and invoice must belong to the same app as the payment (INVALID_ARGUMENT).
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-12-12
+ */
 @Service
 @RequiredArgsConstructor
 public class PaymentService implements IPaymentService {

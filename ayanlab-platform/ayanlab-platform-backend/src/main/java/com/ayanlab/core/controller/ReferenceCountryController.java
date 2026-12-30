@@ -16,6 +16,16 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * REST endpoints for countries (read-only), under /core/api/reference-countries.
+ * Create (POST), update (PUT /{id}), list (GET), get one (GET /{id}) and delete (DELETE /{id}) where the
+ * controller defines them. Bodies and replies use ApiResponse. The caller's CoreContext comes from the
+ * @ClientHeaders argument, and the work is done by the matching service.
+ * Access: NO permission annotation. Any signed-in user can call these endpoints; the service does no role or permission check either. SECURITY NOTE: review before production use.
+ *
+ * @createdDate 2026-11-26
+ * @updateDate 2026-11-26
+ */
 @Slf4j
 @CoreBusinessApi
 @RestController

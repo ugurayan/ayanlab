@@ -12,6 +12,12 @@ import java.util.UUID;
 @EntityListeners(AuthzChangeListener.class)
 @Table(name = "ProfileRole", schema = "core",
        uniqueConstraints = @UniqueConstraint(columnNames = {"profileId", "roleId"}))
+/**
+ * Gives a profile a role, with the date granted, who granted it and an optional expiry.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-11-18
+ */
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class ProfileRole extends BaseEntity {
 

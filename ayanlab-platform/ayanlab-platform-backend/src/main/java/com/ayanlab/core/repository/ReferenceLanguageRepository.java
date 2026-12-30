@@ -7,6 +7,12 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+/**
+ * Database access for the language list. Finds a language by code, and lists active languages by name.
+ *
+ * @createdDate 2026-11-26
+ * @updateDate 2026-11-26
+ */
 public interface ReferenceLanguageRepository extends JpaRepository<ReferenceLanguage, UUID> {
 
     Optional<ReferenceLanguage> findByCode(String code);

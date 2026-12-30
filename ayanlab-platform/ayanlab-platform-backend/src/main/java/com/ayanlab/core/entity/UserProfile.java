@@ -13,6 +13,14 @@ import java.util.*;
        uniqueConstraints = {
            @UniqueConstraint(columnNames = {"userId", "appId", "profileSlug"})
        })
+/**
+ * A profile of a user in one app. A user can have several profiles (for example a personal one and one
+ * for an organisation). Holds the slug used in URLs, the tenancy (personal or organisation), the registration
+ * status, approval, the organisation and the profile's authorization version.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-12-12
+ */
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class UserProfile extends BaseEntity {
     @Column(nullable = false, name = "profileSlug")

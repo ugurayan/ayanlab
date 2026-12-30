@@ -4,5 +4,6 @@ class LegalLinks {
   static const terms = 'https://accounting.ayanlab.com/legal/terms-of-service';
   static const privacy = 'https://accounting.ayanlab.com/legal/privacy-notice';
   static const esign = 'https://accounting.ayanlab.com/legal/esign-consent';
-  static const communications = 'https://accounting.ayanlab.com/legal/electronic-communications';
+  static const communications =
+      'https://accounting.ayanlab.com/legal/electronic-communications';
 }

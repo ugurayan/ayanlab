@@ -22,6 +22,14 @@ import java.util.UUID;
         @Index(name = "idx_transaction_status", columnList = "appId,status")
     }
 )
+/**
+ * A payment transaction with the provider: idempotency key (so a repeated request is not charged twice),
+ * amount, status (PENDING, AUTHORIZED, CAPTURED, FAILED, CANCELLED, REFUNDED), provider, provider's transaction
+ * id and any failure reason. The idempotency key is used to recognise a repeated request.
+ *
+ * @createdDate 2026-11-14
+ * @updateDate 2026-11-25
+ */
 @Getter
 @Setter
 @NoArgsConstructor

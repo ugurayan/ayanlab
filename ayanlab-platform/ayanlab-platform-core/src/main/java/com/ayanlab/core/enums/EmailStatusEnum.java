@@ -1,8 +1,10 @@
 package com.ayanlab.core.enums;
 
 /**
- *  Sent > Approved
- *  Sent > Not Approved
+ * Status of an email address: Approved, Not_Approved, or Sent.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-11-25
  */
 public enum EmailStatusEnum {
     Approved,

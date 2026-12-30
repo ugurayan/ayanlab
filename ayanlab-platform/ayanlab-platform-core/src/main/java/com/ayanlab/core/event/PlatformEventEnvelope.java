@@ -10,7 +10,14 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Cross-product Kafka / event-bus envelope (HRM TODO P0-01, docs TR-ARC-002).
+ * Standard wrapper for events sent between products over the event bus (Kafka).
+ *
+ * Fields: type (event name), tenantId, correlationId (to follow a request across services),
+ * occurredAt (set to now by of()), and payload. Null fields are left out of the JSON.
+ * Why: every consumer can read the same header fields without knowing the payload format.
+ *
+ * @createdDate 2026-12-12
+ * @updateDate 2026-12-12
  */
 @Data
 @Builder

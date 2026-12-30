@@ -975,5 +975,22 @@
         "type": "String"
       }
     }
-  }
+  },
+  "gsSignUp": "Sign up",
+  "gsStepAccount": "User registration",
+  "gsStepOrgV": "Choose organisation",
+  "gsStepCompanyV": "Company name",
+  "gsStepAgreementsV": "Agreements",
+  "gsWizardSub": "Four short steps. Your answers are kept if you leave.",
+  "gsAccountSub": "Your name, contact details and a password. We send codes to confirm the email and phone.",
+  "gsAccountDone": "Account created for {email}.",
+  "@gsAccountDone": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "gsCompanyJoinSub": "You are joining this organisation. Its administrator manages the company details.",
+  "gsBrandTagline": "Bookkeeping & stock for US small business"
 }

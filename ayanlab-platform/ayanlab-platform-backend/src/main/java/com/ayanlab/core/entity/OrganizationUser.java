@@ -8,6 +8,12 @@ import lombok.*;
 
 import java.util.UUID;
 
+/**
+ * Membership of a user in an organisation. Unique per user and organisation (the database enforces this).
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-11-18
+ */
 @Entity
 @Table(name = "OrganizationUser", schema = "core", uniqueConstraints = @UniqueConstraint(columnNames = {"userId", "orgId"}))
 @Getter

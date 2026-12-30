@@ -3,7 +3,14 @@ package com.ayanlab.core.provider;
 import java.util.*;
 
 /**
- * Builds a serializable snapshot of the current JWT-backed {@link AppSecurityContext} for module authorization APIs.
+ * Builds a plain map of the current caller's identity and rights, for the authorization
+ * endpoints.
+ *
+ * Why: the frontend and other services need a readable view of "what can this user do" in one
+ * call. The map contains only safe data (no tokens) and is unmodifiable.
+ *
+ * @createdDate 2026-05-14
+ * @updateDate 2026-11-18
  */
 public final class AuthorizationSnapshots {
 
