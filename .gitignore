@@ -38,6 +38,7 @@ docker/data/
 
 # Local logs / pids (run-apps.sh)
 logs/
+*.log
 *.pid
 
 # PostgreSQL dumps (migrations and sources under src/ are tracked)
