@@ -54,15 +54,24 @@ public class AuthorizationController extends BaseController {
             @ClientHeaders ClientHeadersPayload headers) {
         TracedCall call = tracedCall(log, "get-authorization-context", "GET", BASE_PATH + "/context", headers, null, null);
         try {
-            CrmScope scope = CrmScope.of(call.context());
             Map<String, Object> data = new LinkedHashMap<>(AuthorizationSnapshots.currentPrincipal());
-            Set<String> allowed = accessProfiles.allowedModules(scope);
-            List<String> modules = AccessModules.CATALOG.stream().map(AccessModules.Module::key)
-                    .filter(k -> allowed == null || allowed.contains(k)).toList();
-            data.put("modules", new ArrayList<>(modules));
-            data.put("restricted", allowed != null);
-            data.put("moduleCatalog", AccessModules.CATALOG);
-            data.put("profileKind", profileKind(data, scope));
+            if (call.context().getOrgId() == null) {
+                // Sign-up wizard: the user has no organisation yet, so there is no CRM scope to check. Modules unlock
+                // once an organisation is chosen and the user signs in again.
+                data.put("modules", new ArrayList<>());
+                data.put("restricted", true);
+                data.put("moduleCatalog", AccessModules.CATALOG);
+                data.put("profileKind", "ORG_MEMBER");
+            } else {
+                CrmScope scope = CrmScope.of(call.context());
+                Set<String> allowed = accessProfiles.allowedModules(scope);
+                List<String> modules = AccessModules.CATALOG.stream().map(AccessModules.Module::key)
+                        .filter(k -> allowed == null || allowed.contains(k)).toList();
+                data.put("modules", new ArrayList<>(modules));
+                data.put("restricted", allowed != null);
+                data.put("moduleCatalog", AccessModules.CATALOG);
+                data.put("profileKind", profileKind(data, scope));
+            }
             ResponseEntity<ApiResponse<Map<String, Object>>> response = okBody(data, call.context());
             call.trace().success(Map.of("success", true));
             return response;
