@@ -11,6 +11,7 @@ import { LoginPage } from "./pages/LoginPage";
 import { OnboardingApprovalsPage } from "./pages/OnboardingApprovalsPage";
 import { ProfilePage } from "./pages/ProfilePage";
 import { RegisterPage } from "./pages/RegisterPage";
+import { SubscriptionPage } from "./pages/SubscriptionPage";
 
 export default function App() {
   return (
@@ -30,6 +31,7 @@ export default function App() {
           >
             <Route path="/" element={<HomePage />} />
             <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/subscription" element={<SubscriptionPage />} />
             <Route path="/approvals/onboarding" element={<OnboardingApprovalsPage />} />
             <Route path="/entities/:entityId" element={<EntityCrudPage />} />
           </Route>
