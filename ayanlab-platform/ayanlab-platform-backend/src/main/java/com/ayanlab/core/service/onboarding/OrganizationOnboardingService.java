@@ -154,6 +154,11 @@ public class OrganizationOnboardingService {
         var m = membership(orgId, userId);
         MembershipStatus target = approve ? MembershipStatus.ACTIVE : MembershipStatus.REJECTED;
         OnboardingTransitions.require(m.getStatus(), target);
+        // Adding a user needs an active subscription for the app. Trial and expired organisations can still use it, but cannot grow.
+        if (approve && m.getAppId() != null
+                && !"ACTIVE".equals(entitlements.resolve(orgId, m.getAppId()).status())) {
+            throw new ConflictException("SUBSCRIPTION_REQUIRED: an active subscription is needed to add users");
+        }
         m.setStatus(target);
         m.setDecidedBy(actorId);
         m.setDecidedAt(Instant.now());

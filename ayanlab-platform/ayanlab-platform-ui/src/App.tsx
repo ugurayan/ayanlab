@@ -1,3 +1,4 @@
+import { VerifyPage } from "./pages/VerifyPage";
 import { Navigate, Route, Routes } from "react-router-dom";
 import { PreferencesProvider } from "./i18n/Preferences";
 import { AuthProvider } from "./auth/AuthContext";
@@ -32,6 +33,7 @@ export default function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="/subscription" element={<SubscriptionPage />} />
+            <Route path="/verify" element={<VerifyPage />} />
             <Route path="/approvals/onboarding" element={<OnboardingApprovalsPage />} />
             <Route path="/entities/:entityId" element={<EntityCrudPage />} />
           </Route>

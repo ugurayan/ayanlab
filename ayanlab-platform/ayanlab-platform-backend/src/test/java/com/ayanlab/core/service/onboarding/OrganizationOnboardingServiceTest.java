@@ -35,6 +35,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -115,6 +116,9 @@ class OrganizationOnboardingServiceTest {
 
         entitlements = mock(com.ayanlab.core.subscription.SubscriptionEntitlementService.class);
         service = new OrganizationOnboardingService(orgRepo, memberRepo, verRepo, eventRepo, profileRepo, fileRepo, orgUserRepo, entitlements);
+        // Adding users is allowed by default; individual tests override this to check the subscription gate.
+        when(entitlements.resolve(any(), any()))
+                .thenReturn(new com.ayanlab.core.subscription.SubscriptionEntitlementService.Entitlement("ACTIVE", true, null, null));
         addProfile(user);
         addProfile(admin);
     }
@@ -199,6 +203,15 @@ class OrganizationOnboardingServiceTest {
     void joinRequestToUnapprovedOrganisationIsRefused() {
         var org = createOrg();
         assertThrows(ConflictException.class, () -> service.requestJoin(user, org.getId(), app, "hi", null));
+    }
+
+    @Test
+    void addingAUserNeedsAnActiveSubscription() {
+        var org = approvedOrg();
+        service.requestJoin(user, org.getId(), app, "hello", null);
+        when(entitlements.resolve(org.getId(), app))
+                .thenReturn(new com.ayanlab.core.subscription.SubscriptionEntitlementService.Entitlement("TRIALING", true, null, 2L));
+        assertThrows(ConflictException.class, () -> service.decideJoin(org.getId(), user, true, admin, false));
     }
 
     @Test

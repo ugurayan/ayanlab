@@ -227,13 +227,19 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private static void writeSubscriptionRequired(HttpServletResponse response, Claims claims) throws IOException {
         String status = claims.get(EntitlementClaims.STATUS, String.class);
+        // Only organisation admins and billing admins are sent to the subscription page. Others see a notice.
+        List<String> roles = toStringList(claims.get("roles"));
+        boolean canManage = roles != null && roles.stream().anyMatch(SUBSCRIPTION_MANAGER_ROLES::contains);
         response.setStatus(HttpServletResponse.SC_PAYMENT_REQUIRED);
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
         response.getWriter().write("{\"success\":false,\"code\":\"" + EntitlementClaims.REQUIRED_CODE
                 + "\",\"message\":\"Subscription required\",\"data\":{\"status\":\""
-                + (status == null ? "NONE" : status) + "\"}}");
+                + (status == null ? "NONE" : status) + "\",\"canManageSubscription\":" + canManage + "}}");
     }
+
+    private static final java.util.Set<String> SUBSCRIPTION_MANAGER_ROLES = java.util.Set.of(
+            "ORG_ADMIN", "ORGANIZATION_ADMINISTRATOR", "ORG_BILLING_ADMIN");
 
     private static String firstNonBlank(String... values) {
         if (values == null) {
