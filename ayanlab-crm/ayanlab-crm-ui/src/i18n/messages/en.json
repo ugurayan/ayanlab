@@ -22,6 +22,7 @@
   "common.signInFailed": "Sign-in failed",
   "common.permissionDenied": "You do not have permission for this action.",
   "common.sessionExpired": "Your session has expired. Please sign in again.",
+  "common.subscriptionRequired": "Your trial has ended. Choose a plan to continue.",
   "common.requestFailed": "Request failed ({status})",
   "common.dash": "—",
   "nav.section.overview": "Overview",

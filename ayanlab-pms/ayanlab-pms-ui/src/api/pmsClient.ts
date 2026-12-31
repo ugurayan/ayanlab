@@ -44,6 +44,25 @@ export const authHttp = axios.create({
 http.interceptors.request.use(attachHeaders);
 authHttp.interceptors.request.use(attachHeaders);
 
+const PLATFORM_UI_URL = import.meta.env.VITE_PLATFORM_UI_URL ?? "http://localhost:3102";
+
+/** Sends the user to the platform's subscription page, which shows the access status and the plans. */
+export function redirectToSubscription(app: string) {
+  const url = new URL("/subscription", PLATFORM_UI_URL);
+  url.searchParams.set("appId", app);
+  url.searchParams.set("returnTo", window.location.origin);
+  window.location.assign(url.toString());
+}
+
+// 402: no active subscription for PMS. The subscription page takes over from here.
+http.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error?.response?.status === 402) redirectToSubscription(appId);
+    return Promise.reject(error);
+  }
+);
+
 export function createPmsClient() {
   if (MOCK_ONLY) {
     throw new Error("PMS HTTP client disabled while VITE_MOCK_ONLY=true");

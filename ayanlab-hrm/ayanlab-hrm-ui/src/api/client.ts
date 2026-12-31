@@ -18,6 +18,16 @@ export const appId =
 
 export const appKey = import.meta.env.VITE_APP_KEY ?? "hrm";
 
+const PLATFORM_UI_URL = import.meta.env.VITE_PLATFORM_UI_URL ?? "http://localhost:3102";
+
+/** Sends the user to the platform's subscription page, which shows the access status and the plans. */
+export function redirectToSubscription(app: string) {
+  const url = new URL("/subscription", PLATFORM_UI_URL);
+  url.searchParams.set("appId", app);
+  url.searchParams.set("returnTo", window.location.origin);
+  window.location.assign(url.toString());
+}
+
 export const http = axios.create({
   baseURL: apiBaseUrl,
   timeout: 15000
@@ -116,6 +126,8 @@ type RetriableConfig = InternalAxiosRequestConfig & { _authzRetried?: boolean };
     async (error) => {
       const retried = await retryIfStale(error?.response);
       if (retried) return retried;
+      // 402: no active subscription for HRM. The subscription page takes over from here.
+      if (error?.response?.status === 402) redirectToSubscription(appId);
       throw error;
     }
   );

@@ -1,8 +1,18 @@
-import { clearSession, getSession, SESSION_EXPIRED_EVENT } from './auth';
+import { APP_ID, clearSession, getSession, SESSION_EXPIRED_EVENT } from './auth';
 
 const BASE = '/accounting/api';
 
+const PLATFORM_UI_URL = import.meta.env.VITE_PLATFORM_UI_URL ?? 'http://localhost:3102';
+
 export class ApiError extends Error {}
+
+/** Sends the user to the platform's subscription page, which shows the access status and the plans. */
+function redirectToSubscription() {
+  const url = new URL('/subscription', PLATFORM_UI_URL);
+  url.searchParams.set('appId', APP_ID);
+  url.searchParams.set('returnTo', window.location.origin);
+  window.location.assign(url.toString());
+}
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const session = getSession();
@@ -19,6 +29,10 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     // Token süresi doldu veya geçersiz: oturumu bırak, App girişe döner.
     clearSession();
     window.dispatchEvent(new Event(SESSION_EXPIRED_EVENT));
+  }
+  // 402: no active subscription for accounting. The subscription page takes over from here.
+  if (res.status === 402) {
+    redirectToSubscription();
   }
   if (!res.ok) {
     throw new ApiError(body.error ?? `HTTP ${res.status}`);

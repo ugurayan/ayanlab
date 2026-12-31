@@ -17,6 +17,16 @@ function isSessionRejection(status: number, parsed: { message?: string } | null)
   return status === 401 || (status === 403 && !parsed?.message);
 }
 
+const PLATFORM_UI_URL = import.meta.env.VITE_PLATFORM_UI_URL ?? "http://localhost:3102";
+
+/** Sends the user to the platform's subscription page, which shows the access status and the plans. */
+export function redirectToSubscription(appId: string) {
+  const url = new URL("/subscription", PLATFORM_UI_URL);
+  url.searchParams.set("appId", appId);
+  url.searchParams.set("returnTo", window.location.origin);
+  window.location.assign(url.toString());
+}
+
 // Active UI language, kept in sync by LocaleProvider so requests and formatting follow the picker.
 let formatLocale: Locale = "en";
 export function setFormatLocale(locale: Locale) {
@@ -76,6 +86,11 @@ export async function api<T>(path: string, init: RequestInit & { json?: unknown 
     parsed = text ? JSON.parse(text) : null;
   } catch {
     parsed = null;
+  }
+  // 402: the organisation has no active subscription for CRM. Only the subscription page is shown from here.
+  if (response.status === 402) {
+    redirectToSubscription(APP_ID);
+    throw new ApiError(402, tr("common.subscriptionRequired"));
   }
   if (session && (!response.ok || parsed?.success === false) && isSessionRejection(response.status, parsed)) {
     window.dispatchEvent(new Event(SESSION_EXPIRED_EVENT));
