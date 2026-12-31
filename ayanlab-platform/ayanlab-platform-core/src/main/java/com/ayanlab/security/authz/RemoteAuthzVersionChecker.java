@@ -78,6 +78,24 @@ public class RemoteAuthzVersionChecker implements AuthzVersionChecker {
         return version;
     }
 
+    /**
+     * A token is stale when its version differs from the current one. This process may still hold an older cached
+     * version (for up to cache-seconds), so a token issued after a change would be rejected for that long. On a
+     * mismatch the platform is asked once more, bypassing the cache, before the token is treated as stale.
+     */
+    @Override
+    public boolean isCurrent(String appCode, UUID profileId, String tokenVersion) {
+        if (AuthzVersionChecker.super.isCurrent(appCode, profileId, tokenVersion)) {
+            return true;
+        }
+        String fresh = fetch(appCode, profileId);
+        if (fresh == null) {
+            return false;
+        }
+        cache.put(appCode + "|" + profileId, new Cached(fresh, Instant.now().plusSeconds(cacheSeconds)));
+        return fresh.equals(tokenVersion);
+    }
+
     private String fetch(String appCode, UUID profileId) {
         if (internalToken == null || internalToken.isBlank()) {
             return null;
