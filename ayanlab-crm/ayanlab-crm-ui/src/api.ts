@@ -5,6 +5,18 @@ import { messages } from "./i18n/messages";
 export const APP_ID = "5fd9fde7-e513-40fb-9622-9ce3e9699f89";
 const SESSION_KEY = "ayanlab.crm.session";
 
+/** Fired when the backend rejects the stored token. The App clears the session and shows sign-in. */
+export const SESSION_EXPIRED_EVENT = "ayanlab:crm-session-expired";
+
+/**
+ * The backend answers a missing or invalid token with a bare 403 (Spring's default entry point), while a real
+ * permission denial carries the service's own `message`. So a 401, or a 403 without a message on a signed-in
+ * request, means the session is no longer valid.
+ */
+function isSessionRejection(status: number, parsed: { message?: string } | null): boolean {
+  return status === 401 || (status === 403 && !parsed?.message);
+}
+
 // Active UI language, kept in sync by LocaleProvider so requests and formatting follow the picker.
 let formatLocale: Locale = "en";
 export function setFormatLocale(locale: Locale) {
@@ -64,6 +76,10 @@ export async function api<T>(path: string, init: RequestInit & { json?: unknown 
     parsed = text ? JSON.parse(text) : null;
   } catch {
     parsed = null;
+  }
+  if (session && (!response.ok || parsed?.success === false) && isSessionRejection(response.status, parsed)) {
+    window.dispatchEvent(new Event(SESSION_EXPIRED_EVENT));
+    throw new ApiError(401, tr("common.sessionExpired"));
   }
   if (!response.ok || parsed?.success === false) {
     const message = parsed?.message ?? (response.status === 403 ? tr("common.permissionDenied") : tr("common.requestFailed", { status: response.status }));

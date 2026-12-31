@@ -1,8 +1,17 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { api, loadSession, saveSession } from "./api";
+import { api, loadSession, saveSession, SESSION_EXPIRED_EVENT } from "./api";
 import type { Session } from "./types";
 import { useT } from "./i18n/locale";
 import { NAV, LABEL_KEY, type PageKey } from "./nav";
+
+const ALL_ITEMS = NAV.flatMap((group) => group.items);
+const PAGE_KEYS = new Set<string>(ALL_ITEMS.map((item) => item.key));
+
+/** Each page has its own URL path, e.g. `/leads`. Unknown paths open the dashboard. */
+function pageFromPath(pathname: string): PageKey {
+  const key = pathname.replace(/^\/+|\/+$/g, "");
+  return PAGE_KEYS.has(key) ? (key as PageKey) : "dashboard";
+}
 import { Topbar } from "./components/Topbar";
 import { Auth } from "./pages/Auth";
 import { Dashboard } from "./pages/Dashboard";
@@ -26,8 +35,25 @@ import { useChatSound } from "./presence";
 export default function App() {
   const { t } = useT();
   const [session, setSession] = useState<Session | null>(() => loadSession());
-  const [page, setPage] = useState<PageKey>("dashboard");
+  const [page, setPage] = useState<PageKey>(() => pageFromPath(window.location.pathname));
   const [navOpen, setNavOpen] = useState(false);
+
+  // A rejected token ends the session here, so the user lands on sign-in instead of a wall of permission errors.
+  useEffect(() => {
+    const expired = () => {
+      saveSession(null);
+      setSession(null);
+    };
+    window.addEventListener(SESSION_EXPIRED_EVENT, expired);
+    return () => window.removeEventListener(SESSION_EXPIRED_EVENT, expired);
+  }, []);
+
+  // Browser back/forward and typed URLs follow the page path.
+  useEffect(() => {
+    const onPop = () => setPage(pageFromPath(window.location.pathname));
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
 
   // Presence: this signed-in tab is online while it sends a heartbeat (every 30 seconds).
   useEffect(() => {
@@ -45,18 +71,23 @@ export default function App() {
 
   // On small screens the sidebar is a drawer; picking a page closes it.
   const navigate = (p: PageKey) => {
+    if (window.location.pathname !== `/${p}`) window.history.pushState(null, "", `/${p}`);
     setPage(p);
     setNavOpen(false);
   };
 
   const can = (perm?: string) => !perm || session.permissions.includes(perm);
+  const readPerm = ALL_ITEMS.find((item) => item.key === page)?.read;
   const logout = () => {
     saveSession(null);
     setSession(null);
   };
 
   let content: ReactNode;
-  switch (page) {
+  // A page the signed-in user cannot read shows the no-access notice and does not fetch its data.
+  if (!can(readPerm)) {
+    content = <p role="alert">{t("common.permissionDenied")}</p>;
+  } else switch (page) {
     case "dashboard": content = <Dashboard session={session} />; break;
     case "companies": content = <Companies session={session} />; break;
     case "contacts": content = <Contacts session={session} />; break;
