@@ -15,7 +15,9 @@ import org.springframework.stereotype.Component;
 import java.io.InputStream;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Startup order: Spring runs the CommandLineRunner beans in @Order sequence when the app starts. Each loader is idempotent, so a restart does not duplicate data. This loader is step 9. Reads db/bank-routing-catalog.json and loads the routing-number to institution names. Skips if the file is missing.
@@ -67,6 +69,14 @@ public class BankRoutingCatalogLoader implements CommandLineRunner {
             }
 
             boolean emptyTable = repository.count() == 0;
+            // Mevcut kayitlari tek sorguda al: satir basina findByRoutingNumber uzak DB'de
+            // ~18k round-trip yapar ve uygulamanin ready olmasini dakikalarca geciktirir.
+            Map<String, BankRoutingInstitution> existingByRouting = new HashMap<>();
+            if (!emptyTable) {
+                for (BankRoutingInstitution r : repository.findAll()) {
+                    existingByRouting.putIfAbsent(r.getRoutingNumber(), r);
+                }
+            }
 
             for (JsonNode node : banks) {
                 String routing = text(node, "routing");
@@ -93,9 +103,8 @@ public class BankRoutingCatalogLoader implements CommandLineRunner {
                 }
 
                 if (!emptyTable) {
-                    var existing = repository.findByRoutingNumber(routing);
-                    if (existing.isPresent()) {
-                        BankRoutingInstitution row = existing.get();
+                    BankRoutingInstitution row = existingByRouting.get(routing);
+                    if (row != null) {
                         if (!name.equals(row.getInstitutionName())) {
                             row.setInstitutionName(name);
                             row.setUpdatedAt(Instant.now());
