@@ -213,11 +213,11 @@ export function Topbar({ session, page, can, onNavigate, onMenu }: Props) {
         <SidePanel title={t(LABEL_KEY[page])} onClose={() => setGuideOpen(false)}>
           <VStack gap={5}>
             <VStack gap={2}>
-              <Text type="label">{t("guide.whatTitle")}</Text>
+              <Text type="label" weight="semibold">{t("guide.whatTitle")}</Text>
               <Text>{t(`guide.${page}.what`)}</Text>
             </VStack>
             <VStack gap={2}>
-              <Text type="label">{t("guide.howTitle")}</Text>
+              <Text type="label" weight="semibold">{t("guide.howTitle")}</Text>
               {[1, 2, 3].map((n) => (
                 <Text key={n}>{`${n}. ${t(`guide.${page}.step${n}`)}`}</Text>
               ))}
