@@ -107,6 +107,42 @@ export async function api<T>(path: string, init: RequestInit & { json?: unknown 
   return (parsed?.data ?? (parsed as unknown as T)) as T;
 }
 
+/**
+ * Calls the platform (`/core/...`) with the same app headers. The platform rejects a token with no organisation
+ * header, so X-Org-Id is only sent once the user belongs to one (the sign-up wizard runs before that).
+ */
+export async function platformApi<T>(path: string, init: RequestInit & { json?: unknown } = {}, session?: Session | null): Promise<T> {
+  const headers = new Headers(init.headers);
+  headers.set("X-Correlation-Id", correlationId());
+  headers.set("X-App-Id", APP_ID);
+  headers.set("X-Client-Type", "Web");
+  headers.set("X-Client-Language", formatLocale);
+  if (session) {
+    headers.set("Authorization", `Bearer ${session.accessToken}`);
+    headers.set("X-Client-Token", session.accessToken);
+    headers.set("X-Client-Refresh-Token", session.refreshToken);
+    if (session.profileId) headers.set("X-Profile-Id", session.profileId);
+    if (session.orgId) headers.set("X-Org-Id", session.orgId);
+  }
+  let body = init.body;
+  if (init.json !== undefined) {
+    headers.set("Content-Type", "application/json");
+    body = JSON.stringify(init.json);
+  }
+  const response = await fetch(path, { ...init, headers, body });
+  const text = await response.text();
+  let parsed: { success?: boolean; data?: T; message?: string } | null = null;
+  try {
+    parsed = text ? JSON.parse(text) : null;
+  } catch {
+    parsed = null;
+  }
+  if (!response.ok || parsed?.success === false) {
+    throw new ApiError(response.status, parsed?.message ?? tr("common.requestFailed", { status: response.status }));
+  }
+  return (parsed?.data ?? (parsed as unknown as T)) as T;
+}
+
 export const money = (value: number | string | null | undefined, currency = "USD") => {
   const n = Number(value ?? 0);
   return new Intl.NumberFormat(INTL_TAG[formatLocale], { style: "currency", currency }).format(n);
