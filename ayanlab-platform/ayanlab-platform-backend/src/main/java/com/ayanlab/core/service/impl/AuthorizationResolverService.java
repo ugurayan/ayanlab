@@ -8,6 +8,7 @@ import com.ayanlab.core.entity.*;
 import com.ayanlab.core.exception.CoreException;
 import com.ayanlab.core.enums.ProfileTenancyEnum;
 import com.ayanlab.core.service.onboarding.OrganizationOnboardingService;
+import com.ayanlab.core.subscription.SubscriptionEntitlementService;
 import com.ayanlab.core.repository.*;
 import com.ayanlab.core.service.IAuthorizationResolverService;
 import com.ayanlab.security.authz.AuthzVersionChecker;
@@ -61,6 +62,7 @@ public class AuthorizationResolverService implements IAuthorizationResolverServi
     private final ApplicationPermissionRepository applicationPermissionRepository;
     private final PermissionRepository permissionRepository;
     private final OrganizationOnboardingService onboarding;
+    private final SubscriptionEntitlementService entitlements;
 
     /**
      * Permissions an organisation member keeps before the organisation is approved: uploading and reading their
@@ -147,11 +149,14 @@ public class AuthorizationResolverService implements IAuthorizationResolverServi
                 .build())
             .toList();
 
-        // Access gate: an organisation profile works only while its membership is ACTIVE and the organisation is APPROVED.
+        // Access gate: an organisation profile works while its membership is ACTIVE and either the organisation is
+        // APPROVED or its subscription grants access (trial, active, or legacy). A new trial organisation therefore
+        // gets its roles and modules at once instead of waiting for platform approval.
         boolean gated = profile.getTenancy() == ProfileTenancyEnum.ORGANIZATION
             && profile.getOrganizationId() != null
             && !roleCodes.contains("SUPER_ADMIN")
-            && !onboarding.hasAccess(profile.getUserId(), profile.getOrganizationId());
+            && !onboarding.hasAccess(profile.getUserId(), profile.getOrganizationId())
+            && !entitlements.resolve(profile.getOrganizationId(), appId).canAccess();
         if (gated) {
             roleCodes = new LinkedHashSet<>();
             policyGroupCodes = new LinkedHashSet<>();
