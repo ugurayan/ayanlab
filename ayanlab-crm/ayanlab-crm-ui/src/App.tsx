@@ -182,7 +182,7 @@ export default function App() {
         </div>
       </aside>
       <div className="main-col">
-        <AccountNotice session={session} />
+        <AccountNotice session={session} onSessionChange={setSession} />
         <Topbar session={session} page={page} can={can} onNavigate={navigate} onMenu={() => setNavOpen((o) => !o)} />
         <main key={page} className="content page-view">{content}</main>
       </div>

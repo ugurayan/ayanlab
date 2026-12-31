@@ -805,5 +805,13 @@
   "signup.step.dashboard": "Dashboard",
   "signup.progress": "Sign-up progress",
   "signup.dashboard.ready": "Your account is ready. Open the dashboard to start.",
-  "signup.dashboard.open": "Go to dashboard"
+  "signup.dashboard.open": "Go to dashboard",
+  "account.verifyNow": "Verify your account",
+  "account.sendCode": "Send code",
+  "account.resendCode": "Send a new code",
+  "account.codeLabel": "Verification code",
+  "account.confirm": "Confirm",
+  "account.codeWrong": "The code is not correct. Try again.",
+  "account.sendFailed": "The code could not be sent. Try again.",
+  "account.verified": "verified"
 }

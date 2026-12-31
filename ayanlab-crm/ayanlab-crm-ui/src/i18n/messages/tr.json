@@ -783,5 +783,13 @@
   "signup.step.dashboard": "Dashboard",
   "signup.progress": "Kayıt ilerlemesi",
   "signup.dashboard.ready": "Hesabınız hazır. Başlamak için dashboard'u açın.",
-  "signup.dashboard.open": "Dashboard'a git"
+  "signup.dashboard.open": "Dashboard'a git",
+  "account.verifyNow": "Hesabınızı doğrulayın",
+  "account.sendCode": "Kodu gönder",
+  "account.resendCode": "Yeni kod gönder",
+  "account.codeLabel": "Doğrulama kodu",
+  "account.confirm": "Onayla",
+  "account.codeWrong": "Kod doğru değil. Tekrar deneyin.",
+  "account.sendFailed": "Kod gönderilemedi. Tekrar deneyin.",
+  "account.verified": "doğrulandı"
 }
