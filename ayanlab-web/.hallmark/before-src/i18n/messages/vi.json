@@ -1,0 +1,363 @@
+{
+  "nav": {
+    "products": "Sản phẩm",
+    "solutions": "Giải pháp",
+    "industries": "Ngành nghề",
+    "developers": "Nhà phát triển",
+    "resources": "Tài nguyên",
+    "company": "Công ty",
+    "signIn": "Đăng nhập",
+    "contactSales": "Liên hệ bộ phận bán hàng",
+    "getStarted": "Bắt đầu",
+    "open": "Mở menu",
+    "close": "Đóng menu",
+    "language": "Ngôn ngữ",
+    "allProducts": "Tất cả sản phẩm",
+    "menuLabel": "Điều hướng chính"
+  },
+  "common": {
+    "learnMore": "Tìm hiểu thêm",
+    "exploreProduct": "Khám phá sản phẩm",
+    "openProduct": "Mở",
+    "apiDocs": "Tài liệu API",
+    "skip": "Chuyển đến nội dung",
+    "placeholder": "Nội dung tạm",
+    "placeholderNote": "Thay bằng dữ liệu đã được xác minh trước khi xuất bản."
+  },
+  "footer": {
+    "tagline": "Một công ty. Tám sản phẩm. Một tài khoản.",
+    "productsCol": "Sản phẩm",
+    "solutionsCol": "Giải pháp",
+    "resourcesCol": "Tài nguyên",
+    "developersCol": "Nhà phát triển",
+    "companyCol": "Công ty",
+    "docs": "Tài liệu",
+    "apiRef": "Tài liệu API",
+    "blog": "Blog",
+    "changelog": "Nhật ký cập nhật",
+    "status": "Trạng thái hệ thống",
+    "careers": "Tuyển dụng",
+    "about": "Về chúng tôi",
+    "contact": "Liên hệ",
+    "privacy": "Chính sách quyền riêng tư",
+    "terms": "Điều khoản dịch vụ",
+    "social": "Mạng xã hội",
+    "rights": "© AyanLab. Bảo lưu mọi quyền.",
+    "local": "Môi trường phát triển cục bộ"
+  },
+  "projects": {
+    "platform": "Xác thực và dịch vụ lõi. Một lần triển khai dùng chung cho mọi sản phẩm.",
+    "hrm": "Quản lý nhân sự cho nhà tuyển dụng và quản lý.",
+    "vault": "Lưu trữ tài liệu an toàn và quản lý hồ sơ.",
+    "pms": "Quản lý bất động sản và lưu trú.",
+    "crm": "Quan hệ khách hàng và quy trình bán hàng.",
+    "booking": "Quản lý đặt chỗ và lịch hẹn.",
+    "comm": "Nhắn tin và giao tiếp nội bộ.",
+    "accounting": "Kế toán, lập hóa đơn và báo cáo tài chính."
+  },
+  "categories": {
+    "core": "Nền tảng lõi",
+    "people": "Nhân sự",
+    "documents": "Tài liệu",
+    "operations": "Vận hành",
+    "customers": "Khách hàng",
+    "communication": "Giao tiếp",
+    "finance": "Tài chính"
+  },
+  "products": {
+    "platform": {
+      "tagline": "Định danh, truy cập và dịch vụ dùng chung.",
+      "value": "Một lần đăng nhập và một mô hình phân quyền cho mọi sản phẩm AyanLab.",
+      "cap1": "Đăng nhập một lần cho tất cả sản phẩm",
+      "cap2": "Kiểm soát truy cập theo vai trò",
+      "cap3": "Nhật ký kiểm toán dùng chung"
+    },
+    "hrm": {
+      "tagline": "Hồ sơ nhân viên, nghỉ phép và dữ liệu lương.",
+      "value": "Giữ dữ liệu nhân sự chính xác và cho quản lý thấy rõ tình hình đội nhóm.",
+      "cap1": "Hồ sơ nhân viên và cơ cấu tổ chức",
+      "cap2": "Quy trình nghỉ phép và chấm công",
+      "cap3": "Cổng thông tin cho quản lý và nhà tuyển dụng"
+    },
+    "vault": {
+      "tagline": "Lưu trữ an toàn cho hợp đồng và hồ sơ.",
+      "value": "Lưu tài liệu nhạy cảm một lần và kiểm soát ai được đọc, chia sẻ và lưu giữ.",
+      "cap1": "Lưu trữ tài liệu được mã hóa",
+      "cap2": "Quyền chia sẻ chi tiết",
+      "cap3": "Thời hạn lưu giữ và lịch sử phiên bản"
+    },
+    "pms": {
+      "tagline": "Căn hộ, tỷ lệ lấp đầy và bảo trì.",
+      "value": "Quản lý mọi bất động sản ở một nơi, từ căn trống đến yêu cầu sửa chữa.",
+      "cap1": "Theo dõi căn hộ và tỷ lệ lấp đầy",
+      "cap2": "Yêu cầu bảo trì",
+      "cap3": "Báo cáo bất động sản"
+    },
+    "crm": {
+      "tagline": "Liên hệ, cơ hội bán hàng và theo dõi.",
+      "value": "Cho đội ngũ bán hàng một bức tranh rõ ràng và trung thực về mọi quan hệ khách hàng.",
+      "cap1": "Hồ sơ liên hệ và tài khoản",
+      "cap2": "Quy trình cơ hội và các giai đoạn",
+      "cap3": "Theo dõi hoạt động và việc cần theo dõi"
+    },
+    "booking": {
+      "tagline": "Đặt chỗ trên mọi kênh.",
+      "value": "Xác nhận, thay đổi và hủy đặt chỗ mà không bị trùng lịch cho cùng một nguồn lực.",
+      "cap1": "Quy tắc sẵn có và sức chứa",
+      "cap2": "Xác nhận và nhắc nhở",
+      "cap3": "Lịch đặt chỗ"
+    },
+    "comm": {
+      "tagline": "Tin nhắn, thông báo và chuỗi trao đổi.",
+      "value": "Gửi đúng tin nhắn đến đúng người và lưu lịch sử ở một nơi.",
+      "cap1": "Nhắn tin nhóm và nhắn tin trực tiếp",
+      "cap2": "Thông báo và thông cáo",
+      "cap3": "Lịch sử và tìm kiếm tin nhắn"
+    },
+    "accounting": {
+      "tagline": "Sổ cái, hóa đơn và báo cáo.",
+      "value": "Khóa sổ nhanh hơn với tài khoản đã đối chiếu và báo cáo tài chính rõ ràng.",
+      "cap1": "Sổ cái tổng hợp và nhật ký",
+      "cap2": "Lập hóa đơn và khoản phải thu",
+      "cap3": "Báo cáo tài chính"
+    }
+  },
+  "hero": {
+    "eyebrow": "Một nền tảng cho mọi sản phẩm",
+    "title": "Tám hệ thống kinh doanh. Một tài khoản. Dữ liệu khớp với nhau.",
+    "lead": "AyanLab xây dựng phần mềm quản lý con người, bất động sản, khách hàng, đặt chỗ, giao tiếp và tiền bạc. Mỗi sản phẩm hoạt động độc lập. Cùng nhau, chúng chia sẻ danh tính, quyền truy cập và dữ liệu.",
+    "ctaExplore": "Khám phá sản phẩm",
+    "ctaSales": "Trò chuyện với bộ phận bán hàng",
+    "diagramLabel": "Hệ sinh thái AyanLab: các sản phẩm kết nối qua nền tảng",
+    "stats": {
+      "products": "Sản phẩm",
+      "signIn": "Một lần đăng nhập cho mọi sản phẩm",
+      "languages": "Ngôn ngữ giao diện"
+    }
+  },
+  "trust": {
+    "title": "Dành cho những đội ngũ không thể chấp nhận gián đoạn hay nghi ngờ",
+    "customers": "Khách hàng",
+    "partners": "Đối tác",
+    "certifications": "Bảo mật và tuân thủ",
+    "recognition": "Ghi nhận",
+    "metrics": "Kết quả kinh doanh",
+    "customersBody": "[Logo khách hàng. Chỉ nêu tên khách hàng thật khi có văn bản cho phép.]",
+    "partnersBody": "[Đối tác công nghệ và nhà phân phối.]",
+    "certsBody": "[Chứng nhận như ISO/IEC 27001 hoặc SOC 2. Chỉ liệt kê những chứng nhận đã được kiểm toán.]",
+    "recognitionBody": "[Đánh giá từ các hãng phân tích và giải thưởng, kèm nguồn và năm.]",
+    "metricsBody": "[Giá trị chỉ số] [Tên chỉ số]",
+    "metricOne": "[Số lượng] sản phẩm đang chạy thực tế",
+    "metricTwo": "[Số lượng] tổ chức trên nền tảng",
+    "metricThree": "[Phần trăm] thời gian hoạt động trong 12 tháng qua"
+  },
+  "ecosystem": {
+    "title": "Tám sản phẩm. Một nền tảng bên dưới.",
+    "lead": "Dùng một sản phẩm hoặc nhiều sản phẩm. Mỗi sản phẩm có quy trình làm việc riêng, và tất cả đều đăng nhập và chia sẻ dữ liệu qua nền tảng."
+  },
+  "capabilities": {
+    "title": "Những gì mọi sản phẩm cùng có",
+    "lead": "Dịch vụ dùng chung nghĩa là một sản phẩm mới khởi động đã có sẵn định danh, bảo mật, báo cáo và tích hợp.",
+    "ai": { "title": "AI và tự động hóa", "body": "Tự động hóa các bước lặp lại, soạn thảo văn bản và đánh dấu ngoại lệ, mọi thao tác đều do người phê duyệt." },
+    "api": { "title": "Tích hợp API", "body": "Mỗi sản phẩm cung cấp API có tài liệu đầy đủ. Kết nối với ERP, kho dữ liệu hoặc công cụ nội bộ của bạn." },
+    "data": { "title": "Trí tuệ dữ liệu", "body": "Các thực thể như khách hàng, nhân viên và bất động sản giữ cùng một định danh trên mọi sản phẩm." },
+    "workflow": { "title": "Điều phối quy trình", "body": "Phê duyệt, bàn giao và nhắc việc diễn ra giữa các sản phẩm mà không cần sao chép thủ công." },
+    "security": { "title": "Bảo mật doanh nghiệp", "body": "Mặc định có kiểm soát truy cập theo vai trò, nhật ký kiểm toán và mã hóa khi lưu trữ lẫn khi truyền tải." },
+    "scale": { "title": "Khả năng mở rộng", "body": "Các dịch vụ mở rộng độc lập, nên mùa đặt chỗ cao điểm không làm chậm kế toán." },
+    "analytics": { "title": "Phân tích và báo cáo", "body": "Báo cáo chuẩn xuyên suốt các sản phẩm, và xuất sang các công cụ mà bộ phận tài chính đang dùng." }
+  },
+  "industries": {
+    "title": "Giải pháp theo ngành",
+    "lead": "Chọn một ngành để xem các đội ngũ sử dụng sản phẩm cùng nhau như thế nào.",
+    "items": {
+      "finance": {
+        "title": "Dịch vụ tài chính",
+        "body": "Hồ sơ được kiểm soát, nhật ký kiểm toán rõ ràng và báo cáo đủ sức vượt qua thẩm định.",
+        "uses": ["Đối chiếu sổ cái giữa các pháp nhân", "Lưu tài liệu khách hàng theo quy định lưu giữ", "Theo dõi quy trình bán hàng của các quản lý quan hệ khách hàng"]
+      },
+      "retail": {
+        "title": "Bán lẻ và thương mại điện tử",
+        "body": "Hồ sơ khách hàng và đặt chỗ trên một màn hình, từ lần liên hệ đầu tiên đến lần mua lại.",
+        "uses": ["Liên kết hồ sơ CRM với lịch sử đơn hàng", "Lên lịch hẹn tại cửa hàng", "Gửi tin nhắn giao dịch từ một nơi"]
+      },
+      "healthcare": {
+        "title": "Y tế",
+        "body": "Lên lịch, hồ sơ nhân viên và xử lý tài liệu an toàn cho các cơ sở y tế được quản lý chặt chẽ.",
+        "uses": ["Đặt và dời lịch hẹn", "Quản lý nghỉ phép và lịch trực của nhân viên", "Lưu hồ sơ với kiểm soát truy cập"]
+      },
+      "telecom": {
+        "title": "Viễn thông",
+        "body": "Vận hành hiện trường và hỗ trợ được phối hợp với hồ sơ khách hàng và thanh toán.",
+        "uses": ["Theo dõi tài khoản khách hàng và yêu cầu dịch vụ", "Phối hợp đội hiện trường qua đặt chỗ", "Đối chiếu thanh toán trong kế toán"]
+      },
+      "technology": {
+        "title": "Công nghệ",
+        "body": "API và định danh thân thiện với nhà phát triển, dễ tích hợp vào hệ thống kỹ thuật hiện có.",
+        "uses": ["Đăng nhập một lần cho công cụ nội bộ", "Đồng bộ hồ sơ nhân sự và kế toán", "Tự động hóa quy trình tiếp nhận nhân viên mới"]
+      },
+      "operations": {
+        "title": "Vận hành doanh nghiệp",
+        "body": "Phối hợp cơ sở vật chất, bất động sản và nhân sự cho tổ chức có nhiều địa điểm.",
+        "uses": ["Theo dõi căn hộ và yêu cầu bảo trì", "Đăng thông báo tới mọi địa điểm", "Báo cáo tỷ lệ lấp đầy trên toàn danh mục"]
+      }
+    }
+  },
+  "why": {
+    "title": "Vì sao các tổ chức chọn AyanLab",
+    "items": {
+      "unified": { "title": "Hệ sinh thái sản phẩm thống nhất", "body": "Một tài khoản, một mô hình phân quyền và một nơi để thấy mỗi đội ngũ đang làm gì." },
+      "architecture": { "title": "Kiến trúc cấp doanh nghiệp", "body": "Các dịch vụ và cơ sở dữ liệu độc lập, mở rộng theo từng sản phẩm, với việc triển khai có thể dự đoán." },
+      "ai": { "title": "Năng lực hỗ trợ bởi AI", "body": "Hỗ trợ ngay trong quy trình làm việc hiện có, và luôn có người xem xét trước khi thay đổi bất kỳ điều gì." },
+      "integrations": { "title": "Tích hợp linh hoạt", "body": "API và webhook có tài liệu đầy đủ, giúp sản phẩm kết nối với các hệ thống bạn đang vận hành." },
+      "security": { "title": "Kỹ thuật ưu tiên bảo mật", "body": "Quyền truy cập tối thiểu, thay đổi được kiểm toán và mã hóa mặc định, không phải tính năng thêm sau." },
+      "innovation": { "title": "Đổi mới liên tục", "body": "Các sản phẩm phát hành cải tiến theo lịch riêng, không buộc nâng cấp toàn bộ nền tảng." }
+    }
+  },
+  "cases": {
+    "title": "Câu chuyện khách hàng",
+    "lead": "Nghiên cứu điển hình chỉ được xuất bản khi khách hàng đồng ý. Các mục bên dưới là mẫu cấu trúc.",
+    "challenge": "Thách thức",
+    "solution": "Giải pháp",
+    "outcomes": "Kết quả",
+    "items": [
+      {
+        "customer": "[Tên khách hàng], [ngành]",
+        "challenge": "[Mô tả vấn đề vận hành trong một hoặc hai câu.]",
+        "solution": "[Các sản phẩm đã dùng và cách kết nối.]",
+        "outcomes": ["[Kết quả đo được, kèm đơn vị và thời gian]", "[Kết quả đo được, kèm đơn vị và thời gian]"]
+      },
+      {
+        "customer": "[Tên khách hàng], [ngành]",
+        "challenge": "[Mô tả vấn đề vận hành trong một hoặc hai câu.]",
+        "solution": "[Các sản phẩm đã dùng và cách kết nối.]",
+        "outcomes": ["[Kết quả đo được, kèm đơn vị và thời gian]", "[Kết quả đo được, kèm đơn vị và thời gian]"]
+      }
+    ]
+  },
+  "finalCta": {
+    "title": "Cùng chúng tôi xây dựng bước tiếp theo.",
+    "lead": "Bắt đầu với sản phẩm giải quyết vấn đề cấp bách nhất của bạn. Thêm các sản phẩm khác khi tổ chức phát triển.",
+    "explore": "Khám phá sản phẩm",
+    "consult": "Đặt lịch tư vấn"
+  },
+  "steps": {
+    "eyebrow": "Bắt đầu",
+    "ariaLabel": "Các bước bắt đầu",
+    "title": "Ba bước từ đăng nhập đến dữ liệu sẵn sàng sử dụng",
+    "one": { "title": "Đăng nhập một lần", "body": "Một tài khoản mở mọi sản phẩm mà bạn có quyền truy cập." },
+    "two": { "title": "Chọn sản phẩm", "body": "Mở sản phẩm phù hợp với công việc trước mắt." },
+    "three": { "title": "Chia sẻ dữ liệu", "body": "Khách hàng, nhân viên và bất động sản giữ cùng một định danh trên mọi sản phẩm." }
+  },
+  "productsPage": {
+    "title": "Sản phẩm",
+    "lead": "Tám sản phẩm, mỗi sản phẩm được xây dựng cho một phần của doanh nghiệp. Chúng dùng chung một tài khoản, một mô hình phân quyền và cùng một bộ tích hợp.",
+    "filterAll": "Tất cả",
+    "capabilities": "Năng lực chính",
+    "mobile": "Có ứng dụng di động"
+  },
+  "productPage": {
+    "overview": "Tổng quan",
+    "features": "Tính năng và năng lực",
+    "screens": "Màn hình sản phẩm",
+    "screensNote": "Bản mẫu giao diện. Thay bằng ảnh chụp màn hình thực tế.",
+    "demo": "Demo tương tác",
+    "demoLead": "Chọn một tình huống để xem sản phẩm xử lý ra sao.",
+    "useCases": "Trường hợp sử dụng",
+    "integrations": "Tích hợp",
+    "integrationsLead": "Kết nối qua nền tảng AyanLab và API của sản phẩm.",
+    "security": "Bảo mật và tuân thủ",
+    "securityBody": "Kiểm soát truy cập theo vai trò, nhật ký kiểm toán và lưu trữ được mã hóa. Chứng nhận áp dụng cho toàn bộ nền tảng. Hãy xác nhận trạng thái hiện tại trước khi chia sẻ ra bên ngoài.",
+    "pricing": "Giá",
+    "pricingBody": "Giá phụ thuộc vào số lượng người dùng và các mô-đun bạn cần.",
+    "faq": "Câu hỏi thường gặp",
+    "ctaTitle": "Trải nghiệm {{name}} với dữ liệu của bạn.",
+    "ctaBody": "Đội ngũ của chúng tôi sẽ hướng dẫn sản phẩm và giải đáp các câu hỏi về triển khai.",
+    "notFound": "Không tìm thấy sản phẩm",
+    "notFoundBody": "Sản phẩm này không tồn tại. Hãy quay lại trang tổng quan sản phẩm.",
+    "backToProducts": "Tất cả sản phẩm",
+    "demos": ["Một ngày bình thường trong sản phẩm", "Tình huống đặc biệt thường cần xử lý thủ công"],
+    "useCaseItems": ["[Trường hợp sử dụng 1]", "[Trường hợp sử dụng 2]", "[Trường hợp sử dụng 3]"],
+    "integrationItems": ["Định danh nền tảng (SSO)", "REST API", "Webhook", "Xuất báo cáo"],
+    "faqItems": [
+      { "q": "Có cần các sản phẩm khác không?", "a": "Không. Mỗi sản phẩm hoạt động độc lập. Kết nối với nền tảng sẽ thêm đăng nhập chung và liên kết dữ liệu." },
+      { "q": "Dữ liệu được lưu ở đâu?", "a": "[Xác nhận vị trí dữ liệu và khu vực lưu trữ trước khi xuất bản.]" },
+      { "q": "Có ứng dụng di động không?", "a": "Khi trang sản phẩm có nêu ứng dụng di động, ứng dụng đó dùng cùng tài khoản." }
+    ]
+  },
+  "solutionsPage": {
+    "title": "Giải pháp",
+    "lead": "Hầu hết các tổ chức bắt đầu với một sản phẩm và thêm các sản phẩm khác khi nhu cầu tăng lên. Dưới đây là những kết hợp phổ biến."
+  },
+  "developersPage": {
+    "title": "Xây dựng trên nền tảng AyanLab",
+    "lead": "Mỗi sản phẩm cung cấp một REST API có tài liệu. Xác thực một lần qua nền tảng và dùng cùng một token cho mọi sản phẩm.",
+    "apiTitle": "Tài liệu API",
+    "apiLead": "Mở tài liệu Swagger tương tác của từng sản phẩm.",
+    "quickTitle": "Bắt đầu nhanh",
+    "quick": [
+      { "title": "Lấy thông tin xác thực", "body": "Nhờ quản trị viên tạo một API client trong bảng điều khiển của nền tảng." },
+      { "title": "Xác thực", "body": "Yêu cầu token từ điểm cuối định danh của nền tảng và gửi dưới dạng bearer token." },
+      { "title": "Gọi API sản phẩm", "body": "Dùng tài liệu API của sản phẩm để đọc hoặc ghi dữ liệu." }
+    ],
+    "sdkTitle": "SDK và mẫu",
+    "sdkBody": "[Các SDK chính thức và kho mã mẫu sẽ được liệt kê tại đây khi phát hành.]"
+  },
+  "resourcesPage": {
+    "title": "Tài nguyên",
+    "lead": "Tài liệu, cập nhật và hướng dẫn cho các đội ngũ vận hành AyanLab.",
+    "items": {
+      "docs": { "title": "Tài liệu", "body": "Hướng dẫn cài đặt, sổ tay quản trị viên và hướng dẫn sử dụng sản phẩm." },
+      "blog": { "title": "Blog", "body": "Cập nhật sản phẩm, ghi chú kỹ thuật và góc nhìn ngành." },
+      "changelog": { "title": "Nhật ký cập nhật", "body": "Những thay đổi của từng sản phẩm, và thời điểm thay đổi." },
+      "status": { "title": "Trạng thái hệ thống", "body": "Tình trạng hoạt động trực tiếp của nền tảng và từng sản phẩm." }
+    }
+  },
+  "companyPage": {
+    "title": "Một công ty được xây dựng quanh các hệ thống bền lâu",
+    "lead": "AyanLab phát triển và vận hành phần mềm doanh nghiệp mà các tổ chức phụ thuộc hằng ngày. Điều chúng tôi coi trọng nhất là độ tin cậy, quyền sở hữu dữ liệu rõ ràng và các sản phẩm vận hành ổn định qua nhiều năm.",
+    "missionTitle": "Sứ mệnh",
+    "mission": "Mang đến cho mọi bộ phận trong doanh nghiệp phần mềm vừa làm việc độc lập vừa phối hợp được với nhau.",
+    "valuesTitle": "Nguyên tắc",
+    "values": [
+      { "title": "Độ tin cậy là trên hết", "body": "Chúng tôi thiết kế cho ngày khó khăn, không chỉ cho buổi demo." },
+      { "title": "Quyền sở hữu rõ ràng", "body": "Khách hàng sở hữu dữ liệu của mình và có thể xuất bất cứ lúc nào." },
+      { "title": "Sản phẩm bền vững", "body": "Chúng tôi duy trì sản phẩm qua nhiều phiên bản, không chỉ ở thời điểm ra mắt." }
+    ],
+    "leadershipTitle": "Ban lãnh đạo",
+    "leadershipBody": "[Hồ sơ ban lãnh đạo kèm ảnh và chức danh, sau khi được phê duyệt.]",
+    "officesTitle": "Văn phòng",
+    "officesBody": "[Địa điểm văn phòng và múi giờ.]",
+    "careersTitle": "Làm việc cùng chúng tôi",
+    "careersBody": "Chúng tôi tuyển kỹ sư, nhà thiết kế và chuyên gia sản phẩm. Các vị trí đang mở sẽ hiển thị trên trang tuyển dụng."
+  },
+  "contactPage": {
+    "title": "Trò chuyện với đội ngũ của chúng tôi",
+    "lead": "Hãy cho chúng tôi biết bạn muốn quản lý điều gì. Chúng tôi sẽ phản hồi trong một ngày làm việc.",
+    "formName": "Họ và tên",
+    "formEmail": "Email công việc",
+    "formCompany": "Công ty",
+    "formTopic": "Bạn cần gì?",
+    "formMessage": "Chi tiết",
+    "topics": {
+      "sales": "Sản phẩm và giá",
+      "demo": "Đặt lịch demo",
+      "support": "Hỗ trợ khách hàng hiện tại",
+      "partner": "Hợp tác"
+    },
+    "submit": "Gửi tin nhắn",
+    "sent": "Cảm ơn bạn. Chúng tôi đã nhận được tin nhắn và sẽ phản hồi trong một ngày làm việc.",
+    "missingTitle": "Chức năng gửi email chưa được kết nối.",
+    "missingBody": "Cho đến khi biểu mẫu liên hệ được kết nối với CRM của bạn, hãy dùng sales@ayanlab.com hoặc địa chỉ hỗ trợ bên dưới.",
+    "salesTitle": "Bán hàng",
+    "salesBody": "Giá, demo và kế hoạch triển khai.",
+    "supportTitle": "Hỗ trợ",
+    "supportBody": "Dành cho khách hàng hiện tại. Đăng nhập để mở yêu cầu hỗ trợ.",
+    "officeTitle": "Văn phòng",
+    "officeBody": "[Địa chỉ và giờ làm việc]"
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang",
+    "body": "Trang bạn tìm đã được chuyển đi hoặc không tồn tại.",
+    "action": "Về trang chủ"
+  }
+}

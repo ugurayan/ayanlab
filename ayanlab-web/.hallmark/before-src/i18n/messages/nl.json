@@ -1,0 +1,363 @@
+{
+  "nav": {
+    "products": "Producten",
+    "solutions": "Oplossingen",
+    "industries": "Branches",
+    "developers": "Ontwikkelaars",
+    "resources": "Bronnen",
+    "company": "Bedrijf",
+    "signIn": "Inloggen",
+    "contactSales": "Contact opnemen met sales",
+    "getStarted": "Aan de slag",
+    "open": "Menu openen",
+    "close": "Menu sluiten",
+    "language": "Taal",
+    "allProducts": "Alle producten",
+    "menuLabel": "Hoofdnavigatie"
+  },
+  "common": {
+    "learnMore": "Meer informatie",
+    "exploreProduct": "Bekijk het product",
+    "openProduct": "Openen",
+    "apiDocs": "API-referentie",
+    "skip": "Naar inhoud",
+    "placeholder": "Tijdelijke tekst",
+    "placeholderNote": "Vervang door geverifieerde gegevens voordat je publiceert."
+  },
+  "footer": {
+    "tagline": "Eén bedrijf. Acht producten. Eén account.",
+    "productsCol": "Producten",
+    "solutionsCol": "Oplossingen",
+    "resourcesCol": "Bronnen",
+    "developersCol": "Ontwikkelaars",
+    "companyCol": "Bedrijf",
+    "docs": "Documentatie",
+    "apiRef": "API-referentie",
+    "blog": "Blog",
+    "changelog": "Wijzigingslog",
+    "status": "Systeemstatus",
+    "careers": "Vacatures",
+    "about": "Over ons",
+    "contact": "Contact",
+    "privacy": "Privacyverklaring",
+    "terms": "Gebruiksvoorwaarden",
+    "social": "Sociale media",
+    "rights": "© AyanLab. Alle rechten voorbehouden.",
+    "local": "Lokale ontwikkeling"
+  },
+  "projects": {
+    "platform": "Authenticatie en kerndiensten. Eén implementatie voor alle producten.",
+    "hrm": "Personeelsadministratie voor werkgevers en managers.",
+    "vault": "Veilige documentopslag en dossierbeheer.",
+    "pms": "Vastgoed- en accommodatiebeheer.",
+    "crm": "Klantrelaties en verkooppijplijn.",
+    "booking": "Reserveringen en planning.",
+    "comm": "Berichtenverkeer en interne communicatie.",
+    "accounting": "Boekhouding, facturatie en financiële rapportage."
+  },
+  "categories": {
+    "core": "Kernplatform",
+    "people": "Personeel",
+    "documents": "Documenten",
+    "operations": "Operations",
+    "customers": "Klanten",
+    "communication": "Communicatie",
+    "finance": "Financiën"
+  },
+  "products": {
+    "platform": {
+      "tagline": "Identiteit, toegang en gedeelde diensten.",
+      "value": "Eén login en één rechtenmodel voor alle AyanLab-producten.",
+      "cap1": "Single sign-on voor alle producten",
+      "cap2": "Toegangsbeheer op basis van rollen",
+      "cap3": "Gedeeld auditlogboek"
+    },
+    "hrm": {
+      "tagline": "Personeelsdossiers, verlof en salarisgegevens.",
+      "value": "Houd personeelsgegevens actueel en geef managers een helder beeld van hun teams.",
+      "cap1": "Personeelsdossiers en organisatiestructuur",
+      "cap2": "Verlof- en aanwezigheidsprocessen",
+      "cap3": "Portalen voor managers en werkgevers"
+    },
+    "vault": {
+      "tagline": "Veilige opslag voor contracten en dossiers.",
+      "value": "Sla gevoelige documenten één keer op en bepaal wie ze mag lezen, delen en bewaren.",
+      "cap1": "Versleutelde documentopslag",
+      "cap2": "Gedetailleerde deelrechten",
+      "cap3": "Bewaartermijnen en versiegeschiedenis"
+    },
+    "pms": {
+      "tagline": "Units, bezetting en onderhoud.",
+      "value": "Beheer al je vastgoed vanaf één plek, van een leegstaande unit tot een onderhoudsverzoek.",
+      "cap1": "Registratie van units en bezetting",
+      "cap2": "Onderhoudsverzoeken",
+      "cap3": "Vastgoedrapportages"
+    },
+    "crm": {
+      "tagline": "Contacten, deals en opvolging.",
+      "value": "Geef salesteams een eerlijk en compleet beeld van elke klantrelatie.",
+      "cap1": "Contact- en accountgegevens",
+      "cap2": "Dealpijplijn en fasen",
+      "cap3": "Activiteiten en opvolging bijhouden"
+    },
+    "booking": {
+      "tagline": "Reserveringen via alle kanalen.",
+      "value": "Bevestig, wijzig en annuleer boekingen zonder dubbele reservering van dezelfde resource.",
+      "cap1": "Regels voor beschikbaarheid en capaciteit",
+      "cap2": "Bevestigingen en herinneringen",
+      "cap3": "Boekingsagenda"
+    },
+    "comm": {
+      "tagline": "Berichten, mededelingen en discussies.",
+      "value": "Stuur het juiste bericht naar de juiste mensen en bewaar de geschiedenis op één plek.",
+      "cap1": "Team- en directe berichten",
+      "cap2": "Aankondigingen en mededelingen",
+      "cap3": "Berichtengeschiedenis en zoeken"
+    },
+    "accounting": {
+      "tagline": "Grootboek, facturen en rapporten.",
+      "value": "Sluit de boeken sneller af met afgestemde rekeningen en heldere financiële overzichten.",
+      "cap1": "Grootboek en journaals",
+      "cap2": "Facturatie en debiteuren",
+      "cap3": "Financiële overzichten"
+    }
+  },
+  "hero": {
+    "eyebrow": "Eén platform voor elk product",
+    "title": "Acht bedrijfssystemen. Eén account. Gegevens die op elkaar aansluiten.",
+    "lead": "AyanLab bouwt software voor personeel, vastgoed, klanten, reserveringen, communicatie en geld. Elk product werkt op zichzelf. Samen delen ze identiteit, rechten en gegevens.",
+    "ctaExplore": "Bekijk onze producten",
+    "ctaSales": "Praat met sales",
+    "diagramLabel": "AyanLab-ecosysteem: producten verbonden via het platform",
+    "stats": {
+      "products": "Producten",
+      "signIn": "Eén login voor alle producten",
+      "languages": "Interfacetalen"
+    }
+  },
+  "trust": {
+    "title": "Gebouwd voor teams die geen storingen of twijfel kunnen veroorloven",
+    "customers": "Klanten",
+    "partners": "Partners",
+    "certifications": "Beveiliging en compliance",
+    "recognition": "Erkenning",
+    "metrics": "Bedrijfsresultaten",
+    "customersBody": "[Klantlogo's. Noem echte klantnamen alleen met schriftelijke toestemming.]",
+    "partnersBody": "[Technologiepartners en resellers.]",
+    "certsBody": "[Bijvoorbeeld ISO/IEC 27001 of SOC 2. Vermeld alleen gecontroleerde certificeringen.]",
+    "recognitionBody": "[Vermeldingen door analisten en prijzen, met bron en jaar.]",
+    "metricsBody": "[Waarde van de meting] [Naam van de meting]",
+    "metricOne": "[Aantal] producten in productie",
+    "metricTwo": "[Aantal] organisaties op het platform",
+    "metricThree": "[Percentage] beschikbaarheid in de afgelopen 12 maanden"
+  },
+  "ecosystem": {
+    "title": "Acht producten. Eén platform eronder.",
+    "lead": "Gebruik één product of meerdere. Elk heeft eigen werkprocessen, en alles logt in en deelt gegevens via het platform."
+  },
+  "capabilities": {
+    "title": "Wat alle producten gemeen hebben",
+    "lead": "Gedeelde diensten betekenen dat een nieuw product direct start met identiteit, beveiliging, rapportage en integraties.",
+    "ai": { "title": "AI en automatisering", "body": "Automatiseer terugkerende stappen, schrijf conceptteksten en markeer uitzonderingen. Een persoon keurt elke actie goed." },
+    "api": { "title": "API-integraties", "body": "Elk product biedt een gedocumenteerde API. Koppel die aan je ERP, datawarehouse of interne tools." },
+    "data": { "title": "Data-inzichten", "body": "Entiteiten zoals klanten, medewerkers en vastgoed behouden dezelfde identiteit in alle producten." },
+    "workflow": { "title": "Workflow-orkestratie", "body": "Goedkeuringen, overdrachten en herinneringen lopen tussen producten zonder handmatig kopiëren." },
+    "security": { "title": "Enterprise-beveiliging", "body": "Standaard rolgebaseerde toegang, auditlogboeken en versleuteling in rust en onderweg." },
+    "scale": { "title": "Schaalbaarheid", "body": "Diensten schalen onafhankelijk, zodat een drukke reserveringsperiode de administratie niet vertraagt." },
+    "analytics": { "title": "Analyse en rapportage", "body": "Standaardrapporten over alle producten en export naar de tools die je financiële team al gebruikt." }
+  },
+  "industries": {
+    "title": "Oplossingen per branche",
+    "lead": "Kies een branche om te zien hoe teams de producten samen gebruiken.",
+    "items": {
+      "finance": {
+        "title": "Financiële dienstverlening",
+        "body": "Gecontroleerde registraties, duidelijke auditsporen en rapportages die een controle doorstaan.",
+        "uses": ["Grootboeken van alle entiteiten afstemmen", "Klantdocumenten bewaren volgens bewaartermijnen", "Pijplijnen van accountmanagers bijhouden"]
+      },
+      "retail": {
+        "title": "Retail en e-commerce",
+        "body": "Klantgegevens en reserveringen in één overzicht, van eerste contact tot herhaalaankoop.",
+        "uses": ["CRM-gegevens koppelen aan de orderhistorie", "Afspraken in de winkel plannen", "Transactieberichten vanaf één plek versturen"]
+      },
+      "healthcare": {
+        "title": "Zorg",
+        "body": "Planning, personeelsgegevens en veilige documentafhandeling voor gereguleerde zorginstellingen.",
+        "uses": ["Afspraken boeken en verzetten", "Verlof en diensten van personeel beheren", "Dossiers bewaren met toegangsbeheer"]
+      },
+      "telecom": {
+        "title": "Telecom",
+        "body": "Veld- en supportoperaties die zijn afgestemd op klant- en factuurgegevens.",
+        "uses": ["Klantaccounts en serviceverzoeken bijhouden", "Veldteams coördineren via boekingen", "Facturatie in de administratie afstemmen"]
+      },
+      "technology": {
+        "title": "Technologie",
+        "body": "Ontwikkelaarsvriendelijke API's en identiteit die passen in je bestaande engineeringstack.",
+        "uses": ["Single sign-on voor interne tools", "HR- en administratiegegevens synchroniseren", "Onboardingprocessen automatiseren"]
+      },
+      "operations": {
+        "title": "Bedrijfsoperaties",
+        "body": "Coördinatie van faciliteiten, vastgoed en personeel voor organisaties met veel locaties.",
+        "uses": ["Units en onderhoudsverzoeken bijhouden", "Mededelingen op elke locatie plaatsen", "Bezetting over de hele portefeuille rapporteren"]
+      }
+    }
+  },
+  "why": {
+    "title": "Waarom organisaties voor AyanLab kiezen",
+    "items": {
+      "unified": { "title": "Een geïntegreerd productecosysteem", "body": "Eén account, één rechtenmodel en één plek om te zien waar elk team mee bezig is." },
+      "architecture": { "title": "Architectuur op enterprise-niveau", "body": "Onafhankelijke diensten en databases die per product schalen, met voorspelbare uitrol." },
+      "ai": { "title": "AI-gedreven mogelijkheden", "body": "Ondersteuning binnen je bestaande werkprocessen, en een mens controleert voordat er iets verandert." },
+      "integrations": { "title": "Flexibele integraties", "body": "Gedocumenteerde API's en webhooks, zodat producten aansluiten op de systemen die je al gebruikt." },
+      "security": { "title": "Engineering met beveiliging voorop", "body": "Minimale rechten, gecontroleerde wijzigingen en standaard versleuteling, geen add-on." },
+      "innovation": { "title": "Continue innovatie", "body": "Producten leveren verbeteringen op hun eigen schema, zonder dat de hele platformupgrade verplicht is." }
+    }
+  },
+  "cases": {
+    "title": "Klantverhalen",
+    "lead": "Casestudy's worden alleen gepubliceerd met goedkeuring van de klant. Onderstaande items zijn structuurvoorbeelden.",
+    "challenge": "Uitdaging",
+    "solution": "Oplossing",
+    "outcomes": "Resultaten",
+    "items": [
+      {
+        "customer": "[Klantnaam], [branche]",
+        "challenge": "[Beschrijf het operationele probleem in één of twee zinnen.]",
+        "solution": "[Gebruikte producten en hoe ze zijn gekoppeld.]",
+        "outcomes": ["[Gemeten resultaat met eenheid en periode]", "[Gemeten resultaat met eenheid en periode]"]
+      },
+      {
+        "customer": "[Klantnaam], [branche]",
+        "challenge": "[Beschrijf het operationele probleem in één of twee zinnen.]",
+        "solution": "[Gebruikte producten en hoe ze zijn gekoppeld.]",
+        "outcomes": ["[Gemeten resultaat met eenheid en periode]", "[Gemeten resultaat met eenheid en periode]"]
+      }
+    ]
+  },
+  "finalCta": {
+    "title": "Laten we samen de volgende stap zetten.",
+    "lead": "Begin met het product dat je grootste probleem oplost. Voeg de andere toe naarmate je organisatie groeit.",
+    "explore": "Bekijk de producten",
+    "consult": "Plan een adviesgesprek"
+  },
+  "steps": {
+    "eyebrow": "Aan de slag",
+    "ariaLabel": "Stappen om te beginnen",
+    "title": "Drie stappen van inloggen tot bruikbare gegevens",
+    "one": { "title": "Eén keer inloggen", "body": "Eén account opent elk product waar je toegang toe hebt." },
+    "two": { "title": "Kies het product", "body": "Open het product dat past bij het werk dat voor je ligt." },
+    "three": { "title": "Deel de gegevens", "body": "Klanten, medewerkers en vastgoed behouden dezelfde identiteit in alle producten." }
+  },
+  "productsPage": {
+    "title": "Producten",
+    "lead": "Acht producten, elk gebouwd voor een deel van het bedrijf. Ze delen één account, één rechtenmodel en dezelfde integraties.",
+    "filterAll": "Alle",
+    "capabilities": "Belangrijkste mogelijkheden",
+    "mobile": "Mobiele app beschikbaar"
+  },
+  "productPage": {
+    "overview": "Overzicht",
+    "features": "Functies en mogelijkheden",
+    "screens": "Productschermen",
+    "screensNote": "Interfacemockup. Vervang door echte schermafbeeldingen uit productie.",
+    "demo": "Interactieve demo",
+    "demoLead": "Kies een scenario om te zien hoe het product dat afhandelt.",
+    "useCases": "Toepassingen",
+    "integrations": "Integraties",
+    "integrationsLead": "Koppelt via het AyanLab-platform en de API van het product.",
+    "security": "Beveiliging en compliance",
+    "securityBody": "Rolgebaseerde toegang, auditsporen en versleutelde opslag. Certificeringen gelden voor het hele platform. Controleer de huidige status voordat je ze extern deelt.",
+    "pricing": "Prijzen",
+    "pricingBody": "De prijs hangt af van het aantal gebruikers en de modules die je nodig hebt.",
+    "faq": "Veelgestelde vragen",
+    "ctaTitle": "Bekijk {{name}} met je eigen gegevens.",
+    "ctaBody": "Ons team laat je het product zien en beantwoordt vragen over de implementatie.",
+    "notFound": "Product niet gevonden",
+    "notFoundBody": "Dit product bestaat niet. Ga terug naar het productoverzicht.",
+    "backToProducts": "Alle producten",
+    "demos": ["Een gewone dag in het product", "Een uitzonderlijk geval dat meestal handmatig werk vraagt"],
+    "useCaseItems": ["[Toepassing 1]", "[Toepassing 2]", "[Toepassing 3]"],
+    "integrationItems": ["Platformidentiteit (SSO)", "REST API", "Webhooks", "Rapportexport"],
+    "faqItems": [
+      { "q": "Heb ik de andere producten nodig?", "a": "Nee. Elk product werkt op zichzelf. Koppelen aan het platform voegt gedeelde login en gegevensverbindingen toe." },
+      { "q": "Waar worden de gegevens opgeslagen?", "a": "[Bevestig de locatie van de gegevens en de hostingregio's voordat je publiceert.]" },
+      { "q": "Is er een mobiele app?", "a": "Waar de productpagina een mobiele app vermeldt, gebruikt die hetzelfde account." }
+    ]
+  },
+  "solutionsPage": {
+    "title": "Oplossingen",
+    "lead": "De meeste organisaties beginnen met één product en voegen er meer toe naarmate de behoefte groeit. Dit zijn de gangbare combinaties."
+  },
+  "developersPage": {
+    "title": "Bouw op het AyanLab-platform",
+    "lead": "Elk product biedt een gedocumenteerde REST API. Authenticeer je één keer via het platform en gebruik dezelfde tokens voor alle producten.",
+    "apiTitle": "API-referenties",
+    "apiLead": "Open de interactieve Swagger-documentatie van elk product.",
+    "quickTitle": "Snel starten",
+    "quick": [
+      { "title": "Haal credentials op", "body": "Vraag je beheerder om een API-client aan te maken in de platformconsole." },
+      { "title": "Authenticeer", "body": "Vraag een token op bij het identiteitseindpunt van het platform en stuur het mee als bearer-token." },
+      { "title": "Roep de productAPI aan", "body": "Gebruik de API-referentie van het product om records te lezen of te schrijven." }
+    ],
+    "sdkTitle": "SDK's en voorbeelden",
+    "sdkBody": "[Officiële SDK's en voorbeeldrepositories worden hier vermeld zodra ze zijn gepubliceerd.]"
+  },
+  "resourcesPage": {
+    "title": "Bronnen",
+    "lead": "Documentatie, updates en richtlijnen voor teams die AyanLab gebruiken.",
+    "items": {
+      "docs": { "title": "Documentatie", "body": "Installatiegidsen, handboeken voor beheerders en productmanuals." },
+      "blog": { "title": "Blog", "body": "Productupdates, engineeringnotities en brancheperspectieven." },
+      "changelog": { "title": "Wijzigingslog", "body": "Wat er per product is veranderd, en wanneer." },
+      "status": { "title": "Systeemstatus", "body": "Live beschikbaarheid van het platform en elk product." }
+    }
+  },
+  "companyPage": {
+    "title": "Een bedrijf gebouwd rond systemen die lang meegaan",
+    "lead": "AyanLab ontwikkelt en beheert bedrijfssoftware waar organisaties dagelijks op vertrouwen. Wat ons het meest telt, zijn betrouwbaarheid, duidelijke eigendom van gegevens en producten die jarenlang blijven werken.",
+    "missionTitle": "Missie",
+    "mission": "Elke afdeling van een bedrijf software geven die zowel zelfstandig als samen goed werkt.",
+    "valuesTitle": "Principes",
+    "values": [
+      { "title": "Betrouwbaarheid eerst", "body": "We ontwerpen voor de slechte dag, niet alleen voor de demo." },
+      { "title": "Duidelijk eigenaarschap", "body": "Klanten zijn eigenaar van hun gegevens en kunnen ze altijd exporteren." },
+      { "title": "Producten voor de lange termijn", "body": "We onderhouden producten over vele releases, niet alleen bij de lancering." }
+    ],
+    "leadershipTitle": "Leiding",
+    "leadershipBody": "[Profielen van het leiderschapsteam met foto's en functies, na goedkeuring.]",
+    "officesTitle": "Kantoren",
+    "officesBody": "[Kantoorlocaties en tijdzones.]",
+    "careersTitle": "Werk met ons",
+    "careersBody": "We zoeken engineers, designers en productspecialisten. Openstaande functies verschijnen op de vacaturepagina."
+  },
+  "contactPage": {
+    "title": "Praat met ons team",
+    "lead": "Vertel ons wat je wilt beheren. We reageren binnen één werkdag.",
+    "formName": "Volledige naam",
+    "formEmail": "Zakelijk e-mailadres",
+    "formCompany": "Bedrijf",
+    "formTopic": "Waar heb je hulp bij nodig?",
+    "formMessage": "Details",
+    "topics": {
+      "sales": "Product en prijzen",
+      "demo": "Demo boeken",
+      "support": "Support voor bestaande klanten",
+      "partner": "Partnerschap"
+    },
+    "submit": "Bericht verzenden",
+    "sent": "Bedankt. We hebben je bericht ontvangen en reageren binnen één werkdag.",
+    "missingTitle": "E-mailbezorging is nog niet gekoppeld.",
+    "missingBody": "Totdat het contactformulier aan je CRM is gekoppeld, gebruik je sales@ayanlab.com of het supportadres hieronder.",
+    "salesTitle": "Sales",
+    "salesBody": "Prijzen, demo's en implementatieplanning.",
+    "supportTitle": "Support",
+    "supportBody": "Voor bestaande klanten. Log in om een ticket te openen.",
+    "officeTitle": "Kantoor",
+    "officeBody": "[Adres en openingstijden]"
+  },
+  "notFound": {
+    "title": "Pagina niet gevonden",
+    "body": "De pagina die je zoekt is verplaatst of bestaat niet.",
+    "action": "Terug naar home"
+  }
+}

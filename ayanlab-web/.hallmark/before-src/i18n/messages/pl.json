@@ -1,0 +1,363 @@
+{
+  "nav": {
+    "products": "Produkty",
+    "solutions": "Rozwiązania",
+    "industries": "Branże",
+    "developers": "Deweloperzy",
+    "resources": "Zasoby",
+    "company": "Firma",
+    "signIn": "Zaloguj się",
+    "contactSales": "Kontakt z działem sprzedaży",
+    "getStarted": "Zacznij",
+    "open": "Otwórz menu",
+    "close": "Zamknij menu",
+    "language": "Język",
+    "allProducts": "Wszystkie produkty",
+    "menuLabel": "Główna nawigacja"
+  },
+  "common": {
+    "learnMore": "Dowiedz się więcej",
+    "exploreProduct": "Poznaj produkt",
+    "openProduct": "Otwórz",
+    "apiDocs": "Dokumentacja API",
+    "skip": "Przejdź do treści",
+    "placeholder": "Tekst zastępczy",
+    "placeholderNote": "Przed publikacją zastąp zweryfikowanymi danymi."
+  },
+  "footer": {
+    "tagline": "Jedna firma. Osiem produktów. Jedno konto.",
+    "productsCol": "Produkty",
+    "solutionsCol": "Rozwiązania",
+    "resourcesCol": "Zasoby",
+    "developersCol": "Deweloperzy",
+    "companyCol": "Firma",
+    "docs": "Dokumentacja",
+    "apiRef": "Dokumentacja API",
+    "blog": "Blog",
+    "changelog": "Historia zmian",
+    "status": "Status systemu",
+    "careers": "Kariera",
+    "about": "O nas",
+    "contact": "Kontakt",
+    "privacy": "Polityka prywatności",
+    "terms": "Regulamin",
+    "social": "Media społecznościowe",
+    "rights": "© AyanLab. Wszelkie prawa zastrzeżone.",
+    "local": "Środowisko lokalne"
+  },
+  "projects": {
+    "platform": "Uwierzytelnianie i usługi podstawowe. Jedno wdrożenie dla wszystkich produktów.",
+    "hrm": "Zarządzanie kadrami dla pracodawców i kierowników.",
+    "vault": "Bezpieczne przechowywanie dokumentów i zarządzanie dokumentacją.",
+    "pms": "Zarządzanie nieruchomościami i zakwaterowaniem.",
+    "crm": "Relacje z klientami i lejek sprzedażowy.",
+    "booking": "Rezerwacje i harmonogramy.",
+    "comm": "Komunikacja i wiadomości wewnętrzne.",
+    "accounting": "Księgowość, fakturowanie i raportowanie finansowe."
+  },
+  "categories": {
+    "core": "Platforma główna",
+    "people": "Ludzie",
+    "documents": "Dokumenty",
+    "operations": "Operacje",
+    "customers": "Klienci",
+    "communication": "Komunikacja",
+    "finance": "Finanse"
+  },
+  "products": {
+    "platform": {
+      "tagline": "Tożsamość, dostęp i wspólne usługi.",
+      "value": "Jedno logowanie i jeden model uprawnień dla wszystkich produktów AyanLab.",
+      "cap1": "Jednokrotne logowanie do wszystkich produktów",
+      "cap2": "Kontrola dostępu oparta na rolach",
+      "cap3": "Wspólny dziennik audytu"
+    },
+    "hrm": {
+      "tagline": "Akta pracowników, urlopy i dane do wynagrodzeń.",
+      "value": "Utrzymuj dane o ludziach w porządku i daj kierownikom jasny obraz ich zespołów.",
+      "cap1": "Akta pracowników i struktura organizacyjna",
+      "cap2": "Procesy urlopowe i ewidencji czasu pracy",
+      "cap3": "Portale dla kierowników i pracodawców"
+    },
+    "vault": {
+      "tagline": "Bezpieczne przechowywanie umów i dokumentów.",
+      "value": "Przechowuj wrażliwe dokumenty raz i kontroluj, kto może je czytać, udostępniać i przechowywać.",
+      "cap1": "Szyfrowane przechowywanie dokumentów",
+      "cap2": "Szczegółowe uprawnienia do udostępniania",
+      "cap3": "Okresy przechowywania i historia wersji"
+    },
+    "pms": {
+      "tagline": "Lokale, obłożenie i konserwacja.",
+      "value": "Zarządzaj wszystkimi nieruchomościami z jednego miejsca, od wolnego lokalu po zgłoszenie usterki.",
+      "cap1": "Śledzenie lokali i obłożenia",
+      "cap2": "Zgłoszenia serwisowe",
+      "cap3": "Raporty nieruchomości"
+    },
+    "crm": {
+      "tagline": "Kontakty, transakcje i działania następcze.",
+      "value": "Daj zespołom sprzedaży rzetelny i pełny obraz każdej relacji z klientem.",
+      "cap1": "Karty kontaktów i kont",
+      "cap2": "Lejek transakcji i etapy",
+      "cap3": "Śledzenie aktywności i zadań następczych"
+    },
+    "booking": {
+      "tagline": "Rezerwacje we wszystkich kanałach.",
+      "value": "Potwierdzaj, zmieniaj i anuluj rezerwacje bez podwójnego przydzielania tego samego zasobu.",
+      "cap1": "Reguły dostępności i pojemności",
+      "cap2": "Potwierdzenia i przypomnienia",
+      "cap3": "Kalendarz rezerwacji"
+    },
+    "comm": {
+      "tagline": "Wiadomości, ogłoszenia i wątki.",
+      "value": "Wysyłaj właściwą wiadomość do właściwych osób i przechowuj historię w jednym miejscu.",
+      "cap1": "Komunikacja zespołowa i bezpośrednia",
+      "cap2": "Ogłoszenia i powiadomienia",
+      "cap3": "Historia wiadomości i wyszukiwanie"
+    },
+    "accounting": {
+      "tagline": "Księga główna, faktury i raporty.",
+      "value": "Zamykaj księgi szybciej dzięki uzgodnionym kontom i przejrzystym sprawozdaniom finansowym.",
+      "cap1": "Księga główna i dzienniki",
+      "cap2": "Fakturowanie i należności",
+      "cap3": "Sprawozdania finansowe"
+    }
+  },
+  "hero": {
+    "eyebrow": "Jedna platforma dla wszystkich produktów",
+    "title": "Osiem systemów biznesowych. Jedno konto. Dane, które się zgadzają.",
+    "lead": "AyanLab tworzy oprogramowanie do zarządzania ludźmi, nieruchomościami, klientami, rezerwacjami, komunikacją i finansami. Każdy produkt działa samodzielnie. Razem współdzielą tożsamość, uprawnienia i dane.",
+    "ctaExplore": "Zobacz nasze produkty",
+    "ctaSales": "Porozmawiaj z działem sprzedaży",
+    "diagramLabel": "Ekosystem AyanLab: produkty połączone przez platformę",
+    "stats": {
+      "products": "Produkty",
+      "signIn": "Jedno logowanie do wszystkich produktów",
+      "languages": "Języki interfejsu"
+    }
+  },
+  "trust": {
+    "title": "Stworzone dla zespołów, które nie mogą pozwolić sobie na przestoje ani wątpliwości",
+    "customers": "Klienci",
+    "partners": "Partnerzy",
+    "certifications": "Bezpieczeństwo i zgodność",
+    "recognition": "Uznanie",
+    "metrics": "Wyniki biznesowe",
+    "customersBody": "[Logotypy klientów. Prawdziwe nazwy podawaj wyłącznie za pisemną zgodą.]",
+    "partnersBody": "[Partnerzy technologiczni i resellerzy.]",
+    "certsBody": "[Na przykład ISO/IEC 27001 lub SOC 2. Wymieniaj tylko certyfikaty potwierdzone audytem.]",
+    "recognitionBody": "[Opinie analityków i nagrody, z podaniem źródła i roku.]",
+    "metricsBody": "[Wartość wskaźnika] [Nazwa wskaźnika]",
+    "metricOne": "[Liczba] produktów w środowisku produkcyjnym",
+    "metricTwo": "[Liczba] organizacji na platformie",
+    "metricThree": "[Procent] dostępności w ciągu ostatnich 12 miesięcy"
+  },
+  "ecosystem": {
+    "title": "Osiem produktów. Jedna platforma pod spodem.",
+    "lead": "Korzystaj z jednego produktu lub wielu. Każdy ma własne procesy, a wszystkie logują się i wymieniają dane przez platformę."
+  },
+  "capabilities": {
+    "title": "Wspólne możliwości wszystkich produktów",
+    "lead": "Wspólne usługi oznaczają, że nowy produkt startuje od razu z tożsamością, bezpieczeństwem, raportami i integracjami.",
+    "ai": { "title": "AI i automatyzacja", "body": "Automatyzuj powtarzalne kroki, przygotowuj szkice tekstów i oznaczaj wyjątki. Każde działanie zatwierdza człowiek." },
+    "api": { "title": "Integracje API", "body": "Każdy produkt udostępnia udokumentowane API. Połącz je z ERP, hurtownią danych lub narzędziami wewnętrznymi." },
+    "data": { "title": "Inteligencja danych", "body": "Podmioty takie jak klienci, pracownicy i nieruchomości zachowują tę samą tożsamość we wszystkich produktach." },
+    "workflow": { "title": "Orkiestracja procesów", "body": "Zatwierdzenia, przekazania i przypomnienia działają między produktami bez ręcznego kopiowania." },
+    "security": { "title": "Bezpieczeństwo klasy enterprise", "body": "Domyślnie: dostęp oparty na rolach, dzienniki audytu i szyfrowanie danych w spoczynku oraz w transmisji." },
+    "scale": { "title": "Skalowalność", "body": "Usługi skalują się niezależnie, więc szczytowy sezon rezerwacji nie spowalnia księgowości." },
+    "analytics": { "title": "Analityka i raportowanie", "body": "Standardowe raporty we wszystkich produktach i eksport do narzędzi, z których korzysta dział finansów." }
+  },
+  "industries": {
+    "title": "Rozwiązania dla branż",
+    "lead": "Wybierz branżę, aby zobaczyć, jak zespoły używają produktów razem.",
+    "items": {
+      "finance": {
+        "title": "Usługi finansowe",
+        "body": "Kontrolowane rekordy, czytelny ślad audytowy i raporty, które przejdą kontrolę.",
+        "uses": ["Uzgadnianie ksiąg między podmiotami", "Przechowywanie dokumentów klientów zgodnie z zasadami retencji", "Śledzenie lejków opiekunów klientów"]
+      },
+      "retail": {
+        "title": "Handel detaliczny i e-commerce",
+        "body": "Dane klientów i rezerwacje w jednym widoku, od pierwszego kontaktu po kolejny zakup.",
+        "uses": ["Łączenie rekordów CRM z historią zamówień", "Planowanie wizyt w sklepie", "Wysyłanie wiadomości transakcyjnych z jednego miejsca"]
+      },
+      "healthcare": {
+        "title": "Ochrona zdrowia",
+        "body": "Harmonogramowanie, dane personelu i bezpieczna obsługa dokumentów w regulowanych placówkach.",
+        "uses": ["Rezerwowanie i przekładanie wizyt", "Zarządzanie urlopami i grafikami personelu", "Przechowywanie dokumentacji z kontrolą dostępu"]
+      },
+      "telecom": {
+        "title": "Telekomunikacja",
+        "body": "Operacje terenowe i wsparcie koordynowane z danymi klientów i rozliczeniami.",
+        "uses": ["Śledzenie kont klientów i zgłoszeń serwisowych", "Koordynacja ekip terenowych przez rezerwacje", "Uzgadnianie rozliczeń w księgowości"]
+      },
+      "technology": {
+        "title": "Technologia",
+        "body": "Przyjazne deweloperom API i tożsamość, które pasują do istniejącego stosu technologicznego.",
+        "uses": ["Jednokrotne logowanie do narzędzi wewnętrznych", "Synchronizacja danych HR i księgowości", "Automatyzacja procesów wdrażania nowych osób"]
+      },
+      "operations": {
+        "title": "Operacje przedsiębiorstw",
+        "body": "Koordynacja obiektów, nieruchomości i personelu dla organizacji z wieloma lokalizacjami.",
+        "uses": ["Śledzenie lokali i zgłoszeń serwisowych", "Publikowanie ogłoszeń w każdej lokalizacji", "Raportowanie obłożenia dla całego portfela"]
+      }
+    }
+  },
+  "why": {
+    "title": "Dlaczego organizacje wybierają AyanLab",
+    "items": {
+      "unified": { "title": "Jeden zintegrowany ekosystem produktów", "body": "Jedno konto, jeden model uprawnień i jedno miejsce, w którym widać, nad czym pracuje każdy zespół." },
+      "architecture": { "title": "Architektura klasy enterprise", "body": "Niezależne usługi i bazy danych, skalowane dla każdego produktu, z przewidywalnymi wdrożeniami." },
+      "ai": { "title": "Funkcje oparte na AI", "body": "Wsparcie w istniejących procesach, a przed każdą zmianą przegląd przez człowieka." },
+      "integrations": { "title": "Elastyczne integracje", "body": "Udokumentowane API i webhooki, dzięki którym produkty łączą się z systemami, których już używasz." },
+      "security": { "title": "Inżynieria z naciskiem na bezpieczeństwo", "body": "Minimalne uprawnienia, audytowane zmiany i szyfrowanie domyślnie, a nie jako dodatek." },
+      "innovation": { "title": "Ciągła innowacja", "body": "Produkty wydają ulepszenia według własnego harmonogramu, bez wymuszania aktualizacji całej platformy." }
+    }
+  },
+  "cases": {
+    "title": "Historie klientów",
+    "lead": "Studia przypadków publikujemy wyłącznie za zgodą klienta. Poniższe wpisy to szablony struktury.",
+    "challenge": "Wyzwanie",
+    "solution": "Rozwiązanie",
+    "outcomes": "Rezultaty",
+    "items": [
+      {
+        "customer": "[Nazwa klienta], [branża]",
+        "challenge": "[Opisz problem operacyjny w jednym lub dwóch zdaniach.]",
+        "solution": "[Użyte produkty i sposób ich połączenia.]",
+        "outcomes": ["[Zmierzony rezultat z jednostką i okresem]", "[Zmierzony rezultat z jednostką i okresem]"]
+      },
+      {
+        "customer": "[Nazwa klienta], [branża]",
+        "challenge": "[Opisz problem operacyjny w jednym lub dwóch zdaniach.]",
+        "solution": "[Użyte produkty i sposób ich połączenia.]",
+        "outcomes": ["[Zmierzony rezultat z jednostką i okresem]", "[Zmierzony rezultat z jednostką i okresem]"]
+      }
+    ]
+  },
+  "finalCta": {
+    "title": "Zbudujmy razem kolejny krok.",
+    "lead": "Zacznij od produktu, który rozwiązuje twój najpilniejszy problem. Dodawaj kolejne, gdy organizacja się rozwija.",
+    "explore": "Poznaj produkty",
+    "consult": "Umów konsultację"
+  },
+  "steps": {
+    "eyebrow": "Pierwsze kroki",
+    "ariaLabel": "Kroki na start",
+    "title": "Trzy kroki od logowania do działających danych",
+    "one": { "title": "Zaloguj się raz", "body": "Jedno konto otwiera wszystkie produkty, do których masz dostęp." },
+    "two": { "title": "Wybierz produkt", "body": "Otwórz ten, który pasuje do bieżącego zadania." },
+    "three": { "title": "Udostępniaj dane", "body": "Klienci, pracownicy i nieruchomości zachowują tę samą tożsamość we wszystkich produktach." }
+  },
+  "productsPage": {
+    "title": "Produkty",
+    "lead": "Osiem produktów, każdy stworzony dla innej części biznesu. Mają wspólne konto, model uprawnień i ten sam zestaw integracji.",
+    "filterAll": "Wszystkie",
+    "capabilities": "Najważniejsze możliwości",
+    "mobile": "Dostępna aplikacja mobilna"
+  },
+  "productPage": {
+    "overview": "Przegląd",
+    "features": "Funkcje i możliwości",
+    "screens": "Ekrany produktu",
+    "screensNote": "Makieta interfejsu. Zastąp zrzutami ekranu z produkcji.",
+    "demo": "Interaktywne demo",
+    "demoLead": "Wybierz scenariusz, aby zobaczyć, jak produkt go obsługuje.",
+    "useCases": "Przypadki użycia",
+    "integrations": "Integracje",
+    "integrationsLead": "Łączy się przez platformę AyanLab i API produktu.",
+    "security": "Bezpieczeństwo i zgodność",
+    "securityBody": "Dostęp oparty na rolach, ślady audytowe i szyfrowane przechowywanie. Certyfikaty dotyczą całej platformy. Przed udostępnieniem na zewnątrz sprawdź aktualny status.",
+    "pricing": "Cennik",
+    "pricingBody": "Cena zależy od liczby użytkowników i potrzebnych modułów.",
+    "faq": "Najczęstsze pytania",
+    "ctaTitle": "Zobacz {{name}} na własnych danych.",
+    "ctaBody": "Nasz zespół pokaże produkt i odpowie na pytania o wdrożenie.",
+    "notFound": "Nie znaleziono produktu",
+    "notFoundBody": "Taki produkt nie istnieje. Wróć do przeglądu produktów.",
+    "backToProducts": "Wszystkie produkty",
+    "demos": ["Zwykły dzień w produkcie", "Sytuacja szczególna, która zwykle wymaga pracy ręcznej"],
+    "useCaseItems": ["[Przypadek użycia 1]", "[Przypadek użycia 2]", "[Przypadek użycia 3]"],
+    "integrationItems": ["Tożsamość platformy (SSO)", "REST API", "Webhooki", "Eksport raportów"],
+    "faqItems": [
+      { "q": "Czy potrzebuję innych produktów?", "a": "Nie. Każdy produkt działa samodzielnie. Połączenie z platformą dodaje wspólne logowanie i powiązania danych." },
+      { "q": "Gdzie przechowywane są dane?", "a": "[Przed publikacją potwierdź lokalizację danych i regiony hostingu.]" },
+      { "q": "Czy jest aplikacja mobilna?", "a": "Tam, gdzie strona produktu wymienia aplikację mobilną, używa ona tego samego konta." }
+    ]
+  },
+  "solutionsPage": {
+    "title": "Rozwiązania",
+    "lead": "Większość organizacji zaczyna od jednego produktu i dodaje kolejne, gdy rosną potrzeby. Oto typowe zestawy."
+  },
+  "developersPage": {
+    "title": "Twórz na platformie AyanLab",
+    "lead": "Każdy produkt udostępnia udokumentowane REST API. Uwierzytelnij się raz przez platformę i używaj tych samych tokenów we wszystkich produktach.",
+    "apiTitle": "Dokumentacja API",
+    "apiLead": "Otwórz interaktywną dokumentację Swagger dla każdego produktu.",
+    "quickTitle": "Szybki start",
+    "quick": [
+      { "title": "Uzyskaj dane dostępowe", "body": "Poproś administratora o utworzenie klienta API w konsoli platformy." },
+      { "title": "Uwierzytelnij się", "body": "Pobierz token z punktu tożsamości platformy i wysyłaj go jako Bearer token." },
+      { "title": "Wywołaj API produktu", "body": "Użyj dokumentacji API produktu, aby odczytywać lub zapisywać rekordy." }
+    ],
+    "sdkTitle": "Zestawy SDK i przykłady",
+    "sdkBody": "[Oficjalne zestawy SDK i repozytoria z przykładami pojawią się tutaj po publikacji.]"
+  },
+  "resourcesPage": {
+    "title": "Zasoby",
+    "lead": "Dokumentacja, aktualizacje i wskazówki dla zespołów korzystających z AyanLab.",
+    "items": {
+      "docs": { "title": "Dokumentacja", "body": "Przewodniki instalacji, podręczniki administratora i instrukcje produktów." },
+      "blog": { "title": "Blog", "body": "Aktualizacje produktów, notatki inżynierskie i spojrzenie na branżę." },
+      "changelog": { "title": "Historia zmian", "body": "Co zmieniło się w każdym produkcie i kiedy." },
+      "status": { "title": "Status systemu", "body": "Dostępność na żywo platformy i każdego produktu." }
+    }
+  },
+  "companyPage": {
+    "title": "Firma zbudowana wokół systemów, które działają długo",
+    "lead": "AyanLab tworzy i utrzymuje oprogramowanie biznesowe, na którym organizacje polegają każdego dnia. Najbardziej liczy się dla nas niezawodność, jasna odpowiedzialność za dane i produkty, które działają przez lata.",
+    "missionTitle": "Misja",
+    "mission": "Dać każdemu działowi biznesu oprogramowanie, które działa zarówno samodzielnie, jak i razem z innymi.",
+    "valuesTitle": "Zasady",
+    "values": [
+      { "title": "Najpierw niezawodność", "body": "Projektujemy na zły dzień, a nie tylko na demo." },
+      { "title": "Jasna odpowiedzialność", "body": "Klienci są właścicielami swoich danych i mogą je wyeksportować w dowolnym momencie." },
+      { "title": "Produkty na lata", "body": "Utrzymujemy produkty przez wiele wydań, a nie tylko w dniu premiery." }
+    ],
+    "leadershipTitle": "Zarząd i kadra",
+    "leadershipBody": "[Profile zespołu kierowniczego ze zdjęciami i funkcjami, po zatwierdzeniu.]",
+    "officesTitle": "Biura",
+    "officesBody": "[Lokalizacje biur i strefy czasowe.]",
+    "careersTitle": "Pracuj z nami",
+    "careersBody": "Zatrudniamy inżynierów, projektantów i specjalistów od produktu. Otwarte stanowiska pojawią się na stronie kariery."
+  },
+  "contactPage": {
+    "title": "Porozmawiaj z naszym zespołem",
+    "lead": "Napisz, co chcesz zarządzać. Odpowiemy w ciągu jednego dnia roboczego.",
+    "formName": "Imię i nazwisko",
+    "formEmail": "Służbowy e-mail",
+    "formCompany": "Firma",
+    "formTopic": "Czego potrzebujesz?",
+    "formMessage": "Szczegóły",
+    "topics": {
+      "sales": "Produkt i cennik",
+      "demo": "Umów demo",
+      "support": "Wsparcie dla obecnych klientów",
+      "partner": "Partnerstwo"
+    },
+    "submit": "Wyślij wiadomość",
+    "sent": "Dziękujemy. Otrzymaliśmy twoją wiadomość i odpowiemy w ciągu jednego dnia roboczego.",
+    "missingTitle": "Wysyłka e-maili nie jest jeszcze podłączona.",
+    "missingBody": "Dopóki formularz kontaktowy nie będzie połączony z twoim CRM, użyj sales@ayanlab.com lub adresu wsparcia poniżej.",
+    "salesTitle": "Sprzedaż",
+    "salesBody": "Cennik, demo i planowanie wdrożenia.",
+    "supportTitle": "Wsparcie",
+    "supportBody": "Dla obecnych klientów. Zaloguj się, aby otworzyć zgłoszenie.",
+    "officeTitle": "Biuro",
+    "officeBody": "[Adres i godziny pracy]"
+  },
+  "notFound": {
+    "title": "Nie znaleziono strony",
+    "body": "Szukana strona została przeniesiona lub nie istnieje.",
+    "action": "Wróć na stronę główną"
+  }
+}

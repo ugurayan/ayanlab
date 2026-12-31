@@ -1,0 +1,363 @@
+{
+  "nav": {
+    "products": "Ürünler",
+    "solutions": "Çözümler",
+    "industries": "Sektörler",
+    "developers": "Geliştiriciler",
+    "resources": "Kaynaklar",
+    "company": "Şirket",
+    "signIn": "Giriş yap",
+    "contactSales": "Satışla iletişime geçin",
+    "getStarted": "Başlayın",
+    "open": "Menüyü aç",
+    "close": "Menüyü kapat",
+    "language": "Dil",
+    "allProducts": "Tüm ürünler",
+    "menuLabel": "Ana gezinme"
+  },
+  "common": {
+    "learnMore": "Daha fazla bilgi",
+    "exploreProduct": "Ürünü incele",
+    "openProduct": "Aç",
+    "apiDocs": "API referansı",
+    "skip": "İçeriğe geç",
+    "placeholder": "Yer tutucu",
+    "placeholderNote": "Yayınlamadan önce doğrulanmış verilerle değiştirin."
+  },
+  "footer": {
+    "tagline": "Tek şirket. Sekiz ürün. Tek hesap.",
+    "productsCol": "Ürünler",
+    "solutionsCol": "Çözümler",
+    "resourcesCol": "Kaynaklar",
+    "developersCol": "Geliştiriciler",
+    "companyCol": "Şirket",
+    "docs": "Dokümantasyon",
+    "apiRef": "API referansı",
+    "blog": "Blog",
+    "changelog": "Sürüm notları",
+    "status": "Sistem durumu",
+    "careers": "Kariyer",
+    "about": "Hakkımızda",
+    "contact": "İletişim",
+    "privacy": "Gizlilik politikası",
+    "terms": "Kullanım koşulları",
+    "social": "Sosyal medya",
+    "rights": "© AyanLab. Tüm hakları saklıdır.",
+    "local": "Yerel geliştirme"
+  },
+  "projects": {
+    "platform": "Kimlik doğrulama ve çekirdek servisler. Tüm ürünlerin paylaştığı tek dağıtım.",
+    "hrm": "Çalışanlar ve yöneticiler için insan kaynakları.",
+    "vault": "Güvenli belge saklama ve kayıt yönetimi.",
+    "pms": "Gayrimenkul ve konaklama yönetimi.",
+    "crm": "Müşteri ilişkileri ve satış süreci.",
+    "booking": "Rezervasyon ve planlama.",
+    "comm": "Mesajlaşma ve kurum içi iletişim.",
+    "accounting": "Defter tutma, faturalama ve finansal raporlama."
+  },
+  "categories": {
+    "core": "Çekirdek platform",
+    "people": "İnsan kaynakları",
+    "documents": "Belgeler",
+    "operations": "Operasyon",
+    "customers": "Müşteriler",
+    "communication": "İletişim",
+    "finance": "Finans"
+  },
+  "products": {
+    "platform": {
+      "tagline": "Kimlik, erişim ve ortak servisler.",
+      "value": "Tüm AyanLab ürünlerinde tek giriş ve tek yetki modeli.",
+      "cap1": "Tüm ürünler için tek oturum açma",
+      "cap2": "Role dayalı erişim kontrolü",
+      "cap3": "Ortak denetim izi"
+    },
+    "hrm": {
+      "tagline": "Çalışan kayıtları, izin ve bordro girdileri.",
+      "value": "İnsan verisini doğru tutun, yöneticilere ekipleri hakkında net bir görünüm verin.",
+      "cap1": "Çalışan kayıtları ve organizasyon yapısı",
+      "cap2": "İzin ve devam iş akışları",
+      "cap3": "Yönetici ve işveren portalları"
+    },
+    "vault": {
+      "tagline": "Sözleşmeler ve kayıtlar için güvenli depo.",
+      "value": "Hassas belgeleri bir kez saklayın, kimin okuyup paylaşabileceğini ve ne kadar tutulacağını kontrol edin.",
+      "cap1": "Şifreli belge depolama",
+      "cap2": "Ayrıntılı paylaşım izinleri",
+      "cap3": "Saklama süresi ve sürüm geçmişi"
+    },
+    "pms": {
+      "tagline": "Üniteler, doluluk ve bakım.",
+      "value": "Boş ünitelerden bakım taleplerine kadar mülkleri tek yerden yönetin.",
+      "cap1": "Ünite ve doluluk takibi",
+      "cap2": "Bakım talepleri",
+      "cap3": "Mülk raporları"
+    },
+    "crm": {
+      "tagline": "Kişiler, fırsatlar ve takip işleri.",
+      "value": "Satış ekiplerine her müşteri ilişkisinin net bir resmini verin.",
+      "cap1": "Kişi ve hesap kayıtları",
+      "cap2": "Fırsat hattı ve aşamalar",
+      "cap3": "Aktivite ve takip izleme"
+    },
+    "booking": {
+      "tagline": "Kanallar arası rezervasyonlar.",
+      "value": "Bir kaynağı çift rezerve etmeden rezervasyon onaylayın, değiştirin veya iptal edin.",
+      "cap1": "Müsaitlik ve kapasite kuralları",
+      "cap2": "Onay ve hatırlatmalar",
+      "cap3": "Rezervasyon takvimi"
+    },
+    "comm": {
+      "tagline": "Mesajlar, duyurular ve konu başlıkları.",
+      "value": "Doğru mesajı doğru kişilere gönderin, geçmişi tek yerde tutun.",
+      "cap1": "Ekip ve birebir mesajlaşma",
+      "cap2": "Duyurular ve bildirimler",
+      "cap3": "Mesaj geçmişi ve arama"
+    },
+    "accounting": {
+      "tagline": "Defter, faturalar ve raporlar.",
+      "value": "Uzlaştırılmış hesaplar ve net finansal tablolarla dönem kapanışını hızlandırın.",
+      "cap1": "Genel defter ve yevmiye kayıtları",
+      "cap2": "Faturalama ve alacaklar",
+      "cap3": "Finansal tablolar"
+    }
+  },
+  "hero": {
+    "eyebrow": "Tüm ürünler için tek platform",
+    "title": "Sekiz iş sistemi. Tek hesap. Kendi içinde tutarlı veri.",
+    "lead": "AyanLab; insan kaynakları, gayrimenkul, müşteri, rezervasyon, iletişim ve finansı yöneten yazılımları geliştirir. Her ürün kendi başına çalışır. Birlikte ise kimlik, yetki ve veriyi paylaşır.",
+    "ctaExplore": "Ürünlerimizi keşfedin",
+    "ctaSales": "Satışla konuşun",
+    "diagramLabel": "AyanLab ekosistemi: ürünler platform üzerinden bağlıdır",
+    "stats": {
+      "products": "Ürün",
+      "signIn": "Tüm ürünler için tek giriş",
+      "languages": "Arayüz dili"
+    }
+  },
+  "trust": {
+    "title": "Kesinti ve belirsizliğe tahammülü olmayan ekipler için tasarlandı",
+    "customers": "Müşteriler",
+    "partners": "İş ortakları",
+    "certifications": "Güvenlik ve uyumluluk",
+    "recognition": "Tanınırlık",
+    "metrics": "İş sonuçları",
+    "customersBody": "[Müşteri logoları. Yalnızca yazılı izinli müşteri adlarını ekleyin.]",
+    "partnersBody": "[Teknoloji ve bayi ortakları.]",
+    "certsBody": "[ISO/IEC 27001 veya SOC 2 gibi sertifikalar. Yalnızca denetlenmiş sertifikaları listeleyin.]",
+    "recognitionBody": "[Analist yer alımları ve ödüller, kaynak ve yıl ile.]",
+    "metricsBody": "[Metrik değeri] [Metrik adı]",
+    "metricOne": "[Sayı] üründe canlı kullanım",
+    "metricTwo": "[Sayı] kuruluş platformda",
+    "metricThree": "Son 12 ayda [yüzde] çalışma süresi"
+  },
+  "ecosystem": {
+    "title": "Sekiz ürün. Altında tek bir platform.",
+    "lead": "Tek bir ürün veya birkaçını birlikte kullanın. Her ürünün kendi iş akışları vardır ve her biri platform üzerinden giriş yapar, veri paylaşır."
+  },
+  "capabilities": {
+    "title": "Tüm ürünlerin ortak yetenekleri",
+    "lead": "Ortak servisler sayesinde yeni bir ürün; kimlik, güvenlik, raporlama ve entegrasyonlarla birlikte başlar.",
+    "ai": { "title": "Yapay zekâ ve otomasyon", "body": "Tekrarlayan adımları otomatikleştirin, metin taslakları çıkarın ve istisnaları işaretleyin. Her işlemi bir kişi onaylar." },
+    "api": { "title": "API entegrasyonları", "body": "Her ürün belgelenmiş bir API sunar. ERP, veri ambarı veya kurum içi araçlarınıza bağlayın." },
+    "data": { "title": "Veri zekâsı", "body": "Müşteri, çalışan ve mülk gibi kayıtlar ürünler arasında tek bir kimlikle tutarlı kalır." },
+    "workflow": { "title": "İş akışı orkestrasyonu", "body": "Onaylar, devirler ve hatırlatmalar elle kopyalamadan ürünler arasında çalışır." },
+    "security": { "title": "Kurumsal güvenlik", "body": "Varsayılan olarak rol bazlı erişim, denetim izleri ve veri şifreleme." },
+    "scale": { "title": "Ölçeklenebilirlik", "body": "Servisler bağımsız ölçeklenir. Yoğun bir rezervasyon sezonu muhasebeyi yavaşlatmaz." },
+    "analytics": { "title": "Analitik ve raporlama", "body": "Ürünler arası standart raporlar ve finans ekibinizin kullandığı araçlara aktarım." }
+  },
+  "industries": {
+    "title": "Sektöre göre çözümler",
+    "lead": "Bir sektör seçin, ekiplerin ürünleri birlikte nasıl kullandığını görün.",
+    "items": {
+      "finance": {
+        "title": "Finansal hizmetler",
+        "body": "Kontrollü kayıtlar, net denetim izleri ve inceleme karşısında dayanıklı raporlama.",
+        "uses": ["Kuruluşlar arasında defterleri uzlaştırın", "Müşteri belgelerini saklama kurallarına göre tutun", "Müşteri temsilcilerinin satış hattını izleyin"]
+      },
+      "retail": {
+        "title": "Perakende ve e-ticaret",
+        "body": "İlk temastan tekrar satın almaya kadar müşteri kayıtları ve rezervasyonlar tek ekranda.",
+        "uses": ["CRM kayıtlarını sipariş geçmişine bağlayın", "Mağaza randevularını planlayın", "İşlem mesajlarını tek yerden gönderin"]
+      },
+      "healthcare": {
+        "title": "Sağlık",
+        "body": "Düzenlemeye tabi sağlık ortamları için planlama, personel kayıtları ve güvenli belge yönetimi.",
+        "uses": ["Randevu alın ve yeniden planlayın", "Personel izinlerini ve nöbet çizelgelerini yönetin", "Kayıtları erişim kontrolüyle saklayın"]
+      },
+      "telecom": {
+        "title": "Telekomünikasyon",
+        "body": "Saha ve destek operasyonları müşteri ve faturalama kayıtlarıyla koordine edilir.",
+        "uses": ["Müşteri hesaplarını ve servis taleplerini izleyin", "Saha ekiplerini rezervasyonlarla koordine edin", "Faturalamayı muhasebede uzlaştırın"]
+      },
+      "technology": {
+        "title": "Teknoloji",
+        "body": "Mevcut mühendislik yığınına uyan, geliştirici dostu API'ler ve kimlik altyapısı.",
+        "uses": ["Kurum içi araçlar için tek oturum açma", "İK ve muhasebe kayıtlarını eşitleyin", "Oryantasyon iş akışlarını otomatikleştirin"]
+      },
+      "operations": {
+        "title": "Kurumsal operasyonlar",
+        "body": "Çok sayıda lokasyonu olan kuruluşlar için tesis, mülk ve personel koordinasyonu.",
+        "uses": ["Üniteleri ve bakım taleplerini izleyin", "Her lokasyona duyuru yayınlayın", "Portföy genelinde doluluk raporlayın"]
+      }
+    }
+  },
+  "why": {
+    "title": "Kuruluşlar neden AyanLab'ı seçiyor",
+    "items": {
+      "unified": { "title": "Birleşik ürün ekosistemi", "body": "Tek hesap, tek yetki modeli ve her ekibin ne yaptığını gördüğünüz tek yer." },
+      "architecture": { "title": "Kurumsal düzeyde mimari", "body": "Ürün bazında ölçeklenen bağımsız servisler ve öngörülebilir dağıtımlar." },
+      "ai": { "title": "Yapay zekâ destekli yetenekler", "body": "Mevcut iş akışları içinde yardım; bir şey değişmeden önce her zaman insan incelemesi." },
+      "integrations": { "title": "Esnek entegrasyonlar", "body": "Belgelenmiş API'ler ve webhook'lar; ürünler zaten kullandığınız sistemlere bağlanır." },
+      "security": { "title": "Güvenlik öncelikli mühendislik", "body": "En az yetki prensibi, denetlenen değişiklikler ve varsayılan şifreleme." },
+      "innovation": { "title": "Sürekli yenilik", "body": "Ürünler iyileştirmelerini kendi takvimlerinde yayınlar; platform genelinde zorunlu yükseltme gerekmez." }
+    }
+  },
+  "cases": {
+    "title": "Müşteri hikâyeleri",
+    "lead": "Vaka çalışmaları yalnızca müşterinin onayıyla yayınlanır. Aşağıdaki girdiler yapı için yer tutucudur.",
+    "challenge": "Zorluk",
+    "solution": "Çözüm",
+    "outcomes": "Sonuçlar",
+    "items": [
+      {
+        "customer": "[Müşteri adı], [sektör]",
+        "challenge": "[Operasyonel sorunu bir veya iki cümleyle anlatın.]",
+        "solution": "[Kullanılan ürünler ve nasıl bağlandıkları.]",
+        "outcomes": ["[Birim ve dönemiyle ölçülen sonuç]", "[Birim ve dönemiyle ölçülen sonuç]"]
+      },
+      {
+        "customer": "[Müşteri adı], [sektör]",
+        "challenge": "[Operasyonel sorunu bir veya iki cümleyle anlatın.]",
+        "solution": "[Kullanılan ürünler ve nasıl bağlandıkları.]",
+        "outcomes": ["[Birim ve dönemiyle ölçülen sonuç]", "[Birim ve dönemiyle ölçülen sonuç]"]
+      }
+    ]
+  },
+  "finalCta": {
+    "title": "Birlikte bir sonraki adımı kuralım.",
+    "lead": "En acil sorununuzu çözen ürünle başlayın. Kuruluşunuz büyüdükçe diğerlerini ekleyin.",
+    "explore": "Ürünleri keşfedin",
+    "consult": "Danışmanlık planlayın"
+  },
+  "steps": {
+    "eyebrow": "Başlangıç",
+    "ariaLabel": "Başlangıç adımları",
+    "title": "Girişten çalışan veriye üç adım",
+    "one": { "title": "Bir kez giriş yapın", "body": "Tek hesabınızla erişim yetkiniz olan tüm ürünleri açın." },
+    "two": { "title": "Ürünü seçin", "body": "Önünüzdeki işle eşleşen ürünü açın." },
+    "three": { "title": "Veriyi paylaşın", "body": "Müşteriler, çalışanlar ve mülkler ürünler arasında tek kimlikle tutarlı kalır." }
+  },
+  "productsPage": {
+    "title": "Ürünler",
+    "lead": "İşin bir bölümü için tasarlanmış sekiz ürün. Hepsi tek hesabı, tek yetki modelini ve aynı entegrasyonları paylaşır.",
+    "filterAll": "Tümü",
+    "capabilities": "Temel yetenekler",
+    "mobile": "Mobil uygulama mevcut"
+  },
+  "productPage": {
+    "overview": "Genel bakış",
+    "features": "Özellikler ve yetenekler",
+    "screens": "Ürün ekranları",
+    "screensNote": "Arayüz maketi. Canlı ekran görüntüleriyle değiştirin.",
+    "demo": "Etkileşimli demo",
+    "demoLead": "Bir senaryo seçin, ürünün bunu nasıl ele aldığını görün.",
+    "useCases": "Kullanım senaryoları",
+    "integrations": "Entegrasyonlar",
+    "integrationsLead": "AyanLab platformu ve ürün API'si üzerinden bağlanır.",
+    "security": "Güvenlik ve uyumluluk",
+    "securityBody": "Rol bazlı erişim, denetim izleri ve şifreli depolama. Sertifikalar platformun tamamı için geçerlidir. Dışarıya paylaşmadan önce güncel durumu doğrulayın.",
+    "pricing": "Fiyatlandırma",
+    "pricingBody": "Fiyat; kullanıcı sayısına ve ihtiyaç duyulan modüllere göre belirlenir.",
+    "faq": "Sık sorulan sorular",
+    "ctaTitle": "{{name}} ürününü kendi verinizle görün.",
+    "ctaBody": "Ekibimiz ürünü adım adım gösterir ve kurulum hakkındaki sorularınızı yanıtlar.",
+    "notFound": "Ürün bulunamadı",
+    "notFoundBody": "Bu ürün mevcut değil. Ürünler sayfasına dönün.",
+    "backToProducts": "Tüm ürünler",
+    "demos": ["Ürünle tipik bir gün", "Genellikle elle işlem gerektiren bir durum"],
+    "useCaseItems": ["[Kullanım senaryosu 1]", "[Kullanım senaryosu 2]", "[Kullanım senaryosu 3]"],
+    "integrationItems": ["Platform kimliği (SSO)", "REST API", "Webhook'lar", "Rapor dışa aktarımı"],
+    "faqItems": [
+      { "q": "Diğer ürünlere ihtiyacı var mı?", "a": "Hayır. Her ürün kendi başına çalışır. Platforma bağlanmak ortak giriş ve veri bağlantıları ekler." },
+      { "q": "Veriler nerede saklanıyor?", "a": "[Yayınlamadan önce veri konumunu ve barındırma bölgelerini doğrulayın.]" },
+      { "q": "Mobil uygulama var mı?", "a": "Ürünler sayfasında mobil uygulaması listelenen ürünlerde aynı hesap kullanılır." }
+    ]
+  },
+  "solutionsPage": {
+    "title": "Çözümler",
+    "lead": "Çoğu kuruluş bir ürünle başlar ve ihtiyaçlar büyüdükçe diğerlerini ekler. Yaygın kombinasyonlar aşağıda."
+  },
+  "developersPage": {
+    "title": "AyanLab platformu üzerine geliştirin",
+    "lead": "Her ürün belgelenmiş bir REST API sunar. Platform üzerinden bir kez kimlik doğrulayın, aynı token'ları ürünler arasında kullanın.",
+    "apiTitle": "API referansları",
+    "apiLead": "Her ürün için etkileşimli Swagger dokümantasyonunu açın.",
+    "quickTitle": "Hızlı başlangıç",
+    "quick": [
+      { "title": "Kimlik bilgilerini alın", "body": "Platform konsolunda bir API istemcisi için yöneticinizden isteyin." },
+      { "title": "Kimlik doğrulayın", "body": "Platform kimlik uç noktasından token isteyin ve bearer token olarak gönderin." },
+      { "title": "Ürün API'sini çağırın", "body": "Kayıt okumak veya yazmak için ürünün API referansını kullanın." }
+    ],
+    "sdkTitle": "SDK'lar ve örnekler",
+    "sdkBody": "[Resmi SDK'lar ve örnek depolar yayınlandığında burada listelenecek.]"
+  },
+  "resourcesPage": {
+    "title": "Kaynaklar",
+    "lead": "AyanLab'ı kullanan ekipler için dokümantasyon, güncellemeler ve rehberlik.",
+    "items": {
+      "docs": { "title": "Dokümantasyon", "body": "Kurulum rehberleri, yönetici el kitapları ve ürün kılavuzları." },
+      "blog": { "title": "Blog", "body": "Ürün güncellemeleri, mühendislik notları ve sektör perspektifleri." },
+      "changelog": { "title": "Sürüm notları", "body": "Her üründe neyin, ne zaman değiştiği." },
+      "status": { "title": "Sistem durumu", "body": "Platform ve tüm ürünler için anlık erişilebilirlik." }
+    }
+  },
+  "companyPage": {
+    "title": "Uzun ömürlü sistemler etrafında kurulmuş bir şirket",
+    "lead": "AyanLab, kuruluşların her gün güvendiği iş yazılımlarını geliştirir ve işletir. En çok güvenilirlik, veri sahipliğinin netliği ve yıllarca çalışmaya devam eden ürünler önemsediğimiz konulardır.",
+    "missionTitle": "Misyon",
+    "mission": "Her iş biriminin tek başına da birlikte de çalışan yazılıma sahip olmasını sağlamak.",
+    "valuesTitle": "İlkeler",
+    "values": [
+      { "title": "Önce güvenilirlik", "body": "Yalnızca demo için değil, kötü gün için tasarlarız." },
+      { "title": "Net sahiplik", "body": "Müşteriler verinin sahibidir ve istedikleri zaman dışa aktarabilir." },
+      { "title": "Uzun vadeli ürünler", "body": "Ürünleri yalnızca lansman için değil, birçok sürüm boyunca bakımını yaparak sürdürürüz." }
+    ],
+    "leadershipTitle": "Liderlik",
+    "leadershipBody": "[Onaylandıktan sonra fotoğraf ve unvanlarla yönetim ekibi profilleri.]",
+    "officesTitle": "Ofisler",
+    "officesBody": "[Ofis konumları ve saat dilimleri.]",
+    "careersTitle": "Bizimle çalışın",
+    "careersBody": "Mühendis, tasarımcı ve ürün uzmanları alıyoruz. Açık pozisyonlar kariyer sayfasında yayınlanır."
+  },
+  "contactPage": {
+    "title": "Ekibimizle konuşun",
+    "lead": "Neyi yönetmek istediğinizi anlatın. Bir iş günü içinde yanıt veriyoruz.",
+    "formName": "Ad soyad",
+    "formEmail": "İş e-postası",
+    "formCompany": "Şirket",
+    "formTopic": "Neye ihtiyacınız var?",
+    "formMessage": "Detaylar",
+    "topics": {
+      "sales": "Ürün ve fiyatlandırma",
+      "demo": "Demo planlayın",
+      "support": "Mevcut müşteri desteği",
+      "partner": "İş ortaklığı"
+    },
+    "submit": "Mesajı gönder",
+    "sent": "Teşekkürler. Mesajınızı aldık, bir iş günü içinde yanıt vereceğiz.",
+    "missingTitle": "E-posta gönderimi henüz bağlı değil.",
+    "missingBody": "İletişim formu CRM'inize bağlanana kadar sales@ayanlab.com adresini veya aşağıdaki destek adresini kullanın.",
+    "salesTitle": "Satış",
+    "salesBody": "Fiyatlandırma, demolar ve kurulum planlaması.",
+    "supportTitle": "Destek",
+    "supportBody": "Mevcut müşteriler için. Destek talebi açmak üzere giriş yapın.",
+    "officeTitle": "Ofis",
+    "officeBody": "[Adres ve çalışma saatleri]"
+  },
+  "notFound": {
+    "title": "Sayfa bulunamadı",
+    "body": "Aradığınız sayfa taşınmış veya mevcut değil.",
+    "action": "Ana sayfaya dön"
+  }
+}

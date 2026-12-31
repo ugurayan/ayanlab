@@ -4,7 +4,7 @@ import type { Session } from "./types";
 import { useT } from "./i18n/locale";
 import { NAV, LABEL_KEY, type PageKey } from "./nav";
 import { Topbar } from "./components/Topbar";
-import { Login } from "./pages/Login";
+import { Auth } from "./pages/Auth";
 import { Dashboard } from "./pages/Dashboard";
 import { Companies, Contacts } from "./pages/Sales";
 import { Products } from "./pages/Products";
@@ -41,7 +41,7 @@ export default function App() {
   // Chat alert: plays a sound for new messages only while the member's status is Available.
   useChatSound(session);
 
-  if (!session) return <Login onLogin={setSession} />;
+  if (!session) return <Auth onLogin={setSession} />;
 
   // On small screens the sidebar is a drawer; picking a page closes it.
   const navigate = (p: PageKey) => {

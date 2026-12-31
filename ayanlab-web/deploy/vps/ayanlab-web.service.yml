@@ -1,0 +1,13 @@
+  # ===========================================================================
+  # AYANLAB WEB (corporate site, static files served by nginx)
+  # Image is built locally and loaded on the VPS by ayanlab-web/deploy/vps/deploy-web.sh.
+  # Not published on host ports: Nginx Proxy Manager reaches it as ayanlab_web:80.
+  # ===========================================================================
+  ayanlab_web:
+    image: ayanlab/web:latest
+    container_name: ayanlab_web
+    restart: unless-stopped
+    expose:
+      - "80"
+    networks:
+      - proxy

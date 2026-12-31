@@ -1,0 +1,363 @@
+{
+  "nav": {
+    "products": "Produk",
+    "solutions": "Solusi",
+    "industries": "Industri",
+    "developers": "Pengembang",
+    "resources": "Sumber daya",
+    "company": "Perusahaan",
+    "signIn": "Masuk",
+    "contactSales": "Hubungi sales",
+    "getStarted": "Mulai",
+    "open": "Buka menu",
+    "close": "Tutup menu",
+    "language": "Bahasa",
+    "allProducts": "Semua produk",
+    "menuLabel": "Navigasi utama"
+  },
+  "common": {
+    "learnMore": "Pelajari lebih lanjut",
+    "exploreProduct": "Jelajahi produk",
+    "openProduct": "Buka",
+    "apiDocs": "Referensi API",
+    "skip": "Lewati ke konten",
+    "placeholder": "Placeholder",
+    "placeholderNote": "Ganti dengan data yang sudah terverifikasi sebelum dipublikasikan."
+  },
+  "footer": {
+    "tagline": "Satu perusahaan. Delapan produk. Satu akun.",
+    "productsCol": "Produk",
+    "solutionsCol": "Solusi",
+    "resourcesCol": "Sumber daya",
+    "developersCol": "Pengembang",
+    "companyCol": "Perusahaan",
+    "docs": "Dokumentasi",
+    "apiRef": "Referensi API",
+    "blog": "Blog",
+    "changelog": "Catatan perubahan",
+    "status": "Status sistem",
+    "careers": "Karier",
+    "about": "Tentang kami",
+    "contact": "Kontak",
+    "privacy": "Kebijakan privasi",
+    "terms": "Ketentuan layanan",
+    "social": "Media sosial",
+    "rights": "© AyanLab. Hak cipta dilindungi.",
+    "local": "Pengembangan lokal"
+  },
+  "projects": {
+    "platform": "Autentikasi dan layanan inti. Satu deployment yang dipakai bersama oleh semua produk.",
+    "hrm": "Sumber daya manusia untuk pemberi kerja dan manajer.",
+    "vault": "Penyimpanan dokumen yang aman dan pengelolaan arsip.",
+    "pms": "Manajemen properti dan akomodasi.",
+    "crm": "Hubungan pelanggan dan pipeline penjualan.",
+    "booking": "Pengelolaan reservasi dan penjadwalan.",
+    "comm": "Pesan dan komunikasi internal.",
+    "accounting": "Pembukuan, faktur, dan pelaporan keuangan."
+  },
+  "categories": {
+    "core": "Platform inti",
+    "people": "SDM",
+    "documents": "Dokumen",
+    "operations": "Operasi",
+    "customers": "Pelanggan",
+    "communication": "Komunikasi",
+    "finance": "Keuangan"
+  },
+  "products": {
+    "platform": {
+      "tagline": "Identitas, akses, dan layanan bersama.",
+      "value": "Satu kali masuk dan satu model izin untuk semua produk AyanLab.",
+      "cap1": "Single sign-on untuk semua produk",
+      "cap2": "Kontrol akses berbasis peran",
+      "cap3": "Jejak audit bersama"
+    },
+    "hrm": {
+      "tagline": "Data karyawan, cuti, dan input penggajian.",
+      "value": "Jaga data karyawan tetap akurat dan beri manajer gambaran jelas tentang timnya.",
+      "cap1": "Data karyawan dan struktur organisasi",
+      "cap2": "Alur kerja cuti dan kehadiran",
+      "cap3": "Portal manajer dan pemberi kerja"
+    },
+    "vault": {
+      "tagline": "Penyimpanan aman untuk kontrak dan arsip.",
+      "value": "Simpan dokumen sensitif sekali saja, dan atur siapa yang dapat membaca, membagikan, dan menyimpannya.",
+      "cap1": "Penyimpanan dokumen terenkripsi",
+      "cap2": "Izin berbagi yang terperinci",
+      "cap3": "Retensi dan riwayat versi"
+    },
+    "pms": {
+      "tagline": "Unit, okupansi, dan pemeliharaan.",
+      "value": "Kelola properti dari satu tempat, mulai dari unit kosong hingga permintaan pemeliharaan.",
+      "cap1": "Pelacakan unit dan okupansi",
+      "cap2": "Permintaan pemeliharaan",
+      "cap3": "Pelaporan properti"
+    },
+    "crm": {
+      "tagline": "Kontak, transaksi, dan tindak lanjut.",
+      "value": "Beri tim penjualan gambaran yang jujur dan jelas tentang setiap hubungan pelanggan.",
+      "cap1": "Data kontak dan akun",
+      "cap2": "Pipeline transaksi dan tahapannya",
+      "cap3": "Pelacakan aktivitas dan tindak lanjut"
+    },
+    "booking": {
+      "tagline": "Reservasi lintas kanal.",
+      "value": "Konfirmasi, ubah, dan batalkan reservasi tanpa memesan sumber daya yang sama dua kali.",
+      "cap1": "Aturan ketersediaan dan kapasitas",
+      "cap2": "Konfirmasi dan pengingat",
+      "cap3": "Kalender reservasi"
+    },
+    "comm": {
+      "tagline": "Pesan, pengumuman, dan utas percakapan.",
+      "value": "Kirim pesan yang tepat kepada orang yang tepat, dan simpan riwayatnya di satu tempat.",
+      "cap1": "Pesan tim dan pesan langsung",
+      "cap2": "Pengumuman dan pemberitahuan",
+      "cap3": "Riwayat dan pencarian pesan"
+    },
+    "accounting": {
+      "tagline": "Buku besar, faktur, dan laporan.",
+      "value": "Tutup pembukuan lebih cepat dengan akun yang sudah rekonsiliasi dan laporan keuangan yang jelas.",
+      "cap1": "Buku besar umum dan jurnal",
+      "cap2": "Faktur dan piutang",
+      "cap3": "Laporan keuangan"
+    }
+  },
+  "hero": {
+    "eyebrow": "Satu platform untuk semua produk",
+    "title": "Delapan sistem bisnis. Satu akun. Data yang saling selaras.",
+    "lead": "AyanLab membangun perangkat lunak yang mengelola SDM, properti, pelanggan, reservasi, komunikasi, dan keuangan. Setiap produk berdiri sendiri. Bersama-sama, mereka berbagi identitas, izin, dan data.",
+    "ctaExplore": "Jelajahi produk kami",
+    "ctaSales": "Bicara dengan sales",
+    "diagramLabel": "Ekosistem AyanLab: produk yang terhubung melalui platform",
+    "stats": {
+      "products": "Produk",
+      "signIn": "Satu kali masuk untuk semua produk",
+      "languages": "Bahasa antarmuka"
+    }
+  },
+  "trust": {
+    "title": "Dibuat untuk tim yang tidak boleh berhenti atau ragu",
+    "customers": "Pelanggan",
+    "partners": "Mitra",
+    "certifications": "Keamanan dan kepatuhan",
+    "recognition": "Pengakuan",
+    "metrics": "Hasil bisnis",
+    "customersBody": "[Logo pelanggan. Cantumkan nama pelanggan asli hanya dengan izin tertulis.]",
+    "partnersBody": "[Mitra teknologi dan reseller.]",
+    "certsBody": "[Sertifikasi seperti ISO/IEC 27001 atau SOC 2. Cantumkan hanya yang sudah diaudit.]",
+    "recognitionBody": "[Liputan analis dan penghargaan, dengan sumber dan tahun.]",
+    "metricsBody": "[Nilai metrik] [Nama metrik]",
+    "metricOne": "[Jumlah] produk dalam penggunaan produksi",
+    "metricTwo": "[Jumlah] organisasi di platform",
+    "metricThree": "Uptime [persentase] selama 12 bulan terakhir"
+  },
+  "ecosystem": {
+    "title": "Delapan produk. Satu platform di bawahnya.",
+    "lead": "Gunakan satu produk atau beberapa. Setiap produk memiliki alur kerjanya sendiri, dan masing-masing masuk serta berbagi data melalui platform."
+  },
+  "capabilities": {
+    "title": "Yang dimiliki bersama oleh semua produk",
+    "lead": "Layanan bersama berarti produk baru langsung memiliki identitas, keamanan, pelaporan, dan integrasi.",
+    "ai": { "title": "AI dan otomasi", "body": "Otomatiskan langkah berulang, susun draf teks, dan tandai pengecualian, dengan persetujuan manusia untuk setiap tindakan." },
+    "api": { "title": "Integrasi API", "body": "Setiap produk menyediakan API yang terdokumentasi. Hubungkan ke ERP, data warehouse, atau alat internal Anda." },
+    "data": { "title": "Kecerdasan data", "body": "Entitas seperti pelanggan, karyawan, dan properti tetap memiliki satu identitas di seluruh produk." },
+    "workflow": { "title": "Orkestrasi alur kerja", "body": "Persetujuan, serah terima, dan pengingat berjalan antar produk tanpa menyalin data secara manual." },
+    "security": { "title": "Keamanan perusahaan", "body": "Akses berbasis peran, jejak audit, dan enkripsi data saat disimpan maupun saat ditransmisikan, secara default." },
+    "scale": { "title": "Skalabilitas", "body": "Layanan diskalakan secara independen, sehingga musim reservasi yang padat tidak memperlambat pembukuan." },
+    "analytics": { "title": "Analitik dan pelaporan", "body": "Laporan standar lintas produk, dan ekspor ke alat yang sudah digunakan tim keuangan Anda." }
+  },
+  "industries": {
+    "title": "Solusi berdasarkan industri",
+    "lead": "Pilih industri untuk melihat bagaimana tim menggunakan produk-produk ini bersama-sama.",
+    "items": {
+      "finance": {
+        "title": "Jasa keuangan",
+        "body": "Catatan yang terkendali, jejak audit yang jelas, dan pelaporan yang tahan terhadap pemeriksaan.",
+        "uses": ["Rekonsiliasi buku besar antar entitas", "Simpan dokumen klien sesuai aturan retensi", "Pantau pipeline para relationship manager"]
+      },
+      "retail": {
+        "title": "Ritel dan e-commerce",
+        "body": "Data pelanggan dan reservasi dalam satu tampilan, dari kontak pertama hingga pembelian ulang.",
+        "uses": ["Hubungkan data CRM dengan riwayat pesanan", "Jadwalkan janji temu di toko", "Kirim pesan transaksional dari satu tempat"]
+      },
+      "healthcare": {
+        "title": "Kesehatan",
+        "body": "Penjadwalan, data staf, dan pengelolaan dokumen yang aman untuk layanan kesehatan yang diatur regulasi.",
+        "uses": ["Pesan dan jadwalkan ulang janji temu", "Kelola cuti dan jadwal jaga staf", "Simpan rekam medis dengan kontrol akses"]
+      },
+      "telecom": {
+        "title": "Telekomunikasi",
+        "body": "Operasi lapangan dan dukungan yang dikoordinasikan dengan data pelanggan dan tagihan.",
+        "uses": ["Pantau akun pelanggan dan permintaan layanan", "Koordinasikan tim lapangan melalui reservasi", "Rekonsiliasi tagihan di akuntansi"]
+      },
+      "technology": {
+        "title": "Teknologi",
+        "body": "API dan identitas yang ramah pengembang, yang cocok dengan tumpukan teknik yang sudah ada.",
+        "uses": ["Single sign-on untuk alat internal", "Sinkronkan data SDM dan akuntansi", "Otomatiskan alur onboarding"]
+      },
+      "operations": {
+        "title": "Operasi perusahaan",
+        "body": "Koordinasi fasilitas, properti, dan staf untuk organisasi dengan banyak lokasi.",
+        "uses": ["Pantau unit dan permintaan pemeliharaan", "Terbitkan pengumuman untuk setiap lokasi", "Laporkan okupansi di seluruh portofolio"]
+      }
+    }
+  },
+  "why": {
+    "title": "Mengapa organisasi memilih AyanLab",
+    "items": {
+      "unified": { "title": "Ekosistem produk yang terpadu", "body": "Satu akun, satu model izin, dan satu tempat untuk melihat apa yang dikerjakan setiap tim." },
+      "architecture": { "title": "Arsitektur kelas perusahaan", "body": "Layanan dan basis data yang independen, diskalakan per produk, dengan deployment yang dapat diprediksi." },
+      "ai": { "title": "Kemampuan bertenaga AI", "body": "Bantuan di dalam alur kerja yang sudah ada, dengan tinjauan manusia sebelum ada perubahan apa pun." },
+      "integrations": { "title": "Integrasi yang fleksibel", "body": "API dan webhook yang terdokumentasi, agar produk terhubung ke sistem yang sudah Anda jalankan." },
+      "security": { "title": "Rekayasa yang mengutamakan keamanan", "body": "Hak akses minimum, perubahan yang diaudit, dan enkripsi secara default, bukan sebagai tambahan." },
+      "innovation": { "title": "Inovasi berkelanjutan", "body": "Produk merilis peningkatan sesuai jadwalnya sendiri, tanpa memaksa peningkatan seluruh platform." }
+    }
+  },
+  "cases": {
+    "title": "Kisah pelanggan",
+    "lead": "Studi kasus hanya dipublikasikan atas persetujuan pelanggan. Entri di bawah ini adalah contoh struktur.",
+    "challenge": "Tantangan",
+    "solution": "Solusi",
+    "outcomes": "Hasil",
+    "items": [
+      {
+        "customer": "[Nama pelanggan], [industri]",
+        "challenge": "[Jelaskan masalah operasional dalam satu atau dua kalimat.]",
+        "solution": "[Produk yang digunakan dan cara menghubungkannya.]",
+        "outcomes": ["[Hasil terukur, dengan satuan dan periode]", "[Hasil terukur, dengan satuan dan periode]"]
+      },
+      {
+        "customer": "[Nama pelanggan], [industri]",
+        "challenge": "[Jelaskan masalah operasional dalam satu atau dua kalimat.]",
+        "solution": "[Produk yang digunakan dan cara menghubungkannya.]",
+        "outcomes": ["[Hasil terukur, dengan satuan dan periode]", "[Hasil terukur, dengan satuan dan periode]"]
+      }
+    ]
+  },
+  "finalCta": {
+    "title": "Bangun langkah berikutnya bersama kami.",
+    "lead": "Mulailah dari produk yang menyelesaikan masalah paling mendesak Anda. Tambahkan yang lain seiring pertumbuhan organisasi.",
+    "explore": "Jelajahi produk",
+    "consult": "Jadwalkan konsultasi"
+  },
+  "steps": {
+    "eyebrow": "Mulai",
+    "ariaLabel": "Langkah memulai",
+    "title": "Tiga langkah dari masuk hingga data siap digunakan",
+    "one": { "title": "Masuk sekali", "body": "Satu akun membuka semua produk yang bisa Anda akses." },
+    "two": { "title": "Pilih produk", "body": "Buka produk yang sesuai dengan pekerjaan yang sedang Anda hadapi." },
+    "three": { "title": "Bagikan data", "body": "Pelanggan, karyawan, dan properti tetap memiliki satu identitas di seluruh produk." }
+  },
+  "productsPage": {
+    "title": "Produk",
+    "lead": "Delapan produk, masing-masing dibangun untuk satu bagian bisnis. Mereka berbagi satu akun, satu model izin, dan satu set integrasi yang sama.",
+    "filterAll": "Semua",
+    "capabilities": "Kemampuan utama",
+    "mobile": "Aplikasi seluler tersedia"
+  },
+  "productPage": {
+    "overview": "Ringkasan",
+    "features": "Fitur dan kemampuan",
+    "screens": "Layar produk",
+    "screensNote": "Mockup antarmuka. Ganti dengan tangkapan layar produksi.",
+    "demo": "Demo interaktif",
+    "demoLead": "Pilih skenario untuk melihat bagaimana produk menanganinya.",
+    "useCases": "Kasus penggunaan",
+    "integrations": "Integrasi",
+    "integrationsLead": "Terhubung melalui platform AyanLab dan API produk.",
+    "security": "Keamanan dan kepatuhan",
+    "securityBody": "Akses berbasis peran, jejak audit, dan penyimpanan terenkripsi. Sertifikasi berlaku untuk platform secara keseluruhan. Pastikan status terkini sebelum membagikannya ke pihak luar.",
+    "pricing": "Harga",
+    "pricingBody": "Harga bergantung pada jumlah pengguna dan modul yang Anda butuhkan.",
+    "faq": "Pertanyaan yang sering diajukan",
+    "ctaTitle": "Lihat {{name}} dengan data Anda sendiri.",
+    "ctaBody": "Tim kami akan memandu Anda melalui produk dan menjawab pertanyaan tentang penerapannya.",
+    "notFound": "Produk tidak ditemukan",
+    "notFoundBody": "Produk ini tidak ada. Kembali ke ringkasan produk.",
+    "backToProducts": "Semua produk",
+    "demos": ["Satu hari biasa di dalam produk", "Kasus khusus yang biasanya membutuhkan pekerjaan manual"],
+    "useCaseItems": ["[Kasus penggunaan 1]", "[Kasus penggunaan 2]", "[Kasus penggunaan 3]"],
+    "integrationItems": ["Identitas platform (SSO)", "REST API", "Webhook", "Ekspor laporan"],
+    "faqItems": [
+      { "q": "Apakah produk ini memerlukan produk lain?", "a": "Tidak. Setiap produk berjalan sendiri. Menghubungkannya ke platform menambahkan sign-in bersama dan tautan data." },
+      { "q": "Di mana data disimpan?", "a": "[Pastikan lokasi data dan wilayah hosting sebelum publikasi.]" },
+      { "q": "Apakah ada aplikasi seluler?", "a": "Jika halaman produk mencantumkan aplikasi seluler, aplikasi tersebut memakai akun yang sama." }
+    ]
+  },
+  "solutionsPage": {
+    "title": "Solusi",
+    "lead": "Sebagian besar organisasi mulai dengan satu produk dan menambahkan yang lain seiring kebutuhan berkembang. Ini adalah kombinasi yang umum."
+  },
+  "developersPage": {
+    "title": "Bangun di atas platform AyanLab",
+    "lead": "Setiap produk menyediakan REST API yang terdokumentasi. Autentikasi sekali melalui platform dan gunakan token yang sama di seluruh produk.",
+    "apiTitle": "Referensi API",
+    "apiLead": "Buka dokumentasi Swagger interaktif untuk setiap produk.",
+    "quickTitle": "Mulai cepat",
+    "quick": [
+      { "title": "Dapatkan kredensial", "body": "Minta administrator Anda membuatkan klien API dari konsol platform." },
+      { "title": "Autentikasi", "body": "Minta token dari endpoint identitas platform dan kirimkan sebagai bearer token." },
+      { "title": "Panggil API produk", "body": "Gunakan referensi API produk untuk membaca atau menulis data." }
+    ],
+    "sdkTitle": "SDK dan contoh",
+    "sdkBody": "[SDK resmi dan repositori contoh akan dicantumkan di sini setelah dipublikasikan.]"
+  },
+  "resourcesPage": {
+    "title": "Sumber daya",
+    "lead": "Dokumentasi, pembaruan, dan panduan untuk tim yang menjalankan AyanLab.",
+    "items": {
+      "docs": { "title": "Dokumentasi", "body": "Panduan instalasi, buku panduan administrator, dan manual produk." },
+      "blog": { "title": "Blog", "body": "Pembaruan produk, catatan rekayasa, dan perspektif industri." },
+      "changelog": { "title": "Catatan perubahan", "body": "Apa yang berubah di setiap produk, dan kapan." },
+      "status": { "title": "Status sistem", "body": "Ketersediaan langsung untuk platform dan setiap produk." }
+    }
+  },
+  "companyPage": {
+    "title": "Perusahaan yang dibangun di sekitar sistem yang bertahan lama",
+    "lead": "AyanLab mengembangkan dan mengoperasikan perangkat lunak bisnis yang diandalkan organisasi setiap hari. Yang paling kami utamakan adalah keandalan, kejelasan kepemilikan data, dan produk yang terus berfungsi selama bertahun-tahun.",
+    "missionTitle": "Misi",
+    "mission": "Memberi setiap departemen bisnis perangkat lunak yang berfungsi sendiri sekaligus bersama-sama.",
+    "valuesTitle": "Prinsip",
+    "values": [
+      { "title": "Keandalan yang utama", "body": "Kami merancang untuk hari yang buruk, bukan hanya untuk demo." },
+      { "title": "Kepemilikan yang jelas", "body": "Pelanggan memiliki data mereka dan dapat mengekspornya kapan saja." },
+      { "title": "Produk jangka panjang", "body": "Kami memelihara produk melalui banyak rilis, bukan hanya saat peluncuran." }
+    ],
+    "leadershipTitle": "Kepemimpinan",
+    "leadershipBody": "[Profil tim kepemimpinan dengan foto dan jabatan, setelah disetujui.]",
+    "officesTitle": "Kantor",
+    "officesBody": "[Lokasi kantor dan zona waktu.]",
+    "careersTitle": "Bekerja bersama kami",
+    "careersBody": "Kami merekrut insinyur, desainer, dan spesialis produk. Lowongan yang terbuka akan muncul di halaman karier."
+  },
+  "contactPage": {
+    "title": "Bicara dengan tim kami",
+    "lead": "Ceritakan apa yang ingin Anda kelola. Kami akan membalas dalam satu hari kerja.",
+    "formName": "Nama lengkap",
+    "formEmail": "Email kerja",
+    "formCompany": "Perusahaan",
+    "formTopic": "Apa yang Anda butuhkan?",
+    "formMessage": "Detail",
+    "topics": {
+      "sales": "Produk dan harga",
+      "demo": "Pesan demo",
+      "support": "Dukungan pelanggan yang ada",
+      "partner": "Kemitraan"
+    },
+    "submit": "Kirim pesan",
+    "sent": "Terima kasih. Pesan Anda sudah kami terima dan akan kami balas dalam satu hari kerja.",
+    "missingTitle": "Pengiriman email belum terhubung.",
+    "missingBody": "Sampai formulir kontak terhubung ke CRM Anda, gunakan sales@ayanlab.com atau alamat dukungan di bawah.",
+    "salesTitle": "Sales",
+    "salesBody": "Harga, demo, dan perencanaan penerapan.",
+    "supportTitle": "Dukungan",
+    "supportBody": "Untuk pelanggan yang sudah ada. Masuk untuk membuka tiket.",
+    "officeTitle": "Kantor",
+    "officeBody": "[Alamat dan jam operasional]"
+  },
+  "notFound": {
+    "title": "Halaman tidak ditemukan",
+    "body": "Halaman yang Anda cari telah dipindahkan atau tidak ada.",
+    "action": "Kembali ke beranda"
+  }
+}

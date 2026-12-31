@@ -1,0 +1,363 @@
+{
+  "nav": {
+    "products": "Produse",
+    "solutions": "Soluții",
+    "industries": "Industrii",
+    "developers": "Dezvoltatori",
+    "resources": "Resurse",
+    "company": "Companie",
+    "signIn": "Conectare",
+    "contactSales": "Contactați vânzările",
+    "getStarted": "Începeți",
+    "open": "Deschide meniul",
+    "close": "Închide meniul",
+    "language": "Limba",
+    "allProducts": "Toate produsele",
+    "menuLabel": "Navigare principală"
+  },
+  "common": {
+    "learnMore": "Aflați mai multe",
+    "exploreProduct": "Explorați produsul",
+    "openProduct": "Deschide",
+    "apiDocs": "Referință API",
+    "skip": "Mergi la conținut",
+    "placeholder": "Substituent",
+    "placeholderNote": "Înlocuiți cu date verificate înainte de publicare."
+  },
+  "footer": {
+    "tagline": "O companie. Opt produse. Un singur cont.",
+    "productsCol": "Produse",
+    "solutionsCol": "Soluții",
+    "resourcesCol": "Resurse",
+    "developersCol": "Dezvoltatori",
+    "companyCol": "Companie",
+    "docs": "Documentație",
+    "apiRef": "Referință API",
+    "blog": "Blog",
+    "changelog": "Jurnal de modificări",
+    "status": "Starea sistemului",
+    "careers": "Cariere",
+    "about": "Despre noi",
+    "contact": "Contact",
+    "privacy": "Politica de confidențialitate",
+    "terms": "Termeni de utilizare",
+    "social": "Rețele sociale",
+    "rights": "© AyanLab. Toate drepturile rezervate.",
+    "local": "Dezvoltare locală"
+  },
+  "projects": {
+    "platform": "Autentificare și servicii de bază. O singură implementare pentru toate produsele.",
+    "hrm": "Resurse umane pentru angajatori și manageri.",
+    "vault": "Stocare sigură a documentelor și gestiunea evidențelor.",
+    "pms": "Administrarea proprietăților și a cazărilor.",
+    "crm": "Relații cu clienții și pipeline de vânzări.",
+    "booking": "Rezervări și programări.",
+    "comm": "Mesagerie și comunicare internă.",
+    "accounting": "Contabilitate, facturare și raportare financiară."
+  },
+  "categories": {
+    "core": "Platformă de bază",
+    "people": "Oameni",
+    "documents": "Documente",
+    "operations": "Operațiuni",
+    "customers": "Clienți",
+    "communication": "Comunicare",
+    "finance": "Finanțe"
+  },
+  "products": {
+    "platform": {
+      "tagline": "Identitate, acces și servicii comune.",
+      "value": "Un singur punct de conectare și un model unic de permisiuni pentru toate produsele AyanLab.",
+      "cap1": "Conectare unică pentru toate produsele",
+      "cap2": "Control al accesului pe bază de roluri",
+      "cap3": "Jurnal de audit comun"
+    },
+    "hrm": {
+      "tagline": "Dosare de personal, concedii și date de salarizare.",
+      "value": "Mențineți datele despre oameni corecte și oferiți managerilor o imagine clară asupra echipelor lor.",
+      "cap1": "Dosare de personal și structură organizațională",
+      "cap2": "Fluxuri de lucru pentru concedii și pontaj",
+      "cap3": "Portaluri pentru manageri și angajatori"
+    },
+    "vault": {
+      "tagline": "Stocare sigură pentru contracte și evidențe.",
+      "value": "Stocați documentele sensibile o singură dată și controlați cine le poate citi, partaja și păstra.",
+      "cap1": "Stocare criptată a documentelor",
+      "cap2": "Permisiuni detaliate de partajare",
+      "cap3": "Perioade de păstrare și istoricul versiunilor"
+    },
+    "pms": {
+      "tagline": "Unități, ocupare și întreținere.",
+      "value": "Administrați toate proprietățile dintr-un singur loc, de la unitatea liberă până la cererea de reparație.",
+      "cap1": "Urmărirea unităților și a ocupării",
+      "cap2": "Cereri de întreținere",
+      "cap3": "Rapoarte despre proprietăți"
+    },
+    "crm": {
+      "tagline": "Contacte, oportunități și acțiuni de urmărire.",
+      "value": "Oferiți echipelor de vânzări o imagine reală și completă a fiecărei relații cu clienții.",
+      "cap1": "Evidențe pentru contacte și conturi",
+      "cap2": "Pipeline de oportunități și etape",
+      "cap3": "Urmărirea activităților și a follow-up-urilor"
+    },
+    "booking": {
+      "tagline": "Rezervări pe toate canalele.",
+      "value": "Confirmați, modificați și anulați rezervările fără a bloca dublu aceeași resursă.",
+      "cap1": "Reguli de disponibilitate și capacitate",
+      "cap2": "Confirmări și memento-uri",
+      "cap3": "Calendarul rezervărilor"
+    },
+    "comm": {
+      "tagline": "Mesaje, anunțuri și conversații.",
+      "value": "Trimiteți mesajul potrivit persoanelor potrivite și păstrați istoricul într-un singur loc.",
+      "cap1": "Mesagerie pentru echipe și directă",
+      "cap2": "Anunțuri și notificări",
+      "cap3": "Istoric al mesajelor și căutare"
+    },
+    "accounting": {
+      "tagline": "Registru general, facturi și rapoarte.",
+      "value": "Închideți lunile mai rapid, cu conturi reconciliate și situații financiare clare.",
+      "cap1": "Registru general și jurnale",
+      "cap2": "Facturare și creanțe",
+      "cap3": "Situații financiare"
+    }
+  },
+  "hero": {
+    "eyebrow": "O platformă pentru toate produsele",
+    "title": "Opt sisteme de business. Un cont. Date care se potrivesc între ele.",
+    "lead": "AyanLab construiește software care gestionează oamenii, proprietățile, clienții, rezervările, comunicarea și banii. Fiecare produs funcționează independent. Împreună, partajează identitatea, permisiunile și datele.",
+    "ctaExplore": "Explorați produsele noastre",
+    "ctaSales": "Vorbiți cu vânzările",
+    "diagramLabel": "Ecosistemul AyanLab: produse conectate prin platformă",
+    "stats": {
+      "products": "Produse",
+      "signIn": "Un singur punct de conectare pentru toate produsele",
+      "languages": "Limbi ale interfeței"
+    }
+  },
+  "trust": {
+    "title": "Construit pentru echipe care nu-și pot permite întreruperi sau îndoieli",
+    "customers": "Clienți",
+    "partners": "Parteneri",
+    "certifications": "Securitate și conformitate",
+    "recognition": "Recunoaștere",
+    "metrics": "Rezultate de business",
+    "customersBody": "[Logouri de clienți. Numele reale se includ doar cu permisiune scrisă.]",
+    "partnersBody": "[Parteneri tehnologici și revânzători.]",
+    "certsBody": "[De exemplu ISO/IEC 27001 sau SOC 2. Enumerați doar certificările auditate.]",
+    "recognitionBody": "[Mențiuni ale analiștilor și premii, cu sursă și an.]",
+    "metricsBody": "[Valoarea indicatorului] [Numele indicatorului]",
+    "metricOne": "[Număr] produse în producție",
+    "metricTwo": "[Număr] organizații pe platformă",
+    "metricThree": "[Procent] disponibilitate în ultimele 12 luni"
+  },
+  "ecosystem": {
+    "title": "Opt produse. O singură platformă în spate.",
+    "lead": "Folosiți un produs sau mai multe. Fiecare are fluxurile sale de lucru, iar toate se conectează și partajează date prin platformă."
+  },
+  "capabilities": {
+    "title": "Ce au în comun toate produsele",
+    "lead": "Serviciile comune înseamnă că un produs nou pornește deja cu identitate, securitate, rapoarte și integrări.",
+    "ai": { "title": "AI și automatizare", "body": "Automatizați pașii repetitivi, redactați texte și semnalați excepțiile. Fiecare acțiune este aprobată de o persoană." },
+    "api": { "title": "Integrări API", "body": "Fiecare produs expune un API documentat. Conectați-l la ERP-ul, depozitul de date sau instrumentele interne." },
+    "data": { "title": "Inteligență asupra datelor", "body": "Entități precum clienții, angajații și proprietățile își păstrează aceeași identitate în toate produsele." },
+    "workflow": { "title": "Orchestrarea fluxurilor de lucru", "body": "Aprobările, predările și memento-urile circulă între produse fără copiere manuală." },
+    "security": { "title": "Securitate enterprise", "body": "Acces pe bază de roluri, jurnale de audit și criptare în repaus și în tranzit, implicit." },
+    "scale": { "title": "Scalabilitate", "body": "Serviciile se scalează independent, deci sezonul aglomerat de rezervări nu încetinește contabilitatea." },
+    "analytics": { "title": "Analiză și raportare", "body": "Rapoarte standard în toate produsele și export către instrumentele pe care le folosește deja departamentul financiar." }
+  },
+  "industries": {
+    "title": "Soluții pe industrie",
+    "lead": "Alegeți o industrie pentru a vedea cum folosesc echipele produsele împreună.",
+    "items": {
+      "finance": {
+        "title": "Servicii financiare",
+        "body": "Evidențe controlate, urme de audit clare și rapoarte care rezistă la verificare.",
+        "uses": ["Reconcilierea registrelor generale pe entități", "Păstrarea documentelor clienților conform regulilor de retenție", "Urmărirea pipeline-urilor managerilor de relații"]
+      },
+      "retail": {
+        "title": "Retail și comerț electronic",
+        "body": "Evidențe de clienți și rezervări într-o singură vedere, de la primul contact până la a doua cumpărare.",
+        "uses": ["Legarea evidențelor CRM de istoricul comenzilor", "Programarea întâlnirilor în magazin", "Trimiterea mesajelor tranzacționale dintr-un singur loc"]
+      },
+      "healthcare": {
+        "title": "Sănătate",
+        "body": "Programări, evidențe de personal și gestionare sigură a documentelor pentru unități medicale reglementate.",
+        "uses": ["Rezervarea și reprogramarea consultațiilor", "Gestionarea concediilor și a graficelor personalului", "Păstrarea dosarelor cu control al accesului"]
+      },
+      "telecom": {
+        "title": "Telecomunicații",
+        "body": "Operațiuni de teren și suport coordonate cu evidențele clienților și facturarea.",
+        "uses": ["Urmărirea conturilor clienților și a cererilor de servicii", "Coordonarea echipelor de teren prin rezervări", "Reconcilierea facturării în contabilitate"]
+      },
+      "technology": {
+        "title": "Tehnologie",
+        "body": "API-uri și identitate prietenoase pentru dezvoltatori, care se integrează în stack-ul tehnic existent.",
+        "uses": ["Conectare unică pentru instrumentele interne", "Sincronizarea evidențelor HR și contabilitate", "Automatizarea fluxurilor de integrare a angajaților"]
+      },
+      "operations": {
+        "title": "Operațiuni în companii",
+        "body": "Coordonarea facilităților, proprietăților și personalului pentru organizații cu multe locații.",
+        "uses": ["Urmărirea unităților și a cererilor de întreținere", "Publicarea anunțurilor în fiecare locație", "Raportarea ocupării pentru întregul portofoliu"]
+      }
+    }
+  },
+  "why": {
+    "title": "De ce aleg organizațiile AyanLab",
+    "items": {
+      "unified": { "title": "Un ecosistem unificat de produse", "body": "Un cont, un model unic de permisiuni și un loc în care vedeți ce face fiecare echipă." },
+      "architecture": { "title": "Arhitectură de nivel enterprise", "body": "Servicii și baze de date independente, scalabile pe produs, cu implementări previzibile." },
+      "ai": { "title": "Funcții bazate pe AI", "body": "Asistență în fluxurile de lucru existente, iar o persoană verifică înainte ca ceva să se schimbe." },
+      "integrations": { "title": "Integrări flexibile", "body": "API-uri și webhook-uri documentate, ca produsele să se conecteze la sistemele pe care le aveți deja." },
+      "security": { "title": "Inginerie orientată spre securitate", "body": "Acces cu privilegii minime, modificări auditate și criptare implicită, nu un adaos." },
+      "innovation": { "title": "Inovație continuă", "body": "Produsele livrează îmbunătățiri după propriul calendar, fără a forța actualizarea întregii platforme." }
+    }
+  },
+  "cases": {
+    "title": "Povești ale clienților",
+    "lead": "Studiile de caz se publică doar cu aprobarea clientului. Intrările de mai jos sunt șabloane de structură.",
+    "challenge": "Provocare",
+    "solution": "Soluție",
+    "outcomes": "Rezultate",
+    "items": [
+      {
+        "customer": "[Numele clientului], [industrie]",
+        "challenge": "[Descrieți problema operațională în una sau două propoziții.]",
+        "solution": "[Produsele folosite și modul în care au fost conectate.]",
+        "outcomes": ["[Rezultat măsurat, cu unitate și perioadă]", "[Rezultat măsurat, cu unitate și perioadă]"]
+      },
+      {
+        "customer": "[Numele clientului], [industrie]",
+        "challenge": "[Descrieți problema operațională în una sau două propoziții.]",
+        "solution": "[Produsele folosite și modul în care au fost conectate.]",
+        "outcomes": ["[Rezultat măsurat, cu unitate și perioadă]", "[Rezultat măsurat, cu unitate și perioadă]"]
+      }
+    ]
+  },
+  "finalCta": {
+    "title": "Construim împreună următorul pas.",
+    "lead": "Începeți cu produsul care rezolvă cea mai urgentă problemă. Adăugați celelalte pe măsură ce organizația crește.",
+    "explore": "Explorați produsele",
+    "consult": "Programați o consultanță"
+  },
+  "steps": {
+    "eyebrow": "Primii pași",
+    "ariaLabel": "Pașii de început",
+    "title": "Trei pași de la conectare la date utilizabile",
+    "one": { "title": "Conectați-vă o dată", "body": "Un singur cont deschide fiecare produs la care aveți acces." },
+    "two": { "title": "Alegeți produsul", "body": "Deschideți-l pe cel potrivit pentru sarcina din fața dvs." },
+    "three": { "title": "Partajați datele", "body": "Clienții, angajații și proprietățile își păstrează aceeași identitate în toate produsele." }
+  },
+  "productsPage": {
+    "title": "Produse",
+    "lead": "Opt produse, fiecare construit pentru o parte a afacerii. Împart un cont, un model de permisiuni și același set de integrări.",
+    "filterAll": "Toate",
+    "capabilities": "Capabilități principale",
+    "mobile": "Aplicație mobilă disponibilă"
+  },
+  "productPage": {
+    "overview": "Prezentare generală",
+    "features": "Funcții și capabilități",
+    "screens": "Ecranele produsului",
+    "screensNote": "Machetă de interfață. Înlocuiți cu capturi de ecran reale din producție.",
+    "demo": "Demo interactiv",
+    "demoLead": "Alegeți un scenariu pentru a vedea cum îl gestionează produsul.",
+    "useCases": "Cazuri de utilizare",
+    "integrations": "Integrări",
+    "integrationsLead": "Se conectează prin platforma AyanLab și API-ul produsului.",
+    "security": "Securitate și conformitate",
+    "securityBody": "Acces pe bază de roluri, urme de audit și stocare criptată. Certificările se aplică întregii platforme. Verificați starea actuală înainte de a le partaja în afară.",
+    "pricing": "Prețuri",
+    "pricingBody": "Prețul depinde de numărul de utilizatori și de modulele de care aveți nevoie.",
+    "faq": "Întrebări frecvente",
+    "ctaTitle": "Vedeți {{name}} cu datele dvs.",
+    "ctaBody": "Echipa noastră vă va arăta produsul și va răspunde la întrebările despre implementare.",
+    "notFound": "Produsul nu a fost găsit",
+    "notFoundBody": "Acest produs nu există. Reveniți la prezentarea produselor.",
+    "backToProducts": "Toate produsele",
+    "demos": ["O zi obișnuită în produs", "Un caz special care de obicei necesită muncă manuală"],
+    "useCaseItems": ["[Caz de utilizare 1]", "[Caz de utilizare 2]", "[Caz de utilizare 3]"],
+    "integrationItems": ["Identitate de platformă (SSO)", "REST API", "Webhook-uri", "Export de rapoarte"],
+    "faqItems": [
+      { "q": "Am nevoie și de celelalte produse?", "a": "Nu. Fiecare produs funcționează independent. Conectarea la platformă adaugă conectare comună și legături între date." },
+      { "q": "Unde sunt stocate datele?", "a": "[Confirmați locația datelor și regiunile de găzduire înainte de publicare.]" },
+      { "q": "Există o aplicație mobilă?", "a": "Acolo unde pagina produsului menționează o aplicație mobilă, aceasta folosește același cont." }
+    ]
+  },
+  "solutionsPage": {
+    "title": "Soluții",
+    "lead": "Majoritatea organizațiilor încep cu un produs și adaugă altele pe măsură ce nevoile cresc. Iată combinațiile obișnuite."
+  },
+  "developersPage": {
+    "title": "Construiți pe platforma AyanLab",
+    "lead": "Fiecare produs publică un REST API documentat. Autentificați-vă o dată prin platformă și folosiți aceleași token-uri în toate produsele.",
+    "apiTitle": "Referințe API",
+    "apiLead": "Deschideți documentația Swagger interactivă a fiecărui produs.",
+    "quickTitle": "Pornire rapidă",
+    "quick": [
+      { "title": "Obțineți credențialele", "body": "Cereți administratorului să creeze un client API în consola platformei." },
+      { "title": "Autentificați-vă", "body": "Solicitați un token de la endpoint-ul de identitate al platformei și trimiteți-l ca Bearer token." },
+      { "title": "Apelați API-ul produsului", "body": "Folosiți referința API a produsului pentru a citi sau scrie înregistrări." }
+    ],
+    "sdkTitle": "SDK-uri și exemple",
+    "sdkBody": "[SDK-urile oficiale și repozitoriile cu exemple vor fi listate aici după publicare.]"
+  },
+  "resourcesPage": {
+    "title": "Resurse",
+    "lead": "Documentație, actualizări și îndrumare pentru echipele care folosesc AyanLab.",
+    "items": {
+      "docs": { "title": "Documentație", "body": "Ghiduri de instalare, manuale pentru administratori și ghiduri pentru produse." },
+      "blog": { "title": "Blog", "body": "Actualizări de produs, note de inginerie și perspective din industrie." },
+      "changelog": { "title": "Jurnal de modificări", "body": "Ce s-a schimbat în fiecare produs și când." },
+      "status": { "title": "Starea sistemului", "body": "Disponibilitatea în timp real a platformei și a fiecărui produs." }
+    }
+  },
+  "companyPage": {
+    "title": "O companie construită în jurul sistemelor care durează",
+    "lead": "AyanLab dezvoltă și operează software de business pe care organizațiile se bazează zilnic. Pentru noi contează cel mai mult fiabilitatea, responsabilitatea clară asupra datelor și produsele care funcționează ani de zile.",
+    "missionTitle": "Misiune",
+    "mission": "Să oferim fiecărui departament al businessului un software care funcționează atât independent, cât și împreună cu celelalte.",
+    "valuesTitle": "Principii",
+    "values": [
+      { "title": "Fiabilitatea întâi", "body": "Proiectăm pentru ziua proastă, nu doar pentru demo." },
+      { "title": "Responsabilitate clară", "body": "Clienții dețin datele lor și le pot exporta oricând." },
+      { "title": "Produse pe termen lung", "body": "Menținem produsele de-a lungul multor versiuni, nu doar la lansare." }
+    ],
+    "leadershipTitle": "Conducere",
+    "leadershipBody": "[Profilurile echipei de conducere, cu fotografii și funcții, după aprobare.]",
+    "officesTitle": "Birouri",
+    "officesBody": "[Locațiile birourilor și fusurile orare.]",
+    "careersTitle": "Lucrați cu noi",
+    "careersBody": "Recrutăm ingineri, designeri și specialiști în produs. Posturile deschise vor apărea pe pagina de cariere."
+  },
+  "contactPage": {
+    "title": "Vorbiți cu echipa noastră",
+    "lead": "Spuneți-ne ce doriți să administrați. Răspundem în decurs de o zi lucrătoare.",
+    "formName": "Nume complet",
+    "formEmail": "E-mail de serviciu",
+    "formCompany": "Companie",
+    "formTopic": "De ce aveți nevoie?",
+    "formMessage": "Detalii",
+    "topics": {
+      "sales": "Produs și prețuri",
+      "demo": "Programați un demo",
+      "support": "Suport pentru clienții existenți",
+      "partner": "Parteneriat"
+    },
+    "submit": "Trimite mesajul",
+    "sent": "Mulțumim. Am primit mesajul dvs. și vom răspunde în decurs de o zi lucrătoare.",
+    "missingTitle": "Trimiterea e-mailurilor nu este încă conectată.",
+    "missingBody": "Până când formularul de contact nu este conectat la CRM-ul dvs., folosiți sales@ayanlab.com sau adresa de suport de mai jos.",
+    "salesTitle": "Vânzări",
+    "salesBody": "Prețuri, demo-uri și planificarea implementării.",
+    "supportTitle": "Suport",
+    "supportBody": "Pentru clienții existenți. Conectați-vă pentru a deschide un tichet.",
+    "officeTitle": "Birou",
+    "officeBody": "[Adresa și programul]"
+  },
+  "notFound": {
+    "title": "Pagina nu a fost găsită",
+    "body": "Pagina pe care o căutați a fost mutată sau nu există.",
+    "action": "Înapoi la pagina principală"
+  }
+}

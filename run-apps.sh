@@ -122,7 +122,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 if [[ -z "${ENV_FILE:-}" ]]; then
-  export ENV="${ENV:-local}"
+  export ENV="${ENV:-remote}"
   ENV_FILE="${ROOT}/$(resolve_env_file)"
   export ENV_FILE
 fi

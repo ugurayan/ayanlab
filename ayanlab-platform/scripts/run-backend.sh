@@ -9,7 +9,7 @@ fi
 PLATFORM_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 ROOT="$(cd "$PLATFORM_DIR/.." && pwd)"
 if [[ -z "${ENV_FILE:-}" ]]; then
-  export ENV="${ENV:-local}"
+  export ENV="${ENV:-remote}"
 fi
 
 # shellcheck source=../../scripts/lib/resolve-env-file.sh

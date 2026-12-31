@@ -1,0 +1,363 @@
+{
+  "nav": {
+    "products": "Kayayyaki",
+    "solutions": "Mafita",
+    "industries": "Masana'antu",
+    "developers": "Masu haɓakawa",
+    "resources": "Albarkatu",
+    "company": "Kamfani",
+    "signIn": "Shiga",
+    "contactSales": "Tuntuɓi tallace-tallace",
+    "getStarted": "Fara",
+    "open": "Buɗe menu",
+    "close": "Rufe menu",
+    "language": "Harshe",
+    "allProducts": "Dukkan kayayyaki",
+    "menuLabel": "Babban kewayawa"
+  },
+  "common": {
+    "learnMore": "Ƙara koyo",
+    "exploreProduct": "Duba kayan",
+    "openProduct": "Buɗe",
+    "apiDocs": "Bayanin API",
+    "skip": "Tsallake zuwa abun ciki",
+    "placeholder": "Wuri mai riƙe matsayi",
+    "placeholderNote": "Canza zuwa ingantaccen bayani kafin bugawa."
+  },
+  "footer": {
+    "tagline": "Kamfani ɗaya. Kayayyaki takwas. Asusu ɗaya.",
+    "productsCol": "Kayayyaki",
+    "solutionsCol": "Mafita",
+    "resourcesCol": "Albarkatu",
+    "developersCol": "Masu haɓakawa",
+    "companyCol": "Kamfani",
+    "docs": "Takardu",
+    "apiRef": "Bayanin API",
+    "blog": "Blog",
+    "changelog": "Jerin canje-canje",
+    "status": "Matsayin tsarin",
+    "careers": "Aiki",
+    "about": "Game da mu",
+    "contact": "Tuntuɓi",
+    "privacy": "Manufofin sirri",
+    "terms": "Sharuɗɗan sabis",
+    "social": "Shafukan sada zumunta",
+    "rights": "© AyanLab. An kiyaye duk haƙƙoƙi.",
+    "local": "Ci gaban gida"
+  },
+  "projects": {
+    "platform": "Tabbatarwa da muhimman ayyuka. Tura ɗaya don dukkan kayayyaki.",
+    "hrm": "Albarkatun ɗan adam ga ma'aikata da manajoji.",
+    "vault": "Ajiyar takardu amintacciya da sarrafa rikodi.",
+    "pms": "Sarrafa dukiya da masauki.",
+    "crm": "Dangantakar abokan ciniki da tsarin tallace-tallace.",
+    "booking": "Ajiyar wuri da tsara lokaci.",
+    "comm": "Saƙonni da sadarwa ta cikin gida.",
+    "accounting": "Lissafin kuɗi, takardun kuɗi da rahoton kuɗi."
+  },
+  "categories": {
+    "core": "Dandamali na asali",
+    "people": "Mutane",
+    "documents": "Takardu",
+    "operations": "Ayyuka",
+    "customers": "Abokan ciniki",
+    "communication": "Sadarwa",
+    "finance": "Kuɗi"
+  },
+  "products": {
+    "platform": {
+      "tagline": "Ainihi, samun dama da ayyuka na tare.",
+      "value": "Shiga sau ɗaya da tsari ɗaya na izini ga dukkan kayayyakin AyanLab.",
+      "cap1": "Shiga sau ɗaya ga dukkan kayayyaki",
+      "cap2": "Sarrafa samun dama bisa matsayi",
+      "cap3": "Hanyar bincike ta tare"
+    },
+    "hrm": {
+      "tagline": "Rikodin ma'aikata, hutu da bayanan albashi.",
+      "value": "Ka kiyaye bayanan mutane daidai kuma ka ba manajoji cikakken hoto na ƙungiyoyinsu.",
+      "cap1": "Rikodin ma'aikata da tsarin ƙungiya",
+      "cap2": "Tsarin aiki na hutu da halarta",
+      "cap3": "Dandali ga manajoji da ma'aikata"
+    },
+    "vault": {
+      "tagline": "Ajiya amintacciya ga kwangiloli da rikodi.",
+      "value": "Ajiye muhimman takardu sau ɗaya kuma ka sarrafa wanda zai iya karantawa, rabawa da adana su.",
+      "cap1": "Ajiyar takardu da aka ɓoye",
+      "cap2": "Izinin rabawa dalla-dalla",
+      "cap3": "Lokacin riƙewa da tarihin sigar takardu"
+    },
+    "pms": {
+      "tagline": "Ɗakuna, zama da kulawa.",
+      "value": "Gudanar da dukiyoyinka duka daga wuri ɗaya, tun daga ɗakin da babu kowa har zuwa buƙatar gyara.",
+      "cap1": "Bin diddigin ɗakuna da zama",
+      "cap2": "Buƙatun kulawa",
+      "cap3": "Rahotannin dukiya"
+    },
+    "crm": {
+      "tagline": "Lambobin sadarwa, yarjejeniyoyi da bibiya.",
+      "value": "Ba ƙungiyoyin tallace-tallace cikakken hoto na gaskiya na kowace dangantaka da abokin ciniki.",
+      "cap1": "Rikodin lambobin sadarwa da asusu",
+      "cap2": "Tsarin yarjejeniyoyi da matakai",
+      "cap3": "Bin diddigin ayyuka da bibiya"
+    },
+    "booking": {
+      "tagline": "Ajiyar wuri ta dukkan hanyoyi.",
+      "value": "Tabbatar, canza da soke ajiyar wuri ba tare da ninka alƙawari a kan albarkatu ɗaya ba.",
+      "cap1": "Dokokin samuwa da ƙarfin wuri",
+      "cap2": "Tabbatarwa da tunatarwa",
+      "cap3": "Kalanda na ajiyar wuri"
+    },
+    "comm": {
+      "tagline": "Saƙonni, sanarwa da zantuka.",
+      "value": "Aika saƙon da ya dace ga mutanen da suka dace, kuma ka ajiye tarihin wuri ɗaya.",
+      "cap1": "Saƙonnin ƙungiya da na kai tsaye",
+      "cap2": "Sanarwa da takardu na hukuma",
+      "cap3": "Tarihin saƙonni da bincike"
+    },
+    "accounting": {
+      "tagline": "Babban littafi, takardun kuɗi da rahotanni.",
+      "value": "Rufe littattafai da sauri tare da daidaitattun asusu da bayyanannun rahotannin kuɗi.",
+      "cap1": "Babban littafi da mujallu",
+      "cap2": "Takardun kuɗi da bashin da za a karɓa",
+      "cap3": "Rahotannin kuɗi"
+    }
+  },
+  "hero": {
+    "eyebrow": "Dandali ɗaya ga kowane kaya",
+    "title": "Tsarin kasuwanci takwas. Asusu ɗaya. Bayanai da suka dace da juna.",
+    "lead": "AyanLab na gina software da ke tafiyar da mutane, dukiya, abokan ciniki, ajiyar wuri, sadarwa da kuɗi. Kowane kaya yana aiki da kansa. Tare, suna raba ainihi, izini da bayanai.",
+    "ctaExplore": "Duba kayayyakinmu",
+    "ctaSales": "Yi magana da tallace-tallace",
+    "diagramLabel": "Tsarin AyanLab: kayayyakin da ke haɗe ta dandali",
+    "stats": {
+      "products": "Kayayyaki",
+      "signIn": "Shiga sau ɗaya ga dukkan kayayyaki",
+      "languages": "Harsunan mu'amala"
+    }
+  },
+  "trust": {
+    "title": "An gina shi ga ƙungiyoyin da ba za su iya jure katsewa ko shakku ba",
+    "customers": "Abokan ciniki",
+    "partners": "Abokan hulɗa",
+    "certifications": "Tsaro da bin ƙa'idoji",
+    "recognition": "Karramawa",
+    "metrics": "Sakamakon kasuwanci",
+    "customersBody": "[Tambarin abokan ciniki. Sanya sunayen abokan ciniki na gaske kawai da izini a rubuce.]",
+    "partnersBody": "[Abokan hulɗar fasaha da masu sake sayarwa.]",
+    "certsBody": "[Misali ISO/IEC 27001 ko SOC 2. Lissafa takardun shaida da aka tantance kawai.]",
+    "recognitionBody": "[Ambaton masana bincike da kyaututtuka, tare da tushe da shekara.]",
+    "metricsBody": "[Ƙimar ma'auni] [Sunan ma'auni]",
+    "metricOne": "Kayayyaki [adadi] suna aiki a samarwa",
+    "metricTwo": "Ƙungiyoyi [adadi] a kan dandali",
+    "metricThree": "[Kashi] na lokacin aiki a cikin watanni 12 da suka wuce"
+  },
+  "ecosystem": {
+    "title": "Kayayyaki takwas. Dandali ɗaya a ƙasa.",
+    "lead": "Yi amfani da kaya ɗaya ko fiye. Kowane yana da nasa tsarin aiki, kuma duk suna shiga da raba bayanai ta dandali."
+  },
+  "capabilities": {
+    "title": "Abin da dukkan kayayyaki ke rabawa",
+    "lead": "Ayyuka na tare na nufin sabon kaya yana farawa da ainihi, tsaro, rahotanni da haɗin kai tuni.",
+    "ai": { "title": "AI da sarrafa kai", "body": "Sarrafa matakan da ake maimaitawa, rubuta daftarin rubutu, da nuna keɓancewa. Mutum yana amincewa da kowane aiki." },
+    "api": { "title": "Haɗin API", "body": "Kowane kaya yana da API da aka rubuta. Haɗa shi da ERP ɗinka, ma'ajiyar bayanai ko kayan aikin cikin gida." },
+    "data": { "title": "Basirar bayanai", "body": "Abubuwa kamar abokan ciniki, ma'aikata da dukiya suna riƙe ainihi ɗaya a dukkan kayayyaki." },
+    "workflow": { "title": "Tsara tsarin aiki", "body": "Amincewa, mika aiki da tunatarwa suna tafiya tsakanin kayayyaki ba tare da kwafi da hannu ba." },
+    "security": { "title": "Tsaron matakin kamfani", "body": "Samun dama bisa matsayi, hanyoyin bincike da ɓoye bayanai a lokacin ajiya da kuma lokacin canjawa, ta tsoho." },
+    "scale": { "title": "Iya faɗaɗawa", "body": "Ayyuka suna faɗaɗa daban-daban, don haka lokacin ajiyar wuri mai yawan aiki ba zai rage lissafin kuɗi ba." },
+    "analytics": { "title": "Nazari da rahotanni", "body": "Rahotanni na yau da kullum a dukkan kayayyaki, da fitarwa zuwa kayan aikin da ƙungiyar kuɗinka ke amfani da su." }
+  },
+  "industries": {
+    "title": "Mafita ta masana'antu",
+    "lead": "Zaɓi masana'anta don ganin yadda ƙungiyoyi ke amfani da kayayyaki tare.",
+    "items": {
+      "finance": {
+        "title": "Ayyukan kuɗi",
+        "body": "Rikodi da ake sarrafawa, bayyanannun hanyoyin bincike da rahotannin da ke tsayawa a bita.",
+        "uses": ["Daidaita manyan littattafai na kamfanoni", "Ajiye takardun abokan ciniki bisa dokokin riƙewa", "Bin diddigin tsarin tallace-tallacen manajojin dangantaka"]
+      },
+      "retail": {
+        "title": "Ciniki da kasuwancin yanar gizo",
+        "body": "Rikodin abokan ciniki da ajiyar wuri a gani ɗaya, tun daga farkon tuntuɓa har zuwa sake siya.",
+        "uses": ["Haɗa rikodin CRM da tarihin oda", "Tsara alƙawura a shago", "Aika saƙonnin ciniki daga wuri ɗaya"]
+      },
+      "healthcare": {
+        "title": "Kiwon lafiya",
+        "body": "Tsara lokaci, rikodin ma'aikata da amintaccen sarrafa takardu ga wuraren kulawa da ake sa ido a kansu.",
+        "uses": ["Yin alƙawari da sake tsara shi", "Sarrafa hutun ma'aikata da jadawalin aiki", "Ajiye rikodi tare da sarrafa samun dama"]
+      },
+      "telecom": {
+        "title": "Sadarwa ta wayar tarho",
+        "body": "Ayyukan fage da tallafi da aka daidaita da rikodin abokan ciniki da kuɗin kira.",
+        "uses": ["Bin diddigin asusun abokan ciniki da buƙatun sabis", "Daidaita ƙungiyoyin fage ta ajiyar wuri", "Daidaita kuɗin kira a lissafin kuɗi"]
+      },
+      "technology": {
+        "title": "Fasaha",
+        "body": "API da ainihi masu sauƙi ga masu haɓakawa, waɗanda suka dace da tsarin injiniyan da kake da shi.",
+        "uses": ["Shiga sau ɗaya ga kayan aikin cikin gida", "Daidaita rikodin HR da lissafin kuɗi", "Sarrafa kai tsarin shigar sabbin ma'aikata"]
+      },
+      "operations": {
+        "title": "Ayyukan kamfani",
+        "body": "Daidaita wurare, dukiya da ma'aikata ga ƙungiyoyin da ke da wurare da yawa.",
+        "uses": ["Bin diddigin ɗakuna da buƙatun kulawa", "Buga sanarwa a kowane wuri", "Bayar da rahoton zama a dukkan fayil ɗin dukiya"]
+      }
+    }
+  },
+  "why": {
+    "title": "Dalilin da ƙungiyoyi ke zaɓar AyanLab",
+    "items": {
+      "unified": { "title": "Tsarin kayayyaki guda ɗaya", "body": "Asusu ɗaya, tsarin izini ɗaya, da wuri ɗaya da za ka ga abin da kowace ƙungiya ke yi." },
+      "architecture": { "title": "Tsari na matakin kamfani", "body": "Ayyuka da ma'ajiyar bayanai masu zaman kansu, waɗanda ke faɗaɗa ga kowane kaya, tare da tura su cikin tsinkaya." },
+      "ai": { "title": "Ƙarfin da AI ke tafiyarwa", "body": "Taimako a cikin tsarin aikinka, kuma mutum yana dubawa kafin wani abu ya canza." },
+      "integrations": { "title": "Haɗin kai mai sassauci", "body": "API da webhooks da aka rubuta, domin kayayyaki su haɗu da tsarin da kake amfani da su tuni." },
+      "security": { "title": "Injiniyanci da tsaro a gaba", "body": "Ƙaramin izini mai yiwuwa, canje-canje da aka duba, da ɓoye bayanai ta tsoho, ba ƙari ba ne." },
+      "innovation": { "title": "Ƙirƙira mai ci gaba", "body": "Kayayyaki suna fitar da haɓakawa bisa jadawalinsu, ba tare da tilasta haɓaka dukkan dandali ba." }
+    }
+  },
+  "cases": {
+    "title": "Labaran abokan ciniki",
+    "lead": "Ana buga nazarin shari'o'i ne kawai da amincewar abokin ciniki. Shigarwar da ke ƙasa samfuran tsari ne.",
+    "challenge": "Ƙalubale",
+    "solution": "Mafita",
+    "outcomes": "Sakamako",
+    "items": [
+      {
+        "customer": "[Sunan abokin ciniki], [masana'anta]",
+        "challenge": "[Bayyana matsalar aiki a jumla ɗaya ko biyu.]",
+        "solution": "[Kayayyakin da aka yi amfani da su da yadda aka haɗa su.]",
+        "outcomes": ["[Sakamakon da aka auna tare da ma'auni da lokaci]", "[Sakamakon da aka auna tare da ma'auni da lokaci]"]
+      },
+      {
+        "customer": "[Sunan abokin ciniki], [masana'anta]",
+        "challenge": "[Bayyana matsalar aiki a jumla ɗaya ko biyu.]",
+        "solution": "[Kayayyakin da aka yi amfani da su da yadda aka haɗa su.]",
+        "outcomes": ["[Sakamakon da aka auna tare da ma'auni da lokaci]", "[Sakamakon da aka auna tare da ma'auni da lokaci]"]
+      }
+    ]
+  },
+  "finalCta": {
+    "title": "Mu gina mataki na gaba tare.",
+    "lead": "Fara da kayan da zai warware babbar matsalarka. Ƙara sauran yayin da ƙungiyarka ke girma.",
+    "explore": "Duba kayayyaki",
+    "consult": "Shirya tuntuɓa"
+  },
+  "steps": {
+    "eyebrow": "Fara aiki",
+    "ariaLabel": "Matakan farawa",
+    "title": "Matakai uku daga shiga zuwa bayanai masu aiki",
+    "one": { "title": "Shiga sau ɗaya", "body": "Asusu ɗaya yana buɗe kowane kaya da kake da damar shiga." },
+    "two": { "title": "Zaɓi kaya", "body": "Buɗe wanda ya dace da aikin da ke gabanka." },
+    "three": { "title": "Raba bayanai", "body": "Abokan ciniki, ma'aikata da dukiya suna riƙe ainihi ɗaya a dukkan kayayyaki." }
+  },
+  "productsPage": {
+    "title": "Kayayyaki",
+    "lead": "Kayayyaki takwas, kowane an gina shi don wani ɓangare na kasuwanci. Suna raba asusu ɗaya, tsarin izini ɗaya da saitin haɗin kai iri ɗaya.",
+    "filterAll": "Duka",
+    "capabilities": "Manyan iyawa",
+    "mobile": "Akwai manhajar waya"
+  },
+  "productPage": {
+    "overview": "Taƙaitaccen bayani",
+    "features": "Siffofi da iyawa",
+    "screens": "Allon kayan",
+    "screensNote": "Samfurin mu'amala. A maye gurbinsa da hotunan allo na ainihin samarwa.",
+    "demo": "Demo mai mu'amala",
+    "demoLead": "Zaɓi yanayi ɗaya don ganin yadda kayan ke sarrafa shi.",
+    "useCases": "Amfani",
+    "integrations": "Haɗin kai",
+    "integrationsLead": "Yana haɗuwa ta dandalin AyanLab da API na kayan.",
+    "security": "Tsaro da bin ƙa'idoji",
+    "securityBody": "Samun dama bisa matsayi, hanyoyin bincike da ajiya da aka ɓoye. Takardun shaida suna aiki ga dukkan dandali. Tabbatar da matsayin yanzu kafin raba shi waje.",
+    "pricing": "Farashi",
+    "pricingBody": "Farashi ya dogara da adadin masu amfani da modules ɗin da kake buƙata.",
+    "faq": "Tambayoyin da ake yawan yi",
+    "ctaTitle": "Duba {{name}} da bayananka.",
+    "ctaBody": "Ƙungiyarmu za ta nuna maka kayan kuma ta amsa tambayoyinka game da aiwatarwa.",
+    "notFound": "Ba a sami kayan ba",
+    "notFoundBody": "Wannan kayan ba ya wanzu. Koma zuwa taƙaitaccen kayayyaki.",
+    "backToProducts": "Dukkan kayayyaki",
+    "demos": ["Wata rana ta yau da kullum a cikin kayan", "Yanayi na musamman da yawanci yana buƙatar aikin hannu"],
+    "useCaseItems": ["[Amfani 1]", "[Amfani 2]", "[Amfani 3]"],
+    "integrationItems": ["Ainihin dandali (SSO)", "REST API", "Webhooks", "Fitar da rahoto"],
+    "faqItems": [
+      { "q": "Ana buƙatar sauran kayayyaki?", "a": "A'a. Kowane kaya yana aiki da kansa. Haɗa shi da dandali yana ƙara shiga ɗaya da haɗin bayanai." },
+      { "q": "Ina ake adana bayanai?", "a": "[Tabbatar da inda bayanai suke da yankunan masauki kafin bugawa.]" },
+      { "q": "Akwai manhajar waya?", "a": "Inda shafin kayan ya ambaci manhajar waya, tana amfani da asusu ɗaya." }
+    ]
+  },
+  "solutionsPage": {
+    "title": "Mafita",
+    "lead": "Yawancin ƙungiyoyi suna farawa da kaya ɗaya kuma suna ƙara wasu yayin da buƙatu ke girma. Ga haɗe-haɗen da aka saba."
+  },
+  "developersPage": {
+    "title": "Gina a kan dandalin AyanLab",
+    "lead": "Kowane kaya yana fitar da REST API da aka rubuta. Tabbatar sau ɗaya ta dandali kuma yi amfani da token ɗaya a dukkan kayayyaki.",
+    "apiTitle": "Bayanan API",
+    "apiLead": "Buɗe takardun Swagger na mu'amala na kowane kaya.",
+    "quickTitle": "Farawa cikin sauri",
+    "quick": [
+      { "title": "Samo bayanan shiga", "body": "Nemi mai gudanarwarka ya ƙirƙiri API client a cikin consol ɗin dandali." },
+      { "title": "Tabbatar da kanka", "body": "Nemi token daga ƙarshen ainihi na dandali kuma aika shi a matsayin bearer token." },
+      { "title": "Kira API na kaya", "body": "Yi amfani da bayanan API na kaya don karantawa ko rubuta rikodi." }
+    ],
+    "sdkTitle": "SDK da misalai",
+    "sdkBody": "[Za a jera SDK na hukuma da ma'ajiyar misalai anan da zarar an buga su.]"
+  },
+  "resourcesPage": {
+    "title": "Albarkatu",
+    "lead": "Takardu, sabuntawa da jagora ga ƙungiyoyin da ke gudanar da AyanLab.",
+    "items": {
+      "docs": { "title": "Takardu", "body": "Jagororin saiti, littattafan mai gudanarwa da littattafan kaya." },
+      "blog": { "title": "Blog", "body": "Sabuntawar kaya, bayanan injiniyanci da ra'ayoyin masana'anta." },
+      "changelog": { "title": "Jerin canje-canje", "body": "Abin da ya canja a kowane kaya, da lokacin." },
+      "status": { "title": "Matsayin tsarin", "body": "Samuwar dandali da kowane kaya a lokacin gaske." }
+    }
+  },
+  "companyPage": {
+    "title": "Kamfani da aka gina a kusa da tsarin da ke daɗewa",
+    "lead": "AyanLab na haɓakawa da gudanar da software na kasuwanci da ƙungiyoyi ke dogaro da su kowace rana. Abin da ya fi muhimmanci a gare mu shi ne amincewa, bayyananniyar mallakar bayanai, da kayayyakin da ke aiki shekaru.",
+    "missionTitle": "Manufa",
+    "mission": "Bai wa kowane sashe na kasuwanci software da ke aiki da kanta da kuma tare da sauran.",
+    "valuesTitle": "Ƙa'idodi",
+    "values": [
+      { "title": "Amincewa da farko", "body": "Muna ƙira don mummunar rana, ba don demo kawai ba." },
+      { "title": "Bayyananniyar mallaka", "body": "Abokan ciniki suna mallakar bayanansu kuma suna iya fitar da su a kowane lokaci." },
+      { "title": "Kayayyaki na dogon lokaci", "body": "Muna kula da kayayyaki ta fitar da sigogi da yawa, ba kawai a lokacin ƙaddamarwa ba." }
+    ],
+    "leadershipTitle": "Shugabanci",
+    "leadershipBody": "[Bayanan ƙungiyar shugabanci tare da hotuna da mukamai, bayan amincewa.]",
+    "officesTitle": "Ofisoshi",
+    "officesBody": "[Wuraren ofisoshi da yankunan lokaci.]",
+    "careersTitle": "Yi aiki tare da mu",
+    "careersBody": "Muna ɗaukar injiniyoyi, masu zane da ƙwararrun kayayyaki. Gurbin aiki da ake da su za su bayyana a shafin aiki."
+  },
+  "contactPage": {
+    "title": "Yi magana da ƙungiyarmu",
+    "lead": "Gaya mana abin da kake son sarrafawa. Za mu amsa cikin ranar aiki ɗaya.",
+    "formName": "Cikakken suna",
+    "formEmail": "Imel na aiki",
+    "formCompany": "Kamfani",
+    "formTopic": "Me kake buƙata?",
+    "formMessage": "Cikakkun bayanai",
+    "topics": {
+      "sales": "Kaya da farashi",
+      "demo": "Shirya demo",
+      "support": "Tallafi ga abokan ciniki na yanzu",
+      "partner": "Haɗin gwiwa"
+    },
+    "submit": "Aika saƙo",
+    "sent": "Na gode. Mun karɓi saƙonka kuma za mu amsa cikin ranar aiki ɗaya.",
+    "missingTitle": "Aika imel ba a haɗa shi ba tukuna.",
+    "missingBody": "Har sai fom ɗin tuntuɓa ya haɗu da CRM ɗinka, yi amfani da sales@ayanlab.com ko adireshin tallafi da ke ƙasa.",
+    "salesTitle": "Tallace-tallace",
+    "salesBody": "Farashi, demo da tsarin aiwatarwa.",
+    "supportTitle": "Tallafi",
+    "supportBody": "Ga abokan ciniki na yanzu. Shiga don buɗe tikiti.",
+    "officeTitle": "Ofis",
+    "officeBody": "[Adireshi da lokutan aiki]"
+  },
+  "notFound": {
+    "title": "Ba a sami shafin ba",
+    "body": "Shafin da kake nema an motsa shi ko bai wanzu ba.",
+    "action": "Koma gida"
+  }
+}

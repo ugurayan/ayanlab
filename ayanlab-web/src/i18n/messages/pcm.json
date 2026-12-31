@@ -1,0 +1,363 @@
+{
+  "nav": {
+    "products": "Products",
+    "solutions": "Solutions",
+    "industries": "Industries",
+    "developers": "Developers",
+    "resources": "Resources",
+    "company": "Company",
+    "signIn": "Sign in",
+    "contactSales": "Talk to sales",
+    "getStarted": "Start now",
+    "open": "Open menu",
+    "close": "Close menu",
+    "language": "Language",
+    "allProducts": "All products",
+    "menuLabel": "Main navigation"
+  },
+  "common": {
+    "learnMore": "Find out more",
+    "exploreProduct": "Check the product",
+    "openProduct": "Open",
+    "apiDocs": "API reference",
+    "skip": "Jump to content",
+    "placeholder": "Placeholder",
+    "placeholderNote": "Change am to correct, verified data before you publish."
+  },
+  "footer": {
+    "tagline": "One company. Eight products. One account.",
+    "productsCol": "Products",
+    "solutionsCol": "Solutions",
+    "resourcesCol": "Resources",
+    "developersCol": "Developers",
+    "companyCol": "Company",
+    "docs": "Documentation",
+    "apiRef": "API reference",
+    "blog": "Blog",
+    "changelog": "Changelog",
+    "status": "System status",
+    "careers": "Careers",
+    "about": "About us",
+    "contact": "Contact",
+    "privacy": "Privacy policy",
+    "terms": "Terms of service",
+    "social": "Social media",
+    "rights": "© AyanLab. All rights reserved.",
+    "local": "Local development"
+  },
+  "projects": {
+    "platform": "Authentication and core services. One deployment wey all the products dey share.",
+    "hrm": "Human resources for employers and managers.",
+    "vault": "Safe document storage and record management.",
+    "pms": "Property and accommodation management.",
+    "crm": "Customer relationships and sales pipeline.",
+    "booking": "Reservations and scheduling.",
+    "comm": "Messaging and internal communication.",
+    "accounting": "Bookkeeping, invoicing and financial reporting."
+  },
+  "categories": {
+    "core": "Core platform",
+    "people": "People",
+    "documents": "Documents",
+    "operations": "Operations",
+    "customers": "Customers",
+    "communication": "Communication",
+    "finance": "Finance"
+  },
+  "products": {
+    "platform": {
+      "tagline": "Identity, access and shared services.",
+      "value": "One sign-in and one permission model for every AyanLab product.",
+      "cap1": "Single sign-on for all products",
+      "cap2": "Role-based access control",
+      "cap3": "Shared audit trail"
+    },
+    "hrm": {
+      "tagline": "Staff records, leave and payroll inputs.",
+      "value": "Keep people data correct and give managers clear view of their teams.",
+      "cap1": "Staff records and org structure",
+      "cap2": "Leave and attendance workflows",
+      "cap3": "Manager and employer portals"
+    },
+    "vault": {
+      "tagline": "Safe storage for contracts and records.",
+      "value": "Store sensitive documents once and control who fit read, share and keep dem.",
+      "cap1": "Encrypted document storage",
+      "cap2": "Detailed sharing permissions",
+      "cap3": "Retention and version history"
+    },
+    "pms": {
+      "tagline": "Units, occupancy and maintenance.",
+      "value": "Run all your properties from one place, from empty flat to maintenance request.",
+      "cap1": "Unit and occupancy tracking",
+      "cap2": "Maintenance requests",
+      "cap3": "Property reports"
+    },
+    "crm": {
+      "tagline": "Contacts, deals and follow-ups.",
+      "value": "Give sales team one true picture of every customer relationship.",
+      "cap1": "Contact and account records",
+      "cap2": "Deal pipeline and stages",
+      "cap3": "Activity and follow-up tracking"
+    },
+    "booking": {
+      "tagline": "Reservations across all channels.",
+      "value": "Confirm, change and cancel bookings without double-booking one resource.",
+      "cap1": "Availability and capacity rules",
+      "cap2": "Confirmations and reminders",
+      "cap3": "Booking calendar"
+    },
+    "comm": {
+      "tagline": "Messages, notices and threads.",
+      "value": "Send the right message to the right people, and keep di history for one place.",
+      "cap1": "Team and direct messaging",
+      "cap2": "Announcements and notices",
+      "cap3": "Message history and search"
+    },
+    "accounting": {
+      "tagline": "Ledger, invoices and reports.",
+      "value": "Close di books faster with reconciled accounts and clear financial statements.",
+      "cap1": "General ledger and journals",
+      "cap2": "Invoicing and receivables",
+      "cap3": "Financial statements"
+    }
+  },
+  "hero": {
+    "eyebrow": "One platform for every product",
+    "title": "Eight business systems. One account. Data wey agree with each other.",
+    "lead": "AyanLab dey build di software wey dey run people, property, customers, bookings, communication and money. Each product dey work on its own. Together, dem dey share identity, permissions and data.",
+    "ctaExplore": "Check our products",
+    "ctaSales": "Talk to sales",
+    "diagramLabel": "AyanLab ecosystem: products wey dey connect through di platform",
+    "stats": {
+      "products": "Products",
+      "signIn": "Sign in once for all products",
+      "languages": "Interface languages"
+    }
+  },
+  "trust": {
+    "title": "Built for teams wey no fit afford downtime or doubt",
+    "customers": "Customers",
+    "partners": "Partners",
+    "certifications": "Security and compliance",
+    "recognition": "Recognition",
+    "metrics": "Business results",
+    "customersBody": "[Customer logos. Add real customer names only with written permission.]",
+    "partnersBody": "[Technology partners and resellers.]",
+    "certsBody": "[Certifications like ISO/IEC 27001 or SOC 2. List only audited ones.]",
+    "recognitionBody": "[Analyst coverage and awards, with source and year.]",
+    "metricsBody": "[Metric value] [Metric name]",
+    "metricOne": "[Number] products dey live for production",
+    "metricTwo": "[Number] organisations dey di platform",
+    "metricThree": "[Percent] uptime for di last 12 months"
+  },
+  "ecosystem": {
+    "title": "Eight products. One platform under dem.",
+    "lead": "Use one product or plenty. Each one get im own workflows, and each one dey sign in and share data through di platform."
+  },
+  "capabilities": {
+    "title": "Wetin all the products dey share",
+    "lead": "Shared services mean say new product dey start with identity, security, reports and integrations already ready.",
+    "ai": { "title": "AI and automation", "body": "Automate di repeat steps, draft text and flag wahala, with person approving every action." },
+    "api": { "title": "API integrations", "body": "Each product get documented API. Connect am to your ERP, data warehouse or internal tools." },
+    "data": { "title": "Data intelligence", "body": "Things like customers, staff and properties dey keep one identity across all products." },
+    "workflow": { "title": "Workflow orchestration", "body": "Approvals, handovers and reminders dey run between products without copying by hand." },
+    "security": { "title": "Enterprise security", "body": "Role-based access, audit trails and encryption for rest and for transit by default." },
+    "scale": { "title": "Scalability", "body": "Services dey scale on dem own, so busy booking season no go slow down accounting." },
+    "analytics": { "title": "Analytics and reporting", "body": "Standard reports across products, and export to di tools your finance team dey use." }
+  },
+  "industries": {
+    "title": "Solutions by industry",
+    "lead": "Pick industry to see how teams dey use di products together.",
+    "items": {
+      "finance": {
+        "title": "Financial services",
+        "body": "Controlled records, clear audit trails and reports wey go survive review.",
+        "uses": ["Reconcile ledgers across entities", "Keep client documents under retention rules", "Track relationship managers' pipelines"]
+      },
+      "retail": {
+        "title": "Retail and e-commerce",
+        "body": "Customer records and bookings for one view, from first contact to repeat buy.",
+        "uses": ["Link CRM records to order history", "Schedule in-store appointments", "Send transaction messages from one place"]
+      },
+      "healthcare": {
+        "title": "Healthcare",
+        "body": "Scheduling, staff records and safe document handling for regulated care places.",
+        "uses": ["Book and reschedule appointments", "Manage staff leave and duty rosters", "Keep records with access control"]
+      },
+      "telecom": {
+        "title": "Telecommunications",
+        "body": "Field and support operations wey dey coordinate with customer and billing records.",
+        "uses": ["Track customer accounts and service requests", "Coordinate field teams through bookings", "Reconcile billing for accounting"]
+      },
+      "technology": {
+        "title": "Technology",
+        "body": "Developer-friendly APIs and identity wey fit inside di engineering stack wey you already get.",
+        "uses": ["Single sign-on for internal tools", "Sync HR and accounting records", "Automate onboarding workflows"]
+      },
+      "operations": {
+        "title": "Enterprise operations",
+        "body": "Facilities, property and staff coordination for organisations wey get plenty sites.",
+        "uses": ["Track units and maintenance requests", "Post notices to every site", "Report occupancy across the portfolio"]
+      }
+    }
+  },
+  "why": {
+    "title": "Why organisations dey choose AyanLab",
+    "items": {
+      "unified": { "title": "One unified product ecosystem", "body": "One account, one permission model and one place to see wetin each team dey do." },
+      "architecture": { "title": "Enterprise-grade architecture", "body": "Independent services and databases wey dey scale per product, with predictable deployments." },
+      "ai": { "title": "AI-powered capabilities", "body": "Help inside di workflows wey you dey use, and person go review before anything change." },
+      "integrations": { "title": "Flexible integrations", "body": "Documented APIs and webhooks, so products fit connect to systems wey you dey run." },
+      "security": { "title": "Security-first engineering", "body": "Least-privilege access, audited changes and encryption by default, no be add-on." },
+      "innovation": { "title": "Continuous innovation", "body": "Products dey ship improvements on dem own schedule, no need force whole platform upgrade." }
+    }
+  },
+  "cases": {
+    "title": "Customer stories",
+    "lead": "Case studies dey published only with customer approval. The entries wey dey below na structure placeholders.",
+    "challenge": "Challenge",
+    "solution": "Solution",
+    "outcomes": "Outcomes",
+    "items": [
+      {
+        "customer": "[Customer name], [industry]",
+        "challenge": "[Describe di operational problem for one or two sentences.]",
+        "solution": "[Products wey dem use and how dem connect.]",
+        "outcomes": ["[Measured result with unit and period]", "[Measured result with unit and period]"]
+      },
+      {
+        "customer": "[Customer name], [industry]",
+        "challenge": "[Describe di operational problem for one or two sentences.]",
+        "solution": "[Products wey dem use and how dem connect.]",
+        "outcomes": ["[Measured result with unit and period]", "[Measured result with unit and period]"]
+      }
+    ]
+  },
+  "finalCta": {
+    "title": "Make we build wetin dey next together.",
+    "lead": "Start with di product wey go solve your biggest problem. Add di oda ones as your organisation dey grow.",
+    "explore": "Check products",
+    "consult": "Book consultation"
+  },
+  "steps": {
+    "eyebrow": "Getting started",
+    "ariaLabel": "Getting started steps",
+    "title": "Three steps from sign-in to data wey dey work",
+    "one": { "title": "Sign in once", "body": "One account dey open every product wey you fit access." },
+    "two": { "title": "Pick di product", "body": "Open di one wey match di work wey dey front you." },
+    "three": { "title": "Share di data", "body": "Customers, staff and properties dey keep one identity across products." }
+  },
+  "productsPage": {
+    "title": "Products",
+    "lead": "Eight products, each one don built for one part of di business. Dem dey share one account, one permission model and di same integrations.",
+    "filterAll": "All",
+    "capabilities": "Main capabilities",
+    "mobile": "Mobile app dey"
+  },
+  "productPage": {
+    "overview": "Overview",
+    "features": "Features and capabilities",
+    "screens": "Product screens",
+    "screensNote": "Interface mockup. Replace am with real production screenshots.",
+    "demo": "Interactive demo",
+    "demoLead": "Pick one scenario to see how di product dey handle am.",
+    "useCases": "Use cases",
+    "integrations": "Integrations",
+    "integrationsLead": "E dey connect through di AyanLab platform and di product API.",
+    "security": "Security and compliance",
+    "securityBody": "Role-based access, audit trails and encrypted storage. Certifications dey apply to di whole platform. Check di current status before you share am outside.",
+    "pricing": "Pricing",
+    "pricingBody": "Price dey depend on how many users and which modules you need.",
+    "faq": "Frequently asked questions",
+    "ctaTitle": "See {{name}} with your own data.",
+    "ctaBody": "Our team go show you di product and answer your questions about rollout.",
+    "notFound": "Product no dey",
+    "notFoundBody": "Dis product no dey. Go back to di products overview.",
+    "backToProducts": "All products",
+    "demos": ["Normal day inside di product", "Edge case wey dey usually need manual work"],
+    "useCaseItems": ["[Use case 1]", "[Use case 2]", "[Use case 3]"],
+    "integrationItems": ["Platform identity (SSO)", "REST API", "Webhooks", "Report export"],
+    "faqItems": [
+      { "q": "E need di oda products?", "a": "No. Each product dey work on im own. Connecting am to di platform dey add shared sign-in and data links." },
+      { "q": "Where di data dey stay?", "a": "[Confirm where di data dey and di hosting regions before you publish.]" },
+      { "q": "Dey mobile app?", "a": "Where di products page list mobile app, e dey use di same account." }
+    ]
+  },
+  "solutionsPage": {
+    "title": "Solutions",
+    "lead": "Plenty organisations dey start with one product and add oda ones as dem needs grow. Dis na di common combinations."
+  },
+  "developersPage": {
+    "title": "Build on di AyanLab platform",
+    "lead": "Each product dey publish documented REST API. Authenticate once through di platform and use di same tokens for all products.",
+    "apiTitle": "API references",
+    "apiLead": "Open di interactive Swagger documentation for each product.",
+    "quickTitle": "Quick start",
+    "quick": [
+      { "title": "Get credentials", "body": "Ask your administrator to create API client for di platform console." },
+      { "title": "Authenticate", "body": "Ask for token from di platform identity endpoint and send am as bearer token." },
+      { "title": "Call di product API", "body": "Use di product API reference to read or write records." }
+    ],
+    "sdkTitle": "SDKs and samples",
+    "sdkBody": "[Official SDKs and sample repositories go dey listed here once dem publish.]"
+  },
+  "resourcesPage": {
+    "title": "Resources",
+    "lead": "Documentation, updates and guidance for teams wey dey run AyanLab.",
+    "items": {
+      "docs": { "title": "Documentation", "body": "Setup guides, administrator handbooks and product manuals." },
+      "blog": { "title": "Blog", "body": "Product updates, engineering notes and industry views." },
+      "changelog": { "title": "Changelog", "body": "Wetin change for each product, and when." },
+      "status": { "title": "System status", "body": "Live availability for di platform and every product." }
+    }
+  },
+  "companyPage": {
+    "title": "Company wey dem build around systems wey dey last long",
+    "lead": "AyanLab dey develop and run business software wey organisations dey rely on every day. Wetin matter most to us na reliability, clear ownership of data and products wey go keep working for years.",
+    "missionTitle": "Mission",
+    "mission": "Give every department for business software wey fit work alone and together.",
+    "valuesTitle": "Principles",
+    "values": [
+      { "title": "Reliability first", "body": "We dey design for di bad day, no be only for demo." },
+      { "title": "Clear ownership", "body": "Customers own dem data and fit export am anytime." },
+      { "title": "Long-term products", "body": "We dey maintain products through many releases, no be only at launch." }
+    ],
+    "leadershipTitle": "Leadership",
+    "leadershipBody": "[Leadership team profiles, with photos and roles, after approval.]",
+    "officesTitle": "Offices",
+    "officesBody": "[Office locations and time zones.]",
+    "careersTitle": "Work with us",
+    "careersBody": "We dey hire engineers, designers and product specialists. Open roles go show for di careers page."
+  },
+  "contactPage": {
+    "title": "Talk to our team",
+    "lead": "Tell us wetin you wan manage. We go reply within one working day.",
+    "formName": "Full name",
+    "formEmail": "Work email",
+    "formCompany": "Company",
+    "formTopic": "Wetin you need?",
+    "formMessage": "Details",
+    "topics": {
+      "sales": "Product and pricing",
+      "demo": "Book a demo",
+      "support": "Support for existing customers",
+      "partner": "Partnership"
+    },
+    "submit": "Send message",
+    "sent": "Thank you. We don receive your message and we go reply within one working day.",
+    "missingTitle": "Email delivery never connect yet.",
+    "missingBody": "Until di contact form connect to your CRM, use sales@ayanlab.com or di support address below.",
+    "salesTitle": "Sales",
+    "salesBody": "Pricing, demos and rollout planning.",
+    "supportTitle": "Support",
+    "supportBody": "For existing customers. Sign in to open ticket.",
+    "officeTitle": "Office",
+    "officeBody": "[Address and working hours]"
+  },
+  "notFound": {
+    "title": "Page no dey",
+    "body": "Di page wey you dey find don move or e no dey again.",
+    "action": "Go back home"
+  }
+}

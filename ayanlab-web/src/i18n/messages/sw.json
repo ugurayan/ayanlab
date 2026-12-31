@@ -1,0 +1,363 @@
+{
+  "nav": {
+    "products": "Bidhaa",
+    "solutions": "Suluhisho",
+    "industries": "Sekta",
+    "developers": "Wasanidi",
+    "resources": "Rasilimali",
+    "company": "Kampuni",
+    "signIn": "Ingia",
+    "contactSales": "Wasiliana na mauzo",
+    "getStarted": "Anza",
+    "open": "Fungua menyu",
+    "close": "Funga menyu",
+    "language": "Lugha",
+    "allProducts": "Bidhaa zote",
+    "menuLabel": "Urambazaji mkuu"
+  },
+  "common": {
+    "learnMore": "Jifunze zaidi",
+    "exploreProduct": "Gundua bidhaa",
+    "openProduct": "Fungua",
+    "apiDocs": "Marejeo ya API",
+    "skip": "Ruka hadi maudhui",
+    "placeholder": "Kishikilia nafasi",
+    "placeholderNote": "Badilisha kwa data iliyothibitishwa kabla ya kuchapisha."
+  },
+  "footer": {
+    "tagline": "Kampuni moja. Bidhaa nane. Akaunti moja.",
+    "productsCol": "Bidhaa",
+    "solutionsCol": "Suluhisho",
+    "resourcesCol": "Rasilimali",
+    "developersCol": "Wasanidi",
+    "companyCol": "Kampuni",
+    "docs": "Nyaraka",
+    "apiRef": "Marejeo ya API",
+    "blog": "Blogu",
+    "changelog": "Orodha ya mabadiliko",
+    "status": "Hali ya mfumo",
+    "careers": "Kazi",
+    "about": "Kuhusu sisi",
+    "contact": "Mawasiliano",
+    "privacy": "Sera ya faragha",
+    "terms": "Masharti ya huduma",
+    "social": "Mitandao ya kijamii",
+    "rights": "© AyanLab. Haki zote zimehifadhiwa.",
+    "local": "Maendeleo ya ndani"
+  },
+  "projects": {
+    "platform": "Uthibitishaji na huduma kuu. Usambazaji mmoja kwa bidhaa zote.",
+    "hrm": "Rasilimali watu kwa waajiri na wasimamizi.",
+    "vault": "Uhifadhi salama wa nyaraka na usimamizi wa kumbukumbu.",
+    "pms": "Usimamizi wa mali na malazi.",
+    "crm": "Uhusiano na wateja na mfumo wa mauzo.",
+    "booking": "Uhifadhi wa nafasi na ratiba.",
+    "comm": "Ujumbe na mawasiliano ya ndani.",
+    "accounting": "Uhasibu, ankara na ripoti za fedha."
+  },
+  "categories": {
+    "core": "Jukwaa kuu",
+    "people": "Watu",
+    "documents": "Nyaraka",
+    "operations": "Uendeshaji",
+    "customers": "Wateja",
+    "communication": "Mawasiliano",
+    "finance": "Fedha"
+  },
+  "products": {
+    "platform": {
+      "tagline": "Utambulisho, ufikiaji na huduma zilizoshirikiwa.",
+      "value": "Kuingia mara moja na modeli moja ya ruhusa kwa bidhaa zote za AyanLab.",
+      "cap1": "Kuingia mara moja kwa bidhaa zote",
+      "cap2": "Udhibiti wa ufikiaji kwa majukumu",
+      "cap3": "Rekodi ya ukaguzi iliyoshirikiwa"
+    },
+    "hrm": {
+      "tagline": "Rekodi za wafanyakazi, likizo na taarifa za mishahara.",
+      "value": "Weka data ya watu sahihi na wape wasimamizi picha wazi ya timu zao.",
+      "cap1": "Rekodi za wafanyakazi na muundo wa shirika",
+      "cap2": "Mtiririko wa kazi wa likizo na mahudhurio",
+      "cap3": "Milango ya wasimamizi na waajiri"
+    },
+    "vault": {
+      "tagline": "Hifadhi salama ya mikataba na kumbukumbu.",
+      "value": "Hifadhi nyaraka nyeti mara moja na udhibiti nani anaweza kuzisoma, kuzishiriki na kuzihifadhi.",
+      "cap1": "Hifadhi ya nyaraka zilizosimbwa",
+      "cap2": "Ruhusa za kushiriki kwa undani",
+      "cap3": "Muda wa kuhifadhi na historia ya matoleo"
+    },
+    "pms": {
+      "tagline": "Vyumba, ukaaji na matengenezo.",
+      "value": "Simamia mali zako zote mahali pamoja, kuanzia chumba kilicho wazi hadi ombi la ukarabati.",
+      "cap1": "Ufuatiliaji wa vyumba na ukaaji",
+      "cap2": "Maombi ya matengenezo",
+      "cap3": "Ripoti za mali"
+    },
+    "crm": {
+      "tagline": "Mawasiliano, mikataba na ufuatiliaji.",
+      "value": "Wape timu za mauzo picha halisi na kamili ya kila uhusiano wa mteja.",
+      "cap1": "Rekodi za mawasiliano na akaunti",
+      "cap2": "Mfumo wa mikataba na hatua zake",
+      "cap3": "Ufuatiliaji wa shughuli na ufuatiliaji wa kufuata"
+    },
+    "booking": {
+      "tagline": "Uhifadhi wa nafasi kwenye njia zote.",
+      "value": "Thibitisha, badilisha na ghairi uhifadhi bila kuhifadhi rasilimali moja mara mbili.",
+      "cap1": "Kanuni za upatikanaji na uwezo",
+      "cap2": "Uthibitisho na vikumbusho",
+      "cap3": "Kalenda ya uhifadhi"
+    },
+    "comm": {
+      "tagline": "Ujumbe, matangazo na mazungumzo.",
+      "value": "Tuma ujumbe sahihi kwa watu sahihi, na weka historia mahali pamoja.",
+      "cap1": "Ujumbe wa timu na wa moja kwa moja",
+      "cap2": "Matangazo na notisi",
+      "cap3": "Historia ya ujumbe na utafutaji"
+    },
+    "accounting": {
+      "tagline": "Daftari kuu, ankara na ripoti.",
+      "value": "Funga vitabu haraka zaidi kwa akaunti zilizopatanishwa na taarifa wazi za fedha.",
+      "cap1": "Daftari kuu na majarida",
+      "cap2": "Ankara na madeni ya kupokea",
+      "cap3": "Taarifa za fedha"
+    }
+  },
+  "hero": {
+    "eyebrow": "Jukwaa moja kwa kila bidhaa",
+    "title": "Mifumo minane ya biashara. Akaunti moja. Data inayolingana.",
+    "lead": "AyanLab hujenga programu zinazosimamia watu, mali, wateja, uhifadhi, mawasiliano na fedha. Kila bidhaa hufanya kazi yenyewe. Pamoja, hushiriki utambulisho, ruhusa na data.",
+    "ctaExplore": "Gundua bidhaa zetu",
+    "ctaSales": "Zungumza na mauzo",
+    "diagramLabel": "Mfumo ikolojia wa AyanLab: bidhaa zilizounganishwa kupitia jukwaa",
+    "stats": {
+      "products": "Bidhaa",
+      "signIn": "Kuingia mara moja kwa bidhaa zote",
+      "languages": "Lugha za kiolesura"
+    }
+  },
+  "trust": {
+    "title": "Imejengwa kwa timu zisizoweza kumudu hitilafu au shaka",
+    "customers": "Wateja",
+    "partners": "Washirika",
+    "certifications": "Usalama na uzingatiaji",
+    "recognition": "Utambuzi",
+    "metrics": "Matokeo ya biashara",
+    "customersBody": "[Nembo za wateja. Weka majina halisi ya wateja tu kwa idhini ya maandishi.]",
+    "partnersBody": "[Washirika wa teknolojia na wauzaji upya.]",
+    "certsBody": "[Kwa mfano ISO/IEC 27001 au SOC 2. Orodhesha vyeti vilivyokaguliwa tu.]",
+    "recognitionBody": "[Taarifa za wachambuzi na tuzo, pamoja na chanzo na mwaka.]",
+    "metricsBody": "[Thamani ya kipimo] [Jina la kipimo]",
+    "metricOne": "Bidhaa [idadi] zinafanya kazi kwenye uzalishaji",
+    "metricTwo": "Mashirika [idadi] kwenye jukwaa",
+    "metricThree": "[Asilimia] ya muda wa kufanya kazi katika miezi 12 iliyopita"
+  },
+  "ecosystem": {
+    "title": "Bidhaa nane. Jukwaa moja chini yake.",
+    "lead": "Tumia bidhaa moja au zaidi. Kila moja ina mtiririko wake wa kazi, na zote huingia na kushiriki data kupitia jukwaa."
+  },
+  "capabilities": {
+    "title": "Kile ambacho bidhaa zote zinashiriki",
+    "lead": "Huduma zilizoshirikiwa zinamaanisha kwamba bidhaa mpya huanza ikiwa tayari na utambulisho, usalama, ripoti na miunganisho.",
+    "ai": { "title": "AI na otomatiki", "body": "Otomatisha hatua zinazojirudia, andika rasimu za maandishi na onyesha tofauti zisizo za kawaida. Mtu huidhinisha kila kitendo." },
+    "api": { "title": "Miunganisho ya API", "body": "Kila bidhaa ina API iliyoandikwa. Iunganishe na ERP yako, ghala la data au zana za ndani." },
+    "data": { "title": "Akili ya data", "body": "Vitu kama wateja, wafanyakazi na mali huhifadhi utambulisho mmoja katika bidhaa zote." },
+    "workflow": { "title": "Uratibu wa mtiririko wa kazi", "body": "Idhini, makabidhiano na vikumbusho hupita kati ya bidhaa bila kunakili kwa mkono." },
+    "security": { "title": "Usalama wa kiwango cha biashara", "body": "Ufikiaji kwa majukumu, rekodi za ukaguzi na usimbaji data wakati wa kuhifadhiwa na wakati wa kutumwa, kwa chaguo-msingi." },
+    "scale": { "title": "Uwezo wa kukua", "body": "Huduma hukua kwa kujitegemea, kwa hiyo msimu wa uhifadhi wenye shughuli nyingi haucheleweshi uhasibu." },
+    "analytics": { "title": "Uchambuzi na ripoti", "body": "Ripoti za kawaida kwenye bidhaa zote, na usafirishaji kwenda kwenye zana ambazo timu yako ya fedha tayari inatumia." }
+  },
+  "industries": {
+    "title": "Suluhisho kwa sekta",
+    "lead": "Chagua sekta uone jinsi timu zinavyotumia bidhaa pamoja.",
+    "items": {
+      "finance": {
+        "title": "Huduma za kifedha",
+        "body": "Rekodi zinazodhibitiwa, njia wazi za ukaguzi na ripoti zinazostahimili mapitio.",
+        "uses": ["Kupatanisha daftari kuu za kampuni tanzu", "Kuhifadhi nyaraka za wateja kwa kanuni za uhifadhi", "Kufuatilia mifumo ya mauzo ya mameneja wa uhusiano"]
+      },
+      "retail": {
+        "title": "Rejareja na biashara mtandaoni",
+        "body": "Rekodi za wateja na uhifadhi katika mwonekano mmoja, kuanzia mawasiliano ya kwanza hadi ununuzi wa kurudia.",
+        "uses": ["Kuunganisha rekodi za CRM na historia ya oda", "Kupanga miadi dukani", "Kutuma ujumbe wa miamala kutoka sehemu moja"]
+      },
+      "healthcare": {
+        "title": "Huduma za afya",
+        "body": "Ratiba, rekodi za wafanyakazi na ushughulikiaji salama wa nyaraka kwa vituo vya afya vinavyodhibitiwa.",
+        "uses": ["Kuhifadhi na kupanga upya miadi", "Kusimamia likizo na ratiba za wafanyakazi", "Kuhifadhi rekodi kwa udhibiti wa ufikiaji"]
+      },
+      "telecom": {
+        "title": "Mawasiliano ya simu",
+        "body": "Shughuli za uwandani na msaada zilizounganishwa na rekodi za wateja na bili.",
+        "uses": ["Kufuatilia akaunti za wateja na maombi ya huduma", "Kuratibu timu za uwandani kupitia uhifadhi", "Kupatanisha bili kwenye uhasibu"]
+      },
+      "technology": {
+        "title": "Teknolojia",
+        "body": "API na utambulisho rafiki kwa wasanidi, zinazotoshea kwenye mfumo wako wa uhandisi uliopo.",
+        "uses": ["Kuingia mara moja kwa zana za ndani", "Kusawazisha rekodi za HR na uhasibu", "Kuotomatisha mtiririko wa kazi wa kuwapokea wafanyakazi wapya"]
+      },
+      "operations": {
+        "title": "Uendeshaji wa biashara",
+        "body": "Uratibu wa vifaa, mali na wafanyakazi kwa mashirika yenye maeneo mengi.",
+        "uses": ["Kufuatilia vyumba na maombi ya matengenezo", "Kuchapisha notisi kwenye kila eneo", "Kuripoti ukaaji kwenye jalada zima"]
+      }
+    }
+  },
+  "why": {
+    "title": "Kwa nini mashirika huchagua AyanLab",
+    "items": {
+      "unified": { "title": "Mfumo ikolojia mmoja wa bidhaa", "body": "Akaunti moja, modeli moja ya ruhusa, na sehemu moja ya kuona kile kila timu inachofanya." },
+      "architecture": { "title": "Usanifu wa kiwango cha biashara", "body": "Huduma na hifadhidata zinazojitegemea, zinazokua kwa kila bidhaa, zenye usambazaji unaotabirika." },
+      "ai": { "title": "Uwezo unaoendeshwa na AI", "body": "Msaada ndani ya mtiririko wako wa kazi, na binadamu hukagua kabla ya mabadiliko yoyote." },
+      "integrations": { "title": "Miunganisho inayonyumbulika", "body": "API na webhooks zilizoandikwa, ili bidhaa ziunganike na mifumo unayoendesha tayari." },
+      "security": { "title": "Uhandisi unaotanguliza usalama", "body": "Ufikiaji wa kiwango cha chini kabisa, mabadiliko yaliyokaguliwa na usimbaji kwa chaguo-msingi, si nyongeza." },
+      "innovation": { "title": "Ubunifu endelevu", "body": "Bidhaa hutoa maboresho kwa ratiba yake, bila kulazimisha uboreshaji wa jukwaa zima." }
+    }
+  },
+  "cases": {
+    "title": "Hadithi za wateja",
+    "lead": "Tafiti za visa huchapishwa tu kwa idhini ya mteja. Maingizo yaliyo hapa chini ni violezo vya muundo.",
+    "challenge": "Changamoto",
+    "solution": "Suluhisho",
+    "outcomes": "Matokeo",
+    "items": [
+      {
+        "customer": "[Jina la mteja], [sekta]",
+        "challenge": "[Eleza tatizo la uendeshaji kwa sentensi moja au mbili.]",
+        "solution": "[Bidhaa zilizotumika na jinsi zilivyounganishwa.]",
+        "outcomes": ["[Matokeo yaliyopimwa kwa kipimo na kipindi]", "[Matokeo yaliyopimwa kwa kipimo na kipindi]"]
+      },
+      {
+        "customer": "[Jina la mteja], [sekta]",
+        "challenge": "[Eleza tatizo la uendeshaji kwa sentensi moja au mbili.]",
+        "solution": "[Bidhaa zilizotumika na jinsi zilivyounganishwa.]",
+        "outcomes": ["[Matokeo yaliyopimwa kwa kipimo na kipindi]", "[Matokeo yaliyopimwa kwa kipimo na kipindi]"]
+      }
+    ]
+  },
+  "finalCta": {
+    "title": "Tujenge hatua inayofuata pamoja.",
+    "lead": "Anza na bidhaa inayotatua tatizo lako la haraka zaidi. Ongeza nyingine shirika lako linapokua.",
+    "explore": "Gundua bidhaa",
+    "consult": "Panga ushauri"
+  },
+  "steps": {
+    "eyebrow": "Kuanza",
+    "ariaLabel": "Hatua za kuanza",
+    "title": "Hatua tatu kutoka kuingia hadi data inayofanya kazi",
+    "one": { "title": "Ingia mara moja", "body": "Akaunti moja hufungua kila bidhaa unayoweza kufikia." },
+    "two": { "title": "Chagua bidhaa", "body": "Fungua ile inayolingana na kazi iliyo mbele yako." },
+    "three": { "title": "Shiriki data", "body": "Wateja, wafanyakazi na mali huhifadhi utambulisho mmoja katika bidhaa zote." }
+  },
+  "productsPage": {
+    "title": "Bidhaa",
+    "lead": "Bidhaa nane, kila moja imejengwa kwa sehemu moja ya biashara. Zinashiriki akaunti moja, modeli moja ya ruhusa na seti moja ya miunganisho.",
+    "filterAll": "Zote",
+    "capabilities": "Uwezo mkuu",
+    "mobile": "Programu ya simu inapatikana"
+  },
+  "productPage": {
+    "overview": "Muhtasari",
+    "features": "Vipengele na uwezo",
+    "screens": "Skrini za bidhaa",
+    "screensNote": "Mfano wa kiolesura. Badilisha na picha halisi za skrini kutoka uzalishaji.",
+    "demo": "Onyesho shirikishi",
+    "demoLead": "Chagua hali moja uone jinsi bidhaa inavyoishughulikia.",
+    "useCases": "Matumizi",
+    "integrations": "Miunganisho",
+    "integrationsLead": "Huunganika kupitia jukwaa la AyanLab na API ya bidhaa.",
+    "security": "Usalama na uzingatiaji",
+    "securityBody": "Ufikiaji kwa majukumu, njia za ukaguzi na hifadhi iliyosimbwa. Vyeti vinatumika kwa jukwaa zima. Thibitisha hali ya sasa kabla ya kushiriki nje.",
+    "pricing": "Bei",
+    "pricingBody": "Bei inategemea idadi ya watumiaji na moduli unazohitaji.",
+    "faq": "Maswali yanayoulizwa mara kwa mara",
+    "ctaTitle": "Ona {{name}} ukitumia data yako mwenyewe.",
+    "ctaBody": "Timu yetu itakuonyesha bidhaa na kujibu maswali kuhusu utekelezaji.",
+    "notFound": "Bidhaa haijapatikana",
+    "notFoundBody": "Bidhaa hii haipo. Rudi kwenye muhtasari wa bidhaa.",
+    "backToProducts": "Bidhaa zote",
+    "demos": ["Siku ya kawaida ndani ya bidhaa", "Kisa maalum ambacho kwa kawaida kinahitaji kazi ya mkono"],
+    "useCaseItems": ["[Matumizi 1]", "[Matumizi 2]", "[Matumizi 3]"],
+    "integrationItems": ["Utambulisho wa jukwaa (SSO)", "REST API", "Webhooks", "Usafirishaji wa ripoti"],
+    "faqItems": [
+      { "q": "Je, inahitaji bidhaa nyingine?", "a": "Hapana. Kila bidhaa hufanya kazi yenyewe. Kuiunganisha kwenye jukwaa huongeza kuingia kwa pamoja na miunganisho ya data." },
+      { "q": "Data inahifadhiwa wapi?", "a": "[Thibitisha mahali data ilipo na maeneo ya uenyeji kabla ya kuchapisha.]" },
+      { "q": "Je, kuna programu ya simu?", "a": "Pale ukurasa wa bidhaa unapotaja programu ya simu, hutumia akaunti hiyo hiyo." }
+    ]
+  },
+  "solutionsPage": {
+    "title": "Suluhisho",
+    "lead": "Mashirika mengi huanza na bidhaa moja na kuongeza nyingine mahitaji yanapokua. Haya ndiyo michanganyiko ya kawaida."
+  },
+  "developersPage": {
+    "title": "Jenga kwenye jukwaa la AyanLab",
+    "lead": "Kila bidhaa hutoa REST API iliyoandikwa. Thibitisha mara moja kupitia jukwaa na utumie tokeni zilezile kwenye bidhaa zote.",
+    "apiTitle": "Marejeo ya API",
+    "apiLead": "Fungua nyaraka shirikishi za Swagger za kila bidhaa.",
+    "quickTitle": "Kuanza haraka",
+    "quick": [
+      { "title": "Pata vitambulisho", "body": "Muombe msimamizi wako kuunda mteja wa API kwenye koni ya jukwaa." },
+      { "title": "Thibitisha", "body": "Omba tokeni kutoka kwenye sehemu ya utambulisho ya jukwaa na uitume kama bearer token." },
+      { "title": "Ita API ya bidhaa", "body": "Tumia marejeo ya API ya bidhaa kusoma au kuandika rekodi." }
+    ],
+    "sdkTitle": "SDK na mifano",
+    "sdkBody": "[SDK rasmi na hazina za mifano zitaorodheshwa hapa zitakapochapishwa.]"
+  },
+  "resourcesPage": {
+    "title": "Rasilimali",
+    "lead": "Nyaraka, masasisho na mwongozo kwa timu zinazoendesha AyanLab.",
+    "items": {
+      "docs": { "title": "Nyaraka", "body": "Miongozo ya usanidi, vitabu vya msimamizi na miongozo ya bidhaa." },
+      "blog": { "title": "Blogu", "body": "Masasisho ya bidhaa, maelezo ya uhandisi na mitazamo ya sekta." },
+      "changelog": { "title": "Orodha ya mabadiliko", "body": "Kilichobadilika katika kila bidhaa, na lini." },
+      "status": { "title": "Hali ya mfumo", "body": "Upatikanaji wa moja kwa moja wa jukwaa na kila bidhaa." }
+    }
+  },
+  "companyPage": {
+    "title": "Kampuni iliyojengwa karibu na mifumo inayodumu",
+    "lead": "AyanLab huendeleza na kuendesha programu za biashara ambazo mashirika hutegemea kila siku. Tunachojali zaidi ni uaminifu, umiliki wazi wa data, na bidhaa zinazofanya kazi kwa miaka mingi.",
+    "missionTitle": "Dhamira",
+    "mission": "Kuipa kila idara ya biashara programu inayofanya kazi yenyewe na pamoja na nyingine.",
+    "valuesTitle": "Kanuni",
+    "values": [
+      { "title": "Uaminifu kwanza", "body": "Tunabuni kwa siku mbaya, si kwa onyesho pekee." },
+      { "title": "Umiliki wazi", "body": "Wateja wanamiliki data yao na wanaweza kuisafirisha wakati wowote." },
+      { "title": "Bidhaa za muda mrefu", "body": "Tunadumisha bidhaa kupitia matoleo mengi, si wakati wa uzinduzi pekee." }
+    ],
+    "leadershipTitle": "Uongozi",
+    "leadershipBody": "[Wasifu wa timu ya uongozi pamoja na picha na majukumu, baada ya idhini.]",
+    "officesTitle": "Ofisi",
+    "officesBody": "[Maeneo ya ofisi na saa za eneo.]",
+    "careersTitle": "Fanya kazi nasi",
+    "careersBody": "Tunaajiri wahandisi, wabunifu na wataalamu wa bidhaa. Nafasi zilizo wazi zitaonekana kwenye ukurasa wa kazi."
+  },
+  "contactPage": {
+    "title": "Zungumza na timu yetu",
+    "lead": "Tuambie unachotaka kusimamia. Tutajibu ndani ya siku moja ya kazi.",
+    "formName": "Jina kamili",
+    "formEmail": "Barua pepe ya kazi",
+    "formCompany": "Kampuni",
+    "formTopic": "Unahitaji nini?",
+    "formMessage": "Maelezo",
+    "topics": {
+      "sales": "Bidhaa na bei",
+      "demo": "Panga onyesho",
+      "support": "Msaada kwa wateja waliopo",
+      "partner": "Ushirikiano"
+    },
+    "submit": "Tuma ujumbe",
+    "sent": "Asante. Tumepokea ujumbe wako na tutajibu ndani ya siku moja ya kazi.",
+    "missingTitle": "Usafirishaji wa barua pepe bado haujaunganishwa.",
+    "missingBody": "Hadi fomu ya mawasiliano iunganishwe na CRM yako, tumia sales@ayanlab.com au anwani ya msaada hapa chini.",
+    "salesTitle": "Mauzo",
+    "salesBody": "Bei, maonyesho na mipango ya utekelezaji.",
+    "supportTitle": "Msaada",
+    "supportBody": "Kwa wateja waliopo. Ingia ili kufungua tiketi.",
+    "officeTitle": "Ofisi",
+    "officeBody": "[Anwani na saa za kazi]"
+  },
+  "notFound": {
+    "title": "Ukurasa haujapatikana",
+    "body": "Ukurasa unaotafuta umehamishwa au haupo.",
+    "action": "Rudi nyumbani"
+  }
+}

@@ -1,0 +1,363 @@
+{
+  "nav": {
+    "products": "产品",
+    "solutions": "解决方案",
+    "industries": "行业",
+    "developers": "开发者",
+    "resources": "资源",
+    "company": "公司",
+    "signIn": "登录",
+    "contactSales": "联系销售",
+    "getStarted": "立即开始",
+    "open": "打开菜单",
+    "close": "关闭菜单",
+    "language": "语言",
+    "allProducts": "全部产品",
+    "menuLabel": "主导航"
+  },
+  "common": {
+    "learnMore": "了解更多",
+    "exploreProduct": "探索产品",
+    "openProduct": "打开",
+    "apiDocs": "API 参考",
+    "skip": "跳到内容",
+    "placeholder": "占位内容",
+    "placeholderNote": "发布前请替换为经过验证的数据。"
+  },
+  "footer": {
+    "tagline": "一家公司，八款产品，一个账户。",
+    "productsCol": "产品",
+    "solutionsCol": "解决方案",
+    "resourcesCol": "资源",
+    "developersCol": "开发者",
+    "companyCol": "公司",
+    "docs": "文档",
+    "apiRef": "API 参考",
+    "blog": "博客",
+    "changelog": "更新日志",
+    "status": "系统状态",
+    "careers": "招聘",
+    "about": "关于我们",
+    "contact": "联系我们",
+    "privacy": "隐私政策",
+    "terms": "服务条款",
+    "social": "社交媒体",
+    "rights": "© AyanLab 版权所有。",
+    "local": "本地开发"
+  },
+  "projects": {
+    "platform": "身份认证与核心服务。所有产品共享同一套部署。",
+    "hrm": "面向企业主和管理者的人力资源管理。",
+    "vault": "安全的文档存储与档案管理。",
+    "pms": "物业与住宿管理。",
+    "crm": "客户关系与销售管道。",
+    "booking": "预订与排程。",
+    "comm": "消息与内部沟通。",
+    "accounting": "记账、开票与财务报告。"
+  },
+  "categories": {
+    "core": "核心平台",
+    "people": "人力资源",
+    "documents": "文档",
+    "operations": "运营",
+    "customers": "客户",
+    "communication": "沟通",
+    "finance": "财务"
+  },
+  "products": {
+    "platform": {
+      "tagline": "身份、访问与共享服务。",
+      "value": "所有 AyanLab 产品使用同一登录方式和同一权限模型。",
+      "cap1": "所有产品统一单点登录",
+      "cap2": "基于角色的访问控制",
+      "cap3": "共享审计日志"
+    },
+    "hrm": {
+      "tagline": "员工档案、请假与薪资录入。",
+      "value": "保持人员数据准确，让管理者清楚掌握团队情况。",
+      "cap1": "员工档案与组织架构",
+      "cap2": "请假与考勤流程",
+      "cap3": "管理者与雇主门户"
+    },
+    "vault": {
+      "tagline": "合同与档案的安全存储。",
+      "value": "敏感文档只需存储一次，并可控制谁能阅读、分享以及保存多久。",
+      "cap1": "加密文档存储",
+      "cap2": "精细的分享权限",
+      "cap3": "保留期限与版本历史"
+    },
+    "pms": {
+      "tagline": "房源、入住率与维护。",
+      "value": "从空置房源到维修请求，在一个地方管理所有物业。",
+      "cap1": "房源与入住率追踪",
+      "cap2": "维修请求",
+      "cap3": "物业报表"
+    },
+    "crm": {
+      "tagline": "联系人、商机与跟进。",
+      "value": "让销售团队清楚掌握每一段客户关系的真实情况。",
+      "cap1": "联系人与客户账户记录",
+      "cap2": "商机管道与阶段",
+      "cap3": "活动与跟进追踪"
+    },
+    "booking": {
+      "tagline": "跨渠道预订。",
+      "value": "确认、修改和取消预订，同时避免同一资源被重复预订。",
+      "cap1": "可用性与容量规则",
+      "cap2": "确认与提醒",
+      "cap3": "预订日历"
+    },
+    "comm": {
+      "tagline": "消息、通知与会话。",
+      "value": "把正确的消息发给正确的人，并将历史记录集中保存。",
+      "cap1": "团队与私信消息",
+      "cap2": "公告与通知",
+      "cap3": "消息历史与搜索"
+    },
+    "accounting": {
+      "tagline": "总账、发票与报表。",
+      "value": "通过已核对的账户和清晰的财务报表，更快完成结账。",
+      "cap1": "总账与日记账",
+      "cap2": "开票与应收账款",
+      "cap3": "财务报表"
+    }
+  },
+  "hero": {
+    "eyebrow": "所有产品共用一个平台",
+    "title": "八套业务系统，一个账户，数据彼此一致。",
+    "lead": "AyanLab 开发并运营用于管理人事、物业、客户、预订、沟通和资金的软件。每款产品都能独立使用，同时共享身份、权限和数据。",
+    "ctaExplore": "探索我们的产品",
+    "ctaSales": "联系销售",
+    "diagramLabel": "AyanLab 生态：产品通过平台相互连接",
+    "stats": {
+      "products": "产品",
+      "signIn": "所有产品统一登录",
+      "languages": "界面语言"
+    }
+  },
+  "trust": {
+    "title": "为无法承受停机或存疑的团队而设计",
+    "customers": "客户",
+    "partners": "合作伙伴",
+    "certifications": "安全与合规",
+    "recognition": "行业认可",
+    "metrics": "业务成果",
+    "customersBody": "[客户标识。仅在获得书面许可后添加真实客户名称。]",
+    "partnersBody": "[技术合作伙伴与经销商。]",
+    "certsBody": "[例如 ISO/IEC 27001 或 SOC 2 等认证。仅列出经过审计的认证。]",
+    "recognitionBody": "[分析机构报道与奖项，注明来源和年份。]",
+    "metricsBody": "[指标数值] [指标名称]",
+    "metricOne": "[数量] 款产品正在生产环境中运行",
+    "metricTwo": "[数量] 家机构使用该平台",
+    "metricThree": "过去 12 个月可用性 [百分比]"
+  },
+  "ecosystem": {
+    "title": "八款产品，底层是同一个平台。",
+    "lead": "可以单独使用一款产品，也可以组合使用多款。每款产品都有自己的工作流程，并通过平台登录、共享数据。"
+  },
+  "capabilities": {
+    "title": "所有产品共享的能力",
+    "lead": "共享服务意味着新产品上线时，身份、安全、报表和集成已经就绪。",
+    "ai": { "title": "AI 与自动化", "body": "自动处理重复步骤，起草文字并标记异常，每项操作均由人确认。" },
+    "api": { "title": "API 集成", "body": "每款产品都提供完整的 API 文档。可连接您的 ERP、数据仓库或内部工具。" },
+    "data": { "title": "数据智能", "body": "客户、员工、房源等实体在各产品之间保持统一的身份标识。" },
+    "workflow": { "title": "工作流编排", "body": "审批、交接和提醒可在产品之间自动运行，无需手动复制。" },
+    "security": { "title": "企业级安全", "body": "默认提供基于角色的访问控制、审计日志以及静态和传输加密。" },
+    "scale": { "title": "可扩展性", "body": "各项服务独立扩展，预订旺季不会拖慢会计系统。" },
+    "analytics": { "title": "分析与报告", "body": "跨产品的标准报表，并可导出到财务团队已在使用的工具。" }
+  },
+  "industries": {
+    "title": "按行业划分的解决方案",
+    "lead": "选择一个行业，了解团队如何组合使用这些产品。",
+    "items": {
+      "finance": {
+        "title": "金融服务",
+        "body": "受控的记录、清晰的审计轨迹，以及经得起审查的报表。",
+        "uses": ["跨实体核对账簿", "按保留规则管理客户文件", "跟踪客户经理的销售管道"]
+      },
+      "retail": {
+        "title": "零售与电子商务",
+        "body": "从首次接触到复购，客户记录与预订集中在同一视图中。",
+        "uses": ["将 CRM 记录与订单历史关联", "安排门店预约", "从一处发送交易类消息"]
+      },
+      "healthcare": {
+        "title": "医疗健康",
+        "body": "为受监管的医疗环境提供排程、员工档案和安全的文档处理。",
+        "uses": ["预约与改期", "管理员工休假与排班", "在访问控制下保存记录"]
+      },
+      "telecom": {
+        "title": "电信",
+        "body": "将现场与支持运营与客户及计费记录协调起来。",
+        "uses": ["跟踪客户账户与服务请求", "通过预订协调现场团队", "在会计中核对账单"]
+      },
+      "technology": {
+        "title": "科技",
+        "body": "对开发者友好的 API 和身份体系，可融入现有工程技术栈。",
+        "uses": ["内部工具统一单点登录", "同步人事与会计记录", "自动化新员工入职流程"]
+      },
+      "operations": {
+        "title": "企业运营",
+        "body": "为多地点组织协调设施、物业与人员。",
+        "uses": ["跟踪房源与维修请求", "向每个站点发布公告", "跨物业组合报告入住情况"]
+      }
+    }
+  },
+  "why": {
+    "title": "企业为何选择 AyanLab",
+    "items": {
+      "unified": { "title": "统一的产品生态", "body": "一个账户、一套权限模型，并能在一处看到每个团队的工作进展。" },
+      "architecture": { "title": "企业级架构", "body": "各产品拥有独立的服务与数据库，可按产品扩展，部署过程可预期。" },
+      "ai": { "title": "AI 驱动的能力", "body": "在现有工作流程中提供辅助，任何变更之前都需要人工审核。" },
+      "integrations": { "title": "灵活的集成", "body": "提供文档完备的 API 和 Webhook，让产品与您已在使用的系统相连。" },
+      "security": { "title": "安全优先的工程", "body": "最小权限访问、可审计的变更，默认启用加密，而不是事后附加。" },
+      "innovation": { "title": "持续创新", "body": "各产品按自己的节奏发布改进，无需强制整个平台统一升级。" }
+    }
+  },
+  "cases": {
+    "title": "客户故事",
+    "lead": "案例研究仅在客户同意后发布。以下条目为结构占位内容。",
+    "challenge": "挑战",
+    "solution": "解决方案",
+    "outcomes": "成果",
+    "items": [
+      {
+        "customer": "[客户名称]，[行业]",
+        "challenge": "[用一两句话描述运营问题。]",
+        "solution": "[所用产品及其连接方式。]",
+        "outcomes": ["[附单位与周期的量化结果]", "[附单位与周期的量化结果]"]
+      },
+      {
+        "customer": "[客户名称]，[行业]",
+        "challenge": "[用一两句话描述运营问题。]",
+        "solution": "[所用产品及其连接方式。]",
+        "outcomes": ["[附单位与周期的量化结果]", "[附单位与周期的量化结果]"]
+      }
+    ]
+  },
+  "finalCta": {
+    "title": "与我们一起，打造下一步。",
+    "lead": "从解决您最紧迫问题的产品开始，随着组织成长再添加其他产品。",
+    "explore": "探索产品",
+    "consult": "预约咨询"
+  },
+  "steps": {
+    "eyebrow": "快速开始",
+    "ariaLabel": "快速开始步骤",
+    "title": "从登录到可用数据，三步完成",
+    "one": { "title": "一次登录", "body": "一个账户即可打开您有权限访问的所有产品。" },
+    "two": { "title": "选择产品", "body": "打开与您当前工作相匹配的产品。" },
+    "three": { "title": "共享数据", "body": "客户、员工和房源在各产品之间保持统一的身份标识。" }
+  },
+  "productsPage": {
+    "title": "产品",
+    "lead": "八款产品，各自服务于业务的一个环节。它们共用一个账户、一套权限模型和同一组集成。",
+    "filterAll": "全部",
+    "capabilities": "核心能力",
+    "mobile": "提供移动应用"
+  },
+  "productPage": {
+    "overview": "概览",
+    "features": "功能与能力",
+    "screens": "产品界面",
+    "screensNote": "界面示意图。请替换为正式环境的截图。",
+    "demo": "互动演示",
+    "demoLead": "选择一个场景，了解产品如何处理它。",
+    "useCases": "使用场景",
+    "integrations": "集成",
+    "integrationsLead": "通过 AyanLab 平台和产品 API 连接。",
+    "security": "安全与合规",
+    "securityBody": "基于角色的访问控制、审计日志和加密存储。认证适用于整个平台。对外分享前请确认当前状态。",
+    "pricing": "价格",
+    "pricingBody": "价格取决于用户数量以及您需要的模块。",
+    "faq": "常见问题",
+    "ctaTitle": "用您自己的数据体验 {{name}}。",
+    "ctaBody": "我们的团队将带您了解产品，并解答有关部署的问题。",
+    "notFound": "未找到该产品",
+    "notFoundBody": "该产品不存在。请返回产品总览。",
+    "backToProducts": "全部产品",
+    "demos": ["产品中的普通一天", "通常需要人工处理的边缘情况"],
+    "useCaseItems": ["[使用场景 1]", "[使用场景 2]", "[使用场景 3]"],
+    "integrationItems": ["平台身份（SSO）", "REST API", "Webhook", "报表导出"],
+    "faqItems": [
+      { "q": "是否需要其他产品才能使用？", "a": "不需要。每款产品都可以独立使用。连接平台后会增加统一登录和数据关联。" },
+      { "q": "数据存储在哪里？", "a": "[发布前请确认数据驻留地和托管区域。]" },
+      { "q": "是否有移动应用？", "a": "产品页面列出移动应用的产品，使用同一账户登录。" }
+    ]
+  },
+  "solutionsPage": {
+    "title": "解决方案",
+    "lead": "大多数组织从一款产品开始，随着需求增长再逐步添加其他产品。以下是常见组合。"
+  },
+  "developersPage": {
+    "title": "基于 AyanLab 平台构建",
+    "lead": "每款产品都提供完整的 REST API。通过平台登录一次，即可在各产品之间使用同一令牌。",
+    "apiTitle": "API 参考",
+    "apiLead": "打开每款产品的交互式 Swagger 文档。",
+    "quickTitle": "快速入门",
+    "quick": [
+      { "title": "获取凭据", "body": "请管理员在平台控制台中为您创建 API 客户端。" },
+      { "title": "完成认证", "body": "从平台身份端点请求令牌，并以 Bearer 令牌形式发送。" },
+      { "title": "调用产品 API", "body": "使用产品的 API 参考读取或写入记录。" }
+    ],
+    "sdkTitle": "SDK 与示例",
+    "sdkBody": "[官方 SDK 与示例仓库发布后将列在此处。]"
+  },
+  "resourcesPage": {
+    "title": "资源",
+    "lead": "为运行 AyanLab 的团队提供文档、更新与指导。",
+    "items": {
+      "docs": { "title": "文档", "body": "部署指南、管理员手册和产品使用手册。" },
+      "blog": { "title": "博客", "body": "产品更新、工程笔记和行业观点。" },
+      "changelog": { "title": "更新日志", "body": "每款产品改了什么，以及何时改的。" },
+      "status": { "title": "系统状态", "body": "平台及各产品的实时可用性。" }
+    }
+  },
+  "companyPage": {
+    "title": "一家围绕长期运行系统而生的公司",
+    "lead": "AyanLab 开发并运营企业每天都在依赖的业务软件。我们最重视可靠性、清晰的数据归属，以及能持续运行数年的产品。",
+    "missionTitle": "使命",
+    "mission": "让每个业务部门都拥有既能独立运行、又能协同工作的软件。",
+    "valuesTitle": "原则",
+    "values": [
+      { "title": "可靠性优先", "body": "我们为糟糕的那一天设计，而不只是为演示设计。" },
+      { "title": "清晰的归属", "body": "客户拥有自己的数据，并可随时导出。" },
+      { "title": "长期产品", "body": "我们在多个版本中持续维护产品，而不只关注发布那一刻。" }
+    ],
+    "leadershipTitle": "管理团队",
+    "leadershipBody": "[获批后将列出管理团队成员的照片与职务。]",
+    "officesTitle": "办公地点",
+    "officesBody": "[办公地点与时区。]",
+    "careersTitle": "加入我们",
+    "careersBody": "我们招聘工程师、设计师和产品专家。开放职位会发布在招聘页面。"
+  },
+  "contactPage": {
+    "title": "联系我们的团队",
+    "lead": "告诉我们您想管理什么。我们会在一个工作日内回复。",
+    "formName": "姓名",
+    "formEmail": "工作邮箱",
+    "formCompany": "公司",
+    "formTopic": "您需要什么？",
+    "formMessage": "详细信息",
+    "topics": {
+      "sales": "产品与价格",
+      "demo": "预约演示",
+      "support": "现有客户支持",
+      "partner": "合作伙伴关系"
+    },
+    "submit": "发送消息",
+    "sent": "谢谢。我们已收到您的消息，将在一个工作日内回复。",
+    "missingTitle": "邮件发送功能尚未接入。",
+    "missingBody": "在联系表单接入您的 CRM 之前，请使用 sales@ayanlab.com 或下方的支持邮箱。",
+    "salesTitle": "销售",
+    "salesBody": "价格、演示和上线规划。",
+    "supportTitle": "支持",
+    "supportBody": "面向现有客户。请登录后提交工单。",
+    "officeTitle": "办公室",
+    "officeBody": "[地址与营业时间]"
+  },
+  "notFound": {
+    "title": "页面未找到",
+    "body": "您查找的页面已被移动或不存在。",
+    "action": "返回首页"
+  }
+}

@@ -5,7 +5,7 @@
 #   ./run-local.sh [.env.local|.env.remote|.env.prod] [target ...]
 #   ./run-local.sh local backend          # shorthand
 #   ./run-local.sh --env-file ../.env.remote vault
-#   ./run-local.sh                        → menu (default: .env.local)
+#   ./run-local.sh                        → menu (default: .env.remote)
 #   ./run-local.sh backend                → platform JVM
 #   ./run-local.sh ui                     → React admin UI
 #   ./run-local.sh vault                  → delegate to ayanlab-vault/run-local.sh
@@ -61,7 +61,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 if [[ -z "${ENV_FILE:-}" ]]; then
-  export ENV="${ENV:-local}"
+  export ENV="${ENV:-remote}"
   ENV_FILE="${ROOT}/$(resolve_env_file)"
   export ENV_FILE
 fi
