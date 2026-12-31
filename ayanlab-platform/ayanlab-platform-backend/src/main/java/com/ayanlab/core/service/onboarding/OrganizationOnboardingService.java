@@ -22,7 +22,12 @@ import com.ayanlab.core.repository.CloudFileRepository;
 import com.ayanlab.core.repository.OrganizationMembershipRepository;
 import com.ayanlab.core.repository.OrganizationRepository;
 import com.ayanlab.core.repository.OrganizationVerificationEventRepository;
+import com.ayanlab.core.entity.ProfileRole;
 import com.ayanlab.core.repository.OrganizationUserRepository;
+import com.ayanlab.core.repository.ProfileRoleRepository;
+import com.ayanlab.core.repository.RoleRepository;
+import com.ayanlab.core.subscription.SubscriptionProperties;
+import com.ayanlab.core.util.IdGenerator;
 import com.ayanlab.core.repository.OrganizationVerificationRepository;
 import com.ayanlab.core.repository.UserProfileRepository;
 import com.ayanlab.core.subscription.SubscriptionEntitlementService;
@@ -58,6 +63,8 @@ public class OrganizationOnboardingService {
     private final CloudFileRepository files;
     private final OrganizationUserRepository organizationUsers;
     private final SubscriptionEntitlementService entitlements;
+    private final RoleRepository roleRepository;
+    private final ProfileRoleRepository profileRoles;
 
     /** A user creates an organisation. The organisation stays unapproved until a platform approver decides. */
     @Transactional
@@ -79,6 +86,9 @@ public class OrganizationOnboardingService {
         var m = newMembership(userId, org.getId(), appId, MembershipStatus.ACTIVE, MembershipRole.ORGANIZATION_ADMIN, null);
         memberships.save(m);
         attachProfiles(userId, appId, org.getId());
+        if (appId != null) {
+            grantOrgAdminRole(userId, appId);
+        }
         // A new organisation starts its trial on the app it was created from.
         if (appId != null) {
             entitlements.ensureTrial(org.getId(), appId);
@@ -389,6 +399,24 @@ public class OrganizationOnboardingService {
     }
 
     /** Attaches the organisation to the user's profile for the given app, so the access gate applies to it. */
+    /** The creator of an organisation gets the app's ORG ADMIN role on each of their profiles for that app. */
+    private void grantOrgAdminRole(UUID userId, UUID appId) {
+        roleRepository.findFirstByAppIdAndCodeAndOrganizationIdIsNull(appId, SubscriptionProperties.ORG_ADMIN_ROLE)
+                .ifPresent(role -> {
+                    for (UserProfile p : profiles.findByUserIdAndIsActiveTrueOrderByCreatedAtDesc(userId)) {
+                        if (!appId.equals(p.getAppId())) continue;
+                        if (profileRoles.existsByProfileIdAndRoleId(p.getId(), role.getId())) continue;
+                        var pr = ProfileRole.builder()
+                                .profileId(p.getId())
+                                .roleId(role.getId())
+                                .grantedAt(Instant.now())
+                                .build();
+                        IdGenerator.assignIfAbsent(pr);
+                        profileRoles.save(pr);
+                    }
+                });
+    }
+
     private void attachProfiles(UUID userId, UUID appId, UUID orgId) {
         for (UserProfile p : profiles.findByUserIdAndIsActiveTrueOrderByCreatedAtDesc(userId)) {
             if (appId != null && !appId.equals(p.getAppId())) continue;

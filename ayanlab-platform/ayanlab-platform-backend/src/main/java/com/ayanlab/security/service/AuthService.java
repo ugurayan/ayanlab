@@ -1,6 +1,5 @@
 package com.ayanlab.security.service;
 
-import com.ayanlab.core.service.onboarding.OrganizationOnboardingService;
 import com.ayanlab.core.subscription.SubscriptionProperties;
 import com.ayanlab.core.authz.cache.ProfileAuthzCacheService;
 import com.ayanlab.core.dto.CoreContext;
@@ -89,7 +88,6 @@ public class AuthService {
     private final ILoginHistoryService loginHistoryService;
     private final IIpLogService ipLogService;
     private final DeviceSessionPort deviceSessionPort;
-    private final OrganizationOnboardingService onboarding;
     private final SubscriptionProperties subscriptionProperties;
 
     @Transactional
@@ -162,7 +160,6 @@ public class AuthService {
         profile.setIsApproved(false);
         profile = profileService.create(profile, context);
         attachDefaultRoleForSignup(profile.getId(), appId, req.profileType());
-        profile = attachPersonalOrganizationForSignup(user, profile, appId);
 
         boolean sendEmail = Boolean.TRUE.equals(req.sendEmail());
         boolean sendSms = Boolean.TRUE.equals(req.sendSms());
@@ -888,38 +885,6 @@ public class AuthService {
      * @createdDate 2026-11-14
      * @updateDate 2026-12-12
      */
-    /**
-     * For apps listed in ayanlab.subscription.personal-org-apps, a new user gets a personal organisation on
-     * sign-up. The user becomes its ORG_ADMIN and the organisation starts its trial on this app. Other apps keep
-     * the shared DEMO_ORG behaviour at login.
-     */
-    private UserProfile attachPersonalOrganizationForSignup(User user, UserProfile profile, UUID appId) {
-        String appKey = appRepository.findById(appId).map(App::getCode).orElse(null);
-        if (appKey == null || profile.getOrganizationId() != null
-                || !subscriptionProperties.personalOrgApps().contains(appKey.toLowerCase())) {
-            return profile;
-        }
-        String name = ((user.getFirstName() == null ? "" : user.getFirstName()) + " "
-                + (user.getLastName() == null ? "" : user.getLastName())).trim();
-        name = (name.isEmpty() ? "My" : name) + " workspace";
-        String code = "PERSONAL-" + user.getId().toString().substring(0, 8).toUpperCase();
-        onboarding.createOrganization(user.getId(), appId, name, code, null);
-        attachRoleToProfile(profile.getId(), appId, SubscriptionProperties.PERSONAL_ORG_ADMIN_ROLE);
-        return userProfileRepository.findById(profile.getId()).orElse(profile);
-    }
-
-    private void attachRoleToProfile(UUID profileId, UUID appId, String roleCode) {
-        roleRepository.findFirstByAppIdAndCodeAndOrganizationIdIsNull(appId, roleCode).ifPresentOrElse(role -> {
-            ProfileRole pr = ProfileRole.builder()
-                    .profileId(profileId)
-                    .roleId(role.getId())
-                    .grantedAt(Instant.now())
-                    .build();
-            IdGenerator.assignIfAbsent(pr);
-            profileRoleRepository.save(pr);
-        }, () -> log.warn("[register] role {} not found for appId={}", roleCode, appId));
-    }
-
     private void attachDefaultRoleForSignup(UUID profileId, UUID appId, String profileType) {
         if (profileId == null || appId == null) return;
         String roleCode = "WORKER";
@@ -1014,6 +979,11 @@ public class AuthService {
      */
     private void ensureOrganizationForLogin(UserProfile profile, UUID appId) {
         if (profile.getOrganizationId() != null) {
+            return;
+        }
+        // Apps with an organisation step at sign-up: the user picks or requests an organisation there.
+        String appKey = appRepository.findById(appId).map(App::getCode).orElse("");
+        if (subscriptionProperties.orgChoiceApps().contains(appKey.toLowerCase())) {
             return;
         }
         Optional<Organization> demoOrg = organizationRepository.findFirstByCode("DEMO_ORG");

@@ -54,6 +54,8 @@ class OrganizationOnboardingServiceTest {
     private final UUID platformAdmin = UUID.randomUUID();
     private OrganizationOnboardingService service;
     private com.ayanlab.core.subscription.SubscriptionEntitlementService entitlements;
+    private com.ayanlab.core.repository.RoleRepository roleRepo;
+    private com.ayanlab.core.repository.ProfileRoleRepository profileRoleRepo;
     private OrganizationRepository orgRepo;
     private com.ayanlab.core.repository.OrganizationUserRepository orgUserRepo;
 
@@ -115,7 +117,9 @@ class OrganizationOnboardingServiceTest {
                 .filter(f -> f.getEntityId().equals(i.getArgument(1))).toList());
 
         entitlements = mock(com.ayanlab.core.subscription.SubscriptionEntitlementService.class);
-        service = new OrganizationOnboardingService(orgRepo, memberRepo, verRepo, eventRepo, profileRepo, fileRepo, orgUserRepo, entitlements);
+        roleRepo = mock(com.ayanlab.core.repository.RoleRepository.class);
+        profileRoleRepo = mock(com.ayanlab.core.repository.ProfileRoleRepository.class);
+        service = new OrganizationOnboardingService(orgRepo, memberRepo, verRepo, eventRepo, profileRepo, fileRepo, orgUserRepo, entitlements, roleRepo, profileRoleRepo);
         // Adding users is allowed by default; individual tests override this to check the subscription gate.
         when(entitlements.resolve(any(), any()))
                 .thenReturn(new com.ayanlab.core.subscription.SubscriptionEntitlementService.Entitlement("ACTIVE", true, null, null));
@@ -130,6 +134,16 @@ class OrganizationOnboardingServiceTest {
         p.setAppId(app);
         p.setTenancy(ProfileTenancyEnum.PERSONAL);
         profileStore.add(p);
+    }
+
+    @Test
+    void creatingOrganizationGivesTheCreatorTheOrgAdminRole() {
+        var role = new com.ayanlab.core.entity.Role();
+        role.setId(UUID.randomUUID());
+        when(roleRepo.findFirstByAppIdAndCodeAndOrganizationIdIsNull(app, "ORG_ADMIN")).thenReturn(java.util.Optional.of(role));
+        createOrg();
+        verify(profileRoleRepo).save(org.mockito.ArgumentMatchers.argThat(pr ->
+                pr.getRoleId().equals(role.getId())));
     }
 
     @Test

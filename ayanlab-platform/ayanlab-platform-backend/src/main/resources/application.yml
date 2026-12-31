@@ -64,8 +64,8 @@ ayanlab:
     trial-days: {}
     # Organisations created before this instant get an unlimited LEGACY subscription once, at startup.
     legacy-cutoff: ${SUBSCRIPTION_LEGACY_CUTOFF:2027-01-01T00:00:00Z}
-    # Apps where a new sign-up gets its own organisation (ORG_ADMIN + trial) instead of the shared DEMO_ORG.
-    personal-org-apps: ${SUBSCRIPTION_PERSONAL_ORG_APPS:crm}
+    # Apps whose sign-up wizard asks for an organisation (create one or request to join) instead of the shared DEMO_ORG.
+    org-choice-apps: ${SUBSCRIPTION_ORG_CHOICE_APPS:crm}
 
 postgis:
   host: ${POSTGIS_HOST:localhost}
