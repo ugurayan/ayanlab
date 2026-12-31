@@ -6,6 +6,7 @@ import com.ayanlab.core.enums.ClientTypeEnum;
 import com.ayanlab.core.dto.EffectiveAuthorization;
 import com.ayanlab.core.entity.*;
 import com.ayanlab.core.provider.ResourceScopeClaims;
+import com.ayanlab.core.subscription.SubscriptionEntitlementService;
 import com.ayanlab.security.authz.AuthzVersionChecker;
 import io.jsonwebtoken.*;
 import com.ayanlab.security.util.JwtSigningKeys;
@@ -39,6 +40,7 @@ public class JwtService {
 
     private final JwtConfig jwtConfig;
     private final com.ayanlab.security.service.JwtTokenParser jwtTokenParser;
+    private final SubscriptionEntitlementService entitlements;
 
     public String generateAccessToken(User user, CoreContext context,
                                       Set<Role> roles, Set<Permission> permissions) {
@@ -88,6 +90,8 @@ public class JwtService {
                                     Set<String> roleCodes, Set<String> permissionCodes, Set<String> policyGroupCodes,
                                     Map<String, Object> extraClaims) {
         Map<String, Object> claims = new HashMap<>(extraClaims);
+        // Subscription access for this org and app (entStatus, entEndsAt). Apps read it from the token.
+        claims.putAll(entitlements.tokenClaims(context.getOrgId(), context.getAppId()));
         claims.put("aid", context.getAppId() != null ? context.getAppId().toString() : null);
         claims.put("uid", user.getId().toString());
         claims.put("pid", context.getProfileId() != null ? context.getProfileId().toString() : null);

@@ -16,4 +16,6 @@ import java.util.UUID;
 @Repository
 public interface OrganizationSubscriptionRepository extends JpaRepository<OrganizationSubscription, UUID> {
     List<OrganizationSubscription> findByOrganizationIdOrderByStartedAtDesc(UUID organizationId);
+
+    List<OrganizationSubscription> findByOrganizationIdAndAppIdOrderByStartedAtDesc(UUID organizationId, UUID appId);
 }

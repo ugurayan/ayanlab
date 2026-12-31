@@ -2,6 +2,9 @@ package com.ayanlab.security.filter;
 
 import com.ayanlab.core.constant.ApiClientHeaders;
 import com.ayanlab.core.session.DeviceSessionPort;
+import com.ayanlab.core.subscription.EntitlementClaims;
+import org.springframework.beans.factory.annotation.Value;
+import java.time.Instant;
 import com.ayanlab.security.service.JwtTokenParser;
 import com.ayanlab.core.provider.AppSecurityContext;
 import com.ayanlab.core.provider.ResourceScopeClaims;
@@ -45,6 +48,13 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private final ObjectProvider<AuthzVersionChecker> authzVersionChecker;
     private final ObjectProvider<DeviceSessionPort> deviceSessionPort;
 
+    /**
+     * Comma-separated app codes whose backend refuses requests when the organisation has no active
+     * subscription (see EntitlementClaims). Empty by default, so nothing is enforced until an app opts in.
+     */
+    @Value("${ayanlab.subscription.enforced-apps:}")
+    private String enforcedAppsRaw;
+
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response,
                                      FilterChain chain) throws ServletException, IOException {
@@ -86,6 +96,12 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 && !versionChecker.isCurrent(appKey, UUID.fromString(profileId), claims.get(AuthzVersionChecker.CLAIM, String.class))) {
             response.setHeader(AuthzVersionChecker.STALE_HEADER, "true");
             chain.doFilter(request, response);
+            return;
+        }
+
+        if (orgId != null && enforces(appKey) && !isPlatformPath(request.getRequestURI())
+                && !subscriptionAllows(claims)) {
+            writeSubscriptionRequired(response, claims);
             return;
         }
 
@@ -173,6 +189,47 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             }
         }
         return false;
+    }
+
+    /** True when this app's backend enforces subscriptions (ayanlab.subscription.enforced-apps). */
+    private boolean enforces(String appKey) {
+        if (appKey == null || enforcedAppsRaw == null || enforcedAppsRaw.isBlank()) {
+            return false;
+        }
+        for (String code : enforcedAppsRaw.split(",")) {
+            if (appKey.equalsIgnoreCase(code.trim())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Platform endpoints (billing, profile, subscription pages) stay open so an expired user can still pay. */
+    private static boolean isPlatformPath(String path) {
+        return path != null && path.startsWith("/core/");
+    }
+
+    /**
+     * Old tokens have no entitlement claims. They are let through until they expire, and a refresh issues
+     * claims. A token that has claims is checked against its status and end time.
+     */
+    private static boolean subscriptionAllows(Claims claims) {
+        String status = claims.get(EntitlementClaims.STATUS, String.class);
+        if (status == null) {
+            return true;
+        }
+        Instant endsAt = EntitlementClaims.parseEndsAt(claims.get(EntitlementClaims.ENDS_AT));
+        return EntitlementClaims.allows(status, endsAt, Instant.now());
+    }
+
+    private static void writeSubscriptionRequired(HttpServletResponse response, Claims claims) throws IOException {
+        String status = claims.get(EntitlementClaims.STATUS, String.class);
+        response.setStatus(HttpServletResponse.SC_PAYMENT_REQUIRED);
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
+        response.getWriter().write("{\"success\":false,\"code\":\"" + EntitlementClaims.REQUIRED_CODE
+                + "\",\"message\":\"Subscription required\",\"data\":{\"status\":\""
+                + (status == null ? "NONE" : status) + "\"}}");
     }
 
     private static String firstNonBlank(String... values) {

@@ -25,6 +25,7 @@ import com.ayanlab.core.repository.OrganizationVerificationEventRepository;
 import com.ayanlab.core.repository.OrganizationUserRepository;
 import com.ayanlab.core.repository.OrganizationVerificationRepository;
 import com.ayanlab.core.repository.UserProfileRepository;
+import com.ayanlab.core.subscription.SubscriptionEntitlementService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -56,6 +57,7 @@ public class OrganizationOnboardingService {
     private final UserProfileRepository profiles;
     private final CloudFileRepository files;
     private final OrganizationUserRepository organizationUsers;
+    private final SubscriptionEntitlementService entitlements;
 
     /** A user creates an organisation. The organisation stays unapproved until a platform approver decides. */
     @Transactional
@@ -77,6 +79,10 @@ public class OrganizationOnboardingService {
         var m = newMembership(userId, org.getId(), appId, MembershipStatus.ACTIVE, MembershipRole.ORGANIZATION_ADMIN, null);
         memberships.save(m);
         attachProfiles(userId, appId, org.getId());
+        // A new organisation starts its trial on the app it was created from.
+        if (appId != null) {
+            entitlements.ensureTrial(org.getId(), appId);
+        }
         return org;
     }
 

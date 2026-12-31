@@ -35,6 +35,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 class OrganizationOnboardingServiceTest {
@@ -51,6 +52,7 @@ class OrganizationOnboardingServiceTest {
     private final UUID user = UUID.randomUUID();
     private final UUID platformAdmin = UUID.randomUUID();
     private OrganizationOnboardingService service;
+    private com.ayanlab.core.subscription.SubscriptionEntitlementService entitlements;
     private OrganizationRepository orgRepo;
     private com.ayanlab.core.repository.OrganizationUserRepository orgUserRepo;
 
@@ -111,7 +113,8 @@ class OrganizationOnboardingServiceTest {
         when(fileRepo.findByEntityTypeAndEntityIdAndIsActiveTrue(any(), any())).thenAnswer(i -> fileStore.stream()
                 .filter(f -> f.getEntityId().equals(i.getArgument(1))).toList());
 
-        service = new OrganizationOnboardingService(orgRepo, memberRepo, verRepo, eventRepo, profileRepo, fileRepo, orgUserRepo);
+        entitlements = mock(com.ayanlab.core.subscription.SubscriptionEntitlementService.class);
+        service = new OrganizationOnboardingService(orgRepo, memberRepo, verRepo, eventRepo, profileRepo, fileRepo, orgUserRepo, entitlements);
         addProfile(user);
         addProfile(admin);
     }
@@ -123,6 +126,12 @@ class OrganizationOnboardingServiceTest {
         p.setAppId(app);
         p.setTenancy(ProfileTenancyEnum.PERSONAL);
         profileStore.add(p);
+    }
+
+    @Test
+    void creatingOrganizationStartsTrialOnTheAppItWasCreatedFrom() {
+        var org = createOrg();
+        verify(entitlements).ensureTrial(org.getId(), app);
     }
 
     private Organization createOrg() {

@@ -57,6 +57,14 @@ spring:
       - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
       - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
 
+ayanlab:
+  subscription:
+    # Trial length for every app, in days. Override one app with trial-days.<appCode>.
+    default-trial-days: ${SUBSCRIPTION_DEFAULT_TRIAL_DAYS:3}
+    trial-days: {}
+    # Organisations created before this instant get an unlimited LEGACY subscription once, at startup.
+    legacy-cutoff: ${SUBSCRIPTION_LEGACY_CUTOFF:2027-01-01T00:00:00Z}
+
 postgis:
   host: ${POSTGIS_HOST:localhost}
   port: ${POSTGIS_PORT:5432}
