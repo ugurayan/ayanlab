@@ -2,6 +2,7 @@
   "app.name": "AyanLab CRM",
   "app.region": "ABD pazarı",
   "common.loading": "Yükleniyor…",
+  "common.accessDenied": "Erişim engellendi",
   "common.save": "Kaydet",
   "common.saving": "Kaydediliyor…",
   "common.cancel": "İptal",

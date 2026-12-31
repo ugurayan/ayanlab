@@ -2,6 +2,7 @@
   "app.name": "AyanLab CRM",
   "app.region": "US market",
   "common.loading": "Loading…",
+  "common.accessDenied": "Access denied",
   "common.save": "Save",
   "common.saving": "Saving…",
   "common.cancel": "Cancel",

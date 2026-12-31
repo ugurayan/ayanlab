@@ -1,5 +1,6 @@
 import { AccountNotice } from "./components/AccountNotice";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useToast } from "@astryxdesign/core/Toast";
 import { api, loadSession, saveSession, SESSION_EXPIRED_EVENT } from "./api";
 import type { Session } from "./types";
 import { useT } from "./i18n/locale";
@@ -38,6 +39,8 @@ export default function App() {
   const [session, setSession] = useState<Session | null>(() => loadSession());
   const [page, setPage] = useState<PageKey>(() => pageFromPath(window.location.pathname));
   const [navOpen, setNavOpen] = useState(false);
+  const showToast = useToast();
+  const deniedPageShown = useRef<PageKey | null>(null);
 
   // A rejected token ends the session here, so the user lands on sign-in instead of a wall of permission errors.
   useEffect(() => {
@@ -67,6 +70,20 @@ export default function App() {
 
   // Chat alert: plays a sound for new messages only while the member's status is Available.
   useChatSound(session);
+
+  // A page the user cannot read shows a short top notice, then it disappears on its own.
+  useEffect(() => {
+    if (!session) return;
+    const perm = ALL_ITEMS.find((item) => item.key === page)?.read;
+    const denied = !!perm && !session.permissions.includes(perm);
+    if (!denied) {
+      deniedPageShown.current = null;
+      return;
+    }
+    if (deniedPageShown.current === page) return;
+    deniedPageShown.current = page;
+    showToast({ body: t("common.accessDenied"), type: "error", isAutoHide: true, autoHideDuration: 4000 });
+  }, [page, session, showToast, t]);
 
   if (!session) return <Auth onLogin={setSession} />;
 
@@ -101,7 +118,7 @@ export default function App() {
           fontSize: 14,
         }}
       >
-        Required permission: [{readPerm}]
+        {t("common.accessDenied")}
       </div>
     );
   } else switch (page) {
