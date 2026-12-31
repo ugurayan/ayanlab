@@ -8,6 +8,8 @@ export ENV="${ENV:-local}"
 source "$ROOT/scripts/lib/resolve-env-file.sh"
 # shellcheck source=scripts/lib/mvn-install-libs.sh
 source "$ROOT/scripts/lib/mvn-install-libs.sh"
+source "$ROOT/scripts/lib/java21.sh"
+ensure_java21 || exit 1
 
 # Mobile (Flutter): ./run-local.sh mobile [extra flutter run args]
 # Device override: FLUTTER_DEVICE=ios ./run-local.sh mobile

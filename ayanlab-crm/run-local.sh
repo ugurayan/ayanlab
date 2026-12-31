@@ -8,6 +8,30 @@ export ENV="${ENV:-local}"
 source "$ROOT/scripts/lib/resolve-env-file.sh"
 # shellcheck source=scripts/lib/mvn-install-libs.sh
 source "$ROOT/scripts/lib/mvn-install-libs.sh"
+source "$ROOT/scripts/lib/java21.sh"
+ensure_java21 || exit 1
+
+# Kullanim:
+#   ./run-local.sh                 -> backend (Spring Boot), ENV'e gore (ENV=remote ile VPS DB)
+#   ./run-local.sh backend [args]  -> ayni, argumanlar mvn'e gider
+#   ./run-local.sh ui [args]       -> ayanlab-crm-ui (Vite, http://localhost:3106)
+#   ./run-local.sh mobile [args]   -> Flutter; cihaz: FLUTTER_DEVICE=ios ./run-local.sh mobile
+
+# UI (Vite): node_modules yoksa once npm install
+run_ui() {
+  local ui_dir="$HERE/ayanlab-crm-ui"
+  if ! command -v npm >/dev/null 2>&1; then
+    echo "npm not found — Node.js 20+ gerekli" >&2
+    exit 1
+  fi
+  cd "$ui_dir"
+  if [[ ! -d node_modules ]]; then
+    echo "UI bagimliliklari kuruluyor (npm install)"
+    npm install
+  fi
+  echo "Running UI (vite dev): $ui_dir"
+  exec npm run dev -- "$@"
+}
 
 # Mobile (Flutter): ./run-local.sh mobile [extra flutter run args]
 # Device override: FLUTTER_DEVICE=ios ./run-local.sh mobile
@@ -23,10 +47,19 @@ run_mobile() {
   exec flutter run -d "${FLUTTER_DEVICE:-macos}" "$@"
 }
 
-if [[ "${1:-}" == "mobile" ]]; then
-  shift
-  run_mobile "$@"
-fi
+case "${1:-}" in
+  mobile)
+    shift
+    run_mobile "$@"
+    ;;
+  ui)
+    shift
+    run_ui "$@"
+    ;;
+  backend)
+    shift
+    ;;
+esac
 
 
 mvn_install_libs "$ROOT"

@@ -86,7 +86,7 @@ public class LeadService {
         Opportunity o = opportunities.create(s, new OpportunityRequest(
                 l.getName(), l.getCompanyId(), null,
                 nz(l.getEstimatedValue(), BigDecimal.ZERO), (l.getCurrency() != null ? l.getCurrency() : "USD"),
-                "Lead", null, l.getDescription(), List.of()));
+                "Lead", null, l.getDescription(), List.of(), null));
         l.setStatus("CONVERTED");
         l.setConvertedOpportunityId(o.getId());
         l.setUpdatedBy(s.profileId());

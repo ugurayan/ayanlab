@@ -163,10 +163,10 @@ public class DemoDataSeeder implements ApplicationRunner {
         DocumentDetail<SalesOrder> fromQuote = orderService.fromQuote(manager, quoteSummit.getId());
         orderService.create(rep2, new OrderRequest(OrderDirection.CUSTOMER, OrderStatus.CONFIRMED, greenway.getId(),
                 "USD", LocalDate.now().minusDays(2), LocalDate.now().plusDays(14), "Quarterly backflow testing",
-                List.of(item(backflow, "12")), List.of()));
+                List.of(item(backflow, "12")), List.of(), null, null, null, null, null, null));
         orderService.create(manager, new OrderRequest(OrderDirection.SUPPLIER, OrderStatus.CONFIRMED, supplier.getId(),
                 "USD", LocalDate.now().minusDays(1), LocalDate.now().plusDays(7), "Parts restock for Q1 service calls",
-                List.of(item(maintKit, "40")), List.of()));
+                List.of(item(maintKit, "40")), List.of(), null, null, null, null, null, null));
         log.debug("demo order created from quote {}", fromQuote.document().getOrderNumber());
 
         // ----- access rights (Teamgram-style restrictions) -----
@@ -227,27 +227,29 @@ public class DemoDataSeeder implements ApplicationRunner {
 
     private Product product(CrmScope s, String sku, String name, String price, String tax) {
         return productService.create(s, new ProductRequest(sku, name, null, null, "pcs", null, null,
-                new BigDecimal(price), "USD", new BigDecimal(tax), null, true));
+                new BigDecimal(price), "USD", new BigDecimal(tax), null, true, null, null));
     }
 
     private Company company(CrmScope s, String name, String city, String state, String zip, String phone,
                             String email, String industry, String... tags) {
         CompanyRequest r = new CompanyRequest(name, null, phone, null, null, email, null,
-                "100 Main Street", null, city, state, zip, "US", null, 30, null, industry, true, List.of(tags));
+                "100 Main Street", null, city, state, zip, "US", null, 30, null, industry, true, List.of(tags),
+                null, null, null, null, null, null, null, null);
         return companyService.create(s, r);
     }
 
     private Contact contact(CrmScope s, String first, String last, String title, String email, String mobile,
                             Company company, boolean starred, String... tags) {
         ContactRequest r = new ContactRequest(first, last, title, email, mobile, null, null, null, null, null,
-                null, null, null, "US", null, null, starred, null, company.getId(), List.of(tags));
+                null, null, null, "US", null, null, starred, null, company.getId(), List.of(tags),
+                null, null, null, null, null, null, null, null, null, null, null, null);
         return contactService.create(s, r);
     }
 
     private Opportunity opportunity(CrmScope s, String name, Company company, Contact contact, String amount,
                                     String stage, LocalDate close, String details, String tag) {
         OpportunityRequest r = new OpportunityRequest(name, company.getId(), contact.getId(),
-                new BigDecimal(amount), "USD", stage, close, details, tag == null ? List.of() : List.of(tag));
+                new BigDecimal(amount), "USD", stage, close, details, tag == null ? List.of() : List.of(tag), null);
         return opportunityService.create(s, r);
     }
 
