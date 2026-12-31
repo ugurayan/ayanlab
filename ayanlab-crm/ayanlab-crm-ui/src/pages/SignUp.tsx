@@ -19,8 +19,9 @@ import { Heading, Text } from "@astryxdesign/core/Text";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { Button } from "@astryxdesign/core/Button";
 import { Banner } from "@astryxdesign/core/Banner";
+import { Stepper, Step as StepItem } from "@astryxdesign/core/Stepper";
 
-const columnStyle: CSSProperties = { width: "100%", maxWidth: 440 };
+const columnStyle: CSSProperties = { width: "100%", maxWidth: 900 };
 const pageStyle: CSSProperties = { minHeight: "100%", backgroundColor: "var(--color-background-body)" };
 
 /** Organisation as returned by GET /core/api/onboarding/organizations/search. */
@@ -31,8 +32,8 @@ interface OrgResult {
   description?: string | null;
 }
 
-type Step = "personal" | "organisation" | "email" | "phone";
-const STEPS: Step[] = ["personal", "organisation", "email", "phone"];
+type WizardStep = "personal" | "organisation" | "email" | "phone" | "dashboard";
+const STEPS: WizardStep[] = ["personal", "organisation", "email", "phone", "dashboard"];
 
 /**
  * Sign-up wizard: personal details, then create an organisation or request to join one, then e-mail and phone
@@ -41,7 +42,7 @@ const STEPS: Step[] = ["personal", "organisation", "email", "phone"];
  */
 export function SignUp({ onLogin, onBackToLogin }: { onLogin: (s: Session) => void; onBackToLogin: () => void }) {
   const { t } = useT();
-  const [step, setStep] = useState<Step>("personal");
+  const [step, setStep] = useState<WizardStep>("personal");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [session, setSession] = useState<Session | null>(null);
@@ -91,11 +92,24 @@ export function SignUp({ onLogin, onBackToLogin }: { onLogin: (s: Session) => vo
     }
   }
 
-  /** Signs in again so the token carries the organisation and verification claims. */
+  /**
+   * Signs in again so the token carries the organisation and verification claims. Right after an organisation is
+   * created, the first token can be rejected as stale by the authorization check, so a few attempts are made with a
+   * short wait between them.
+   */
   async function refreshSession(): Promise<Session> {
-    const fresh = await signInWithPassword(email.trim(), password);
-    setSession(fresh);
-    return fresh;
+    let lastError: unknown = null;
+    for (let attempt = 0; attempt < 4; attempt++) {
+      try {
+        const fresh = await signInWithPassword(email.trim(), password);
+        setSession(fresh);
+        return fresh;
+      } catch (err) {
+        lastError = err;
+        await new Promise((resolve) => setTimeout(resolve, 1000 * (attempt + 1)));
+      }
+    }
+    throw lastError;
   }
 
   function next() {
@@ -183,11 +197,7 @@ export function SignUp({ onLogin, onBackToLogin }: { onLogin: (s: Session) => vo
         setError(t("signup.codeWrong"));
         return;
       }
-      if (channel === "email") {
-        next();
-      } else {
-        await enterWorkspace();
-      }
+      next();
     });
   }
 
@@ -214,7 +224,15 @@ export function SignUp({ onLogin, onBackToLogin }: { onLogin: (s: Session) => vo
         </VStack>
 
         <Card padding={8} width="100%">
-          <VStack gap={4} hAlign="stretch">
+          <HStack gap={6} vAlign="start">
+          <VStack gap={0} hAlign="stretch" style={{ width: 220, flexShrink: 0 }}>
+            <Stepper orientation="vertical" activeStep={stepIndex} label={t("signup.progress")}>
+              {STEPS.map((s, i) => (
+                <StepItem key={s} step={i} label={t(`signup.step.${s}`)} />
+              ))}
+            </Stepper>
+          </VStack>
+          <VStack gap={4} hAlign="stretch" style={{ flex: 1, minWidth: 0, width: "100%" }}>
             <VStack gap={1} hAlign="center">
               <Heading level={2} accessibilityLevel={1}>{t("signup.title")}</Heading>
               <Text type="body" color="secondary" size="sm">
@@ -367,17 +385,26 @@ export function SignUp({ onLogin, onBackToLogin }: { onLogin: (s: Session) => vo
                 onCode={setCode}
                 onSend={() => sendCode("mobile")}
                 onVerify={() => confirmCode("mobile")}
-                onSkip={finish}
+                onSkip={next}
                 label={t("signup.phone.label", { phone: phone })}
                 t={t}
               />
             )}
 
-            {step !== "personal" && orgCreated && step !== "organisation" && (
-              <Text type="body" color="secondary" size="sm">{t("signup.trialStarted")}</Text>
-            )}
-            {joinRequested && step !== "organisation" && (
-              <Text type="body" color="secondary" size="sm">{t("signup.org.pendingApproval")}</Text>
+
+            {step === "dashboard" && (
+              <VStack gap={4} hAlign="stretch">
+                <Text type="body" color="secondary">{t("signup.dashboard.ready")}</Text>
+                {orgCreated && <Text type="body" color="secondary" size="sm">{t("signup.trialStarted")}</Text>}
+                {joinRequested && <Text type="body" color="secondary" size="sm">{t("signup.org.pendingApproval")}</Text>}
+                <Button
+                  label={busy ? t("signup.submitting") : t("signup.dashboard.open")}
+                  variant="primary"
+                  size="lg"
+                  isLoading={busy}
+                  onClick={finish}
+                />
+              </VStack>
             )}
 
             <HStack gap={1} hAlign="center" vAlign="center">
@@ -385,6 +412,7 @@ export function SignUp({ onLogin, onBackToLogin }: { onLogin: (s: Session) => vo
               <Button label={t("signup.backToSignIn")} variant="ghost" size="sm" isDisabled={busy} onClick={onBackToLogin} />
             </HStack>
           </VStack>
+          </HStack>
         </Card>
       </VStack>
     </Center>

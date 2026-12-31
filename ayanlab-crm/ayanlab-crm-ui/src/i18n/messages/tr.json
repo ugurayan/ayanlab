@@ -753,10 +753,10 @@
   "account.verifyMobile": "Telefon numarasını doğrula",
   "account.demoDaysLeft": "Demo: {days} gün kaldı",
   "account.keepUntilVerified": "E-posta ve telefon doğrulanana kadar bu satır görünür kalır.",
-  "signup.step.personal": "Bilgileriniz",
-  "signup.step.organisation": "Organizasyonunuz",
+  "signup.step.personal": "Hesap oluşturma",
+  "signup.step.organisation": "Organizasyon",
   "signup.step.email": "E-posta doğrulama",
-  "signup.step.phone": "Telefon doğrulama",
+  "signup.step.phone": "SMS doğrulama",
   "signup.stepOf": "Adım {current} / {total}",
   "signup.next": "Devam et",
   "signup.org.create": "Organizasyon oluştur",
@@ -778,5 +778,9 @@
   "signup.skip": "Şimdilik atla",
   "signup.email.label": "{email} adresine kod göndereceğiz.",
   "signup.phone.label": "{phone} numarasına kod göndereceğiz.",
-  "signup.trialStarted": "3 günlük ücretsiz denemeniz başladı."
+  "signup.trialStarted": "3 günlük ücretsiz denemeniz başladı.",
+  "signup.step.dashboard": "Dashboard",
+  "signup.progress": "Kayıt ilerlemesi",
+  "signup.dashboard.ready": "Hesabınız hazır. Başlamak için dashboard'u açın.",
+  "signup.dashboard.open": "Dashboard'a git"
 }

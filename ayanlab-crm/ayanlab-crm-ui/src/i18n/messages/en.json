@@ -775,10 +775,10 @@
   "account.verifyMobile": "Verify mobile number",
   "account.demoDaysLeft": "Demo: {days} days left",
   "account.keepUntilVerified": "This line stays until both e-mail and mobile number are verified.",
-  "signup.step.personal": "Your details",
-  "signup.step.organisation": "Your organisation",
-  "signup.step.email": "Verify e-mail",
-  "signup.step.phone": "Verify mobile number",
+  "signup.step.personal": "Account creation",
+  "signup.step.organisation": "Organisation",
+  "signup.step.email": "Email verification",
+  "signup.step.phone": "SMS verification",
   "signup.stepOf": "Step {current} of {total}",
   "signup.next": "Continue",
   "signup.org.create": "Create organisation",
@@ -800,5 +800,9 @@
   "signup.skip": "Skip for now",
   "signup.email.label": "We will send a code to {email}.",
   "signup.phone.label": "We will send a code to {phone}.",
-  "signup.trialStarted": "Your 3-day free trial has started."
+  "signup.trialStarted": "Your 3-day free trial has started.",
+  "signup.step.dashboard": "Dashboard",
+  "signup.progress": "Sign-up progress",
+  "signup.dashboard.ready": "Your account is ready. Open the dashboard to start.",
+  "signup.dashboard.open": "Go to dashboard"
 }
