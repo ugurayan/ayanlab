@@ -144,3 +144,9 @@ ipms:
   demo:
     enabled: ${IPMS_LOAD_DEMO_DATA:false}
     organization-id: ${IPMS_DEMO_ORG_ID:}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus

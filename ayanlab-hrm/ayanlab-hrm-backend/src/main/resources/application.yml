@@ -25,6 +25,9 @@ spring:
         default_schema: ${POSTGIS_SCHEMA:hrm}
         dialect: org.hibernate.dialect.PostgreSQLDialect
         format_sql: true
+        # Spring Boot 4 / Jackson 3 ile uyumlu JSON mapper (jjwt-jackson uzerinden Jackson 2 de classpath'te)
+        type:
+          json_format_mapper: org.hibernate.type.format.jackson.Jackson3JsonFormatMapper
         globally_quoted_identifiers: true
     show-sql: false
     open-in-view: false
