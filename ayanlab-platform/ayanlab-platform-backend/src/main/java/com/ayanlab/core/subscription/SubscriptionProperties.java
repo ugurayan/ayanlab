@@ -3,6 +3,7 @@ package com.ayanlab.core.subscription;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 import java.time.Instant;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -10,6 +11,7 @@ import java.util.Map;
  *
  * - defaultTrialDays: trial length for every app that has no entry in trialDays (3 for now).
  * - trialDays: per app code override, e.g. crm: 3. Lets each app choose its own length later.
+ * - personalOrgApps: apps where a new user gets a personal organisation (ORG_ADMIN, trial) on sign-up.
  * - legacyCutoff: organisations created before this instant are existing customers. They get an unlimited
  *   ACTIVE subscription, once, at startup. Organisations created after it start with a trial.
  *
@@ -19,9 +21,12 @@ import java.util.Map;
 public record SubscriptionProperties(
         Integer defaultTrialDays,
         Map<String, Integer> trialDays,
-        Instant legacyCutoff
+        Instant legacyCutoff,
+        List<String> personalOrgApps
 ) {
 
+    /** Role given to the user who gets a personal organisation at sign-up (ORG ADMIN in the app catalog). */
+    public static final String PERSONAL_ORG_ADMIN_ROLE = "ORG_ADMIN";
     public static final int FALLBACK_TRIAL_DAYS = 3;
     public static final Instant FALLBACK_LEGACY_CUTOFF = Instant.parse("2027-01-01T00:00:00Z");
 
@@ -34,6 +39,11 @@ public record SubscriptionProperties(
         }
         if (legacyCutoff == null) {
             legacyCutoff = FALLBACK_LEGACY_CUTOFF;
+        }
+        if (personalOrgApps == null) {
+            personalOrgApps = List.of();
+        } else {
+            personalOrgApps = personalOrgApps.stream().map(a -> a.trim().toLowerCase()).toList();
         }
     }
 

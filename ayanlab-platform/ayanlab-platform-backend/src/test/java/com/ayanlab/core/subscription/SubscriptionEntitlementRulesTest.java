@@ -88,7 +88,7 @@ class SubscriptionEntitlementRulesTest {
 
     @Test
     void trialDaysUsePerAppOverrideThenDefault() {
-        var props = new SubscriptionProperties(3, Map.of("crm", 7), null);
+        var props = new SubscriptionProperties(3, Map.of("crm", 7), null, null);
         assertEquals(7, props.trialDaysFor("crm"));
         assertEquals(3, props.trialDaysFor("hrm"));
         assertEquals(3, props.trialDaysFor(null));
@@ -96,7 +96,7 @@ class SubscriptionEntitlementRulesTest {
 
     @Test
     void propertiesFallBackWhenUnset() {
-        var props = new SubscriptionProperties(null, null, null);
+        var props = new SubscriptionProperties(null, null, null, null);
         assertEquals(SubscriptionProperties.FALLBACK_TRIAL_DAYS, props.defaultTrialDays());
         assertEquals(SubscriptionProperties.FALLBACK_LEGACY_CUTOFF, props.legacyCutoff());
     }

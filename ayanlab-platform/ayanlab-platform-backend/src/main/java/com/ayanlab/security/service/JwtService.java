@@ -98,6 +98,8 @@ public class JwtService {
         claims.put("oid", context.getOrgId() != null ? context.getOrgId().toString() : null);
         claims.put("profileId", context.getProfileId() != null ? context.getProfileId().toString() : null);
         claims.put("orgId", context.getOrgId() != null ? context.getOrgId().toString() : null);
+        claims.put("ev", Boolean.TRUE.equals(user.getIsEmailVerified()));
+        claims.put("mv", Boolean.TRUE.equals(user.getIsMobileVerified()));
         claims.put("email", user.getEmail());
         claims.put("phone", user.getMobile());
         claims.put("firstName", user.getFirstName());

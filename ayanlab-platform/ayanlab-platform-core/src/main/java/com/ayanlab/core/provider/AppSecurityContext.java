@@ -43,6 +43,11 @@ public class AppSecurityContext {
         private Set<String> policyGroups;
         private String authzVersion;
         private java.util.List<com.ayanlab.core.dto.ResourceScopeDto> resourceScopes;
+        /** Subscription status for this org and app from the token (entStatus), e.g. TRIALING, ACTIVE, EXPIRED. */
+        private String entitlementStatus;
+        /** Verification flags from the token (ev, mv). */
+        private Boolean emailVerified;
+        private Boolean mobileVerified;
 
         /**
          * True when the roles contain SUPER_ADMIN (case-insensitive). Super admins bypass role and

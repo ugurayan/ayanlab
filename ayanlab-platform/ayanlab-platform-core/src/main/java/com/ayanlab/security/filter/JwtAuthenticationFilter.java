@@ -126,6 +126,9 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             .policyGroups(new HashSet<>(policyGroups != null ? policyGroups : List.of()))
             .authzVersion(claims.get(AuthzVersionChecker.CLAIM, String.class))
             .resourceScopes(ResourceScopeClaims.fromClaim(claims.get(ResourceScopeClaims.CLAIM)))
+            .entitlementStatus(claims.get(EntitlementClaims.STATUS, String.class))
+            .emailVerified(claims.get("ev", Boolean.class))
+            .mobileVerified(claims.get("mv", Boolean.class))
             .build());
 
         try { chain.doFilter(request, response); }
