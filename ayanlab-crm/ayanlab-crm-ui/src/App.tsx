@@ -59,6 +59,28 @@ export default function App() {
     return () => window.removeEventListener("popstate", onPop);
   }, []);
 
+  // A session saved before a permission or subscription change keeps its old permission list. On load the current
+  // permissions are read again, so new modules show without signing out.
+  const sessionUserId = session?.userId;
+  useEffect(() => {
+    if (!session) return;
+    let cancelled = false;
+    api<{ permissions: string[]; roles: string[] }>("/crm/api/authorization/context", { method: "GET" }, session)
+      .then((ctx) => {
+        if (cancelled) return;
+        const same = JSON.stringify(ctx.permissions ?? []) === JSON.stringify(session.permissions)
+          && JSON.stringify(ctx.roles ?? []) === JSON.stringify(session.roles);
+        if (same) return;
+        const next: Session = { ...session, permissions: ctx.permissions ?? [], roles: ctx.roles ?? [] };
+        saveSession(next);
+        setSession(next);
+      })
+      .catch(() => undefined);
+    return () => { cancelled = true; };
+    // Runs once per signed-in user; token refreshes are handled by the request layer.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sessionUserId]);
+
   // Presence: this signed-in tab is online while it sends a heartbeat (every 30 seconds).
   useEffect(() => {
     if (!session) return;
@@ -102,25 +124,10 @@ export default function App() {
   };
 
   let content: ReactNode;
-  // A page the signed-in user cannot read shows the permission error as a full-width red line and does not fetch its data.
+  // A page the signed-in user cannot read does not fetch its data.
+  // A page the user cannot read stays empty; the "Access denied" notice is the toast shown above.
   if (!can(readPerm)) {
-    content = (
-      <div
-        role="alert"
-        style={{
-          width: "100%",
-          boxSizing: "border-box",
-          padding: "12px 16px",
-          marginBottom: 16,
-          borderRadius: 8,
-          background: "#fde2e2",
-          color: "#b91c1c",
-          fontSize: 14,
-        }}
-      >
-        {t("common.accessDenied")}
-      </div>
-    );
+    content = null;
   } else switch (page) {
     case "dashboard": content = <Dashboard session={session} />; break;
     case "companies": content = <Companies session={session} />; break;
