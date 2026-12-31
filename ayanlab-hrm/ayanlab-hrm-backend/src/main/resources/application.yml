@@ -207,3 +207,9 @@ management:
       export:
         enabled: ${OTEL_EXPORTER_OTLP_ENABLED:false}
       endpoint: ${OTEL_EXPORTER_OTLP_ENDPOINT:http://localhost:4318/v1/traces}
+
+# Subscription gate: this app refuses requests from organisations with no active subscription (HTTP 402).
+# The platform decides access and writes it into the token. See ayanlab-platform SubscriptionEntitlementService.
+ayanlab:
+  subscription:
+    enforced-apps: hrm

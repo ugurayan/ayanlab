@@ -140,3 +140,9 @@ platform:
     load-ipms-property-types: true
     load-subscription-data: true
     load-demo-data: true
+
+# Subscription gate: this app refuses requests from organisations with no active subscription (HTTP 402).
+# The platform decides access and writes it into the token. See ayanlab-platform SubscriptionEntitlementService.
+ayanlab:
+  subscription:
+    enforced-apps: comm

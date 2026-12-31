@@ -65,3 +65,9 @@ ayanlabs:
     api-base: /accounting/api
     source: remote
     platform-api-url: ${AYANLAB_PLATFORM_URL:http://localhost:8102}
+
+# Subscription gate: this app refuses requests from organisations with no active subscription (HTTP 402).
+# The platform decides access and writes it into the token. See ayanlab-platform SubscriptionEntitlementService.
+ayanlab:
+  subscription:
+    enforced-apps: accounting
