@@ -9,6 +9,8 @@ import { LanguageSelect } from "./LanguageSelect";
 import { ChatPanel } from "./ChatPanel";
 import { Icon } from "./Icon";
 import { SidePanel } from "./SidePanel";
+import { VStack } from "@astryxdesign/core/Layout";
+import { Text } from "@astryxdesign/core/Text";
 
 interface Props {
   session: Session;
@@ -208,23 +210,19 @@ export function Topbar({ session, page, can, onNavigate, onMenu }: Props) {
       )}
 
       {guideOpen && (
-        <SidePanel title={t("topbar.guideTitle")} onClose={() => setGuideOpen(false)}>
-          <p className="muted">{t("topbar.guideIntro")}</p>
-          {NAV.filter((group) => group.items.some((i) => i.key === page)).map((group) => (
-            <section key={group.section} style={{ marginBottom: 16 }}>
-              <strong>{t(group.section)}</strong>
-              <ul className="guide-list">
-                {group.items.filter((i) => can(i.read)).map((item) => (
-                  <li key={item.key}>
-                    <button type="button" className="link-btn" onClick={() => { setGuideOpen(false); onNavigate(item.key); }}>
-                      {t(LABEL_KEY[item.key])}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
-          <p className="small muted">{t("topbar.guideTip")}</p>
+        <SidePanel title={t(LABEL_KEY[page])} onClose={() => setGuideOpen(false)}>
+          <VStack gap={5}>
+            <VStack gap={2}>
+              <Text type="label">{t("guide.whatTitle")}</Text>
+              <Text>{t(`guide.${page}.what`)}</Text>
+            </VStack>
+            <VStack gap={2}>
+              <Text type="label">{t("guide.howTitle")}</Text>
+              {[1, 2, 3].map((n) => (
+                <Text key={n}>{`${n}. ${t(`guide.${page}.step${n}`)}`}</Text>
+              ))}
+            </VStack>
+          </VStack>
         </SidePanel>
       )}
     </>
