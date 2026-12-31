@@ -746,5 +746,11 @@
   "access.everyone": "Organizasyondaki herkes",
   "access.department": "Departman",
   "access.reader": "Okuyabilir",
-  "access.editor": "Düzenleyebilir"
+  "access.editor": "Düzenleyebilir",
+  "account.criticalNotice": "Önemli bildirimleriniz var: e-posta adresinizi ve telefon numaranızı doğrulayın.",
+  "account.panelTitle": "Hesap doğrulama",
+  "account.verifyEmail": "E-postayı doğrula",
+  "account.verifyMobile": "Telefon numarasını doğrula",
+  "account.demoDaysLeft": "Demo: {days} gün kaldı",
+  "account.keepUntilVerified": "E-posta ve telefon doğrulanana kadar bu satır görünür kalır."
 }

@@ -405,6 +405,44 @@
         "crm:forms:read",
         "crm:goals:read"
       ]
+    },
+    {
+      "code": "CRM_FINANCE",
+      "name": "Finance Administrator",
+      "description": "Quotes, orders and contracts with full access; companies, products and reports read-only",
+      "permissions": [
+        "crm:dashboard:read",
+        "crm:companies:read",
+        "crm:products:read",
+        "crm:reports:read",
+        "crm:quotes:*",
+        "crm:orders:*",
+        "crm:contracts:*"
+      ]
+    },
+    {
+      "code": "CRM_USER_ADMIN",
+      "name": "User Administrator",
+      "description": "Manage members, departments and access",
+      "permissions": [
+        "crm:dashboard:read",
+        "crm:members:*",
+        "crm:departments:*",
+        "crm:access:*",
+        "crm:settings:read"
+      ]
+    },
+    {
+      "code": "CRM_DOCUMENT_ADMIN",
+      "name": "Document Administrator",
+      "description": "Manage attachments, contracts, forms and notes",
+      "permissions": [
+        "crm:dashboard:read",
+        "crm:attachments:*",
+        "crm:contracts:*",
+        "crm:forms:*",
+        "crm:notes:*"
+      ]
     }
   ],
   "roles": [
@@ -438,6 +476,46 @@
       "description": "Read-only",
       "policyGroups": [
         "CRM_VIEWER"
+      ]
+    },
+    {
+      "code": "ORG_ADMIN",
+      "name": "ORG ADMIN",
+      "description": "Organisation administrator: every CRM permission. Given to the owner of a personal organisation.",
+      "policyGroups": [
+        "CRM_ALL"
+      ]
+    },
+    {
+      "code": "ORG_FINANCE_ADMIN",
+      "name": "ORG FINANCE ADMIN",
+      "description": "Finance administrator",
+      "policyGroups": [
+        "CRM_FINANCE"
+      ]
+    },
+    {
+      "code": "ORG_USER_ADMIN",
+      "name": "ORG USER ADMIN",
+      "description": "User administrator",
+      "policyGroups": [
+        "CRM_USER_ADMIN"
+      ]
+    },
+    {
+      "code": "ORG_DOCUMENT_ADMIN",
+      "name": "ORG DOCUMENT ADMIN",
+      "description": "Document administrator",
+      "policyGroups": [
+        "CRM_DOCUMENT_ADMIN"
+      ]
+    },
+    {
+      "code": "ORG_BILLING_ADMIN",
+      "name": "ORG BILLING ADMIN",
+      "description": "Manages the subscription and billing",
+      "policyGroups": [
+        "CRM_FINANCE"
       ]
     }
   ],

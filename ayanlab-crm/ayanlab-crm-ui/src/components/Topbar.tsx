@@ -8,10 +8,11 @@ import { useTheme } from "../theme";
 import { LanguageSelect } from "./LanguageSelect";
 import { ChatPanel } from "./ChatPanel";
 import { Icon } from "./Icon";
-import { Button, Modal } from "./ui";
+import { SidePanel } from "./SidePanel";
 
 interface Props {
   session: Session;
+  page: PageKey;
   can: (perm?: string) => boolean;
   onNavigate: (page: PageKey) => void;
   onMenu: () => void;
@@ -20,7 +21,7 @@ interface Props {
 const POLL_MS = 30_000;
 
 /** Top bar: menu, page search, language, theme, notifications, chat, guide and full screen. */
-export function Topbar({ session, can, onNavigate, onMenu }: Props) {
+export function Topbar({ session, page, can, onNavigate, onMenu }: Props) {
   const { t } = useT();
   const { theme, setTheme } = useTheme();
   const [notifOpen, setNotifOpen] = useState(false);
@@ -207,17 +208,24 @@ export function Topbar({ session, can, onNavigate, onMenu }: Props) {
       )}
 
       {guideOpen && (
-        <Modal title={t("topbar.guideTitle")} onClose={() => setGuideOpen(false)} footer={<Button onClick={() => setGuideOpen(false)}>{t("common.close")}</Button>}>
+        <SidePanel title={t("topbar.guideTitle")} onClose={() => setGuideOpen(false)}>
           <p className="muted">{t("topbar.guideIntro")}</p>
-          <ul className="guide-list">
-            <li><strong>{t("nav.section.overview")}</strong><span>{t("guide.overviewDesc")}</span></li>
-            <li><strong>{t("nav.section.sales")}</strong><span>{t("guide.salesDesc")}</span></li>
-            <li><strong>{t("nav.section.database")}</strong><span>{t("guide.databaseDesc")}</span></li>
-            <li><strong>{t("nav.section.service")}</strong><span>{t("guide.serviceDesc")}</span></li>
-            <li><strong>{t("nav.section.workspace")}</strong><span>{t("guide.workspaceDesc")}</span></li>
-          </ul>
+          {NAV.filter((group) => group.items.some((i) => i.key === page)).map((group) => (
+            <section key={group.section} style={{ marginBottom: 16 }}>
+              <strong>{t(group.section)}</strong>
+              <ul className="guide-list">
+                {group.items.filter((i) => can(i.read)).map((item) => (
+                  <li key={item.key}>
+                    <button type="button" className="link-btn" onClick={() => { setGuideOpen(false); onNavigate(item.key); }}>
+                      {t(LABEL_KEY[item.key])}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
           <p className="small muted">{t("topbar.guideTip")}</p>
-        </Modal>
+        </SidePanel>
       )}
     </>
   );

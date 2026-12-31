@@ -480,3 +480,15 @@ td, .stat strong, .bar-label, .kanban-meta, .mail-count { font-variant-numeric: 
 .picker-list li { padding: 4px 0; }
 
 .field-error { color: #b42318; font-size: 12px; }
+
+/* Right-side panel used by the top-bar guide and the account verification notice. */
+.side-panel-root { position: fixed; inset: 0; z-index: 60; }
+.side-panel-backdrop { position: absolute; inset: 0; background: rgb(15 23 42 / .25); }
+.side-panel {
+  position: absolute; top: 0; right: 0; bottom: 0; width: min(420px, 100%);
+  background: var(--surface, #fff); box-shadow: -8px 0 24px rgb(15 23 42 / .12);
+  display: flex; flex-direction: column; animation: side-panel-in .18s var(--ease-out, ease-out);
+}
+.side-panel-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.side-panel-body { padding: 16px 18px; overflow-y: auto; }
+@keyframes side-panel-in { from { transform: translateX(100%); } to { transform: translateX(0); } }

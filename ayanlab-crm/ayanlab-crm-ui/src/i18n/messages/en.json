@@ -768,5 +768,11 @@
   "col.created": "Created",
   "tagMode.ANY": "Any tag",
   "tagMode.ALL": "All tags",
-  "priority.CRITICAL": "Critical"
+  "priority.CRITICAL": "Critical",
+  "account.criticalNotice": "You have critical notifications: verify your e-mail and mobile number.",
+  "account.panelTitle": "Account verification",
+  "account.verifyEmail": "Verify e-mail",
+  "account.verifyMobile": "Verify mobile number",
+  "account.demoDaysLeft": "Demo: {days} days left",
+  "account.keepUntilVerified": "This line stays until both e-mail and mobile number are verified."
 }

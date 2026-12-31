@@ -87,9 +87,13 @@ export async function api<T>(path: string, init: RequestInit & { json?: unknown 
   } catch {
     parsed = null;
   }
-  // 402: the organisation has no active subscription for CRM. Only the subscription page is shown from here.
+  // 402: the organisation has no active subscription for CRM. Admins and billing admins go to the subscription
+  // page; everyone else stays here and sees the notice.
   if (response.status === 402) {
-    redirectToSubscription(APP_ID);
+    const body = parsed?.data as { canManageSubscription?: boolean } | undefined;
+    if (body?.canManageSubscription === true) {
+      redirectToSubscription(APP_ID);
+    }
     throw new ApiError(402, tr("common.subscriptionRequired"));
   }
   if (session && (!response.ok || parsed?.success === false) && isSessionRejection(response.status, parsed)) {

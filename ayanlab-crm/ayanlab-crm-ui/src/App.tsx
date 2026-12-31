@@ -1,3 +1,4 @@
+import { AccountNotice } from "./components/AccountNotice";
 import { useEffect, useState, type ReactNode } from "react";
 import { api, loadSession, saveSession, SESSION_EXPIRED_EVENT } from "./api";
 import type { Session } from "./types";
@@ -164,7 +165,8 @@ export default function App() {
         </div>
       </aside>
       <div className="main-col">
-        <Topbar session={session} can={can} onNavigate={navigate} onMenu={() => setNavOpen((o) => !o)} />
+        <AccountNotice session={session} />
+        <Topbar session={session} page={page} can={can} onNavigate={navigate} onMenu={() => setNavOpen((o) => !o)} />
         <main key={page} className="content page-view">{content}</main>
       </div>
     </div>
