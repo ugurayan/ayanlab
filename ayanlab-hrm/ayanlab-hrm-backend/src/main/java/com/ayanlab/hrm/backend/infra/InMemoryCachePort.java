@@ -1,7 +1,7 @@
 package com.ayanlab.hrm.backend.infra;
 
 import com.ayanlab.core.cache.CachePort;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 
 import java.time.Duration;
 import java.time.Instant;

@@ -3,7 +3,7 @@ package com.ayanlab.core.infra.notify;
 import com.ayanlab.core.infra.gcp.GcpServiceAccount;
 import com.ayanlab.core.infra.PlatformInfraProperties;
 import com.ayanlab.core.notify.PushPort;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.google.auth.oauth2.GoogleCredentials;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

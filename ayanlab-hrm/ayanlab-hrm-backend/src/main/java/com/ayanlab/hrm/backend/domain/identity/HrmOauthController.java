@@ -2,7 +2,7 @@ package com.ayanlab.hrm.backend.domain.identity;
 
 import com.ayanlab.core.config.CorePlatformProxy;
 import com.ayanlab.core.dto.response.ApiResponse;
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.GetMapping;

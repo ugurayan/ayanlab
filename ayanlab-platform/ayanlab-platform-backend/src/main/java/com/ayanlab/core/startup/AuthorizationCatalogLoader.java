@@ -6,8 +6,8 @@ import com.ayanlab.core.entity.*;
 import com.ayanlab.core.repository.*;
 import com.ayanlab.core.service.impl.AuthorizationCatalogImportService;
 import com.ayanlab.core.util.IdGenerator;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
@@ -134,7 +134,7 @@ public class AuthorizationCatalogLoader implements CommandLineRunner {
 
             JsonNode roleMenus = root.get("roleMenus");
             if (roleMenus != null && roleMenus.isObject()) {
-                Iterator<Map.Entry<String, JsonNode>> appFields = roleMenus.fields();
+                Iterator<Map.Entry<String, JsonNode>> appFields = roleMenus.properties().iterator();
                 while (appFields.hasNext()) {
                     Map.Entry<String, JsonNode> appEntry = appFields.next();
                     Optional<App> appOpt = appRepository.findByCode(appEntry.getKey());
@@ -142,7 +142,7 @@ public class AuthorizationCatalogLoader implements CommandLineRunner {
                     if (appOpt.isEmpty() || appMenus.isEmpty()) {
                         continue;
                     }
-                    Iterator<Map.Entry<String, JsonNode>> roleFields = appEntry.getValue().fields();
+                    Iterator<Map.Entry<String, JsonNode>> roleFields = appEntry.getValue().properties().iterator();
                     while (roleFields.hasNext()) {
                         Map.Entry<String, JsonNode> roleEntry = roleFields.next();
                         Optional<Role> role = roleRepository.findFirstByAppIdAndCodeAndOrganizationIdIsNull(appOpt.get().getId(), roleEntry.getKey());

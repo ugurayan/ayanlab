@@ -6,8 +6,8 @@ import com.ayanlab.crm.backend.domain.*;
 import com.ayanlab.crm.backend.domain.CrmEnums.*;
 import com.ayanlab.crm.backend.dto.CrmDtos.*;
 import com.ayanlab.crm.backend.repository.*;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -306,7 +306,7 @@ public class RecordExtrasService {
             JsonNode node = json.readTree(raw);
             if (node == null) throw new BadRequestException(label + " must be JSON");
             return raw;
-        } catch (com.fasterxml.jackson.core.JsonProcessingException e) {
+        } catch (tools.jackson.core.JacksonException e) {
             throw new BadRequestException(label + " must be valid JSON");
         }
     }

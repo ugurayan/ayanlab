@@ -8,7 +8,7 @@ import com.ayanlab.hrm.backend.entity.SystemAudit;
 import com.ayanlab.hrm.backend.entity.Task;
 import com.ayanlab.hrm.backend.entity.TransactionRecord;
 import com.ayanlab.hrm.backend.entity.UserAudit;
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import lombok.experimental.UtilityClass;
 
 @UtilityClass

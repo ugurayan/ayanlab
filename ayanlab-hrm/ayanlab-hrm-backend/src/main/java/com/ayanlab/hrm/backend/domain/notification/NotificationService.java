@@ -3,7 +3,7 @@ package com.ayanlab.hrm.backend.domain.notification;
 import com.ayanlab.core.dto.CoreContext;
 import com.ayanlab.core.exception.BadRequestException;
 import com.ayanlab.core.notify.NotificationPort;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;

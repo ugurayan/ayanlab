@@ -58,8 +58,8 @@ import com.ayanlab.hrm.backend.repository.UserAuditRepository;
 import com.ayanlab.hrm.backend.repository.WorkExperienceRepository;
 import com.ayanlab.hrm.backend.repository.WorkerCertificateRepository;
 import com.ayanlab.hrm.backend.repository.WorkerSkillRepository;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.ObjectNode;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -394,7 +394,7 @@ public class MockDataSeeder {
         saveCatalog(catalog.path("expertiseLevels"), ExpertiseLevel.class, expertiseLevelRepository);
         saveCatalog(catalog.path("jobTemplates"), JobTemplate.class, jobTemplateRepository);
 
-        ObjectNode remainder = catalog.deepCopy();
+        ObjectNode remainder = ((ObjectNode) catalog).deepCopy();
         for (String key : List.of(
                 "jobRoleCategories",
                 "jobRoles",

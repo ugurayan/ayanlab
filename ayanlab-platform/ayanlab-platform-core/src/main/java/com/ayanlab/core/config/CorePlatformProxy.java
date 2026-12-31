@@ -1,5 +1,6 @@
 package com.ayanlab.core.config;
 
+import tools.jackson.core.JacksonException;
 import com.ayanlab.core.constant.ApiClientHeaders;
 import com.ayanlab.core.dto.ClientHeadersPayload;
 import com.ayanlab.core.dto.response.ApiResponse;
@@ -9,8 +10,8 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
@@ -147,7 +148,7 @@ public class CorePlatformProxy {
         try {
             JsonNode tree = objectMapper.readTree(raw);
             return tree != null && tree.isObject() ? tree : null;
-        } catch (IOException | IllegalArgumentException e) {
+        } catch (JacksonException | IllegalArgumentException e) {
             return null;
         }
     }

@@ -2,7 +2,7 @@ package com.ayanlab.booking.backend.authz;
 
 import com.ayanlab.core.authz.catalog.AppAuthorizationCatalog;
 import com.ayanlab.core.authz.catalog.AuthorizationCatalogs;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;

@@ -10,7 +10,7 @@ import com.ayanlab.core.repository.EmailDispatchLogRepository;
 import com.ayanlab.core.repository.NotificationTemplateRepository;
 import com.ayanlab.core.service.EmailDispatchService;
 import com.ayanlab.core.service.TemplateRenderService;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;

@@ -22,7 +22,7 @@ import com.ayanlab.core.service.sms.ISmsService;
 import com.ayanlab.core.session.DeviceSessionPort;
 import com.ayanlab.core.upload.ExifCleanupPort;
 import com.ayanlab.core.upload.PresignedUploadPort;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.ObjectProvider;
@@ -54,6 +54,7 @@ import org.springframework.lang.Nullable;
 public class PlatformInfraConfiguration {
 
     private static final Logger log = LoggerFactory.getLogger(PlatformInfraConfiguration.class);
+
 
     @Bean
     @ConditionalOnProperty(prefix = "ayanlabs.infra.cache", name = "redis-enabled", havingValue = "true", matchIfMissing = true)

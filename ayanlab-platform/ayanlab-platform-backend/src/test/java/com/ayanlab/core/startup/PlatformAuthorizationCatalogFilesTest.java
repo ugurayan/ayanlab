@@ -1,7 +1,7 @@
 package com.ayanlab.core.startup;
 
 import com.ayanlab.core.authz.catalog.AppAuthorizationCatalog;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;

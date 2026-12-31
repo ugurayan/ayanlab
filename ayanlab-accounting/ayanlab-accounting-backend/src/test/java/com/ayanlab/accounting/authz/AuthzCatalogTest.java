@@ -2,14 +2,15 @@ package com.ayanlab.accounting.authz;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import com.ayanlab.core.authz.catalog.AppAuthorizationCatalog;
-import com.fasterxml.jackson.databind.DeserializationFeature;
+import tools.jackson.databind.DeserializationFeature;
 import org.junit.jupiter.api.Test;
 import org.springframework.core.io.ClassPathResource;
 
@@ -89,8 +90,7 @@ class AuthzCatalogTest {
     @Test
     void catalogPassesPlatformValidation() throws Exception {
         try (InputStream in = new ClassPathResource("authz/accounting.json").getInputStream()) {
-            AppAuthorizationCatalog cat = new ObjectMapper()
-                .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
+            AppAuthorizationCatalog cat = JsonMapper.builder().disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES).build()
                 .readValue(in, AppAuthorizationCatalog.class);
             assertThat(cat.validate()).isEmpty();
         }

@@ -48,7 +48,7 @@ public class EmailDispatchWorker {
 
         try {
             // Programmatic default sender from verified or platform settings
-            String fromEmail = "bulletin@ayanlab.com"; // Customized fallback
+            String fromEmail = "info@ayanlab.com"; // Customized fallback
             String providerMsgId = emailSenderService.sendEmail(
                     fromEmail,
                     outbox.getRecipientEmail(),

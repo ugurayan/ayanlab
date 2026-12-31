@@ -2,8 +2,7 @@ package com.ayanlab.core.infra.session;
 
 import com.ayanlab.core.infra.cache.InMemoryCachePort;
 import com.ayanlab.core.session.DeviceSessionRecord;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import tools.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -19,7 +18,7 @@ class CacheBackedDeviceSessionAdapterTest {
 
     @BeforeEach
     void setUp() {
-        ObjectMapper mapper = new ObjectMapper().registerModule(new JavaTimeModule());
+        ObjectMapper mapper = new ObjectMapper();
         port = new CacheBackedDeviceSessionAdapter(new InMemoryCachePort(mapper));
     }
 

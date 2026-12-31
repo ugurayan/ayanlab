@@ -4,7 +4,7 @@ import com.ayanlab.core.annotation.ClientHeaders;
 import com.ayanlab.core.config.CorePlatformProxy;
 import com.ayanlab.core.dto.ClientHeadersPayload;
 import com.ayanlab.core.dto.response.ApiResponse;
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;

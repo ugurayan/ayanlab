@@ -20,7 +20,7 @@ import com.ayanlab.hrm.backend.domain.position.PositionRequirementRepository;
 import com.ayanlab.hrm.backend.domain.position.RequirementStatusChecker;
 import com.ayanlab.hrm.backend.domain.review.ReviewItemService;
 import com.ayanlab.hrm.backend.infra.HrmDomainEventPublisher;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;

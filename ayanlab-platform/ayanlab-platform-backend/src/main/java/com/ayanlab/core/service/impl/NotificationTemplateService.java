@@ -134,7 +134,7 @@ public class NotificationTemplateService implements INotificationTemplateService
         }
         if (template.getParametersJson() != null) {
             try {
-                com.fasterxml.jackson.databind.ObjectMapper mapper = new com.fasterxml.jackson.databind.ObjectMapper();
+                tools.jackson.databind.ObjectMapper mapper = new tools.jackson.databind.ObjectMapper();
                 mapper.readValue(template.getParametersJson(), mapper.getTypeFactory().constructCollectionType(List.class, com.ayanlab.core.dto.TemplateParameterDefinition.class));
             } catch (Exception ex) {
                 throw new CoreException("VALIDATION_ERROR", "parametersJson is not a valid parameter definition array: " + ex.getMessage());

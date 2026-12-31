@@ -6,7 +6,7 @@ import com.ayanlab.hrm.backend.domain.ops.OpsProperties;
 import com.ayanlab.hrm.backend.infra.InMemoryCachePort;
 import com.ayanlab.hrm.backend.infra.LoggingNotificationAdapter;
 import com.ayanlab.hrm.backend.infra.RedisCachePort;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;

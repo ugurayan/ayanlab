@@ -10,7 +10,7 @@ import com.ayanlab.core.dto.response.ApiResponse;
 import com.ayanlab.core.dto.response.CurrentSessionResponse;
 import com.ayanlab.core.dto.response.TokenResponse;
 import com.ayanlab.hrm.backend.config.HrmInfraProperties;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;

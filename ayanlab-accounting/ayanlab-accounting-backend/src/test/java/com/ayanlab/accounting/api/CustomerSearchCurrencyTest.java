@@ -28,7 +28,7 @@ class CustomerSearchCurrencyTest {
     MockMvc mvc;
 
     @Autowired
-    com.fasterxml.jackson.databind.ObjectMapper json;
+    tools.jackson.databind.ObjectMapper json;
 
     @Test
     void searchMatchesNameCompanyAndTaxId() throws Exception {
