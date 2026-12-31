@@ -1,43 +1,67 @@
-# Deneme süresi ve abonelik erişimi (taslak tasarım)
+# Deneme süresi ve abonelik erişimi (tasarım)
 
-Durum: taslak, onay bekliyor. Fiyatlandırma ayrı bir adımda ele alınacak.
+Durum: kararlar alındı, adım adım uygulanacak. Fiyatlandırma ve app bazlı ayrıntılar sonraya bırakıldı.
 
 ## 1. Hedef
 
-- Kayıt olan her organizasyon, her uygulama için sınırlı bir deneme süresiyle başlar (varsayılan 3 gün).
-- Deneme ya da abonelik bittiğinde ve aktif abonelik yoksa uygulamaya erişim kapanır. Veriler silinmez.
-- Aynı mantık tüm uygulamalarda çalışır: crm, hrm, pms, comm, booking, accounting, vault.
-- Her uygulama kendi fiyat modelini kullanabilir (CRM: kullanıcı sayısı + depolama; HRM: çalışan ücreti yok).
+- Yeni kayıt olan her organizasyon, her uygulama için deneme süresiyle başlar. Şimdilik süre 3 gün.
+- Deneme ya da abonelik bittiğinde kullanıcı uygulama yerine **abonelik sayfasına** yönlendirilir. Veriler silinmez, tam kapatma yok.
+- Kayıtlı mevcut organizasyonlar **sınırsız abonelik** alır ve bu kayıt abonelik tablosunda tutulur.
+- Erişim kontrolü platformda yapılır; uygulamalar bu kararı platformdan alır.
 
-## 2. Karar: süre nerede tutulur
+## 2. Veri yapısı
 
-Süre **kullanıcı profilinde değil, abonelik kaydında** tutulur. Gerekçe: CRM, HRM ve PMS org bazında satılıyor; bir organizasyonun denemesi, içindeki tek tek kullanıcılara bağlı olmamalı.
+Mevcut platform tabloları (`core` şeması) kullanılır. Yeni tablo gerekmez.
 
-- Organizasyon bazlı uygulamalar (`AppSubscriptionModeEnum.ORGANIZATION` ya da `ORGANIZATION_AND_USER`): `core."OrganizationSubscription"` içindeki `trialEndsAt`.
-- Kullanıcı bazlı uygulamalar (`USER`): `core."ProfileSubscription"` içindeki `trialEndsAt`.
+```
+SubscriptionPlan (app başına plan)
+  id, appId, code, name, isFree, trialDays, maxSeats, pricingUnit, sortOrder
+  └─ SubscriptionPlanPrice (plan başına fiyat satırı)
+       id, subscriptionPlanId, billingPeriod (MONTHLY|YEARLY|LIFETIME), amountCents, currency
+  └─ SubscriptionPlanFeature (plan özellik maddeleri)
 
-Platformda bu tablolar, `SubscriptionStatusEnum` (TRIALING, ACTIVE, PAST_DUE, CANCELLED, EXPIRED) ve `trialDays` alanı zaten var. Yeni tablo gerekmez.
+OrganizationSubscription (org bazlı abonelik — CRM, HRM, PMS)
+  id, organizationId, appId, subscriptionPlanId, subscriptionPlanPriceId
+  status (TRIALING|ACTIVE|PAST_DUE|CANCELLED|EXPIRED)
+  startedAt, currentPeriodStart, currentPeriodEnd, trialEndsAt, cancelledAt
+  autoRenew, externalSubscriptionId
 
-## 3. Deneme nasıl başlar
+ProfileSubscription (kullanıcı bazlı abonelik — USER modu uygulamalar)
+  id, profileId, subscriptionPlanId, subscriptionPlanPriceId
+  status, startedAt, currentPeriodStart, currentPeriodEnd, trialEndsAt, cancelledAt
+  autoRenew, externalSubscriptionId
+```
 
-- Kayıt sırasında (organizasyon oluşturulurken ya da ilk kullanıcı kaydında) platform, o uygulamanın ücretsiz/deneme planını bulur ve bir `TRIALING` abonelik açar. `trialEndsAt = now + trialDays`.
-- Bir organizasyon için uygulama başına deneme yalnızca bir kez açılır. Aynı kaydı tekrar yaratarak yeni deneme almak engellenir.
-- `trialDays` plan bazında ayarlanır. Varsayılan 3 gün. Mevcut katalogda vault ve pms 14 gün kullanıyor; bunların 3 güne çekilip çekilmeyeceği onay bekliyor.
+Sınırsız abonelik (mevcut kayıtlar için) şöyle temsil edilir:
+- `status = ACTIVE`
+- `currentPeriodEnd = NULL` (bitiş yok, süresiz)
+- `subscriptionPlanId` = her uygulamanın `LEGACY` kodlu planı (`isFree = false`, `trialDays = 0`)
+- `subscriptionPlanPriceId` = o plana bağlı `LIFETIME` fiyat satırı
 
-## 4. Etkin durum (effective status)
+Bu sayede hem kayıt tablolarda durur, hem de süresiz olduğu açıkça görünür. Fiyat satırının tutarı 0 ya da boş olabilir; ücretlendirme sonra eklenir.
 
-Durum okunurken hesaplanır, bir zamanlayıcıya gerek yok:
+## 3. Deneme süresi
 
-- `TRIALING` ve `trialEndsAt < now` → **EXPIRED** (etkin durum)
-- `ACTIVE` ya da `TRIALING` (süre dolmamış) → erişim var
-- `PAST_DUE` → erişim var, uyarı gösterilir (ödeme sağlayıcısı eklenince)
+- Süre her uygulama için `application.yml` dosyasında tanımlanır (örn. `subscription.trial-days: 3`). Plan kaydındaki `trialDays` bu değerden doldurulur.
+- Şimdilik tüm uygulamalar 3 gün.
+- Kayıt anında organizasyon için uygulama başına bir `TRIALING` kayıt açılır: `trialEndsAt = now + trialDays`.
+- Aynı organizasyon, aynı uygulama için ikinci deneme alamaz. Kontrol: önceki kayıt varsa yeni deneme açılmaz.
+
+## 4. Etkin durum
+
+Durum okunurken hesaplanır, zamanlayıcı yok:
+
+- `TRIALING` ve `trialEndsAt < now` → etkin durum **EXPIRED**
+- `ACTIVE` (currentPeriodEnd boş ya da gelecekte) veya süresi dolmamış `TRIALING` → erişim var
+- `PAST_DUE` → erişim var, uyarı gösterilir
 - `CANCELLED`, `EXPIRED` → erişim yok
 
-## 5. Entitlement API (platform)
+## 5. Erişim kontrolü (platform)
 
-Yeni uç nokta: `GET /core/api/entitlements?appId=...`
+Kontrol platformda yapılır. Uygulamalar kendi mantığını yazmaz.
 
-Yanıt:
+**Entitlement API:** `GET /core/api/entitlements?appId=...`
+
 ```json
 {
   "appId": "...",
@@ -45,47 +69,36 @@ Yanıt:
   "canAccess": true,
   "trialEndsAt": "2027-01-02T10:00:00Z",
   "daysLeft": 2,
-  "plan": { "code": "CRM_PRO", "name": "CRM Pro" },
-  "usage": { "seats": 4, "storageGb": 1.2 }
+  "plan": { "code": "LEGACY", "name": "Legacy" }
 }
 ```
 
-`usage` alanı CRM için (kullanıcı sayısı, depolama) ve ileride ücretlendirme için kullanılır. Diğer uygulamalarda boş kalabilir.
+**Backend:** paylaşılan `JwtAuthenticationFilter` (platform-core) içinde, uygulamanın iş uç noktalarına gelen isteklerde etkin durum kontrol edilir. Erişim yoksa `402 SUBSCRIPTION_REQUIRED` döner. Sonuç kısa süre (ör. 60 sn) önbelleğe alınır.
 
-## 6. Erişim kontrolü
+Muaf tutulanlar: kimlik doğrulama, profil, abonelik/faturalama uç noktaları. Kullanıcının abonelik sayfasına ulaşabilmesi için bunlar açık kalır.
 
-İki katman:
+**UI:** Giriş sonrası entitlement alınır.
+- Deneme sırasında üstte "X gün kaldı" şeridi gösterilir.
+- Süre dolunca veya erişim yoksa kullanıcı **abonelik sayfasına** yönlendirilir. Uygulama içeriği gösterilmez.
+- Abonelik sayfası platform tarafında tek bir yer olur. Plan kartları (ekran görüntüsündeki düzen), aylık/yıllık geçişi ve "Satın Al" butonu burada bulunur. Uygulamaya özel fiyatlandırma sonra eklenecek.
 
-1. **UI:** Giriş sonrası entitlement alınır. Deneme sırasında üstte "X gün kaldı" şeridi çıkar. Süre dolduğunda uygulama içeriği yerine fiyat planları ekranı gösterilir (ekran görüntüsündeki kart düzeni: plan kartları, aylık/yıllık geçişi, "Satın Al" butonu).
-2. **Backend:** Platform core'daki paylaşılan `JwtAuthenticationFilter` içinde, ilgili uygulamanın isteklerinde etkin durum kontrol edilir. Erişim yoksa `402` ve `SUBSCRIPTION_REQUIRED` kodu döner. Sonuç kısa süreli (ör. 60 sn) önbelleğe alınır.
+## 6. Kapsam
 
-Engellenen istekler: uygulamanın iş verisi uç noktaları. Engellenmeyenler: kimlik doğrulama, profil, faturalama/abonelik uç noktaları (kullanıcı ödeme yapabilsin diye).
+- Abonelik org bazlıdır. Kullanıcı bazlı abonelik yalnızca `USER` modu uygulamalarda kullanılır (`ProfileSubscription`).
+- CRM için kullanıcı sayısı ve depolama kullanımı `usage` olarak ileride eklenebilir. Şimdilik kapsam dışı.
+- HRM'de çalışan başına ücret yok.
 
-## 7. Uygulama bazında notlar
+## 7. Uygulama sırası
 
-| Uygulama | Mod | Fiyat modeli (taslak) | Mevcut katalog |
-|---|---|---|---|
-| CRM | ORGANIZATION | Kullanıcı başına aylık + depolama ek ücreti | Yok, eklenecek |
-| HRM | ORGANIZATION | Org düzeyinde paket; çalışan başına ücret yok | Yok, eklenecek |
-| PMS (ipms) | ORGANIZATION_AND_USER | Modül bazlı paketler | Var (14 gün) |
-| Vault | USER / ORGANIZATION | Bireysel/aile/ekip planları | Var (14 gün) |
-| Comm, Booking, Accounting | Belirlenecek | Belirlenecek | Yok |
+1. **Platform core:** `application.yml` ile deneme süresi okuma, kayıtta deneme açma, `LEGACY` plan ve sınırsız abonelik kaydı (mevcut organizasyonlar için), etkin durum hesabı, entitlement API, filtre.
+2. **Platform UI:** abonelik sayfası iskeleti, yönlendirme.
+3. **CRM** (pilot), sonra **HRM**.
+4. **PMS, Comm, Booking, Accounting, Vault.**
 
-Not: Pms'te zaten `SubscriptionAccount` ve `ModuleUpsellPage` var. Bunlar platformdaki abonelikle çakışmaması için entitlement kaynağı olarak platform kabul edilecek ve PMS'in kendi modeli buna bağlanacak.
+Her adım kendi commit'inde. Veritabanı değişikliği (mevcut kayıtların sınırsız aboneliğe alınması) remote DB'ye uygulanmadan önce ayrıca onay istenecek.
 
-## 8. Uygulama sırası
+## 8. Açık noktalar (sonra)
 
-1. Platform core: deneme başlatma (kayıt hook'u), etkin durum hesabı, entitlement API, filtre.
-2. Platform UI: abonelik/faturalama sayfası iskeleti.
-3. CRM (pilot), sonra HRM.
-4. PMS, Comm, Booking, Accounting, Vault.
-
-Her adım kendi branch'inde commit edilecek.
-
-## 9. Açık sorular
-
-1. **Mevcut hesaplar:** Kayıtlı ama aboneliği olmayan organizasyonlar ne olsun? (a) Aktif sayılsın, (b) bugünden itibaren 3 günlük deneme alsın.
-2. **Süre dolunca:** Tam kapatma (fiyat ekranı) mı, yoksa salt okunur mu?
-3. **Vault ve PMS:** Mevcut 14 günlük deneme 3 güne çekilsin mi?
-4. **Paylaşılan core değişikliği:** `JwtAuthenticationFilter` tüm uygulamaları etkiler. Bu değişikliğe onay veriyor musun, yoksa her uygulama kendi filtresinde mi kontrol etsin?
-5. **Deneme kapsamı:** Organizasyon başına mı (önerilen), yoksa kullanıcı başına mı?
+- Fiyatlar ve plan kartları içerikleri.
+- Ödeme sağlayıcısı entegrasyonu (`PAST_DUE` davranışı dahil).
+- Vault ve PMS'te mevcut 14 günlük denemenin 3 güne çekilmesi: şimdilik `application.yml` ile app bazlı ayarlanacak, değer 3 gün.
