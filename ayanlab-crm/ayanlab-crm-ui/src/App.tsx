@@ -84,9 +84,25 @@ export default function App() {
   };
 
   let content: ReactNode;
-  // A page the signed-in user cannot read shows the no-access notice and does not fetch its data.
+  // A page the signed-in user cannot read shows the permission error as a full-width red line and does not fetch its data.
   if (!can(readPerm)) {
-    content = <p role="alert">{t("common.permissionDenied")}</p>;
+    content = (
+      <div
+        role="alert"
+        style={{
+          width: "100%",
+          boxSizing: "border-box",
+          padding: "12px 16px",
+          marginBottom: 16,
+          borderRadius: 8,
+          background: "#fde2e2",
+          color: "#b91c1c",
+          fontSize: 14,
+        }}
+      >
+        Required permission: [{readPerm}]
+      </div>
+    );
   } else switch (page) {
     case "dashboard": content = <Dashboard session={session} />; break;
     case "companies": content = <Companies session={session} />; break;
