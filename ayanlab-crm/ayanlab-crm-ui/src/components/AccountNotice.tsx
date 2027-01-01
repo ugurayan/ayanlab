@@ -82,7 +82,12 @@ function ChannelVerify({ channel, session, onSessionChange }: { channel: Channel
     setBusy(true);
     setError(null);
     try {
-      await platformApi("/core/api/me/verification/send", { method: "POST", json: { channel } }, session);
+      const result = await platformApi<{ sent: boolean }>("/core/api/me/verification/send", { method: "POST", json: { channel } }, session);
+      // The platform answers 200 even when the provider rejected the message; only a sent code shows the entry field.
+      if (!result?.sent) {
+        setError(t("account.sendFailed"));
+        return;
+      }
       setSent(true);
     } catch (err) {
       setError(err instanceof Error ? err.message : t("account.sendFailed"));
