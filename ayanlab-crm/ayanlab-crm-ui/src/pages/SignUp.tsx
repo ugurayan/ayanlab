@@ -192,8 +192,12 @@ export function SignUp({ onLogin, onBackToLogin }: { onLogin: (s: Session) => vo
 
   async function searchOrganisations() {
     await run(async () => {
+      // The search needs the signed-in session; without it the request is treated as anonymous and rejected (403).
+      const active = await ensureSession();
       const results = await platformApi<OrgResult[]>(
-        `/core/api/onboarding/organizations/search?q=${encodeURIComponent(orgQuery.trim())}`
+        `/core/api/onboarding/organizations/search?q=${encodeURIComponent(orgQuery.trim())}`,
+        {},
+        active
       );
       setOrgResults(results ?? []);
       setSelectedOrg(null);
@@ -256,10 +260,10 @@ export function SignUp({ onLogin, onBackToLogin }: { onLogin: (s: Session) => vo
 
   /** Refreshes the tokens so they carry the organisation. Falls back to a password sign-in if the refresh still has none. */
   async function refreshTokens(active: Session): Promise<Session> {
-    const data = await platformApi<TokenData>("/core/api/auth/refresh", {
+    const data = await platformApi<TokenData>("/core/api/refresh", {
       method: "POST",
-      json: { refreshToken: active.refreshToken }
-    });
+      json: { refreshToken: active.refreshToken, appKey: "crm" }
+    }, active);
     const refreshed = sessionFromTokens(data, active.email, active.name);
     if (orgStage === "created" && !refreshed.orgId) {
       if (!password) throw new Error(t("signup.signInAgain"));
