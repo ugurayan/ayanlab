@@ -67,6 +67,7 @@ public class SecurityConfig {
                         "/core/api/forgot-username",
                         "/core/api/infra/otp/request",
                         "/core/api/infra/otp/verify",
+                        "/core/api/sms/textbelt/webhook",
                         "/core/api/availability").permitAll()
                 .requestMatchers(HttpMethod.GET, "/core/api/places/autocomplete").permitAll()
                 .requestMatchers(HttpMethod.GET, "/core/api/oauth/**").permitAll()

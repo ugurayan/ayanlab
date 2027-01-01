@@ -81,9 +81,15 @@ gcp:
   credentials-path: ${GOOGLE_APPLICATION_CREDENTIALS:}
 
 twilio:
+  enabled: ${TWILIO_ENABLED:false}
   account-sid: ${TWILIO_ACCOUNT_SID:}
   auth-token: ${TWILIO_AUTH_TOKEN:}
   from-number: ${TWILIO_FROM_NUMBER:}
+
+# Used when twilio.enabled is false. Free key "textbelt" allows one test SMS per day.
+textbelt:
+  api-key: ${TEXTBELT_API_KEY:textbelt}
+  base-url: ${TEXTBELT_BASE_URL:https://textbelt.com}
 
 ayanlabs:
   expose:

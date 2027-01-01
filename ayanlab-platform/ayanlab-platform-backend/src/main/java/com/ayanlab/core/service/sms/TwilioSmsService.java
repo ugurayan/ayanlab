@@ -8,6 +8,7 @@ import com.twilio.type.PhoneNumber;
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
@@ -23,6 +24,7 @@ import org.springframework.util.StringUtils;
  */
 @Slf4j
 @Service
+@ConditionalOnProperty(prefix = "twilio", name = "enabled", havingValue = "true")
 @RequiredArgsConstructor
 public class TwilioSmsService implements ISmsService {
 

@@ -19,4 +19,6 @@ public class TwilioProperties {
     private String accountSid = "";
     private String authToken = "";
     private String fromNumber = "";
+    /** When false, SMS goes through TextBelt instead of Twilio (env TWILIO_ENABLED). */
+    private boolean enabled = false;
 }
