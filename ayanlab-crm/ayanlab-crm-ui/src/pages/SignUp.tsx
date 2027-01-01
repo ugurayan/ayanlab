@@ -1,5 +1,22 @@
-import { useState, type CSSProperties } from "react";
-import { api, APP_ID, platformApi } from "../api";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
+
+/** True below the given width. Tablets in portrait and phones get the stacked layout. */
+function useNarrow(maxWidth = 900) {
+  const query = `(max-width: ${maxWidth}px)`;
+  const [narrow, setNarrow] = useState(() => typeof window !== "undefined" && window.matchMedia(query).matches);
+  useEffect(() => {
+    const mql = window.matchMedia(query);
+    const onChange = () => setNarrow(mql.matches);
+    mql.addEventListener("change", onChange);
+    return () => mql.removeEventListener("change", onChange);
+  }, [query]);
+  return narrow;
+}
+
+/** Lays children in a row that wraps, so fields stack on small screens without overflowing. */
+const rowStyle: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 12, alignItems: "flex-end", width: "100%" };
+const fieldStyle: CSSProperties = { flex: "1 1 220px", minWidth: 0 };
+import { api, APP_ID, platformApi, saveSession } from "../api";
 import type { Session } from "../types";
 import { LanguageSelect } from "../components/LanguageSelect";
 import { useT } from "../i18n/locale";
@@ -11,7 +28,7 @@ import {
   isValidUsPhone,
   phoneDigits
 } from "../authValidation";
-import { signInWithPassword } from "./Login";
+import { clearDraft, DRAFT_MAX_AGE_MS, draftStartedAt, loadDraft, saveDraft, WIZARD_STEPS, type OrgChoice, type OrgStage, type WizardStep } from "../lib/signupDraft";
 import { Center } from "@astryxdesign/core/Center";
 import { VStack, HStack } from "@astryxdesign/core/Layout";
 import { Card } from "@astryxdesign/core/Card";
@@ -32,42 +49,101 @@ interface OrgResult {
   description?: string | null;
 }
 
-type WizardStep = "personal" | "organisation" | "email" | "phone" | "dashboard";
-const STEPS: WizardStep[] = ["personal", "organisation", "email", "phone", "dashboard"];
+/** Token payload from register, login and refresh. */
+interface TokenData {
+  accessToken: string;
+  refreshToken: string;
+  userId: string;
+  profileId: string;
+  orgId?: string | null;
+}
+
+interface Context {
+  permissions: string[];
+  roles: string[];
+}
+
+/** Builds a session from a token payload. Permissions are loaded later, once the organisation exists. */
+function sessionFromTokens(data: TokenData, email: string, name: string): Session {
+  return {
+    accessToken: data.accessToken,
+    refreshToken: data.refreshToken,
+    userId: data.userId,
+    profileId: data.profileId,
+    orgId: data.orgId ?? "",
+    email,
+    name: name || email,
+    permissions: [],
+    roles: []
+  };
+}
 
 /**
- * Sign-up wizard: personal details, then create an organisation or request to join one, then e-mail and phone
- * validation. Validation can be skipped; the account banner keeps reminding until it is done. The trial starts
- * when an organisation is created.
+ * Sign-up wizard: personal details, then an organisation (create one or request to join), then a review. Nothing is
+ * sent to the server until the final "Create account" press. That press creates the account, then the organisation
+ * or join request, then refreshes the tokens so they carry the organisation. Steps can be revisited with Back, and the
+ * draft is kept in localStorage. The password is never stored.
  */
 export function SignUp({ onLogin, onBackToLogin }: { onLogin: (s: Session) => void; onBackToLogin: () => void }) {
   const { t } = useT();
-  const [step, setStep] = useState<WizardStep>("personal");
+  const narrow = useNarrow();
+  const initial = useMemo(() => loadDraft(), []);
+
+  const [step, setStep] = useState<WizardStep>(initial.step);
+  const [furthest, setFurthest] = useState<WizardStep>(initial.furthest);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [session, setSession] = useState<Session | null>(null);
 
-  // Step 1: personal details. The password is kept in memory only, to sign in again after each step.
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
+  // Step 1. The password is the only field that is not part of the draft.
+  const [firstName, setFirstName] = useState(initial.firstName);
+  const [lastName, setLastName] = useState(initial.lastName);
+  const [email, setEmail] = useState(initial.email);
+  const [phone, setPhone] = useState(initial.phone);
   const [password, setPassword] = useState("");
+  const [accountCreated, setAccountCreated] = useState(initial.accountCreated);
 
-  // Step 2: organisation.
-  const [orgMode, setOrgMode] = useState<"create" | "join">("create");
-  const [orgName, setOrgName] = useState("");
-  const [orgDescription, setOrgDescription] = useState("");
-  const [orgCreated, setOrgCreated] = useState(false);
-  const [orgQuery, setOrgQuery] = useState("");
+  // Step 2.
+  const [orgMode, setOrgMode] = useState<"create" | "join">(initial.orgMode);
+  const [orgName, setOrgName] = useState(initial.orgName);
+  const [orgDescription, setOrgDescription] = useState(initial.orgDescription);
+  const [orgQuery, setOrgQuery] = useState(initial.orgQuery);
   const [orgResults, setOrgResults] = useState<OrgResult[]>([]);
-  const [selectedOrg, setSelectedOrg] = useState<OrgResult | null>(null);
-  const [joinMessage, setJoinMessage] = useState("");
-  const [joinRequested, setJoinRequested] = useState(false);
+  const [selectedOrg, setSelectedOrg] = useState<OrgChoice | null>(initial.selectedOrg);
+  const [joinMessage, setJoinMessage] = useState(initial.joinMessage);
+  const [orgStage, setOrgStage] = useState<OrgStage>(initial.orgStage);
 
-  // Steps 3 and 4: verification codes.
-  const [code, setCode] = useState("");
-  const [codeSent, setCodeSent] = useState(false);
+  // The entered details are dropped one hour after the sign-up was started: the draft is cleared and the form reset.
+  const [draftStart] = useState(() => draftStartedAt() ?? Date.now());
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      if (Date.now() - draftStart > DRAFT_MAX_AGE_MS) {
+        clearDraft();
+        window.location.reload();
+      }
+    }, 30_000);
+    return () => window.clearInterval(id);
+  }, [draftStart]);
+
+  // Keep the draft in step with the form, without the password.
+  useEffect(() => {
+    saveDraft({
+      step,
+      furthest,
+      firstName,
+      lastName,
+      email,
+      phone,
+      orgMode,
+      orgName,
+      orgDescription,
+      orgQuery,
+      selectedOrg,
+      joinMessage,
+      accountCreated,
+      orgStage
+    });
+  }, [step, furthest, firstName, lastName, email, phone, orgMode, orgName, orgDescription, orgQuery, selectedOrg, joinMessage, accountCreated, orgStage]);
 
   const validFirst = isValidName(firstName);
   const validLast = isValidName(lastName);
@@ -75,10 +151,14 @@ export function SignUp({ onLogin, onBackToLogin }: { onLogin: (s: Session) => vo
   const validPhone = isValidUsPhone(phone);
   const validPassword = isStrongPassword(password);
   const personalValid = validFirst && validLast && validEmail && validPhone && validPassword;
+  const orgReady = orgStage !== "none" || (orgMode === "create" ? isValidName(orgName) : selectedOrg !== null);
+  const orgLocked = orgStage !== "none";
+  const personalLocked = accountCreated;
 
-  const stepIndex = STEPS.indexOf(step);
+  const stepIndex = WIZARD_STEPS.indexOf(step);
+  const furthestIndex = WIZARD_STEPS.indexOf(furthest);
 
-  /** Runs a request for the busy state and shows any error inline. */
+  /** Runs an async action with the busy state and shows any error inline. */
   async function run(action: () => Promise<void>) {
     if (busy) return;
     setBusy(true);
@@ -92,125 +172,117 @@ export function SignUp({ onLogin, onBackToLogin }: { onLogin: (s: Session) => vo
     }
   }
 
-  /**
-   * Signs in again so the token carries the organisation and verification claims. Right after an organisation is
-   * created, the first token can be rejected as stale by the authorization check, so a few attempts are made with a
-   * short wait between them.
-   */
-  async function refreshSession(): Promise<Session> {
-    let lastError: unknown = null;
-    for (let attempt = 0; attempt < 4; attempt++) {
-      try {
-        const fresh = await signInWithPassword(email.trim(), password);
-        setSession(fresh);
-        return fresh;
-      } catch (err) {
-        lastError = err;
-        await new Promise((resolve) => setTimeout(resolve, 1000 * (attempt + 1)));
-      }
-    }
-    throw lastError;
-  }
-
-  function next() {
-    setCode("");
-    setCodeSent(false);
+  function goTo(target: WizardStep) {
     setError(null);
-    setStep(STEPS[Math.min(stepIndex + 1, STEPS.length - 1)]);
+    setStep(target);
+    if (WIZARD_STEPS.indexOf(target) > furthestIndex) setFurthest(target);
   }
 
-  async function submitPersonal() {
-    if (!personalValid) return;
-    await run(async () => {
-      await api("/crm/api/auth/register", {
-        method: "POST",
-        json: {
-          email: email.trim(),
-          password,
-          firstName: firstName.trim(),
-          lastName: lastName.trim(),
-          phone: phoneDigits(phone),
-          phoneCountryIso: "US",
-          phoneCountryCode: "1"
-        }
-      });
-      setSession(await signInWithPassword(email.trim(), password));
-      next();
-    });
+  function back() {
+    if (stepIndex > 0) goTo(WIZARD_STEPS[stepIndex - 1]);
   }
 
-  async function createOrganisation() {
-    if (!session || !isValidName(orgName)) return;
-    await run(async () => {
-      await platformApi("/core/api/onboarding/organizations", {
-        method: "POST",
-        json: { name: orgName.trim(), description: orgDescription.trim() || null, appId: APP_ID }
-      }, session);
-      await refreshSession();
-      setOrgCreated(true);
-      next();
-    });
+  function nextFromPersonal() {
+    if (personalValid) goTo("organisation");
+  }
+
+  function nextFromOrganisation() {
+    if (orgReady) goTo("review");
   }
 
   async function searchOrganisations() {
-    if (!session) return;
     await run(async () => {
       const results = await platformApi<OrgResult[]>(
-        `/core/api/onboarding/organizations/search?q=${encodeURIComponent(orgQuery.trim())}`,
-        {},
-        session
+        `/core/api/onboarding/organizations/search?q=${encodeURIComponent(orgQuery.trim())}`
       );
       setOrgResults(results ?? []);
       setSelectedOrg(null);
     });
   }
 
-  async function requestToJoin() {
-    if (!session || !selectedOrg) return;
-    await run(async () => {
-      await platformApi(`/core/api/onboarding/organizations/${selectedOrg.id}/join-requests`, {
-        method: "POST",
-        json: { appId: APP_ID, message: joinMessage.trim() || null }
-      }, session);
-      await refreshSession();
-      setJoinRequested(true);
-      next();
+  /** Signs in with the password without saving the session, so a half-finished sign-up is never kept as logged in. */
+  async function loginNoSave(): Promise<Session> {
+    const data = await api<TokenData>("/crm/api/auth/login", {
+      method: "POST",
+      json: { email: email.trim(), password, appKey: "crm" }
     });
+    return sessionFromTokens(data, email.trim(), `${firstName.trim()} ${lastName.trim()}`);
   }
 
-  async function sendCode(channel: "email" | "mobile") {
-    if (!session) return;
-    await run(async () => {
-      await platformApi("/core/api/me/verification/send", { method: "POST", json: { channel } }, session);
-      setCodeSent(true);
-    });
-  }
-
-  async function confirmCode(channel: "email" | "mobile") {
-    if (!session || code.trim() === "") return;
-    await run(async () => {
-      const ok = await platformApi<boolean>("/core/api/me/verification/confirm", {
-        method: "POST",
-        json: { channel, code: code.trim() }
-      }, session);
-      if (!ok) {
-        setError(t("signup.codeWrong"));
-        return;
+  /** Creates the account once. Afterwards the session is kept in memory; without it, the password signs in again. */
+  async function ensureSession(): Promise<Session> {
+    if (session) return session;
+    if (accountCreated) {
+      const again = await loginNoSave();
+      setSession(again);
+      return again;
+    }
+    const data = await api<TokenData>("/crm/api/auth/register", {
+      method: "POST",
+      json: {
+        email: email.trim(),
+        password,
+        firstName: firstName.trim(),
+        lastName: lastName.trim(),
+        phone: phoneDigits(phone),
+        phoneCountryIso: "US",
+        phoneCountryCode: "1"
       }
-      next();
     });
+    setAccountCreated(true);
+    const created = sessionFromTokens(data, email.trim(), `${firstName.trim()} ${lastName.trim()}`);
+    setSession(created);
+    return created;
   }
 
-  /** Signs in once more so the session has every claim (organisation, verification), then enters the workspace. */
-  async function enterWorkspace() {
-    onLogin(await refreshSession());
+  /** Creates the organisation or sends the join request, unless an earlier attempt already did. */
+  async function ensureOrganisation(active: Session) {
+    if (orgStage !== "none") return;
+    if (orgMode === "create") {
+      await platformApi("/core/api/onboarding/organizations", {
+        method: "POST",
+        json: { name: orgName.trim(), description: orgDescription.trim() || null, appId: APP_ID }
+      }, active);
+      setOrgStage("created");
+      return;
+    }
+    if (!selectedOrg) throw new Error(t("signup.org.pickOne"));
+    await platformApi(`/core/api/onboarding/organizations/${selectedOrg.id}/join-requests`, {
+      method: "POST",
+      json: { appId: APP_ID, message: joinMessage.trim() || null }
+    }, active);
+    setOrgStage("requested");
+  }
+
+  /** Refreshes the tokens so they carry the organisation. Falls back to a password sign-in if the refresh still has none. */
+  async function refreshTokens(active: Session): Promise<Session> {
+    const data = await platformApi<TokenData>("/core/api/auth/refresh", {
+      method: "POST",
+      json: { refreshToken: active.refreshToken }
+    });
+    const refreshed = sessionFromTokens(data, active.email, active.name);
+    if (orgStage === "created" && !refreshed.orgId) {
+      if (!password) throw new Error(t("signup.signInAgain"));
+      return loginNoSave();
+    }
+    return refreshed;
   }
 
   async function finish() {
-    await run(enterWorkspace);
+    if (!personalValid || !orgReady) return;
+    await run(async () => {
+      const active = await ensureSession();
+      await ensureOrganisation(active);
+      const fresh = await refreshTokens(active);
+      const ctx = await api<Context>("/crm/api/authorization/context", { method: "GET" }, fresh);
+      const full: Session = { ...fresh, permissions: ctx.permissions ?? [], roles: ctx.roles ?? [] };
+      saveSession(full);
+      clearDraft();
+      onLogin(full);
+    });
   }
 
-  const stepTitle = t(`signup.step.${step}`);
+  const orgChoiceLabel = orgMode === "create" ? orgName.trim() : selectedOrg?.name ?? "";
 
   return (
     <Center role="main" axis="both" padding={6} style={pageStyle}>
@@ -223,231 +295,168 @@ export function SignUp({ onLogin, onBackToLogin }: { onLogin: (s: Session) => vo
           <Text type="body" weight="bold" size="lg">{t("app.name")}</Text>
         </VStack>
 
-        <Card padding={8} width="100%">
-          <HStack gap={6} vAlign="start">
-          <VStack gap={0} hAlign="stretch" style={{ width: 220, flexShrink: 0 }}>
-            <Stepper orientation="vertical" activeStep={stepIndex} label={t("signup.progress")}>
-              {STEPS.map((s, i) => (
-                <StepItem key={s} step={i} label={t(`signup.step.${s}`)} />
-              ))}
-            </Stepper>
-          </VStack>
-          <VStack gap={4} hAlign="stretch" style={{ flex: 1, minWidth: 0, width: "100%" }}>
-            <VStack gap={1} hAlign="center">
-              <Heading level={2} accessibilityLevel={1}>{t("signup.title")}</Heading>
-              <Text type="body" color="secondary" size="sm">
-                {t("signup.stepOf", { current: stepIndex + 1, total: STEPS.length })} · {stepTitle}
-              </Text>
-            </VStack>
-
-            {error && <Banner status="error" title={error} container="card" />}
-
-            {step === "personal" && (
-              <VStack gap={4} hAlign="stretch">
-                <HStack gap={3} vAlign="start">
-                  <TextInput
-                    label={t("signup.firstName")}
-                    value={firstName}
-                    onChange={setFirstName}
-                    autoComplete="given-name"
-                    size="lg"
-                    status={firstName && !validFirst ? { type: "error", message: t("signup.name_invalid") } : undefined}
-                  />
-                  <TextInput
-                    label={t("signup.lastName")}
-                    value={lastName}
-                    onChange={setLastName}
-                    autoComplete="family-name"
-                    size="lg"
-                    status={lastName && !validLast ? { type: "error", message: t("signup.name_invalid") } : undefined}
-                  />
-                </HStack>
-                <TextInput
-                  label={t("login.email")}
-                  value={email}
-                  onChange={setEmail}
-                  type="email"
-                  autoComplete="email"
-                  size="lg"
-                  status={email && !validEmail ? { type: "error", message: t("auth.email_invalid") } : undefined}
-                />
-                <TextInput
-                  label={t("signup.phone")}
-                  value={phone}
-                  onChange={(v) => setPhone(formatUsPhone(v))}
-                  type="tel"
-                  autoComplete="tel-national"
-                  inputMode="tel"
-                  size="lg"
-                  status={phone && !validPhone ? { type: "error", message: t("signup.phone_invalid") } : undefined}
-                />
-                <TextInput
-                  label={t("signup.password")}
-                  value={password}
-                  onChange={setPassword}
-                  type="password"
-                  autoComplete="new-password"
-                  size="lg"
-                  description={t("signup.passwordHint")}
-                  status={password && !validPassword ? { type: "error", message: t("signup.password_weak") } : undefined}
-                  onEnter={submitPersonal}
-                />
-                <Button
-                  label={busy ? t("signup.submitting") : t("signup.next")}
-                  variant="primary"
-                  size="lg"
-                  isLoading={busy}
-                  isDisabled={!personalValid}
-                  onClick={submitPersonal}
-                />
+        <Card padding={narrow ? 4 : 8} width="100%">
+          <div style={{ display: "flex", flexDirection: narrow ? "column" : "row", gap: narrow ? 16 : 24, alignItems: narrow ? "stretch" : "flex-start", width: "100%" }}>
+            <div style={narrow ? { width: "100%", overflowX: "auto" } : { width: 220, flexShrink: 0 }}>
+              <Stepper orientation={narrow ? "horizontal" : "vertical"} activeStep={stepIndex} label={t("signup.progress")}>
+                {WIZARD_STEPS.map((s, i) => (
+                  <StepItem key={s} step={i} label={t(`signup.step.${s}`)} />
+                ))}
+              </Stepper>
+            </div>
+            <VStack gap={4} hAlign="stretch" style={{ flex: 1, minWidth: 0, width: "100%" }}>
+              <VStack gap={1} hAlign="center">
+                <Heading level={2} accessibilityLevel={1}>{t("signup.title")}</Heading>
+                <Text type="body" color="secondary" size="sm">
+                  {t("signup.stepOf", { current: stepIndex + 1, total: WIZARD_STEPS.length })} · {t(`signup.step.${step}`)}
+                </Text>
               </VStack>
-            )}
 
-            {step === "organisation" && (
-              <VStack gap={4} hAlign="stretch">
-                <HStack gap={2}>
-                  <Button
-                    label={t("signup.org.create")}
-                    variant={orgMode === "create" ? "primary" : "secondary"}
-                    onClick={() => setOrgMode("create")}
-                  />
-                  <Button
-                    label={t("signup.org.join")}
-                    variant={orgMode === "join" ? "primary" : "secondary"}
-                    onClick={() => setOrgMode("join")}
-                  />
-                </HStack>
+              {error && <Banner status="error" title={error} container="card" />}
 
-                {orgMode === "create" ? (
-                  <VStack gap={4} hAlign="stretch">
-                    <TextInput label={t("signup.org.name")} value={orgName} onChange={setOrgName} size="lg" />
-                    <TextInput label={t("signup.org.description")} value={orgDescription} onChange={setOrgDescription} size="lg" />
-                    <Text type="body" color="secondary" size="sm">{t("signup.org.trialNote")}</Text>
+              {step === "personal" && (
+                <VStack gap={4} hAlign="stretch">
+                  <div style={rowStyle}>
+                    <div style={fieldStyle}><TextInput
+                      label={t("signup.firstName")}
+                      value={firstName}
+                      onChange={setFirstName}
+                      autoComplete="given-name"
+                      size="lg"
+                      isDisabled={personalLocked}
+                      status={firstName && !validFirst ? { type: "error", message: t("signup.name_invalid") } : undefined}
+                    /></div>
+                    <div style={fieldStyle}><TextInput
+                      label={t("signup.lastName")}
+                      value={lastName}
+                      onChange={setLastName}
+                      autoComplete="family-name"
+                      size="lg"
+                      isDisabled={personalLocked}
+                      status={lastName && !validLast ? { type: "error", message: t("signup.name_invalid") } : undefined}
+                    /></div>
+                  </div>
+                  <TextInput
+                    label={t("login.email")}
+                    value={email}
+                    onChange={setEmail}
+                    type="email"
+                    autoComplete="email"
+                    size="lg"
+                    isDisabled={personalLocked}
+                    status={email && !validEmail ? { type: "error", message: t("auth.email_invalid") } : undefined}
+                  />
+                  <TextInput
+                    label={t("signup.phone")}
+                    value={phone}
+                    onChange={(v) => setPhone(formatUsPhone(v))}
+                    type="tel"
+                    autoComplete="tel-national"
+                    inputMode="tel"
+                    size="lg"
+                    isDisabled={personalLocked}
+                    status={phone && !validPhone ? { type: "error", message: t("signup.phone_invalid") } : undefined}
+                  />
+                  <TextInput
+                    label={t("signup.password")}
+                    value={password}
+                    onChange={setPassword}
+                    type="password"
+                    autoComplete="new-password"
+                    size="lg"
+                    description={t("signup.passwordHint")}
+                    status={password && !validPassword ? { type: "error", message: t("signup.password_weak") } : undefined}
+                    onEnter={nextFromPersonal}
+                  />
+                  <Button label={t("signup.next")} variant="primary" size="lg" isDisabled={!personalValid} onClick={nextFromPersonal} />
+                </VStack>
+              )}
+
+              {step === "organisation" && (
+                <VStack gap={4} hAlign="stretch">
+                  <HStack gap={2}>
                     <Button
-                      label={busy ? t("signup.submitting") : t("signup.org.submit")}
+                      label={t("signup.org.create")}
+                      variant={orgMode === "create" ? "primary" : "secondary"}
+                      isDisabled={orgLocked}
+                      onClick={() => setOrgMode("create")}
+                    />
+                    <Button
+                      label={t("signup.org.join")}
+                      variant={orgMode === "join" ? "primary" : "secondary"}
+                      isDisabled={orgLocked}
+                      onClick={() => setOrgMode("join")}
+                    />
+                  </HStack>
+
+                  {orgMode === "create" ? (
+                    <VStack gap={4} hAlign="stretch">
+                      <TextInput label={t("signup.org.name")} value={orgName} onChange={setOrgName} size="lg" isDisabled={orgLocked} />
+                      <TextInput label={t("signup.org.description")} value={orgDescription} onChange={setOrgDescription} size="lg" isDisabled={orgLocked} />
+                      <Text type="body" color="secondary" size="sm">{t("signup.org.trialNote")}</Text>
+                    </VStack>
+                  ) : (
+                    <VStack gap={4} hAlign="stretch">
+                      <div style={rowStyle}>
+                        <div style={fieldStyle}><TextInput label={t("signup.org.search")} value={orgQuery} onChange={setOrgQuery} size="lg" onEnter={searchOrganisations} isDisabled={orgLocked} /></div>
+                        <Button label={t("signup.org.searchButton")} variant="secondary" isDisabled={busy || orgLocked} onClick={searchOrganisations} />
+                      </div>
+                      {orgResults.map((org) => (
+                        <Button
+                          key={org.id}
+                          label={`${org.name} (${org.code})`}
+                          variant={selectedOrg?.id === org.id ? "primary" : "secondary"}
+                          isDisabled={orgLocked}
+                          onClick={() => setSelectedOrg({ id: org.id, name: org.name, code: org.code })}
+                        />
+                      ))}
+                      {selectedOrg && (
+                        <TextInput label={t("signup.org.message")} value={joinMessage} onChange={setJoinMessage} size="lg" isDisabled={orgLocked} />
+                      )}
+                    </VStack>
+                  )}
+
+                  <div style={{ ...rowStyle, justifyContent: "flex-end" }}>
+                    <Button label={t("signup.back")} variant="ghost" isDisabled={busy} onClick={back} />
+                    <Button label={t("signup.next")} variant="primary" isDisabled={!orgReady} onClick={nextFromOrganisation} />
+                  </div>
+                </VStack>
+              )}
+
+              {step === "review" && (
+                <VStack gap={4} hAlign="stretch">
+                  <Text type="body" color="secondary">{t("signup.review.intro")}</Text>
+                  <VStack gap={2} hAlign="stretch">
+                    <Text type="body" size="sm">{t("signup.review.name")}: {firstName.trim()} {lastName.trim()}</Text>
+                    <Text type="body" size="sm">{t("login.email")}: {email.trim()}</Text>
+                    <Text type="body" size="sm">{t("signup.phone")}: {phone}</Text>
+                    <Text type="body" size="sm">
+                      {orgMode === "create" ? t("signup.review.createOrg") : t("signup.review.joinOrg")}: {orgChoiceLabel}
+                    </Text>
+                  </VStack>
+                  {!personalValid && <Banner status="warning" title={t("signup.review.passwordNeeded")} container="card" />}
+                  <div style={{ ...rowStyle, justifyContent: "flex-end" }}>
+                    <Button label={t("signup.back")} variant="ghost" isDisabled={busy} onClick={back} />
+                    <Button
+                      label={busy ? t("signup.submitting") : t("signup.createAccount")}
                       variant="primary"
                       size="lg"
                       isLoading={busy}
-                      isDisabled={!isValidName(orgName) || !session}
-                      onClick={createOrganisation}
+                      isDisabled={!personalValid || !orgReady || busy}
+                      onClick={finish}
                     />
-                  </VStack>
-                ) : (
-                  <VStack gap={4} hAlign="stretch">
-                    <HStack gap={2} vAlign="end">
-                      <TextInput label={t("signup.org.search")} value={orgQuery} onChange={setOrgQuery} size="lg" onEnter={searchOrganisations} />
-                      <Button label={t("signup.org.searchButton")} variant="secondary" isDisabled={busy || !session} onClick={searchOrganisations} />
-                    </HStack>
-                    {orgResults.map((org) => (
-                      <Button
-                        key={org.id}
-                        label={`${org.name} (${org.code})`}
-                        variant={selectedOrg?.id === org.id ? "primary" : "secondary"}
-                        onClick={() => setSelectedOrg(org)}
-                      />
-                    ))}
-                    {selectedOrg && (
-                      <>
-                        <TextInput label={t("signup.org.message")} value={joinMessage} onChange={setJoinMessage} size="lg" />
-                        <Button
-                          label={busy ? t("signup.submitting") : t("signup.org.sendRequest")}
-                          variant="primary"
-                          size="lg"
-                          isLoading={busy}
-                          onClick={requestToJoin}
-                        />
-                      </>
-                    )}
-                  </VStack>
-                )}
-              </VStack>
-            )}
+                  </div>
+                </VStack>
+              )}
 
-            {step === "email" && (
-              <VerifyStep
-                busy={busy}
-                codeSent={codeSent}
-                code={code}
-                onCode={setCode}
-                onSend={() => sendCode("email")}
-                onVerify={() => confirmCode("email")}
-                onSkip={next}
-                label={t("signup.email.label", { email: email.trim() })}
-                t={t}
-              />
-            )}
-
-            {step === "phone" && (
-              <VerifyStep
-                busy={busy}
-                codeSent={codeSent}
-                code={code}
-                onCode={setCode}
-                onSend={() => sendCode("mobile")}
-                onVerify={() => confirmCode("mobile")}
-                onSkip={next}
-                label={t("signup.phone.label", { phone: phone })}
-                t={t}
-              />
-            )}
-
-
-            {step === "dashboard" && (
-              <VStack gap={4} hAlign="stretch">
-                <Text type="body" color="secondary">{t("signup.dashboard.ready")}</Text>
-                {orgCreated && <Text type="body" color="secondary" size="sm">{t("signup.trialStarted")}</Text>}
-                {joinRequested && <Text type="body" color="secondary" size="sm">{t("signup.org.pendingApproval")}</Text>}
-                <Button
-                  label={busy ? t("signup.submitting") : t("signup.dashboard.open")}
-                  variant="primary"
-                  size="lg"
-                  isLoading={busy}
-                  onClick={finish}
-                />
-              </VStack>
-            )}
-
-            <HStack gap={1} hAlign="center" vAlign="center">
-              <Text type="body" color="secondary" size="sm">{t("signup.haveAccount")}</Text>
-              <Button label={t("signup.backToSignIn")} variant="ghost" size="sm" isDisabled={busy} onClick={onBackToLogin} />
-            </HStack>
-          </VStack>
-          </HStack>
+              <HStack gap={1} hAlign="center" vAlign="center">
+                <Text type="body" color="secondary" size="sm">{t("signup.haveAccount")}</Text>
+                <Button label={t("signup.backToSignIn")} variant="ghost" size="sm" isDisabled={busy} onClick={onBackToLogin} />
+              </HStack>
+            </VStack>
+          </div>
         </Card>
       </VStack>
     </Center>
-  );
-}
-
-/** Shared layout for the e-mail and phone validation steps. */
-function VerifyStep(props: {
-  busy: boolean;
-  codeSent: boolean;
-  code: string;
-  onCode: (v: string) => void;
-  onSend: () => void;
-  onVerify: () => void;
-  onSkip: () => void;
-  label: string;
-  t: (key: string, vars?: Record<string, string | number>) => string;
-}) {
-  const { t } = props;
-  return (
-    <VStack gap={4} hAlign="stretch">
-      <Text type="body" color="secondary" size="sm">{props.label}</Text>
-      <Button
-        label={props.codeSent ? t("signup.code.resend") : t("signup.code.send")}
-        variant="secondary"
-        isDisabled={props.busy}
-        onClick={props.onSend}
-      />
-      {props.codeSent && (
-        <HStack gap={2} vAlign="end">
-          <TextInput label={t("signup.code.label")} value={props.code} onChange={props.onCode} inputMode="numeric" size="lg" onEnter={props.onVerify} />
-          <Button label={t("signup.code.verify")} variant="primary" isDisabled={props.busy || props.code.trim() === ""} onClick={props.onVerify} />
-        </HStack>
-      )}
-      <Button label={t("signup.skip")} variant="ghost" isDisabled={props.busy} onClick={props.onSkip} />
-    </VStack>
   );
 }
