@@ -129,7 +129,7 @@ public class CacheBackedOtpAdapter implements OtpPort {
         String body = props.getMessageTemplate().replace("{code}", code);
         try {
             if ("sms".equals(channel)) {
-                smsService.sendSms(destination, body);
+                smsService.sendSms(destination, body, com.ayanlab.core.enums.SmsTypeEnum.PHONE_VALIDATION);
                 return true;
             }
             if ("email".equals(channel)) {

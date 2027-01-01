@@ -266,7 +266,8 @@ public class UserService implements IUserService {
                 smsService.sendSms(
                         u.getMobile(),
                         "Your IPMS verification code is: " + code
-                                + ". Expires in " + verificationProperties.getMobileCodeExpirationMinutes() + " minutes."
+                                + ". Expires in " + verificationProperties.getMobileCodeExpirationMinutes() + " minutes.",
+                        com.ayanlab.core.enums.SmsTypeEnum.PHONE_VALIDATION
                 );
             } catch (Exception e) {
                 log.error("[generateMobileCode] SMS send failed to={}: {}", u.getMobile(), e.getMessage());

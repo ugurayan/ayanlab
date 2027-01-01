@@ -1,6 +1,11 @@
 package com.ayanlab.core.service.sms;
 
 import com.ayanlab.core.config.TwilioProperties;
+import com.ayanlab.core.entity.SmsLog;
+import com.ayanlab.core.enums.SmsProviderEnum;
+import com.ayanlab.core.enums.SmsTypeEnum;
+import com.ayanlab.core.repository.SmsLogRepository;
+import com.ayanlab.core.util.IdGenerator;
 import com.ayanlab.core.exception.CoreException;
 import com.twilio.Twilio;
 import com.twilio.rest.api.v2010.account.Message;
@@ -29,6 +34,7 @@ import org.springframework.util.StringUtils;
 public class TwilioSmsService implements ISmsService {
 
     private final TwilioProperties twilioProperties;
+    private final SmsLogRepository smsLogRepository;
     private volatile boolean initialized;
 
     @PostConstruct
@@ -45,7 +51,7 @@ public class TwilioSmsService implements ISmsService {
     }
 
     @Override
-    public void sendSms(String phoneNumber, String message) {
+    public void sendSms(String phoneNumber, String message, SmsTypeEnum type) {
         if (!initialized) {
             throw new CoreException("SMS_NOT_CONFIGURED", "Twilio is not configured");
         }
@@ -59,6 +65,7 @@ public class TwilioSmsService implements ISmsService {
                     message
             ).create();
             log.info("Twilio SMS sent sid={} to={} status={}", sent.getSid(), phoneNumber, sent.getStatus());
+            record(phoneNumber, message, type);
         } catch (Exception e) {
             log.error("Twilio SMS failed to={}: {}", phoneNumber, e.getMessage());
             throw new CoreException("SMS_SEND_FAILED", "Failed to send SMS: " + e.getMessage());
@@ -74,6 +81,23 @@ public class TwilioSmsService implements ISmsService {
      */
     @Override
     public void sendVerification(String phoneNumber, String message, String reference) {
-        sendSms(phoneNumber, message);
+        sendSms(phoneNumber, message, SmsTypeEnum.PHONE_VALIDATION);
+    }
+
+    /** Logs a sent message. A logging failure is only warned about: the SMS has already been sent. */
+    private void record(String to, String body, SmsTypeEnum type) {
+        try {
+            SmsLog row = SmsLog.builder()
+                    .toNumber(to)
+                    .fromNumber(twilioProperties.getFromNumber())
+                    .message(body)
+                    .provider(SmsProviderEnum.TWILIO)
+                    .smsType(type)
+                    .build();
+            IdGenerator.assignIfAbsent(row);
+            smsLogRepository.save(row);
+        } catch (Exception e) {
+            log.warn("SMS sent but not logged to={}: {}", to, e.getMessage());
+        }
     }
 }

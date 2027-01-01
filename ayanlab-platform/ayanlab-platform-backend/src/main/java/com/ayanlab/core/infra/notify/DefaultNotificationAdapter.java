@@ -78,7 +78,7 @@ public class DefaultNotificationAdapter implements NotificationPort {
             String phone = stringProp(payload, "phone");
             if (phone != null) {
                 try {
-                    smsService.sendSms(phone, request.title() + ": " + request.body());
+                    smsService.sendSms(phone, request.title() + ": " + request.body(), com.ayanlab.core.enums.SmsTypeEnum.NOTIFICATION);
                 } catch (Exception e) {
                     log.warn("notification SMS failed userId={}: {}", userId, e.getMessage());
                 }

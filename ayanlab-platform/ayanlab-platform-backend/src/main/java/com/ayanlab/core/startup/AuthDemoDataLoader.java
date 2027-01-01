@@ -15,7 +15,9 @@ import com.ayanlab.core.entity.Permission;
 import com.ayanlab.core.entity.ProfilePermission;
 import com.ayanlab.core.entity.ProfileUserType;
 import com.ayanlab.core.entity.Role;
-import com.ayanlab.core.entity.TwilioSmsLog;
+import com.ayanlab.core.entity.SmsLog;
+import com.ayanlab.core.enums.SmsProviderEnum;
+import com.ayanlab.core.enums.SmsTypeEnum;
 import com.ayanlab.core.entity.User;
 import com.ayanlab.core.entity.UserDetail;
 import com.ayanlab.core.entity.UserProfile;
@@ -74,7 +76,7 @@ public class AuthDemoDataLoader implements CommandLineRunner {
     private final ProfilePermissionRepository profilePermissionRepository;
     private final UserDetailRepository userDetailRepository;
     private final NotificationTemplateRepository notificationTemplateRepository;
-    private final TwilioSmsLogRepository twilioSmsLogRepository;
+    private final SmsLogRepository smsLogRepository;
 
     public AuthDemoDataLoader(AppRepository appRepository,
                           UserRepository userRepository,
@@ -93,7 +95,7 @@ public class AuthDemoDataLoader implements CommandLineRunner {
                           ProfilePermissionRepository profilePermissionRepository,
                           UserDetailRepository userDetailRepository,
                           NotificationTemplateRepository notificationTemplateRepository,
-                          TwilioSmsLogRepository twilioSmsLogRepository) {
+                          SmsLogRepository smsLogRepository) {
         this.appRepository = appRepository;
         this.userRepository = userRepository;
         this.userProfileRepository = userProfileRepository;
@@ -111,7 +113,7 @@ public class AuthDemoDataLoader implements CommandLineRunner {
         this.profilePermissionRepository = profilePermissionRepository;
         this.userDetailRepository = userDetailRepository;
         this.notificationTemplateRepository = notificationTemplateRepository;
-        this.twilioSmsLogRepository = twilioSmsLogRepository;
+        this.smsLogRepository = smsLogRepository;
     }
 
     @Override
@@ -227,13 +229,15 @@ public class AuthDemoDataLoader implements CommandLineRunner {
             notificationTemplateRepository.save(nt);
         }
 
-        if (!twilioSmsLogRepository.existsByToNumberAndMessage(DEMO_SMS_TO, DEMO_SMS_MESSAGE)) {
-            TwilioSmsLog sms = TwilioSmsLog.builder()
+        if (!smsLogRepository.existsByToNumberAndMessage(DEMO_SMS_TO, DEMO_SMS_MESSAGE)) {
+            SmsLog sms = SmsLog.builder()
                 .toNumber(DEMO_SMS_TO)
                 .message(DEMO_SMS_MESSAGE)
+                .provider(SmsProviderEnum.TWILIO)
+                .smsType(SmsTypeEnum.INFORMATION)
                 .build();
             IdGenerator.assignIfAbsent(sms);
-            twilioSmsLogRepository.save(sms);
+            smsLogRepository.save(sms);
         }
 
         System.out.println("[AuthDemoDataLoader] Demo rows ensured for Module, Organization, join tables, templates, SMS log, and USER role permission.");
