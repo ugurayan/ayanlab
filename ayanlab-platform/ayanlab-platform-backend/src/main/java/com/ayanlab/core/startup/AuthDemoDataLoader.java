@@ -235,6 +235,7 @@ public class AuthDemoDataLoader implements CommandLineRunner {
                 .message(DEMO_SMS_MESSAGE)
                 .provider(SmsProviderEnum.TWILIO)
                 .smsType(SmsTypeEnum.INFORMATION)
+                .status(com.ayanlab.core.enums.SmsStatusEnum.SENT)
                 .build();
             IdGenerator.assignIfAbsent(sms);
             smsLogRepository.save(sms);

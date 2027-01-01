@@ -1,6 +1,8 @@
 package com.ayanlab.core.service.sms;
 
 import com.ayanlab.core.config.TextBeltProperties;
+import com.ayanlab.core.enums.SmsProviderEnum;
+import com.ayanlab.core.enums.SmsTypeEnum;
 import com.ayanlab.core.exception.CoreException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -35,6 +37,7 @@ import java.util.stream.Collectors;
 public class TextBeltClient {
 
     private final TextBeltProperties props;
+    private final SmsLogWriter smsLog;
     private final ObjectMapper objectMapper;
     private final HttpClient httpClient = HttpClient.newBuilder()
             .connectTimeout(Duration.ofSeconds(10))
@@ -43,12 +46,19 @@ public class TextBeltClient {
     public record SendResult(String textId, int quotaRemaining) {}
 
     public SendResult send(String phone, String message, String replyWebhookUrl, String webhookData) {
+        return send(phone, message, replyWebhookUrl, webhookData, SmsTypeEnum.OTHER);
+    }
+
+    /** Sends through TextBelt and logs the attempt with TextBelt's response, or the error. */
+    public SendResult send(String phone, String message, String replyWebhookUrl, String webhookData, SmsTypeEnum type) {
         if (!StringUtils.hasText(phone)) {
             throw new CoreException("VALIDATION_ERROR", "Phone number is required for SMS");
         }
+        String body = message == null ? "" : message;
+        SmsLogWriter.Attempt attempt = new SmsLogWriter.Attempt(SmsProviderEnum.TEXTBELT, null, phone, body, type);
         Map<String, String> form = new LinkedHashMap<>();
         form.put("phone", phone);
-        form.put("message", message == null ? "" : message);
+        form.put("message", body);
         form.put("key", props.getApiKey());
         if (StringUtils.hasText(replyWebhookUrl)) {
             form.put("replyWebhookUrl", replyWebhookUrl);
@@ -56,15 +66,24 @@ public class TextBeltClient {
         if (StringUtils.hasText(webhookData)) {
             form.put("webhookData", webhookData);
         }
-        JsonNode json = post("/text", form);
+        JsonNode json;
+        try {
+            json = post("/text", form);
+        } catch (RuntimeException e) {
+            smsLog.failed(attempt, "SMS_SEND_FAILED", e.getMessage(), null);
+            throw e;
+        }
+        String raw = json.toString();
         if (!json.path("success").asBoolean(false)) {
             String error = json.path("error").asText("unknown error");
             log.error("TextBelt SMS failed to={}: {}", phone, error);
+            smsLog.failed(attempt, "TEXTBELT_REJECTED", error, raw);
             throw new CoreException("SMS_SEND_FAILED", "Failed to send SMS: " + error);
         }
         String textId = json.path("textId").asText(null);
         int quota = json.path("quotaRemaining").asInt(-1);
         log.info("TextBelt SMS sent textId={} quotaRemaining={} to={}", textId, quota, phone);
+        smsLog.sent(attempt, textId, null, quota >= 0 ? quota : null, raw);
         return new SendResult(textId, quota);
     }
 
