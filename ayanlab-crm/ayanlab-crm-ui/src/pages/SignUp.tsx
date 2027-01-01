@@ -16,7 +16,7 @@ function useNarrow(maxWidth = 900) {
 /** Lays children in a row that wraps, so fields stack on small screens without overflowing. */
 const rowStyle: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 12, alignItems: "flex-end", width: "100%" };
 const fieldStyle: CSSProperties = { flex: "1 1 220px", minWidth: 0 };
-import { api, APP_ID, platformApi, saveSession } from "../api";
+import { api, APP_ID, ApiError, platformApi, saveSession } from "../api";
 import type { Session } from "../types";
 import { LanguageSelect } from "../components/LanguageSelect";
 import { useT } from "../i18n/locale";
@@ -221,18 +221,33 @@ export function SignUp({ onLogin, onBackToLogin }: { onLogin: (s: Session) => vo
       setSession(again);
       return again;
     }
-    const data = await api<TokenData>("/crm/api/auth/register", {
-      method: "POST",
-      json: {
-        email: email.trim(),
-        password,
-        firstName: firstName.trim(),
-        lastName: lastName.trim(),
-        phone: phoneDigits(phone),
-        phoneCountryIso: "US",
-        phoneCountryCode: "1"
+    let data: TokenData;
+    try {
+      data = await api<TokenData>("/crm/api/auth/register", {
+        method: "POST",
+        json: {
+          email: email.trim(),
+          password,
+          firstName: firstName.trim(),
+          lastName: lastName.trim(),
+          phone: phoneDigits(phone),
+          phoneCountryIso: "US",
+          phoneCountryCode: "1"
+        }
+      });
+    } catch (err) {
+      // The e-mail already has an account (an earlier attempt, or the draft was cleared). If the password matches,
+      // it is this person's account: continue with it. Otherwise the person must sign in instead.
+      if (!(err instanceof ApiError) || err.status !== 409) throw err;
+      try {
+        const existing = await loginNoSave();
+        setAccountCreated(true);
+        setSession(existing);
+        return existing;
+      } catch {
+        throw new Error(t("signup.emailExists"));
       }
-    });
+    }
     setAccountCreated(true);
     const created = sessionFromTokens(data, email.trim(), `${firstName.trim()} ${lastName.trim()}`);
     setSession(created);

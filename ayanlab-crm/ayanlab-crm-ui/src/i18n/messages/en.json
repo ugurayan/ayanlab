@@ -904,5 +904,15 @@
   "guide.automation.step3": "Add the actions to perform, and enable the rule.",
   "guide.panelTitle": "Page guide",
   "guide.whatTitle": "What this page is for",
-  "guide.howTitle": "How it works"
+  "guide.howTitle": "How it works",
+  "signup.step.review": "Review",
+  "signup.back": "Back",
+  "signup.review.intro": "Check your details. Your account and organisation are created when you press Create account.",
+  "signup.review.name": "Name",
+  "signup.review.createOrg": "Organisation to create",
+  "signup.review.joinOrg": "Organisation to join",
+  "signup.review.passwordNeeded": "Enter your password on the first step to finish.",
+  "signup.createAccount": "Create account",
+  "signup.org.pickOne": "Choose an organisation to join first.",
+  "signup.signInAgain": "Your session expired before the sign-up finished. Enter your password on the first step and try again."
 }
