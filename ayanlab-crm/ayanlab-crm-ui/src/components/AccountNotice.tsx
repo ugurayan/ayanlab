@@ -7,7 +7,7 @@ import { SidePanel } from "./SidePanel";
 import { Button } from "@astryxdesign/core/Button";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { Text } from "@astryxdesign/core/Text";
-import { VStack, HStack } from "@astryxdesign/core/Layout";
+import { VStack } from "@astryxdesign/core/Layout";
 import { Banner } from "@astryxdesign/core/Banner";
 
 type Channel = "email" | "mobile";
@@ -46,12 +46,15 @@ export function AccountNotice({ session, onSessionChange }: { session: Session; 
 
   return (
     <>
-      <HStack gap={2} vAlign="center">
-        {days !== null && <Text type="supporting">{t("account.demoDaysLeft", { days })}</Text>}
-        {(emailPending || mobilePending) && (
-          <Button label={t("account.verifyNow")} variant="ghost" size="sm" onClick={() => setOpen(true)} />
-        )}
-      </HStack>
+      <Banner
+        status="info"
+        container="section"
+        collapsible={false}
+        title={days !== null ? t("account.demoDaysLeft", { days }) : t("account.verifyNow")}
+        endContent={(emailPending || mobilePending) ? (
+          <Button label={t("account.verifyNow")} variant="secondary" size="sm" onClick={() => setOpen(true)} />
+        ) : undefined}
+      />
       {open && (
         <SidePanel title={t("account.panelTitle")} onClose={() => setOpen(false)}>
           <VStack gap={4}>
